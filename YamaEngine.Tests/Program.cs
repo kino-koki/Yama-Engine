@@ -38,6 +38,14 @@ try
     AiNpcIntegrationTests.TestFootContactExtractionByFrame();
     AiNpcIntegrationTests.TestMotionPostProcessorPipelineIsStable();
     Console.WriteLine("  == AI NPC 正式接入: Kimodo + MOSS-Live 全双工 + NpcBrain 心智 (9/9 passed) ==");
+    // ── NPC 间 LLM 对话 + LLM 个性化日程 (提前到 Physics2D 原生崩溃点之前执行) ──
+    NpcBrainTests.TestNpcToNpcConversationGeneratesLinesAndUpdatesMemory();
+    NpcBrainTests.TestNpcToNpcConversationFallsBackOnLLMFailure();
+    NpcBrainTests.TestNpcToNpcConversationPositiveSentimentRaisesRelationship();
+    NpcBrainTests.TestRoutineGeneratorParsesLLMJson();
+    NpcBrainTests.TestRoutineGeneratorFallsBackHeuristically();
+    NpcBrainTests.TestRoutineGeneratorOccupationShapesWorkHours();
+    Console.WriteLine("  == NPC 间 LLM 对话 + 个性化日程生成 (6/6 passed) ==");
     ProjectSystemTests.TestProjectSystemCreatesBasic3DProject(tempRoot);
     ProjectSystemTests.TestAssetImportCreatesStableMeta(tempRoot);
     SceneTests.TestSceneSerializerSaveLoadRoundtrip(tempRoot);
@@ -2266,9 +2274,7 @@ try
     NpcBrainTests.TestSocialSimulationGeneratesEventForNearbySocialPair();
     NpcBrainTests.TestSocialSimulationRespectsRadiusAndActivity();
     NpcBrainTests.TestSocialSimulationCooldownSuppressesRepeat();
-    NpcBrainTests.TestNpcToNpcConversationGeneratesLinesAndUpdatesMemory();
-    NpcBrainTests.TestNpcToNpcConversationFallsBackOnLLMFailure();
-    NpcBrainTests.TestNpcToNpcConversationPositiveSentimentRaisesRelationship();
+    // (NPC 间对话 + 日程生成测试已提前到 AI NPC 集成块之后执行)
     // ── 心智接入行为树/StateTree (NpcBrain → BT/StateTree 运行实例) ──
     NpcBrainWiringTests.TestBTTaskNpcIntentExecutesGoToToCompletion();
     NpcBrainWiringTests.TestBTTaskNpcIntentFailsWithoutBrain();

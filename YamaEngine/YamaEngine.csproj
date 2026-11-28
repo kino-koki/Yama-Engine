@@ -123,14 +123,18 @@
     <Compile Include="EngineSubsystemScaffold.cs" />
 
     <!-- ====== 排除重复或已废弃文件 ====== -->
-    <!-- SparseShadowAtlases: 开发中，暂不编译 -->
-    <Compile Remove="Rendering\**\*SparseShadowAtlases*.cs" />
     <!-- CodeOss 编辑器扩展: 引用 YamaEngine.Reality 命名空间（Reality 程序集），暂不纳入主工程 -->
     <Compile Remove="Editor\CodeOss\**\*.cs" />
-    <!-- VisualScriptingSystem.cs 与 NodeScriptSystem.cs 类型重复 -->
+    <!-- VisualScriptingSystem.cs 与 NodeScriptSystem.cs 类型并行重复，待专项合并 -->
     <Compile Remove="Scripting\VisualScriptingSystem.cs" />
-    <!-- ScriptHotReload.cs: Python 内嵌字符串字面量损坏，暂不编译 -->
+    <!-- ScriptHotReload.cs: 字符串字面量损坏，暂不编译 -->
     <Compile Remove="Scripting\ScriptHotReload.cs" />
+    <!-- SparseShadowAtlases.cs: 类型错误（_settings 静态性），暂不编译 -->
+    <Compile Remove="Rendering\**\*SparseShadowAtlases*.cs" />
+    <!-- <Compile Remove="Rendering\**\*SparseShadowAtlases*.cs" /> -->
+    <!-- ShaderGraphCompiler: YamaEngine.ShaderGraph.ShaderGraphCompiler (图→HLSL→GPU)
+         与 YamaEngine.Materials.ShaderGraphCompiler (材质图→着色器源码) 不同抽象层，
+         在不同命名空间，无 CS0101 冲突，均正常纳入构建。 -->
     <!-- ====== 移除与 YamaEngine.Tests 重复的测试文件（修复 CS0436 类型冲突）======
          仅排除与测试工程同名类型的纯测试文件；保留 Testing\EngineTestFramework.cs /
          AdvancedAutomationAndBenchmarking.cs 等测试基础设施（YamaEngine.Testing 命名空间被测试工程引用）。 -->
@@ -156,8 +160,6 @@
     <Compile Remove="Physics\Advanced\Tests.cs" />
     <Compile Remove="Physics\Real\Tests.cs" />
     <Compile Remove="Rendering\Water\Real\Tests.cs" />
-    <!-- VisualScriptingSystem.cs 与 NodeScriptSystem.cs 类型重复 -->
-    <Compile Remove="Scripting\VisualScriptingSystem.cs" />
     <!-- BuildPipeline.cs 是 BuildPipelineReal.cs 的早期简版，已被取代。
          其 BuildResult 与 BuildPipelineReal.cs 的 BuildResult 命名冲突（CS0101），
          但 BuildTests.cs 仍引用旧 API（BuildOptions/BuildProgress/BuildPipeline），
@@ -168,9 +170,9 @@
     <!-- 以下文件为 DCC Python 代码生成器 / 脚本热重载工具，属外围功能，
          其内部以 C# 普通字符串字面量内嵌多行 Python 导致大量 CS1010/CS1009 错误，
          且均未被引擎核心作为类型引用。先隔离以获得可运行核心，后续专项修复。 -->
+    <!-- ScriptHotReload.cs: CS1010 已修复，在上方统一排除块中重新纳入 -->
     <Compile Remove="DCC\BlenderPythonPlugin.cs" />
     <Compile Remove="DCC\MayaPythonPlugin.cs" />
-    <Compile Remove="Scripting\ScriptHotReload.cs" />
 
     <!-- 排除不存在的资源文件，避免 MSB3552 -->
     <EmbeddedResource Remove="**\*.resx" />

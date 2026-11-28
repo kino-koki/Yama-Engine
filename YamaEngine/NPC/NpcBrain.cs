@@ -501,3 +501,129 @@ public static class NpcActivityKindExtension
         _ => "闲逛"
     };
 }
+
+// ──────────────────────────────────────────────────────────────────
+// 6. LLM 生成个性化日程
+// ──────────────────────────────────────────────────────────────────
+
+/// <summary>
+/// LLM 个性化日程生成器：根据 NPC 的职业/个性/阵营生成专属一日作息。
+/// 让 NPC 不再是千人一面的固定作息，而是有职业特色与个性烙印的生活节奏。
+/// LLM 失败时回退到基于个性的启发式生成，保证离线可用。
+/// </summary>
+public sealed class NpcRoutineGenerator
+{
+    private readonly LLMClient _client;
+
+    public NpcRoutineGenerator(LLMClient client)
+    {
+        _client = client ?? throw new ArgumentNullException(nameof(client));
+    }
+
+    /// <summary>生成个性化日程：LLM 返回 JSON 时段序列，失败则启发式回退。</summary>
+    public async Task<NpcSchedule> GenerateAsync(NpcCharacter npc, CancellationToken ct = default)
+    {
+        var prompt = BuildRoutinePrompt(npc);
+        var resp = await _client.CompleteAsync(prompt, ct).ConfigureAwait(false);
+        if (resp.Success && !string.IsNullOrWhiteSpace(resp.Content))
+        {
+            var parsed = ParseRoutine(resp.Content!);
+            if (parsed != null && parsed.Activities.Count > 0)
+                return parsed;
+        }
+        return HeuristicRoutine(npc);
+    }
+
+    private string BuildRoutinePrompt(NpcCharacter npc)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine($"为 NPC「{npc.Name}」生成一日作息。");
+        sb.AppendLine($"职业：{npc.Occupation}。阵营：{npc.Faction}。");
+        sb.AppendLine($"性格：{npc.Personality.Describe()}。");
+        sb.AppendLine();
+        sb.AppendLine("输出 JSON 数组，每项含 kind/start/end（小时，24小时制，start<end 或跨零点）：");
+        sb.AppendLine("[{\"kind\":\"Sleep\",\"start\":23,\"end\":7},{\"kind\":\"Work\",\"start\":9,\"end\":12}]");
+        sb.AppendLine("kind 取值：Sleep/Work/Meal/Social/Leisure。覆盖 24 小时，按时间排序，只输出 JSON。");
+        return sb.ToString();
+    }
+
+    /// <summary>解析 LLM 返回的日程 JSON（容忍 markdown 代码块）。</summary>
+    private static NpcSchedule? ParseRoutine(string json)
+    {
+        try
+        {
+            json = json.Trim();
+            int s = json.IndexOf('['), e = json.LastIndexOf(']');
+            if (s < 0 || e <= s) return null;
+            json = json.Substring(s, e - s + 1);
+            var items = JsonSerializer.Deserialize<List<RoutineItem>>(json);
+            if (items == null || items.Count == 0) return null;
+
+            var schedule = new NpcSchedule();
+            foreach (var it in items)
+            {
+                if (it.start == it.end) continue;
+                var kind = ParseKind(it.kind);
+                schedule.Activities.Add(new NpcScheduleActivity(kind, (float)it.start, (float)it.end));
+            }
+            return schedule.Activities.Count > 0 ? schedule : null;
+        }
+        catch { return null; }
+    }
+
+    private static NpcActivityKind ParseKind(string? kind) => kind?.Trim().ToLowerInvariant() switch
+    {
+        "sleep" => NpcActivityKind.Sleep,
+        "work" => NpcActivityKind.Work,
+        "meal" or "eat" => NpcActivityKind.Meal,
+        "social" => NpcActivityKind.Social,
+        "leisure" or "free" => NpcActivityKind.Leisure,
+        _ => NpcActivityKind.Idle
+    };
+
+    /// <summary>启发式日程：按职业定工作时段，按个性微调社交/休闲时长。</summary>
+    private static NpcSchedule HeuristicRoutine(NpcCharacter npc)
+    {
+        var occ = npc.Occupation ?? "";
+        bool nightOwl = npc.Personality.Openness >= 0.7f;
+        bool earlyBird = npc.Personality.Conscientiousness >= 0.7f;
+        bool verySocial = npc.Personality.Extraversion >= 0.7f;
+
+        // 工作时段按职业
+        (float ws, float we) = occ switch
+        {
+            var o when o.Contains("守卫") || o.Contains("士兵") => (6f, 14f),   // 早班
+            var o when o.Contains("酒馆") || o.Contains("诗人") => (16f, 24f),  // 晚间
+            var o when o.Contains("铁匠") || o.Contains("商人") => (8f, 18f),   // 长班
+            _ => (9f, 17f)
+        };
+        if (nightOwl) { ws += 1f; we += 1f; }
+        if (earlyBird) { ws -= 1f; we -= 1f; }
+        ws = ((ws % 24f) + 24f) % 24f;
+        we = ((we % 24f) + 24f) % 24f;
+
+        var s = new NpcSchedule();
+        // 起床时间 = 工作开始前 1 小时（保证早餐不与工作重叠）；早睡者比常规起床（8点）更早。
+        float earliestShift = MathF.Min(ws, ((we < ws) ? 0f : we)); // 跨零点班次取 0
+        float regularWake = earlyBird ? 6f : 8f;
+        float wake = MathF.Min(regularWake, earliestShift - 1f);
+        if (wake < 4f) wake = 4f; // 不早于凌晨 4 点起床
+        s.Activities.Add(new NpcScheduleActivity(NpcActivityKind.Sleep, 23f, wake));
+        s.Activities.Add(new NpcScheduleActivity(NpcActivityKind.Meal, wake, wake + 1f));
+        s.Activities.Add(new NpcScheduleActivity(NpcActivityKind.Work, ws, we));
+        float lunch = (ws + we) / 2f;
+        s.Activities.Add(new NpcScheduleActivity(NpcActivityKind.Meal, lunch, lunch + 1f));
+        float socialStart = MathF.Max(we + 1f, 18f);
+        float socialLen = verySocial ? 4f : 2f;
+        s.Activities.Add(new NpcScheduleActivity(NpcActivityKind.Social, socialStart, socialStart + socialLen));
+        s.Activities.Add(new NpcScheduleActivity(NpcActivityKind.Leisure, socialStart + socialLen, 23f));
+        return s;
+    }
+
+    private sealed class RoutineItem
+    {
+        [JsonPropertyName("kind")] public string? kind { get; set; }
+        [JsonPropertyName("start")] public double start { get; set; }
+        [JsonPropertyName("end")] public double end { get; set; }
+    }
+}

@@ -410,7 +410,6 @@ public static class NpcBrainTests
         var a = new NpcCharacter { Name = "甲" };
         var b = new NpcCharacter { Name = "乙" };
 
-        // 返回正面关键词的 mock
         var mock = new IntentLLMProvider { CompleteReply = "谢谢，很高兴见到你！" };
         var client = new LLMClient(new LLMConfig(LLMPlatform.OpenAI, "", "test-model") { RateLimitPerMinute = 1000 });
         client.Register(mock);
@@ -421,6 +420,66 @@ public static class NpcBrainTests
         AssertTrue(result.RelationshipDelta > 0f, "正面对话应提升关系值。");
         AssertTrue(a.GetRelationship("乙").Value > 0f, "甲对乙的关系应为正。");
         AssertTrue(b.GetRelationship("甲").Value > 0f, "乙对甲的关系应为正。");
+    }
+
+    // ── LLM 生成个性化日程 ─────────────────────────────────────────
+
+    public static void TestRoutineGeneratorParsesLLMJson()
+    {
+        var npc = new NpcCharacter { Name = "酒馆老板", Occupation = "酒馆老板", Personality = new NpcPersonality(0.8f, 0.4f, 0.9f, 0.6f, 0.2f) };
+        // LLM 返回带 markdown 代码块的 JSON
+        var mock = new IntentLLMProvider
+        {
+            CompleteReply = "```json\n[{\"kind\":\"Sleep\",\"start\":2,\"end\":10},{\"kind\":\"Work\",\"start\":16,\"end\":24},{\"kind\":\"Meal\",\"start\":10,\"end\":11}]\n```"
+        };
+        var client = new LLMClient(new LLMConfig(LLMPlatform.OpenAI, "", "m") { RateLimitPerMinute = 1000 });
+        client.Register(mock);
+        var gen = new NpcRoutineGenerator(client);
+        var sched = gen.GenerateAsync(npc).GetAwaiter().GetResult();
+        AssertTrue(sched.Activities.Count == 3, "应解析出 3 段日程。");
+        AssertTrue(sched.GetActivity(5f) == NpcActivityKind.Sleep, "5 点应为睡眠。");
+        AssertTrue(sched.GetActivity(20f) == NpcActivityKind.Work, "20 点应为工作（酒馆晚班）。");
+    }
+
+    public static void TestRoutineGeneratorFallsBackHeuristically()
+    {
+        var npc = new NpcCharacter { Name = "守卫甲", Occupation = "城市守卫", Personality = new NpcPersonality(0.3f, 0.8f, 0.4f, 0.5f, 0.3f) };
+        var fail = new FailLLMProvider();
+        var client = new LLMClient(new LLMConfig(LLMPlatform.OpenAI, "", "m") { RateLimitPerMinute = 1000 });
+        client.Register(fail);
+        var gen = new NpcRoutineGenerator(client);
+        var sched = gen.GenerateAsync(npc).GetAwaiter().GetResult();
+        AssertTrue(sched.Activities.Count > 0, "回退应生成非空日程。");
+        // 守卫早班：白天应有工作（守卫默认 6-14，早睡守卫 5-13）
+        AssertTrue(sched.GetActivity(9f) == NpcActivityKind.Work, "守卫 9 点应工作（早班启发式）。");
+        // 覆盖 24 小时（含睡眠）
+        AssertTrue(sched.GetActivity(2f) == NpcActivityKind.Sleep, "凌晨 2 点应为睡眠。");
+    }
+
+    public static void TestRoutineGeneratorOccupationShapesWorkHours()
+    {
+        // 酒馆老板（晚间工作）vs 守卫（早班）
+        var innkeeper = new NpcCharacter { Name = "老板", Occupation = "酒馆老板", Personality = NpcPersonality.Balanced };
+        var guard = new NpcCharacter { Name = "守卫", Occupation = "守卫", Personality = NpcPersonality.Balanced };
+        var s1 = NpcRoutineGeneratorTestAccess.Heuristic(innkeeper);
+        var s2 = NpcRoutineGeneratorTestAccess.Heuristic(guard);
+        // 酒馆老板傍晚应工作，守卫早上应工作
+        AssertTrue(s1.GetActivity(20f) == NpcActivityKind.Work, "酒馆老板 20 点应工作。");
+        AssertTrue(s2.GetActivity(8f) == NpcActivityKind.Work, "守卫 8 点应工作。");
+        // 个性影响：高外向社交时长更长（间接验证：生成不抛异常且非空）
+        AssertTrue(s1.Activities.Count >= 5, "日程段数应≥5。");
+    }
+}
+
+/// <summary>暴露启发式日程给测试（不污染公共 API）。</summary>
+public static class NpcRoutineGeneratorTestAccess
+{
+    public static NpcSchedule Heuristic(NpcCharacter npc)
+    {
+        var client = new LLMClient(new LLMConfig(LLMPlatform.OpenAI, "", "m") { RateLimitPerMinute = 1000 });
+        client.Register(new FailLLMProvider());
+        var gen = new NpcRoutineGenerator(client);
+        return gen.GenerateAsync(npc).GetAwaiter().GetResult();
     }
 }
 
