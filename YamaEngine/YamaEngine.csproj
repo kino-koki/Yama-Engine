@@ -112,8 +112,6 @@
     <Compile Include="Testing\**\*.cs" />
     <Compile Include="Platforms\**\*.cs" />
     <Compile Include="Packages\**\*.cs" />
-    <!-- 真实物理内核：XPBD / PBF / 热结构耦合 / 守恒账本 / 可选 Rust 数值热点 -->
-    <Compile Include="Reality\**\*.cs" />
 
     <!-- 根目录入口 -->
     <Compile Include="EngineApplication.cs" />
@@ -127,6 +125,12 @@
     <!-- ====== 排除重复或已废弃文件 ====== -->
     <!-- SparseShadowAtlases: 开发中，暂不编译 -->
     <Compile Remove="Rendering\**\*SparseShadowAtlases*.cs" />
+    <!-- CodeOss 编辑器扩展: 引用 YamaEngine.Reality 命名空间（Reality 程序集），暂不纳入主工程 -->
+    <Compile Remove="Editor\CodeOss\**\*.cs" />
+    <!-- VisualScriptingSystem.cs 与 NodeScriptSystem.cs 类型重复 -->
+    <Compile Remove="Scripting\VisualScriptingSystem.cs" />
+    <!-- ScriptHotReload.cs: Python 内嵌字符串字面量损坏，暂不编译 -->
+    <Compile Remove="Scripting\ScriptHotReload.cs" />
     <!-- ====== 移除与 YamaEngine.Tests 重复的测试文件（修复 CS0436 类型冲突）======
          仅排除与测试工程同名类型的纯测试文件；保留 Testing\EngineTestFramework.cs /
          AdvancedAutomationAndBenchmarking.cs 等测试基础设施（YamaEngine.Testing 命名空间被测试工程引用）。 -->

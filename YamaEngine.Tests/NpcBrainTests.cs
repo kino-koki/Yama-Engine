@@ -363,4 +363,81 @@ public static class NpcBrainTests
         sim.Update(world, 0.016f, 19f); // 同一小时再次扫描
         AssertTrue(sim.PendingEvents.Count == 0, "冷却期内不应重复生成事件。");
     }
+
+    // ── NPC 间 LLM 对话 ─────────────────────────────────────────────
+
+    public static void TestNpcToNpcConversationGeneratesLinesAndUpdatesMemory()
+    {
+        var a = new NpcCharacter { Name = "艾莉", Occupation = "吟游诗人", Personality = new NpcPersonality(0.8f, 0.5f, 0.9f, 0.6f, 0.2f) };
+        var b = new NpcCharacter { Name = "铁匠", Occupation = "铁匠", Personality = new NpcPersonality(0.3f, 0.7f, 0.4f, 0.5f, 0.3f) };
+        a.GetRelationship("铁匠").Change(20f);
+
+        var mock = new IntentLLMProvider { CompleteReply = "最近生意怎么样？" };
+        var client = new LLMClient(new LLMConfig(LLMPlatform.OpenAI, "", "test-model") { RateLimitPerMinute = 1000 });
+        client.Register(mock);
+
+        var conv = new NpcToNpcConversation(client) { MaxTurns = 2 };
+        var result = conv.ConverseAsync(a, b, "集市见闻").GetAwaiter().GetResult();
+
+        AssertTrue(result.Success, "对话应成功。");
+        AssertTrue(result.Lines.Count == 2, "2 轮对话应产生 2 条发言。");
+        AssertTrue(result.Lines[0].Speaker == "艾莉", "第一轮应为艾莉发言。");
+        AssertTrue(result.Lines[1].Speaker == "铁匠", "第二轮应为铁匠发言。");
+        // 对话内容应写入双方记忆
+        AssertTrue(a.Memory.Recall("铁匠").Any(), "艾莉应对铁匠产生记忆。");
+        AssertTrue(b.Memory.Recall("艾莉").Any(), "铁匠应对艾莉产生记忆。");
+    }
+
+    public static void TestNpcToNpcConversationFallsBackOnLLMFailure()
+    {
+        var a = new NpcCharacter { Name = "守卫甲" };
+        var b = new NpcCharacter { Name = "守卫乙" };
+
+        // 返回 Success=false 的 mock，触发本地回退
+        var failMock = new FailLLMProvider();
+        var client = new LLMClient(new LLMConfig(LLMPlatform.OpenAI, "", "test-model") { RateLimitPerMinute = 1000 });
+        client.Register(failMock);
+
+        var conv = new NpcToNpcConversation(client) { MaxTurns = 1 };
+        var result = conv.ConverseAsync(a, b, "巡逻路线").GetAwaiter().GetResult();
+
+        AssertTrue(result.Lines.Count == 1, "回退后仍应有 1 条发言。");
+        AssertTrue(!string.IsNullOrWhiteSpace(result.Lines[0].Line), "回退发言应非空。");
+    }
+
+    public static void TestNpcToNpcConversationPositiveSentimentRaisesRelationship()
+    {
+        var a = new NpcCharacter { Name = "甲" };
+        var b = new NpcCharacter { Name = "乙" };
+
+        // 返回正面关键词的 mock
+        var mock = new IntentLLMProvider { CompleteReply = "谢谢，很高兴见到你！" };
+        var client = new LLMClient(new LLMConfig(LLMPlatform.OpenAI, "", "test-model") { RateLimitPerMinute = 1000 });
+        client.Register(mock);
+
+        var conv = new NpcToNpcConversation(client) { MaxTurns = 2, RelationshipSensitivity = 3f };
+        var result = conv.ConverseAsync(a, b, "问候").GetAwaiter().GetResult();
+
+        AssertTrue(result.RelationshipDelta > 0f, "正面对话应提升关系值。");
+        AssertTrue(a.GetRelationship("乙").Value > 0f, "甲对乙的关系应为正。");
+        AssertTrue(b.GetRelationship("甲").Value > 0f, "乙对甲的关系应为正。");
+    }
+}
+
+/// <summary>始终失败的 LLM provider（触发本地回退路径测试）。</summary>
+public sealed class FailLLMProvider : ILLMProvider
+{
+    public LLMPlatform Platform => LLMPlatform.OpenAI;
+
+    public Task<LLMResponse> ChatAsync(LLMConversation conv, LLMConfig cfg, CancellationToken ct = default)
+        => Task.FromResult(new LLMResponse { Success = false, Error = "mock fail", Platform = LLMPlatform.OpenAI });
+
+    public Task<LLMResponse> CompleteAsync(string prompt, LLMConfig cfg, CancellationToken ct = default)
+        => Task.FromResult(new LLMResponse { Success = false, Error = "mock fail", Platform = LLMPlatform.OpenAI });
+
+    public Task<float[]> EmbedAsync(string text, LLMConfig cfg, CancellationToken ct = default)
+        => Task.FromResult(Array.Empty<float>());
+
+    public Task StreamChatAsync(LLMConversation conv, LLMConfig cfg, Action<string> onToken, CancellationToken ct = default)
+        => Task.FromException(new InvalidOperationException("mock stream fail"));
 }

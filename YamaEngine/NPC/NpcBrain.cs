@@ -353,3 +353,151 @@ public sealed class NpcSocialSimulation
         string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase) < 0
             ? a.Name + "|" + b.Name : b.Name + "|" + a.Name;
 }
+
+// ──────────────────────────────────────────────────────────────────
+// 5. NPC 间 LLM 驱动对话（社交事件 → 真实对话）
+// ──────────────────────────────────────────────────────────────────
+
+/// <summary>NPC 间对话结果：每轮发言 + 最终关系变化。</summary>
+public sealed class NpcDialogueResult
+{
+    public List<(string Speaker, string Line)> Lines { get; } = new();
+    public float RelationshipDelta { get; set; }
+    public bool Success { get; set; }
+}
+
+/// <summary>
+/// NPC 间 LLM 对话引擎：把社交事件变成真实多轮对话。
+/// 每个 NPC 用自己的心智模型（OCEAN/情感/记忆/关系）生成回应，
+/// 对话内容回写双方记忆，关系根据对话情感动态调整。
+/// </summary>
+public sealed class NpcToNpcConversation
+{
+    private readonly LLMClient _client;
+    public int MaxTurns { get; set; } = 4;
+    public float RelationshipSensitivity { get; set; } = 1.5f;
+
+    public NpcToNpcConversation(LLMClient client)
+    {
+        _client = client ?? throw new ArgumentNullException(nameof(client));
+    }
+
+    /// <summary>两个 NPC 就某话题展开对话（多轮，LLM 驱动）。</summary>
+    public async Task<NpcDialogueResult> ConverseAsync(
+        NpcCharacter a, NpcCharacter b, string topic, CancellationToken ct = default)
+    {
+        var result = new NpcDialogueResult();
+
+        // 初始情境：A 主动搭话
+        string context = $"{b.Name} 正在做{NpcActivityKindExtension.NameOf(b.CurrentActivity(NpcWorld.DefaultHour))}，话题：{topic}";
+        string speaker = a.Name;
+        string? lastLine = null;
+
+        for (int turn = 0; turn < MaxTurns; turn++)
+        {
+            var current = speaker == a.Name ? a : b;
+            var other = speaker == a.Name ? b : a;
+
+            // 构建决策提示（注入心智：个性/情感/关系/记忆）
+            var brain = new NpcBrain(current);
+            string prompt = BuildDialoguePrompt(current, other, topic, context, lastLine);
+
+            // LLM 生成回应
+            var resp = await _client.CompleteAsync(prompt, ct).ConfigureAwait(false);
+            if (!resp.Success || string.IsNullOrWhiteSpace(resp.Content))
+            {
+                // LLM 失败时本地回退：按日程/关系生成短句
+                lastLine = LocalFallback(current, other, topic);
+            }
+            else
+            {
+                lastLine = resp.Content.Trim();
+            }
+
+            result.Lines.Add((current.Name, lastLine!));
+
+            // 对话内容写入当前说话者的记忆（关联对方）
+            current.Memory.Remember(
+                NpcMemoryKind.Dialogue, other.Name, $"{topic}: {lastLine}", importance: 0.5f);
+
+            // 简单情感分析：根据关键词调整关系
+            float delta = AnalyzeSentiment(lastLine!) * RelationshipSensitivity;
+            a.GetRelationship(b.Name).Change(delta);
+            b.GetRelationship(a.Name).Change(delta * 0.8f);
+            result.RelationshipDelta += delta;
+
+            // 情绪触发（正面词提升 Joy，负面词提升 Anger/Fear）
+            TriggerEmotionFromLine(current, lastLine!);
+
+            // 切换说话者
+            speaker = speaker == a.Name ? b.Name : a.Name;
+            context = $"{other.Name} 刚说了: \"{lastLine}\"";
+        }
+
+        result.Success = result.Lines.Count > 0;
+        return result;
+    }
+
+    private string BuildDialoguePrompt(NpcCharacter current, NpcCharacter other, string topic,
+        string context, string? lastLine)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine($"你是「{current.Name}」（{current.Occupation}，阵营{current.Faction}）。");
+        sb.AppendLine($"性格：{current.Personality.Describe()}。");
+        sb.AppendLine($"心情：{NpcEmotionState.NameOf(current.Emotion.Dominant)}（强度{current.Emotion.DominantIntensity:0.0}）。");
+        sb.AppendLine($"与「{other.Name}」的关系：{current.GetRelationship(other.Name).Value:0}（{current.GetRelationship(other.Name).Describe()}）。");
+        sb.AppendLine($"关于{other.Name}的记忆：{current.Memory.Summarize(2)}。");
+        sb.AppendLine();
+        sb.AppendLine($"情境：{context}");
+        if (lastLine != null)
+            sb.AppendLine($"\n「{other.Name}」刚说: \"{lastLine}\"");
+        sb.AppendLine($"\n请以「{current.Name}」的身份回应，话题：{topic}。");
+        sb.AppendLine("保持角色一致，用口语短句（1-2 句），只输出对话内容，无其他文字。");
+        return sb.ToString();
+    }
+
+    private string LocalFallback(NpcCharacter current, NpcCharacter other, string topic)
+    {
+        var activity = current.CurrentActivity(NpcWorld.DefaultHour);
+        var rel = current.GetRelationship(other.Name).Describe();
+        return activity switch
+        {
+            NpcActivityKind.Work => $"忙着呢，{topic}稍后再说。",
+            NpcActivityKind.Social => $"嗨 {other.Name}，{rel}，聊聊{topic}？",
+            NpcActivityKind.Meal => "吃饭时间，改天聊吧。",
+            _ => $"嗯，{topic}啊..."
+        };
+    }
+
+    /// <summary>简单情感分析：关键词触发关系变化（+1 正面 / -1 负面 / 0 中性）。</summary>
+    private static float AnalyzeSentiment(string line)
+    {
+        if (string.IsNullOrWhiteSpace(line)) return 0f;
+        if (line.Contains("谢谢") || line.Contains("很高兴") || line.Contains("喜欢") || line.Contains("好"))
+            return 1f;
+        if (line.Contains("讨厌") || line.Contains("滚") || line.Contains("闭嘴") || line.Contains("不"))
+            return -1f;
+        return 0f;
+    }
+
+    private static void TriggerEmotionFromLine(NpcCharacter npc, string line)
+    {
+        if (line.Contains("谢谢") || line.Contains("高兴")) npc.Emotion.Trigger(NpcEmotionType.Joy, 0.3f);
+        if (line.Contains("讨厌") || line.Contains("滚")) npc.Emotion.Trigger(NpcEmotionType.Anger, 0.4f);
+        if (line.Contains("害怕") || line.Contains("危险")) npc.Emotion.Trigger(NpcEmotionType.Fear, 0.3f);
+    }
+}
+
+/// <summary>扩展方法：获取 NPC 活动类型的英文名（供提示词/日志使用）。</summary>
+public static class NpcActivityKindExtension
+{
+    public static string NameOf(NpcActivityKind kind) => kind switch
+    {
+        NpcActivityKind.Sleep => "睡觉",
+        NpcActivityKind.Work => "工作",
+        NpcActivityKind.Social => "社交",
+        NpcActivityKind.Meal => "用餐",
+        NpcActivityKind.Leisure => "休闲",
+        _ => "闲逛"
+    };
+}
