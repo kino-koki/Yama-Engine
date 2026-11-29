@@ -640,8 +640,9 @@ namespace YamaEngine.Rendering
                     continue;
                 }
 
-                // 开始 GPU Timer
-                record.StartTimestamp = 0; // TODO: 插入 Timestamp Query
+                // 开始 CPU 计时（RHI 层暂无 GPU Timestamp Query 抽象，
+                // 此处测量 pass 调度耗时；GPU 时间需在 Vulkan backend 加 QueryPool）
+                long timerStart = Stopwatch.GetTimestamp();
 
                 var stats = new RenderPassStats { PassName = config.Name };
 
@@ -651,8 +652,12 @@ namespace YamaEngine.Rendering
                     _passExecutors[i](cmd, ctx, config, ref stats);
                 }
 
-                // 结束 GPU Timer
-                record.EndTimestamp = 0; // TODO: 插入 Timestamp Query
+                // 结束计时，换算为毫秒
+                long timerEnd = Stopwatch.GetTimestamp();
+                double elapsedMs = (timerEnd - timerStart) * 1000.0 / Stopwatch.Frequency;
+                record.StartTimestamp = timerStart * 1000.0 / Stopwatch.Frequency;
+                record.EndTimestamp = timerEnd * 1000.0 / Stopwatch.Frequency;
+                stats.GPUTimeMs = (float)elapsedMs;
                 record.Stats = stats;
                 record.Executed = true;
 
