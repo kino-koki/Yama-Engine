@@ -177,6 +177,10 @@ namespace YamaEngine.AI
         }
 
         /// <summary>创建紧凑高度场（NavMeshGenerator 使用）。</summary>
+        /// <remarks>
+        /// ColumnOffsets/ColumnCounts 按 XZ 网格（width × depth）分配，
+        /// 因为 NavMeshGenerator.Index(x,z) = z*Width + x 遍历的是 XZ 平面。
+        /// </remarks>
         public CompactHeightfield(int width, int height, int depth, int spanCount)
         {
             Width = width;
@@ -184,8 +188,8 @@ namespace YamaEngine.AI
             Depth = depth;
             SpanCount = spanCount;
             ColumnHeads = new int[width * height];
-            ColumnOffsets = new int[width * height];
-            ColumnCounts = new int[width * height];
+            ColumnOffsets = new int[width * depth];
+            ColumnCounts = new int[width * depth];
             Array.Fill(ColumnHeads, -1);
             Spans = new CompactSpan[Math.Max(4, spanCount)];
         }

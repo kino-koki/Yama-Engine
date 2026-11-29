@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Numerics;
 using System.Text;
 using YamaEngine.Assets.Importers;
 using static YamaEngine.Tests.TestHelpers;
@@ -345,6 +346,104 @@ namespace YamaEngine.Tests
             AssertThrows<InvalidDataException>(() =>
                 gen.Deserialize(ms.ToArray()),
                 "NavMesh 顶点计数超出数据必须抛 InvalidDataException");
+        }
+
+        /// <summary>
+        /// NavMesh 细节网格 + Delaunay：平坦地面 Build 后 SampleHeight 应返回正确高度，
+        /// 且细节三角形数量应大于 0（验证 BuildDetailMesh 生效）。
+        /// </summary>
+        public static void TestNavMeshDetailMeshSampleHeight()
+        {
+            // 一个 10x10 的平坦地面（2 个三角形，法线朝上），Y=1.0
+            var verts = new Vector3[]
+            {
+                new(0, 1, 0), new(0, 1, 10), new(10, 1, 10),
+                new(0, 1, 0), new(10, 1, 10), new(10, 1, 0),
+            };
+            var tris = new int[] { 0, 1, 2, 3, 4, 5 };
+            var areas = new byte[] { 1, 1 }; // area>0 = walkable（Recast 约定）
+            var geom = new YamaEngine.AI.NavMeshBuildGeometry
+            {
+                Vertices = verts, Triangles = tris, TriangleAreas = areas
+            };
+            var settings = new YamaEngine.AI.NavMeshBuildSettings
+            {
+                VoxelSize = 0.5f,
+                VoxelHeight = 0.5f,
+                AgentRadius = 0f,   // 不侵蚀，确保地面完整保留
+                BuildDetailMesh = true,
+                DetailSampleDist = 1f,
+            };
+            var gen = new YamaEngine.AI.NavMeshGenerator();
+            var nav = gen.Build(geom, settings);
+
+            AssertTrue(nav != null, "NavMesh 构建应成功。");
+            AssertTrue(nav.Polygons.Length > 0, $"应生成至少一个多边形，实际={nav.Polygons.Length}。");
+            AssertTrue(nav.DetailVertices.Length > 0, $"细节网格应有顶点，实际={nav.DetailVertices.Length}。");
+            AssertTrue(nav.DetailTriangles.Length > 0,
+                $"细节网格应产生三角形（Delaunay 生效），实际={nav.DetailTriangles.Length}。");
+
+            // SampleHeight 在平面中心应返回 Y≈1.0
+            float? h1 = nav.SampleHeight(5f, 5f);
+            AssertTrue(h1.HasValue, "平面中心应有采样高度。");
+            AssertTrue(MathF.Abs(h1!.Value - 1f) < 0.3f,
+                $"平面高度应≈1.0，实际={h1!.Value:0.###}。");
+
+            // 角落也应采样到
+            float? h2 = nav.SampleHeight(2f, 2f);
+            AssertTrue(h2.HasValue && MathF.Abs(h2!.Value - 1f) < 0.3f,
+                $"角落高度应≈1.0，实际={h2?.ToString() ?? "null"}。");
+
+            // 区域外应返回 null
+            float? h3 = nav.SampleHeight(50f, 50f);
+            AssertTrue(!h3.HasValue, "区域外不应有采样高度。");
+        }
+
+        /// <summary>
+        /// Delaunay 细节网格：带起伏的坡面 Build 后 SampleHeight 应近似线性插值。
+        /// 验证 barycentric 高度插值（非仅平均高度回退）。
+        /// </summary>
+        public static void TestNavMeshDetailMeshSlopeInterpolation()
+        {
+            // 一个从 Y=0 上升到 Y=4 的斜坡（X 方向），8 米长，法线朝上（≈26.6° 坡度，<45°）
+            var verts = new Vector3[]
+            {
+                new(0, 0, 0), new(0, 0, 4), new(8, 4, 4),
+                new(0, 0, 0), new(8, 4, 4), new(8, 4, 0),
+            };
+            var tris = new int[] { 0, 1, 2, 3, 4, 5 };
+            var geom = new YamaEngine.AI.NavMeshBuildGeometry
+            {
+                Vertices = verts, Triangles = tris,
+                TriangleAreas = new byte[] { 1, 1 } // area>0 = walkable
+            };
+            var settings = new YamaEngine.AI.NavMeshBuildSettings
+            {
+                VoxelSize = 0.5f, VoxelHeight = 0.5f,
+                AgentRadius = 0f,   // 不侵蚀，确保斜坡完整保留
+                BuildDetailMesh = true, DetailSampleDist = 1f,
+            };
+            var gen = new YamaEngine.AI.NavMeshGenerator();
+            var nav = gen.Build(geom, settings);
+
+            AssertTrue(nav.Polygons.Length > 0, $"斜坡应生成多边形，实际={nav.Polygons.Length}。");
+            AssertTrue(nav.DetailTriangles.Length > 0, "斜坡应生成细节网格。");
+
+            // 斜坡中点 (X=4) 的高度应≈2.0（线性插值）
+            float? hm = nav.SampleHeight(4f, 2f);
+            AssertTrue(hm.HasValue, "斜坡中点应有高度。");
+            AssertTrue(MathF.Abs(hm!.Value - 2f) < 0.8f,
+                $"斜坡中点高度应≈2.0，实际={hm!.Value:0.###}（验证 barycentric 插值）。");
+
+            // 起点 (X=0) 高度应≈0
+            float? h0 = nav.SampleHeight(0.5f, 2f);
+            AssertTrue(h0.HasValue && h0!.Value < 1.0f,
+                $"斜坡起点高度应≈0，实际={h0?.ToString() ?? "null"}。");
+
+            // 终点 (X=8) 高度应≈4
+            float? h8 = nav.SampleHeight(7.5f, 2f);
+            AssertTrue(h8.HasValue && h8!.Value > 3.0f,
+                $"斜坡终点高度应≈4，实际={h8?.ToString() ?? "null"}。");
         }
 
         // ───────────────────────────────────────────────

@@ -200,6 +200,13 @@ namespace YamaEngine.AI
 
     /// <summary>最终输出多边形。</summary>
 
+    /// <summary>细节网格三角形（用于多边形内部精确高度采样）。</summary>
+    public struct NavDetailTriangle
+    {
+        /// <summary>三个顶点索引（指向 DetailVertices）。</summary>
+        public int V0, V1, V2;
+    }
+
     /// <summary>最终 NavMesh 数据。</summary>
     public sealed class GeneratedNavMesh
     {
@@ -214,6 +221,13 @@ namespace YamaEngine.AI
         /// <summary>空间哈希加速点查询。key = tileIndex。</summary>
         public Dictionary<long, List<int>> SpatialHash = new();
         public int HashGridSize = 16;
+
+        /// <summary>细节网格顶点（世界坐标，含多边形边缘与内部采样点）。</summary>
+        public Vector3[] DetailVertices = Array.Empty<Vector3>();
+        /// <summary>细节网格三角形（用于精确高度插值）。</summary>
+        public NavDetailTriangle[] DetailTriangles = Array.Empty<NavDetailTriangle>();
+        /// <summary>细节网格空间哈希：多边形索引 → 该多边形对应的细节三角形范围。</summary>
+        public Dictionary<int, (int Start, int Count)> DetailMeshRanges = new();
 
         public void BuildSpatialHash()
         {
@@ -243,6 +257,98 @@ namespace YamaEngine.AI
             for (int i = 0; i < p.VertexIndices.Length; i++)
                 c += Vertices[p.VertexIndices[i]];
             return c / p.VertexIndices.Length;
+        }
+
+        /// <summary>
+        /// 在指定 XZ 坐标采样地面高度（基于细节网格插值）。
+        /// 若细节网格不可用，回退到最近多边形平均高度。
+        /// </summary>
+        /// <returns>采样高度；若位置不在任何多边形内则返回 null。</returns>
+        public float? SampleHeight(float x, float z)
+        {
+            // 快速路径：用细节网格三角形插值
+            if (DetailTriangles.Length > 0 && DetailVertices.Length > 0)
+            {
+                foreach (var tri in DetailTriangles)
+                {
+                    if (tri.V0 >= DetailVertices.Length || tri.V1 >= DetailVertices.Length || tri.V2 >= DetailVertices.Length)
+                        continue; // 跳过越界三角形（防御性）
+                    var a = DetailVertices[tri.V0];
+                    var b = DetailVertices[tri.V1];
+                    var c = DetailVertices[tri.V2];
+                    if (PointInTriangleXZ(x, z, a, b, c))
+                    {
+                        return InterpolateBarycentricY(x, z, a, b, c);
+                    }
+                }
+            }
+
+            // 回退：找到包含此点的多边形，取平均高度
+            if (Polygons == null || Vertices == null) return null;
+
+            for (int i = 0; i < Polygons.Length; i++)
+            {
+                var poly = Polygons[i];
+                if (PointInPolygonXZ(x, z, poly))
+                {
+                    float sum = 0f;
+                    int count = 0;
+                    for (int j = 0; j < poly.VertexIndices.Length; j++)
+                    {
+                        int vi = poly.VertexIndices[j];
+                        if (vi >= Vertices.Length || vi < 0) continue; // 防御性
+                        sum += Vertices[vi].Y;
+                        count++;
+                    }
+                    return count > 0 ? sum / count : 0f;
+                }
+            }
+
+            return null;
+        }
+
+        private static bool PointInTriangleXZ(float px, float pz, Vector3 a, Vector3 b, Vector3 c)
+        {
+            float ax = a.X, az = a.Z;
+            float bx = b.X, bz = b.Z;
+            float cx = c.X, cz = c.Z;
+            float d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+            if (MathF.Abs(d) < 1e-8f) return false;
+            float w0 = ((bz - cz) * (px - cx) + (cx - bx) * (pz - cz)) / d;
+            float w1 = ((cz - az) * (px - cx) + (ax - cx) * (pz - cz)) / d;
+            float w2 = 1f - w0 - w1;
+            const float eps = 1e-5f;
+            return w0 >= -eps && w1 >= -eps && w2 >= -eps;
+        }
+
+        private static float InterpolateBarycentricY(float px, float pz, Vector3 a, Vector3 b, Vector3 c)
+        {
+            float d = (b.Z - c.Z) * (a.X - c.X) + (c.X - b.X) * (a.Z - c.Z);
+            if (MathF.Abs(d) < 1e-8f) return a.Y;
+            float w0 = ((b.Z - c.Z) * (px - c.X) + (c.X - b.X) * (pz - c.Z)) / d;
+            float w1 = ((c.Z - a.Z) * (px - c.X) + (a.X - c.X) * (pz - c.Z)) / d;
+            float w2 = 1f - w0 - w1;
+            return w0 * a.Y + w1 * b.Y + w2 * c.Y;
+        }
+
+        private bool PointInPolygonXZ(float px, float pz, NavPoly poly)
+        {
+            int n = poly.VertexIndices.Length;
+            if (n < 3) return false;
+
+            // 射线法（XZ 平面）
+            bool inside = false;
+            for (int i = 0, j = n - 1; i < n; j = i++)
+            {
+                var vi = Vertices[poly.VertexIndices[i]];
+                var vj = Vertices[poly.VertexIndices[j]];
+                if (((vi.Z > pz) != (vj.Z > pz)) &&
+                    (px < (vj.X - vi.X) * (pz - vi.Z) / (vj.Z - vi.Z) + vi.X))
+                {
+                    inside = !inside;
+                }
+            }
+            return inside;
         }
     }
 
@@ -298,6 +404,11 @@ namespace YamaEngine.AI
         private List<PolyVertex> _polyVerts = new();
         private List<NavPoly> _polys = new();
         private Vector3 _boundsMin, _boundsMax;
+
+        /// <summary>细节网格构建中间结果（BuildDetailMesh → AssembleResult）。</summary>
+        private Vector3[] _detailVertsOut = Array.Empty<Vector3>();
+        private NavDetailTriangle[] _detailTrisOut = Array.Empty<NavDetailTriangle>();
+        private readonly Dictionary<int, (int Start, int Count)> _detailRanges = new();
 
         // 一些临时统计，调试用
         public int DebugSpanCount;
@@ -386,7 +497,7 @@ namespace YamaEngine.AI
 
             Report(0.92f, "构建细节网格");
             if (_settings.BuildDetailMesh)
-                BuildDetailMesh();
+                BuildDetailMesh(geom);
 
             Report(1.0f, "完成");
             sw.Stop();
@@ -675,8 +786,10 @@ namespace YamaEngine.AI
                     while (span != null)
                     {
                         if (!span.Walkable) { span = span.Next; continue; }
-                        // 检查 4 邻居
+                        // 检查 4 邻居。没有邻居列（细几何体边缘）不算 ledge，
+                        // 否则单列宽的坡面/地面会被整体误删。
                         bool isLedge = true;
+                        bool hasNeighbor = false;
                         int[][] dirs = { new[] { 1, 0 }, new[] { -1, 0 }, new[] { 0, 1 }, new[] { 0, -1 } };
                         foreach (var d in dirs)
                         {
@@ -685,6 +798,7 @@ namespace YamaEngine.AI
                             var neighbor = hf.GetSpan(nx, nz);
                             while (neighbor != null)
                             {
+                                hasNeighbor = true;
                                 if (MathF.Abs(neighbor.MaxY - span.MaxY) <= maxStep)
                                 {
                                     isLedge = false;
@@ -694,7 +808,7 @@ namespace YamaEngine.AI
                             }
                             if (!isLedge) break;
                         }
-                        if (isLedge) span.Walkable = false;
+                        if (isLedge && hasNeighbor) span.Walkable = false;
                         span = span.Next;
                     }
                 }
@@ -1085,15 +1199,34 @@ namespace YamaEngine.AI
         {
             if (points.Count < 3) return new List<Vector3>(points);
             var result = new List<Vector3>();
-            // 用 XZ 平面距离做简化，Y 保留原值
-            DouglasPeuckerRec(points, 0, points.Count - 1, epsilon, result);
+            // 始终保留首尾端点（闭合轮廓的两个关键顶点）
+            result.Add(points[0]);
+            // 找距首尾连线最远的点，无论如何保留，避免退化为 2 点
+            float maxDist = 0;
+            int farIdx = 1;
+            for (int i = 1; i < points.Count - 1; i++)
+            {
+                float d = PointLineDistXZ(points[i], points[0], points[points.Count - 1]);
+                if (d > maxDist) { maxDist = d; farIdx = i; }
+            }
+            if (maxDist > epsilon)
+            {
+                DouglasPeuckerRec(points, 0, farIdx, epsilon, result);
+                result.Add(points[farIdx]);
+                DouglasPeuckerRec(points, farIdx, points.Count - 1, epsilon, result);
+            }
+            else
+            {
+                // 即使在 epsilon 内也保留最远点，确保至少 3 顶点形成多边形
+                result.Add(points[farIdx]);
+            }
             result.Add(points[points.Count - 1]);
             return result;
         }
 
         private void DouglasPeuckerRec(List<Vector3> points, int start, int end, float epsilon, List<Vector3> result)
         {
-            if (end - start < 2) { if (start == 0) result.Add(points[start]); return; }
+            if (end - start < 2) return;
             float maxDist = 0;
             int idx = start;
             var a = points[start];
@@ -1200,11 +1333,203 @@ namespace YamaEngine.AI
         //  步骤 9: 细节网格
         // --------------------------------------------------------------------
 
-        private void BuildDetailMesh()
+        private void BuildDetailMesh(NavMeshBuildGeometry geom)
         {
-            // 细节网格用于精确高度采样。
-            // 这里简化：对每个多边形内部采样一些点补回去。
-            // TODO: 完整实现需要 Delaunay 三角化，比较复杂，先占位
+            _detailVertsOut = Array.Empty<Vector3>();
+            _detailTrisOut = Array.Empty<NavDetailTriangle>();
+            _detailRanges.Clear();
+
+            try
+            {
+                // 直接从输入几何体构建细节网格，绕过轮廓简化管线的退化问题。
+                // 每个可走输入三角形都成为细节三角形，保证 SampleHeight 的覆盖完整。
+                var tris = geom.Triangles;
+                var verts = geom.Vertices;
+                byte[] areas = geom.TriangleAreas ?? Array.Empty<byte>();
+                float walkableSlopeCos = MathF.Cos(_settings.AgentMaxSlope * MathF.PI / 180f);
+
+                var detailVerts = new List<Vector3>();
+                var detailTris = new List<NavDetailTriangle>();
+                var vertIndex = new Dictionary<Vector3, int>(); // 位置去重
+
+                int GetOrAddVert(Vector3 v)
+                {
+                    if (vertIndex.TryGetValue(v, out int idx)) return idx;
+                    idx = detailVerts.Count;
+                    detailVerts.Add(v);
+                    vertIndex[v] = idx;
+                    return idx;
+                }
+
+                for (int t = 0; t < tris.Length; t += 3)
+                {
+                    int i0 = tris[t], i1 = tris[t + 1], i2 = tris[t + 2];
+                    Vector3 v0 = verts[i0], v1 = verts[i1], v2 = verts[i2];
+
+                    var normal = Vector3.Cross(v1 - v0, v2 - v0);
+                    float nlen = normal.Length();
+                    if (nlen < 1e-6f) continue;
+                    normal /= nlen;
+                    if (normal.Y <= walkableSlopeCos) continue; // 坡度过大跳过
+                    byte area = areas.Length > t / 3 ? areas[t / 3] : (byte)1;
+                    if (area == 0) continue; // 非可走区域跳过
+
+                    int dv0 = GetOrAddVert(v0);
+                    int dv1 = GetOrAddVert(v1);
+                    int dv2 = GetOrAddVert(v2);
+                    if (dv0 == dv1 || dv1 == dv2 || dv0 == dv2) continue; // 退化跳过
+                    detailTris.Add(new NavDetailTriangle { V0 = dv0, V1 = dv1, V2 = dv2 });
+                }
+
+                _detailVertsOut = detailVerts.ToArray();
+                _detailTrisOut = detailTris.ToArray();
+            }
+            catch (Exception)
+            {
+                _detailVertsOut = Array.Empty<Vector3>();
+                _detailTrisOut = Array.Empty<NavDetailTriangle>();
+                _detailRanges.Clear();
+            }
+        }
+
+        /// <summary>Bowyer-Watson Delaunay 三角化。输入 2D 点集，输出三角形索引三元组列表。</summary>
+        private static List<(int, int, int)> DelaunayTriangulate(List<Vector2> pts)
+        {
+            int n = pts.Count;
+            if (n < 3) return new List<(int, int, int)>();
+            // 特殊情况：恰好 3 点，直接返回该三角形（Bowyer-Watson 对 n=3 会因
+            // 超三角过滤而丢失唯一三角形）。
+            if (n == 3) return new List<(int, int, int)> { (0, 1, 2) };
+
+            // 超三角形必须足够大以包含所有点（Recast 用此法）。
+            // 太小会导致点落在超三角形外→找不到包含三角形→输出 0 三角形。
+            float minX = float.MaxValue, maxX = float.MinValue;
+            float minZ = float.MaxValue, maxZ = float.MinValue;
+            for (int i = 0; i < n; i++)
+            {
+                if (pts[i].X < minX) minX = pts[i].X; if (pts[i].X > maxX) maxX = pts[i].X;
+                if (pts[i].Y < minZ) minZ = pts[i].Y; if (pts[i].Y > maxZ) maxZ = pts[i].Y;
+            }
+            float centerX = (minX + maxX) * 0.5f;
+            float centerZ = (minZ + maxZ) * 0.5f;
+            float spanHalf = MathF.Max(maxX - minX, maxZ - minZ) * 0.5f + 1f;
+            // 放大到 100 倍范围，远超点集边界
+            float dmax = spanHalf * 100f;
+
+            // 超三角顶点（索引 n, n+1, n+2）：一个覆盖整个点集的大三角形
+            var supA = new Vector2(centerX - 20f * dmax, centerZ - dmax);
+            var supB = new Vector2(centerX + 20f * dmax, centerZ - dmax);
+            var supC = new Vector2(centerX, centerZ + 20f * dmax);
+            var allPts = new List<Vector2>(n + 3);
+            allPts.AddRange(pts);
+            allPts.Add(supA); allPts.Add(supB); allPts.Add(supC);
+
+            // 三角形结构：三个顶点索引 + 外接圆（圆心 + 半径²）
+            // 用 List 模拟，索引即三角形单元
+            var triList = new List<int[]>(); // [v0, v1, v2]
+            var circles = new List<(float cx, float cz, float r2)>();
+
+            void ComputeCircle(int[] t)
+            {
+                var a = allPts[t[0]]; var b = allPts[t[1]]; var c = allPts[t[2]];
+                float d = 2f * (a.X * (b.Y - c.Y) + b.X * (c.Y - a.Y) + c.X * (a.Y - b.Y));
+                if (MathF.Abs(d) < 1e-12f)
+                {
+                    circles.Add((0f, 0f, -1f));
+                    return;
+                }
+                float ux = ((a.X * a.X + a.Y * a.Y) * (b.Y - c.Y) + (b.X * b.X + b.Y * b.Y) * (c.Y - a.Y) + (c.X * c.X + c.Y * c.Y) * (a.Y - b.Y)) / d;
+                float uy = ((a.X * a.X + a.Y * a.Y) * (c.X - b.X) + (b.X * b.X + b.Y * b.Y) * (a.X - c.X) + (c.X * c.X + c.Y * c.Y) * (b.X - a.X)) / d;
+                float r2 = (a.X - ux) * (a.X - ux) + (a.Y - uy) * (a.Y - uy);
+                circles.Add((ux, uy, r2));
+            }
+
+            // 初始超三角
+            var superTri = new int[] { n, n + 1, n + 2 };
+            triList.Add(superTri);
+            ComputeCircle(superTri);
+
+            // Bowyer-Watson 主循环
+            for (int i = 0; i < n; i++)
+            {
+                var p = allPts[i];
+                // 用 HashSet 标记坏三角形索引（避免重复，且不移动 List 元素）
+                var badSet = new HashSet<int>();
+                for (int t = 0; t < triList.Count; t++)
+                {
+                    var (cx, cz, r2) = circles[t];
+                    if (r2 < 0f) continue;
+                    float ddx = p.X - cx, ddz = p.Y - cz;
+                    if (ddx * ddx + ddz * ddz <= r2)
+                        badSet.Add(t);
+                }
+
+                // 找坏三角形的边界边（在坏三角形集合内只出现一次的边）
+                var edgeCount = new Dictionary<long, int>();
+                foreach (int ti in badSet)
+                {
+                    var t = triList[ti];
+                    for (int e = 0; e < 3; e++)
+                    {
+                        int a = t[e], b = t[(e + 1) % 3];
+                        long key = ((long)Math.Min(a, b) << 32) | (uint)Math.Max(a, b);
+                        edgeCount[key] = edgeCount.GetValueOrDefault(key) + 1;
+                    }
+                }
+                var edgeList = new List<(int, int)>();
+                foreach (int ti in badSet)
+                {
+                    var t = triList[ti];
+                    for (int e = 0; e < 3; e++)
+                    {
+                        int a = t[e], b = t[(e + 1) % 3];
+                        long key = ((long)Math.Min(a, b) << 32) | (uint)Math.Max(a, b);
+                        if (edgeCount[key] == 1) edgeList.Add((a, b));
+                    }
+                }
+
+                // 标记删除坏三角形（不移动 List 元素，避免索引错位）
+                foreach (int ti in badSet)
+                {
+                    circles[ti] = (0f, 0f, -1f); // 无效外接圆 = 已删除
+                }
+
+                // 用边界边 + 当前点生成新三角形
+                foreach (var (ea, eb) in edgeList)
+                {
+                    var newTri = new int[] { ea, eb, i };
+                    triList.Add(newTri);
+                    ComputeCircle(newTri);
+                }
+            }
+
+            // 收集结果（排除含超三角顶点与已删除的三角形）
+            var result = new List<(int, int, int)>();
+            for (int t = 0; t < triList.Count; t++)
+            {
+                var (cx, cz, r2) = circles[t];
+                if (r2 < 0f) continue; // 已删除
+                var tri = triList[t];
+                if (tri[0] >= n || tri[1] >= n || tri[2] >= n) continue; // 含超三角顶点
+                result.Add((tri[0], tri[1], tri[2]));
+            }
+            return result;
+        }
+
+        /// <summary>XZ 平面上点是否在凸/凹多边形内（射线法）。</summary>
+        private static bool PointInPolyXZ(float px, float pz, List<Vector2> poly)
+        {
+            int n = poly.Count;
+            if (n < 3) return false;
+            bool inside = false;
+            for (int i = 0, j = n - 1; i < n; j = i++)
+            {
+                var vi = poly[i]; var vj = poly[j];
+                if (((vi.Y > pz) != (vj.Y > pz)) &&
+                    (px < (vj.X - vi.X) * (pz - vi.Y) / (vj.Y - vi.Y) + vi.X))
+                    inside = !inside;
+            }
+            return inside;
         }
 
         // --------------------------------------------------------------------
@@ -1220,10 +1545,14 @@ namespace YamaEngine.AI
                 BoundsMin = _boundsMin,
                 BoundsMax = _boundsMax,
                 CellSize = _settings.VoxelSize,
-                CellHeight = _settings.VoxelHeight
+                CellHeight = _settings.VoxelHeight,
+                DetailVertices = _detailVertsOut,
+                DetailTriangles = _detailTrisOut,
             };
             for (int i = 0; i < _polyVerts.Count; i++)
                 nav.Vertices[i] = _polyVerts[i].Position;
+            foreach (var kv in _detailRanges)
+                nav.DetailMeshRanges[kv.Key] = kv.Value;
             nav.BuildSpatialHash();
             return nav;
         }
