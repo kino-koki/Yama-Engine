@@ -72,3 +72,35 @@ S9 全部闭合。帧级断点是「声明文件路径 + 约定帧行 1」，如
 E3 的「断点 UI 订阅」与「远程检查器跨进程通道」继续留到下一轮；本轮
 不动 UI 文件，不改 `EditorEngineBridge.cs`，不把「未核验」写成「已做」。
 固定步长是调度层，不是物理求解器精度，详见 `docs/SCRIPTING_ABI_SPEC.md` 第 8 节。
+
+
+## 第二十六轮核验更新（E3 两项接线）
+
+上一节表格里的「**仍未核验**」是第二十五轮当时的真实状态，作为历史记录保留，
+不改写。本轮把其中两项接了起来：
+
+| E3 剩余项 | 之前（第二十五轮） | 现在（第二十六轮） |
+|---|---|---|
+| 断点 UI 是否订阅 `BreakpointHit` | 未核验：`CodeEditorViewModel` 的 `DebugSession` 只是裸赋值，`RefreshBreakpoints()` 写着「仅演示刷新接口」 | **已接线**：`CodeEditorView.cs` 的 `DebugSession` setter 订阅 `BreakpointHit` / `StateChanged`；命中时把命中行 / 命中文件 / 调用栈 / 局部变量 / 暂停状态推进可绑定属性并触发 `PropertyChanged`；`StartDebug` 改走 setter；换绑 / `StopDebug` / `Dispose` 都退订，`BreakpointHitCount` 可观测 |
+| 跨进程 DAP 传输 | 未核验：`YamaDapClient.cs` 只做帧构造与 `ParseStackTrace`，全仓无消费端、`NamedPipe` 0 处 | **部分接线**：新增 `YamaDebugTransport.cs`，含标准 `Content-Length` 帧编解码、可注入 `Stream` 的双工帧通道、`YamaDebugSessionAdapter`；`setBreakpoints` / `continue` / `stackTrace` / `evaluate` / `setExceptionBreakpoints` 帧真的作用到 `DebugSession` 并返回标准 response |
+
+**仍然不成立（不谎报）**：
+
+- **真实启动子进程 / NamedPipe 服务端监听 / TCP 端口仍未接线**。本轮接通的是
+  「标准帧边界 + 消息层↔会话层闭环 + 可注入 Stream 通道」；把
+  `NamedPipeClientStream` / `NetworkStream` 注入 `YamaDebugFrameChannel`
+  即可跨进程，但宿主侧没有创建管道、没有起进程、没有监听端口。契约里
+  `dapCrossProcessLaunched=false` 如实标注。
+- `setExceptionBreakpoints` 只登记过滤器并返回成功，**不谎报引擎已实现
+  异常断点**（`DebugSession` 没有对应 API）。未知 command / 非法帧 /
+  内部异常一律 `success=false` + 显式 `message`，并计入
+  `FailedRequests`，不吞、不制造假绿。
+- PDB 源码行映射仍未做（需要真 YAMA 编译器）；断点仍是帧级；
+  不是 VM。S9 仍未全部闭合。
+- `EditorEngineBridge.cs`（E8 远程检查器 IPC）本轮未改动，
+  E7/E8 的编辑器↔运行时跨进程通道仍未核验。
+
+验收：`DebugSessionUiTests` 8 项 + `DebugTransportTests` 10 项 +
+1 个程序集级 `[Fact]` `TestRound26BreakpointUiAndDapLoopAreWired`，
+全部走真实 `CodeEditorViewModel` / `DebugSession` / 字节流帧通道。
+详见 `docs/ROUND26_DELIVERY.md` 与 `docs/SCRIPTING_ABI_SPEC.md` 第 9 节。

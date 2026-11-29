@@ -44,7 +44,7 @@ G4 仍未闭合。
   MCP / 插件子命令 / 独立 CLI **三入口统一委派**到同一个 dispatcher。
 - **C. 双实现门禁**：Python 侧（unittest + `build_codeoss_minimal.py --check`）
   与 C# 侧（12 项新反射断言 + 1 个新 `[Fact]`（第二十轮再加 12 项 + 1 个 `[Fact]`））用同一套 SHA-256 口径，
-  任何一侧漂移都红灯。累计 **337 项**反射断言 + **19** 个 `[Fact]`（第二十五轮后）。
+  任何一侧漂移都红灯。累计 **355 项**反射断言 + **20** 个 `[Fact]`（第二十六轮后）。
 
 ## 2. 阶段与里程碑（每阶段都有可判定验收，不靠口头汇报）
 
@@ -264,3 +264,20 @@ M3 的 `verify_codeoss_minimal` 动作依赖 M1 的脚本，故 M3 单测放在 
 `[Fact]` 18→19、9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
 **硬边界**：调度层固定步长 ≠ 物理求解器精度；断点仍是帧级；E3 断点 UI
 订阅与跨进程 DAP 传输仍未核验。详见 `docs/ROUND25_DELIVERY.md`。
+
+
+## 13. M11（第二十六轮）——E3 断点 UI 订阅 + DAP 消息层闭环
+
+| 项 | 落地 | 验收 |
+|---|---|---|
+| `CodeEditorView.cs` | `DebugSession` setter 订阅 `BreakpointHit` / `StateChanged`；命中行 / 调用栈 / 局部变量 / 暂停状态进可绑定属性；`StartDebug` 走 setter；换绑 / Stop / Dispose 退订 | `DebugSessionUiTests` 8 项 |
+| `YamaDebugTransport.cs` | 标准 `Content-Length` 帧编解码 + 可注入 `Stream` 双工通道 + `YamaDebugSessionAdapter`（消费 `YamaDapClient` 的 request 帧并作用到 `DebugSession`） | `DebugTransportTests` 10 项 |
+| 契约 / 门禁 | `breakpointUiSubscribed=true`、`dapFraming=Content-Length`、`dapCrossProcessLaunched=false` | hook 40 / 离线校验 / 规格文档第 9 节 / 程序集级 `[Fact]` `TestRound26BreakpointUiAndDapLoopAreWired` |
+
+同步：hook 38→40、反射断言 337→355（UI 8 + DAP 10）、`[Fact]` 19→20、
+9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
+
+**硬边界**：真实子进程 / NamedPipe 服务端监听 / TCP 端口仍未接线；
+异常断点过滤器只登记、不谎报引擎已实现；断点仍是帧级、不是 PDB；
+不是 VM；E8 的 `EditorEngineBridge.cs` 本轮未改动。
+详见 `docs/ROUND26_DELIVERY.md`。

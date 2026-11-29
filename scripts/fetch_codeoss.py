@@ -53,6 +53,9 @@ def check():
     if not os.path.isfile(os.path.join(ROOT, "YamaEngine", "Scripting", "Abi",
                                        "FixedStepClock.cs")):
         errs.append("FixedStepClock.cs 缺失（固定步长唯一入口）")
+    if not os.path.isfile(os.path.join(ROOT, "YamaEngine", "Editor", "CodeOss",
+                                       "YamaDebugTransport.cs")):
+        errs.append("YamaDebugTransport.cs 缺失（DAP 帧 + 会话适配闭环）")
     else:
         lp = load(lp_path)
         pri = lp.get("primary", {})
@@ -74,6 +77,13 @@ def check():
             errs.append("language-profile 未声明固定步长物理已接线")
         if lp.get("scriptHost", {}).get("physicsSolverPrecisionClaimed") is not False:
             errs.append("language-profile 谎报物理求解器精度")
+        # 第二十六轮：E3 断点 UI 订阅 + DAP 闭环 + 不谎报真实跨进程已启动
+        if lp.get("scriptHost", {}).get("breakpointUiSubscribed") is not True:
+            errs.append("language-profile 未声明断点 UI 已订阅")
+        if lp.get("scriptHost", {}).get("dapFraming") != "Content-Length":
+            errs.append("language-profile DAP 帧格式应为 Content-Length")
+        if lp.get("scriptHost", {}).get("dapCrossProcessLaunched") is not False:
+            errs.append("language-profile 谎报真实跨进程已启动")
     if prod.get("licenseName") != "MIT":
         errs.append("product.json licenseName 不是 MIT")
     if "Visual Studio Code" in str(prod.get("nameShort", "")):

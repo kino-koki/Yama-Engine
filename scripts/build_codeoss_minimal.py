@@ -188,6 +188,17 @@ def check():
         errs.append("language-profile 谎报物理求解器精度")
     if sh.get("vmImplemented") is not False:
         errs.append("language-profile scriptHost 谎报 VM 已实现")
+    # 第二十六轮：E3 两项接线 + 不谎报真实跨进程已启动
+    if sh.get("breakpointUiSubscribed") is not True:
+        errs.append("language-profile 未声明断点 UI 已订阅")
+    if "CodeEditorView.cs" not in str(sh.get("breakpointUiEntry", "")):
+        errs.append("language-profile 断点 UI 入口未指向 CodeEditorView.cs")
+    if "YamaDebugTransport.cs" not in str(sh.get("dapSessionAdapter", "")):
+        errs.append("language-profile 未指向 DAP 会话适配器")
+    if sh.get("dapFraming") != "Content-Length":
+        errs.append("language-profile DAP 帧格式应为 Content-Length")
+    if sh.get("dapCrossProcessLaunched") is not False:
+        errs.append("language-profile 谎报真实跨进程已启动")
     try:
         ss = json.load(open(p("schemas/yama-script.schema.json"), "r", encoding="utf-8"))
         if ss.get("$defs", {}).get("TypedValue", {}).get("properties", {}) \

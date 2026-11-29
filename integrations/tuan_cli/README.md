@@ -102,3 +102,13 @@ hook 静态核查 36→38。
 
 **调度层固定步长 ≠ 物理求解器精度**；断点仍是帧级、不是 VM；
 E3 断点 UI 订阅与跨进程 DAP 传输仍未核验。详见 `docs/ROUND25_DELIVERY.md`。
+
+
+## E3 断点 UI 与 DAP 闭环（第二十六轮）
+
+契约 `script_host` 新增 `breakpoint_ui_subscribed=true`、
+`dap_session_adapter`、`dap_framing=Content-Length`、
+`dap_cross_process_launched=false`。hook 静态核查 38→40。
+
+**调度层固定步长 ≠ 物理求解器精度**；真实跨进程（起子进程 / 管道监听 /
+TCP 端口）仍未接线；断点仍是帧级、不是 VM。详见 `docs/ROUND26_DELIVERY.md`。

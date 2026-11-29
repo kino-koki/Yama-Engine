@@ -281,7 +281,11 @@ namespace YamaEngine.CodeEditing
         public void RefreshBreakpoints()
         {
             if (CurrentDocument == null) { BreakpointMarks = new List<int>(); return; }
-            // 由外部 DebugSession 提供断点数据; 此处仅演示刷新接口
+            // 第二十六轮口径更正：真正的断点事件订阅在
+            // CodeEditorView.cs 的 CodeEditorViewModel.DebugSession setter
+            // （BreakpointHit / StateChanged）。本类是框架无关的蓝图，
+            // SetBreakpointMarks 只负责把已解析好的行号喂给绑定层，
+            // 不再把「仅演示刷新接口」当成接线完成。
             OnPropertyChanged(nameof(BreakpointMarks));
         }
 

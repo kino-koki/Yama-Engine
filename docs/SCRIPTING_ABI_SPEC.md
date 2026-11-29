@@ -217,3 +217,95 @@ OnAfterUpdate / DebugTick` 只在 `CodeDebugger.cs` 自己里定义与互相调�
 短帧凑步、超大帧钳制、非法 delta 拒绝、Reset、60 帧无漂移、固定 delta
 恒定、暂停/断点冻结时钟、契约与文档口径。同步 hook 36→38、反射断言
 321→337、`[Fact]` 18→19，9 个 SHA-256 重定标。详见 `docs/ROUND25_DELIVERY.md`。
+
+
+## 9. 第二十六轮：E3 断点 UI 订阅 + DAP 消息层闭环
+
+第二十五轮把 E3 的两个剩余项明确留到下一层：**断点 UI 订阅**与
+**跨进程 DAP 通道**。本轮先扫全仓确认状态，再接线。
+
+### 9.1 扫描事实
+
+- `CodeEditorView.cs` 的 `CodeEditorViewModel` 有 `DebugSession` 字段、
+  `StartDebug` / `StopDebug` / `GetCallStack` / `GetLocalVariables`，
+  但 `DebugSession` 属性只是 `get => _debugSession; set { _debugSession = value; }`。
+  全仓 `BreakpointHit` 的订阅者只有 `YamaScriptHostTests`，**UI 一个都没有**。
+  `CodeEditorViewModel.cs` 的 `RefreshBreakpoints()` 注释直接写着
+  「由外部 DebugSession 提供断点数据; 此处仅演示刷新接口」。
+- `YamaDapClient.cs` 只有 89 行，做 `SetBreakpoints` / `Continue` /
+  `StackTrace` / `SetExceptionBreakpoints` / `Evaluate` 的 JSON 拼装与
+  `ParseStackTrace`，**没有任何消费端**；全仓 `NamedPipe` 0 处，
+  `debug-protocol.schema.json` 的 description 也写着「跨进程 DAP 传输与
+  断点 UI 订阅仍未核验」。
+
+又是同一类「文件在、接线不在」。
+
+### 9.2 断点 UI 订阅（E3 剩余项 1）
+
+改 `CodeEditorView.cs` 的 `CodeEditorViewModel`，不是再新建一个没人调用的
+绑定类：
+
+| 改动 | 语义 |
+|---|---|
+| `DebugSession` setter | 赋值即订阅 `BreakpointHit` / `StateChanged`；换绑或置 null 先退订，避免悬空订阅与重复计数 |
+| `StartDebug` | 改成 `DebugSession = session` 走 setter，再 `session.Attach()`，让 `StateChanged(Running)` 也能被 UI 收到 |
+| `StopDebug` / `Dispose` | 显式退订并清空调试快照 |
+| 新增可绑定属性 | `DebugUiState` / `IsDebugPaused` / `BreakpointHitCount` / `DebugHitFile` / `DebugHitLine` / `DebugCallStack` / `DebugLocals` / `DebugBreakpointLines`，命中时全部触发 `PropertyChanged` |
+| `Continue()` | `StateChanged(Running)` 清掉上一次命中快照，UI 不显示陈旧帧 |
+
+`DebugBreakpointLines` 与编辑器边栏 `BreakpointMarks` 分开，避免
+「会话断点」和「用户点出来的边栏标记」互相覆盖。
+`CodeEditorViewModelAdvanced.RefreshBreakpoints()` 的「仅演示刷新接口」
+口径一并更正为指向真实接线点。
+
+### 9.3 DAP 消息层闭环（E3 剩余项 2）
+
+新增 `Editor/CodeOss/YamaDebugTransport.cs`：
+
+1. `YamaDebugFrameCodec`：标准 DAP `Content-Length: N\r\n\r\n` + UTF-8
+   JSON 帧编解码；缺头 / 非整数长度 / 零长度 / 超长 / 截断帧显式抛
+   `InvalidDataException`，干净 EOF 返回 `null`。
+2. `YamaDebugFrameChannel`：可注入 `inbound` / `outbound` 两个 `Stream`
+   的双工帧通道，`FramesSent` / `FramesReceived` 可观测；对可 seek 的流
+   自行维护读偏移，因此同进程内用 `MemoryStream` 也能顺序往返多帧；
+   换成 `NamedPipeClientStream` / `NetworkStream` 即为真实跨进程字节流。
+3. `YamaDebugSessionAdapter`：**消费 `YamaDapClient` 生成的 request 帧**，
+   把命令作用到真实 `DebugSession` 并返回标准 DAP response：
+
+   | command | 作用 |
+   |---|---|
+   | `setBreakpoints` | 按 `source.path` 全量替换该 source 的断点（先清旧再加新），返回已验证断点列表 |
+   | `continue` | 调 `DebugSession.Continue()`，`LastContinueChangedState` 可观测 |
+   | `stackTrace` | 从 `GetCallStack()` 构造 `stackFrames`，可被 `YamaDapClient.ParseStackTrace` 直接解析 |
+   | `evaluate` | 调 `EvaluateExpression()`，返回 `result` / `type` |
+   | `setExceptionBreakpoints` | **只登记过滤器**，不谎报引擎已实现异常断点 |
+
+   未知 command / 非法帧 / 内部异常返回 `success=false` + 显式
+   `message`，并计入 `FailedRequests`，不吞、不制造假绿。
+
+### 9.4 硬边界（不谎报）
+
+- **真实启动子进程 / NamedPipe 服务端监听 / TCP 端口仍未接线**。本轮
+  接通的是「标准帧边界 + 消息层↔会话层闭环 + 可注入 Stream 通道」；
+  宿主侧没有创建管道、没有起进程、没有监听端口。契约
+  `dapCrossProcessLaunched=false` 如实标注。
+- `EditorEngineBridge.cs`（E8 远程检查器 IPC）本轮未改动，E7/E8 的
+  编辑器↔运行时跨进程通道仍未核验。
+- PDB 源码行映射仍未做（需要真 YAMA 编译器）；断点仍是帧级
+  （声明文件路径 + 约定帧行 1）；不是 VM、不执行字节码。
+- 固定步长仍是**调度层**、不是物理求解器精度；`PhysicsScene.Update`
+  仍是每帧一次传空 `transforms` 的 stub，Reality 物理内核未接入该帧循环。
+- 上游 workbench 未编译、L3 物理裁剪未做、Python 独立门禁未启用、
+  G4–G8 未闭合；未向 Tuan-CLI 写入任何文件。
+
+### 9.5 验收与数字
+
+`DebugSessionUiTests` 8 项（真实 `CodeEditorViewModel` + `DebugSession`，
+断言 `BreakpointHitCount` / `PropertyChanged` / 换绑退订 / Dispose 退订）
++ `DebugTransportTests` 10 项（帧边界、非法帧拒绝、多帧保序、适配器
+闭环、未知命令显式失败）+ 1 个程序集级 `[Fact]`。
+
+同步：hook 38→40、反射断言 337→355、`[Fact]` 19→20、
+9 个 SHA-256 重定标；命令 14、受校验配置 9 不变。
+第三次并行合入的测试工程 csproj 回退见第 7 节。
+详见 `docs/ROUND26_DELIVERY.md`。

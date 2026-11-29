@@ -86,3 +86,11 @@ physicsSolverPrecisionClaimed=false / FixedStep.Advance 真接线」静态检查
 （需要真 YAMA 编译器）；真机编译并按 `language-profile.json` 做 L3 物理
 裁剪；网页端启用独立 Python 门禁；零空间投影预条件、精确锥互补、
 真机 GPU 帧循环。
+
+
+> 后续（第二十六轮）：把本轮明确留到下一层的 E3 两项接起来 —— 断点 UI
+> 真的订阅 `BreakpointHit` / `StateChanged`，DAP 帧有了消费端
+> （`Content-Length` 帧编解码 + Stream 通道 + `YamaDebugSessionAdapter`）。
+> 反射断言 337→355、`[Fact]` 19→20、hook 38→40。
+> **真实启动子进程 / 命名管道监听 / TCP 端口仍未接线**，如实标注。
+> 详见 `docs/ROUND26_DELIVERY.md`。

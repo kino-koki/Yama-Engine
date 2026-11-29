@@ -133,3 +133,15 @@ process 与 physics 同帧，不是固定步长物理；仍不是 VM。
 每帧一次的 stub，Reality 物理内核未接入该帧循环。仓库里已有的
 `TimeManager.Instance`（全局单例 + 真实 Stopwatch）与 `RuntimeGameLoop`
 （绑渲染设备）不作为本入口。详见 `docs/ROUND25_DELIVERY.md`。
+
+
+## E3 断点 UI 与 DAP 闭环（第二十六轮）
+
+`CodeEditorViewModel` 的 `DebugSession` setter 现在订阅
+`BreakpointHit` / `StateChanged`，命中行 / 调用栈 / 局部变量 / 暂停状态
+进可绑定属性；`YamaDapClient` 生成的 request 帧由
+`YamaDebugSessionAdapter` 消费并作用到真实 `DebugSession`，走标准
+`Content-Length` 帧与可注入 `Stream` 通道。
+
+**真实子进程 / NamedPipe 服务端监听 / TCP 端口仍未接线**；断点仍是帧级、
+不是 PDB；不是 VM。详见 `docs/ROUND26_DELIVERY.md`。

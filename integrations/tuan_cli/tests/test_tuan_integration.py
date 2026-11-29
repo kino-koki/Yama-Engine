@@ -70,7 +70,7 @@ class TestHooks(unittest.TestCase):
         self.assertEqual(d["event"], "PostToolUse")
         self.assertIn(d["decision"], ("allow", "warn"))
         self.assertIn("checked", d)
-        self.assertEqual(d["checked"], 38)
+        self.assertEqual(d["checked"], 40)
         self.assertIn("SOTA", d["note"])
 
 

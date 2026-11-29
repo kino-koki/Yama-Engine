@@ -118,10 +118,15 @@
     "source_level_breakpoints": false,
     "physics_fixed_step": true,
     "vm_implemented": false,
-    "boundary": "帧循环与帧级断点钩子已接线；第二十五轮脚本物理改由确定性固定步长时钟驱动（调度层，非求解器精度），暂停时冻结时钟。不是 PDB 源码行映射、不是源码级调试、不是 VM。E3 的断点 UI 订阅与跨进程 DAP 传输仍未核验。",
+    "boundary": "帧循环与帧级断点钩子已接线；脚本物理由确定性固定步长时钟驱动（调度层，非求解器精度），暂停时冻结时钟。第二十六轮：断点 UI 已订阅 BreakpointHit / StateChanged；DAP Content-Length 帧 + Stream 通道 + 会话适配闭环已接线，真实子进程 / 命名管道监听 / TCP 端口仍未接线。不是 PDB 源码行映射、不是源码级调试、不是 VM。",
     "fixed_step_entry": "YamaEngine/Scripting/Abi/FixedStepClock.cs",
     "fixed_step_delta_seconds": 0.016666666666666666,
     "max_fixed_steps_per_tick": 8,
-    "physics_solver_precision_claimed": false
+    "physics_solver_precision_claimed": false,
+    "breakpoint_ui_subscribed": true,
+    "breakpoint_ui_entry": "YamaEngine/CodeEditing/CodeEditorView.cs",
+    "dap_session_adapter": "YamaEngine/Editor/CodeOss/YamaDebugTransport.cs",
+    "dap_framing": "Content-Length",
+    "dap_cross_process_launched": false
   }
 }

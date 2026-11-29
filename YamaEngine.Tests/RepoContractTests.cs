@@ -492,6 +492,58 @@ namespace YamaEngine.Tests
         }
 
         [Fact]
+        public void TestRound26BreakpointUiAndDapLoopAreWired()
+        {
+            // 程序集级：断点 UI 订阅 + DAP 帧闭环都在真实 CI 里跑一遍。
+            var vm = new YamaEngine.CodeEditing.CodeEditorViewModel();
+            var session = new YamaEngine.CodeEditing.DebugSession();
+            session.Attach();
+            vm.DebugSession = session;
+            session.SetBreakpoint("decl.yscript", 1);
+            Assert.True(session.OnBeforeFrame("decl.yscript", 1, new Round26Probe()));
+            Assert.Equal(1, vm.BreakpointHitCount);
+            Assert.True(vm.IsDebugPaused);
+            Assert.Equal(1, vm.DebugHitLine);
+            Assert.Single(vm.DebugCallStack);
+            session.Continue();
+            Assert.False(vm.IsDebugPaused);
+            Assert.Empty(vm.DebugCallStack);
+            vm.Dispose();
+
+            var a2b = new MemoryStream();
+            var b2a = new MemoryStream();
+            var client = new YamaEngine.Editor.CodeOss.YamaDebugFrameChannel(b2a, a2b);
+            var server = new YamaEngine.Editor.CodeOss.YamaDebugFrameChannel(a2b, b2a);
+            var dap = new YamaEngine.Editor.CodeOss.YamaDapClient();
+            var adapter = new YamaEngine.Editor.CodeOss.YamaDebugSessionAdapter(session);
+            client.Send(dap.SetBreakpoints("decl.yscript", new[] { 2, 4 }));
+            string wireReq = server.Receive()!;
+            server.Send(adapter.Handle(wireReq));
+            Assert.Contains("\"success\":true", client.Receive()!);
+            Assert.Equal(2, session.Breakpoints.Count);
+            Assert.Equal(0L, adapter.FailedRequests);
+
+            string view = File.ReadAllText(Path.Combine(Root, "YamaEngine", "CodeEditing",
+                "CodeEditorView.cs"));
+            Assert.Contains("BreakpointHit += OnDebugBreakpointHit", view);
+            Assert.Contains("StateChanged += OnDebugStateChanged", view);
+            Assert.Contains("DebugSession = session", view);
+            string transport = File.ReadAllText(Path.Combine(Root, "YamaEngine", "Editor",
+                "CodeOss", "YamaDebugTransport.cs"));
+            Assert.Contains("Content-Length", transport);
+            Assert.Contains("YamaDebugSessionAdapter", transport);
+            string lp = File.ReadAllText(Path.Combine(Root, "ide", "codeoss",
+                "language-profile.json"));
+            Assert.Contains("\"breakpointUiSubscribed\": true", lp);
+            Assert.Contains("\"dapCrossProcessLaunched\": false", lp);
+        }
+
+        private sealed class Round26Probe
+        {
+            public double Speed = 3.5;
+        }
+
+        [Fact]
         public void TestRound25FixedStepClockIsDeterministicAndFreezesOnPause()
         {
             // 程序集级：确定性累加器 + 真实帧循环里的暂停冻结。

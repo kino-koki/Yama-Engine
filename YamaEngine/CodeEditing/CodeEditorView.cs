@@ -1584,6 +1584,17 @@ namespace YamaEngine.CodeEditing
         private IntelliSenseProvider? _intelliSense;
         private DebugSession? _debugSession;
 
+        // 第二十六轮：断点 UI 订阅后的可绑定调试状态。
+        // 这些字段只由 BreakpointHit / StateChanged 事件回调写入，视图层
+        // 不再自己去轮询 DebugSession —— 「UI 有没有订阅」变得可观测。
+        private bool _isDebugPaused;
+        private DebugState _debugUiState = DebugState.Detached;
+        private int _breakpointHitCount;
+        private string _debugHitFile = string.Empty;
+        private int _debugHitLine;
+        private IReadOnlyList<StackFrame> _debugCallStack = Array.Empty<StackFrame>();
+        private IReadOnlyList<VariableInfo> _debugLocals = Array.Empty<VariableInfo>();
+
         // ── 属性 ──────────────────────────────────────────────────────────────────
 
         /// <summary>编辑器控件。</summary>
@@ -1667,12 +1678,52 @@ namespace YamaEngine.CodeEditing
             set { _intelliSense = value; }
         }
 
-        /// <summary>调试会话。</summary>
+        /// <summary>
+        /// 调试会话。第二十六轮：赋值即订阅 BreakpointHit / StateChanged，
+        /// 换绑或置 null 自动退订，避免悬空订阅和重复计数。
+        /// </summary>
         public DebugSession? DebugSession
         {
             get => _debugSession;
-            set { _debugSession = value; }
+            set
+            {
+                if (ReferenceEquals(_debugSession, value)) return;
+                UnsubscribeDebugSession(_debugSession);
+                _debugSession = value;
+                SubscribeDebugSession(value);
+                ResetDebugUiState();
+                OnPropertyChanged(nameof(DebugSession));
+            }
         }
+
+        /// <summary>调试会话当前状态（供 UI 绑定显示）。</summary>
+        public DebugState DebugUiState => _debugUiState;
+
+        /// <summary>是否因断点 / 手动暂停处于 Paused。</summary>
+        public bool IsDebugPaused
+        {
+            get => _isDebugPaused;
+            private set
+            {
+                if (_isDebugPaused != value) { _isDebugPaused = value; OnPropertyChanged(); }
+            }
+        }
+
+        /// <summary>BreakpointHit 累计触发次数：UI 确实订阅了事件的可观测证据。</summary>
+        public int BreakpointHitCount => _breakpointHitCount;
+        public string DebugHitFile => _debugHitFile;
+        public int DebugHitLine => _debugHitLine;
+        public IReadOnlyList<StackFrame> DebugCallStack => _debugCallStack;
+        public IReadOnlyList<VariableInfo> DebugLocals => _debugLocals;
+
+        /// <summary>
+        /// 调试会话登记的断点行。与编辑器边栏的 BreakpointMarks 分开，
+        /// 避免「会话断点」和「用户点出来的边栏标记」互相覆盖。
+        /// </summary>
+        public IReadOnlyList<int> DebugBreakpointLines
+            => _debugSession == null
+                ? Array.Empty<int>()
+                : _debugSession.Breakpoints.Select(bp => bp.Line).ToArray();
 
         /// <summary>搜索选项 (转发到 Editor)。</summary>
         public SearchOptions SearchOptions => _editor.SearchOptions;
@@ -1966,8 +2017,9 @@ namespace YamaEngine.CodeEditing
         /// <summary>开始调试。</summary>
         public void StartDebug(ScriptRuntimeManager runtime)
         {
-            _debugSession = new DebugSession();
-            _debugSession.Attach();
+            var session = new DebugSession();
+            DebugSession = session;   // 走 setter：订阅 BreakpointHit / StateChanged
+            session.Attach();         // 订阅之后再 Attach，StateChanged(Running) 能被 UI 收到
             SyncBreakpointMarks();
             StatusText = "调试已启动";
         }
@@ -1975,8 +2027,10 @@ namespace YamaEngine.CodeEditing
         /// <summary>停止调试。</summary>
         public void StopDebug()
         {
-            _debugSession?.Stop();
-            _debugSession = null;
+            var session = _debugSession;
+            DebugSession = null;      // 先退订，避免悬空订阅
+            session?.Stop();
+            ResetDebugUiState();
             StatusText = "调试已停止";
         }
 
@@ -1987,6 +2041,84 @@ namespace YamaEngine.CodeEditing
         /// <summary>获取局部变量。</summary>
         public IReadOnlyList<VariableInfo> GetLocalVariables()
             => _debugSession?.GetLocalVariables() ?? new List<VariableInfo>();
+
+        // ── 第二十六轮：断点 UI 事件订阅 ─────────────────────────────────────────
+
+        private void SubscribeDebugSession(DebugSession? session)
+        {
+            if (session == null) return;
+            session.BreakpointHit += OnDebugBreakpointHit;
+            session.StateChanged += OnDebugStateChanged;
+        }
+
+        private void UnsubscribeDebugSession(DebugSession? session)
+        {
+            if (session == null) return;
+            session.BreakpointHit -= OnDebugBreakpointHit;
+            session.StateChanged -= OnDebugStateChanged;
+        }
+
+        private void OnDebugBreakpointHit(object? sender, EventArgs e)
+        {
+            var session = _debugSession;
+            if (session == null) return;
+            _breakpointHitCount++;
+            _debugCallStack = session.GetCallStack();
+            _debugLocals = session.GetLocalVariables();
+            _debugHitLine = session.CurrentLine;
+            _debugHitFile = _debugCallStack.Count > 0
+                ? _debugCallStack[_debugCallStack.Count - 1].File : string.Empty;
+            IsDebugPaused = session.State == DebugState.Paused;
+            OnPropertyChanged(nameof(BreakpointHitCount));
+            OnPropertyChanged(nameof(DebugHitFile));
+            OnPropertyChanged(nameof(DebugHitLine));
+            OnPropertyChanged(nameof(DebugCallStack));
+            OnPropertyChanged(nameof(DebugLocals));
+            OnPropertyChanged(nameof(DebugBreakpointLines));
+            StatusText = $"断点命中: {_debugHitFile}:{_debugHitLine}";
+        }
+
+        private void OnDebugStateChanged(object? sender, DebugState state)
+        {
+            _debugUiState = state;
+            IsDebugPaused = state == DebugState.Paused;
+            OnPropertyChanged(nameof(DebugUiState));
+            if (state == DebugState.Detached || state == DebugState.Stopped)
+            {
+                ResetDebugUiState();
+                return;
+            }
+            if (state == DebugState.Running)
+            {
+                // Continue() 之后清掉上一次命中快照，避免 UI 显示陈旧帧。
+                _debugHitFile = string.Empty;
+                _debugHitLine = 0;
+                _debugCallStack = Array.Empty<StackFrame>();
+                _debugLocals = Array.Empty<VariableInfo>();
+                OnPropertyChanged(nameof(DebugHitFile));
+                OnPropertyChanged(nameof(DebugHitLine));
+                OnPropertyChanged(nameof(DebugCallStack));
+                OnPropertyChanged(nameof(DebugLocals));
+            }
+        }
+
+        private void ResetDebugUiState()
+        {
+            _debugUiState = DebugState.Detached;
+            _breakpointHitCount = 0;   // 换绑 / 停止调试时计数归零，语义可观测
+            OnPropertyChanged(nameof(BreakpointHitCount));
+            _debugHitFile = string.Empty;
+            _debugHitLine = 0;
+            _debugCallStack = Array.Empty<StackFrame>();
+            _debugLocals = Array.Empty<VariableInfo>();
+            IsDebugPaused = false;
+            OnPropertyChanged(nameof(DebugUiState));
+            OnPropertyChanged(nameof(DebugHitFile));
+            OnPropertyChanged(nameof(DebugHitLine));
+            OnPropertyChanged(nameof(DebugCallStack));
+            OnPropertyChanged(nameof(DebugLocals));
+            OnPropertyChanged(nameof(DebugBreakpointLines));
+        }
 
         // ── 内部同步 ──────────────────────────────────────────────────────────────
 
@@ -2025,6 +2157,7 @@ namespace YamaEngine.CodeEditing
         {
             _editor.TextChanged -= OnEditorTextChanged;
             _editor.BreakpointToggled -= OnBreakpointToggled;
+            UnsubscribeDebugSession(_debugSession);   // 第二十六轮：退订，不留悬空订阅
             _intelliSense?.Dispose();
         }
     }

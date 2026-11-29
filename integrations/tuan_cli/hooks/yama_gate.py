@@ -69,6 +69,9 @@ def checks():
     # 第二十五轮：确定性固定步长时钟 + 唯一入口契约
     has("YamaEngine/Scripting/Abi/FixedStepClock.cs", "Advance")
     has("ide/codeoss/language-profile.json", "fixedStepEntry")
+    # 第二十六轮：E3 断点 UI 订阅 + DAP 消息层闭环
+    has("YamaEngine/CodeEditing/CodeEditorView.cs", "BreakpointHit")
+    has("YamaEngine/Editor/CodeOss/YamaDebugTransport.cs", "YamaDebugSessionAdapter")
     return out
 
 
