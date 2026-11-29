@@ -30,6 +30,35 @@ namespace YamaEngine.Physics.Real
         public int ColliderCount => _colliders.Count;
         public int ConstraintCount => _constraints.Count;
 
+        /// <summary>所有刚体（只读访问，供跨域系统遍历，如爆炸冲击联动）。</summary>
+        public System.Collections.Generic.IReadOnlyList<Rigidbody> Bodies => _rigidbodies;
+
+        /// <summary>
+        /// 模拟一次爆炸冲击。对所有在 radius 内的 dynamic 刚体施加径向冲量，
+        /// 强度随距离线性衰减（force * (1 - dist/radius)），方向从爆炸中心指向刚体。
+        /// 睡眠刚体自动唤醒（ApplyImpulse 内部处理）。
+        /// 返回受影响的刚体数。
+        /// </summary>
+        public int ApplyExplosion(Vector3 center, float radius, float force)
+        {
+            if (radius <= 0f) return 0;
+            int affected = 0;
+            foreach (var body in _rigidbodies)
+            {
+                if (body.IsStatic || body.IsKinematic) continue;
+                Vector3 offset = body.Position - center;
+                float dist = offset.Length();
+                if (dist > radius) continue;
+                if (dist < 0.001f) offset = new Vector3(0f, 1f, 0f); // 防零向量
+                else offset = Vector3.Normalize(offset);
+                float falloff = 1f - dist / radius;
+                float impulseMag = force * falloff;
+                body.ApplyImpulse(offset * impulseMag * body.Mass);
+                affected++;
+            }
+            return affected;
+        }
+
         /// <summary>上一步实际使用的子步数（诊断用）。</summary>
         public int LastSubsteps => _lastSubsteps;
 

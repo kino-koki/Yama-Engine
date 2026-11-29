@@ -61,6 +61,14 @@ try
     NpcPerceptionRenderLodTests.TestPerceptionDrivenLodDropsCalmToBillboardFarAway();
     NpcPerceptionRenderLodTests.TestNpcFearFeedsCrowdArousalBridge();
     Console.WriteLine("  == NPC 感知驱动渲染 LOD 跨域 (3/3 passed) ==");
+    // ── 跨域联动：物理爆炸 → NPC 恐惧 → 人群代理位移 → LOD ──
+    PhysicsEmotionCrowdBridgeTests.TestExplosionPushesDynamicBodies();
+    PhysicsEmotionCrowdBridgeTests.TestExplosionIgnoresStaticAndOutOfRadius();
+    PhysicsEmotionCrowdBridgeTests.TestExplosionTriggersNpcFear();
+    PhysicsEmotionCrowdBridgeTests.TestExplosionOutOfRangeDoesNotAffectNpc();
+    PhysicsEmotionCrowdBridgeTests.TestExplosionPushesCrowdAgentAndRaisesArousal();
+    PhysicsEmotionCrowdBridgeTests.TestExplosionEndToEndArousalKeepsAgentInHighDetailLod();
+    Console.WriteLine("  == 跨域联动 物理爆炸→NPC情绪→人群位移 (6/6 passed) ==");
     ProjectSystemTests.TestProjectSystemCreatesBasic3DProject(tempRoot);
     ProjectSystemTests.TestAssetImportCreatesStableMeta(tempRoot);
     SceneTests.TestSceneSerializerSaveLoadRoundtrip(tempRoot);
