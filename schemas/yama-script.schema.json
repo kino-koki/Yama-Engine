@@ -1,12 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://yama-engine.dev/schemas/yama-script.schema.json",
-  "title": "YAMA 脚本绑定声明 (*.yama, Content/Scripts/)",
-  "description": "声明式脚本绑定：只描述类型名/属性/信号连接点/生命周期钩子，由已实现的 L2 绑定 ABI 还原。不是 VM，不是 DSL 解释器；不得暴露引擎内部类型。",
+  "title": "YAMA 脚本绑定声明 (*.yscript, Content/Scripts/)",
+  "description": "声明式脚本绑定：描述类型名 / 目标场景节点 / 属性 / 信号连接点 / 生命周期钩子，由 YamaScriptBindingLoader 还原成已实现的 L2 绑定 ABI。脚本声明专用扩展名 .yscript，与场景文件 .yama 分离，语义单一。不是 VM，不是 DSL 解释器；不得暴露引擎内部类型。",
   "type": "object",
   "required": [
     "schema",
     "typeName",
+    "target",
     "properties"
   ],
   "additionalProperties": false,
@@ -19,6 +20,26 @@
       "type": "string",
       "minLength": 1,
       "description": "须已注册在 YamaEngine.Scripting.Abi.ScriptRegistry，未注册即 fail-closed"
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "objectName"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "objectName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "startupScene 里真实存在的场景对象 Name；由项目门禁与运行时加载器双重校验"
+        },
+        "objectId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "可选，填了则必须与同一场景对象的 Id 一致"
+        }
+      },
+      "description": "声明要绑定到哪个场景节点；缺失即 fail-closed，避免「不知挂到谁」的半吊子接线"
     },
     "properties": {
       "type": "object",

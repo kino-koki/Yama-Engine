@@ -44,7 +44,7 @@ G4 仍未闭合。
   MCP / 插件子命令 / 独立 CLI **三入口统一委派**到同一个 dispatcher。
 - **C. 双实现门禁**：Python 侧（unittest + `build_codeoss_minimal.py --check`）
   与 C# 侧（12 项新反射断言 + 1 个新 `[Fact]`（第二十轮再加 12 项 + 1 个 `[Fact]`））用同一套 SHA-256 口径，
-  任何一侧漂移都红灯。累计 **295 项**反射断言 + **16** 个 `[Fact]`（第二十二轮后）。
+  任何一侧漂移都红灯。累计 **309 项**反射断言 + **17** 个 `[Fact]`（第二十三轮后）。
 
 ## 2. 阶段与里程碑（每阶段都有可判定验收，不靠口头汇报）
 
@@ -206,3 +206,23 @@ M3 的 `verify_codeoss_minimal` 动作依赖 M1 的脚本，故 M3 单测放在 
 
 同步：命令 12→14、摘要 7→9 文件、hook 30→32、反射断言 282→295、
 `[Fact]` 15→16。详见 `docs/ROUND22_DELIVERY.md`。
+
+
+## 10. M8（第二十三轮）——声明真正被运行时消费 + 扩展名分离
+
+扫描 main `2fa27165805c` 发现：第二十二轮补的声明格式与解析器只被测试、
+命令面、文档/契约/门禁引用，**运行时没有任何一处消费**；且 schema 没有
+`target`，加载了也不知道绑定到谁；声明与场景共用 `.yama` 扩展名。
+
+| 项 | 落地 | 验收 |
+|---|---|---|
+| 扩展名分离 | `*.yama`（场景）/ `*.yscript`（声明），3 个旧声明显式删除 | `TestR23NoLegacyYamaDeclarationsRemain` |
+| `target` 必填 | `{objectName, objectId?}`，门禁校验指向 startupScene 真实对象；C# 解析器严格校验顶层/TypedValue 多余字段 | `TestR23AllTemplateDeclarationsTargetRealSceneObjects`、`TestR23DeclarationParserIsStrictOnTarget` |
+| 运行时加载器 | `YamaScriptBindingLoader.LoadProject` → `ScriptBinding` 结果集，失败显式进 `Errors`，fail-closed | `TestR23LoaderLoadsRealProjectDeclarations` 等 6 项 |
+| 项目系统入口 | `ProjectSystem.LoadScriptBindings` 用契约里的 `scriptBinding` 目录 | 程序集级 `[Fact]` `TestRound23RuntimeLoaderConsumesProjectDeclarations` |
+
+同步：hook 32→34、反射断言 295→309（`YamaScriptBindingLoaderTests` 14 项）、
+`[Fact]` 16→17、9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
+诚实边界：不启动 VM、不执行字节码、不自动接入帧循环；
+`RegisteredLifecycleCount` 只统计真实现 `IScriptLifecycle` 的实例。
+详见 `docs/ROUND23_DELIVERY.md`。

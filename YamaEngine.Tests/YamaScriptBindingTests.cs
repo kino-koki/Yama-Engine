@@ -54,7 +54,7 @@ namespace YamaEngine.Tests
             "schemas/yama-script.schema.json", "scripts/check_yama_project.py" };
 
         private static readonly string Example =
-            "Templates/Basic2D/Content/Scripts/PlayerController.yama";
+            "Templates/Basic2D/Content/Scripts/PlayerController.yscript";
 
         /// <summary>C# 的 string.Replace 没有 Python 的 count 参数；只替换首次出现。</summary>
         private static string ReplaceFirst(string source, string old, string replacement)
@@ -81,7 +81,18 @@ namespace YamaEngine.Tests
                     StringComparison.Ordinal), "$id");
             Require(s.GetProperty("additionalProperties").GetBoolean() == false,
                     "顶层应禁止额外字段");
-            Require(s.GetProperty("required").GetArrayLength() == 3, "必填 3 项");
+            Require(s.GetProperty("required").GetArrayLength() == 4, "必填 4 项（含 target）");
+            bool hasTarget = false;
+            foreach (var req in s.GetProperty("required").EnumerateArray())
+                if (string.Equals(req.GetString(), "target", StringComparison.Ordinal)) hasTarget = true;
+            Require(hasTarget, "required 应含 target");
+            var tgt = s.GetProperty("properties").GetProperty("target");
+            Require(tgt.GetProperty("additionalProperties").GetBoolean() == false,
+                    "target 应禁止额外字段");
+            bool hasName = false;
+            foreach (var req in tgt.GetProperty("required").EnumerateArray())
+                if (string.Equals(req.GetString(), "objectName", StringComparison.Ordinal)) hasName = true;
+            Require(hasName, "target.required 应含 objectName");
             var kind = s.GetProperty("$defs").GetProperty("TypedValue")
                         .GetProperty("properties").GetProperty("kind").GetProperty("enum");
             var got = new HashSet<string>();
@@ -120,17 +131,21 @@ namespace YamaEngine.Tests
             Require(d.Properties.Count == 5, "示例应有 5 个属性");
             Require(d.DeclaredSignals.Count == 2 && d.HasDeclaredSignal("tick"), "信号声明");
             Require(d.LifecycleHooks.Count == 2, "生命周期钩子");
+            Require(d.TargetObjectName == "Player", "target.objectName 应为 Player");
+            Require(d.TargetObjectId == "11111111-1111-1111-1111-111111111111",
+                    "target.objectId 应与场景对象一致");
         }
 
         public static void TestR22AllTemplateDeclarationsParse()
         {
             foreach (var rel in new[] { Example,
-                "Templates/Basic3D/Content/Scripts/CameraRig.yama",
-                "Templates/NpcRealityDemo/Content/Scripts/NpcBrain.yama" })
+                "Templates/Basic3D/Content/Scripts/CameraRig.yscript",
+                "Templates/NpcRealityDemo/Content/Scripts/NpcBrain.yscript" })
             {
                 Require(YamaScriptDeclaration.TryParse(Rd(rel), out var d, out var err) && d != null,
                         rel + " 应通过: " + err);
                 Require(d.TypeName.Length > 0, rel + " typeName");
+                Require(d.TargetObjectName.Length > 0, rel + " target.objectName");
             }
         }
 
@@ -145,7 +160,7 @@ namespace YamaEngine.Tests
                 string dir = Path.Combine(R, "Templates", t, "Content", "Scripts");
                 Require(Directory.Exists(dir), t + " 目录存在");
                 bool any = false;
-                foreach (var f in Directory.GetFiles(dir, "*.yama")) any = true;
+                foreach (var f in Directory.GetFiles(dir, "*.yscript")) any = true;
                 Require(any, t + " 至少一个 .yama 声明");
             }
         }

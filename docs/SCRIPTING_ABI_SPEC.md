@@ -35,7 +35,8 @@ SignalBus 抛错隔离、LifecycleDispatcher 抛错隔离、Registry+Binding 还
 本轮的做法（**不动 `SceneSerializer` 的强类型组件路径，零回归**）：
 
 - 独立 `schemas/yama-script.schema.json` 定义声明格式；
-- 独立声明文件 `Templates/*/Content/Scripts/*.yama`，不塞进场景 `Components`；
+- 独立声明文件 `Templates/*/Content/Scripts/*.yscript`（第二十三轮由 `.yama`
+  分离而来，与场景 `Main.yama` 不再是同一扩展名），不塞进场景 `Components`；
 - `YamaEngine/Scripting/Abi/YamaScriptDeclaration.cs` 把声明**真实还原**成
   `ScriptBinding`：类型名未注册即 fail-closed、节点走 `NodeHandleTable`、
   属性逐项灌入 `PropertyBag`、生命周期只对真正实现 `IScriptLifecycle`
@@ -88,3 +89,32 @@ Roslyn 每次变更都要增量编译 + ALC 卸载，冷启动比解释器慢，
 
 本轮新增的 `YamaScriptBindingTests.cs` 12 项 + 1 个程序集级 `[Fact]`，
 验的是「声明 → ABI 还原」这条**已经真实存在的链路**，不是给未实现的 VM 开票。
+
+
+## 6. 第二十三轮：声明真正被运行时消费
+
+第二十二轮做完后再扫一次全仓，发现一个更实在的缺口：**没有任何运行时代码
+引用 `YamaScriptDeclaration` / `CreateBinding` / `TryParse`**。引用它的只有
+测试、编辑器命令面、文档与门禁脚本；`ProjectSystem.cs` 里的 `Content/Scripts`
+只是文件夹常量，`SceneManager` 用的是 Roslyn 那一套 `ScriptRegistry`。
+也就是说声明文件躺在磁盘上，引擎启动/场景加载时不会去读、不会还原成
+`ScriptBinding`、不会挂到任何节点——接线只接了一半。
+
+而且 `yama-script.schema.json` 的 required 只有 `schema/typeName/properties`，
+**没有 target**：即便有加载器，也不知道该绑定到哪个场景对象。这是格式层
+的硬伤，不是实现细节。
+
+本轮补齐（仍不动 `SceneSerializer` / `SceneManager` 的强类型路径）：
+
+| 产物 | 作用 |
+|---|---|
+| `*.yscript` 专用扩展名 | 与场景 `.yama` 分离，每个扩展名单一语义；3 个旧 `.yama` 声明显式删除 |
+| schema `target` 必填 | `{ objectName, objectId? }`，由 `check_yama_project.py` 校验指向 `startupScene` 里**真实存在**的对象；C# 解析器同步严格校验顶层与 TypedValue 多余字段 |
+| `YamaScriptBindingLoader.cs` | 枚举声明 → `TryParse` → 校验类型已注册 → 解析目标节点 → `CreateBinding` → 可选 `Instantiate`；所有失败显式进 `Errors`，fail-closed |
+| `ProjectSystem.LoadScriptBindings` | 用项目契约 `scriptBinding` 目录的**显式加载入口**，把「项目契约 → 运行时」串起来 |
+
+**诚实边界**：加载器不启动 VM、不是 DSL 解释器、不执行字节码、不自动接入
+`EngineSystems` 帧循环；`RegisteredLifecycleCount` 只统计真正实现
+`IScriptLifecycle` 的实例，工厂返回普通 `object` 时不注册、不伪造；
+`Errors` 全部暴露给宿主决定（建议 fail-closed）。S7 仍未闭合：现在能
+「还原出绑定」，但「挂进帧循环并按 `_process` 驱动」是下一步。

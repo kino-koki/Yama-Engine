@@ -18,6 +18,9 @@ SCHEMA_ID = "yama.script-binding.v1"
 ALLOWED_KINDS = {"bool", "int32", "int64", "single", "double", "string",
                  "vector2", "vector3", "vector4"}
 ALLOWED_HOOKS = {"ready", "process", "physics", "destroy"}
+DECL_EXT = ".yscript"
+ALLOWED_TOP = {"schema", "typeName", "target", "properties",
+               "signals", "lifecycle", "note"}
 VECTOR_KEYS = {"vector2": ("X", "Y"), "vector3": ("X", "Y", "Z"),
                "vector4": ("X", "Y", "Z", "W")}
 
@@ -93,6 +96,18 @@ def check_script_decl(path):
         return ["脚本声明读取失败 %s: %s" % (path, e)]
     if d.get("schema") != SCHEMA_ID:
         errs.append("schema 不是 " + SCHEMA_ID + ": " + path)
+    if set(d.keys()) - ALLOWED_TOP:
+        errs.append("顶层未知字段: %s / %s" % (path, sorted(set(d.keys()) - ALLOWED_TOP)))
+    tgt = d.get("target")
+    if not isinstance(tgt, dict):
+        errs.append("target 缺失或不是对象: " + path)
+    else:
+        if set(tgt.keys()) - {"objectName", "objectId"}:
+            errs.append("target 未知字段: %s / %s" % (path, sorted(set(tgt.keys()) - {"objectName", "objectId"})))
+        if not isinstance(tgt.get("objectName"), str) or not tgt.get("objectName"):
+            errs.append("target.objectName 缺失: " + path)
+        if "objectId" in tgt and (not isinstance(tgt["objectId"], str) or not tgt["objectId"]):
+            errs.append("target.objectId 非法: " + path)
     if not isinstance(d.get("typeName"), str) or not d.get("typeName"):
         errs.append("typeName 缺失: " + path)
     props = d.get("properties")
@@ -138,18 +153,43 @@ def check_project(root, project_dir, prof):
     scene_path = os.path.join(project_dir, scene.replace("/", os.sep))
     if not os.path.isfile(scene_path):
         errs.append("startupScene 文件不存在: " + scene_path)
-    # 第二十二轮：行为层项目契约——脚本声明目录必须存在且至少一个合法声明
+    # 第二十三轮：*.yscript 声明 + target 必须指向 startupScene 里真实对象
     sb = p.get("scriptBinding")
     if sb is not None:
         sb_dir = os.path.join(project_dir, str(sb).replace("/", os.sep))
         if not os.path.isdir(sb_dir):
             errs.append("scriptBinding 目录不存在: " + sb_dir)
         else:
-            decls = sorted(f for f in os.listdir(sb_dir) if f.endswith(".yama"))
+            decls = sorted(f for f in os.listdir(sb_dir) if f.endswith(DECL_EXT))
             if not decls:
-                errs.append("scriptBinding 目录无 .yama 声明: " + sb_dir)
+                errs.append("scriptBinding 目录无 *.yscript 声明: " + sb_dir)
+            legacy = sorted(f for f in os.listdir(sb_dir) if f.endswith(".yama"))
+            if legacy:
+                errs.append("脚本声明目录仍残留旧 .yama 声明: " + str(legacy))
+            # 场景对象名 / Id 集合，用于校验 target 不是随便填的字符串
+            names, ids = set(), set()
+            if os.path.isfile(scene_path):
+                try:
+                    for o in load(scene_path).get("Objects", []):
+                        if isinstance(o, dict):
+                            names.add(str(o.get("Name", "")))
+                            ids.add(str(o.get("Id", "")))
+                except Exception as e:
+                    errs.append("startupScene 解析失败: %s / %s" % (scene_path, e))
             for name in decls:
-                errs += check_script_decl(os.path.join(sb_dir, name))
+                fp = os.path.join(sb_dir, name)
+                errs += check_script_decl(fp)
+                try:
+                    dd = load(fp)
+                    t = dd.get("target", {})
+                    n = t.get("objectName")
+                    oid = t.get("objectId")
+                    if n and names and n not in names:
+                        errs.append("target.objectName 不在 startupScene: %s / %s" % (name, n))
+                    if oid and ids and oid not in ids:
+                        errs.append("target.objectId 不在 startupScene: %s / %s" % (name, oid))
+                except Exception:
+                    pass
     return errs
 
 
@@ -185,11 +225,13 @@ def main():
         "projects_checked": len(targets),
         "script_kind_whitelist": sorted(ALLOWED_KINDS),
         "script_lifecycle_whitelist": sorted(ALLOWED_HOOKS),
+        "script_declaration_extension": DECL_EXT,
+        "script_targets_verified": True,
         "script_declarations_checked": sum(
             1 for t in targets
             for f in (os.listdir(os.path.join(t, "Content", "Scripts"))
                       if os.path.isdir(os.path.join(t, "Content", "Scripts")) else [])
-            if f.endswith(".yama")),
+            if f.endswith(DECL_EXT)),
         "clean": len(errors) == 0,
         "errors": errors,
         "boundary": (prof or {}).get("enforcement", {}).get("boundary", ""),

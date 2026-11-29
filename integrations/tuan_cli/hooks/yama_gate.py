@@ -60,6 +60,9 @@ def checks():
     # 第二十二轮：YAMA 行为层声明 + L2 ABI 真接线 + 规格文档口径更正
     has("schemas/yama-script.schema.json", "yama.script-binding.v1")
     has("YamaEngine/Scripting/Abi/YamaScriptDeclaration.cs", "CreateBinding")
+    # 第二十三轮：运行时加载器 + .yscript 扩展名分离
+    has("YamaEngine/Scripting/Abi/YamaScriptBindingLoader.cs", "LoadProject")
+    has("Templates/Basic2D/Content/Scripts/PlayerController.yscript", "objectName")
     return out
 
 

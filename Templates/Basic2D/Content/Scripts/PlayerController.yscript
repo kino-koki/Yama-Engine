@@ -1,6 +1,10 @@
 {
   "schema": "yama.script-binding.v1",
   "typeName": "PlayerController",
+  "target": {
+    "objectName": "Player",
+    "objectId": "11111111-1111-1111-1111-111111111111"
+  },
   "properties": {
     "speed": {
       "kind": "double",
@@ -35,5 +39,5 @@
     "ready",
     "process"
   ],
-  "note": "声明式绑定示例：由 YamaScriptDeclaration 还原为 ScriptBinding + PropertyBag；非 VM。"
+  "note": "声明式绑定示例：由 YamaScriptBindingLoader 还原为 ScriptBinding + PropertyBag；目标节点 Player 必须在 Main.yama 里真实存在。非 VM，不谎报已挂载。"
 }

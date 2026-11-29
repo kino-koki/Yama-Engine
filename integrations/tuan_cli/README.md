@@ -74,3 +74,11 @@ echo '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"yama_codeo
 `YamaEngine/Scripting/Abi/YamaScriptDeclaration.cs`，`vm_implemented=false`
 如实标注**不是 VM**。引擎侧命令表由 12 扩到 14，新增
 `yama.scriptBinding` / `yama.newScript`。
+
+
+## 声明运行时加载（第二十三轮）
+
+契约 `script_binding` 新增 `declaration_extension=".yscript"`、
+`runtime_loader="YamaEngine/Scripting/Abi/YamaScriptBindingLoader.cs"`、
+`binds_to_scene_object=true`。hook 静态核查 32→34。
+**不是 VM、不自动接入帧循环**，失败显式进 `Errors`。

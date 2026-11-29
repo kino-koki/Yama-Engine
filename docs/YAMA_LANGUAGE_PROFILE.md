@@ -35,6 +35,7 @@ L2 的价值：即便将来 L3 由带编译环境的机器完成，它照着
 | 资产 | 位置 |
 |---|---|
 | 场景/主语言文件 `.yama` | `Templates/Basic2D/Content/Scenes/Main.yama` 等 3 个模板 |
+| 脚本绑定声明 `.yscript` | `Templates/*/Content/Scripts/*.yscript`（第二十三轮分离） |
 | 项目契约 | `Templates/*/yama.project.json`（本轮补 `primaryLanguage=yama`） |
 | 场景 schema | `schemas/yscene.schema.json` |
 | 脚本层规格 | `docs/SCRIPTING_ABI_SPEC.md`（C# Roslyn + VisualScript 双轨，明确「缺 GDScript 等价物」是规格、不是实现） |
@@ -123,3 +124,22 @@ Camera/Light，动它会牵动场景序列化、零回归不成立），改走�
 仍是规格」依然成立——本轮补的是 L1↔L2 的声明接线，不是跨过最后一步。
 另更正 `docs/SCRIPTING_ABI_SPEC.md`：L2/L3 绑定 ABI 早已实现并在 CI
 执行，原文「规格文档，不是实现 / 沙盒无 dotnet」是口径回漂。
+
+
+## 9. 第二十三轮：声明 → 运行时，且扩展名不再歧义
+
+第二十二轮留下的设计待办是「声明用 `.yama`，和场景 `Main.yama` 同名，
+只能在测试里靠 schema 字段分流」。本轮还债：声明改为专用扩展名
+`.yscript`，3 个旧 `.yama` 声明显式删除；`RepoContractTests` 里
+`*.yama` 一律按场景校验（Version=1 + Objects），`*.yscript` 单独施加
+声明门禁，语义单一、不再需要分流补丁。
+
+更重要的是扫出一个真缺口：**运行时根本没消费声明**。全仓引用
+`YamaScriptDeclaration` 的只有测试、命令面、文档与门禁，
+`ScriptRuntime` / `ScriptEngine` / `ScriptComponent` / `SceneManager`
+一处都没有。本轮补 `target`（必填，指向 `startupScene` 里真实对象）、
+`YamaScriptBindingLoader`（fail-closed 加载）与
+`ProjectSystem.LoadScriptBindings`（显式入口）。
+
+仍不成立的说法：YAMA 脚本语言 / VM 已实现、声明已接入帧循环、
+S7 已闭合。都不成立，`vmImplemented=false` 是硬声明。

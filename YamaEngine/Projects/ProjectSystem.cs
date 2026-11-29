@@ -9,6 +9,8 @@ namespace YamaEngine.Projects
         public int FormatVersion { get; set; } = 1;
         public string ProjectPath { get; set; } = string.Empty;
         public string StartupScene { get; set; } = "Content/Scenes/Main.yama";
+        /// <summary>脚本绑定声明目录，来自 yama.project.json 的 scriptBinding。</summary>
+        public string ScriptBinding { get; set; } = "Content/Scripts";
         public List<string> Folders { get; set; } = new()
         {
             "Assets",
@@ -73,6 +75,26 @@ namespace YamaEngine.Projects
                           ?? throw new InvalidOperationException($"Invalid project manifest: {manifestPath}");
             project.ProjectPath = projectPath;
             return project;
+        }
+
+        /// <summary>
+        /// 第二十三轮：把项目契约里的 scriptBinding 目录交给运行时加载器，
+        /// 还原出一批 ScriptBinding。这是显式入口，不自动接入帧循环；
+        /// 结果里的 Errors 由宿主决定如何处理（建议 fail-closed）。
+        /// </summary>
+        public static YamaEngine.Scripting.Abi.YamaScriptBindingLoadResult LoadScriptBindings(
+            YamaProject project,
+            YamaEngine.Scripting.Abi.NodeHandleTable handles,
+            YamaEngine.Scripting.Abi.ScriptRegistry registry,
+            Func<string, object?> nodeResolver,
+            YamaEngine.Scripting.Abi.LifecycleDispatcher? lifecycle = null)
+        {
+            if (project == null) throw new ArgumentNullException(nameof(project));
+            if (string.IsNullOrWhiteSpace(project.ProjectPath))
+                throw new InvalidOperationException("ProjectPath is required before loading script bindings.");
+            return YamaEngine.Scripting.Abi.YamaScriptBindingLoader.LoadProject(
+                project.ProjectPath, project.ScriptBinding, handles, registry,
+                nodeResolver, lifecycle);
         }
 
         public static void SaveProject(YamaProject project)

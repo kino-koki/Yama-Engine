@@ -162,6 +162,13 @@ def check():
         errs.append("language-profile 未指向声明层实现")
     if "不是 VM" not in str(sb.get("note", "")):
         errs.append("scriptBinding 缺诚实边界声明")
+    # 第二十三轮：声明扩展名分离 + 运行时加载器接线
+    if sb.get("declarationExtension") != ".yscript":
+        errs.append("language-profile 声明扩展名应为 .yscript")
+    if "YamaScriptBindingLoader.cs" not in str(sb.get("runtimeLoader", "")):
+        errs.append("language-profile 未指向运行时加载器")
+    if sb.get("bindsToSceneObject") is not True:
+        errs.append("language-profile 未声明 target 场景节点绑定")
     try:
         ss = json.load(open(p("schemas/yama-script.schema.json"), "r", encoding="utf-8"))
         if ss.get("$defs", {}).get("TypedValue", {}).get("properties", {}) \

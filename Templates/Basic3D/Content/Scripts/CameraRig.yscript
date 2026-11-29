@@ -1,6 +1,10 @@
 {
   "schema": "yama.script-binding.v1",
   "typeName": "CameraRig",
+  "target": {
+    "objectName": "Main Camera",
+    "objectId": "dddddddd-dddd-dddd-dddd-dddddddddddd"
+  },
   "properties": {
     "followSpeed": {
       "kind": "double",
@@ -22,5 +26,5 @@
     "ready",
     "physics"
   ],
-  "note": "3D 模板的最小脚本绑定声明；类型名须在 ScriptRegistry 注册。"
+  "note": "3D 模板脚本绑定声明；目标 Main Camera 必须在 Main.yama 里真实存在。非 VM，不谎报已挂载。"
 }

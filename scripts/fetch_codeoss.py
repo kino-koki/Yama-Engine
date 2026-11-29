@@ -44,6 +44,9 @@ def check():
         errs.append("language-profile.json 缺失")
     if not os.path.isfile(os.path.join(ROOT, "schemas", "yama-script.schema.json")):
         errs.append("yama-script.schema.json 缺失")
+    if not os.path.isfile(os.path.join(ROOT, "YamaEngine", "Scripting", "Abi",
+                                       "YamaScriptBindingLoader.cs")):
+        errs.append("YamaScriptBindingLoader.cs 缺失")
     else:
         lp = load(lp_path)
         pri = lp.get("primary", {})
@@ -55,6 +58,8 @@ def check():
             errs.append("language-profile 未开启严格项目门禁")
         if lp.get("scriptBinding", {}).get("vmImplemented") is not False:
             errs.append("language-profile 谎报 VM 已实现")
+        if lp.get("scriptBinding", {}).get("declarationExtension") != ".yscript":
+            errs.append("language-profile 声明扩展名应为 .yscript")
     if prod.get("licenseName") != "MIT":
         errs.append("product.json licenseName 不是 MIT")
     if "Visual Studio Code" in str(prod.get("nameShort", "")):

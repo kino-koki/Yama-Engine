@@ -88,7 +88,7 @@ workbench 内核或锁死 UI**。L3 物理裁剪需带 Node 24 / 9 GB / 网络�
 
 第二十一轮之后，「用 YAMA 开发游戏」还只能摆场景。本轮补上声明式脚本绑定：
 `schemas/yama-script.schema.json` 定义声明格式，
-`Templates/*/Content/Scripts/*.yama` 是示例，
+`Templates/*/Content/Scripts/*.yscript` 是示例（带 target 场景节点），
 `YamaEngine/Scripting/Abi/YamaScriptDeclaration.cs` 把声明真实还原成
 已实现的 L2 绑定 ABI（`ScriptBinding` + `PropertyBag` + `NodeRef`）。
 项目契约新增 `scriptBinding` 字段，由 `check_yama_project.py` 离线校验。
@@ -97,3 +97,16 @@ workbench 内核或锁死 UI**。L3 物理裁剪需带 Node 24 / 9 GB / 网络�
 同时更正了 `docs/SCRIPTING_ABI_SPEC.md` 的陈旧口径——L2 绑定 ABI
 早已实现并在 CI 执行，缺的是 L1 的语言/VM。详见
 `docs/ROUND22_DELIVERY.md`。
+
+
+## 运行时加载（第二十三轮）
+
+第二十二轮的声明只被测试与命令面消费。本轮补上
+`YamaEngine/Scripting/Abi/YamaScriptBindingLoader.cs` 与
+`ProjectSystem.LoadScriptBindings(...)`：显式枚举项目 `scriptBinding`
+目录下的 `*.yscript`，校验 `target` 指向 `startupScene` 真实对象，
+还原成 `ScriptBinding` 结果集，失败显式进 `Errors`。声明扩展名从
+`.yama` 分离为 `.yscript`，与场景文件不再同名。
+
+**仍不是 VM、仍不自动接入帧循环**；`vmImplemented=false` 是硬声明。
+详见 `docs/ROUND23_DELIVERY.md`。

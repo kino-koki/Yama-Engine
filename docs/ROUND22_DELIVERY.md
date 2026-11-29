@@ -109,10 +109,9 @@ S7 只拿到 L2/L3 那半张票。
    在 vstest 子进程里均不可达，遂完全移除该文件，commit tree 基于
    main 时自动恢复原版。诊断代码不留在交付里。
 
-另记一个设计待办：脚本绑定声明目前仍用 `.yama` 扩展名，与场景
-`Main.yama` 同名。本轮靠 schema 字段分流，语义可用但存在格式歧义；
-后续若分离为 `.yscript` 之类扩展名，需同步契约、门禁与 9 个摘要。
-本轮未做，如实标注。
+~~设计待办：脚本绑定声明仍用 `.yama` 扩展名。~~ **第二十三轮已还债**：
+分离为 `.yscript`，3 个旧声明显式删除，并补上 `target` 与运行时加载器。
+本文件保留第二十二轮当时的历史口径，详见 `docs/ROUND23_DELIVERY.md`。
 
 最终以推送后 develop / main 两条 run 的实际 conclusion 为准，
 此处不预写 CI 结果。
@@ -124,3 +123,9 @@ S7 只拿到 L2/L3 那半张票。
 按 `TUAN.md` 逐次授权后合并适配层；L1 的 YamaScript 等价物仍是规格
 （需要真 DSL/VM 设计，不是再补一层声明）；S9 调试器接线；
 零空间投影预条件、精确锥互补、真机 GPU 帧循环。
+
+
+> 后续（第二十三轮）：扫出「运行时根本没消费声明」这个真缺口，补
+> `*.yscript` 扩展名分离、`target` 场景节点定位、
+> `YamaScriptBindingLoader` 与 `ProjectSystem.LoadScriptBindings` 显式入口。
+> 反射断言 295→309、`[Fact]` 16→17、hook 32→34。

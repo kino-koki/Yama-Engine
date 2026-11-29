@@ -109,8 +109,10 @@
     "abi": "YamaEngine/Scripting/Abi/ (ScriptBinding / PropertyBag / NodeRef / SignalBus / LifecycleDispatcher / ScriptRegistry)",
     "implementation": "YamaEngine/Scripting/Abi/YamaScriptDeclaration.cs",
     "projectFolder": "Content/Scripts",
-    "declarationExtension": ".yama",
+    "declarationExtension": ".yscript",
     "vmImplemented": false,
-    "note": "声明式绑定，不是 VM / 不是 DSL 解释器；L2 绑定 ABI 早已实现，本轮只补 L1↔L2 的声明接线。不谎报 YAMA 脚本语言已实现。"
+    "note": "声明式绑定，不是 VM / 不是 DSL 解释器；第二十三轮把声明扩展名分离为 .yscript、补上 target 场景节点定位与运行时加载器 LoadScriptBindings，并把失败显式暴露为 Errors（fail-closed）。不谎报 YAMA 脚本语言已实现，不谎报已接入帧循环。",
+    "runtimeLoader": "YamaEngine/Scripting/Abi/YamaScriptBindingLoader.cs",
+    "bindsToSceneObject": true
   }
 }

@@ -74,10 +74,10 @@ namespace YamaEngine.Editor.CodeOss
                 // 第二十二轮：YAMA 行为层声明接线（非 VM）
                 case "yama.scriptBinding":
                     return (true, "verify",
-                        "schemas/yama-script.schema.json -> YamaScriptDeclaration -> ScriptBinding / PropertyBag (declarative, no VM)");
+                        "schemas/yama-script.schema.json -> *.yscript(target) -> YamaScriptBindingLoader -> ScriptBinding / PropertyBag (fail-closed, no VM)");
                 case "yama.newScript":
                     return (true, "scaffold",
-                        "Templates/*/Content/Scripts/*.yama : typeName + typed properties + signals + lifecycle (read-only intent)");
+                        "Templates/*/Content/Scripts/*.yscript : typeName + target(objectName) + typed properties + signals + lifecycle (read-only intent)");
                 default:
                     return (false, string.Empty, string.Empty);
             }

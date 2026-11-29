@@ -1,6 +1,10 @@
 {
   "schema": "yama.script-binding.v1",
   "typeName": "NpcBrain",
+  "target": {
+    "objectName": "NPC_Agent",
+    "objectId": "aaaaaaaa-0000-0000-0000-000000000002"
+  },
   "properties": {
     "aggression": {
       "kind": "double",
@@ -23,5 +27,5 @@
     "process",
     "destroy"
   ],
-  "note": "AI NPC 演示模板的最小脚本绑定声明。"
+  "note": "AI NPC 演示模板脚本绑定声明；目标 NPC_Agent 必须在 Main.yama 里真实存在。非 VM，不谎报已挂载。"
 }

@@ -7,7 +7,7 @@ using System.Text.Json;
 namespace YamaEngine.Scripting.Abi
 {
     /// <summary>
-    /// YAMA 声明式脚本绑定：把 Content/Scripts/*.yama 的 JSON 声明还原成
+    /// YAMA 声明式脚本绑定：把 Content/Scripts/*.yscript 的 JSON 声明还原成
     /// 已实现的 L2 绑定 ABI 对象（ScriptBinding / PropertyBag / NodeRef）。
     ///
     /// 诚实边界：这是**声明层**，不是 VM、不是 DSL 解释器、不执行脚本字节码。
@@ -27,6 +27,11 @@ namespace YamaEngine.Scripting.Abi
         private static readonly HashSet<string> AllowedHooks = new HashSet<string>(
             new[] { "ready", "process", "physics", "destroy" }, StringComparer.Ordinal);
 
+        // 与 yama-script.schema.json 的 additionalProperties=false 逐字对齐。
+        private static readonly HashSet<string> AllowedTopLevelFields = new HashSet<string>(
+            new[] { "schema", "typeName", "target", "properties",
+                    "signals", "lifecycle", "note" }, StringComparer.Ordinal);
+
         public string Schema { get; private set; } = string.Empty;
         public string TypeName { get; private set; } = string.Empty;
         public IReadOnlyDictionary<string, ScriptVariant> Properties { get; private set; }
@@ -36,6 +41,11 @@ namespace YamaEngine.Scripting.Abi
         public IReadOnlyList<string> LifecycleHooks { get; private set; }
             = Array.Empty<string>();
         public string Note { get; private set; } = string.Empty;
+
+        /// <summary>startupScene 里真实存在的场景对象 Name；加载器据此解析节点。</summary>
+        public string TargetObjectName { get; private set; } = string.Empty;
+        /// <summary>可选；填了则必须与同一对象的 Id 一致（门禁校验）。</summary>
+        public string TargetObjectId { get; private set; } = string.Empty;
 
         private YamaScriptDeclaration() { }
 
@@ -69,6 +79,27 @@ namespace YamaEngine.Scripting.Abi
                 }
                 d.Note = Str(r, "note");
 
+                // 顶层严格：未知字段一律拒绝，不吞、不静默忽略。
+                foreach (var top in r.EnumerateObject())
+                {
+                    if (!AllowedTopLevelFields.Contains(top.Name))
+                    { error = "顶层未知字段: " + top.Name; return false; }
+                }
+
+                if (!r.TryGetProperty("target", out var te)
+                    || te.ValueKind != JsonValueKind.Object)
+                { error = "target 缺失或不是对象"; return false; }
+                foreach (var tf in te.EnumerateObject())
+                {
+                    if (!string.Equals(tf.Name, "objectName", StringComparison.Ordinal)
+                        && !string.Equals(tf.Name, "objectId", StringComparison.Ordinal))
+                    { error = "target 未知字段: " + tf.Name; return false; }
+                }
+                d.TargetObjectName = Str(te, "objectName");
+                if (d.TargetObjectName.Length == 0)
+                { error = "target.objectName 缺失"; return false; }
+                d.TargetObjectId = Str(te, "objectId");
+
                 var props = new Dictionary<string, ScriptVariant>(StringComparer.Ordinal);
                 if (!r.TryGetProperty("properties", out var pe)
                     || pe.ValueKind != JsonValueKind.Object)
@@ -82,6 +113,12 @@ namespace YamaEngine.Scripting.Abi
                     {
                         error = "属性值不是对象: " + kv.Name;
                         return false;
+                    }
+                    foreach (var tvf in kv.Value.EnumerateObject())
+                    {
+                        if (!string.Equals(tvf.Name, "kind", StringComparison.Ordinal)
+                            && !string.Equals(tvf.Name, "value", StringComparison.Ordinal))
+                        { error = "属性多余字段: " + kv.Name + " / " + tvf.Name; return false; }
                     }
                     string kind = Str(kv.Value, "kind");
                     if (!AllowedKinds.Contains(kind))

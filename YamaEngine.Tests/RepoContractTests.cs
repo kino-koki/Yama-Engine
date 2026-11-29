@@ -132,6 +132,18 @@ namespace YamaEngine.Tests
                 using var doc = JsonDocument.Parse(File.ReadAllText(f));
                 Assert.Equal(1, doc.RootElement.GetProperty("formatVersion").GetInt32());
             }
+            // 第二十三轮：*.yscript 是脚本绑定声明的专用扩展名，单独施加真实门禁。
+            var scriptDecls = Directory.GetFiles(troot, "*.yscript", SearchOption.AllDirectories);
+            Assert.Equal(3, scriptDecls.Length);
+            foreach (var f in scriptDecls)
+            {
+                using var sd = JsonDocument.Parse(File.ReadAllText(f));
+                var sr = sd.RootElement;
+                Assert.Equal("yama.script-binding.v1", sr.GetProperty("schema").GetString());
+                Assert.True(sr.GetProperty("target").TryGetProperty("objectName", out var on));
+                Assert.False(string.IsNullOrWhiteSpace(on.GetString()));
+                Assert.Equal(JsonValueKind.Object, sr.GetProperty("properties").ValueKind);
+            }
             var exports = Directory.GetFiles(Path.Combine(troot, "Export"), "template.json", SearchOption.AllDirectories);
             Assert.Equal(6, exports.Length);
             foreach (var f in exports)
@@ -428,11 +440,12 @@ namespace YamaEngine.Tests
         {
             // 行为层声明真的编进被测程序集，且能还原成 L2 绑定 ABI 对象。
             string json = File.ReadAllText(Path.Combine(Root, "Templates", "Basic2D",
-                "Content", "Scripts", "PlayerController.yama"));
+                "Content", "Scripts", "PlayerController.yscript"));
             Assert.True(YamaEngine.Scripting.Abi.YamaScriptDeclaration.TryParse(
                 json, out var decl, out var error), error);
             Assert.NotNull(decl);
             Assert.Equal("PlayerController", decl!.TypeName);
+            Assert.Equal("Player", decl.TargetObjectName);
             Assert.Equal(5, decl.Properties.Count);
             var handles = new YamaEngine.Scripting.Abi.NodeHandleTable();
             var registry = new YamaEngine.Scripting.Abi.ScriptRegistry();
@@ -449,6 +462,33 @@ namespace YamaEngine.Tests
             string spec = File.ReadAllText(Path.Combine(Root, "docs", "SCRIPTING_ABI_SPEC.md"));
             Assert.DoesNotContain("规格文档，不是实现", spec);
             Assert.Contains("L2 已实现", spec);
+        }
+
+        [Fact]
+        public void TestRound23RuntimeLoaderConsumesProjectDeclarations()
+        {
+            // 程序集级真链路：项目契约 → LoadScriptBindings → ScriptBinding。
+            string projectDir = Path.Combine(Root, "Templates", "Basic2D");
+            var project = YamaEngine.Projects.ProjectSystem.LoadProject(projectDir);
+            Assert.Equal("Content/Scripts", project.ScriptBinding);
+            var handles = new YamaEngine.Scripting.Abi.NodeHandleTable();
+            var registry = new YamaEngine.Scripting.Abi.ScriptRegistry();
+            registry.Register("PlayerController", b => new object());
+            var nodes = new Dictionary<string, object> { ["Player"] = new object() };
+            var lifecycle = new YamaEngine.Scripting.Abi.LifecycleDispatcher();
+            var result = YamaEngine.Projects.ProjectSystem.LoadScriptBindings(
+                project, handles, registry,
+                name => nodes.TryGetValue(name, out var n) ? n : null, lifecycle);
+            Assert.True(result.IsClean);
+            Assert.Single(result.Bindings);
+            Assert.Single(result.Instances);
+            Assert.Empty(result.Errors);
+            Assert.Equal("PlayerController", result.Bindings[0].TypeName);
+            Assert.True(result.Bindings[0].Properties.Get("speed",
+                YamaEngine.Scripting.Abi.ScriptVariant.Null).AsDouble() > 6.24);
+            // 工厂返回普通 object，不实现 IScriptLifecycle → 不得谎报已挂载。
+            Assert.Equal(0, result.RegisteredLifecycleCount);
+            Assert.Equal(0, lifecycle.Count);
         }
 
         [Fact]
