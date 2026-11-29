@@ -188,3 +188,11 @@ SparseShadowAtlases 等原有排除）。AI NPC 的 `NpcBrain.cs`、
 `public static void Test*()` 计数；CI 里 XunitAdapter 还会发现并行合入的
 `NpcBrainTests` 等用例，实际执行数更多。这里不把「本系列计数」谎报成
 「CI 全部用例数」。
+
+
+> 后续（第二十五轮）：把本轮明确留到下一步的「`DispatchPhysics` 拆成固定
+> 步长物理时钟」落地，并先扫出「仓库里已有两套固定步长实现却都没接进这条
+> 帧循环」。新增确定性 `FixedStepClock` 并指定为唯一入口，
+> `physicsFixedStep` 翻为 `true`；反射断言 321→337、`[Fact]` 18→19、
+> hook 36→38。注意那是**调度层**固定步长，不是物理求解器精度。
+> 详见 `docs/ROUND25_DELIVERY.md`。

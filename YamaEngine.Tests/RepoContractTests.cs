@@ -492,6 +492,70 @@ namespace YamaEngine.Tests
         }
 
         [Fact]
+        public void TestRound25FixedStepClockIsDeterministicAndFreezesOnPause()
+        {
+            // 程序集级：确定性累加器 + 真实帧循环里的暂停冻结。
+            var a = new YamaEngine.Scripting.Abi.FixedStepClock();
+            var b = new YamaEngine.Scripting.Abi.FixedStepClock();
+            double[] frames = { 0.016, 0.050, 0.005, 0.033, 1.0 / 60.0 };
+            foreach (double dt in frames)
+                Assert.Equal(a.Advance(dt), b.Advance(dt));
+            Assert.Equal(a.TotalSteps, b.TotalSteps);
+            Assert.Equal(a.AccumulatorSeconds, b.AccumulatorSeconds);
+            Assert.Equal(a.ClampedTicks, b.ClampedTicks);
+            Assert.Equal(a.DroppedSeconds, b.DroppedSeconds);
+
+            Assert.Equal(0, a.Advance(double.NaN));
+            Assert.Equal(0, a.Advance(-1.0));
+            Assert.Equal(2, a.RejectedTicks);
+
+            string dir = Path.Combine(Root, "Templates", "Basic2D");
+            var project = YamaEngine.Projects.ProjectSystem.LoadProject(dir);
+            var registry = new YamaEngine.Scripting.Abi.ScriptRegistry();
+            var script = new Round25ProbeScript();
+            registry.Register("PlayerController", x => script);
+            var nodes = new Dictionary<string, object> { ["Player"] = new object() };
+            var loaded = YamaEngine.Projects.ProjectSystem.LoadScriptBindings(
+                project, new YamaEngine.Scripting.Abi.NodeHandleTable(), registry,
+                name => nodes.TryGetValue(name, out var n) ? n : null);
+            Assert.True(loaded.IsClean);
+
+            var systems = new YamaEngine.Core.EngineSystems();
+            Assert.True(systems.ScriptHost.Attach(loaded));
+            systems.IsPaused = true;
+            for (int i = 0; i < 4; i++) systems.Tick(0.25f);
+            Assert.Equal(0, systems.ScriptHost.FixedStep.TotalSteps);
+            Assert.Equal(0, systems.ScriptHost.FixedStep.AccumulatorSeconds);
+            systems.IsPaused = false;
+            systems.Tick(0.016f);
+            systems.Tick(0.016f);
+            Assert.Equal(1, systems.ScriptHost.PhysicsInvocations);
+            Assert.Equal(2, systems.ScriptHost.ProcessInvocations);
+
+            string host = File.ReadAllText(Path.Combine(Root, "YamaEngine", "Scripting",
+                "Abi", "YamaScriptHost.cs"));
+            Assert.Contains("FixedStep.Advance(deltaSeconds)", host);
+            string clock = File.ReadAllText(Path.Combine(Root, "YamaEngine", "Scripting",
+                "Abi", "FixedStepClock.cs"));
+            Assert.Contains("唯一入口", clock);
+            Assert.Contains("不是物理求解器精度", clock);
+            string lp = File.ReadAllText(Path.Combine(Root, "ide", "codeoss",
+                "language-profile.json"));
+            Assert.Contains("\"physicsFixedStep\": true", lp);
+            Assert.Contains("\"physicsSolverPrecisionClaimed\": false", lp);
+        }
+
+        private sealed class Round25ProbeScript : YamaEngine.Scripting.Abi.IScriptLifecycle
+        {
+            public int ProcessCalls;
+            public int PhysicsCalls;
+            public void OnReady() { }
+            public void OnProcess(double deltaSeconds) { ProcessCalls++; }
+            public void OnPhysics(double deltaSeconds) { PhysicsCalls++; }
+            public void OnDestroy() { }
+        }
+
+        [Fact]
         public void TestRound24EngineSystemsDrivesScriptHostInRealFrameLoop()
         {
             // 程序集级真链路：EngineSystems.Tick → YamaScriptHost → IScriptLifecycle。
@@ -515,7 +579,9 @@ namespace YamaEngine.Tests
             systems.Tick(0.016f);
             systems.Tick(0.016f);
             Assert.Equal(2, systems.ScriptHost.ProcessInvocations);
-            Assert.Equal(2, systems.ScriptHost.PhysicsInvocations);
+            // 第二十五轮：2 帧 × 0.016f ≈ 0.032s → 恰好 1 个 1/60 固定物理步。
+            Assert.Equal(1, systems.ScriptHost.PhysicsInvocations);
+            Assert.Equal(1, systems.ScriptHost.FixedStep.TotalSteps);
             Assert.Equal(2, script.ProcessCalls);
 
             // 帧级断点：命中后 process 不再增长，直到 Continue。
@@ -527,6 +593,7 @@ namespace YamaEngine.Tests
             systems.Tick(0.016f);
             Assert.Equal(YamaEngine.CodeEditing.DebugState.Paused, session.State);
             Assert.Equal(2, systems.ScriptHost.ProcessInvocations);
+            Assert.Equal(1, systems.ScriptHost.FixedStep.TotalSteps); // 断点帧冻结时钟
 
             systems.ScriptHost.Detach();
             Assert.Equal(1, script.DestroyCalls);

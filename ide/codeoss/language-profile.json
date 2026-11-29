@@ -123,8 +123,12 @@
     "debugHook": "CodeDebugger.DebugSession.OnBeforeFrame / OnAfterFrame",
     "breakpointKind": "frame-level",
     "sourceLevelBreakpoints": false,
-    "physicsFixedStep": false,
+    "physicsFixedStep": true,
     "vmImplemented": false,
-    "note": "第二十四轮把 LoadScriptBindings 的结果接进真实帧循环；断点是帧级（声明文件路径 + 约定帧行 1），不是 PDB 源码行映射；process 与 physics 同帧，不是固定步长物理时钟。不谎报 VM、不谎报源码级调试、不谎报 S9 全部闭合。"
+    "note": "第二十五轮：脚本 _physics_process 改由确定性固定步长累加器驱动（1/60，最多 8 步/帧，超额丢弃防螺旋），调试/引擎暂停时物理时钟冻结；断点是帧级（声明文件路径 + 约定帧行 1），不是 PDB 源码行映射。**这是调度层固定步长，不是物理求解器精度**：EngineSystems.PhysicsScene.Update 仍每帧一次且传空 transforms，Reality 物理内核未接入该帧循环。仓库里 TimeManager.Instance（全局单例 + 真实 Stopwatch）与 RuntimeGameLoop（绑渲染设备）均不作为本入口，避免不确定性与 GPU 依赖。不谎报 VM、不谎报源码级调试、不谎报 S9 全部闭合。",
+    "fixedStepEntry": "YamaEngine/Scripting/Abi/FixedStepClock.cs",
+    "fixedStepDeltaSeconds": 0.016666666666666666,
+    "maxFixedStepsPerTick": 8,
+    "physicsSolverPrecisionClaimed": false
   }
 }

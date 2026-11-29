@@ -50,6 +50,9 @@ def check():
     if not os.path.isfile(os.path.join(ROOT, "YamaEngine", "Scripting", "Abi",
                                        "YamaScriptHost.cs")):
         errs.append("YamaScriptHost.cs 缺失")
+    if not os.path.isfile(os.path.join(ROOT, "YamaEngine", "Scripting", "Abi",
+                                       "FixedStepClock.cs")):
+        errs.append("FixedStepClock.cs 缺失（固定步长唯一入口）")
     else:
         lp = load(lp_path)
         pri = lp.get("primary", {})
@@ -67,6 +70,10 @@ def check():
             errs.append("language-profile 未声明帧循环已接线")
         if lp.get("scriptHost", {}).get("sourceLevelBreakpoints") is not False:
             errs.append("language-profile 谎报源码级断点")
+        if lp.get("scriptHost", {}).get("physicsFixedStep") is not True:
+            errs.append("language-profile 未声明固定步长物理已接线")
+        if lp.get("scriptHost", {}).get("physicsSolverPrecisionClaimed") is not False:
+            errs.append("language-profile 谎报物理求解器精度")
     if prod.get("licenseName") != "MIT":
         errs.append("product.json licenseName 不是 MIT")
     if "Visual Studio Code" in str(prod.get("nameShort", "")):

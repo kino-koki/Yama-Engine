@@ -44,7 +44,7 @@ G4 仍未闭合。
   MCP / 插件子命令 / 独立 CLI **三入口统一委派**到同一个 dispatcher。
 - **C. 双实现门禁**：Python 侧（unittest + `build_codeoss_minimal.py --check`）
   与 C# 侧（12 项新反射断言 + 1 个新 `[Fact]`（第二十轮再加 12 项 + 1 个 `[Fact]`））用同一套 SHA-256 口径，
-  任何一侧漂移都红灯。累计 **321 项**反射断言 + **18** 个 `[Fact]`（第二十四轮后）。
+  任何一侧漂移都红灯。累计 **337 项**反射断言 + **19** 个 `[Fact]`（第二十五轮后）。
 
 ## 2. 阶段与里程碑（每阶段都有可判定验收，不靠口头汇报）
 
@@ -245,3 +245,22 @@ M3 的 `verify_codeoss_minimal` 动作依赖 M1 的脚本，故 M3 单测放在 
 同步：hook 34→36、反射断言 309→321（`YamaScriptHostTests` 12 项）、
 `[Fact]` 17→18、9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
 详见 `docs/ROUND24_DELIVERY.md`。
+
+
+## 12. M10（第二十五轮）——确定性固定步长时钟 + 唯一入口指定
+
+扫描发现仓库里已有两套固定步长实现（`TimeManager.Instance` 全局单例 +
+真实 Stopwatch；`RuntimeGameLoop` 绑渲染设备），但真实无头帧循环
+`EngineSystems.Tick` 一条都没用，`physicsFixedStep=false` 仍挂着。
+
+| 项 | 落地 | 验收 |
+|---|---|---|
+| `FixedStepClock.cs` | 确定性累加器、1/60、最多 8 步/帧、超额丢弃可观测、非法 delta 拒绝并计数 | `FixedStepClockTests` 10 项 |
+| `YamaScriptHost.Tick` | `OnPhysics` 按固定步循环派发、每步传固定 delta；暂停帧不 `Advance` | `TestR25BreakpointFreezesPhysicsClock` 等 6 项 |
+| `EngineSystems.Tick` | 口径注释：`PhysicsScene.Update` 仍是 stub、Reality 未接入 | 程序集级 `[Fact]` `TestRound25FixedStepClockIsDeterministicAndFreezesOnPause` |
+| 契约 / 门禁 | `physicsFixedStep=true`、`fixedStepEntry`、`physicsSolverPrecisionClaimed=false` | hook 38 / 离线校验 / 规格文档第 8 节 |
+
+同步：hook 36→38、反射断言 321→337（`FixedStepClockTests` 10 + host 新增 6）、
+`[Fact]` 18→19、9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
+**硬边界**：调度层固定步长 ≠ 物理求解器精度；断点仍是帧级；E3 断点 UI
+订阅与跨进程 DAP 传输仍未核验。详见 `docs/ROUND25_DELIVERY.md`。

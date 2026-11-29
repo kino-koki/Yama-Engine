@@ -121,3 +121,15 @@ workbench 内核或锁死 UI**。L3 物理裁剪需带 Node 24 / 9 GB / 网络�
 **断点是帧级**（声明文件路径 + 约定帧行 1），不是 PDB 源码行映射；
 process 与 physics 同帧，不是固定步长物理；仍不是 VM。
 详见 `docs/ROUND24_DELIVERY.md`。
+
+
+## 固定步长物理时钟（第二十五轮）
+
+脚本 `_physics_process` 由 `FixedStepClock` 驱动（确定性、1/60、最多
+8 步/帧、超额丢弃可观测），**指定为唯一入口**；调试/引擎暂停时物理时钟
+冻结。`OnProcess` 仍每帧一次。
+
+**这是调度层固定步长，不是物理求解器精度**：`PhysicsScene.Update` 仍是
+每帧一次的 stub，Reality 物理内核未接入该帧循环。仓库里已有的
+`TimeManager.Instance`（全局单例 + 真实 Stopwatch）与 `RuntimeGameLoop`
+（绑渲染设备）不作为本入口。详见 `docs/ROUND25_DELIVERY.md`。

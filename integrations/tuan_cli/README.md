@@ -91,3 +91,14 @@ echo '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"yama_codeo
 `physics_fixed_step=false`、`vm_implemented=false`。
 hook 静态核查 34→36。**不是源码级调试、不是 VM**，
 详见 `docs/ROUND24_DELIVERY.md`。
+
+
+## 固定步长时钟与唯一入口（第二十五轮）
+
+契约 `script_host` 新增：`physics_fixed_step=true`、
+`fixed_step_entry="YamaEngine/Scripting/Abi/FixedStepClock.cs"`、
+`max_fixed_steps_per_tick=8`、`physics_solver_precision_claimed=false`。
+hook 静态核查 36→38。
+
+**调度层固定步长 ≠ 物理求解器精度**；断点仍是帧级、不是 VM；
+E3 断点 UI 订阅与跨进程 DAP 传输仍未核验。详见 `docs/ROUND25_DELIVERY.md`。

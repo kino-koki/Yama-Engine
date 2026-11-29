@@ -150,6 +150,10 @@ namespace YamaEngine.Core
                 }
             }
             // 真实帧循环里的脚本生命周期驱动：断点命中可阻止本帧脚本执行。
+            // 第二十五轮口径：脚本 OnPhysics 的时间源是 ScriptHost.FixedStep
+            // （确定性固定步长时钟，唯一入口）；下面的 PhysicsScene.Update
+            // 仍每帧一次、传空 transforms，是 stub，未被改造成固定步长，
+            // Reality 物理内核未接入这条帧循环。不谎报求解器精度。
             ScriptHost.Tick(scaledDt, IsPaused);
             OnEngineTick?.Invoke();
             Performance.EndFrame();

@@ -58,3 +58,17 @@
 
 **仍不成立**：源码级断点（PDB 行映射）、断点 UI 订阅、跨进程 DAP 传输、
 S9 全部闭合。帧级断点是「声明文件路径 + 约定帧行 1」，如实标注。
+
+
+## 第二十五轮核验更新（E3 剩余项 + 物理时钟）
+
+| 项 | 之前 | 现在 |
+|---|---|---|
+| 脚本物理时间源 | 每帧一次 `DispatchPhysics(deltaSeconds)` | `FixedStepClock`（1/60、最多 8 步/帧、确定性、唯一入口） |
+| 断点暂停时的物理时间 | 未定义 | 冻结：`return` 前不 `Advance`，累加器与步数均不增长 |
+| `BreakpointHit` 的 UI 订阅 | 未核验 | **仍未核验**（本轮静态复核 `CodeEditorView.cs` / `CodeEditorViewModel.cs` 有 `DebugSession` 但无 `BreakpointHit` 订阅） |
+| 跨进程 DAP 传输 | 未核验 | **仍未核验**（`YamaDapClient.cs` 只做帧构造与解析，不启动进程） |
+
+E3 的「断点 UI 订阅」与「远程检查器跨进程通道」继续留到下一轮；本轮
+不动 UI 文件，不改 `EditorEngineBridge.cs`，不把「未核验」写成「已做」。
+固定步长是调度层，不是物理求解器精度，详见 `docs/SCRIPTING_ABI_SPEC.md` 第 8 节。

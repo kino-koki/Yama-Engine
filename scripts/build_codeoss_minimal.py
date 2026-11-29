@@ -177,8 +177,15 @@ def check():
         errs.append("language-profile 帧循环未指向 EngineSystems.Tick")
     if sh.get("sourceLevelBreakpoints") is not False:
         errs.append("language-profile 谎报源码级断点")
-    if sh.get("physicsFixedStep") is not False:
-        errs.append("language-profile 谎报固定步长物理")
+    # 第二十五轮：调度层固定步长已接线，且必须指定唯一入口、不得谎报求解器精度
+    if sh.get("physicsFixedStep") is not True:
+        errs.append("language-profile 未声明固定步长物理已接线")
+    if "FixedStepClock.cs" not in str(sh.get("fixedStepEntry", "")):
+        errs.append("language-profile 未指定固定步长唯一入口")
+    if sh.get("maxFixedStepsPerTick") != 8:
+        errs.append("language-profile 单帧最大步数应为 8")
+    if sh.get("physicsSolverPrecisionClaimed") is not False:
+        errs.append("language-profile 谎报物理求解器精度")
     if sh.get("vmImplemented") is not False:
         errs.append("language-profile scriptHost 谎报 VM 已实现")
     try:

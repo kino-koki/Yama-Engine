@@ -9,9 +9,12 @@ using YamaEngine.Scripting.Abi;
 namespace YamaEngine.Tests
 {
     /// <summary>
-    /// 第二十四轮回归（12 项）：声明 → ScriptBinding → **真实帧循环** →
-    /// 生命周期派发 / 帧级断点暂停。全部走 new EngineSystems().Tick，
+    /// 第二十四轮回归（12 项）+ 第二十五轮固定步长（6 项）：
+    /// 声明 → ScriptBinding → **真实帧循环** → 生命周期派发 / 帧级断点暂停 /
+    /// 确定性固定物理步。全部走 new EngineSystems().Tick，
     /// 不是只测一个没人调用的宿主类。
+    /// 第二十五轮把 PhysicsInvocations 的语义从「每帧一次」改成「固定步数」，
+    /// 因此若干期望值按真实步数改写 —— 这是语义变更，不是删断言或放宽容差。
     /// </summary>
     public static class YamaScriptHostTests
     {
@@ -85,8 +88,13 @@ namespace YamaEngine.Tests
             Require(script.ReadyCalls == 1, "_ready 应只派发一次");
             for (int i = 0; i < 3; i++) systems.Tick(0.016f);
             Require(systems.ScriptHost.ProcessInvocations == 3, "process 应每帧一次");
-            Require(systems.ScriptHost.PhysicsInvocations == 3, "physics 应每帧一次");
-            Require(script.ProcessCalls == 3 && script.PhysicsCalls == 3, "脚本应真被调用");
+            // 3 帧 × 0.016f ≈ 0.048s；1/60 步长 → 恰好 2 个固定物理步。
+            Require(systems.ScriptHost.PhysicsInvocations == 2,
+                    "physics 应按固定步长派发，不是每帧一次");
+            Require(script.ProcessCalls == 3 && script.PhysicsCalls == 2,
+                    "process 3 次 / physics 2 次，脚本应真被调用");
+            Require(systems.ScriptHost.FixedStep.TotalSteps == 2,
+                    "时钟累计步数应与派发次数一致");
             systems.ScriptHost.Detach();
             Require(script.DestroyCalls == 1, "_destroy 应在 Detach 时派发");
         }
@@ -100,6 +108,9 @@ namespace YamaEngine.Tests
             for (int i = 0; i < 4; i++) systems.Tick(0.016f);
             Require(systems.ScriptHost.PausedFrames == 4, "暂停帧应被计数");
             Require(systems.ScriptHost.ProcessInvocations == 0, "暂停时不得驱动 process");
+            Require(systems.ScriptHost.FixedStep.TotalSteps == 0
+                 && systems.ScriptHost.FixedStep.AccumulatorSeconds == 0,
+                    "暂停帧不得推进固定步长时钟");
             systems.IsPaused = false;
             systems.Tick(0.016f);
             Require(systems.ScriptHost.ProcessInvocations == 1, "恢复后应继续驱动");
@@ -142,6 +153,9 @@ namespace YamaEngine.Tests
             Require(systems.ScriptHost.ProcessInvocations == 0,
                     "断点必须真的阻止本帧脚本执行");
             Require(script.ProcessCalls == 0, "脚本 OnProcess 不得被调用");
+            Require(systems.ScriptHost.FixedStep.TotalSteps == 0
+                 && systems.ScriptHost.FixedStep.AccumulatorSeconds == 0,
+                    "断点暂停期间物理时钟必须冻结");
         }
 
         public static void TestR24DebugContinueResumesFrameDrive()
@@ -250,8 +264,13 @@ namespace YamaEngine.Tests
             Require(sh.GetProperty("frameLoopWired").GetBoolean(), "应声明帧循环已接线");
             Require(!sh.GetProperty("sourceLevelBreakpoints").GetBoolean(),
                     "不得谎报源码级断点");
-            Require(!sh.GetProperty("physicsFixedStep").GetBoolean(),
-                    "不得谎报固定步长物理");
+            Require(sh.GetProperty("physicsFixedStep").GetBoolean(),
+                    "第二十五轮应声明固定步长物理已接线");
+            Require(!sh.GetProperty("physicsSolverPrecisionClaimed").GetBoolean(),
+                    "不得把调度层谎报成求解器精度");
+            Require((sh.GetProperty("fixedStepEntry").GetString() ?? string.Empty).Contains(
+                    "FixedStepClock.cs", StringComparison.Ordinal),
+                    "必须指定固定步长唯一入口");
             Require(!sh.GetProperty("vmImplemented").GetBoolean(), "不得谎报 VM");
             var ct = JsonDocument.Parse(Rd("integrations/tuan_cli/contract.json")).RootElement;
             Require(ct.GetProperty("script_host").GetProperty("frame_loop_wired").GetBoolean(),
@@ -264,7 +283,108 @@ namespace YamaEngine.Tests
                  && !wiring.Contains("沙盒没有 SDK", StringComparison.Ordinal),
                     "E3 文档口径应更正");
             string sota = Rd("docs/SOTA_GAP_ANALYSIS.md");
-            Require(sota.Contains("321 项", StringComparison.Ordinal), "SOTA 计数应同步");
+            Require(sota.Contains("337 项", StringComparison.Ordinal), "SOTA 计数应同步");
+        }
+
+
+
+        // ═════════════════════════ 第二十五轮：固定步长 ═════════════════════════
+
+        public static void TestR25PhysicsUsesFixedStepNotOnePerFrame()
+        {
+            var script = new CountingScript();
+            var systems = new EngineSystems();
+            Require(systems.ScriptHost.Attach(Load(_ => script)), "应 Attach 成功");
+            for (int i = 0; i < 3; i++) systems.Tick(0.016f);
+            Require(systems.ScriptHost.ProcessInvocations == 3, "process 仍每帧一次");
+            Require(systems.ScriptHost.PhysicsInvocations == 2,
+                    "3×0.016s 只够 2 个 1/60 固定步，不能是 3");
+            // 精确 double 模拟：0.016f×2 凑 1 步，第 3 帧再凑 1 步 → 2 个有步帧。
+            Require(systems.ScriptHost.PhysicsTicksWithSteps == 2,
+                    "第 2、3 帧各派发 1 个固定步，共 2 个有步帧");
+            Require(script.PhysicsCalls == (int)systems.ScriptHost.PhysicsInvocations,
+                    "脚本 OnPhysics 次数必须等于固定步数");
+        }
+
+        public static void TestR25BreakpointFreezesPhysicsClock()
+        {
+            var script = new CountingScript();
+            var systems = new EngineSystems();
+            var session = new DebugSession();
+            session.Attach();
+            session.SetBreakpoint(DeclPath, YamaScriptHost.FrameLine);
+            systems.ScriptHost.AttachDebugSession(session);
+            Require(systems.ScriptHost.Attach(Load(_ => script)), "应 Attach 成功");
+            for (int i = 0; i < 5; i++) systems.Tick(0.016f);
+            Require(session.State == DebugState.Paused, "应处于断点暂停");
+            Require(systems.ScriptHost.FixedStep.TotalSteps == 0
+                 && systems.ScriptHost.FixedStep.AccumulatorSeconds == 0,
+                    "断点暂停帧不得 Advance，物理时间必须冻结在 0");
+            Require(systems.ScriptHost.PhysicsInvocations == 0, "不得派发任何物理步");
+        }
+
+        public static void TestR25EnginePauseDoesNotAdvancePhysicsClock()
+        {
+            var script = new CountingScript();
+            var systems = new EngineSystems();
+            Require(systems.ScriptHost.Attach(Load(_ => script)), "应 Attach 成功");
+            systems.IsPaused = true;
+            for (int i = 0; i < 4; i++) systems.Tick(0.25f);   // 大幅超过步长
+            Require(systems.ScriptHost.PausedFrames == 4, "暂停帧应被计数");
+            Require(systems.ScriptHost.FixedStep.TotalSteps == 0
+                 && systems.ScriptHost.FixedStep.AccumulatorSeconds == 0,
+                    "即使帧 delta 很大，暂停时也不得推进物理时钟");
+        }
+
+        public static void TestR25EveryPhysicsStepReceivesConstantDelta()
+        {
+            var script = new CountingScript();
+            var systems = new EngineSystems();
+            Require(systems.ScriptHost.Attach(Load(_ => script)), "应 Attach 成功");
+            // 故意用不等长的帧 delta：固定步收到的 delta 必须恒定，不能是本帧 delta。
+            systems.Tick(0.016f);
+            systems.Tick(0.050f);
+            systems.Tick(0.005f);
+            Require(script.PhysicsDeltas.Count >= 3, "应有多个固定步用于比较");
+            double expected = systems.ScriptHost.FixedStep.FixedDeltaTime;
+            foreach (double d in script.PhysicsDeltas)
+                Require(d == expected, "每个固定步的 delta 必须精确等于 FixedDeltaTime");
+        }
+
+        public static void TestR25MaxStepsClampIsExposedThroughHost()
+        {
+            var script = new CountingScript();
+            var systems = new EngineSystems();
+            Require(systems.ScriptHost.Attach(Load(_ => script)), "应 Attach 成功");
+            systems.ScriptHost.Tick(5.0);   // 直接喂一个超大帧，绕过 EngineSystems
+            Require(systems.ScriptHost.FixedStep.MaxStepsPerTick == 8, "上限应为 8");
+            Require(systems.ScriptHost.PhysicsInvocations == 8, "超大帧只执行 8 步");
+            Require(systems.ScriptHost.FixedStep.ClampedTicks == 1, "触顶必须可观测");
+            Require(systems.ScriptHost.FixedStep.DroppedSeconds > 0,
+                    "丢弃量必须可观测，不静默吞掉");
+        }
+
+        public static void TestR25ContractsDeclareSchedulingOnlyBoundary()
+        {
+            var lp = JsonDocument.Parse(Rd("ide/codeoss/language-profile.json")).RootElement;
+            var sh = lp.GetProperty("scriptHost");
+            Require(sh.GetProperty("physicsFixedStep").GetBoolean(), "契约应声明已接线");
+            Require(sh.GetProperty("physicsSolverPrecisionClaimed").GetBoolean() == false,
+                    "契约不得谎报求解器精度");
+            var ct = JsonDocument.Parse(Rd("integrations/tuan_cli/contract.json")).RootElement;
+            Require(ct.GetProperty("script_host").GetProperty("physics_fixed_step").GetBoolean(),
+                    "Tuan 契约应同步");
+            string spec = Rd("docs/SCRIPTING_ABI_SPEC.md");
+            Require(spec.Contains("调度层", StringComparison.Ordinal)
+                 && spec.Contains("不是物理求解器精度", StringComparison.Ordinal)
+                 && spec.Contains("TimeManager", StringComparison.Ordinal),
+                    "规格文档应写明唯一入口理由与调度层边界");
+            string es = Rd("YamaEngine/Core/EngineSystems.cs");
+            Require(es.Contains("PhysicsScene.Update", StringComparison.Ordinal)
+                 && es.Contains("stub", StringComparison.Ordinal),
+                    "帧循环口径注释应写明 PhysicsScene.Update 是 stub");
+            Require(Rd("docs/ROUND25_DELIVERY.md").Contains("调度层", StringComparison.Ordinal),
+                    "交付文档应写明调度层边界");
         }
 
         private sealed class CountingScript : IScriptLifecycle
@@ -274,9 +394,11 @@ namespace YamaEngine.Tests
             public int ProcessCalls;
             public int PhysicsCalls;
             public int DestroyCalls;
+            public readonly List<double> PhysicsDeltas = new List<double>();
             public void OnReady() { ReadyCalls++; }
             public void OnProcess(double deltaSeconds) { ProcessCalls++; }
-            public void OnPhysics(double deltaSeconds) { PhysicsCalls++; }
+            public void OnPhysics(double deltaSeconds)
+            { PhysicsCalls++; PhysicsDeltas.Add(deltaSeconds); }
             public void OnDestroy() { DestroyCalls++; }
         }
 

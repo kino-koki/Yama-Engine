@@ -15,12 +15,17 @@ namespace YamaEngine.Scripting.Abi
     ///  - 声明式绑定没有可执行 YAMA 源码，这里的断点是**帧级**断点：
     ///    sourcePath 是声明文件路径、line 是约定帧行 FrameLine=1，
     ///    不是 PDB 源码行映射，不是源码级调试。
-    ///  - DispatchProcess 与 DispatchPhysics 同帧调用，不是固定步长物理时钟。
+    ///  - 第二十五轮：OnPhysics 改由 FixedStepClock 按固定步长派发（唯一入口），
+    ///    OnProcess 仍每帧一次；这是**调度层**固定步长，不是物理求解器精度。
     ///  - 不是 VM、不是 DSL 解释器、不执行脚本字节码。
     ///  - 单个脚本抛错由既有 LifecycleDispatcher 隔离，不中断整帧循环，
     ///    但异常会完整暴露在 LifecycleErrors / Errors 里，不吞。
     ///  - 调试暂停（State=Paused）期间每帧仍过 OnBeforeFrame 并计入
     ///    DebugPausedFrames，与 DebugSession "Paused 即不执行" 的契约对齐。
+    ///  - 调试暂停 / 引擎暂停的帧在 return 前**不调用 FixedStep.Advance**，
+    ///    即物理时间冻结；AccumulatorSeconds 不增长、TotalSteps 不增长。
+    ///    注意：这只冻结脚本侧时钟，不改变 EngineSystems.IsPaused，
+    ///    PhysicsScene.Update 仍按帧执行（且是传空 transforms 的 stub）。
     /// </summary>
     public sealed class YamaScriptHost
     {
@@ -32,6 +37,8 @@ namespace YamaEngine.Scripting.Abi
         private readonly List<object> _instances = new List<object>();
         private readonly List<string> _sources = new List<string>();
         private readonly List<string> _errors = new List<string>();
+        /// <summary>脚本 _physics_process 的唯一时间源（第二十五轮指定）。</summary>
+        public FixedStepClock FixedStep { get; } = new FixedStepClock();
         private DebugSession? _debug;
         private int _reportedLifecycleErrors;
 
@@ -40,7 +47,10 @@ namespace YamaEngine.Scripting.Abi
         public int RegisteredLifecycleCount => _lifecycle.Count;
         public long FramesDriven { get; private set; }
         public long ProcessInvocations { get; private set; }
+        /// <summary>OnPhysics 成功派发次数 = 固定步累计执行次数（第二十五轮语义）。</summary>
         public long PhysicsInvocations { get; private set; }
+        /// <summary>本帧确实派发了至少 1 个固定物理步的帧数。</summary>
+        public long PhysicsTicksWithSteps { get; private set; }
         public long PausedFrames { get; private set; }
         public long DebugPausedFrames { get; private set; }
         public long DestroyInvocations { get; private set; }
@@ -65,6 +75,7 @@ namespace YamaEngine.Scripting.Abi
                 return false;
             }
             ResetState();   // 保留已附加的调试会话，只清脚本状态
+            FixedStep.Reset();  // 新的一次挂载从零累计，不继承上一轮余量
             foreach (var binding in result.Bindings) _bindings.Add(binding);
             foreach (var instance in result.Instances) _instances.Add(instance);
             foreach (var path in result.LoadedFiles) _sources.Add(path);
@@ -112,7 +123,15 @@ namespace YamaEngine.Scripting.Abi
             }
 
             ProcessInvocations += _lifecycle.DispatchProcess(deltaSeconds);
-            PhysicsInvocations += _lifecycle.DispatchPhysics(deltaSeconds);
+
+            // 第二十五轮：物理不再「每帧一次」，而是按固定步长累加器派发。
+            // 每步传入同一个 FixedDeltaTime（不是本帧 delta），对齐 Godot 3
+            // 的 _physics_process(delta)。断点/引擎暂停的帧已提前 return，
+            // 不会走到这里 —— 物理时间随之冻结。
+            int steps = FixedStep.Advance(deltaSeconds);
+            if (steps > 0) PhysicsTicksWithSteps++;
+            for (int i = 0; i < steps; i++)
+                PhysicsInvocations += _lifecycle.DispatchPhysics(FixedStep.FixedDeltaTime);
             CollectLifecycleErrors();
 
             if (_debug != null && _debug.State == DebugState.Running)
@@ -130,6 +149,7 @@ namespace YamaEngine.Scripting.Abi
             _instances.Clear();
             _sources.Clear();
             _debug = null;
+            FixedStep.Reset();
         }
 
         private void ResetState()

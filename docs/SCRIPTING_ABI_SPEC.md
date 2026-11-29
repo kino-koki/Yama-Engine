@@ -153,3 +153,67 @@ OnAfterUpdate / DebugTick` 只在 `CodeDebugger.cs` 自己里定义与互相调�
 - 不是 VM、不执行字节码，`vmImplemented=false` 不变。
 - `docs/EDITOR_WIRING.md` 的 E3「断点 UI 是否订阅 `BreakpointHit` / 跨进程
   DAP 传输」仍未核验；S9 只闭合了「帧循环能因断点暂停并读局部变量」这一层。
+
+
+## 8. 第二十五轮：固定步长物理时钟接线，并指定唯一入口
+
+第二十四轮结尾把下一步写成「真机把 `DispatchPhysics` 拆成固定步长物理时钟」。
+本轮先扫了一次全仓，结果不是「没有实现」，而是**实现早就有、却没接进这条
+帧循环**——又是同一类「文件在、接线不在」：
+
+| 已有实现 | 为什么不能作为本帧循环的时间源 |
+|---|---|
+| `Core/TimeManager.cs::GetFixedStepCount(ref float)` | 全局单例 + `Stopwatch` 真实时钟；无头冒烟 / 单测不可复现，多个 `EngineSystems` 还会共享同一累加器 |
+| `Runtime/RuntimeGameLoop.cs::RunFixedSteps` | 构造必须传 `RuntimeWorld` + `IRenderDevice`，`RenderFrame` 走渲染设备；引入 GPU/渲染依赖 |
+| `RuntimeLoopOptions.UseFixedStep` | 默认 `false`，只服务 `RuntimeGameLoop`，不是 `EngineSystems.Tick` 的配置 |
+| `ECS/ComponentSystemGroup.cs`、`Reality/RealityPhysicsWorld.cs` | 有 `FixedStep` 字样，但都不在 `EngineSystems.Tick` 调用链上 |
+
+全仓 `FixedStep` 26 处、`Accumulator` 44 处、`MaxSubSteps` 10 处，而
+`EngineSystems.Tick → YamaScriptHost.Tick` 仍是「每帧一次
+`DispatchPhysics(deltaSeconds)`」，`language-profile.json` 与
+`integrations/tuan_cli/contract.json` 都如实写着 `physicsFixedStep=false`。
+
+### 8.1 唯一入口
+
+新增 `Scripting/Abi/FixedStepClock.cs`，**指定为脚本 `_physics_process`
+的唯一时间源**：确定性（只读调用方给的帧 delta，不读时钟）、无全局状态、
+不碰渲染设备。默认步长 `1/60`、单帧最多 8 步，触顶后显式丢弃超额累计并
+暴露 `DroppedSeconds` / `ClampedTicks`；NaN / Infinity / 负 delta 显式拒绝
+并计入 `RejectedTicks`。全部状态可观测，不静默吞掉。
+
+### 8.2 接线后的帧语义
+
+| 钩子 | 第二十四轮 | 第二十五轮 |
+|---|---|---|
+| `OnProcess` | 每帧一次，传本帧 `deltaSeconds` | **不变**，每帧一次 |
+| `OnPhysics` | 每帧一次，传本帧 `deltaSeconds` | 按 `FixedStep.Advance(deltaSeconds)` 返回的步数循环派发，每步传固定的 `FixedDeltaTime` |
+| 断点暂停 / 引擎暂停 | 脚本不执行，但物理时钟无定义 | `return` 前**不调用 `Advance`**，物理时间冻结（`AccumulatorSeconds` / `TotalSteps` 均不增长） |
+| 契约 | `physicsFixedStep=false` | `physicsFixedStep=true`，新增 `fixedStepEntry` / `maxFixedStepsPerTick` / `physicsSolverPrecisionClaimed=false` |
+
+`YamaScriptHost.PhysicsInvocations` 的语义随之从「每帧一次」变成「固定步数」。
+第二十四轮里 `== 3` 之类的期望值按真实步数改写（3 帧 × `0.016f ≈ 0.048s`
+→ 2 步），**这是语义变更，不是删断言、不是放宽容差**。
+
+### 8.3 硬边界（不谎报）
+
+- **这是调度层固定步长，不是物理求解器精度**。它只决定脚本 `OnPhysics`
+  何时被调用、传多大 delta。`EngineSystems.PhysicsScene.Update` 仍是每帧
+  一次且传空 `transforms` 的 stub；`Reality` 物理内核未接入该帧循环。
+  不宣称精确锥互补、不宣称 LCP/SOCP、不宣称真机 GPU 帧。
+- 断点暂停只冻结**脚本侧**时钟，不改变 `EngineSystems.IsPaused`，
+  `PhysicsScene.Update` 仍按帧执行。这一点如实写在 `EngineSystems.Tick`
+  的口径注释里。
+- 断点仍是**帧级**（声明文件路径 + 约定帧行 1），不是 PDB 源码行映射；
+  不是 VM、不执行字节码，`vmImplemented=false` 不变。
+- `docs/EDITOR_WIRING.md` 的 E3「断点 UI 是否订阅 `BreakpointHit` /
+  跨进程 DAP 传输」本轮静态复核仍为空，未接线。
+- 上游 workbench 未编译、L3 物理裁剪未做、Python 独立门禁未启用、
+  G4–G8 未闭合、未向 Tuan-CLI 写文件。
+
+### 8.4 验收
+
+`FixedStepClockTests` 10 项（纯确定性、无浮点宽容量）+ `YamaScriptHostTests`
+新增 6 项（真实 `EngineSystems.Tick`）+ 1 个程序集级 `[Fact]`，断言覆盖：
+短帧凑步、超大帧钳制、非法 delta 拒绝、Reset、60 帧无漂移、固定 delta
+恒定、暂停/断点冻结时钟、契约与文档口径。同步 hook 36→38、反射断言
+321→337、`[Fact]` 18→19，9 个 SHA-256 重定标。详见 `docs/ROUND25_DELIVERY.md`。

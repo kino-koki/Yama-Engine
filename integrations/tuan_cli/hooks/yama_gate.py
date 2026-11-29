@@ -66,6 +66,9 @@ def checks():
     # 第二十四轮：帧循环接线 + 帧级断点钩子
     has("YamaEngine/Scripting/Abi/YamaScriptHost.cs", "DispatchProcess")
     has("YamaEngine/Core/EngineSystems.cs", "ScriptHost.Tick")
+    # 第二十五轮：确定性固定步长时钟 + 唯一入口契约
+    has("YamaEngine/Scripting/Abi/FixedStepClock.cs", "Advance")
+    has("ide/codeoss/language-profile.json", "fixedStepEntry")
     return out
 
 
