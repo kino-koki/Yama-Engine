@@ -38,6 +38,9 @@ public sealed class NpcDecisionSystem : SystemBaseReal
     private readonly ConcurrentDictionary<string, float> _decisionCooldowns = new();
     private readonly ConcurrentDictionary<string, NpcBrain> _brains = new();
 
+    /// <summary>每个 NPC 的感知系统（视觉范围、威胁检测）。</summary>
+    private readonly ConcurrentDictionary<string, NpcPerception> _perceptions = new();
+
     /// <summary>NPC 决策冷却时间（秒）。</summary>
     public float DecisionCooldown { get; set; } = 2f;
 
@@ -87,18 +90,24 @@ public sealed class NpcDecisionSystem : SystemBaseReal
         {
             if (npc.Health <= 0f) continue;
 
-            // 获取或创建 NpcBrain
+            // 获取或创建 NpcBrain + 感知
             var brain = _brains.GetOrAdd(npc.Name, _ => new NpcBrain(npc));
+            var perception = _perceptions.GetOrAdd(npc.Name, _ => new NpcPerception());
+
+            // 感知扫描：把周围可见角色聚合并触发威胁本能反应
+            var visible = perception.Scan(npc, _world.Characters);
+            bool threatNearby = perception.TriggerThreatResponse(npc);
 
             // 移动执行（每帧同步）
-            brain.Tick(dt);
+            brain.Tick(dt, threatNearby ? _world.Find(perception.NearestThreat!.Name)?.Position : null);
 
-            // 决策冷却
+            // 决策冷却（有近距威胁时提前决策，缩短冷却）
             float cooldown = _decisionCooldowns.GetOrAdd(npc.Name, 0f) - dt;
+            float effective = threatNearby ? DecisionCooldown * 0.3f : DecisionCooldown;
             if (cooldown <= 0f)
             {
-                cooldown = DecisionCooldown;
-                _ = StartDecisionAsync(npc, brain);
+                cooldown = effective;
+                _ = StartDecisionAsync(npc, brain, perception);
             }
             _decisionCooldowns[npc.Name] = cooldown;
         }
@@ -113,29 +122,29 @@ public sealed class NpcDecisionSystem : SystemBaseReal
     }
 
     /// <summary>启动单个 NPC 的 LLM 决策（异步发射，不阻塞帧）。</summary>
-    private async Task StartDecisionAsync(NpcCharacter npc, NpcBrain brain)
+    private async Task StartDecisionAsync(NpcCharacter npc, NpcBrain brain, NpcPerception? perception = null)
     {
         if (_llm == null || !EnableLLMDecision)
         {
-            brain.ApplyHeuristic(BuildContext(npc));
+            brain.ApplyHeuristic(BuildContext(npc, perception));
             return;
         }
 
         try
         {
-            string context = BuildContext(npc);
+            string context = BuildContext(npc, perception);
             await brain.DecideAsync(context, _llm, _cts.Token).ConfigureAwait(false);
         }
         catch (OperationCanceledException) { }
         catch (Exception)
         {
             // LLM 失败静默回退到启发式
-            brain.ApplyHeuristic(BuildContext(npc));
+            brain.ApplyHeuristic(BuildContext(npc, perception));
         }
     }
 
-    /// <summary>构建 NPC 当前情境描述（供 LLM 决策提示词）。</summary>
-    private string BuildContext(NpcCharacter npc)
+    /// <summary>构建 NPC 当前情境描述（供 LLM 决策提示词）。含感知到的周围实体与威胁。</summary>
+    private string BuildContext(NpcCharacter npc, NpcPerception? perception = null)
     {
         var pos = npc.Position;
         string timeOfDay = WorldHour switch
@@ -145,18 +154,34 @@ public sealed class NpcDecisionSystem : SystemBaseReal
             < 18f => "下午",
             _ => "夜晚"
         };
-        return $"位置({pos.X:0},{pos.Z:0})，{timeOfDay}（{WorldHour:0}点），周围有其他角色。";
+        var sb = new System.Text.StringBuilder();
+        sb.Append($"位置({pos.X:0},{pos.Z:0})，{timeOfDay}（{WorldHour:0}点）。");
+        if (perception != null)
+        {
+            perception.Scan(npc, _world.Characters); // 刷新可见列表
+            sb.Append(' ').Append(perception.Describe());
+        }
+        else
+        {
+            sb.Append(" 周围有其他角色。");
+        }
+        return sb.ToString();
     }
 
     /// <summary>获取 NPC 的 NpcBrain（若已注册）。</summary>
     public NpcBrain? GetBrain(string name) =>
         _brains.TryGetValue(name, out var b) ? b : null;
 
+    /// <summary>获取 NPC 的感知系统（若已注册）。</summary>
+    public NpcPerception? GetPerception(string name) =>
+        _perceptions.TryGetValue(name, out var p) ? p : null;
+
     /// <summary>注册 NPC 到世界并创建对应 Brain。</summary>
     public NpcCharacter RegisterNpc(NpcCharacter npc)
     {
         _world.Register(npc);
         _brains[npc.Name] = new NpcBrain(npc);
+        _perceptions[npc.Name] = new NpcPerception();
         _decisionCooldowns[npc.Name] = 0f;
         return npc;
     }

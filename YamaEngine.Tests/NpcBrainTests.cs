@@ -4,6 +4,7 @@
 // 全部 CPU 级确定性，LLM 用离线 mock（不触网）。
 using System;
 using System.Linq;
+using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
 using YamaEngine.AI;
@@ -529,6 +530,63 @@ public static class NpcBrainTests
 
         // 验证世界时间推进
         AssertTrue(world.TimeHours > 8f, $"世界时间应推进，实际={world.TimeHours}。");
+    }
+
+    // ── NPC 感知系统 ────────────────────────────────────────────────
+
+    public static void TestNpcPerceptionScanDetectsNearbyAndFiltersRange()
+    {
+        var self = new NpcCharacter { Name = "观察者", Faction = "守卫", Position = new Vector3(0, 0, 0) };
+        var near = new NpcCharacter { Name = "近邻", Faction = "中立", Position = new Vector3(3, 0, 0) };
+        var far = new NpcCharacter { Name = "远处", Faction = "中立", Position = new Vector3(50, 0, 0) };
+        var others = new List<NpcCharacter> { self, near, far };
+
+        var perception = new NpcPerception { SightRange = 20f };
+        var visible = perception.Scan(self, others);
+
+        // 近的在范围内，远的超出
+        AssertTrue(visible.Any(e => e.Name == "近邻"), "应感知到 3m 内的近邻。");
+        AssertTrue(!visible.Any(e => e.Name == "远处"), "50m 处的实体应超出视觉范围不可见。");
+        AssertTrue(visible.Count == 1, $"应只有 1 个可见实体，实际={visible.Count}。");
+    }
+
+    public static void TestNpcPerceptionDetectsThreatAndTriggersFear()
+    {
+        var self = new NpcCharacter { Name = "村民", Faction = "村民", Position = new Vector3(0, 0, 0) };
+        var enemy = new NpcCharacter { Name = "敌兵", Faction = "敌军", Position = new Vector3(4, 0, 0) };
+        // 建立敌对关系（负值关系 + 非友好派系）
+        self.GetRelationship("敌兵").Change(-50f);
+
+        var perception = new NpcPerception { SightRange = 20f };
+        var others = new List<NpcCharacter> { self, enemy };
+        perception.Scan(self, others);
+
+        var threat = perception.NearestThreat;
+        AssertTrue(threat != null, "应检测到敌对威胁。");
+        AssertTrue(threat!.Name == "敌兵", $"威胁应为「敌兵」，实际={threat.Name}。");
+
+        // 威胁反应：近距离触发恐惧 + 写入记忆
+        self.Emotion.Trigger(NpcEmotionType.Neutral, 0f); // 重置
+        bool triggered = perception.TriggerThreatResponse(self, threatDist: 6f);
+        AssertTrue(triggered, "6m 内敌对目标应触发威胁反应。");
+        AssertTrue(self.Emotion.Get(NpcEmotionType.Fear) > 0f, "威胁反应应提升恐惧情绪。");
+        AssertTrue(self.Memory.Entries.Any(m => m.Subject == "敌兵"), "威胁反应应写入关于敌兵的记忆。");
+    }
+
+    public static void TestNpcPerceptionDescribeFormsReadableContext()
+    {
+        var self = new NpcCharacter { Name = "酒客", Faction = "中立", Position = new Vector3(0, 0, 0) };
+        var a = new NpcCharacter { Name = "吟游诗人", Faction = "中立", Position = new Vector3(2, 0, 0) };
+        var b = new NpcCharacter { Name = "守卫", Faction = "守卫", Position = new Vector3(5, 0, 0) };
+        self.GetRelationship("守卫").Change(-40f);
+
+        var perception = new NpcPerception { SightRange = 20f };
+        perception.Scan(self, new List<NpcCharacter> { self, a, b });
+        string desc = perception.Describe();
+
+        AssertTrue(desc.Contains("吟游诗人"), "情境描述应包含可见的吟游诗人。");
+        AssertTrue(desc.Contains("守卫"), "情境描述应包含守卫。");
+        AssertTrue(desc.Contains("敌对") || desc.Contains("⚠"), "情境描述应标出敌对威胁。");
     }
 }
 

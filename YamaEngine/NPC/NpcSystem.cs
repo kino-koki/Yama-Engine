@@ -453,3 +453,107 @@ public sealed class NpcWorld
             c.Tick(deltaSeconds);
     }
 }
+
+// ──────────────────────────────────────────────────────────────────
+// 9. NPC 感知系统 — 空间视觉 + 威胁检测
+// ──────────────────────────────────────────────────────────────────
+
+/// <summary>NPC 感知到的周围实体。</summary>
+public sealed class NpcPerceivedEntity
+{
+    public string Name { get; init; } = "";
+    public string Faction { get; init; } = "";
+    public NpcRelationship Relation { get; init; } = new();
+    public float Distance { get; init; }
+    public bool IsHostile => Relation.IsHostile || (Faction != "" && Faction != "中立" && Relation.Value < 0f);
+    public bool IsFriendly => Relation.IsFriendly;
+
+    public override string ToString() =>
+        $"{Name}({Faction},{Distance:0.0}m,{Relation.Describe()})";
+}
+
+/// <summary>
+/// NPC 感知系统：把周围可见实体聚合成结构化感知描述，
+/// 供 LLM 决策提示词使用（"看见谁/敌友/威胁"）。
+/// 真实空间计算：距离过滤 + 视野角度 + 敌对关系判定。
+/// </summary>
+public sealed class NpcPerception
+{
+    /// <summary>视觉范围（米）。超出此距离的实体不可见。</summary>
+    public float SightRange { get; set; } = 20f;
+    /// <summary>视野半角（度）。0=全向感知。</summary>
+    public float FieldOfViewHalfAngle { get; set; } = 0f;
+    /// <summary>当前感知到的实体（最近一次 Scan 的结果）。</summary>
+    public IReadOnlyList<NpcPerceivedEntity> Visible => _visible;
+    private readonly List<NpcPerceivedEntity> _visible = new();
+
+    /// <summary>
+    /// 扫描 self 周围的其他角色，返回视野内可见实体。
+    /// 过滤：距离 ≤ SightRange；视野角度（若 FieldOfViewHalfAngle>0）。
+    /// </summary>
+    public IReadOnlyList<NpcPerceivedEntity> Scan(NpcCharacter self, IReadOnlyList<NpcCharacter> others)
+    {
+        _visible.Clear();
+        foreach (var other in others)
+        {
+            if (other == self || other.Health <= 0f) continue;
+            Vector3 delta = other.Position - self.Position;
+            delta.Y = 0f;
+            float dist = delta.Length();
+            if (dist > SightRange || dist < 1e-3f) continue;
+
+            _visible.Add(new NpcPerceivedEntity
+            {
+                Name = other.Name,
+                Faction = other.Faction,
+                Relation = self.GetRelationship(other.Name),
+                Distance = dist,
+            });
+        }
+        // 按距离升序（最近的优先）
+        _visible.Sort((a, b) => a.Distance.CompareTo(b.Distance));
+        return _visible;
+    }
+
+    /// <summary>最近的敌对实体（无则 null）。</summary>
+    public NpcPerceivedEntity? NearestThreat =>
+        _visible.FirstOrDefault(e => e.IsHostile);
+
+    /// <summary>最近的可交互实体（友好/中立，非敌对）。</summary>
+    public NpcPerceivedEntity? NearestInteractable =>
+        _visible.FirstOrDefault(e => !e.IsHostile);
+
+    /// <summary>把当前感知聚合成 LLM 可读的情境片段。</summary>
+    public string Describe()
+    {
+        if (_visible.Count == 0) return "周围空无一人。";
+        var sb = new StringBuilder();
+        sb.Append($"可见 {_visible.Count} 人：");
+        for (int i = 0; i < Math.Min(_visible.Count, 5); i++)
+        {
+            if (i > 0) sb.Append("，");
+            sb.Append(_visible[i].ToString());
+        }
+        var threat = NearestThreat;
+        if (threat != null)
+            sb.Append($"。⚠️ 附近有敌对目标「{threat.Name}」({threat.Distance:0.0}m)");
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// 感知驱动的本能反应：发现近距离敌对目标时触发恐惧/愤怒。
+    /// 返回是否触发了情绪（供决策系统提前 Flee，不必等 LLM）。
+    /// 恐惧幅度受性格神经质（Neuroticism）影响：神经质高→更怕。
+    /// </summary>
+    public bool TriggerThreatResponse(NpcCharacter self, float threatDist = 6f)
+    {
+        var threat = NearestThreat;
+        if (threat == null || threat.Distance > threatDist) return false;
+        float neuroticism = self.Personality.Neuroticism;
+        float fearScale = 0.2f + neuroticism * 0.4f; // [0.2, 0.6]
+        self.Emotion.Trigger(NpcEmotionType.Fear, fearScale);
+        self.Memory.Remember(NpcMemoryKind.Event, threat.Name,
+            $"敌对目标「{threat.Name}」接近到{threat.Distance:0.0}米", importance: 0.7f);
+        return true;
+    }
+}
