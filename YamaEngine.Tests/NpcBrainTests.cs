@@ -588,6 +588,44 @@ public static class NpcBrainTests
         AssertTrue(desc.Contains("守卫"), "情境描述应包含守卫。");
         AssertTrue(desc.Contains("敌对") || desc.Contains("⚠"), "情境描述应标出敌对威胁。");
     }
+
+    public static void TestNpcBrainHeuristicWithPerceptionFleesThreat()
+    {
+        var npc = new NpcCharacter { Name = "胆小村民", Faction = "村民", Position = new Vector3(0, 0, 0) };
+        npc.GetRelationship("强盗").Change(-60f);
+        var brain = new NpcBrain(npc);
+
+        var perception = new NpcPerception { SightRange = 20f };
+        var enemy = new NpcCharacter { Name = "强盗", Faction = "敌军", Position = new Vector3(3, 0, 0) };
+        perception.Scan(npc, new List<NpcCharacter> { npc, enemy });
+
+        var intent = brain.ApplyHeuristicWithPerception("情境", perception);
+        AssertTrue(intent != null, "感知启发式应产生意图。");
+        AssertTrue(intent!.IntentKind == NpcIntentKind.Flee,
+            $"近距威胁应触发 Flee，实际={intent.IntentKind}。");
+        AssertTrue(intent.Target == "强盗", $"逃跑目标应为强盗，实际={intent.Target}。");
+        AssertTrue(brain.IsExecuting, "意图应用后应进入执行状态。");
+    }
+
+    public static void TestNpcBrainHeuristicWithPerceptionSocializesWhenSafe()
+    {
+        // 社交时段（清除默认日程，设全天 Social）+ 附近友好 NPC → TalkTo（无威胁）
+        var npc = new NpcCharacter { Name = "酒客", Faction = "中立", Position = new Vector3(0, 0, 0) };
+        npc.Schedule.Activities.Clear();
+        npc.Schedule.Activities.Add(new NpcScheduleActivity(NpcActivityKind.Social, 0f, 24f)); // 全天社交
+        var brain = new NpcBrain(npc);
+
+        var perception = new NpcPerception { SightRange = 20f };
+        var friend = new NpcCharacter { Name = "吟游诗人", Faction = "中立", Position = new Vector3(2, 0, 0) };
+        npc.GetRelationship("吟游诗人").Change(30f);
+        perception.Scan(npc, new List<NpcCharacter> { npc, friend });
+
+        var intent = brain.ApplyHeuristicWithPerception("情境", perception);
+        AssertTrue(intent != null, "感知启发式应产生意图。");
+        AssertTrue(intent!.IntentKind == NpcIntentKind.TalkTo,
+            $"社交时段遇友好 NPC 应触发 TalkTo，实际={intent.IntentKind}。");
+        AssertTrue(intent.Target == "吟游诗人", $"搭话目标应为吟游诗人，实际={intent.Target}。");
+    }
 }
 
 /// <summary>暴露启发式日程给测试（不污染公共 API）。</summary>

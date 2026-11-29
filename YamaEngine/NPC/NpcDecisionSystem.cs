@@ -126,7 +126,9 @@ public sealed class NpcDecisionSystem : SystemBaseReal
     {
         if (_llm == null || !EnableLLMDecision)
         {
-            brain.ApplyHeuristic(BuildContext(npc, perception));
+            var p = perception ?? new NpcPerception();
+            p.Scan(npc, _world.Characters);
+            brain.ApplyHeuristicWithPerception(BuildContext(npc, perception), p);
             return;
         }
 
@@ -138,8 +140,10 @@ public sealed class NpcDecisionSystem : SystemBaseReal
         catch (OperationCanceledException) { }
         catch (Exception)
         {
-            // LLM 失败静默回退到启发式
-            brain.ApplyHeuristic(BuildContext(npc, perception));
+            // LLM 失败静默回退到感知启发式
+            var p = perception ?? new NpcPerception();
+            p.Scan(npc, _world.Characters);
+            brain.ApplyHeuristicWithPerception(BuildContext(npc, perception), p);
         }
     }
 

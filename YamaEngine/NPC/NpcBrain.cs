@@ -160,6 +160,40 @@ public sealed class NpcBrain
         return intent;
     }
 
+    /// <summary>
+    /// 感知感知的启发式回退：近距威胁→Flee；可交互对象在旁且社交时段→TalkTo；
+    /// 否则退回日程行为。这是 LLM 不可用时的"本能 + 日程"两层决策，
+    /// 保证 NPC 在断网/限流时仍有空间上合理的行为（而非无脑闲逛）。
+    /// </summary>
+    public NpcIntent ApplyHeuristicWithPerception(string context, NpcPerception perception)
+    {
+        // 1. 威胁优先：有近距敌对目标 → 逃离
+        var threat = perception.NearestThreat;
+        if (threat != null && threat.Distance < perception.SightRange * 0.5f)
+        {
+            // 勇敢者（宜人性低/神经质低）可能选择对抗而非逃跑
+            bool brave = _npc.Personality.Neuroticism < 0.3f && _npc.Personality.Agreeableness < 0.4f;
+            var intent = brave
+                ? new NpcIntent { Kind = "Flee", Target = threat.Name, Priority = 0.9f, Reason = $"发现威胁{threat.Name}，准备应对" }
+                : new NpcIntent { Kind = "Flee", Target = threat.Name, Priority = 0.95f, Reason = $"发现威胁{threat.Name}，逃跑" };
+            ApplyIntent(intent);
+            return intent;
+        }
+
+        // 2. 社交：附近有可交互对象且处于社交时段 → 主动搭话
+        var interact = perception.NearestInteractable;
+        var activity = _npc.CurrentActivity(NpcWorld.DefaultHour);
+        if (interact != null && activity == NpcActivityKind.Social && interact.Distance < perception.SightRange * 0.4f)
+        {
+            var intent = new NpcIntent { Kind = "TalkTo", Target = interact.Name, Priority = 0.65f, Reason = $"社交时段遇到{interact.Name}" };
+            ApplyIntent(intent);
+            return intent;
+        }
+
+        // 3. 无威胁无社交 → 日程行为
+        return ApplyHeuristic(context);
+    }
+
     /// <summary>把意图应用到执行状态（设置目标/执行标志）。</summary>
     public void ApplyIntent(NpcIntent intent)
     {
