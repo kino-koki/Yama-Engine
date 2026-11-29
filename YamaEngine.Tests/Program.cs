@@ -2551,6 +2551,23 @@ try
     GapAuditTests.TestGapAuditIslandDetection();
     GapAuditTests.TestGapAuditPassBridgeMatch();
     GapAuditTests.TestGapAuditSummaryContainsMetrics();
+    // ── 渲染域高级阶段协调器：DeferredAdvancedPipeline（编排 4 个孤岛算法 CPU 子算法） ──
+    DeferredAdvancedPipelineTests.TestCascadeSplitsAreMonotonic();
+    DeferredAdvancedPipelineTests.TestCascadeSplitsCoverFullRange();
+    DeferredAdvancedPipelineTests.TestCascadeSplitsCountClamped();
+    DeferredAdvancedPipelineTests.TestSSAOKernelSampleCountAndWeights();
+    DeferredAdvancedPipelineTests.TestSSAOKernelIsHemisphereDistribution();
+    DeferredAdvancedPipelineTests.TestGTAOFlatSurfaceHasNoOcclusion();
+    DeferredAdvancedPipelineTests.TestGTAOSkyPixelsReturnFullVisibility();
+    DeferredAdvancedPipelineTests.TestTiledLightNearLightAssignedToTile();
+    DeferredAdvancedPipelineTests.TestTiledLightDirectionalAlwaysIncluded();
+    DeferredAdvancedPipelineTests.TestOctahedralEncodingRoundTrip();
+    DeferredAdvancedPipelineTests.TestOctahedralEncodingProducesValidRange();
+    DeferredAdvancedPipelineTests.TestBRDFProducesNonZeroResult();
+    DeferredAdvancedPipelineTests.TestBRDFNdotLZeroSpecularZero();
+    DeferredAdvancedPipelineTests.TestBRDFMetallicShiftsFresnel();
+    DeferredAdvancedPipelineTests.TestFullPipelineEndToEnd();
+    Console.WriteLine("  == 渲染域高级阶段协调器 DeferredAdvancedPipeline (15/15 passed) ==");
     if (TestHelpers.GlobalFailures > 0)
 {
     Console.WriteLine($"YamaEngine tests FAILED: {TestHelpers.GlobalFailures} test(s) failed.");

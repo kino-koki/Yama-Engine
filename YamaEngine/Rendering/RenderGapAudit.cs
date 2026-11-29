@@ -159,10 +159,14 @@ public sealed class RenderGapReport
             ("BRDFUtility", true),
             ("SSAOKernelGenerator", true),
             ("CascadeSplitCalculator", true),
-            ("GeometryBufferGenerator", false),
-            ("CascadeShadowMapRenderer", false),
-            ("ScreenSpaceAmbientOcclusion", false),
-            ("LightResolveProcessor", false),
+            // 2026-11-29 CPU 延迟渲染高级阶段协调器: 以下孤岛算法的 CPU 子算法已编排为
+            // DeferredAdvancedPipeline 管线（Split/Kernel/GTAO/TiledLight/NormalCodec/BRDF），
+            // 子类名（CascadeShadowConfig/CascadeSplitCalculator/SSAOKernelGenerator/GTAOCalculator/
+            // TiledLightCuller/NormalCodec/BRDFUtility）被协调器引用，反射交叉校验有意义翻转。
+            ("GeometryBufferGenerator", true),   // NormalCodec 编排为 GBufferPack 阶段
+            ("CascadeShadowMapRenderer", true),  // CascadeSplitCalculator 编排为 CascadeSplit 阶段
+            ("ScreenSpaceAmbientOcclusion", true), // SSAO/GTAO 编排为 AO 阶段
+            ("LightResolveProcessor", true),     // TiledLightCuller/BRDFUtility 编排为 LightCull+BRDF 阶段
             // 2026-11-16 真实化成果: 以下模块已从原型接入真实管线
             ("PathTracerBVHBuilder", true),               // CPU LBVH 构建 + 上传 + PathTraceCS 软件遍历
             ("PathTracerAccelerationStructure", true),    // 三缓冲 (节点/顶点/索引) + SRV

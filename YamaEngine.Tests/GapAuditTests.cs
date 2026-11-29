@@ -151,14 +151,16 @@ public static class GapAuditTests
     public static void TestGapAuditIslandDetection()
     {
         var report = RenderGapReport.Audit();
-        // BRDFUtility 等核心算法应接线
+        // 2026-11-29: DeferredAdvancedPipeline 协调器编排以下算法的 CPU 子算法，
+        // 孤岛表翻转后应全部 Wired
         AssertTrue(report.Items.Any(i => i.Category == "Algorithm" && i.Name == "BRDFUtility" && i.Status == GapStatus.Wired),
             "BRDFUtility 应已接线。");
-        // 仍孤岛的算法应识别为 Gap
-        AssertTrue(report.Items.Any(i => i.Category == "Algorithm" && i.Name == "GeometryBufferGenerator" && i.Status == GapStatus.Gap),
-            "GeometryBufferGenerator 应识别为孤岛。");
-        AssertTrue(report.Items.Any(i => i.Category == "Algorithm" && i.Name == "LightResolveProcessor" && i.Status == GapStatus.Gap),
-            "LightResolveProcessor 应识别为孤岛。");
+        AssertTrue(report.Items.Any(i => i.Category == "Algorithm" && i.Name == "GeometryBufferGenerator" && i.Status == GapStatus.Wired),
+            "GeometryBufferGenerator 的 NormalCodec 应由协调器编排（已翻转）。");
+        AssertTrue(report.Items.Any(i => i.Category == "Algorithm" && i.Name == "LightResolveProcessor" && i.Status == GapStatus.Wired),
+            "LightResolveProcessor 的 BRDFUtility/TiledLightCuller 应由协调器编排（已翻转）。");
+        AssertTrue(report.Items.Any(i => i.Category == "Algorithm" && i.Name == "ScreenSpaceAmbientOcclusion" && i.Status == GapStatus.Wired),
+            "ScreenSpaceAmbientOcclusion 的 SSAO/GTAO 应由协调器编排（已翻转）。");
     }
 
     // ── 9. 缺陷审计：pass 桥接命中 ────────────────────────────────

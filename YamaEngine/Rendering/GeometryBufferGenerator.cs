@@ -207,14 +207,20 @@ namespace YamaEngine.Rendering
         {
             // 把法线映射到八面体表面再展开到 2D
             // 参考: Octahedron Normal Vector Encoding, Cigolle et al. 2014
-            float n = normal.X + normal.Y + normal.Z;
-            if (n < 0)
+            // 标准 Cigolle 2014：先投影到八面体，再折叠 z<0 到中心
+            float n = MathF.Abs(normal.X) + MathF.Abs(normal.Y) + MathF.Abs(normal.Z);
+            float px = normal.X / n;
+            float py = normal.Y / n;
+            if (normal.Z < 0)
             {
-                normal.X = (1.0f - MathF.Abs(normal.Y)) * (normal.X >= 0 ? 1.0f : -1.0f);
-                normal.Y = (1.0f - MathF.Abs(normal.X)) * (normal.Y >= 0 ? 1.0f : -1.0f);
+                // 折叠：px 新值 = (1-|py|)*sign(px)，py 新值 = (1-|px_new|)*sign(py)
+                float origSignX = px >= 0 ? 1.0f : -1.0f;
+                float origSignY = py >= 0 ? 1.0f : -1.0f;
+                float newPx = (1.0f - MathF.Abs(py)) * origSignX;
+                py = (1.0f - MathF.Abs(newPx)) * origSignY;
+                px = newPx;
             }
-            float invN = 1.0f / MathF.Abs(n);
-            return new Vector2(normal.X * invN * 0.5f + 0.5f, normal.Y * invN * 0.5f + 0.5f);
+            return new Vector2(px * 0.5f + 0.5f, py * 0.5f + 0.5f);
         }
 
         /// <summary>Octahedral 解码。</summary>
