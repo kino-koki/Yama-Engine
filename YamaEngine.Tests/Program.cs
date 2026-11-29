@@ -52,7 +52,10 @@ try
     NpcBrainTests.TestNpcPerceptionDescribeFormsReadableContext();
     NpcBrainTests.TestNpcBrainHeuristicWithPerceptionFleesThreat();
     NpcBrainTests.TestNpcBrainHeuristicWithPerceptionSocializesWhenSafe();
-    Console.WriteLine("  == NPC 间 LLM 对话 + 日程生成 + 社交模拟 + ECS 决策系统 + 空间感知 + 本能回退 (13/13 passed) ==");
+    NpcBrainTests.TestNpcNeedsEvolveOverTimeAndTriggerGoals();
+    NpcBrainTests.TestNpcNeedsSatisfactionReducesUrgency();
+    NpcBrainTests.TestNpcNeedsFeedIntentPromptContext();
+    Console.WriteLine("  == NPC 间 LLM 对话 + 日程 + 社交 + ECS 决策 + 感知 + 本能 + 需求动机 (16/16 passed) ==");
     // ── NPC 感知驱动渲染 LOD 跨域测试 ──
     NpcPerceptionRenderLodTests.TestPerceptionDrivenLodKeepsArousedNpcsInDetail();
     NpcPerceptionRenderLodTests.TestPerceptionDrivenLodDropsCalmToBillboardFarAway();

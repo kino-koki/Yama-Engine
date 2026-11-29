@@ -626,6 +626,70 @@ public static class NpcBrainTests
             $"社交时段遇友好 NPC 应触发 TalkTo，实际={intent.IntentKind}。");
         AssertTrue(intent.Target == "吟游诗人", $"搭话目标应为吟游诗人，实际={intent.Target}。");
     }
+
+    // ── NPC 需求/动机系统 ──────────────────────────────────────────
+
+    public static void TestNpcNeedsEvolveOverTimeAndTriggerGoals()
+    {
+        var npc = new NpcCharacter { Name = "居民", Position = new Vector3(0, 0, 0) };
+        var brain = new NpcBrain(npc);
+
+        // 初始需求都低
+        AssertTrue(npc.Needs.Get(NpcNeedType.Hunger) < 0.1f, "初始饥饿应低。");
+
+        // 推进大量时间（无活动=闲逛，饥饿/目标感累积）
+        for (int i = 0; i < 1000; i++)
+            npc.Needs.Tick(npc.Personality, NpcActivityKind.Idle, 0.1f);
+
+        // 饥饿和目标感应显著上升
+        float hunger = npc.Needs.Get(NpcNeedType.Hunger);
+        float purpose = npc.Needs.Get(NpcNeedType.Purpose);
+        AssertTrue(hunger > 0.6f, $"长时间未进食饥饿应高，实际={hunger:0.0}。");
+        AssertTrue(purpose > 0.3f, $"长期闲逛目标感应累积，实际={purpose:0.0}。");
+
+        // 需求驱动意图：饥饿最急 → GoTo 找食物
+        var intent = brain.SelectNeedDrivenIntent();
+        AssertTrue(intent != null, "高饥饿应产生需求驱动意图。");
+        AssertTrue(intent!.IntentKind == NpcIntentKind.GoTo,
+            $"饥饿驱动应为 GoTo 找食物，实际={intent.IntentKind}。");
+    }
+
+    public static void TestNpcNeedsSatisfactionReducesUrgency()
+    {
+        var npc = new NpcCharacter { Name = "居民", Position = new Vector3(0, 0, 0) };
+        // 累积饥饿到很高
+        for (int i = 0; i < 800; i++)
+            npc.Needs.Tick(npc.Personality, NpcActivityKind.Idle, 0.1f);
+        float hungerBefore = npc.Needs.Get(NpcNeedType.Hunger);
+        AssertTrue(hungerBefore > 0.5f, "累积后饥饿应高。");
+
+        // 进食满足
+        npc.Needs.Satisfy(NpcNeedType.Hunger, 0.8f);
+        float hungerAfter = npc.Needs.Get(NpcNeedType.Hunger);
+        AssertTrue(hungerAfter < hungerBefore, "进食后饥饿应下降。");
+
+        // 社交需求：外向者独处时上升，社交后缓解
+        npc.Personality = new NpcPersonality(0.5f, 0.5f, 0.9f, 0.5f, 0.5f); // 高外向
+        for (int i = 0; i < 500; i++)
+            npc.Needs.Tick(npc.Personality, NpcActivityKind.Idle, 0.1f);
+        float socialBefore = npc.Needs.Get(NpcNeedType.Social);
+        npc.Needs.Satisfy(NpcNeedType.Social, 0.5f);
+        AssertTrue(npc.Needs.Get(NpcNeedType.Social) < socialBefore, "社交后社交需求应下降。");
+    }
+
+    public static void TestNpcNeedsFeedIntentPromptContext()
+    {
+        var npc = new NpcCharacter { Name = "饥饿工匠", Occupation = "铁匠", Position = new Vector3(0, 0, 0) };
+        for (int i = 0; i < 900; i++)
+            npc.Needs.Tick(npc.Personality, NpcActivityKind.Work, 0.1f);
+
+        var brain = new NpcBrain(npc);
+        string prompt = brain.BuildIntentPrompt("平原上");
+
+        // 需求应出现在 LLM 提示词中，让模型感知 NPC 内在状态
+        AssertTrue(prompt.Contains("需求") || prompt.Contains("饥饿"),
+            "LLM 提示词应包含内在需求信息（饥饿等）。");
+    }
 }
 
 /// <summary>暴露启发式日程给测试（不污染公共 API）。</summary>

@@ -383,6 +383,11 @@ public sealed class NpcCharacter
     public NpcMemory Memory { get; } = new();
     public NpcSchedule Schedule { get; set; } = NpcSchedule.Default();
     public NpcDialogue Dialogue { get; } = new();
+    /// <summary>
+    /// 内在需求系统（饥饿/精力/社交/安全/目标）。
+    /// 随时间演化，驱动日程之外的自主动机（"我饿了""想找人"）。
+    /// </summary>
+    public NpcNeeds Needs { get; } = new();
 
     private readonly Dictionary<string, NpcRelationship> _relationships = new(StringComparer.OrdinalIgnoreCase);
 
@@ -416,6 +421,9 @@ public sealed class NpcCharacter
         Memory.Tick(deltaSeconds);
         foreach (var r in _relationships.Values)
             r.Tick(deltaSeconds);
+        // 需求演化（秒→小时换算；需求演化用当前日程活动作为情境）
+        float deltaHours = deltaSeconds / 3600f;
+        Needs.Tick(Personality, CurrentActivity(NpcWorld.DefaultHour), deltaHours);
     }
 }
 

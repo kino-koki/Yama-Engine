@@ -55,6 +55,121 @@ public sealed class NpcIntent
 }
 
 // ──────────────────────────────────────────────────────────────────
+// 1.5 NpcNeeds — 效用型需求/动机系统（驱使 NPC 产生自主目标）
+// ──────────────────────────────────────────────────────────────────
+
+/// <summary>NPC 内在需求类型。</summary>
+public enum NpcNeedType
+{
+    Hunger,   // 饥饿：随时间上升，高→寻找食物/进食
+    Energy,   // 精力：白天工作下降，低→休息/回家（与日程互补）
+    Social,   // 社交：独处时上升，高→寻找同伴（受外向性影响）
+    Safety,   // 安全：感知到威胁时骤升，高→逃离/寻求庇护
+    Purpose,  // 目标感：长期无事时上升，高→追求职业/兴趣活动
+}
+
+/// <summary>
+/// NPC 效用型需求系统：每个 NPC 持有一组 [0,1] 内在需求（饥饿/精力/社交/安全/目标），
+/// 随时间演化并受性格/活动调节。需求分值决定效用以选择自主行为目标，
+/// 这让 NPC 在日程之外产生"我饿了要找吃的""独处久了想找人""没事做想干点活"的
+/// 涌现式动机——是行为真实感的关键一环（日程定作息，需求定动机）。
+/// </summary>
+public sealed class NpcNeeds
+{
+    private readonly float[] _values = new float[5]; // 按 NpcNeedType 索引
+
+    /// <summary>各需求当前值 [0,1]（0=满足，1=极度匮乏）。</summary>
+    public float Get(NpcNeedType t) => _values[(int)t];
+    public void Set(NpcNeedType t, float v) => _values[(int)t] = Math.Clamp(v, 0f, 1f);
+    public void Add(NpcNeedType t, float delta) => Set(t, Get(t) + delta);
+
+    /// <summary>
+    /// 推进需求演化。deltaHours 为时间步（小时）。
+    /// 性格调节：外向者社交需求增长快，神经质者安全需求基线高。
+    /// </summary>
+    public void Tick(NpcPersonality personality, NpcActivityKind currentActivity, float deltaHours)
+    {
+        float extro = personality.Extraversion;
+        float neuro = personality.Neuroticism;
+
+        // 饥饿：恒定增长（进食活动会清零）
+        Add(NpcNeedType.Hunger, 0.08f * deltaHours);
+        // 精力：工作/社交消耗，睡眠/休闲/空闲恢复
+        float energyDrain = currentActivity switch
+        {
+            NpcActivityKind.Work => 0.10f,
+            NpcActivityKind.Social => 0.04f,
+            NpcActivityKind.Sleep => -0.30f,
+            NpcActivityKind.Leisure => -0.15f,
+            NpcActivityKind.Idle => -0.05f,
+            _ => 0.02f, // Meal
+        };
+        Add(NpcNeedType.Energy, energyDrain * deltaHours);
+        // 社交：独处/工作积累，社交活动缓解。外向者积累更快。
+        float socialGain = currentActivity == NpcActivityKind.Social ? -0.20f : 0.05f + extro * 0.06f;
+        Add(NpcNeedType.Social, socialGain * deltaHours);
+        // 安全：无威胁时回落到基线（神经质抬高基线），有威胁时由感知系统骤升
+        float safetyBase = 0.05f + neuro * 0.15f;
+        Add(NpcNeedType.Safety, (safetyBase - Get(NpcNeedType.Safety)) * 0.5f * deltaHours);
+        // 目标感：长期闲逛/无所事事时积累，工作/任务缓解
+        float purposeGain = currentActivity switch
+        {
+            NpcActivityKind.Work => -0.15f,
+            NpcActivityKind.Idle => 0.06f + personality.Conscientiousness * 0.05f,
+            _ => 0.01f,
+        };
+        Add(NpcNeedType.Purpose, purposeGain * deltaHours);
+
+        // 全部 clamp
+        for (int i = 0; i < _values.Length; i++) _values[i] = Math.Clamp(_values[i], 0f, 1f);
+    }
+
+    /// <summary>
+    /// 找出当前最匮乏（效用最高）的需求。
+    /// 加权：饥饿/安全是生存需求权重高，其余按人格微调。
+    /// </summary>
+    public (NpcNeedType Need, float Urgency) MostUrgent(NpcPersonality personality)
+    {
+        NpcNeedType best = NpcNeedType.Hunger;
+        float bestScore = -1f;
+        for (int i = 0; i < _values.Length; i++)
+        {
+            float weight = (NpcNeedType)i switch
+            {
+                NpcNeedType.Safety => 1.3f,                 // 生存优先
+                NpcNeedType.Hunger => 1.1f,                 // 饥饿其次
+                NpcNeedType.Energy => 1.0f,
+                NpcNeedType.Social => 0.8f + personality.Extraversion * 0.4f, // 外向者社交重要
+                NpcNeedType.Purpose => 0.7f + personality.Conscientiousness * 0.4f,
+                _ => 1f,
+            };
+            float score = _values[i] * weight;
+            if (score > bestScore) { bestScore = score; best = (NpcNeedType)i; }
+        }
+        return (best, bestScore);
+    }
+
+    /// <summary>需求满足事件（进食/休息/社交后调用，降低对应需求）。</summary>
+    public void Satisfy(NpcNeedType t, float amount) => Add(t, -amount);
+
+    /// <summary>把需求聚合成 LLM 提示词可读片段。</summary>
+    public string Describe()
+    {
+        var parts = new List<string>();
+        void Add(string label, NpcNeedType t)
+        {
+            float v = Get(t);
+            if (v > 0.6f) parts.Add($"{label}({v:0.0},急)");
+            else if (v > 0.3f) parts.Add($"{label}({v:0.0})");
+        }
+        Add("饥饿", NpcNeedType.Hunger); Add("疲劳", NpcNeedType.Energy);
+        Add("想社交", NpcNeedType.Social); Add("不安", NpcNeedType.Safety);
+        Add("想找事做", NpcNeedType.Purpose);
+        return parts.Count == 0 ? "状态良好，无迫切需求。" : "需求：" + string.Join("，", parts) + "。";
+    }
+}
+
+// ──────────────────────────────────────────────────────────────────
 // 2. NpcBrain — LLM 决策循环
 // ──────────────────────────────────────────────────────────────────
 
@@ -88,6 +203,7 @@ public sealed class NpcBrain
         sb.AppendLine($"你是「{_npc.Name}」（{_npc.Occupation}，阵营{_npc.Faction}）的决策大脑。");
         sb.AppendLine($"性格：{_npc.Personality.Describe()}。");
         sb.AppendLine($"心情：{NpcEmotionState.NameOf(_npc.Emotion.Dominant)}（强度{_npc.Emotion.DominantIntensity:0.0}）。");
+        sb.AppendLine($"内在需求：{_npc.Needs.Describe()}");
         sb.AppendLine($"当前日程：{NpcSchedule.NameOf(_npc.CurrentActivity(NpcWorld.DefaultHour))}。");
         sb.AppendLine($"关系：{_npc.GetRelationship("玩家").Value:0}（{_npc.GetRelationship("玩家").Describe()}）。");
         sb.AppendLine($"记忆：{_npc.Memory.Summarize(3)}。");
@@ -95,6 +211,67 @@ public sealed class NpcBrain
         sb.AppendLine("请基于以上做出当下最合理的行为选择，只输出一个 JSON 对象，无其他文字：");
         sb.AppendLine("{\"kind\":\"TalkTo|GoTo|Flee|Work|Socialize|Quest|Wander|Idle\",\"target\":\"实体名或空\",\"x\":0,\"z\":0,\"priority\":0.0到1.0,\"reason\":\"简短理由\"}");
         return sb.ToString();
+    }
+
+    /// <summary>
+    /// 需求驱动的自主意图选择：找出最匮乏的需求，映射为具体行为目标。
+    /// 这是 NPC "动机"层的落地——日程决定作息，需求决定"为什么现在想做这个"。
+    /// 阈值以下的需求不触发行为（返回 null，退回日程/LLM 决策）。
+    /// </summary>
+    public NpcIntent? SelectNeedDrivenIntent(NpcPerception? perception = null)
+    {
+        var (need, urgency) = _npc.Needs.MostUrgent(_npc.Personality);
+        // 紧迫度低于阈值（加权后）不驱动行为，避免每帧都在"找事做"
+        if (urgency < 0.45f) return null;
+
+        // 安全需求：有威胁则让感知/威胁系统处理，这里只在无具体目标时寻求庇护
+        switch (need)
+        {
+            case NpcNeedType.Hunger:
+                return new NpcIntent
+                {
+                    Kind = "GoTo", Target = "食物",
+                    Priority = 0.4f + urgency * 0.4f,
+                    Reason = $"饥饿（{_npc.Needs.Get(NpcNeedType.Hunger):0.0}）去找吃的",
+                };
+            case NpcNeedType.Energy:
+                return new NpcIntent
+                {
+                    Kind = "Idle", Priority = 0.4f + urgency * 0.3f,
+                    Reason = $"疲劳（{_npc.Needs.Get(NpcNeedType.Energy):0.0}）需要休息",
+                };
+            case NpcNeedType.Social:
+                // 附近有可交互对象就搭话，否则走向可能有人处
+                var interact = perception?.NearestInteractable;
+                if (interact != null)
+                    return new NpcIntent
+                    {
+                        Kind = "TalkTo", Target = interact.Name,
+                        Priority = 0.4f + urgency * 0.35f,
+                        Reason = $"想社交（{_npc.Needs.Get(NpcNeedType.Social):0.0}）遇到{interact.Name}",
+                    };
+                return new NpcIntent
+                {
+                    Kind = "Wander", Priority = 0.35f + urgency * 0.25f,
+                    Reason = $"想社交但附近没人，外出找同伴",
+                };
+            case NpcNeedType.Safety:
+                // 无感知威胁但基线不安（神经质高）→ 待在原地/寻求庇护
+                return new NpcIntent
+                {
+                    Kind = "Idle", Priority = 0.35f + urgency * 0.3f,
+                    Reason = $"感到不安（{_npc.Needs.Get(NpcNeedType.Safety):0.0}）谨慎观望",
+                };
+            case NpcNeedType.Purpose:
+                // 职业相关活动（工匠去找活干，学者去研究）
+                return new NpcIntent
+                {
+                    Kind = "Work", Priority = 0.35f + urgency * 0.3f,
+                    Reason = $"无事可做（{_npc.Needs.Get(NpcNeedType.Purpose):0.0}）想干点{_npc.Occupation}的活",
+                };
+            default:
+                return null;
+        }
     }
 
     /// <summary>解析 LLM 输出为意图（容错：剥去代码块、截取首个 JSON）。</summary>
@@ -190,7 +367,15 @@ public sealed class NpcBrain
             return intent;
         }
 
-        // 3. 无威胁无社交 → 日程行为
+        // 3. 需求驱动：饥饿/疲劳/想社交/想找事做等内在动机（优先于日程）
+        var needIntent = SelectNeedDrivenIntent(perception);
+        if (needIntent != null && needIntent.Priority > 0.55f)
+        {
+            ApplyIntent(needIntent);
+            return needIntent;
+        }
+
+        // 4. 无威胁无社交无迫切需求 → 日程行为
         return ApplyHeuristic(context);
     }
 
