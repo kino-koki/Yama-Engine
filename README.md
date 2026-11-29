@@ -1,4 +1,4 @@
-# yama游戏引擎 Yama GamesEngine（仓库名：Yama-Engine）
+﻿# yama游戏引擎 Yama GamesEngine（仓库名：Yama-Engine）
 
 > 使用 C# (.NET 10) 从零构建的游戏/建模引擎原型，目标对标 UE5 级渲染管线，同时保持轻量级一体化工作流。
 
@@ -101,18 +101,19 @@
 ## 项目结构（实测）
 
 ```
-YamaEngine/              引擎核心库 (C# .NET 10, 766 文件, ~26.8 万行；编译通过)
-  ├── Rendering/           渲染管线 (113 文件)
-  ├── Physics/             物理引擎 (82 文件)
-  ├── AI/                  人工智能 (35 文件)
-  ├── Audio/               音频系统 (35 文件)
-  ├── Animation/           动画系统 (34 文件)
-  ├── RHI/                 渲染硬件抽象 (21 文件)
+YamaEngine/              引擎核心库 (C# .NET 10, 909 文件, ~59.3 万行；编译通过)
+  ├── Rendering/           渲染管线 (126 文件)
+  ├── Physics/             物理引擎 (84 文件)
+  ├── AI/                  人工智能 (34 文件)
+  ├── Audio/               音频系统 (41 文件)
+  ├── Animation/           动画系统 (40 文件)
+  ├── NPC/                 AI NPC (12 文件)
+  ├── RHI/                 渲染硬件抽象 (14 文件)
   ├── Vulkan/              Vulkan 后端 (17 文件)
   ├── ECS/                 Archetype ECS (19 文件)
   └── ...                  其余子系统
 YamaEditor/              WinUI 3 编辑器外壳（编译通过）
-YamaEngine.Tests/        单元测试（19 文件，真实断言逻辑，编译通过）
+YamaEngine.Tests/        单元测试（179 文件，真实断言逻辑，编译通过）
 YamaEngineBridge/        C++ native 桥接 (Assimp)
 BlenderBridge / MayaBridge / MaxBridge   DCC 端插件
 ```

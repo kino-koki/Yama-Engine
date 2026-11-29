@@ -1,4 +1,4 @@
-# yama引擎 (Yama Engine) 综合评估报告（修订版）
+﻿# yama引擎 (Yama Engine) 综合评估报告（修订版）
 
 > 评估日期：2026-08-07（基于 .NET 8.0.422 真实 `dotnet build` + 逐文件抽读）
 > 评估范围：仓库 `Yama GamesEngine and Modeling` 全部活动工程
@@ -42,7 +42,7 @@ BlenderBridge / MayaBridge / MaxBridge   DCC 端插件
 
 | 编号 | 问题 | 严重度 |
 |---|---|---|
-| A1 | YamaEngine 为单一巨型库（~40 子系统、766 文件编译进一个 Library），无程序集边界 | 高 |
+| A1 | YamaEngine 为单一巨型库（~40 子系统、909 文件编译进一个 Library），无程序集边界 | 高 |
 | A2 | **同名类型在 `RHI` 与 `Vulkan` 等命名空间被生成了两套**，导致 CS0104 歧义（Vulkan 后端 11 文件因此报错）——这是"分文件批量生成、从未整体编译"的直接证据 | 高 |
 | A3 | 跨命名空间引用大量缺 `using`（CS0246 共 562 处），以及约 10 个被引用却从未定义的幻影类型 | 高 |
 | A4 | 命名空间风格不统一（块式 vs 文件作用域） | 低 |
