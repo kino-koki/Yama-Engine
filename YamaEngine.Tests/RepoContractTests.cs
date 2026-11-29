@@ -492,6 +492,60 @@ namespace YamaEngine.Tests
         }
 
         [Fact]
+        public void TestRound28CameraSyncLoopIsWired()
+        {
+            // 程序集级：E7 相机同步状态层 + 真编辑器相机控制器在真实 CI 里跑一遍。
+            using var controller = new YamaEngine.Editor.EditorCameraController();
+            var adapter = new YamaEngine.Editor.CodeOss.YamaEditorCameraAdapter(controller);
+            Assert.True(adapter.Attached);
+            var pose = adapter.Capture();
+            Assert.NotNull(pose);
+            var moved = new YamaEngine.Editor.CodeOss.YamaCameraPose
+            {
+                Px = 3.5f, Py = 2.0f, Pz = 8.0f, Yaw = 0.1f, Pitch = 0.3f,
+                Fov = 60.0f, Near = 0.1f, Far = 10000.0f, OrthoWidth = 20.0f,
+                OrbitDistance = 12.0f, Mode = 1
+            };
+            Assert.True(adapter.Apply(moved));
+            Assert.True(adapter.Matches(moved));
+
+            var link = new YamaEngine.Editor.CodeOss.YamaCameraSyncLink();
+            var endpoint = new YamaEngine.Editor.CodeOss.YamaCameraSyncEndpoint(link);
+            var a2b = new MemoryStream();
+            var b2a = new MemoryStream();
+            var editor = new YamaEngine.Editor.CodeOss.YamaDebugFrameChannel(b2a, a2b);
+            var runtime = new YamaEngine.Editor.CodeOss.YamaDebugFrameChannel(a2b, b2a);
+            var p = link.PushLocal(moved);
+            link.DrainOutbound();
+            editor.Send("{\"protocolVersion\":1,\"direction\":\"editor->runtime\","
+                + "\"type\":\"camera_pose\",\"requestId\":\"r1\","
+                + "\"payload\":{\"pose\":" + p.ToJson() + "}}");
+            Assert.True(endpoint.ServeOne(runtime));
+            string? ack = editor.Receive();
+            Assert.NotNull(ack);
+            Assert.Contains("\"type\":\"camera_ack\"", ack!);
+            Assert.Contains("\"echoSuppressed\":true", ack!);
+            Assert.Equal(0, link.PendingOutboundCount);
+            Assert.Equal(0L, endpoint.FailedRequests);
+
+            string src = File.ReadAllText(Path.Combine(Root, "YamaEngine", "Editor",
+                "CodeOss", "YamaCameraSync.cs"));
+            Assert.Contains("class YamaCameraSyncLink", src);
+            Assert.Contains("CreateSnapshot()", src);
+            Assert.Contains("RestoreSnapshot(s)", src);
+            string lp = File.ReadAllText(Path.Combine(Root, "ide", "codeoss",
+                "language-profile.json"));
+            Assert.Contains("\"e7CameraSyncWired\": true", lp);
+            Assert.Contains("\"e7EditorUiLoopWired\": false", lp);
+            Assert.Contains("\"e7CrossProcessSync\": false", lp);
+            string schema = File.ReadAllText(Path.Combine(Root, "schemas",
+                "debug-protocol.schema.json"));
+            Assert.Contains("camera_pose", schema);
+            Assert.Contains("camera_ack", schema);
+            Assert.Contains("第二十八轮", schema);
+        }
+
+        [Fact]
         public void TestRound27RemoteInspectorPipeAndProtocolAreWired()
         {
             // 程序集级：E8 消息闭环 + 真实命名管道构造在真实 CI 里跑一遍。

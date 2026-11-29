@@ -75,6 +75,9 @@ def checks():
     # 第二十七轮：E8 远程检查器 + 真实命名管道
     has("YamaEngine/Editor/CodeOss/YamaRemoteInspector.cs", "YamaRemoteInspectorServer")
     has("YamaEngine/Editor/CodeOss/YamaRemoteInspector.cs", "NamedPipeServerStream")
+    # 第二十八轮：E7 相机双向同步状态层 + 真引用编辑器相机控制器
+    has("YamaEngine/Editor/CodeOss/YamaCameraSync.cs", "YamaCameraSyncLink")
+    has("YamaEngine/Editor/CodeOss/YamaCameraSync.cs", "CreateSnapshot")
     return out
 
 

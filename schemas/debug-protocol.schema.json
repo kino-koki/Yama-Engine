@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://yama-engine.dev/schemas/debug-protocol.schema.json",
   "title": "Yama 调试器 / 远程检查器消息协议",
-  "description": "反推自 CodeEditing/CodeDebugger.cs 的公共 API（Breakpoint/StepOver/GetCallStack/GetLocalVariables/EvaluateExpression/WatchWindow）。第二十四轮：帧级断点钩子 OnBeforeFrame/OnAfterFrame 已由 YamaScriptHost 在 EngineSystems.Tick 真实帧循环驱动；声明式绑定按声明文件路径 + 约定帧行判定，不是 PDB 源码行映射。第二十六轮：断点 UI 已订阅 BreakpointHit / StateChanged；标准 Content-Length 帧编解码 + 可注入 Stream 通道 + 消息层↔会话层适配闭环已接线，YamaDapClient 生成的 request 帧真的作用到 DebugSession；第二十七轮：E8 远程检查器接线 —— inspect_node / set_property / get_locals / watch_add / watch_remove / pause 六类消息已有 YamaRemoteInspectorServer 分发；真实 NamedPipeServerStream 监听与帧循环已接线，改动只进内存不落盘；**未起子进程、未跑 WaitForConnection 端到端、TCP 端口仍未接线**。",
+  "description": "反推自 CodeEditing/CodeDebugger.cs 的公共 API（Breakpoint/StepOver/GetCallStack/GetLocalVariables/EvaluateExpression/WatchWindow）。第二十四轮：帧级断点钩子 OnBeforeFrame/OnAfterFrame 已由 YamaScriptHost 在 EngineSystems.Tick 真实帧循环驱动；声明式绑定按声明文件路径 + 约定帧行判定，不是 PDB 源码行映射。第二十六轮：断点 UI 已订阅 BreakpointHit / StateChanged；标准 Content-Length 帧编解码 + 可注入 Stream 通道 + 消息层↔会话层适配闭环已接线，YamaDapClient 生成的 request 帧真的作用到 DebugSession；第二十七轮：E8 远程检查器接线 —— inspect_node / set_property / get_locals / watch_add / watch_remove / pause 六类消息已有 YamaRemoteInspectorServer 分发；真实 NamedPipeServerStream 监听与帧循环已接线，改动只进内存不落盘；**未起子进程、未跑 WaitForConnection 端到端、TCP 端口仍未接线**。第二十八轮：E7 编辑器↔运行时相机 transform 双向同步状态层接线 —— camera_pose / camera_ack 两类消息、逐位 pose、revision LWW、echo suppression、显式冲突计数、确定性回放，真实例化 EditorCameraController 做 Capture/Apply 往返；**未接入 WinUI 编辑器帧循环、未跨进程**（YamaEditor 不在 dotnet CLI 构建范围）。",
   "type": "object",
   "required": [
     "protocolVersion",
@@ -38,7 +38,9 @@
         "set_property",
         "breakpoint_hit",
         "step_completed",
-        "response"
+        "response",
+        "camera_pose",
+        "camera_ack"
       ]
     },
     "requestId": {
@@ -125,6 +127,24 @@
               "nodeId",
               "name",
               "value"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "camera_pose"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "required": [
+              "pose"
             ]
           }
         }

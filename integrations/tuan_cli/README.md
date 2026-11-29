@@ -123,3 +123,14 @@ TCP 端口）仍未接线；断点仍是帧级、不是 VM。详见 `docs/ROUND2
 **命名管道监听已接线 ≠ 整体跨进程会话已启动**：未起子进程、
 CI 未跑端到端连接；断点仍是帧级、不是 PDB、不是 VM。
 详见 `docs/ROUND27_DELIVERY.md`。
+
+
+## E7 相机同步（第二十八轮）
+
+契约 `script_host` 新增 `e7_camera_sync_wired=true`、
+`e7_editor_ui_loop_wired=false`、`e7_cross_process_sync=false`；
+hook 静态核查 42→44。`debug-protocol.schema.json` 新增
+`camera_pose` / `camera_ack` 两类消息。
+
+**同步状态层已接线 ≠ 已接 WinUI 帧循环 / 已跨进程**；
+断点仍是帧级、不是 PDB、不是 VM。详见 `docs/ROUND28_DELIVERY.md`。

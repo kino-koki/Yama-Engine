@@ -47,14 +47,14 @@
     "ide/codeoss/UPSTREAM.lock.json": "E3A3274301ECA5E83FF640EB609077D26F41D32BF2B59B90FCC4592497AE8B6D",
     ".gitmodules": "CBA285B3B0576816A62B4F3AB71701690280F18074069D01C0E8976472A5E4AB",
     "ci/codeoss-gate.yml": "65BB86953B81FC91B1F8019526060F28963489B8F358A3C1F5A7EA6F5E05A26C",
-    "scripts/fetch_codeoss.py": "FF1FAA9FE8680B7A2EFA45E12BCE97E0F3BEA5A1156A8CE37434DF1E3B21DA73",
-    "scripts/build_codeoss_minimal.py": "41BD9D8A678608E65F8079702C0D3BFAA3A4E0A1C5029C81A23DDD5EBC8EC15F",
-    "ide/codeoss/language-profile.json": "7961902F937B6E47A8DD243B47BC3A32FD395D210213643B503FCEA56A8417BF",
+    "scripts/fetch_codeoss.py": "7ECF1BEA0B37FBA1D993278C0D7890A340BA75BB1F9FEE4D15FC1A7049562F24",
+    "scripts/build_codeoss_minimal.py": "38B99FFFC55675BBB49251E828F83593B21688F821719A37314B7A188C5C13F8",
+    "ide/codeoss/language-profile.json": "B868505C6849FAA43815E820144CC672A606C6A91C6712E5040A2E34D2ACCF21",
     "schemas/yama-script.schema.json": "7F4CCC22B9E515D73806A4874D088896897DC4DD923A5567530403B69C3F15A8",
     "scripts/check_yama_project.py": "B7D8C5435D18DA26F9F39B002BA02A586BADA0427DB11A1042549191ED5081E5"
   },
   "minimal_build_script": "scripts/build_codeoss_minimal.py",
   "ci_gate": "ci/codeoss-gate.yml",
   "tuan_action": "verify_codeoss_minimal",
-  "note": "1.148.0（2026-11-24）是当前最新稳定版；本锁把「最轻量」定义为去掉 Electron/原生模块/Marketplace/遥测/品牌/内置扩展下载/更新服务的 web-only 干净 MIT 构建面。MINIMAL.lock.json 自身不进 config_sha256 以避免自引用循环。config_sha256 统一按 LF 归一化后计算（Windows runner 的 core.autocrlf=true 会 checkout 成 CRLF，Python 与 C# 两实现都必须先归一化再算摘要）。 第二十轮：fetch 脚本口径统一、离线校验加反回漂断言、等价门禁语义双实现进 C# xUnit（workflow 写入实测 404，模板仍未启用）；6 个摘要按改动后重新定标。 第二十一轮：加入 language-profile.json 作第 7 个受校验配置，YAMA 主语言强制 / 可插拔语言模块默认零内置；仅收口能力面，未物理裁剪上游源码。 第二十二轮：加入 yama-script.schema.json 与 check_yama_project.py 作第 8/9 个受校验配置；YAMA 行为层声明接线（非 VM），并更正 ABI 规格文档口径。 第二十三轮：*.yscript 扩展名分离 + target 场景节点 + 运行时加载器，9 个摘要按改动后重新定标；仍不编译上游 workbench，不谎报 VM 与帧循环接线。 第二十四轮：YamaScriptHost 接进 EngineSystems.Tick 真实帧循环，S9 帧级断点钩子接线（非源码级 / 非固定步长物理 / 非 VM），9 个摘要按改动后重新定标。 第二十五轮：确定性 FixedStepClock 指定为脚本物理唯一入口，调度层固定步长（非求解器精度），暂停时冻结时钟；9 个摘要按改动后重新定标。 第二十六轮：断点 UI 订阅 BreakpointHit / StateChanged；DAP Content-Length 帧 + Stream 通道 + 会话适配闭环接线，真实跨进程启动仍未接线；9 个摘要按改动后重新定标。 第二十七轮：E8 远程检查器 + 真实命名管道监听接线，未起子进程；9 个摘要按改动后重新定标。"
+  "note": "1.148.0（2026-11-24）是当前最新稳定版；本锁把「最轻量」定义为去掉 Electron/原生模块/Marketplace/遥测/品牌/内置扩展下载/更新服务的 web-only 干净 MIT 构建面。MINIMAL.lock.json 自身不进 config_sha256 以避免自引用循环。config_sha256 统一按 LF 归一化后计算（Windows runner 的 core.autocrlf=true 会 checkout 成 CRLF，Python 与 C# 两实现都必须先归一化再算摘要）。 第二十轮：fetch 脚本口径统一、离线校验加反回漂断言、等价门禁语义双实现进 C# xUnit（workflow 写入实测 404，模板仍未启用）；6 个摘要按改动后重新定标。 第二十一轮：加入 language-profile.json 作第 7 个受校验配置，YAMA 主语言强制 / 可插拔语言模块默认零内置；仅收口能力面，未物理裁剪上游源码。 第二十二轮：加入 yama-script.schema.json 与 check_yama_project.py 作第 8/9 个受校验配置；YAMA 行为层声明接线（非 VM），并更正 ABI 规格文档口径。 第二十三轮：*.yscript 扩展名分离 + target 场景节点 + 运行时加载器，9 个摘要按改动后重新定标；仍不编译上游 workbench，不谎报 VM 与帧循环接线。 第二十四轮：YamaScriptHost 接进 EngineSystems.Tick 真实帧循环，S9 帧级断点钩子接线（非源码级 / 非固定步长物理 / 非 VM），9 个摘要按改动后重新定标。 第二十五轮：确定性 FixedStepClock 指定为脚本物理唯一入口，调度层固定步长（非求解器精度），暂停时冻结时钟；9 个摘要按改动后重新定标。 第二十六轮：断点 UI 订阅 BreakpointHit / StateChanged；DAP Content-Length 帧 + Stream 通道 + 会话适配闭环接线，真实跨进程启动仍未接线；9 个摘要按改动后重新定标。 第二十七轮：E8 远程检查器 + 真实命名管道监听接线，未起子进程；9 个摘要按改动后重新定标。 第二十八轮：E7 相机双向同步状态层接线，未接 WinUI 编辑器帧循环 / 未跨进程；9 个摘要按改动后重新定标。"
 }

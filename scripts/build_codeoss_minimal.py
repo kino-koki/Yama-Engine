@@ -208,6 +208,15 @@ def check():
         errs.append("language-profile 未声明命名管道监听已接线")
     if sh.get("dapChildProcessLaunched") is not False:
         errs.append("language-profile 谎报已启动子进程")
+    # 第二十八轮：E7 相机同步状态层接线，且不得谎报已接 WinUI 帧循环 / 跨进程
+    if sh.get("e7CameraSyncWired") is not True:
+        errs.append("language-profile 未声明 E7 相机同步已接线")
+    if "YamaCameraSync.cs" not in str(sh.get("e7CameraSyncEntry", "")):
+        errs.append("language-profile E7 入口未指向 YamaCameraSync.cs")
+    if sh.get("e7EditorUiLoopWired") is not False:
+        errs.append("language-profile 谎报已接入 WinUI 编辑器帧循环")
+    if sh.get("e7CrossProcessSync") is not False:
+        errs.append("language-profile 谎报 E7 已跨进程")
     try:
         ss = json.load(open(p("schemas/yama-script.schema.json"), "r", encoding="utf-8"))
         if ss.get("$defs", {}).get("TypedValue", {}).get("properties", {}) \

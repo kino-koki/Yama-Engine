@@ -141,3 +141,44 @@ E3 的「断点 UI 订阅」与「远程检查器跨进程通道」继续留到�
 `YamaInspectorStore` / `YamaRemoteInspectorServer` / 字节流帧通道 /
 真实 `NamedPipeServerStream` 构造。详见 `docs/ROUND27_DELIVERY.md`
 与 `docs/SCRIPTING_ABI_SPEC.md` 第 10 节。
+
+
+## 第二十八轮核验更新（E7 相机双向同步状态层）
+
+第二十七轮段末尾写的「E7 实时摄像机复制（编辑器↔运行时 transform 双向
+同步）仍未核验」是当时真实状态，作为历史记录保留，不改写。本轮把 E7
+的**状态层与帧协议**接了起来：
+
+| E7 项 | 之前（第二十七轮） | 现在（第二十八轮） |
+|---|---|---|
+| 同步状态 | 全仓 `CameraTransform` / `RemoteCamera` / `cameraSync` / `camera_sync` / `ReplicationTransform` / `transform_sync` 均 0 处 | **已接线**：`YamaCameraSync.cs` 的 `YamaCameraPose`（逐位 float 比较 + 自研 JSON）、`YamaCameraSyncLink`（revision LWW + echo suppression + 显式冲突计数 + 确定性状态快照/回放） |
+| 帧协议 | `debug-protocol.schema.json` 无相机消息 | **已接线**：`camera_pose` / `camera_ack` 两类消息，`YamaCameraSyncEndpoint` 复用 `YamaDebugFrameChannel` 的 `Content-Length` 帧；未知 type / 非法 JSON / `protocolVersion≠1` / 缺 pose 一律 `error` 非空 + `FailedRequests++` |
+| 编辑器相机来源 | 未接线 | **真实例化**：`YamaEditorCameraAdapter` 真引用 `EditorCameraController.CreateSnapshot()` / `RestoreSnapshot()`；无参构造只 `new EditorCamera()` + `RecalculateVectors()`，不拉 RHI / GPU，CI 可不降级验证；**不改那个 994 行文件一个字** |
+
+**仍然不成立（不谎报）**：
+
+- **未接入 WinUI 编辑器帧循环**。`YamaEditor` 是 WinUI 3 工程，
+  `build.yml` 明确注明它不在 `dotnet CLI` 构建范围（依赖 Windows App SDK
+  与 VS C++ 工作负载）。本轮只在 `YamaEngine`（`dotnet build` 范围内）
+  新增状态层，用可注入双工 `Stream` 验证闭环；`EditorCore.cs` /
+  `App.xaml.cs` / `ViewportCamera3D.cs` 一行未改。
+- **未跨进程**。契约精确拆成 `e7CameraSyncWired=true`、
+  `e7EditorUiLoopWired=false`、`e7CrossProcessSync=false`；
+  `dapChildProcessLaunched` / `dapCrossProcessLaunched` 仍为 false。
+- `EditorEngineBridge.cs` 主体未改；XAML 绑定层、PDB 源码行映射
+  （需要真 YAMA 编译器）、VM、物理求解器精度仍未做。
+- 断点仍是帧级（声明文件路径 + 约定帧行 1）；S7 / S9 / S10 仍未全部闭合。
+
+**第五次并行合入，如实记录**：main 在本轮起点已从 `4179b3300e83`
+前进到 `027174554c0b`，含 `a7484e7b766b`（NavMesh detail mesh /
+SampleHeight 重心插值）、`dd1567ad6a3f`（NPC 空间感知）、
+`027174554c0b`（感知启发式回退）三个 commit，去重后 8 个改动文件；
+develop / feat 当时仍停在 `4179b3300e83`。两个 csproj 都健康
+（测试工程无 `Compile Remove`，主项目保留 `Reality` / `Editor`
+Include），最新 main 的 CI 是 success。本轮 commit 以当前 main 为 parent
+建树，8 个并行文件原样保留，不 force-push 覆盖任何并行历史。
+
+验收：`CameraSyncTests` 10 项 + 1 个程序集级 `[Fact]`
+`TestRound28CameraSyncLoopIsWired`，走真实 `EditorCameraController`
+实例化、字节流帧通道、逐位 pose 与 echo suppression。详见
+`docs/ROUND28_DELIVERY.md` 与 `docs/SCRIPTING_ABI_SPEC.md` 第 11 节。

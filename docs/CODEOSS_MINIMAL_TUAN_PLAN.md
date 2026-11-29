@@ -44,7 +44,7 @@ G4 仍未闭合。
   MCP / 插件子命令 / 独立 CLI **三入口统一委派**到同一个 dispatcher。
 - **C. 双实现门禁**：Python 侧（unittest + `build_codeoss_minimal.py --check`）
   与 C# 侧（12 项新反射断言 + 1 个新 `[Fact]`（第二十轮再加 12 项 + 1 个 `[Fact]`））用同一套 SHA-256 口径，
-  任何一侧漂移都红灯。累计 **365 项**反射断言 + **21** 个 `[Fact]`（第二十七轮后）。
+  任何一侧漂移都红灯。累计 **375 项**反射断言 + **21** 个 `[Fact]`（第二十七轮后）。
 
 ## 2. 阶段与里程碑（每阶段都有可判定验收，不靠口头汇报）
 
@@ -290,7 +290,7 @@ M3 的 `verify_codeoss_minimal` 动作依赖 M1 的脚本，故 M3 单测放在 
 | `YamaRemoteInspector.cs` | `YamaInspectorStore`（`PersistedWrites` 恒为 0）+ `YamaRemoteInspectorServer`（6 类消息分发 / fail-closed）+ `YamaNamedPipeDebugHost`（真实 `NamedPipeServerStream` + `WaitForConnectionAsync` + 帧循环）+ `YamaEditorEngineInspectorAdapter`（真引用 `EditorEngineBridge` 公开状态） | `RemoteInspectorTests` 10 项 |
 | 协议 / 门禁 | `debug-protocol.schema.json` description 更新 + `set_property` 必填条件；`remoteInspectorWired=true`、`dapPipeListenerWired=true`、`dapChildProcessLaunched=false` | hook 42 / 离线校验 / 规格文档第 10 节 / 程序集级 `[Fact]` `TestRound27RemoteInspectorPipeAndProtocolAreWired` |
 
-同步：hook 40→42、反射断言 355→365、`[Fact]` 20→21、
+同步：hook 40→42、反射断言 355→365、`[Fact]` 21→22、
 9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
 **同步修正**：`YamaScriptHostTests.cs` 的 SOTA 计数断言 355→365
 （第二十六轮第二次 Test 红灯的根因）。
@@ -299,3 +299,25 @@ M3 的 `verify_codeoss_minimal` 动作依赖 M1 的脚本，故 M3 单测放在 
 `dapCrossProcessLaunched` 仍为 false；`EditorEngineBridge.cs` 主体未改；
 E7 双向相机同步 / XAML 绑定层 / PDB / VM / 物理求解器精度仍未做。
 详见 `docs/ROUND27_DELIVERY.md`。
+
+
+## 15. M13（第二十八轮）——E7 相机双向同步状态层
+
+| 项 | 落地 | 验收 |
+|---|---|---|
+| `YamaCameraSync.cs` | `YamaCameraPose`（逐位比较 + 自研 JSON）/ `YamaCameraSyncLink`（revision LWW + echo suppression + 显式冲突 + 确定性回放）/ `YamaCameraSyncEndpoint`（camera_pose / camera_ack 帧协议）/ `YamaEditorCameraAdapter`（真引用 `EditorCameraController` 的 CreateSnapshot / RestoreSnapshot） | `CameraSyncTests` 10 项 |
+| 协议 / 门禁 | `debug-protocol.schema.json` 加 `camera_pose` / `camera_ack` + 条件必填；`e7CameraSyncWired=true`、`e7EditorUiLoopWired=false`、`e7CrossProcessSync=false` | hook 44 / 离线校验 / 规格文档第 11 节 / 程序集级 `[Fact]` `TestRound28CameraSyncLoopIsWired` |
+
+同步：hook 42→44、反射断言 365→375、`[Fact]` 21→22、
+9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
+**同步修正**：`YamaScriptHostTests.cs` 的 SOTA 计数断言 365→375，
+并把 `"365 项"` 加入旧计数残留黑名单。
+
+**硬边界**：未接入 WinUI 编辑器帧循环（YamaEditor 不在 dotnet CLI
+构建范围）、未跨进程；`EditorCore.cs` / `EditorEngineBridge.cs` /
+`EditorCameraController.cs` 均未改；XAML 绑定层 / PDB / VM /
+物理求解器精度仍未做。
+
+**第五次并行合入**：main 起点已到 `027174554c0b`（NavMesh +
+NPC 空间感知 + 感知启发式回退三个 commit / 去重后 8 个文件），
+本轮以其为 parent 建树，并行文件原样保留。详见 `docs/ROUND28_DELIVERY.md`。

@@ -156,3 +156,16 @@ process 与 physics 同帧，不是固定步长物理；仍不是 VM。
 **没起子进程、CI 未跑 `WaitForConnection` 端到端**；
 `dapCrossProcessLaunched` 仍为 false；`EditorEngineBridge.cs` 主体未改。
 详见 `docs/ROUND27_DELIVERY.md`。
+
+
+## E7 相机双向同步（第二十八轮）
+
+`YamaCameraSync.cs` 提供逐位 `YamaCameraPose`、`revision` LWW +
+echo suppression + 显式冲突计数的 `YamaCameraSyncLink`、
+`camera_pose` / `camera_ack` 帧协议，以及**真引用**
+`EditorCameraController.CreateSnapshot()` / `RestoreSnapshot()` 的适配器。
+
+**未接入 WinUI 编辑器帧循环、未跨进程**：
+`e7EditorUiLoopWired=false` / `e7CrossProcessSync=false`；
+`EditorCore.cs` / `EditorEngineBridge.cs` / `EditorCameraController.cs`
+均未改。详见 `docs/ROUND28_DELIVERY.md`。

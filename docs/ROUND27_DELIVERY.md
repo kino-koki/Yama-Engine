@@ -116,3 +116,11 @@ E7 编辑器↔运行时相机 transform 双向同步；断点 UI 的 XAML 绑�
 PDB 源码行映射（需要真 YAMA 编译器）；把 `PhysicsScene.Update` 接进
 固定步长并连 Reality 内核（需要真机）；真机编译并按
 `language-profile.json` 做 L3 物理裁剪。
+
+
+> 后续（第二十八轮）：E7 编辑器↔运行时相机 transform 双向同步状态层
+> 接线 —— 逐位 pose、revision LWW、echo suppression、显式冲突计数、
+> 确定性回放、`camera_pose` / `camera_ack` 帧协议，真实例化
+> `EditorCameraController` 做 Capture/Apply 往返。反射断言 365→375、
+> `[Fact]` 21→22、hook 42→44。**仍未接入 WinUI 编辑器帧循环、
+> 仍未跨进程**，如实标注。详见 `docs/ROUND28_DELIVERY.md`。

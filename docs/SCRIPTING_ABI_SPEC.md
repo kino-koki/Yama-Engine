@@ -386,3 +386,81 @@ fail-closed / 帧往返 / 降级路径 / 真实管道构造）+ 1 个程序集�
 → `"365 项"`** —— 第二十六轮第二次 Test 红灯的根因就是改了文档计数
 漏改 C# 侧断言，本轮一次做对，并在本地验收里把 `"355 项"` 加入
 旧计数残留检查。详见 `docs/ROUND27_DELIVERY.md`。
+
+
+## 11. 第二十八轮：E7 编辑器↔运行时相机 transform 双向同步（状态层）
+
+第二十七轮把 E8 接起来后，「下一步」第一条就是 E7 编辑器↔运行时相机
+transform 双向同步，并在 `EDITOR_WIRING.md` 里标成「仍未核验」。
+本轮先扫全仓确认，再接线。
+
+### 11.1 扫描事实
+
+| 现象 | 实测 |
+|---|---|
+| `CameraTransform` / `RemoteCamera` / `ReplicationTransform` | 全仓 **0 处** |
+| `cameraSync` / `camera_sync` / `transform_sync` | 全仓 **0 处** |
+| `EditorCameraController.cs` | 994 行，**已有** `EditorCameraSnapshot` / `CreateSnapshot()` / `RestoreSnapshot()`；无参构造只 `new EditorCamera()` + `RecalculateVectors()`，**不拉 RHI / GPU** |
+| `build.yml` | 明确注明 `YamaEditor` 是 WinUI 3 工程，依赖 Windows App SDK 与 VS C++ 工作负载，**不在 `dotnet CLI` 构建范围** |
+| `EDITOR_WIRING.md` | 第二十七轮段末尾写「E7 实时摄像机复制（编辑器↔运行时 transform 双向同步）仍未核验」 |
+
+与前几轮同类：**协议/状态声明缺位，不是没查清**。但和 E8 不同，
+`EditorCameraController()` 可以在 CI 里真实例化，所以本轮能做到
+「真 Capture / 真 Apply」而不只是降级路径。
+
+### 11.2 新增 `Editor/CodeOss/YamaCameraSync.cs`
+
+| 组件 | 作用 |
+|---|---|
+| `YamaCameraPose` | 与 `EditorCameraSnapshot` 一一对应的扁平数值姿态；自研 JSON（`InvariantCulture` 的 `"R"` 往返），`ExactEquals` 用 `SingleToInt32Bits` **逐位**比较——1 ulp 差异也判为不等。`Revision` / `Origin` 是同步元数据，不参与姿态内容比较 |
+| `YamaCameraSyncLink` | 双向状态机：`PushLocal` 分配 revision 并入待发队列；`ReceiveRemote` 按 revision 做 last-writer-wins。**echo suppression 是硬要求**：远端姿态应用后绝不产生回环 outbound，否则两端无限震荡（Godot 3 远程摄像机复制的经典坑）；同 revision 但内容分歧 → `Conflicts++` 且保留本地、**不静默覆盖**；`SnapshotState` / `RestoreState` 逐位回放，不读时钟、不用 Dictionary 遍历顺序 |
+| `YamaCameraSyncEndpoint` | `camera_pose` 请求 / `camera_ack` 响应，复用 `YamaDebugFrameCodec` 的 `Content-Length` 帧与 `debug-protocol` 消息结构。把 `camera_ack` 当请求、未知 type、非法 JSON、`protocolVersion≠1`、缺 `payload.pose` 一律 `error` 非空 + `FailedRequests++` |
+| `YamaEditorCameraAdapter` | **真引用** `EditorCameraController.CreateSnapshot()` / `RestoreSnapshot()`；`Attached` 可观测，未注入时 `Capture()==null` / `Apply()==false`，不谎报已挂载 |
+
+帧层统一、消息层分开：DAP 给调试器，`debug-protocol` 给远程检查器与
+E7 相机同步，三者共用 `YamaDebugFrameCodec`。
+
+### 11.3 为什么不改 `EditorCore.cs` / `EditorEngineBridge.cs`
+
+`YamaEditor` 是 WinUI 3 工程，`build.yml` 明确说明它不在 `dotnet CLI`
+可构建范围（依赖 Windows App SDK / VS C++ 工作负载）。本轮所有新增都在
+`YamaEngine/Editor/CodeOss/`，由主项目 `<Compile Include="Editor\**\*.cs" />`
+自动纳入，真实参与 `dotnet build -warnaserror` 与 `dotnet test`。
+`EditorCameraController.cs` 一个字未改；`EditorEngineBridge.cs` 一个字未改
+（E8 那轮的结论继续成立）；`EditorCore.cs` 的 `EngineBridge` 注入留到真机。
+
+### 11.4 硬边界（不谎报）
+
+- **未接入 WinUI 编辑器帧循环、未跨进程**。CI 用可注入双工 `Stream`
+  验证双向闭环、echo suppression、冲突计数、状态回放，以及**真实例化**
+  `EditorCameraController` 的 Capture/Apply 往返；`e7EditorUiLoopWired=false`、
+  `e7CrossProcessSync=false` 是硬声明。
+- 契约精确拆字段，不把「部分接线」写成「全部完成」：
+  `e7CameraSyncWired=true` 只表示状态层 + 帧协议，
+  E8 的 `dapChildProcessLaunched` / `dapCrossProcessLaunched` 仍为 false。
+- PDB 源码行映射仍未做（需要真 YAMA 编译器）；断点仍是**帧级**
+  （声明文件路径 + 约定帧行 1），不是源码级调试；不是 VM、
+  不执行字节码，`vmImplemented=false` 不变。
+- 固定步长仍是**调度层**、不是物理求解器精度；`PhysicsScene.Update`
+  仍是每帧一次传空 `transforms` 的 stub，Reality 物理内核未接入该帧循环。
+- 上游 workbench 未编译、L3 物理裁剪未做、Python 独立门禁未启用
+  （token 仅 repo scope，写 workflow 实测 404）、G4–G8 未闭合；
+  未向 Tuan-CLI 写入任何文件。
+- 不删断言、不塞隔离清单、不放宽容差、不吞异常。
+
+### 11.5 验收与数字
+
+`CameraSyncTests` 10 项（逐位 pose / JSON 往返 / revision 与待发 /
+echo suppression / 显式冲突 / 状态回放 / 帧闭环 / fail-closed /
+真控制器往返 / 降级路径）+ 1 个程序集级 `[Fact]`
+`TestRound28CameraSyncLoopIsWired`。
+
+同步：hook 42→44、反射断言 365→375、`[Fact]` 21→22、
+9 个 SHA-256 重定标；命令 14、受校验配置 9 不变。
+**同时同步 `YamaScriptHostTests.cs` 里 `sota.Contains("365 项")`
+→ `"375 项"`**，并把 `"365 项"` 加入本地验收的旧计数残留黑名单
+（第二十六轮第二次 Test 红灯的根因就是漏改这个字符串断言）。
+
+本地验收基线改为从线上当前 main `027174554c0b` 拉取的完整 tree
+（含第五次并行合入的 3 个 commit / 去重后 8 个文件），不再复用上一轮目录。
+详见 `docs/ROUND28_DELIVERY.md`。

@@ -59,6 +59,9 @@ def check():
     if not os.path.isfile(os.path.join(ROOT, "YamaEngine", "Editor", "CodeOss",
                                        "YamaRemoteInspector.cs")):
         errs.append("YamaRemoteInspector.cs 缺失（E8 远程检查器 + 命名管道）")
+    if not os.path.isfile(os.path.join(ROOT, "YamaEngine", "Editor", "CodeOss",
+                                       "YamaCameraSync.cs")):
+        errs.append("YamaCameraSync.cs 缺失（E7 相机双向同步状态层）")
     else:
         lp = load(lp_path)
         pri = lp.get("primary", {})
@@ -94,6 +97,13 @@ def check():
             errs.append("language-profile 未声明命名管道监听已接线")
         if lp.get("scriptHost", {}).get("dapChildProcessLaunched") is not False:
             errs.append("language-profile 谎报已启动子进程")
+        # 第二十八轮：E7 相机同步 + 不谎报 WinUI 帧循环 / 跨进程
+        if lp.get("scriptHost", {}).get("e7CameraSyncWired") is not True:
+            errs.append("language-profile 未声明 E7 相机同步已接线")
+        if lp.get("scriptHost", {}).get("e7EditorUiLoopWired") is not False:
+            errs.append("language-profile 谎报已接入 WinUI 编辑器帧循环")
+        if lp.get("scriptHost", {}).get("e7CrossProcessSync") is not False:
+            errs.append("language-profile 谎报 E7 已跨进程")
     if prod.get("licenseName") != "MIT":
         errs.append("product.json licenseName 不是 MIT")
     if "Visual Studio Code" in str(prod.get("nameShort", "")):
