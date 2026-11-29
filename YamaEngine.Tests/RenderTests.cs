@@ -270,6 +270,53 @@ namespace YamaEngine.Tests
             AssertEqual(2, stats.SparseShadowAtlasEvictedPages, "FrameStats should track VSM evicted pages.");
         }
 
+        /// <summary>GpuDrivenDrawListBuilder 无 HZB 时应按 SortKey 升序排列命令。</summary>
+        public static void TestGpuDrivenDrawListSortsBySortKey()
+        {
+            var candidates = new[]
+            {
+                new GpuDrawCandidate("C", "", "") { SortKey = 30, InstanceCount = 1 },
+                new GpuDrawCandidate("A", "", "") { SortKey = 10, InstanceCount = 1 },
+                new GpuDrawCandidate("B", "", "") { SortKey = 20, InstanceCount = 1 },
+            };
+
+            var list = GpuDrivenDrawListBuilder.Build(candidates);
+
+            AssertEqual(3, list.InputCount, "Draw list should track input candidate count.");
+            AssertEqual(0, list.OccludedCount, "Draw list without HZB should have no occlusion.");
+            AssertEqual(3, list.Commands.Count, "Draw list without HZB should keep all candidates.");
+            AssertEqual("A", list.Commands[0].Name, "Draw list should sort by ascending SortKey (A first).");
+            AssertEqual("B", list.Commands[1].Name, "Draw list should sort by ascending SortKey (B second).");
+            AssertEqual("C", list.Commands[2].Name, "Draw list should sort by ascending SortKey (C third).");
+        }
+
+        /// <summary>SparseShadowAtlasScheduler 应跳过 0 页请求，只分配真实请求。</summary>
+        public static void TestSparseShadowAtlasSchedulerSkipsZeroPageRequest()
+        {
+            var scheduler = new SparseShadowAtlasScheduler(maxPhysicalPages: 10);
+            var requests = new[]
+            {
+                new SparseShadowAtlasRequest("Zero", 0, 10f),
+                new SparseShadowAtlasRequest("Real", 2, 5f),
+            };
+
+            var plan = scheduler.Schedule(requests);
+
+            AssertEqual(2, plan.AllocatedPages.Count, "Scheduler should skip zero-page request.");
+            AssertEqual("Real", plan.AllocatedPages[0].LightName, "First allocated page should be Real.");
+            AssertTrue(plan.AllocatedPages.All(p => p.LightName == "Real"),
+                "Scheduler should not allocate pages for zero-page request.");
+        }
+
+        /// <summary>SparseShadowAtlasScheduler 应拒绝非法预算（0 或负数）。</summary>
+        public static void TestSparseShadowAtlasSchedulerRejectsInvalidBudget()
+        {
+            bool threw = false;
+            try { new SparseShadowAtlasScheduler(maxPhysicalPages: 0); }
+            catch (ArgumentOutOfRangeException) { threw = true; }
+            AssertTrue(threw, "Scheduler should reject zero budget.");
+        }
+
         public static void TestVirtualGeometryBuilderCreatesMeshClusters()
         {
             var mesh = EditableMesh.CreateCube("ClusterCube", 2f);
