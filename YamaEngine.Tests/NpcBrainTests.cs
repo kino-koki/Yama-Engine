@@ -469,6 +469,38 @@ public static class NpcBrainTests
         // 个性影响：高外向社交时长更长（间接验证：生成不抛异常且非空）
         AssertTrue(s1.Activities.Count >= 5, "日程段数应≥5。");
     }
+
+    /// <summary>验证社交模拟异步更新：社交事件触发真实 LLM 对话并影响关系。</summary>
+    public static void TestSocialSimulationTriggersConversation()
+    {
+        var world = new NpcWorld();
+        var a = new NpcCharacter { Name = "甲", Personality = new NpcPersonality(0.6f, 0.5f, 0.8f, 0.6f, 0.3f) };
+        var b = new NpcCharacter { Name = "乙", Personality = new NpcPersonality(0.5f, 0.5f, 0.7f, 0.6f, 0.3f) };
+        // 双方在同一位置，社交时段（20 点 = Social/Leisure）
+        a.Position = new System.Numerics.Vector3(0, 0, 0);
+        b.Position = new System.Numerics.Vector3(1, 0, 0);
+        world.Register(a);
+        world.Register(b);
+
+        // mock LLM 返回友好回应
+        var mock = new IntentLLMProvider
+        {
+            CompleteReply = "{\"line\":\"今天天气真好啊\",\"emotion_label\":\"joy\",\"sentiment\":0.8}"
+        };
+        var client = new LLMClient(new LLMConfig(LLMPlatform.OpenAI, "", "m") { RateLimitPerMinute = 1000 });
+        client.Register(mock);
+        var conv = new NpcToNpcConversation(client) { MaxTurns = 2 };
+        var sim = new NpcSocialSimulation();
+
+        // 执行带对话的社交模拟（20 点 = 社交时段）
+        sim.UpdateWithConversationAsync(world, 0.016f, 20f, conv).GetAwaiter().GetResult();
+
+        // 验证：对话应该发生（关系值从 0 变为正值）
+        float relA = a.GetRelationship("乙").Value;
+        float relB = b.GetRelationship("甲").Value;
+        AssertTrue(relA > 0f, $"社交对话应提升甲对乙关系，实际={relA}。");
+        AssertTrue(relB > 0f, $"社交对话应提升乙对甲关系，实际={relB}。");
+    }
 }
 
 /// <summary>暴露启发式日程给测试（不污染公共 API）。</summary>

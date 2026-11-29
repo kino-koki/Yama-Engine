@@ -349,6 +349,53 @@ public sealed class NpcSocialSimulation
         return copy;
     }
 
+    /// <summary>
+    /// 带真实 LLM 对话的社交模拟更新（异步）。
+    /// 社交事件触发后，自动调用 LLM 生成多轮对话，回写记忆/关系/情感。
+    /// </summary>
+    /// <param name="conversation">对话引擎（可为 null，则退化为无对话的基础社交模拟）。</param>
+    /// <param name="maxConversationsPerFrame">每帧最多触发几次 LLM 对话（避免过载）。</param>
+    public async Task UpdateWithConversationAsync(
+        NpcWorld world, float deltaSeconds, float hour,
+        NpcToNpcConversation? conversation, CancellationToken ct = default,
+        int maxConversationsPerFrame = 1)
+    {
+        Update(world, deltaSeconds, hour);
+
+        if (conversation == null || _pending.Count == 0) return;
+
+        int count = Math.Min(_pending.Count, maxConversationsPerFrame);
+        for (int i = 0; i < count; i++)
+        {
+            var evt = _pending[i];
+            string topic = GenerateSocialTopic(evt);
+            var result = await conversation.ConverseAsync(evt.From, evt.To, topic, ct).ConfigureAwait(false);
+
+            if (result.Success)
+            {
+                // 对话成功：应用关系变化（覆盖基础社交的 +0.5 增进）
+                float netDelta = result.RelationshipDelta - 0.5f; // 减去 Update 里已加的
+                if (MathF.Abs(netDelta) > 0.01f)
+                {
+                    evt.From.GetRelationship(evt.To.Name).Change(netDelta);
+                    evt.To.GetRelationship(evt.From.Name).Change(netDelta);
+                }
+            }
+        }
+    }
+
+    /// <summary>根据社交事件上下文生成对话话题。</summary>
+    private static string GenerateSocialTopic(NpcSocialEvent evt)
+    {
+        return evt.Activity switch
+        {
+            NpcActivityKind.Social => "闲聊今日见闻",
+            NpcActivityKind.Leisure => "分享最近的趣事",
+            NpcActivityKind.Meal => "边吃边聊",
+            _ => "寒暄问候"
+        };
+    }
+
     private static string Key(NpcCharacter a, NpcCharacter b) =>
         string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase) < 0
             ? a.Name + "|" + b.Name : b.Name + "|" + a.Name;

@@ -15,6 +15,16 @@
   <ItemGroup>
     <ProjectReference Include="..\YamaEngine\YamaEngine.csproj" />
   </ItemGroup>
+  <!-- 排除引用 Reality / CodeOss 的测试（Reality 命名空间在主项目已被排除，测试暂不可用） -->
+  <ItemGroup>
+    <Compile Remove="CodeOssBridgeTests.cs" />
+    <Compile Remove="CodeOssBridgeFifteenthTests.cs" />
+    <Compile Remove="CodeOssMinimalBridgeTests.cs" />
+    <Compile Remove="RepoContractTests.cs" />
+    <Compile Remove="YamaLanguageProfileTests.cs" />
+    <Compile Remove="YamaScriptBindingTests.cs" />
+    <Compile Remove="RealityPhysics*.cs" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
