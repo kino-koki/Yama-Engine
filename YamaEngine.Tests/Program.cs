@@ -2336,6 +2336,8 @@ try
     RunPhys("KineticFrictionDecel", () => PhysicsRealismTests.TestKineticFrictionDeceleration());
     RunPhys("Restitution", () => PhysicsRealismTests.TestRestitutionBounceHeightRatio());
     RunPhys("StackStability", () => PhysicsRealismTests.TestStackStability());
+    RunPhys("AdaptiveSubstepsCatchFastBullet", () => PhysicsRealismTests.TestAdaptiveSubstepsCatchFastBullet());
+    RunPhys("AdaptiveSubstepsDisabledMatchesSingle", () => PhysicsRealismTests.TestAdaptiveSubstepsDisabledMatchesSingleStep());
     Console.WriteLine($"  == PhysicsRealism: {physPass}/{physTotal} passed ==");
 
     // ── 运行时子系统 (时间跳变钳制 / FPS 有限性 / 定时事件重入 / 暂停嵌套) ──

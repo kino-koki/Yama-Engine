@@ -357,4 +357,72 @@ public sealed class PhysicsRealismTests
         }
         engine.Dispose();
     }
+
+    /// <summary>
+    /// 14. 自适应子步进：快速小球一帧跨越的距离远大于薄墙厚度 + 球半径的接触窗口，
+    /// 固定 1 子步会穿隧道（CCD 缺失下的经典失败）；开启自适应子步后按 vMax·dt/rMin
+    /// 自动细分，把每子步位移压到小于接触窗口内，拦住球。验证：球停在墙前（X 位置有限且未越过墙）。
+    /// </summary>
+    public static void TestAdaptiveSubstepsCatchFastBullet()
+    {
+        // 场景：薄墙在 x=0（X 方向厚度 0.1），球从 x=-3 以 90 m/s 沿 +X 射向墙。
+        // 90 m/s * (1/60) = 1.5 m/帧；接触窗口 = 墙 half X(0.05) + 球半径(0.1) = 0.15 m。
+        // 1.5 > 0.15 → 固定 1 子步必然一帧跨过墙（隧道）。
+        var engine = CreateEngine(new Vector3(0, -G, 0), 8);
+        engine.EnableAdaptiveSubsteps = true;
+        engine.MinBodyExtent = 0.1f; // 球半径
+        engine.MaxSubsteps = 16;
+
+        var wall = engine.CreateRigidbody(new RigidbodyDescription
+        {
+            Name = "Wall", Type = RigidbodyType.Static, Position = new Vector3(0, 0.5f, 0),
+            Material = new PhysicsMaterial { Name = "Wall", StaticFriction = 0.5f, DynamicFriction = 0.5f, Restitution = 0.0f }
+        });
+        // Box Size 是 full extent：X 厚 0.1（薄），Y 高 2，Z 深 2
+        engine.CreateCollider(new ColliderDescription { Type = ColliderType.Box, Size = new Vector3(0.1f, 2f, 2f) }, wall);
+
+        var ball = engine.CreateRigidbody(new RigidbodyDescription
+        {
+            Name = "Bullet", Type = RigidbodyType.Dynamic,
+            Position = new Vector3(-3f, 0.5f, 0), Velocity = new Vector3(90f, 0, 0),
+            Mass = 1f,
+            Material = new PhysicsMaterial { Name = "Bullet", StaticFriction = 0.3f, DynamicFriction = 0.3f, Restitution = 0.0f }
+        });
+        engine.CreateCollider(new ColliderDescription { Type = ColliderType.Sphere, Radius = 0.1f }, ball);
+
+        // 第一步（球仍 90 m/s 高速）就应触发自适应细分：travel=90·dt·1.1≈1.65 > rMin·MaxSubsteps?
+        // n = ceil(1.65/0.1)=17 → clamp 到 MaxSubsteps=16。断言 >1 证明高速确实细分子步。
+        engine.Step(DT);
+        AssertTrue(engine.LastSubsteps > 1,
+            $"高速第一步应触发自适应子步细分（LastSubsteps>1），实际 LastSubsteps={engine.LastSubsteps}。");
+
+        for (int i = 0; i < 119; i++) engine.Step(DT); // 累计 2 秒，足以让球撞墙
+
+        float ballX = ball.Position.X;
+        // 球应被拦在墙前（x<0 侧），未穿越到墙的另一侧（x>+0.15 视为穿隧道）
+        AssertTrue(float.IsFinite(ballX), "快速球位置应为有限值。");
+        AssertTrue(ballX < 0.15f,
+            $"自适应子步应拦住 90m/s 快速球：球 x 应停在墙前(<0.15)，实际 x={ballX:F3}（穿隧道）。");
+        engine.Dispose();
+    }
+
+    /// <summary>15. 自适应子步关闭时行为与固定 1 子步一致（低速自由落体结果不变，向后兼容）。</summary>
+    public static void TestAdaptiveSubstepsDisabledMatchesSingleStep()
+    {
+        var on = CreateEngine(new Vector3(0, -G, 0), 8);
+        on.EnableAdaptiveSubsteps = true;
+        var bodyOn = CreateBody(on, "B1", new Vector3(0, 100, 0), 1f);
+        for (int i = 0; i < 60; i++) on.Step(DT);
+
+        var off = CreateEngine(new Vector3(0, -G, 0), 8);
+        off.EnableAdaptiveSubsteps = false;
+        var bodyOff = CreateBody(off, "B2", new Vector3(0, 100, 0), 1f);
+        for (int i = 0; i < 60; i++) off.Step(DT);
+
+        // 低速落体：自适应恒为 1 子步，开/关结果应几乎一致（数值路径完全相同）
+        float dY = MathF.Abs(bodyOn.Position.Y - bodyOff.Position.Y);
+        AssertTrue(dY < 1e-5f,
+            $"低速下开/关自适应子步应等价（dY≈0），实际 dY={dY:F8}。");
+        on.Dispose(); off.Dispose();
+    }
 }

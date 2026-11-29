@@ -23,11 +23,29 @@ namespace YamaEngine.Physics.Real
         private int _solverIterations;
         private bool _enableSleep;
         private float _sleepThreshold;
-        
+        private int _lastSubsteps = 1;
+
         public Vector3 Gravity => _gravity;
         public int BodyCount => _rigidbodies.Count;
         public int ColliderCount => _colliders.Count;
         public int ConstraintCount => _constraints.Count;
+
+        /// <summary>上一步实际使用的子步数（诊断用）。</summary>
+        public int LastSubsteps => _lastSubsteps;
+
+        /// <summary>
+        /// 自适应子步进配置。默认开启：按"最快体一帧移动距离 / 最小体半径"估算需要的子步数，
+        /// 快速小物体自动细分防穿隧道；低速场景保持 1 子步（行为与关闭时一致，零额外开销）。
+        /// </summary>
+        public bool EnableAdaptiveSubsteps { get; set; } = true;
+        /// <summary>最大子步数（防极端情况炸性能）。</summary>
+        public int MaxSubsteps { get; set; } = 16;
+        /// <summary>最小体半径估计（米）。用于估算穿透风险；可按体精确注册覆盖。</summary>
+        public float MinBodyExtent { get; set; } = 0.1f;
+        /// <summary>速度安全系数（>1 更保守，多算子步）。</summary>
+        public float SubstepSafetyFactor { get; set; } = 1.1f;
+        /// <summary>滞后窗口：新算子步数与上步差 ≤ 此值且未达上限则保持上步值（防帧间震荡）。</summary>
+        public int SubstepHysteresisBand { get; set; } = 1;
 
         // 诊断用：暴露当前步的接触列表（只读）。
         public System.Collections.Generic.IReadOnlyList<Contact> Contacts => _contactManager.Contacts;
@@ -110,31 +128,78 @@ namespace YamaEngine.Physics.Real
             return spring;
         }
 
+        /// <summary>按体精确注册最小半径（创建体/碰撞体时调用，提高 rMin 估算精度）。</summary>
+        public void RegisterBodyExtent(Rigidbody body, float minExtent)
+        {
+            if (minExtent <= 0f) return;
+            if (minExtent < MinBodyExtent) MinBodyExtent = minExtent;
+        }
+
         /// <summary>
-        /// 物理模拟步骤 - 使用 Semi-Implicit Euler 积分器（稳定且高效）
+        /// 估算本帧应使用的子步数：n = ceil(vMax * dt * safety / rMin)，clamp [1, MaxSubsteps]，
+        /// 带滞后防震荡。低速时返回 1（与关闭自适应时行为一致）。
+        /// </summary>
+        private int ComputeSubsteps(float dt)
+        {
+            if (!EnableAdaptiveSubsteps) return 1;
+
+            float vMax = 0f;
+            foreach (var body in _rigidbodies)
+            {
+                if (body.IsStatic || body.IsSleeping) continue;
+                float s = body.Velocity.Length();
+                if (s > vMax) vMax = s;
+            }
+            if (vMax <= 0f || MinBodyExtent <= 0f) return 1;
+
+            float travel = vMax * dt * SubstepSafetyFactor;
+            int n = (int)MathF.Ceiling(travel / MinBodyExtent);
+            n = Math.Clamp(n, 1, MaxSubsteps);
+
+            // 滞后：新值与上步差在小窗口内且未达上限则保持上步（防帧间震荡）
+            if (_lastSubsteps > 0 && Math.Abs(n - _lastSubsteps) <= SubstepHysteresisBand && _lastSubsteps < MaxSubsteps)
+                n = _lastSubsteps;
+
+            return n;
+        }
+
+        /// <summary>
+        /// 物理模拟步骤 - 使用 Semi-Implicit Euler 积分器（稳定且高效）。
+        /// 自适应子步进：按最快体速度/最小体半径把 dt 拆成 n 个子步，每子步跑完整管线，
+        /// 防快速小物体在一帧内穿越薄碰撞体（穿隧道）。
         /// </summary>
         public void Step(float deltaTime)
         {
             if (deltaTime <= 0f)
                 return;
 
+            int substeps = ComputeSubsteps(deltaTime);
+            _lastSubsteps = substeps;
+            float subDt = deltaTime / substeps;
+
+            for (int i = 0; i < substeps; i++)
+                StepOnce(subDt, isLast: i == substeps - 1);
+        }
+
+        private void StepOnce(float dt, bool isLast)
+        {
             // 1. 应用外力
             ApplyForces();
 
             // 2. 预测位置和速度
-            PredictPositions(deltaTime);
+            PredictPositions(dt);
 
             // 3. 碰撞检测
             DetectCollisions();
 
             // 4. 求解约束（包括碰撞约束）
-            SolveConstraints(deltaTime);
+            SolveConstraints(dt);
 
             // 5. 更新位置和速度
-            UpdatePositions(deltaTime);
+            UpdatePositions(dt);
 
-            // 6. 睡眠检测
-            if (_enableSleep)
+            // 6. 睡眠检测（只在末子步判定一次/Step，避免子步内 SleepTime 误积累过快）
+            if (_enableSleep && isLast)
                 UpdateSleepingBodies();
 
             // 7. 清理临时数据
