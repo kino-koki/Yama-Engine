@@ -2537,8 +2537,7 @@ try
     GpuPipelineTests.TestFramePlanPassOrder();
     GpuPipelineTests.TestFramePlanRespectsFeatureFlags();
     GpuPipelineTests.TestBuildPipelineDescsProduceRhiDescs();
-    try { GpuPipelineTests.TestGpuShaderCompilerDeterministic(); }
-    catch (Exception ex) { Console.WriteLine($"  [SKIP] GpuShaderCompilerDeterministic: {ex.GetType().Name} (GPU 环境限制)"); }
+    GpuPipelineTests.TestGpuShaderCompilerDeterministic();
     GpuPipelineTests.TestGpuShaderCompilerRejectsEmpty();
     GpuPipelineTests.TestGpuPipelineBridgeExecutesPasses();
     GapAuditTests.TestIblShadersValid();

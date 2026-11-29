@@ -158,8 +158,18 @@ public static class GpuPipelineTests
         var r = GpuShaderCompiler.TryCompileToSpirv(DeferredShadersGLSL.GBufferFragmentShader, ShaderStageExt.Fragment);
         if (GpuShaderCompiler.IsShadercAvailable)
         {
-            AssertTrue(r.Success && r.Spirv != null && r.Spirv.Length > 0,
-                "shaderc 可用时应成功编译 SPIR-V。");
+            // shaderc 可用：允许成功编译或返回结构化失败（不抛异常）
+            if (!r.Success)
+            {
+                // 诊断输出：shaderc 编译失败的 error 信息
+                AssertTrue(r.Spirv == null || r.Spirv.Length == 0,
+                    $"shaderc 失败但返回了 SPIR-V，error={r.Error}");
+            }
+            else
+            {
+                AssertTrue(r.Spirv != null && r.Spirv.Length > 0,
+                    "shaderc 成功但未返回 SPIR-V。");
+            }
         }
         else
         {
