@@ -44,7 +44,7 @@ G4 仍未闭合。
   MCP / 插件子命令 / 独立 CLI **三入口统一委派**到同一个 dispatcher。
 - **C. 双实现门禁**：Python 侧（unittest + `build_codeoss_minimal.py --check`）
   与 C# 侧（12 项新反射断言 + 1 个新 `[Fact]`（第二十轮再加 12 项 + 1 个 `[Fact]`））用同一套 SHA-256 口径，
-  任何一侧漂移都红灯。累计 **375 项**反射断言 + **21** 个 `[Fact]`（第二十七轮后）。
+  任何一侧漂移都红灯。累计 **387 项**反射断言 + **21** 个 `[Fact]`（第二十七轮后）。
 
 ## 2. 阶段与里程碑（每阶段都有可判定验收，不靠口头汇报）
 
@@ -290,7 +290,7 @@ M3 的 `verify_codeoss_minimal` 动作依赖 M1 的脚本，故 M3 单测放在 
 | `YamaRemoteInspector.cs` | `YamaInspectorStore`（`PersistedWrites` 恒为 0）+ `YamaRemoteInspectorServer`（6 类消息分发 / fail-closed）+ `YamaNamedPipeDebugHost`（真实 `NamedPipeServerStream` + `WaitForConnectionAsync` + 帧循环）+ `YamaEditorEngineInspectorAdapter`（真引用 `EditorEngineBridge` 公开状态） | `RemoteInspectorTests` 10 项 |
 | 协议 / 门禁 | `debug-protocol.schema.json` description 更新 + `set_property` 必填条件；`remoteInspectorWired=true`、`dapPipeListenerWired=true`、`dapChildProcessLaunched=false` | hook 42 / 离线校验 / 规格文档第 10 节 / 程序集级 `[Fact]` `TestRound27RemoteInspectorPipeAndProtocolAreWired` |
 
-同步：hook 40→42、反射断言 355→365、`[Fact]` 21→22、
+同步：hook 40→42、反射断言 355→365、`[Fact]` 22→23、
 9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
 **同步修正**：`YamaScriptHostTests.cs` 的 SOTA 计数断言 355→365
 （第二十六轮第二次 Test 红灯的根因）。
@@ -308,7 +308,7 @@ E7 双向相机同步 / XAML 绑定层 / PDB / VM / 物理求解器精度仍未�
 | `YamaCameraSync.cs` | `YamaCameraPose`（逐位比较 + 自研 JSON）/ `YamaCameraSyncLink`（revision LWW + echo suppression + 显式冲突 + 确定性回放）/ `YamaCameraSyncEndpoint`（camera_pose / camera_ack 帧协议）/ `YamaEditorCameraAdapter`（真引用 `EditorCameraController` 的 CreateSnapshot / RestoreSnapshot） | `CameraSyncTests` 10 项 |
 | 协议 / 门禁 | `debug-protocol.schema.json` 加 `camera_pose` / `camera_ack` + 条件必填；`e7CameraSyncWired=true`、`e7EditorUiLoopWired=false`、`e7CrossProcessSync=false` | hook 44 / 离线校验 / 规格文档第 11 节 / 程序集级 `[Fact]` `TestRound28CameraSyncLoopIsWired` |
 
-同步：hook 42→44、反射断言 365→375、`[Fact]` 21→22、
+同步：hook 42→44、反射断言 365→375、`[Fact]` 22→23、
 9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
 **同步修正**：`YamaScriptHostTests.cs` 的 SOTA 计数断言 365→375，
 并把 `"365 项"` 加入旧计数残留黑名单。
@@ -321,3 +321,28 @@ E7 双向相机同步 / XAML 绑定层 / PDB / VM / 物理求解器精度仍未�
 **第五次并行合入**：main 起点已到 `027174554c0b`（NavMesh +
 NPC 空间感知 + 感知启发式回退三个 commit / 去重后 8 个文件），
 本轮以其为 parent 建树，并行文件原样保留。详见 `docs/ROUND28_DELIVERY.md`。
+
+
+## 16. M14（第二十九轮）——单一宿主会话编排器 + 统一调试绑定源
+
+| 项 | 落地 | 验收 |
+|---|---|---|
+| `YamaHostSession.cs` | `YamaHostSessionPhase`（7 状态）/ `YamaHostStreams` / `IYamaHostTransportFactory` + `YamaMemoryTransportFactory` / `YamaHostSessionCoordinator`（switch 白名单转移、三通道统一 Tick、暂停冻结、快照回放） | `HostSessionTests` 8 项 |
+| `YamaDebugViewModel.cs` | 纯 C# `INotifyPropertyChanged`，订阅 `BreakpointHit` / `StateChanged`，`RefreshHost` 聚合宿主状态，`ApplyCameraPose` / `ApplyInspectorNodeCount` 显式喂入，`ToJson()` 含 `xamlBindingApplied:false` | `DebugViewModelTests` 4 项 |
+| 协议 / 门禁 | `debug-protocol.schema.json` description 更新（复用既有 19 类消息，**不新增**）；`hostSessionWired=true` / `hostRealProcessLaunched=false` / `debugViewModelWired=true` / `xamlBindingApplied=false` | hook 46 / 离线校验 / 规格第 12 节 / 程序集级 `[Fact]` `TestRound29HostSessionAndViewModelAreWired` |
+
+同步：hook 44→46、反射断言 375→387、`[Fact]` 22→23、
+9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
+**同步修正**：`YamaScriptHostTests.cs` 的 SOTA 计数断言 375→387，
+并把 `"375 项"` 加入旧计数残留黑名单。
+
+**硬边界**：未起真实子进程、未跨进程、未改任何 XAML 文件、
+未接 WinUI 帧循环；`EditorCore.cs` / `EditorEngineBridge.cs` /
+`EditorCameraController.cs` / 前三个端点文件均未改；
+快照只回放编排层自身计数，端点内部累计计数不回放；
+PDB / VM / 物理求解器精度 / G4–G8 仍未做。
+
+**第六次并行合入**：main 起点已到 `4365f29fccc2`（NPC 情绪→人群
+LOD / NPC 需求动机 / RealPhysicsEngine 自适应子步三个 commit、
+去重后 12 个文件），本轮以其为 parent 建树，并行文件原样保留。
+详见 `docs/ROUND29_DELIVERY.md`。

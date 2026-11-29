@@ -217,6 +217,17 @@ def check():
         errs.append("language-profile 谎报已接入 WinUI 编辑器帧循环")
     if sh.get("e7CrossProcessSync") is not False:
         errs.append("language-profile 谎报 E7 已跨进程")
+    # 第二十九轮：单一宿主会话编排器 + 统一绑定源，且不得谎报真进程 / XAML
+    if sh.get("hostSessionWired") is not True:
+        errs.append("language-profile 未声明宿主会话编排器已接线")
+    if "YamaHostSession.cs" not in str(sh.get("hostSessionEntry", "")):
+        errs.append("language-profile 宿主入口未指向 YamaHostSession.cs")
+    if sh.get("hostRealProcessLaunched") is not False:
+        errs.append("language-profile 谎报已启动真实子进程")
+    if sh.get("debugViewModelWired") is not True:
+        errs.append("language-profile 未声明统一调试绑定源已接线")
+    if sh.get("xamlBindingApplied") is not False:
+        errs.append("language-profile 谎报 XAML 绑定层已应用")
     try:
         ss = json.load(open(p("schemas/yama-script.schema.json"), "r", encoding="utf-8"))
         if ss.get("$defs", {}).get("TypedValue", {}).get("properties", {}) \

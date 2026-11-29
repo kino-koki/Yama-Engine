@@ -153,3 +153,11 @@ WinUI 帧循环；宿主 `Process.Start` 起运行时子进程并把
 PDB 源码行映射（需要真 YAMA 编译器）；把 `PhysicsScene.Update` 接进
 固定步长并连 Reality 内核（需要真机）；真机编译并按
 `language-profile.json` 做 L3 物理裁剪。
+
+
+> 后续（第二十九轮）：E7 / E8 / DAP 三个独立端点串成单一宿主会话
+> 编排器（7 状态确定性状态机 + 可注入传输工厂 + 三通道统一 Tick +
+> 非法转移 fail-closed + 快照/回放），并补纯 C# `INotifyPropertyChanged`
+> 统一调试绑定源。反射断言 375→387、`[Fact]` 22→23、hook 44→46。
+> **仍未起真实子进程、仍未跨进程、仍未改 XAML、仍未接 WinUI 帧循环**，
+> 如实标注。详见 `docs/ROUND29_DELIVERY.md`。

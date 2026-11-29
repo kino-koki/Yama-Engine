@@ -125,7 +125,7 @@
     "sourceLevelBreakpoints": false,
     "physicsFixedStep": true,
     "vmImplemented": false,
-    "note": "第二十八轮：E7 编辑器↔运行时相机 transform 双向同步状态层接线。新增 YamaCameraSync.cs：YamaCameraPose（逐位 float 比较 + 自研 JSON）、YamaCameraSyncLink（revision LWW + echo suppression + 显式冲突计数 + 确定性状态快照/回放）、YamaCameraSyncEndpoint（camera_pose / camera_ack 帧协议，复用 Content-Length 帧通道）、YamaEditorCameraAdapter 真引用 EditorCameraController 的 CreateSnapshot / RestoreSnapshot（无参构造不拉 GPU，CI 可真实例化；不改那个 994 行文件一个字）。**e7CameraSyncWired=true 只表示同步状态层 + 帧协议已接线；e7EditorUiLoopWired=false、e7CrossProcessSync=false** —— 未接入 WinUI 编辑器帧循环（YamaEditor 不在 dotnet CLI 构建范围）、未跨进程，EditorCore.cs / EditorEngineBridge.cs 均未改。第二十七轮：E8 远程检查器接线 —— 运行时属性注册表（PersistedWrites 恒为 0，改动不持久化）、消费 debug-protocol 六类消息的服务端、真实 NamedPipeServerStream 监听 + WaitForConnectionAsync + 帧循环，以及把 EditorEngineBridge 公开状态映射成检查器节点的适配器（不改那个 GPU 类）。dapPipeListenerWired=true 只表示命名管道监听这一层已接线；dapChildProcessLaunched=false、dapCrossProcessLaunched 仍为 false —— 没起子进程、CI 未跑 WaitForConnection 端到端。第二十六轮：断点 UI 已订阅 BreakpointHit / StateChanged；DAP Content-Length 帧 + Stream 通道 + 消息层↔会话层适配器已接线。脚本 _physics_process 由 FixedStepClock 固定步长驱动（调度层，非求解器精度），暂停时冻结时钟。断点是帧级（声明文件路径 + 约定帧行 1），不是 PDB 源码行映射；不是 VM；不谎报 S7 / S9 / S10 全部闭合。",
+    "note": "第二十九轮：E7 / E8 / DAP 三个独立端点串成单一宿主会话编排器。新增 YamaHostSession.cs：7 状态确定性状态机（非法转移 fail-closed）、可注入 IYamaHostTransportFactory（CI 内存 Stream / 真机 Process.Start + NamedPipeClientStream）、三通道统一 Tick 分发（DAP > Inspector > Camera）、Paused 冻结、快照/回放；新增 YamaDebugViewModel.cs：纯 C# INotifyPropertyChanged 统一绑定源，订阅 BreakpointHit / StateChanged，聚合宿主 / 相机 / 检查器状态。**hostSessionWired=true 只表示编排状态层 + 可注入工厂已接线；hostRealProcessLaunched=false、xamlBindingApplied=false** —— 未起真实子进程、未跨进程、未改任何 XAML 文件、未接 WinUI 帧循环。第二十八轮：E7 编辑器↔运行时相机 transform 双向同步状态层接线 —— 逐位 pose、revision LWW、echo suppression、显式冲突计数、确定性回放、camera_pose / camera_ack 帧协议，真实例化 EditorCameraController 做 Capture/Apply 往返；未接入 WinUI 编辑器帧循环、未跨进程。第二十七轮：E8 远程检查器 —— 运行时属性注册表（PersistedWrites 恒为 0，改动不持久化）、debug-protocol 六类消息的服务端、真实 NamedPipeServerStream 监听 + WaitForConnectionAsync + 帧循环、EditorEngineBridge 公开状态适配器；dapPipeListenerWired=true 只表示管道监听这一层，dapChildProcessLaunched=false、dapCrossProcessLaunched 仍为 false。第二十六轮：断点 UI 已订阅 BreakpointHit / StateChanged；DAP Content-Length 帧 + Stream 通道 + 消息层↔会话层适配器已接线。脚本 _physics_process 由 FixedStepClock 固定步长驱动（调度层，非求解器精度），暂停时冻结时钟。断点仍是帧级（声明文件路径 + 约定帧行 1），不是 PDB 源码行映射；不是 VM；不谎报 S7 / S9 / S10 全部闭合。",
     "fixedStepEntry": "YamaEngine/Scripting/Abi/FixedStepClock.cs",
     "fixedStepDeltaSeconds": 0.016666666666666666,
     "maxFixedStepsPerTick": 8,
@@ -142,6 +142,13 @@
     "e7CameraSyncWired": true,
     "e7CameraSyncEntry": "YamaEngine/Editor/CodeOss/YamaCameraSync.cs",
     "e7EditorUiLoopWired": false,
-    "e7CrossProcessSync": false
+    "e7CrossProcessSync": false,
+    "hostSessionWired": true,
+    "hostSessionEntry": "YamaEngine/Editor/CodeOss/YamaHostSession.cs",
+    "hostRealProcessLaunched": false,
+    "hostTransportKind": "in-memory",
+    "debugViewModelWired": true,
+    "debugViewModelEntry": "YamaEngine/CodeEditing/YamaDebugViewModel.cs",
+    "xamlBindingApplied": false
   }
 }

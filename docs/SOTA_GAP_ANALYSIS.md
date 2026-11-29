@@ -38,6 +38,7 @@
 | 自研 LSP/DAP 协议面扩展（didChange / completion / 异常断点 / 求值） | 第十五轮 | ✅ CI |
 | 耦合质量选点缩减接入 YrNarrowPhase（默认关闭、零回归） | 第十六轮 | ✅ CI |
 | 全仓第三方引用清单 + 全文无其他引擎源码 URL 门禁 | 第十六轮 | ✅ CI |
+| 单一宿主会话编排器：7 状态确定性状态机 + 可注入传输工厂 + E7/E8/DAP 三通道统一 Tick + 非法转移 fail-closed + 快照/回放；纯 C# 统一调试绑定源（未起真子进程 / 未改 XAML / 未跨进程） | 第二十九轮 | ✅ CI |
 | E7 编辑器↔运行时相机 transform 双向同步：逐位 pose + revision LWW + echo suppression + 显式冲突 + 确定性回放 + camera_pose/ack 帧协议，真实例化 EditorCameraController（未接 WinUI 帧循环 / 未跨进程） | 第二十八轮 | ✅ CI |
 | E8 远程检查器：运行时属性注册表（改动不持久化）+ debug-protocol 六类消息分发 + 真实 NamedPipe 监听与帧循环 + EditorEngineBridge 公开状态适配器（未起子进程 / 未跑端到端连接） | 第二十七轮 | ✅ CI |
 | E3 两项接线：断点 UI 订阅 BreakpointHit / StateChanged；DAP Content-Length 帧 + Stream 通道 + 消息层↔会话层闭环（真实子进程 / 管道监听仍未接线） | 第二十六轮 | ✅ CI |
@@ -53,7 +54,7 @@
 | 病态 K 的收敛边界可判定（残差/解漂移/退回/四开关联动） | 第十八轮 | ✅ CI |
 | 跨接触点 3m×3m 全局块耦合求解接入（默认关闭、零回归、trace 可观测） | 第十七轮 | ✅ CI |
 | 三开关联动验证（全局求解 / 选点缩减 / 单点块解） | 第十七轮 | ✅ CI |
-| **375 项反射断言 + 5 个音频用例真实执行** | `build.yml` Test step | ✅ CI |
+| **387 项反射断言 + 5 个音频用例真实执行** | `build.yml` Test step | ✅ CI |
 
 这一层是**确定性、可回放、云端编译并执行**的，属于可信的工程基线。
 

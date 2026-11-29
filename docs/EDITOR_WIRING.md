@@ -182,3 +182,52 @@ Include），最新 main 的 CI 是 success。本轮 commit 以当前 main 为 p
 `TestRound28CameraSyncLoopIsWired`，走真实 `EditorCameraController`
 实例化、字节流帧通道、逐位 pose 与 echo suppression。详见
 `docs/ROUND28_DELIVERY.md` 与 `docs/SCRIPTING_ABI_SPEC.md` 第 11 节。
+
+
+## 第二十九轮核验更新（单一宿主会话编排器 + 统一调试绑定源）
+
+第二十八轮段末尾把「真机把 `EditorCore.cs` 的 `EngineBridge` 注入适配器
+并接进 WinUI 帧循环」「宿主 `Process.Start` 起运行时子进程」列为下一层。
+本轮不碰 WinUI（仍不在 `dotnet CLI` 构建范围），改为先把**编排状态层**
+补上：三个端点此前各自能跑，但没有任何统一宿主会话。
+
+| 项 | 之前（第二十八轮） | 现在（第二十九轮） |
+|---|---|---|
+| 宿主会话 | 全仓 `YamaHostSession` / `HostCoordinator` / `IProcessLauncher` / `hostSessionWired` 均 0 处 | **已接线**：`YamaHostSession.cs` 的 7 状态确定性状态机 + 可注入 `IYamaHostTransportFactory` + 三通道统一 `Tick` |
+| 端点关系 | E7 相机 / E8 检查器 / DAP 调试三条通道各管各的 | **统一编排**：`Start` 一次建三条通道与三个端点实例，`Tick` 按 DAP > Inspector > Camera 优先级分发，`Pause` 冻结、`Stop` 回收 |
+| 调试绑定源 | `INotifyPropertyChanged` 8 处全在 `YamaEditor/`（WinUI 工程），`YamaEngine/CodeEditing/` 下无统一源 | **已接线**：`YamaDebugViewModel.cs` 纯 C# 绑定源，订阅 `BreakpointHit` / `StateChanged`，聚合宿主 / 相机 / 检查器状态，CI 可真编译真测试 |
+
+**仍然不成立（不谎报）**：
+
+- **未起真实子进程、未跨进程**。`YamaMemoryTransportFactory` 用
+  `MemoryStream` 对做双工通道，`LaunchesRealProcess` 恒 `false` 并透传到
+  `host.RealProcessLaunched`；真机才注入 `Process.Start` +
+  `NamedPipeClientStream` 的真工厂。契约精确拆成
+  `hostSessionWired=true`（编排状态层 + 可注入工厂）、
+  `hostRealProcessLaunched=false`、`dapChildProcessLaunched` /
+  `dapCrossProcessLaunched` 仍为 false。
+- **XAML 绑定层未做**。`xamlBindingApplied=false` 是硬声明；
+  所有 `YamaEditor/**/*.xaml` 一行未改，本轮只提供可绑定数据源
+  （`YamaDebugViewModel`），不谎报 UI 已绑定。
+- `EditorCore.cs` / `App.xaml.cs` / `EditorEngineBridge.cs` /
+  `EditorCameraController.cs` / 前三个端点文件均一行未改；
+  未接 WinUI 帧循环；TCP / LiteNetLib 通道未做。
+- 快照只回放编排层自身状态与分发计数，DAP / Inspector / Camera
+  端点内部累计计数是会话内累积，**不纳入回放**，已写成断言。
+- PDB 源码行映射仍未做（需要真 YAMA 编译器）；断点仍是帧级
+  （声明文件路径 + 约定帧行 1）；不是 VM，`vmImplemented=false` 不变；
+  固定步长仍是调度层、不是物理求解器精度。
+
+验收：`HostSessionTests` 8 项 + `DebugViewModelTests` 4 项 + 1 个程序集级
+`[Fact]` `TestRound29HostSessionAndViewModelAreWired`。详见
+`docs/ROUND29_DELIVERY.md` 与 `docs/SCRIPTING_ABI_SPEC.md` 第 12 节。
+
+**第六次并行合入，如实记录**：本轮起点 main 已从 `158d229bd69d`
+前进到 `4365f29fccc2`，含 `e503c1a49963`（NPC 情绪唤醒驱动人群渲染
+LOD）、`8a97488eb611`（NPC 需求/动机系统）、`4365f29fccc2`
+（RealPhysicsEngine 自适应子步防高速穿透）三个 commit，去重后
+12 个改动文件；develop / feat 当时仍停在 `158d229bd69d`。两个 csproj
+都健康（测试工程无 `Compile Remove`，主项目保留 `Reality` / `Editor`
+/ `CodeEditing` Include），`8a97488eb611` 的 CI 是 success。本轮 commit
+以当前 main 为 parent 建树，12 个并行文件原样保留，不 force-push
+覆盖任何并行历史。

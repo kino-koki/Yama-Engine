@@ -118,7 +118,7 @@
     "source_level_breakpoints": false,
     "physics_fixed_step": true,
     "vm_implemented": false,
-    "boundary": "帧循环与帧级断点钩子已接线；脚本物理由确定性固定步长时钟驱动（调度层，非求解器精度），暂停时冻结时钟。第二十六轮：断点 UI 已订阅 BreakpointHit / StateChanged，DAP Content-Length 帧 + Stream 通道 + 会话适配闭环已接线。第二十七轮：E8 远程检查器接线 —— 运行时属性注册表（改动不持久化）、debug-protocol 六类消息的服务端分发、真实 NamedPipeServerStream 监听 + 帧循环、EditorEngineBridge 公开状态适配器。命名管道监听已接线，但未起子进程、CI 未跑 WaitForConnection 端到端，整体跨进程会话仍为 false。第二十八轮：E7 编辑器↔运行时相机 transform 双向同步状态层接线 —— 逐位 pose、revision LWW、echo suppression、显式冲突计数、确定性回放、camera_pose / camera_ack 帧协议，真实例化 EditorCameraController 做 Capture/Apply 往返。**e7_camera_sync_wired=true 只表示状态层 + 帧协议；e7_editor_ui_loop_wired=false、e7_cross_process_sync=false** —— 未接入 WinUI 编辑器帧循环（YamaEditor 不在 dotnet CLI 构建范围）、未跨进程；EditorCore.cs / EditorEngineBridge.cs / EditorCameraController.cs 均未改。不是 PDB 源码行映射、不是源码级调试、不是 VM。",
+    "boundary": "帧循环与帧级断点钩子已接线；脚本物理由确定性固定步长时钟驱动（调度层，非求解器精度），暂停时冻结时钟。第二十六轮：断点 UI 已订阅 BreakpointHit / StateChanged，DAP Content-Length 帧 + Stream 通道 + 会话适配闭环已接线。第二十七轮：E8 远程检查器接线 —— 运行时属性注册表（改动不持久化）、debug-protocol 六类消息的服务端分发、真实 NamedPipeServerStream 监听 + 帧循环、EditorEngineBridge 公开状态适配器；未起子进程、CI 未跑 WaitForConnection 端到端。第二十八轮：E7 编辑器↔运行时相机 transform 双向同步状态层 —— 逐位 pose、revision LWW、echo suppression、显式冲突计数、确定性回放、camera_pose / camera_ack 帧协议，真实例化 EditorCameraController 做 Capture/Apply 往返；未接入 WinUI 编辑器帧循环、未跨进程。第二十九轮：单一宿主会话编排器 —— 7 状态确定性状态机 + 可注入传输工厂 + 三通道统一 Tick + 非法转移 fail-closed + 快照/回放；纯 C# 统一调试绑定源订阅 BreakpointHit / StateChanged。**host_session_wired=true 只表示编排状态层 + 可注入工厂；host_real_process_launched=false、xaml_binding_applied=false** —— 未起真实子进程、未跨进程、未改 XAML、未接 WinUI 帧循环；EditorCore.cs / EditorEngineBridge.cs / EditorCameraController.cs 均未改。不是 PDB 源码行映射、不是源码级调试、不是 VM。",
     "fixed_step_entry": "YamaEngine/Scripting/Abi/FixedStepClock.cs",
     "fixed_step_delta_seconds": 0.016666666666666666,
     "max_fixed_steps_per_tick": 8,
@@ -135,6 +135,13 @@
     "e7_camera_sync_wired": true,
     "e7_camera_sync_entry": "YamaEngine/Editor/CodeOss/YamaCameraSync.cs",
     "e7_editor_ui_loop_wired": false,
-    "e7_cross_process_sync": false
+    "e7_cross_process_sync": false,
+    "host_session_wired": true,
+    "host_session_entry": "YamaEngine/Editor/CodeOss/YamaHostSession.cs",
+    "host_real_process_launched": false,
+    "host_transport_kind": "in-memory",
+    "debug_view_model_wired": true,
+    "debug_view_model_entry": "YamaEngine/CodeEditing/YamaDebugViewModel.cs",
+    "xaml_binding_applied": false
   }
 }

@@ -283,7 +283,7 @@ namespace YamaEngine.Tests
                  && !wiring.Contains("沙盒没有 SDK", StringComparison.Ordinal),
                     "E3 文档口径应更正");
             string sota = Rd("docs/SOTA_GAP_ANALYSIS.md");
-            Require(sota.Contains("375 项", StringComparison.Ordinal), "SOTA 计数应同步");
+            Require(sota.Contains("387 项", StringComparison.Ordinal), "SOTA 计数应同步");
         }
 
 

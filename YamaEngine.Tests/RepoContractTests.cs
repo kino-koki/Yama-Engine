@@ -492,6 +492,53 @@ namespace YamaEngine.Tests
         }
 
         [Fact]
+        public void TestRound29HostSessionAndViewModelAreWired()
+        {
+            // 程序集级：宿主会话编排器 + 统一绑定源在真实 CI 里跑一遍。
+            var factory = new YamaEngine.Editor.CodeOss.YamaMemoryTransportFactory();
+            var host = new YamaEngine.Editor.CodeOss.YamaHostSessionCoordinator(factory);
+            Assert.True(host.Start());
+            Assert.Equal(YamaEngine.Editor.CodeOss.YamaHostSessionPhase.Running, host.Phase);
+            Assert.False(host.RealProcessLaunched);
+            Assert.Equal(3, factory.Connections);
+            var peer = host.PeerChannel(YamaEngine.Editor.CodeOss.YamaHostSessionCoordinator.EndpointDap)!;
+            peer.Send("{\"seq\":1,\"command\":\"stackTrace\"}");
+            Assert.Equal(1, host.Tick());
+            Assert.Equal(1L, host.HandledDap);
+            Assert.True(host.Pause());
+            Assert.Equal(0, host.Tick());
+            Assert.Equal(1L, host.SkippedTicksWhilePaused);
+
+            var vm = new YamaEngine.CodeEditing.YamaDebugViewModel();
+            vm.RefreshHost(host);
+            Assert.Equal("Paused", vm.HostPhase);
+            Assert.False(vm.HostRealProcessLaunched);
+            Assert.False(vm.XamlBindingApplied);
+            Assert.Contains("\"xamlBindingApplied\":false", vm.ToJson());
+            vm.Dispose();
+
+            string src = File.ReadAllText(Path.Combine(Root, "YamaEngine", "Editor",
+                "CodeOss", "YamaHostSession.cs"));
+            Assert.Contains("class YamaHostSessionCoordinator", src);
+            Assert.Contains("IYamaHostTransportFactory", src);
+            Assert.Contains("FailedTransitions", src);
+            string vmsrc = File.ReadAllText(Path.Combine(Root, "YamaEngine", "CodeEditing",
+                "YamaDebugViewModel.cs"));
+            Assert.Contains("INotifyPropertyChanged", vmsrc);
+            Assert.Contains("BreakpointHit +=", vmsrc);
+            Assert.Contains("StateChanged +=", vmsrc);
+            string lp = File.ReadAllText(Path.Combine(Root, "ide", "codeoss",
+                "language-profile.json"));
+            Assert.Contains("\"hostSessionWired\": true", lp);
+            Assert.Contains("\"hostRealProcessLaunched\": false", lp);
+            Assert.Contains("\"debugViewModelWired\": true", lp);
+            Assert.Contains("\"xamlBindingApplied\": false", lp);
+            string schema = File.ReadAllText(Path.Combine(Root, "schemas",
+                "debug-protocol.schema.json"));
+            Assert.Contains("第二十九轮", schema);
+        }
+
+        [Fact]
         public void TestRound28CameraSyncLoopIsWired()
         {
             // 程序集级：E7 相机同步状态层 + 真编辑器相机控制器在真实 CI 里跑一遍。

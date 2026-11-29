@@ -134,3 +134,14 @@ hook 静态核查 42→44。`debug-protocol.schema.json` 新增
 
 **同步状态层已接线 ≠ 已接 WinUI 帧循环 / 已跨进程**；
 断点仍是帧级、不是 PDB、不是 VM。详见 `docs/ROUND28_DELIVERY.md`。
+
+
+## 单一宿主会话编排器（第二十九轮）
+
+契约 `script_host` 新增 `host_session_wired=true`、
+`host_real_process_launched=false`、`debug_view_model_wired=true`、
+`xaml_binding_applied=false`；hook 静态核查 44→46。
+`debug-protocol.schema.json` 只更新 description，不新增消息类型。
+
+**编排状态层已接线 ≠ 已起真实子进程 / 已改 XAML / 已跨进程**；
+断点仍是帧级、不是 PDB、不是 VM。详见 `docs/ROUND29_DELIVERY.md`。

@@ -78,6 +78,9 @@ def checks():
     # 第二十八轮：E7 相机双向同步状态层 + 真引用编辑器相机控制器
     has("YamaEngine/Editor/CodeOss/YamaCameraSync.cs", "YamaCameraSyncLink")
     has("YamaEngine/Editor/CodeOss/YamaCameraSync.cs", "CreateSnapshot")
+    # 第二十九轮：单一宿主会话编排器 + 纯 C# 统一调试绑定源
+    has("YamaEngine/Editor/CodeOss/YamaHostSession.cs", "YamaHostSessionCoordinator")
+    has("YamaEngine/CodeEditing/YamaDebugViewModel.cs", "INotifyPropertyChanged")
     return out
 
 

@@ -169,3 +169,16 @@ echo suppression + 显式冲突计数的 `YamaCameraSyncLink`、
 `e7EditorUiLoopWired=false` / `e7CrossProcessSync=false`；
 `EditorCore.cs` / `EditorEngineBridge.cs` / `EditorCameraController.cs`
 均未改。详见 `docs/ROUND28_DELIVERY.md`。
+
+
+## 单一宿主会话编排器（第二十九轮）
+
+`YamaHostSession.cs` 把 E7 相机 / E8 检查器 / DAP 调试三个独立端点
+串成一条 7 状态会话：`Start` 建三通道、`Tick` 按优先级分发、
+`Pause` 冻结、非法转移 fail-closed、快照/回放。
+`YamaDebugViewModel.cs` 是纯 C# `INotifyPropertyChanged` 统一绑定源。
+
+**未起真实子进程、未跨进程、未改 XAML、未接 WinUI 帧循环**：
+`hostRealProcessLaunched=false` / `xamlBindingApplied=false`；
+`EditorCore.cs` / `EditorEngineBridge.cs` / `EditorCameraController.cs`
+均未改。详见 `docs/ROUND29_DELIVERY.md`。
