@@ -104,3 +104,40 @@ E3 的「断点 UI 订阅」与「远程检查器跨进程通道」继续留到�
 1 个程序集级 `[Fact]` `TestRound26BreakpointUiAndDapLoopAreWired`，
 全部走真实 `CodeEditorViewModel` / `DebugSession` / 字节流帧通道。
 详见 `docs/ROUND26_DELIVERY.md` 与 `docs/SCRIPTING_ABI_SPEC.md` 第 9 节。
+
+
+## 第二十七轮核验更新（E8 远程检查器）
+
+上面表格里 E8 的「需核验 IPC 通道」、第二十六轮段末尾的
+「`EditorEngineBridge.cs` 本轮未改动，E7/E8 的编辑器↔运行时跨进程通道
+仍未核验」，都是当时真实状态，作为历史记录保留，不改写。本轮把 E8
+的通道与消息层接了起来：
+
+| E8 项 | 之前（第二十六轮） | 现在（第二十七轮） |
+|---|---|---|
+| IPC 通道 | 未核验；全仓 `NamedPipeServerStream` 0 处、`AnonymousPipeServerStream` 0 处，`NamedPipeClientStream` 只出现在注释与文档里 | **已接线**：`YamaNamedPipeDebugHost` 真实构造 `NamedPipeServerStream` 起监听、`WaitForConnectionAsync` 等连接，接到的双工流交给 `YamaDebugFrameChannel` 跑帧循环；编辑器侧 `NamedPipeClientStream` 连接助手就位 |
+| `debug-protocol.schema.json` 的消息 | `inspect_node` / `set_property` / `get_locals` / `watch_add` / `watch_remove` / `pause` 只在 type 枚举里，全仓 `InspectNode` / `SetProperty` / `RemoteInspector` 0 处 | **已接线**：`YamaRemoteInspectorServer.Dispatch` 分发这 6 类消息到 `YamaInspectorStore`，帧边界复用上一轮的 `Content-Length`；未知 type / 非法 JSON / `protocolVersion≠1` 返回 `error` 非空并计入 `FailedRequests` |
+| 「改动不持久化」 | 只在表格里写着，无实现 | **已实现**：`YamaInspectorStore` 只写内存字典，`PersistedWrites` 恒为 0，`WriteCount` 可观测；`set_property` 响应带 `persisted:false` |
+| 编辑器状态来源 | 未接线 | **已接线**：`YamaEditorEngineInspectorAdapter` 真引用 `EditorEngineBridge` 的公开状态（`CurrentScene` / `ViewportWidth/Height` / `IsGpuAvailable` / `IsPostProcessEnabled` / `PhysicsRenderTargetCount` / `IsDisposed`）映射成检查器节点；**不改那个 1412 行 GPU 类一个字**，实例由宿主注入 |
+
+**仍然不成立（不谎报）**：
+
+- **没起子进程、CI 没跑 `WaitForConnection` 端到端**。本轮接的是
+  「真实管道类型 + 监听/等待连接逻辑 + 帧循环 + 消息分发」；CI 用可注入
+  双工 `Stream` 验证帧与消息闭环，并断言 `NamedPipeServerStream` /
+  `NamedPipeClientStream` 被真实构造，不跑真连接（避免 Windows runner
+  偶发超时红灯）。契约精确拆成 `dapPipeListenerWired=true`、
+  `dapChildProcessLaunched=false`、`dapCrossProcessLaunched=false`
+  —— 整体跨进程会话仍需宿主 `Process.Start` 注入。
+- TCP 端口 / LiteNetLib 通道本轮未做；`EditorEngineBridge.cs` 主体未改
+  （它的构造会拉起 ECS / AssetDatabase / RHI 设备，CI 无 GPU 环境不能碰）。
+- E7 实时摄像机复制（编辑器↔运行时 transform 双向同步）仍未核验；
+  XAML 绑定层未做。
+- PDB 源码行映射仍未做（需要真 YAMA 编译器）；断点仍是帧级；不是 VM。
+  S9 / S10 仍未全部闭合。
+
+验收：`RemoteInspectorTests` 10 项 + 1 个程序集级 `[Fact]`
+`TestRound27RemoteInspectorPipeAndProtocolAreWired`，走真实
+`YamaInspectorStore` / `YamaRemoteInspectorServer` / 字节流帧通道 /
+真实 `NamedPipeServerStream` 构造。详见 `docs/ROUND27_DELIVERY.md`
+与 `docs/SCRIPTING_ABI_SPEC.md` 第 10 节。

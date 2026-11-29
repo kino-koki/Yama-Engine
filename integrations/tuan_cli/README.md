@@ -112,3 +112,14 @@ E3 断点 UI 订阅与跨进程 DAP 传输仍未核验。详见 `docs/ROUND25_DE
 
 **调度层固定步长 ≠ 物理求解器精度**；真实跨进程（起子进程 / 管道监听 /
 TCP 端口）仍未接线；断点仍是帧级、不是 VM。详见 `docs/ROUND26_DELIVERY.md`。
+
+
+## E8 远程检查器（第二十七轮）
+
+契约 `script_host` 新增 `remote_inspector_wired=true`、
+`dap_pipe_listener_wired=true`、`dap_child_process_launched=false`；
+`dap_cross_process_launched` 保持 false。hook 静态核查 40→42。
+
+**命名管道监听已接线 ≠ 整体跨进程会话已启动**：未起子进程、
+CI 未跑端到端连接；断点仍是帧级、不是 PDB、不是 VM。
+详见 `docs/ROUND27_DELIVERY.md`。

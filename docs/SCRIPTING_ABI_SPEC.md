@@ -309,3 +309,80 @@ OnAfterUpdate / DebugTick` 只在 `CodeDebugger.cs` 自己里定义与互相调�
 9 个 SHA-256 重定标；命令 14、受校验配置 9 不变。
 第三次并行合入的测试工程 csproj 回退见第 7 节。
 详见 `docs/ROUND26_DELIVERY.md`。
+
+
+## 10. 第二十七轮：E8 远程检查器 —— 命名管道通道 + 消息协议闭环
+
+第二十六轮把 E3 的两项接起来后，明确留了「真实启动子进程 / NamedPipe
+服务端监听 / TCP 端口仍未接线」，并把 `EditorEngineBridge` 点名为
+E8 的现成落点。本轮先扫全仓确认，再接线。
+
+### 10.1 扫描事实
+
+| 现象 | 实测 |
+|---|---|
+| `NamedPipeServerStream` | 全仓 **0 处** |
+| `AnonymousPipeServerStream` | 全仓 **0 处** |
+| `NamedPipeClientStream` | 4 处，全在 `YamaDebugTransport.cs` 注释 + 3 篇文档，**没有一行真代码** |
+| `InspectNode` / `SetProperty` / `RemoteInspector` | 全仓 **0 处** |
+| `debug-protocol.schema.json` | `type` 枚举早有 `inspect_node` / `set_property` / `get_locals` / `watch_add` / `watch_remove` / `pause`，**但没有任何服务端分发** |
+| `EDITOR_WIRING.md` | E8 行仍写「需核验 IPC 通道」；第二十六轮段末尾写「E7/E8 的编辑器↔运行时跨进程通道仍未核验」 |
+
+又是同一类问题：**协议声明在、文件在、接线不在**。
+
+### 10.2 新增 `Editor/CodeOss/YamaRemoteInspector.cs`
+
+| 组件 | 作用 |
+|---|---|
+| `YamaInspectorNode` / `YamaInspectorStore` | 运行时属性注册表，真读写；`PersistedWrites` 恒为 0（无 File / 序列化落盘调用），`WriteCount` 只统计内存写 —— Godot 3「改动不持久化」变成可观测断言 |
+| `YamaRemoteInspectorServer` | 消费 schema 里 6 类消息：`inspect_node` / `set_property` / `get_locals` / `watch_add` / `watch_remove` / `pause`；`Dispatch` 返回标准 `runtime->editor` response，`ServeOne` / `ServeUntilClosed` 走 `YamaDebugFrameChannel` 的 `Content-Length` 帧 |
+| `YamaNamedPipeDebugHost` | **真实 `System.IO.Pipes`**：`NamedPipeServerStream` 起监听、`WaitForConnectionAsync` 等连接、把双工流交给帧通道跑消息循环；`NamedPipeClientStream` 编辑器侧入口；`ListenersCreated` / `ClientsCreated` 可观测 |
+| `YamaEditorEngineInspectorAdapter` | 真引用 `EditorEngineBridge` 的公开状态（`CurrentScene` / `ViewportWidth/Height` / `IsGpuAvailable` / `IsPostProcessEnabled` / `PhysicsRenderTargetCount` / `IsDisposed`）映射成 `editor/scene` / `editor/viewport` / `editor/runtime` 三个节点；未注入时注册 `editor/offline` 降级节点，`BridgeAttached=false` |
+
+帧层统一、消息层分开：DAP（`seq` / `command` / `arguments`）给调试器，
+`debug-protocol`（`protocolVersion` / `direction` / `type` / `requestId` /
+`payload` / `error`）给远程检查器，两者共用 `YamaDebugFrameCodec`。
+
+失败路径一律显式：未知 type、非法 JSON、`protocolVersion≠1`、缺
+`nodeId` / `name`、节点不存在 → `error` 非空 + `FailedRequests++`，
+不吞异常、不制造假绿。`set_property` 响应带 `persisted:false`。
+
+### 10.3 为什么不改 `EditorEngineBridge.cs`
+
+它 1412 行，构造 `(string projectPath)` 会拉起 ECS / AssetDatabase /
+`RHIDevice` / 视口 SwapChain 等重量级子系统，CI 是 Windows 无 GPU 环境，
+不能碰。本轮选择**新增适配器读它的公开只读状态**，编译期真引用、
+运行时由宿主注入实例，不改原文件一个字。CI 以 `Attach(null)` 验证
+降级路径（`BridgeAttached=false`，不谎报已挂载）；真机由
+`YamaEditor/Core/EditorCore.cs` 的 `EngineBridge` 注入后 `Refresh()`。
+
+### 10.4 硬边界（不谎报）
+
+- **没起子进程、CI 没跑 `WaitForConnection` 端到端**。接的是「真实管道
+  类型 + 监听/等连接逻辑 + 帧循环 + 消息分发」；CI 用可注入双工
+  `Stream` 验证帧与消息闭环，并断言真实 `NamedPipeServerStream` /
+  `NamedPipeClientStream` 被构造。契约精确拆字段：
+  `dapPipeListenerWired=true`、`dapChildProcessLaunched=false`、
+  `dapCrossProcessLaunched=false`（整体跨进程会话 = 起子进程跑完整
+  会话，仍未做）。宿主 `Process.Start` 注入后才有真跨进程会话。
+- TCP 端口 / LiteNetLib 通道、E7 实时摄像机复制（transform 双向同步）、
+  XAML 绑定层，本轮均未做。
+- PDB 源码行映射仍未做（需要真 YAMA 编译器）；断点仍是帧级
+  （声明文件路径 + 约定帧行 1）；不是 VM、不执行字节码。
+- 固定步长仍是**调度层**、不是物理求解器精度；`PhysicsScene.Update`
+  仍是每帧一次传空 `transforms` 的 stub，Reality 物理内核未接入该帧循环。
+- 上游 workbench 未编译、L3 物理裁剪未做、Python 独立门禁未启用、
+  G4–G8 未闭合；未向 Tuan-CLI 写入任何文件。
+
+### 10.5 验收与数字
+
+`RemoteInspectorTests` 10 项（注册表 / 不持久化 / 六类消息分发 /
+fail-closed / 帧往返 / 降级路径 / 真实管道构造）+ 1 个程序集级 `[Fact]`
+`TestRound27RemoteInspectorPipeAndProtocolAreWired`。
+
+同步：hook 40→42、反射断言 355→365、`[Fact]` 20→21、
+9 个 SHA-256 重定标；命令 14、受校验配置 9 不变。
+**同时同步了 `YamaScriptHostTests.cs` 里 `sota.Contains("355 项")`
+→ `"365 项"`** —— 第二十六轮第二次 Test 红灯的根因就是改了文档计数
+漏改 C# 侧断言，本轮一次做对，并在本地验收里把 `"355 项"` 加入
+旧计数残留检查。详见 `docs/ROUND27_DELIVERY.md`。

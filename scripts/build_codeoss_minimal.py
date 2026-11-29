@@ -199,6 +199,15 @@ def check():
         errs.append("language-profile DAP 帧格式应为 Content-Length")
     if sh.get("dapCrossProcessLaunched") is not False:
         errs.append("language-profile 谎报真实跨进程已启动")
+    # 第二十七轮：E8 远程检查器 + 管道监听接线，且不得谎报已起子进程
+    if sh.get("remoteInspectorWired") is not True:
+        errs.append("language-profile 未声明远程检查器已接线")
+    if "YamaRemoteInspector.cs" not in str(sh.get("remoteInspectorEntry", "")):
+        errs.append("language-profile 远程检查器入口未指向 YamaRemoteInspector.cs")
+    if sh.get("dapPipeListenerWired") is not True:
+        errs.append("language-profile 未声明命名管道监听已接线")
+    if sh.get("dapChildProcessLaunched") is not False:
+        errs.append("language-profile 谎报已启动子进程")
     try:
         ss = json.load(open(p("schemas/yama-script.schema.json"), "r", encoding="utf-8"))
         if ss.get("$defs", {}).get("TypedValue", {}).get("properties", {}) \

@@ -145,3 +145,14 @@ process 与 physics 同帧，不是固定步长物理；仍不是 VM。
 
 **真实子进程 / NamedPipe 服务端监听 / TCP 端口仍未接线**；断点仍是帧级、
 不是 PDB；不是 VM。详见 `docs/ROUND26_DELIVERY.md`。
+
+
+## E8 远程检查器（第二十七轮）
+
+`YamaRemoteInspector.cs` 提供运行时属性注册表（改动不持久化）、
+`debug-protocol` 六类消息的服务端分发、真实 `NamedPipeServerStream`
+监听与 `Content-Length` 帧循环，以及 `EditorEngineBridge` 公开状态适配器。
+
+**没起子进程、CI 未跑 `WaitForConnection` 端到端**；
+`dapCrossProcessLaunched` 仍为 false；`EditorEngineBridge.cs` 主体未改。
+详见 `docs/ROUND27_DELIVERY.md`。

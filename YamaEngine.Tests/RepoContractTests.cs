@@ -492,6 +492,49 @@ namespace YamaEngine.Tests
         }
 
         [Fact]
+        public void TestRound27RemoteInspectorPipeAndProtocolAreWired()
+        {
+            // 程序集级：E8 消息闭环 + 真实命名管道构造在真实 CI 里跑一遍。
+            var store = new YamaEngine.Editor.CodeOss.YamaInspectorStore();
+            store.Register("editor/scene", "Main", "EditorScene",
+                new[] { new KeyValuePair<string, string>("objectCount", "3") });
+            var srv = new YamaEngine.Editor.CodeOss.YamaRemoteInspectorServer(store);
+            var a2b = new MemoryStream();
+            var b2a = new MemoryStream();
+            var client = new YamaEngine.Editor.CodeOss.YamaDebugFrameChannel(b2a, a2b);
+            var server = new YamaEngine.Editor.CodeOss.YamaDebugFrameChannel(a2b, b2a);
+            client.Send("{\"protocolVersion\":1,\"direction\":\"editor->runtime\","
+                + "\"type\":\"set_property\",\"requestId\":\"r1\","
+                + "\"payload\":{\"nodeId\":\"editor/scene\",\"name\":\"objectCount\","
+                + "\"value\":\"9\"}}");
+            Assert.True(srv.ServeOne(server));
+            Assert.Contains("\"persisted\":false", client.Receive()!);
+            Assert.Equal("9", store.Snapshot("editor/scene")["objectCount"]);
+            Assert.Equal(0L, store.PersistedWrites);
+            Assert.Equal(0L, srv.FailedRequests);
+
+            var host = new YamaEngine.Editor.CodeOss.YamaNamedPipeDebugHost();
+            using (var pipe = host.CreateServerStream("yama-fact-" + Guid.NewGuid().ToString("N")))
+                Assert.Equal(typeof(System.IO.Pipes.NamedPipeServerStream), pipe.GetType());
+            Assert.Equal(1, host.ListenersCreated);
+
+            string src = File.ReadAllText(Path.Combine(Root, "YamaEngine", "Editor",
+                "CodeOss", "YamaRemoteInspector.cs"));
+            Assert.Contains("WaitForConnectionAsync", src);
+            Assert.Contains("PersistedWrites => 0", src);
+            Assert.Contains("EditorEngineBridge? _bridge", src);
+            string lp = File.ReadAllText(Path.Combine(Root, "ide", "codeoss",
+                "language-profile.json"));
+            Assert.Contains("\"dapPipeListenerWired\": true", lp);
+            Assert.Contains("\"dapChildProcessLaunched\": false", lp);
+            Assert.Contains("\"dapCrossProcessLaunched\": false", lp);
+            string schema = File.ReadAllText(Path.Combine(Root, "schemas",
+                "debug-protocol.schema.json"));
+            Assert.Contains("set_property", schema);
+            Assert.Contains("第二十七轮", schema);
+        }
+
+        [Fact]
         public void TestRound26BreakpointUiAndDapLoopAreWired()
         {
             // 程序集级：断点 UI 订阅 + DAP 帧闭环都在真实 CI 里跑一遍。

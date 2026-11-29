@@ -211,3 +211,11 @@ Require(sota.Contains("337 项", StringComparison.Ordinal), "SOTA 计数应同�
 PDB 源码行映射（需要真 YAMA 编译器）；把 `PhysicsScene.Update` 接进
 固定步长并连 Reality 内核（需要真机）；真机编译并按
 `language-profile.json` 做 L3 物理裁剪。
+
+
+> 后续（第二十七轮）：E8 远程检查器接线 —— 运行时属性注册表
+> （改动不持久化）、`debug-protocol` 六类消息的服务端分发、真实
+> `NamedPipeServerStream` 监听与帧循环、`EditorEngineBridge` 公开状态
+> 适配器。反射断言 355→365、`[Fact]` 20→21、hook 40→42。
+> **仍未起子进程、CI 未跑 WaitForConnection 端到端**，如实标注。
+> 详见 `docs/ROUND27_DELIVERY.md`。

@@ -44,7 +44,7 @@ G4 仍未闭合。
   MCP / 插件子命令 / 独立 CLI **三入口统一委派**到同一个 dispatcher。
 - **C. 双实现门禁**：Python 侧（unittest + `build_codeoss_minimal.py --check`）
   与 C# 侧（12 项新反射断言 + 1 个新 `[Fact]`（第二十轮再加 12 项 + 1 个 `[Fact]`））用同一套 SHA-256 口径，
-  任何一侧漂移都红灯。累计 **355 项**反射断言 + **20** 个 `[Fact]`（第二十六轮后）。
+  任何一侧漂移都红灯。累计 **365 项**反射断言 + **21** 个 `[Fact]`（第二十七轮后）。
 
 ## 2. 阶段与里程碑（每阶段都有可判定验收，不靠口头汇报）
 
@@ -281,3 +281,21 @@ M3 的 `verify_codeoss_minimal` 动作依赖 M1 的脚本，故 M3 单测放在 
 异常断点过滤器只登记、不谎报引擎已实现；断点仍是帧级、不是 PDB；
 不是 VM；E8 的 `EditorEngineBridge.cs` 本轮未改动。
 详见 `docs/ROUND26_DELIVERY.md`。
+
+
+## 14. M12（第二十七轮）——E8 远程检查器 + 命名管道真实通道
+
+| 项 | 落地 | 验收 |
+|---|---|---|
+| `YamaRemoteInspector.cs` | `YamaInspectorStore`（`PersistedWrites` 恒为 0）+ `YamaRemoteInspectorServer`（6 类消息分发 / fail-closed）+ `YamaNamedPipeDebugHost`（真实 `NamedPipeServerStream` + `WaitForConnectionAsync` + 帧循环）+ `YamaEditorEngineInspectorAdapter`（真引用 `EditorEngineBridge` 公开状态） | `RemoteInspectorTests` 10 项 |
+| 协议 / 门禁 | `debug-protocol.schema.json` description 更新 + `set_property` 必填条件；`remoteInspectorWired=true`、`dapPipeListenerWired=true`、`dapChildProcessLaunched=false` | hook 42 / 离线校验 / 规格文档第 10 节 / 程序集级 `[Fact]` `TestRound27RemoteInspectorPipeAndProtocolAreWired` |
+
+同步：hook 40→42、反射断言 355→365、`[Fact]` 20→21、
+9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
+**同步修正**：`YamaScriptHostTests.cs` 的 SOTA 计数断言 355→365
+（第二十六轮第二次 Test 红灯的根因）。
+
+**硬边界**：没起子进程、CI 未跑 `WaitForConnection` 端到端；
+`dapCrossProcessLaunched` 仍为 false；`EditorEngineBridge.cs` 主体未改；
+E7 双向相机同步 / XAML 绑定层 / PDB / VM / 物理求解器精度仍未做。
+详见 `docs/ROUND27_DELIVERY.md`。

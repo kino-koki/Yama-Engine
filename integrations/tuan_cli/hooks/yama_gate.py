@@ -72,6 +72,9 @@ def checks():
     # 第二十六轮：E3 断点 UI 订阅 + DAP 消息层闭环
     has("YamaEngine/CodeEditing/CodeEditorView.cs", "BreakpointHit")
     has("YamaEngine/Editor/CodeOss/YamaDebugTransport.cs", "YamaDebugSessionAdapter")
+    # 第二十七轮：E8 远程检查器 + 真实命名管道
+    has("YamaEngine/Editor/CodeOss/YamaRemoteInspector.cs", "YamaRemoteInspectorServer")
+    has("YamaEngine/Editor/CodeOss/YamaRemoteInspector.cs", "NamedPipeServerStream")
     return out
 
 

@@ -56,6 +56,9 @@ def check():
     if not os.path.isfile(os.path.join(ROOT, "YamaEngine", "Editor", "CodeOss",
                                        "YamaDebugTransport.cs")):
         errs.append("YamaDebugTransport.cs 缺失（DAP 帧 + 会话适配闭环）")
+    if not os.path.isfile(os.path.join(ROOT, "YamaEngine", "Editor", "CodeOss",
+                                       "YamaRemoteInspector.cs")):
+        errs.append("YamaRemoteInspector.cs 缺失（E8 远程检查器 + 命名管道）")
     else:
         lp = load(lp_path)
         pri = lp.get("primary", {})
@@ -84,6 +87,13 @@ def check():
             errs.append("language-profile DAP 帧格式应为 Content-Length")
         if lp.get("scriptHost", {}).get("dapCrossProcessLaunched") is not False:
             errs.append("language-profile 谎报真实跨进程已启动")
+        # 第二十七轮：E8 远程检查器 + 管道监听 + 不谎报子进程已启动
+        if lp.get("scriptHost", {}).get("remoteInspectorWired") is not True:
+            errs.append("language-profile 未声明远程检查器已接线")
+        if lp.get("scriptHost", {}).get("dapPipeListenerWired") is not True:
+            errs.append("language-profile 未声明命名管道监听已接线")
+        if lp.get("scriptHost", {}).get("dapChildProcessLaunched") is not False:
+            errs.append("language-profile 谎报已启动子进程")
     if prod.get("licenseName") != "MIT":
         errs.append("product.json licenseName 不是 MIT")
     if "Visual Studio Code" in str(prod.get("nameShort", "")):
