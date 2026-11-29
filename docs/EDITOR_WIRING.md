@@ -20,8 +20,13 @@
 
 ## 三个最关键的「未核验」点
 
-1. **E3 调试器**：`CodeDebugger` 的 API 完整度已接近 Godot 3 的 GDScript 调试器，
-   但 `BreakpointHit` 事件是否有 UI 订阅、断点是否真的能中断主循环，静态看不出来 → S9 真机判。
+1. **E3 调试器**：`CodeDebugger` 的 API 完整度已接近 Godot 3 的 GDScript 调试器。
+   第二十四轮已核验并补上**帧循环这一层**：`YamaScriptHost` 在
+   `EngineSystems.Tick` 里调用 `OnBeforeFrame / OnAfterFrame`，断点命中真的
+   阻止本帧脚本执行、能读局部变量与调用栈（xUnit 真实断言）。
+   **仍未核验**：`BreakpointHit` 是否有断点 UI 订阅、跨进程 DAP 传输
+   （`YamaDapClient.cs` 只做帧构造与解析，不启动进程）、PDB 源码行映射。
+   所以 S9 只闭合了一层，不是全部。
 2. **E6 热重载双轨**：见 `BUILD_DECISIONS.md` D1。命名空间已核验不同（不是 CS0101），
    但要**指定唯一入口** `YamaEngine.PluginSystem.ScriptHotReloader`，否则编辑器不知道订阅谁的事件。
 3. **E7/E8 编辑器↔运行时 IPC**：`EditorEngineBridge.cs` 1412 行，但是否真有跨进程通道未核验。
@@ -34,4 +39,22 @@
 - `scripts/gen_api_docs.ps1` 规格（E11）
 - `E2E_ACCEPTANCE.md` 的 S3/S4/S9/S10 四条验收场景
 
-**没做**：不改任何编辑器 `.cs`——接线必须编译验证，沙盒没有 SDK。
+**历史口径更正（第二十四轮）**：建表当时以「无本地编译环境、接线必须
+编译验证」为由未改编辑器 `.cs`，这个前提现在已不成立——CI 的 `.NET 10 / Windows` runner 每轮都
+真实编译 `YamaEngine` + `YamaEngine.Tests` + `YamaCLI` 并跑 xUnit 回归门禁，
+第二十二、二十三、二十四轮均为 develop / main 双绿。本轮据此改了
+`EngineSystems.cs` 与 `CodeDebugger.cs`，把帧循环断点钩子真的接上。
+仍没做的：断点 UI 订阅、跨进程 DAP 通道、PDB 源码行映射、真机 GPU 帧验证。
+
+
+## 第二十四轮核验更新（E3）
+
+| 项 | 之前 | 现在 |
+|---|---|---|
+| 帧循环断点钩子 | 只有 `OnBeforeUpdate/OnAfterUpdate/DebugTick` 定义，全仓无调用者 | `YamaScriptHost` → `EngineSystems.Tick` 真实调用 `OnBeforeFrame/OnAfterFrame` |
+| 断点能否中断主循环 | 「静态看不出来 → S9 真机判」 | xUnit 断言：命中时 `ProcessInvocations` 不增长，`Continue()` 后恢复 |
+| 局部变量 / 调用栈 | 依赖 Roslyn `ScriptInstance` | 帧实例回退，声明式绑定断点也能读 |
+| 编译验证 | 以无本地编译环境为由未验证 | CI 每轮真实编译并跑 xUnit（口径已更正） |
+
+**仍不成立**：源码级断点（PDB 行映射）、断点 UI 订阅、跨进程 DAP 传输、
+S9 全部闭合。帧级断点是「声明文件路径 + 约定帧行 1」，如实标注。

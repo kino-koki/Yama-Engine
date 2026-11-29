@@ -492,6 +492,65 @@ namespace YamaEngine.Tests
         }
 
         [Fact]
+        public void TestRound24EngineSystemsDrivesScriptHostInRealFrameLoop()
+        {
+            // 程序集级真链路：EngineSystems.Tick → YamaScriptHost → IScriptLifecycle。
+            string dir = Path.Combine(Root, "Templates", "Basic2D");
+            var project = YamaEngine.Projects.ProjectSystem.LoadProject(dir);
+            var registry = new YamaEngine.Scripting.Abi.ScriptRegistry();
+            var script = new Round24ProbeScript();
+            registry.Register("PlayerController", b => script);
+            var nodes = new Dictionary<string, object> { ["Player"] = new object() };
+            var loaded = YamaEngine.Projects.ProjectSystem.LoadScriptBindings(
+                project, new YamaEngine.Scripting.Abi.NodeHandleTable(), registry,
+                name => nodes.TryGetValue(name, out var n) ? n : null);
+            Assert.True(loaded.IsClean);
+
+            var systems = new YamaEngine.Core.EngineSystems();
+            Assert.False(systems.ScriptHost.IsAttached);
+            Assert.True(systems.ScriptHost.Attach(loaded));
+            Assert.Equal(1, systems.ScriptHost.RegisteredLifecycleCount);
+            Assert.Equal(1, script.ReadyCalls);
+
+            systems.Tick(0.016f);
+            systems.Tick(0.016f);
+            Assert.Equal(2, systems.ScriptHost.ProcessInvocations);
+            Assert.Equal(2, systems.ScriptHost.PhysicsInvocations);
+            Assert.Equal(2, script.ProcessCalls);
+
+            // 帧级断点：命中后 process 不再增长，直到 Continue。
+            var session = new YamaEngine.CodeEditing.DebugSession();
+            session.Attach();
+            string decl = Path.Combine(dir, "Content", "Scripts", "PlayerController.yscript");
+            session.SetBreakpoint(decl, YamaEngine.Scripting.Abi.YamaScriptHost.FrameLine);
+            systems.ScriptHost.AttachDebugSession(session);
+            systems.Tick(0.016f);
+            Assert.Equal(YamaEngine.CodeEditing.DebugState.Paused, session.State);
+            Assert.Equal(2, systems.ScriptHost.ProcessInvocations);
+
+            systems.ScriptHost.Detach();
+            Assert.Equal(1, script.DestroyCalls);
+            Assert.False(systems.ScriptHost.IsAttached);
+
+            string es = File.ReadAllText(Path.Combine(Root, "YamaEngine", "Core", "EngineSystems.cs"));
+            Assert.Contains("ScriptHost.Tick(scaledDt, IsPaused)", es);
+            string cdb = File.ReadAllText(Path.Combine(Root, "YamaEngine", "CodeEditing", "CodeDebugger.cs"));
+            Assert.Contains("OnBeforeFrame", cdb);
+        }
+
+        private sealed class Round24ProbeScript : YamaEngine.Scripting.Abi.IScriptLifecycle
+        {
+            public int ReadyCalls;
+            public int ProcessCalls;
+            public int PhysicsCalls;
+            public int DestroyCalls;
+            public void OnReady() { ReadyCalls++; }
+            public void OnProcess(double deltaSeconds) { ProcessCalls++; }
+            public void OnPhysics(double deltaSeconds) { PhysicsCalls++; }
+            public void OnDestroy() { DestroyCalls++; }
+        }
+
+        [Fact]
         public void TestNoForeignEngineSourceUrlsInWholeSources()
         {
             // 第十六轮深化：不只扫文件头，全文都不得出现其他引擎的源码 URL /

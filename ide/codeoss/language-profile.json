@@ -114,5 +114,17 @@
     "note": "声明式绑定，不是 VM / 不是 DSL 解释器；第二十三轮把声明扩展名分离为 .yscript、补上 target 场景节点定位与运行时加载器 LoadScriptBindings，并把失败显式暴露为 Errors（fail-closed）。不谎报 YAMA 脚本语言已实现，不谎报已接入帧循环。",
     "runtimeLoader": "YamaEngine/Scripting/Abi/YamaScriptBindingLoader.cs",
     "bindsToSceneObject": true
+  },
+  "scriptHost": {
+    "implementation": "YamaEngine/Scripting/Abi/YamaScriptHost.cs",
+    "frameLoop": "YamaEngine/Core/EngineSystems.cs::Tick",
+    "frameLoopWired": true,
+    "lifecycle": "ready / process / physics / destroy 由 LifecycleDispatcher 驱动",
+    "debugHook": "CodeDebugger.DebugSession.OnBeforeFrame / OnAfterFrame",
+    "breakpointKind": "frame-level",
+    "sourceLevelBreakpoints": false,
+    "physicsFixedStep": false,
+    "vmImplemented": false,
+    "note": "第二十四轮把 LoadScriptBindings 的结果接进真实帧循环；断点是帧级（声明文件路径 + 约定帧行 1），不是 PDB 源码行映射；process 与 physics 同帧，不是固定步长物理时钟。不谎报 VM、不谎报源码级调试、不谎报 S9 全部闭合。"
   }
 }

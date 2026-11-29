@@ -82,3 +82,12 @@ echo '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"yama_codeo
 `runtime_loader="YamaEngine/Scripting/Abi/YamaScriptBindingLoader.cs"`、
 `binds_to_scene_object=true`。hook 静态核查 32→34。
 **不是 VM、不自动接入帧循环**，失败显式进 `Errors`。
+
+
+## 脚本宿主与帧级断点（第二十四轮）
+
+契约新增 `script_host`：`frame_loop_wired=true`、
+`breakpoint_kind="frame-level"`、`source_level_breakpoints=false`、
+`physics_fixed_step=false`、`vm_implemented=false`。
+hook 静态核查 34→36。**不是源码级调试、不是 VM**，
+详见 `docs/ROUND24_DELIVERY.md`。

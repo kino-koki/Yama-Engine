@@ -169,6 +169,18 @@ def check():
         errs.append("language-profile 未指向运行时加载器")
     if sb.get("bindsToSceneObject") is not True:
         errs.append("language-profile 未声明 target 场景节点绑定")
+    # 第二十四轮：帧循环接线 + 帧级断点的诚实边界
+    sh = lp.get("scriptHost", {})
+    if sh.get("frameLoopWired") is not True:
+        errs.append("language-profile 未声明帧循环已接线")
+    if "EngineSystems.cs" not in str(sh.get("frameLoop", "")):
+        errs.append("language-profile 帧循环未指向 EngineSystems.Tick")
+    if sh.get("sourceLevelBreakpoints") is not False:
+        errs.append("language-profile 谎报源码级断点")
+    if sh.get("physicsFixedStep") is not False:
+        errs.append("language-profile 谎报固定步长物理")
+    if sh.get("vmImplemented") is not False:
+        errs.append("language-profile scriptHost 谎报 VM 已实现")
     try:
         ss = json.load(open(p("schemas/yama-script.schema.json"), "r", encoding="utf-8"))
         if ss.get("$defs", {}).get("TypedValue", {}).get("properties", {}) \

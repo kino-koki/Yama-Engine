@@ -109,5 +109,15 @@
     "declaration_extension": ".yscript",
     "runtime_loader": "YamaEngine/Scripting/Abi/YamaScriptBindingLoader.cs",
     "binds_to_scene_object": true
+  },
+  "script_host": {
+    "implementation": "YamaEngine/Scripting/Abi/YamaScriptHost.cs",
+    "frame_loop": "EngineSystems.Tick",
+    "frame_loop_wired": true,
+    "breakpoint_kind": "frame-level",
+    "source_level_breakpoints": false,
+    "physics_fixed_step": false,
+    "vm_implemented": false,
+    "boundary": "帧循环断点钩子已接线；不是 PDB 源码行映射，不是源码级调试，不是 VM。E3 的断点 UI 订阅与跨进程 DAP 传输仍未核验。"
   }
 }

@@ -47,6 +47,9 @@ def check():
     if not os.path.isfile(os.path.join(ROOT, "YamaEngine", "Scripting", "Abi",
                                        "YamaScriptBindingLoader.cs")):
         errs.append("YamaScriptBindingLoader.cs 缺失")
+    if not os.path.isfile(os.path.join(ROOT, "YamaEngine", "Scripting", "Abi",
+                                       "YamaScriptHost.cs")):
+        errs.append("YamaScriptHost.cs 缺失")
     else:
         lp = load(lp_path)
         pri = lp.get("primary", {})
@@ -60,6 +63,10 @@ def check():
             errs.append("language-profile 谎报 VM 已实现")
         if lp.get("scriptBinding", {}).get("declarationExtension") != ".yscript":
             errs.append("language-profile 声明扩展名应为 .yscript")
+        if lp.get("scriptHost", {}).get("frameLoopWired") is not True:
+            errs.append("language-profile 未声明帧循环已接线")
+        if lp.get("scriptHost", {}).get("sourceLevelBreakpoints") is not False:
+            errs.append("language-profile 谎报源码级断点")
     if prod.get("licenseName") != "MIT":
         errs.append("product.json licenseName 不是 MIT")
     if "Visual Studio Code" in str(prod.get("nameShort", "")):

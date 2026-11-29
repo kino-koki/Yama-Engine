@@ -110,3 +110,14 @@ workbench 内核或锁死 UI**。L3 物理裁剪需带 Node 24 / 9 GB / 网络�
 
 **仍不是 VM、仍不自动接入帧循环**；`vmImplemented=false` 是硬声明。
 详见 `docs/ROUND23_DELIVERY.md`。
+
+
+## 帧循环接线（第二十四轮）
+
+`YamaScriptHost` 把 `LoadScriptBindings` 的结果接进
+`EngineSystems.Tick` 真实帧循环：派发 ready/process/physics/destroy，
+断点命中阻止本帧脚本执行。默认未 Attach 时完全 no-op，零回归。
+
+**断点是帧级**（声明文件路径 + 约定帧行 1），不是 PDB 源码行映射；
+process 与 physics 同帧，不是固定步长物理；仍不是 VM。
+详见 `docs/ROUND24_DELIVERY.md`。

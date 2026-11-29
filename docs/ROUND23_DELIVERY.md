@@ -90,3 +90,10 @@ CS0136 / Python 式误用粗检、9 摘要逐位比对、断言计数 309/17。
 做 L3 物理裁剪；网页端启用独立 Python 门禁；S9 调试器接线
 （`CodeDebugger.cs` 与 `debug-protocol.schema.json` 已存在，接线待核验）；
 零空间投影预条件、精确锥互补、真机 GPU 帧循环。
+
+
+> 后续（第二十四轮）：扫出「结果集没有任何帧循环消费」这个真缺口，
+> 补 `YamaScriptHost` 并真的接进 `EngineSystems.Tick`，S7 的帧循环层闭合；
+> 同时核验出 S9 断点钩子全仓无调用者，补帧级 `OnBeforeFrame/OnAfterFrame`。
+> 反射断言 309→321、`[Fact]` 17→18、hook 34→36。详见
+> `docs/ROUND24_DELIVERY.md`。

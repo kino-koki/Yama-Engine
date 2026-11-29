@@ -63,6 +63,9 @@ def checks():
     # 第二十三轮：运行时加载器 + .yscript 扩展名分离
     has("YamaEngine/Scripting/Abi/YamaScriptBindingLoader.cs", "LoadProject")
     has("Templates/Basic2D/Content/Scripts/PlayerController.yscript", "objectName")
+    # 第二十四轮：帧循环接线 + 帧级断点钩子
+    has("YamaEngine/Scripting/Abi/YamaScriptHost.cs", "DispatchProcess")
+    has("YamaEngine/Core/EngineSystems.cs", "ScriptHost.Tick")
     return out
 
 

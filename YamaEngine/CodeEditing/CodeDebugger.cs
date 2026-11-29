@@ -12,9 +12,12 @@
 //    5. WatchWindow       — 监视表达式窗口
 //    6. ImmediateWindow   — 即时窗口
 //
-//  调试模型:
-//    宿主在 ScriptRuntimeManager.Tick 循环中, 于每个 ScriptInstance.OnUpdate 前后调用
-//    DebugSession.OnBeforeUpdate / OnAfterUpdate 以检查断点。
+//  调试模型 (第二十四轮更新):
+//    Roslyn 路径: ScriptRuntimeManager 的 ScriptInstance.OnUpdate 前后调用
+//      DebugSession.OnBeforeUpdate / OnAfterUpdate（DebugTick 可驱动整个 runtime）。
+//    声明式绑定路径: YamaScriptHost 在 EngineSystems.Tick 真实帧循环里调用
+//      DebugSession.OnBeforeFrame / OnAfterFrame。声明没有可执行源码行，
+//      故按「声明文件路径 + 约定帧行」判定，不是 PDB 源码映射。
 // ==================================================================================================
 
 using System;
@@ -146,6 +149,8 @@ namespace YamaEngine.CodeEditing
     {
         private readonly List<Breakpoint> _breakpoints = new();
         private ScriptInstance? _currentInstance;
+        private object? _currentFrameInstance;
+        private string _currentFrameSource = string.Empty;
         private int _currentLine;
         private DebugBreakMode _stepMode = DebugBreakMode.None;
 
@@ -163,6 +168,8 @@ namespace YamaEngine.CodeEditing
         public void Attach()
         {
             _breakpoints.Clear();
+            _currentFrameInstance = null;
+            _currentFrameSource = string.Empty;
             SetState(DebugState.Running);
             _stepMode = DebugBreakMode.None;
         }
@@ -170,6 +177,8 @@ namespace YamaEngine.CodeEditing
         public void Detach()
         {
             _currentInstance = null;
+            _currentFrameInstance = null;
+            _currentFrameSource = string.Empty;
             _stepMode = DebugBreakMode.None;
             SetState(DebugState.Detached);
         }
@@ -198,7 +207,7 @@ namespace YamaEngine.CodeEditing
         public void StepInto() { if (State == DebugState.Paused) { _stepMode = DebugBreakMode.StepInto; SetState(DebugState.Running); } }
         public void StepOut() { if (State == DebugState.Paused) { _stepMode = DebugBreakMode.StepOut; SetState(DebugState.Running); } }
         public void Pause() { if (State == DebugState.Running) { _stepMode = DebugBreakMode.ManualPause; SetState(DebugState.Paused); } }
-        public void Stop() { _currentInstance = null; _stepMode = DebugBreakMode.None; SetState(DebugState.Stopped); }
+        public void Stop() { _currentInstance = null; _currentFrameInstance = null; _currentFrameSource = string.Empty; _stepMode = DebugBreakMode.None; SetState(DebugState.Stopped); }
 
         /// <summary>在 ScriptInstance.OnUpdate 之前调用, 检查是否命中断点。</summary>
         public bool OnBeforeUpdate(ScriptInstance instance, int line)
@@ -232,6 +241,79 @@ namespace YamaEngine.CodeEditing
                 Watches.EvaluateAll(instance.Instance);
                 BreakpointHit?.Invoke(this, EventArgs.Empty);
             }
+        }
+
+
+        /// <summary>
+        /// 第二十四轮：帧级断点钩子（不依赖 Roslyn ScriptInstance）。
+        /// 由 YamaScriptHost 在 EngineSystems.Tick 真实帧循环里调用。
+        /// 命中返回 true → 宿主跳过本帧脚本执行；State 置 Paused 等待 Continue()。
+        /// </summary>
+        public bool OnBeforeFrame(string sourcePath, int line, object? instance)
+        {
+            if (State != DebugState.Running && State != DebugState.Paused) return false;
+            if (State == DebugState.Paused) return true;
+            _currentLine = line;
+            if (CheckFrameBreakpoint(sourcePath, line, instance, out var mode))
+            {
+                _currentFrameInstance = instance;
+                _currentFrameSource = sourcePath ?? string.Empty;
+                BreakMode = mode;
+                SetState(DebugState.Paused);
+                Watches.EvaluateAll(instance);
+                BreakpointHit?.Invoke(this, EventArgs.Empty);
+                return true;
+            }
+            return false;
+        }
+
+        public void OnAfterFrame(string sourcePath, int line, object? instance)
+        {
+            if (State != DebugState.Running) return;
+            _currentLine = line;
+            if (_stepMode == DebugBreakMode.StepOver || _stepMode == DebugBreakMode.StepInto)
+            {
+                _currentFrameInstance = instance;
+                _currentFrameSource = sourcePath ?? string.Empty;
+                BreakMode = _stepMode;
+                _stepMode = DebugBreakMode.None;
+                SetState(DebugState.Paused);
+                Watches.EvaluateAll(instance);
+                BreakpointHit?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        private bool CheckFrameBreakpoint(string sourcePath, int line, object? instance,
+                                          out DebugBreakMode mode)
+        {
+            mode = DebugBreakMode.None;
+            if (string.IsNullOrEmpty(sourcePath)) return false;
+            var candidates = _breakpoints.Where(b => b.Enabled
+                && b.File == sourcePath && b.Line == line).ToList();
+            foreach (var b in candidates)
+            {
+                b.CurrentHitCount++;
+                if (b.IsConditional)
+                {
+                    if (EvaluateCondition(instance, b.Condition, out bool ok, out string err))
+                    {
+                        if (ok)
+                        {
+                            if (b.HitCountTarget > 0 && b.CurrentHitCount < b.HitCountTarget) continue;
+                            mode = DebugBreakMode.Conditional;
+                            return true;
+                        }
+                        continue;
+                    }
+                    b.LastError = err;
+                    mode = DebugBreakMode.Conditional;
+                    return true;
+                }
+                if (b.HitCountTarget > 0 && b.CurrentHitCount < b.HitCountTarget) continue;
+                mode = DebugBreakMode.Breakpoint;
+                return true;
+            }
+            return false;
         }
 
         /// <summary>驱动整个 ScriptRuntimeManager 的调试更新 (替代直接 Tick)。</summary>
@@ -304,21 +386,34 @@ namespace YamaEngine.CodeEditing
         public IReadOnlyList<StackFrame> GetCallStack()
         {
             var frames = new List<StackFrame>();
-            if (_currentInstance == null) return frames;
-            frames.Add(new StackFrame { Function = $"{_currentInstance.GetType().Name}.OnUpdate", File = _currentInstance.SourcePath, Line = _currentLine, Variables = GetLocalVariables() });
+            if (_currentInstance != null)
+            {
+                frames.Add(new StackFrame { Function = $"{_currentInstance.GetType().Name}.OnUpdate", File = _currentInstance.SourcePath, Line = _currentLine, Variables = GetLocalVariables() });
+                return frames;
+            }
+            if (_currentFrameInstance == null) return frames;
+            frames.Add(new StackFrame
+            {
+                Function = _currentFrameInstance.GetType().Name + ".OnProcess",
+                File = _currentFrameSource,
+                Line = _currentLine,
+                Variables = GetLocalVariables()
+            });
             return frames;
         }
 
         public List<VariableInfo> GetLocalVariables()
         {
-            if (_currentInstance?.Instance == null) return new List<VariableInfo>();
-            return DebugEvaluator.GetVariables(_currentInstance.Instance);
+            if (_currentInstance?.Instance != null) return DebugEvaluator.GetVariables(_currentInstance.Instance);
+            if (_currentFrameInstance != null) return DebugEvaluator.GetVariables(_currentFrameInstance!);
+            return new List<VariableInfo>();
         }
 
         public VariableInfo? EvaluateExpression(string expression)
         {
-            if (_currentInstance?.Instance == null || string.IsNullOrWhiteSpace(expression)) return null;
-            try { var val = DebugEvaluator.GetValue(_currentInstance.Instance, expression.Trim()); return new VariableInfo { Name = expression, Type = val?.GetType().Name ?? "null", Value = DebugEvaluator.Format(val), HasChildren = DebugEvaluator.HasChildren(val) }; }
+            object? target = _currentInstance?.Instance ?? _currentFrameInstance;
+            if (target == null || string.IsNullOrWhiteSpace(expression)) return null;
+            try { var val = DebugEvaluator.GetValue(target, expression.Trim()); return new VariableInfo { Name = expression, Type = val?.GetType().Name ?? "null", Value = DebugEvaluator.Format(val), HasChildren = DebugEvaluator.HasChildren(val) }; }
             catch (Exception ex) { return new VariableInfo { Name = expression, Type = "<error>", Value = ex.Message }; }
         }
 

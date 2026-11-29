@@ -118,3 +118,38 @@ Roslyn 每次变更都要增量编译 + ALC 卸载，冷启动比解释器慢，
 `IScriptLifecycle` 的实例，工厂返回普通 `object` 时不注册、不伪造；
 `Errors` 全部暴露给宿主决定（建议 fail-closed）。S7 仍未闭合：现在能
 「还原出绑定」，但「挂进帧循环并按 `_process` 驱动」是下一步。
+
+
+## 7. 第二十四轮：结果集真的被帧循环驱动（S7 闭合这一层）
+
+第二十三轮做完后再扫一次，发现 `YamaScriptBindingLoadResult` 全仓只出现在
+加载器、项目系统和交付文档里，**没有任何帧循环消费**；`EngineSystems.cs`
+480 行里一处脚本生命周期驱动都没有；`YamaCLI smoke 60` 每帧调
+`EngineSystems.Tick`，但脚本结果集躺在一边。也就是说上一轮把「能还原出
+绑定」做实了，却还没「挂进帧循环按 `_process` 驱动」——S7 仍只接了半条。
+
+同一轮还核验出 S9 的同类缺口：`DebugSession.OnBeforeUpdate /
+OnAfterUpdate / DebugTick` 只在 `CodeDebugger.cs` 自己里定义与互相调用，
+全仓没有第二个引用者；文件头注释声称「宿主在 ScriptRuntimeManager.Tick
+循环中调用」，实际不存在。
+
+本轮补齐（不改 `SceneSerializer` / `SceneManager` 强类型路径）：
+
+| 产物 | 作用 |
+|---|---|
+| `YamaScriptHost.cs` | `Attach(loadResult)` 接管 Bindings/Instances/LoadedFiles，独占 `LifecycleDispatcher` 派发 `ready/process/physics/destroy`；结果不干净直接拒绝并暴露 Errors |
+| `EngineSystems.ScriptHost` | 在真实 `Tick` 里调用 `ScriptHost.Tick(scaledDt, IsPaused)`；默认未 Attach → 完全 no-op，零回归 |
+| `DebugSession.OnBeforeFrame / OnAfterFrame` | 帧级断点钩子，复用 Breakpoint / 条件求值 / WatchWindow / BreakpointHit；命中即阻止本帧脚本执行；`GetCallStack` / `GetLocalVariables` / `EvaluateExpression` 回退到帧实例 |
+| 12 项反射测试 + 1 个程序集级 `[Fact]` | 真的 `new EngineSystems()` 走帧循环，断言断点命中时 `ProcessInvocations` 不增长 |
+
+**硬边界（不谎报）**：
+
+- 声明式绑定没有可执行 YAMA 源码，这里是**帧级**断点：`sourcePath` 为声明
+  文件路径、`line` 为约定帧行 `FrameLine=1`，**不是 PDB 源码行映射**，
+  不是源码级调试。
+- `DispatchProcess` 与 `DispatchPhysics` 同帧调用，**不是固定步长物理时钟**。
+- 单个脚本抛错由既有 `LifecycleDispatcher` 隔离，不中断整帧循环，异常完整
+  暴露在 `LifecycleErrors` / `Errors`。
+- 不是 VM、不执行字节码，`vmImplemented=false` 不变。
+- `docs/EDITOR_WIRING.md` 的 E3「断点 UI 是否订阅 `BreakpointHit` / 跨进程
+  DAP 传输」仍未核验；S9 只闭合了「帧循环能因断点暂停并读局部变量」这一层。

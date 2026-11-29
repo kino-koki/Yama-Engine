@@ -44,7 +44,7 @@ G4 仍未闭合。
   MCP / 插件子命令 / 独立 CLI **三入口统一委派**到同一个 dispatcher。
 - **C. 双实现门禁**：Python 侧（unittest + `build_codeoss_minimal.py --check`）
   与 C# 侧（12 项新反射断言 + 1 个新 `[Fact]`（第二十轮再加 12 项 + 1 个 `[Fact]`））用同一套 SHA-256 口径，
-  任何一侧漂移都红灯。累计 **309 项**反射断言 + **17** 个 `[Fact]`（第二十三轮后）。
+  任何一侧漂移都红灯。累计 **321 项**反射断言 + **18** 个 `[Fact]`（第二十四轮后）。
 
 ## 2. 阶段与里程碑（每阶段都有可判定验收，不靠口头汇报）
 
@@ -226,3 +226,22 @@ M3 的 `verify_codeoss_minimal` 动作依赖 M1 的脚本，故 M3 单测放在 
 诚实边界：不启动 VM、不执行字节码、不自动接入帧循环；
 `RegisteredLifecycleCount` 只统计真实现 `IScriptLifecycle` 的实例。
 详见 `docs/ROUND23_DELIVERY.md`。
+
+
+## 11. M9（第二十四轮）——结果集进真实帧循环 + 帧级断点
+
+扫描 main `5e440ae156c4`：第二十三轮的 `YamaScriptBindingLoadResult`
+没有任何帧循环消费；`DebugSession` 的断点钩子全仓无调用者；
+`EDITOR_WIRING.md` 仍写「沙盒没有 SDK」。三个都是同一类问题：
+文件在、说明在，接线不在（或说明回漂）。
+
+| 项 | 落地 | 验收 |
+|---|---|---|
+| `YamaScriptHost` | Attach → LifecycleDispatcher → ready/process/physics/destroy；失败进 Errors | `TestR24HostAttachDrivesProcessAndPhysics` |
+| `EngineSystems.Tick` | 真调用 `ScriptHost.Tick(scaledDt, IsPaused)`；默认 no-op 零回归 | 程序集级 `[Fact]` `TestRound24EngineSystemsDrivesScriptHostInRealFrameLoop` |
+| S9 帧级断点 | `OnBeforeFrame/OnAfterFrame` 命中阻止本帧执行，能读局部变量/调用栈 | `TestR24FrameBreakpointStopsFrameDrive` 等 4 项 |
+| 口径更正 | E3 不再声称「沙盒没有 SDK」；写明帧级≠源码级 | `TestR24ContractsAndDocsDeclareHonestBoundary` |
+
+同步：hook 34→36、反射断言 309→321（`YamaScriptHostTests` 12 项）、
+`[Fact]` 17→18、9 个 SHA-256 重定标。命令表仍 14、受校验配置仍 9。
+详见 `docs/ROUND24_DELIVERY.md`。

@@ -11,6 +11,7 @@ using YamaEngine.Input;
 using YamaEngine.Networking;
 using YamaEngine.DCC;
 using YamaEngine.Assets;
+using YamaEngine.Scripting.Abi;
 
 namespace YamaEngine.Core
 {
@@ -34,6 +35,12 @@ namespace YamaEngine.Core
         public readonly GizmoSystem Gizmo = new();
         public readonly EditorGrid EditorGrid = new();
         public readonly EditorConsole Console = new();
+
+        /// <summary>
+        /// 第二十四轮：脚本宿主。默认未 Attach 任何加载结果，Tick 为完全 no-op，
+        /// 不改变既有冒烟/回归行为；由 YamaCLI smoke 的真实帧循环每帧驱动。
+        /// </summary>
+        public YamaScriptHost ScriptHost { get; } = new YamaScriptHost();
 
         public string ProjectPath = "";
         public string ProjectName = "Untitled";
@@ -142,6 +149,8 @@ namespace YamaEngine.Core
                         comp.Update(scaledDt, obj);
                 }
             }
+            // 真实帧循环里的脚本生命周期驱动：断点命中可阻止本帧脚本执行。
+            ScriptHost.Tick(scaledDt, IsPaused);
             OnEngineTick?.Invoke();
             Performance.EndFrame();
         }
