@@ -501,6 +501,35 @@ public static class NpcBrainTests
         AssertTrue(relA > 0f, $"社交对话应提升甲对乙关系，实际={relA}。");
         AssertTrue(relB > 0f, $"社交对话应提升乙对甲关系，实际={relB}。");
     }
+
+    /// <summary>验证 ECS 决策系统：注册 NPC 后推进帧，触发决策并执行移动。</summary>
+    public static void TestNpcDecisionSystemTick()
+    {
+        var world = new NpcWorld();
+        var sys = new NpcDecisionSystem();
+        sys.Configure(world); // 无 LLM，走启发式
+
+        var npc = new NpcCharacter
+        {
+            Name = "测试员",
+            Personality = new NpcPersonality(0.5f, 0.5f, 0.5f, 0.5f, 0.5f),
+        };
+        sys.RegisterNpc(npc);
+        AssertTrue(sys.NpcCount == 1, $"应注册 1 个 NPC，实际={sys.NpcCount}。");
+
+        // 模拟 60 帧 @ 16ms
+        for (int i = 0; i < 60; i++)
+            sys.OnUpdate(1f / 60f);
+
+        // 验证：Brain 已创建，决策/意图存在（启发式回退也应有意图）
+        var brain = sys.GetBrain("测试员");
+        AssertTrue(brain != null, "应已创建 NpcBrain。");
+        AssertTrue(brain!.CurrentIntent != null || brain.IsExecuting,
+            "启发式决策应产生意图或执行中。");
+
+        // 验证世界时间推进
+        AssertTrue(world.TimeHours > 8f, $"世界时间应推进，实际={world.TimeHours}。");
+    }
 }
 
 /// <summary>暴露启发式日程给测试（不污染公共 API）。</summary>

@@ -46,7 +46,8 @@ try
     NpcBrainTests.TestRoutineGeneratorFallsBackHeuristically();
     NpcBrainTests.TestRoutineGeneratorOccupationShapesWorkHours();
     NpcBrainTests.TestSocialSimulationTriggersConversation();
-    Console.WriteLine("  == NPC 间 LLM 对话 + 个性化日程生成 + 社交模拟集成 (7/7 passed) ==");
+    NpcBrainTests.TestNpcDecisionSystemTick();
+    Console.WriteLine("  == NPC 间 LLM 对话 + 日程生成 + 社交模拟 + ECS 决策系统 (8/8 passed) ==");
     ProjectSystemTests.TestProjectSystemCreatesBasic3DProject(tempRoot);
     ProjectSystemTests.TestAssetImportCreatesStableMeta(tempRoot);
     SceneTests.TestSceneSerializerSaveLoadRoundtrip(tempRoot);
