@@ -114,6 +114,13 @@ namespace YamaEngine.Rendering
         /// <summary>是否活跃（false 表示该槽位空闲）</summary>
         public readonly bool[] Active = new bool[ChunkCapacity];
 
+        /// <summary>
+        /// 情绪唤醒度 [0,1]（NPC AI 域驱动）。
+        /// 高唤醒（恐惧/愤怒，如逃跑/战斗中的 NPC）叙事重要，应保持高细节 LOD；
+        /// 低唤醒（平静闲逛）可更早降到公告牌。由感知驱动 LOD 系统写入。
+        /// </summary>
+        public readonly float[] EmotionArousal = new float[ChunkCapacity];
+
         /// <summary>当前块内活跃代理数</summary>
         public int ActiveCount { get; private set; }
 
@@ -950,6 +957,9 @@ namespace YamaEngine.Rendering
 
         /// <summary>
         /// 根据相机距离更新每个代理的动画 LOD。
+        /// 感知驱动增强：情绪唤醒度高的代理（逃跑/战斗/受惊）叙事重要，
+        /// 有效 LOD 距离按唤醒度放大，让它们比平静代理保持高细节更久。
+        /// 唤醒满值时：Skeletal 距离×3，VertexAnim 距离×2（平滑过渡）。
         /// </summary>
         /// <param name="cameraPosition">主相机世界位置</param>
         public void UpdateAnimationLod(Vector3 cameraPosition)
@@ -961,9 +971,15 @@ namespace YamaEngine.Rendering
                     if (!chunk.Active[i]) continue;
 
                     float dist = Vector3.Distance(chunk.Positions[i], cameraPosition);
-                    if (dist <= LodSkeletalDistance)
+                    // 唤醒度 [0,1] 放大有效距离阈值：
+                    // calm(0) → 标准 LOD；
+                    // aroused(1) → skeletal 阈值×3，vertexAnim 阈值×2
+                    float arousal = chunk.EmotionArousal[i];
+                    float skeletalThreshold = LodSkeletalDistance * (1f + arousal * 2f);
+                    float vertexThreshold = LodVertexAnimDistance * (1f + arousal * 1f);
+                    if (dist <= skeletalThreshold)
                         chunk.AnimLods[i] = CrowdAnimationLod.FullSkeletal;
-                    else if (dist <= LodVertexAnimDistance)
+                    else if (dist <= vertexThreshold)
                         chunk.AnimLods[i] = CrowdAnimationLod.VertexAnimation;
                     else
                         chunk.AnimLods[i] = CrowdAnimationLod.Billboard;

@@ -53,6 +53,11 @@ try
     NpcBrainTests.TestNpcBrainHeuristicWithPerceptionFleesThreat();
     NpcBrainTests.TestNpcBrainHeuristicWithPerceptionSocializesWhenSafe();
     Console.WriteLine("  == NPC 间 LLM 对话 + 日程生成 + 社交模拟 + ECS 决策系统 + 空间感知 + 本能回退 (13/13 passed) ==");
+    // ── NPC 感知驱动渲染 LOD 跨域测试 ──
+    NpcPerceptionRenderLodTests.TestPerceptionDrivenLodKeepsArousedNpcsInDetail();
+    NpcPerceptionRenderLodTests.TestPerceptionDrivenLodDropsCalmToBillboardFarAway();
+    NpcPerceptionRenderLodTests.TestNpcFearFeedsCrowdArousalBridge();
+    Console.WriteLine("  == NPC 感知驱动渲染 LOD 跨域 (3/3 passed) ==");
     ProjectSystemTests.TestProjectSystemCreatesBasic3DProject(tempRoot);
     ProjectSystemTests.TestAssetImportCreatesStableMeta(tempRoot);
     SceneTests.TestSceneSerializerSaveLoadRoundtrip(tempRoot);
