@@ -690,6 +690,61 @@ public static class NpcBrainTests
         AssertTrue(prompt.Contains("需求") || prompt.Contains("饥饿"),
             "LLM 提示词应包含内在需求信息（饥饿等）。");
     }
+
+    public static void TestNpcNeedsMostUrgentRespectsPersonalityWeights()
+    {
+        // 生存需求权重高：饥饿/安全同等匮乏时应优先于社交/目标
+        var npc = new NpcCharacter { Name = "居民", Position = new Vector3(0, 0, 0) };
+        // 把所有需求推到接近满值，让加权选择决定胜负
+        for (int t = 0; t < 5; t++) npc.Needs.Set((NpcNeedType)t, 0.6f);
+        // 外向者社交权重高，但生存需求（Safety 1.3 / Hunger 1.1）仍应压过 Social（0.8+ext*0.4=1.16）
+        npc.Personality = new NpcPersonality(0.5f, 0.5f, 0.9f, 0.5f, 0.5f);
+        var (need, urgency) = npc.Needs.MostUrgent(npc.Personality);
+        AssertTrue(need == NpcNeedType.Safety || need == NpcNeedType.Hunger,
+            $"同等匮乏时生存需求（Safety/Hunger）应最急，实际={need}。");
+        AssertTrue(urgency > 0.6f, $"最急需求分应 > 0.6，实际={urgency:0.0}。");
+
+        // 高神经质者安全基线更高，同等条件下 Safety 应更急
+        npc.Personality = new NpcPersonality(0.5f, 0.5f, 0.5f, 0.5f, 0.9f);
+        for (int i = 0; i < 50; i++) npc.Needs.Tick(npc.Personality, NpcActivityKind.Idle, 0.1f);
+        float safetyVal = npc.Needs.Get(NpcNeedType.Safety);
+        // 神经质者安全基线（0.05+neuro*0.15）应使 Safety 保持一定水平
+        AssertTrue(safetyVal > 0.0f, $"高神经质者应有安全基线，实际={safetyVal:0.0}。");
+    }
+
+    public static void TestNpcNeedsSatisfyClampsToZeroOnOverSatisfaction()
+    {
+        // 过度满足（Satisfy 量超过当前匮乏度）应钳制在 [0,1]，不出现负值
+        var npc = new NpcCharacter { Name = "居民", Position = new Vector3(0, 0, 0) };
+        npc.Needs.Set(NpcNeedType.Hunger, 0.2f);
+        npc.Needs.Satisfy(NpcNeedType.Hunger, 5.0f); // 远超当前匮乏度
+        float hunger = npc.Needs.Get(NpcNeedType.Hunger);
+        AssertTrue(hunger >= 0f && hunger <= 1f, $"过度满足后饥饿应钳制在 [0,1]，实际={hunger}。");
+        AssertTrue(hunger == 0f, $"过度满足后饥饿应为 0，实际={hunger}。");
+
+        // Set 也应钳制上界
+        npc.Needs.Set(NpcNeedType.Energy, 9.0f);
+        AssertTrue(npc.Needs.Get(NpcNeedType.Energy) == 1f, "Set 超界应钳制为 1。");
+    }
+
+    public static void TestNpcNeedsSleepRestoresEnergy()
+    {
+        // Energy 是"疲惫需求"（0=充分休息，1=极度疲惫）：睡眠降低，工作升高
+        var npc = new NpcCharacter { Name = "居民", Position = new Vector3(0, 0, 0) };
+        npc.Needs.Set(NpcNeedType.Energy, 0.3f);
+
+        // 睡眠 5 小时：疲惫需求应显著下降（被休息缓解）
+        for (int i = 0; i < 50; i++)
+            npc.Needs.Tick(npc.Personality, NpcActivityKind.Sleep, 0.1f);
+        float fatigueAfterSleep = npc.Needs.Get(NpcNeedType.Energy);
+        AssertTrue(fatigueAfterSleep < 0.3f, $"睡眠后疲惫需求应下降，实际={fatigueAfterSleep:0.0}。");
+
+        // 工作消耗：从低疲惫上升
+        npc.Needs.Set(NpcNeedType.Energy, 0.0f);
+        for (int i = 0; i < 50; i++)
+            npc.Needs.Tick(npc.Personality, NpcActivityKind.Work, 0.1f);
+        AssertTrue(npc.Needs.Get(NpcNeedType.Energy) > 0.0f, "工作后疲惫需求应上升。");
+    }
 }
 
 /// <summary>暴露启发式日程给测试（不污染公共 API）。</summary>

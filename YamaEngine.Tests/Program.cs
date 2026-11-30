@@ -55,7 +55,10 @@ try
     NpcBrainTests.TestNpcNeedsEvolveOverTimeAndTriggerGoals();
     NpcBrainTests.TestNpcNeedsSatisfactionReducesUrgency();
     NpcBrainTests.TestNpcNeedsFeedIntentPromptContext();
-    Console.WriteLine("  == NPC 间 LLM 对话 + 日程 + 社交 + ECS 决策 + 感知 + 本能 + 需求动机 (16/16 passed) ==");
+    NpcBrainTests.TestNpcNeedsMostUrgentRespectsPersonalityWeights();
+    NpcBrainTests.TestNpcNeedsSatisfyClampsToZeroOnOverSatisfaction();
+    NpcBrainTests.TestNpcNeedsSleepRestoresEnergy();
+    Console.WriteLine("  == NPC 间 LLM 对话 + 日程 + 社交 + ECS 决策 + 感知 + 本能 + 需求动机 (19/19 passed) ==");
     // ── NPC 感知驱动渲染 LOD 跨域测试 ──
     NpcPerceptionRenderLodTests.TestPerceptionDrivenLodKeepsArousedNpcsInDetail();
     NpcPerceptionRenderLodTests.TestPerceptionDrivenLodDropsCalmToBillboardFarAway();
