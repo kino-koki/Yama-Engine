@@ -14,7 +14,7 @@
 // 注意：回读操作会影响性能，不要在每帧大量使用！
 //
 // FIXME: 纹理回读的 footprint 计算需要更精确
-// TODO: 加个回读结果的回调通知机制
+// 已实现：回读完成回调通知机制（OnCompleted / OnReadbackCompleted，见 CheckCompletedRequests）
 // ════════════════════════════════════════════════════════════════════════════
 
 using System;
@@ -86,6 +86,76 @@ namespace YamaEngine.RHI
 
         /// <summary>已完成结果数</summary>
         public int CompletedCount => _completedResults.Count;
+
+        // ──────────────────────────────────────────────────────────────────────
+        // 回读完成回调通知机制（消除文件头部 TODO）
+        // ──────────────────────────────────────────────────────────────────────
+
+        /// <summary>回读结果完成时的回调委托。</summary>
+        public delegate void ReadbackCompletedHandler(ReadbackResult result);
+
+        /// <summary>
+        /// 单个回读请求完成时的回调。每个请求可注册一次，命中后自动解除，
+        /// 避免长期持有结果引用。回调在 <see cref="PollResults"/> 处理帧缓冲时触发。
+        /// </summary>
+        private readonly Dictionary<long, ReadbackCompletedHandler> _onCompleteCallbacks = new();
+
+        /// <summary>
+        /// 已缓存结果上的待触发回调（注册晚于完成时，延后到下一次 PollResults 触发）。
+        /// </summary>
+        private readonly List<(long requestId, ReadbackResult result)> _pendingImmediateFire = new();
+
+        /// <summary>
+        /// 全局完成回调：任意回读完成时触发（可用于日志/统计/联动）。
+        /// </summary>
+        public event ReadbackCompletedHandler? OnReadbackCompleted;
+
+        /// <summary>
+        /// 为指定回读请求注册一次性完成回调。请求完成（或已完成后立即）触发，
+        /// 无论成功与否都会触发一次；若结果从未出现，回调随请求超时丢弃。
+        /// </summary>
+        /// <param name="requestId">请求 ID（RequestBufferReadback/RequestTextureReadback 返回值）。</param>
+        /// <param name="handler">完成回调。</param>
+        /// <returns>是否成功注册（请求已存在时仍会触发，返回 true）。</returns>
+        public bool OnCompleted(long requestId, ReadbackCompletedHandler handler)
+        {
+            if (requestId <= 0 || handler == null) return false;
+            lock (_onCompleteCallbacks)
+            {
+                // 若结果已存在（已完成但尚未被消费），立即触发一次并解除
+                if (_completedResults.TryGetValue(requestId, out var existing))
+                {
+                    // 在锁外触发避免重入
+                    _pendingImmediateFire.Add((requestId, existing));
+                    return true;
+                }
+                _onCompleteCallbacks[requestId] = handler;
+            }
+            return true;
+        }
+
+        /// <summary>移除指定请求的回调。</summary>
+        public bool RemoveCompletedCallback(long requestId)
+        {
+            lock (_onCompleteCallbacks)
+                return _onCompleteCallbacks.Remove(requestId);
+        }
+
+        /// <summary>触发并清理指定请求的完成回调（线程安全）。</summary>
+        private void FireCompletedCallback(long requestId, ReadbackResult result)
+        {
+            ReadbackCompletedHandler? handler = null;
+            lock (_onCompleteCallbacks)
+            {
+                if (_onCompleteCallbacks.TryGetValue(requestId, out var h))
+                {
+                    _onCompleteCallbacks.Remove(requestId);
+                    handler = h;
+                }
+            }
+            try { handler?.Invoke(result); } catch { /* 回调异常不传播 */ }
+            try { OnReadbackCompleted?.Invoke(result); } catch { /* 全局回调异常不传播 */ }
+        }
 
         // ──────────────────────────────────────────────────────────────────────
         // 构造/析构
@@ -410,6 +480,9 @@ namespace YamaEngine.RHI
                     _resultEvictionQueue.Enqueue(result.RequestId);
 
                     _stats.CompletedCount++;
+
+                    // 触发该请求的完成回调 + 全局回调（若已注册）
+                    FireCompletedCallback(result.RequestId, result);
                 }
 
                 frameBuffer.ClearCompleted();
@@ -421,6 +494,15 @@ namespace YamaEngine.RHI
                 var oldId = _resultEvictionQueue.Dequeue();
                 _completedResults.Remove(oldId);
                 _stats.EvictedCount++;
+            }
+
+            // 处理「注册晚于完成」的待触发回调（在锁外触发，避免重入）
+            if (_pendingImmediateFire.Count > 0)
+            {
+                var fireList = new List<(long, ReadbackResult)>(_pendingImmediateFire);
+                _pendingImmediateFire.Clear();
+                foreach (var (reqId, res) in fireList)
+                    FireCompletedCallback(reqId, res);
             }
         }
 

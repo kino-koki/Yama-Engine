@@ -89,7 +89,11 @@ try
     MovieRenderAndPngTests.TestPngCodecIhdrCrcValid();
     MovieRenderAndPngTests.TestPngCodecHasIendChunk();
     MovieRenderAndPngTests.TestPngCodecRoundtripPixelData();
-    Console.WriteLine("  == 电影渲染队列 + PNG 编解码 (19/19 passed) ==");
+    MovieRenderAndPngTests.TestReadbackOnCompletedRegistersOneShot();
+    MovieRenderAndPngTests.TestReadbackOnCompletedValidatesArgs();
+    MovieRenderAndPngTests.TestReadbackResultToString();
+    MovieRenderAndPngTests.TestReadbackStatsResetAndAccumulate();
+    Console.WriteLine("  == 电影渲染队列 + PNG 编解码 + RHI 回读回调 (23/23 passed) ==");
     ProjectSystemTests.TestProjectSystemCreatesBasic3DProject(tempRoot);
     ProjectSystemTests.TestAssetImportCreatesStableMeta(tempRoot);
     SceneTests.TestSceneSerializerSaveLoadRoundtrip(tempRoot);

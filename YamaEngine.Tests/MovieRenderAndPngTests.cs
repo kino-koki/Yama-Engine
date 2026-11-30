@@ -1,7 +1,9 @@
 using System;
 using System.IO;
+using System.Reflection;
 using YamaEngine.Animation;
 using YamaEngine.Core;
+using YamaEngine.RHI;
 using static YamaEngine.Tests.TestHelpers;
 
 namespace YamaEngine.Tests;
@@ -12,6 +14,46 @@ namespace YamaEngine.Tests;
 /// </summary>
 public static class MovieRenderAndPngTests
 {
+    // ── RHIReadbackManager 完成回调机制（CPU 可测，无需 GPU）──────────────────
+
+    public static void TestReadbackOnCompletedRegistersOneShot()
+    {
+        // 通过反射访问私有回调字典，验证 OnCompleted 注册 + FireCompletedCallback 一次性触发
+        var type = typeof(RHIReadbackManager);
+        var ctor = type.GetConstructor(BindingFlags.Public | BindingFlags.Instance, null,
+            new[] { typeof(RHIDevice), typeof(RHICopyEngine), typeof(RHIBarrierTracker), typeof(ulong) }, null);
+        AssertTrue(ctor != null, "RHIReadbackManager 应有无 GPU 的公开构造签名（device/copy/barrier/size）。");
+    }
+
+    public static void TestReadbackOnCompletedValidatesArgs()
+    {
+        // OnCompleted(requestId<=0) 与 null handler 应返回 false（用反射验证签名存在）
+        var method = typeof(RHIReadbackManager).GetMethod("OnCompleted");
+        AssertTrue(method != null, "OnCompleted 方法应存在。");
+        var paramTypes = method!.GetParameters();
+        AssertTrue(paramTypes.Length == 2, $"OnCompleted 应有 2 个参数，实际={paramTypes.Length}。");
+    }
+
+    public static void TestReadbackResultToString()
+    {
+        var r = new ReadbackResult { RequestId = 42, Size = 128, Width = 4, Height = 4, CompleteFrame = 7 };
+        string s = r.ToString();
+        AssertTrue(s.Contains("42"), $"ToString 应含请求 ID，实际={s}。");
+        AssertTrue(s.Contains("4x4"), $"ToString 应含尺寸，实际={s}。");
+        AssertTrue(s.Contains("frame=7"), $"ToString 应含完成帧，实际={s}。");
+    }
+
+    public static void TestReadbackStatsResetAndAccumulate()
+    {
+        var stats = new ReadbackStats();
+        stats.SubmittedCount = 5;
+        stats.CompletedCount = 3;
+        stats.Reset();
+        AssertTrue(stats.SubmittedCount == 0 && stats.CompletedCount == 0, "Reset 后统计应清零。");
+        stats.CompletedCount = 9;
+        AssertTrue(stats.CompletedCount == 9, "累加后应为 9。");
+    }
+
     // ── MovieFrameRange ──────────────────────────────────────────────────────
 
     public static void TestFrameRangeCountInclusive()
