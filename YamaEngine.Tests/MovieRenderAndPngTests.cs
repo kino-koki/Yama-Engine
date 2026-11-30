@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using YamaEngine.Animation;
 using YamaEngine.Core;
@@ -283,6 +284,84 @@ public static class MovieRenderAndPngTests
             int rawIdx = (i / rowBytes) * (rowBytes + 1) + 1 + (i % rowBytes);
             AssertTrue(raw[rawIdx] == rgba[i], $"像素字节 {i} 应=0x{rgba[i]:X2}，实际=0x{raw[rawIdx]:X2}。");
         }
+    }
+
+    // ── CapturedFrame ────────────────────────────────────────────────────────
+
+    public static void TestCapturedFrameBytesPerPixel()
+    {
+        var ldr = CapturedFrame.FromLDR(0, 4, 4, new byte[4 * 4 * 4], MovieRenderPassType.Beauty);
+        AssertTrue(!ldr.IsHDR && ldr.BytesPerPixel == 4, "LDR 帧每像素应 4 字节。");
+        var hdr = CapturedFrame.FromHDR(0, 4, 4, new float[4 * 4 * 4], MovieRenderPassType.Beauty);
+        AssertTrue(hdr.IsHDR && hdr.BytesPerPixel == 16, "HDR 帧每像素应 16 字节。");
+    }
+
+    // ── 编码器身份与格式匹配 ──────────────────────────────────────────────────
+
+    public static void TestEncoderSupportedFormats()
+    {
+        AssertTrue(new PngEncoder().SupportedFormat == MovieOutputFormat.ImageSequence, "PNG 编码器应支持 ImageSequence。");
+        AssertTrue(new ExrEncoder().SupportedFormat == MovieOutputFormat.HDR, "EXR 编码器应支持 HDR。");
+        AssertTrue(new FfmpegVideoEncoder().SupportedFormat == MovieOutputFormat.Video, "FFmpeg 编码器应支持 Video。");
+        // 各编码器 Name 非空
+        AssertTrue(!string.IsNullOrEmpty(new PngEncoder().Name), "编码器 Name 不应为空。");
+        AssertTrue(!string.IsNullOrEmpty(new JpegEncoder().Name), "编码器 Name 不应为空。");
+    }
+
+    public static void TestPngEncoderWritesValidPngToDisk()
+    {
+        // PngEncoder 端到端：BeginJob → EncodeFrame → 文件应含有效 PNG 签名
+        string dir = Path.Combine(Path.GetTempPath(), "yama_test_png_enc_" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var job = new MovieRenderJob { Name = "enc", Settings = { OutputDirectory = dir } };
+            using var enc = new PngEncoder();
+            enc.BeginJob(job);
+            byte[] rgba = new byte[2 * 2 * 4];
+            rgba[0] = 255; rgba[3] = 255; // 红
+            enc.EncodeFrame(CapturedFrame.FromLDR(0, 2, 2, rgba, MovieRenderPassType.Beauty));
+            string path = Path.Combine(job.OutputPath, "frame_000000.png");
+            AssertTrue(File.Exists(path), "PNG 编码器应写出 frame_000000.png。");
+            byte[] bytes = File.ReadAllBytes(path);
+            AssertTrue(bytes.Length > 8 && bytes[0] == 0x89 && bytes[1] == 0x50, "写出文件应为有效 PNG。");
+        }
+        finally { try { Directory.Delete(dir, true); } catch { } }
+    }
+
+    public static void TestJpegEncoderWritesSoiEoi()
+    {
+        // JPEG 编码器端到端：写出文件应以 SOI(FFD8) 开头、EOI(FFD9) 结尾
+        string dir = Path.Combine(Path.GetTempPath(), "yama_test_jpg_enc_" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var job = new MovieRenderJob { Name = "enc", Settings = { OutputDirectory = dir } };
+            using var enc = new JpegEncoder();
+            enc.BeginJob(job);
+            byte[] rgba = new byte[8 * 8 * 4];
+            for (int i = 0; i < rgba.Length; i += 4) { rgba[i] = 128; rgba[i + 3] = 255; }
+            enc.EncodeFrame(CapturedFrame.FromLDR(0, 8, 8, rgba, MovieRenderPassType.Beauty));
+            string path = Path.Combine(job.OutputPath, "frame_000000.jpg");
+            AssertTrue(File.Exists(path), "JPEG 编码器应写出 frame_000000.jpg。");
+            byte[] bytes = File.ReadAllBytes(path);
+            AssertTrue(bytes.Length > 4, "JPEG 文件应有内容。");
+            AssertTrue(bytes[0] == 0xFF && bytes[1] == 0xD8, $"JPEG 应以 SOI(FFD8) 开头，实际={bytes[0]:X2}{bytes[1]:X2}。");
+            AssertTrue(bytes[^2] == 0xFF && bytes[^1] == 0xD9, $"JPEG 应以 EOI(FFD9) 结尾，实际={bytes[^2]:X2}{bytes[^1]:X2}。");
+        }
+        finally { try { Directory.Delete(dir, true); } catch { } }
+    }
+
+    public static void TestJpegScaleQuantTableQualityClamp()
+    {
+        // 通过反射验证质量缩放把量化值钳制在 [1,255]
+        var encType = typeof(JpegEncoder);
+        var m = encType.GetMethod("ScaleQuantTable", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        AssertTrue(m != null, "JpegEncoder.ScaleQuantTable 应存在。");
+        byte[] baseTable = new byte[64];
+        for (int i = 0; i < 64; i++) baseTable[i] = 16; // 简单基表
+        byte[] lo = (byte[])m!.Invoke(null, new object[] { baseTable, 1 });
+        AssertTrue(lo.All(b => b >= 1), "质量=1 时量化值应 >= 1。");
+        byte[] hi = (byte[])m.Invoke(null, new object[] { baseTable, 100 });
+        AssertTrue(hi.All(b => b <= 255), "质量=100 时量化值应 <= 255。");
     }
 
     // ── 辅助 ─────────────────────────────────────────────────────────────────

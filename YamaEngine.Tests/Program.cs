@@ -93,7 +93,12 @@ try
     MovieRenderAndPngTests.TestReadbackOnCompletedValidatesArgs();
     MovieRenderAndPngTests.TestReadbackResultToString();
     MovieRenderAndPngTests.TestReadbackStatsResetAndAccumulate();
-    Console.WriteLine("  == 电影渲染队列 + PNG 编解码 + RHI 回读回调 (23/23 passed) ==");
+    MovieRenderAndPngTests.TestCapturedFrameBytesPerPixel();
+    MovieRenderAndPngTests.TestEncoderSupportedFormats();
+    MovieRenderAndPngTests.TestPngEncoderWritesValidPngToDisk();
+    MovieRenderAndPngTests.TestJpegEncoderWritesSoiEoi();
+    MovieRenderAndPngTests.TestJpegScaleQuantTableQualityClamp();
+    Console.WriteLine("  == 电影渲染队列 + PNG/JPEG 编解码 + RHI 回读回调 (28/28 passed) ==");
     ProjectSystemTests.TestProjectSystemCreatesBasic3DProject(tempRoot);
     ProjectSystemTests.TestAssetImportCreatesStableMeta(tempRoot);
     SceneTests.TestSceneSerializerSaveLoadRoundtrip(tempRoot);
