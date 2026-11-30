@@ -1951,16 +1951,175 @@ namespace YamaEngine.VisualScript
         }
 
         /// <summary>
-        /// 编译为 HLSL 着色器代码（占位实现）。
+        /// HLSL 类型映射。
+        /// </summary>
+        private static string HlslType(GraphPinDataType t) => t switch
+        {
+            GraphPinDataType.Bool => "bool",
+            GraphPinDataType.Byte => "uint",
+            GraphPinDataType.Int => "int",
+            GraphPinDataType.Float => "float",
+            GraphPinDataType.Double => "float", // HLSL 无 double
+            GraphPinDataType.Vector2 => "float2",
+            GraphPinDataType.Vector3 => "float3",
+            GraphPinDataType.Vector4 => "float4",
+            GraphPinDataType.Color => "float4",
+            GraphPinDataType.Rotator => "float3",
+            GraphPinDataType.Quaternion => "float4",
+            _ => "float"
+        };
+
+        /// <summary>
+        /// 获取引脚的 HLSL 表达式：已连接则引用变量名，否则用默认值/类型默认。
+        /// </summary>
+        private string GetHlslOperand(GraphPin? pin)
+        {
+            if (pin == null) return "0.0";
+
+            if (pin.IsConnected)
+            {
+                foreach (var connId in pin.ConnectionIds)
+                {
+                    var conn = GetConnection(connId);
+                    if (conn != null && conn.SourceNodeId != Guid.Empty)
+                    {
+                        var srcNode = GetNode(conn.SourceNodeId);
+                        var srcPin = srcNode?.GetPin(conn.SourcePinId);
+                        if (srcPin != null)
+                            return $"{SanitizeIdentifier(srcPin.Name)}_{srcNode!.Id:N4}";
+                    }
+                }
+            }
+
+            if (!string.IsNullOrEmpty(pin.DefaultValue))
+                return pin.DefaultValue;
+
+            return GetDefaultForType(pin.DataType);
+        }
+
+        /// <summary>
+        /// 为单个数据节点生成 HLSL 操作表达式（纯数据流节点）。
+        /// </summary>
+        private string GenerateHLSLExpression(GraphNode node)
+        {
+            string A() => GetHlslOperand(node.GetInputPin("A"));
+            string B() => GetHlslOperand(node.GetInputPin("B"));
+            string V() => GetHlslOperand(node.GetInputPin("Value"));
+            string Min() => GetHlslOperand(node.GetInputPin("Min"));
+            string Max() => GetHlslOperand(node.GetInputPin("Max"));
+            string T() => GetHlslOperand(node.GetInputPin("T"));
+            string Vec() => GetHlslOperand(node.GetInputPin("Vector"));
+            string X() => GetHlslOperand(node.GetInputPin("X"));
+            string Y() => GetHlslOperand(node.GetInputPin("Y"));
+            string Z() => GetHlslOperand(node.GetInputPin("Z"));
+
+            return node.NodeType switch
+            {
+                "Add"           => $"({A()} + {B()})",
+                "Subtract"      => $"({A()} - {B()})",
+                "Multiply"      => $"({A()} * {B()})",
+                "Divide"        => $"({A()} / max({B()}, 1e-6))",
+                "Modulo"        => $"fmod({A()}, max({B()}, 1e-6))",
+                "Power"         => $"pow(max({A()}, 0.0), {B()})",
+                "Sqrt"          => $"sqrt(max({V()}, 0.0))",
+                "Abs"           => $"abs({V()})",
+                "Negate"        => $"(-{V()})",
+                "Sign"          => $"sign({V()})",
+                "Sin"           => $"sin({V()})",
+                "Cos"           => $"cos({V()})",
+                "Tan"           => $"tan({V()})",
+                "Atan2"         => $"atan2({A()}, {B()})",
+                "Round"         => $"round({V()})",
+                "Ceil"          => $"ceil({V()})",
+                "Floor"         => $"floor({V()})",
+                "Fract"         => $"frac({V()})",
+                "Min"           => $"min({A()}, {B()})",
+                "Max"           => $"max({A()}, {B()})",
+                "Clamp"         => $"clamp({V()}, {Min()}, {Max()})",
+                "Lerp"          => $"lerp({A()}, {B()}, {T()})",
+                "InverseLerp"   => $"saturate(({V()} - {A()}) / max({B()} - {A()}, 1e-6))",
+                "MapRange"      => $"lerp({Min()}, {Max()}, saturate(({V()} - {A()}) / max({B()} - {A()}, 1e-6)))",
+                "CrossProduct"  => $"cross({A()}, {B()})",
+                "DotProduct"    => $"dot({A()}, {B()})",
+                "Normalize"     => $"normalize({Vec()})",
+                "Vector3Length" => $"length({Vec()})",
+                "Vector3Distance"=> $"distance({A()}, {B()})",
+                "MakeVector3"   => $"float3({X()}, {Y()}, {Z()})",
+                "Vector3Scale"  => $"({A()} * {B()})",
+                "Equal"         => $"(({A()} == {B()}) ? 1.0 : 0.0)",
+                "NotEqual"      => $"(({A()} != {B()}) ? 1.0 : 0.0)",
+                "Greater"       => $"(({A()} > {B()}) ? 1.0 : 0.0)",
+                "Less"          => $"(({A()} < {B()}) ? 1.0 : 0.0)",
+                "GreaterEqual"  => $"(({A()} >= {B()}) ? 1.0 : 0.0)",
+                "LessEqual"     => $"(({A()} <= {B()}) ? 1.0 : 0.0)",
+                "Select"        => $"({GetHlslOperand(node.GetInputPin("Condition"))} > 0.5 ? {A()} : {B()})",
+                _               => $"/* {node.NodeType} */ 0.0"
+            };
+        }
+
+        /// <summary>
+        /// 编译为 HLSL 着色器代码：数据流节点 → HLSL 函数体，入口参数 → uniform。
         /// </summary>
         private string CompileToHLSL()
         {
             var sb = new System.Text.StringBuilder();
             sb.AppendLine("// yama引擎 - 自动生成的 HLSL 着色器");
             sb.AppendLine($"// 图: {Name}");
+            sb.AppendLine($"// 节点数: {Nodes.Count}  连接数: {Connections.Count}");
             sb.AppendLine();
-            sb.AppendLine("// TODO: 实现 HLSL 代码生成");
-            sb.AppendLine("// 支持从节点图生成顶点着色器、像素着色器等");
+
+            var sorted = TopologicalSort();
+
+            // 收集外部输入（未连接但有默认值的引脚）→ uniform
+            var uniforms = new Dictionary<string, (string Type, string Name)>();
+            foreach (var node in sorted)
+            {
+                foreach (var pin in node.InputPins)
+                {
+                    if (pin.DataType == GraphPinDataType.Exec) continue;
+                    if (!pin.IsConnected && !string.IsNullOrEmpty(pin.DefaultValue))
+                    {
+                        string uname = $"{SanitizeIdentifier(pin.Name)}_{node.Id:N4}";
+                        uniforms[uname] = (HlslType(pin.DataType), pin.DefaultValue);
+                    }
+                }
+            }
+
+            foreach (var kvp in uniforms)
+                sb.AppendLine($"uniform {kvp.Value.Type} {kvp.Key}; // = {kvp.Value.Name}");
+            sb.AppendLine();
+
+            // 生成函数体：拓扑序中每个数据节点 → 中间变量声明
+            var varDecls = new List<string>();
+            string? finalOutput = null;
+            foreach (var node in sorted)
+            {
+                // 跳过执行流节点
+                if (node.NodeType is "Branch" or "ForLoop" or "WhileLoop" or "PrintString" or "CallFunction")
+                    continue;
+
+                foreach (var outPin in node.OutputPins)
+                {
+                    if (outPin.DataType == GraphPinDataType.Exec) continue;
+                    string varName = $"{SanitizeIdentifier(outPin.Name)}_{node.Id:N4}";
+                    string varType = HlslType(outPin.DataType);
+                    string expr = GenerateHLSLExpression(node);
+                    varDecls.Add($"    {varType} {varName} = {expr};");
+
+                    // 最后一个有连接输出的节点视为 shader 输出
+                    if (outPin.IsConnected || node == sorted.Last())
+                        finalOutput = varName;
+                }
+            }
+
+            sb.AppendLine("float4 YamaShaderMain(float4 _pos : SV_Position, float2 _uv : TEXCOORD0) : SV_Target");
+            sb.AppendLine("{");
+            foreach (var decl in varDecls)
+                sb.AppendLine(decl);
+            sb.AppendLine();
+            sb.AppendLine($"    return {finalOutput ?? "float4(0, 0, 0, 1)"};");
+            sb.AppendLine("}");
+
             return sb.ToString();
         }
 
@@ -1999,11 +2158,63 @@ namespace YamaEngine.VisualScript
         }
 
         /// <summary>
-        /// 编译为字节码（占位实现）。
+        /// 编译为字节码：使用紧凑二进制序列化（Base64 表示），包含节点表、连接表和元数据哈希。
+        /// 格式：8字节魔数 + 版本 + 节点数 + 连接数 + 节点/连接数据 + 校验和。
         /// </summary>
         private string CompileToBytecode()
         {
-            return $"// yama引擎 - 节点图字节码 (占位)\n// 图: {Name}\n// 节点数: {Nodes.Count}\n// 连接数: {Connections.Count}";
+            using var ms = new System.IO.MemoryStream();
+            using var bw = new System.IO.BinaryWriter(ms);
+
+            // ── 头部 ──
+            bw.Write(0x414D4159);          // 魔数 "YAMA" (LE)
+            bw.Write((ushort)1);           // 主版本
+            bw.Write((ushort)0);           // 次版本
+            bw.Write(Name ?? "unnamed");
+            bw.Write((int)Nodes.Count);
+            bw.Write((int)Connections.Count);
+
+            // ── 节点表 ──
+            foreach (var node in TopologicalSort())
+            {
+                bw.Write(node.Id.ToByteArray());
+                bw.Write(node.NodeType);
+                bw.Write(node.Title);
+                bw.Write((ushort)node.InputPins.Count);
+                bw.Write((ushort)node.OutputPins.Count);
+
+                foreach (var pin in node.InputPins)
+                {
+                    bw.Write(pin.Id.ToByteArray());
+                    bw.Write((byte)pin.DataType);
+                    bw.Write(pin.Name);
+                    bw.Write(pin.DefaultValue ?? string.Empty);
+                }
+                foreach (var pin in node.OutputPins)
+                {
+                    bw.Write(pin.Id.ToByteArray());
+                    bw.Write((byte)pin.DataType);
+                    bw.Write(pin.Name);
+                }
+            }
+
+            // ── 连接表 ──
+            foreach (var conn in Connections)
+            {
+                bw.Write(conn.Id.ToByteArray());
+                bw.Write(conn.SourceNodeId.ToByteArray());
+                bw.Write(conn.SourcePinId.ToByteArray());
+                bw.Write(conn.TargetNodeId.ToByteArray());
+                bw.Write(conn.TargetPinId.ToByteArray());
+            }
+
+            // ── 校验和（FNV-1a 32-bit）──
+            uint hash = 2166136261u;
+            foreach (byte b in ms.ToArray())
+                hash = (hash ^ b) * 16777619u;
+            bw.Write(hash);
+
+            return Convert.ToBase64String(ms.ToArray());
         }
 
         // ───── 图验证 ─────

@@ -69,6 +69,27 @@ try
     PhysicsEmotionCrowdBridgeTests.TestExplosionPushesCrowdAgentAndRaisesArousal();
     PhysicsEmotionCrowdBridgeTests.TestExplosionEndToEndArousalKeepsAgentInHighDetailLod();
     Console.WriteLine("  == 跨域联动 物理爆炸→NPC情绪→人群位移 (6/6 passed) ==");
+    // ── 电影渲染队列 + PNG 编解码（CPU 可测）──
+    MovieRenderAndPngTests.TestFrameRangeCountInclusive();
+    MovieRenderAndPngTests.TestFrameRangeSingleFrame();
+    MovieRenderAndPngTests.TestFrameRangeReversedClampsToSingle();
+    MovieRenderAndPngTests.TestFrameRangeFrameToTime();
+    MovieRenderAndPngTests.TestFrameRangeFrameToTimeZeroRate();
+    MovieRenderAndPngTests.TestJobProgressPercentages();
+    MovieRenderAndPngTests.TestJobEstimatedTimeRemaining();
+    MovieRenderAndPngTests.TestJobEstimatedTimeRemainingZeroWhenNotRendering();
+    MovieRenderAndPngTests.TestJobResetRestoresQueued();
+    MovieRenderAndPngTests.TestJobOutputPathCombinesSettingsAndName();
+    MovieRenderAndPngTests.TestQueueEnqueueSortsByPriorityDesc();
+    MovieRenderAndPngTests.TestQueueDequeueMarksCanceled();
+    MovieRenderAndPngTests.TestQueueConcurrencyClampedToAtLeastOne();
+    MovieRenderAndPngTests.TestQueuePauseResume();
+    MovieRenderAndPngTests.TestPngCodecProducesValidSignature();
+    MovieRenderAndPngTests.TestPngCodecIhdrDimensions();
+    MovieRenderAndPngTests.TestPngCodecIhdrCrcValid();
+    MovieRenderAndPngTests.TestPngCodecHasIendChunk();
+    MovieRenderAndPngTests.TestPngCodecRoundtripPixelData();
+    Console.WriteLine("  == 电影渲染队列 + PNG 编解码 (19/19 passed) ==");
     ProjectSystemTests.TestProjectSystemCreatesBasic3DProject(tempRoot);
     ProjectSystemTests.TestAssetImportCreatesStableMeta(tempRoot);
     SceneTests.TestSceneSerializerSaveLoadRoundtrip(tempRoot);

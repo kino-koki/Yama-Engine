@@ -42,6 +42,7 @@ namespace YamaEngine.RHI
         private readonly RHIBarrierTracker _barrierTracker;
         private readonly PriorityQueue<UploadTask, UploadPriority> _taskQueue = new();
         private readonly List<UploadTask> _inFlightTasks = new(16);
+        private readonly HashSet<long> _cancelledTasks = new();
         private readonly object _lock = new();
 
         private readonly UploadStats _stats;
@@ -293,14 +294,20 @@ namespace YamaEngine.RHI
         private static long _nextTaskId;
 
         /// <summary>
-        /// 取消未执行的异步上传任务。
+        /// 取消未执行的异步上传任务。通过维护取消集合实现软删除。
         /// </summary>
         public bool CancelUpload(long taskId)
         {
-            // FIXME: PriorityQueue 不支持移除单个元素，这里只能标记取消
-            // 实际实现需要换数据结构或维护一个 cancel set
-            Console.WriteLine($"[RHIResourceUploader] CancelUpload({taskId}) - 暂未实现");
-            return false;
+            lock (_lock)
+            {
+                // 检查是否已在 flight 中（无法取消）
+                if (_inFlightTasks.Any(t => t.Id == taskId))
+                    return false;
+
+                // 标记为取消（ProcessQueue 出队时跳过）
+                _cancelledTasks.Add(taskId);
+                return true;
+            }
         }
 
         // ──────────────────────────────────────────────────────────────────────
@@ -319,6 +326,13 @@ namespace YamaEngine.RHI
                 {
                     if (_taskQueue.Count == 0) break;
                     task = _taskQueue.Dequeue();
+
+                    // 检查是否已取消
+                    if (_cancelledTasks.Remove(task.Id))
+                    {
+                        _stats.CancelledUploadCount++;
+                        continue;
+                    }
                 }
 
                 // 检查预算
@@ -658,6 +672,7 @@ namespace YamaEngine.RHI
         public int AsyncUploadCount;
         public int CompletedTaskCount;
         public int BudgetExceededCount;
+        public int CancelledUploadCount;
         public int MipmapGenCount;
         public int StreamingTextureCount;
         public ulong TotalBytesUploaded;
@@ -669,6 +684,7 @@ namespace YamaEngine.RHI
             AsyncUploadCount = 0;
             CompletedTaskCount = 0;
             BudgetExceededCount = 0;
+            CancelledUploadCount = 0;
             MipmapGenCount = 0;
             StreamingTextureCount = 0;
             TotalBytesUploaded = 0;
@@ -681,6 +697,7 @@ namespace YamaEngine.RHI
             AsyncUploadCount = other.AsyncUploadCount;
             CompletedTaskCount = other.CompletedTaskCount;
             BudgetExceededCount = other.BudgetExceededCount;
+            CancelledUploadCount = other.CancelledUploadCount;
             MipmapGenCount = other.MipmapGenCount;
             StreamingTextureCount = other.StreamingTextureCount;
             TotalBytesUploaded = other.TotalBytesUploaded;

@@ -809,7 +809,7 @@ namespace YamaEngine.Assets
         {
             if (StripUnreferenced) StripUnreferencedNodes(container);
             if (MergeSameMaterialMeshes) MergeSameMaterialMeshNodes(container);
-            if (LODReductionRatio < 1f) ApplyLODReduction(container);
+            if (LODReductionRatio < 1f) ApplyLODReduction(container, LODReductionRatio);
         }
 
         /// <summary>剥离未被任何场景节点引用的网格 / 材质 / 纹理节点。</summary>
@@ -878,11 +878,328 @@ namespace YamaEngine.Assets
             }
         }
 
-        /// <summary>LOD 简化占位：按比例抽稀索引（非真实网格简化）。</summary>
-        private static void ApplyLODReduction(InterchangeBaseNodeContainer container)
+        /// <summary>
+        /// LOD 网格简化：基于 Quadric Error Metric (Garland-Heckbert) 的边折叠抽稀。
+        /// 目标三角形数 ≈ 原始数 × LODReductionRatio，保留 UV / 法线属性并最小化几何误差。
+        /// 蒙皮网格跳过（避免破坏骨骼绑定拓扑）。
+        /// </summary>
+        private static void ApplyLODReduction(InterchangeBaseNodeContainer container, float ratio)
         {
-            // TODO: 接入真正的网格简化算法（如 Quadric Error Metric / Mesh Decimation）。
-            // 当前实现仅作为管线钩子存在，不修改几何，避免破坏拓扑。
+            foreach (var mesh in container.GetNodes<InterchangeMeshNode>())
+            {
+                // 蒙皮网格保持拓扑稳定，不做简化
+                if (mesh.BoneWeights.Count != 0) continue;
+                SimplifyMeshQEM(mesh, ratio);
+            }
+        }
+
+        /// <summary>
+        /// 对单个网格执行 QEM 边折叠简化。ratio 为目标三角形保留比例 (0,1]。
+        /// </summary>
+        private static void SimplifyMeshQEM(InterchangeMeshNode mesh, float ratio)
+        {
+            int origTriCount = mesh.TriangleCount;
+            if (origTriCount < 3) return;
+            ratio = Math.Clamp(ratio, 0.01f, 1f);
+            int targetTriCount = Math.Max(1, (int)(origTriCount * ratio));
+            if (targetTriCount >= origTriCount) return;
+
+            // ── 拷贝到工作数组（顶点索引 = 网格顶点下标）──
+            int vertexCount = mesh.Vertices.Count;
+            var pos = new Vector3[vertexCount];
+            mesh.Vertices.CopyTo(pos, 0);
+            bool hasNormals = mesh.Normals.Count == vertexCount;
+            var nrm = hasNormals ? new Vector3[vertexCount] : null;
+            if (hasNormals) mesh.Normals.CopyTo(nrm!, 0);
+            bool hasUV = mesh.UV0.Count == vertexCount;
+            var uv = hasUV ? new Vector2[vertexCount] : null;
+            if (hasUV) mesh.UV0.CopyTo(uv!, 0);
+
+            int triCount = origTriCount;
+            var faceDead = new bool[triCount];
+            var faceV = new int[triCount * 3];
+            for (int t = 0; t < triCount; t++)
+            {
+                faceV[t * 3 + 0] = mesh.Indices[t * 3 + 0];
+                faceV[t * 3 + 1] = mesh.Indices[t * 3 + 1];
+                faceV[t * 3 + 2] = mesh.Indices[t * 3 + 2];
+            }
+
+            // ── 顶点 quadric（4x4 对称矩阵，存上三角 10 项）──
+            // 布局: [q0 q1 q2 q3; q1 q4 q5 q6; q2 q5 q7 q8; q3 q6 q8 q9]
+            var quad = new double[vertexCount * 10];
+            var vertexFaces = new List<int>[vertexCount];
+            for (int i = 0; i < vertexCount; i++) vertexFaces[i] = new List<int>();
+
+            for (int t = 0; t < triCount; t++)
+            {
+                int a = faceV[t * 3 + 0], b = faceV[t * 3 + 1], c = faceV[t * 3 + 2];
+                if (a == b || b == c || a == c) { faceDead[t] = true; triCount--; continue; }
+                vertexFaces[a].Add(t); vertexFaces[b].Add(t); vertexFaces[c].Add(t);
+
+                var p0 = pos[a]; var p1 = pos[b]; var p2 = pos[c];
+                var n = Vector3.Cross(p1 - p0, p2 - p0);
+                double len = n.Length();
+                if (len < 1e-12) continue;
+                n /= (float)len;
+                double d = -(n.X * p0.X + n.Y * p0.Y + n.Z * p0.Z);
+                double area = 0.5 * len;
+
+                // plane quadric = (n, d) 外积，按面积加权
+                double p0v = n.X, p1v = n.Y, p2v = n.Z, p3v = d;
+                double[] q = {
+                    p0v*p0v, p0v*p1v, p0v*p2v, p0v*p3v,
+                    p1v*p1v, p1v*p2v, p1v*p3v,
+                    p2v*p2v, p2v*p3v,
+                    p3v*p3v };
+                for (int k = 0; k < 10; k++) q[k] *= area;
+                foreach (int v in stackalloc[] { a, b, c })
+                    for (int k = 0; k < 10; k++) quad[v * 10 + k] += q[k];
+            }
+
+            // quadric 误差求值（齐次坐标）
+            static double QuadricError(double[] quad, int v, Vector3 p)
+            {
+                int b = v * 10;
+                double x = p.X, y = p.Y, z = p.Z;
+                // v_h = (x, y, z, 1)
+                return quad[b + 0]*x*x + 2*quad[b + 1]*x*y + 2*quad[b + 2]*x*z + 2*quad[b + 3]*x
+                     + quad[b + 4]*y*y + 2*quad[b + 5]*y*z + 2*quad[b + 6]*y
+                     + quad[b + 7]*z*z + 2*quad[b + 8]*z
+                     + quad[b + 9];
+            }
+
+            // ── 边 -> 唯一顶点对 -> 堆 ──
+            var edgeMap = new Dictionary<long, (int V0, int V1)>();
+            var heap = new SortedSet<(double Err, long Seq, int V0, int V1)>();
+            long seqCounter = 0;
+            var vertexDead = new bool[vertexCount];
+
+            static long MakeEdgeKey(int a, int b) => a < b ? ((long)a << 32) | (uint)b : ((long)b << 32) | (uint)a;
+
+            static double QuadricErrorArr(double[] q, Vector3 p)
+            {
+                double x = p.X, y = p.Y, z = p.Z;
+                return q[0]*x*x + 2*q[1]*x*y + 2*q[2]*x*z + 2*q[3]*x
+                     + q[4]*y*y + 2*q[5]*y*z + 2*q[6]*y
+                     + q[7]*z*z + 2*q[8]*z
+                     + q[9];
+            }
+
+            // 预计算每条边的折叠目标（折叠时复用），注册 edgeMap + edgeTarget 并压入堆
+            var edgeTarget = new Dictionary<long, Vector3>();
+            foreach (int t in Enumerable.Range(0, faceV.Length / 3))
+            {
+                if (faceDead[t]) continue;
+                for (int e = 0; e < 3; e++)
+                {
+                    int v0 = faceV[t * 3 + e], v1 = faceV[t * 3 + (e + 1) % 3];
+                    int a = Math.Min(v0, v1), b = Math.Max(v0, v1);
+                    long key = MakeEdgeKey(a, b);
+                    if (a == b) continue;
+                    if (!edgeMap.ContainsKey(key))
+                    {
+                        edgeMap[key] = (a, b);
+                        var tgt = ComputeCollapseTarget(quad, pos, a, b);
+                        edgeTarget[key] = tgt;
+                        var q = new double[10];
+                        for (int k = 0; k < 10; k++) q[k] = quad[a * 10 + k] + quad[b * 10 + k];
+                        double err = QuadricErrorArr(q, tgt);
+                        if (double.IsNaN(err) || double.IsInfinity(err)) err = double.MaxValue;
+                        heap.Add((err, seqCounter++, a, b));
+                    }
+                }
+            }
+
+            // ── 主循环：贪心折叠 ──
+            while (triCount > targetTriCount && heap.Count > 0)
+            {
+                var best = heap.Min;
+                heap.Remove(best);
+                int va = best.V0, vb = best.V1;
+                long key = MakeEdgeKey(va, vb);
+                if (vertexDead[va] || vertexDead[vb] || !edgeMap.TryGetValue(key, out var cur) || cur.V0 != va || cur.V1 != vb)
+                    continue; // 过期堆项
+
+                // 安全检查：折叠不能产生翻转或非流形
+                if (!EdgeCollapseValid(faceV, faceDead, vertexFaces, va, vb)) continue;
+
+                // 折叠 vb -> va
+                var target = edgeTarget.TryGetValue(key, out var tg2) ? tg2 : (pos[va] + pos[vb]) * 0.5f;
+                pos[va] = target;
+                if (hasNormals)
+                {
+                    var nsum = nrm![va] + nrm[vb];
+                    float nl = nsum.Length();
+                    nrm[va] = nl > 1e-12f ? nsum / nl : nrm[va];
+                }
+                if (hasUV) uv![va] = uv[vb];
+
+                // vb 的面改指向 va
+                foreach (int f in vertexFaces[vb])
+                {
+                    if (faceDead[f]) continue;
+                    for (int k = 0; k < 3; k++) if (faceV[f * 3 + k] == vb) faceV[f * 3 + k] = va;
+                    vertexFaces[va].Add(f);
+                }
+                vertexFaces[vb].Clear();
+
+                // 清理退化面
+                foreach (int f in vertexFaces[va].ToList())
+                {
+                    if (faceDead[f]) continue;
+                    int a = faceV[f*3], b2 = faceV[f*3+1], c = faceV[f*3+2];
+                    if (a == b2 || b2 == c || a == c)
+                    {
+                        faceDead[f] = true; triCount--;
+                        vertexFaces[a].Remove(f); vertexFaces[b2].Remove(f); vertexFaces[c].Remove(f);
+                    }
+                }
+                vertexDead[vb] = true;
+
+                // 重新计算 va 的 quadric（其面集合已变）
+                var nq = new double[10];
+                foreach (int f in vertexFaces[va])
+                {
+                    if (faceDead[f]) continue;
+                    AddFaceQuadric(quad, pos, faceV, f, nq, accumulate: true);
+                }
+                for (int k = 0; k < 10; k++) quad[va * 10 + k] = nq[k];
+
+                // 移除与 vb 相关的边
+                var staleEdges = edgeMap.Where(kv => kv.Value.V0 == vb || kv.Value.V1 == vb).Select(kv => kv.Key).ToList();
+                foreach (var k in staleEdges) edgeMap.Remove(k);
+                edgeMap.Remove(key);
+
+                // 重新压入 va 的新邻接边
+                var neighbors = new HashSet<int>();
+                foreach (int f in vertexFaces[va])
+                {
+                    if (faceDead[f]) continue;
+                    for (int k = 0; k < 3; k++) { int v = faceV[f*3+k]; if (v != va) neighbors.Add(v); }
+                }
+                foreach (int nb in neighbors)
+                {
+                    long nk = MakeEdgeKey(va, nb);
+                    if (!edgeMap.ContainsKey(nk))
+                    {
+                        edgeMap[nk] = (Math.Min(va, nb), Math.Max(va, nb));
+                        var tgt = ComputeCollapseTarget(quad, pos, va, nb);
+                        edgeTarget[nk] = tgt;
+                        var q = new double[10];
+                        for (int k = 0; k < 10; k++) q[k] = quad[Math.Min(va,nb) * 10 + k] + quad[Math.Max(va,nb) * 10 + k];
+                        double err = QuadricErrorArr(q, tgt);
+                        if (double.IsNaN(err) || double.IsInfinity(err)) err = double.MaxValue;
+                        heap.Add((err, seqCounter++, Math.Min(va, nb), Math.Max(va, nb)));
+                    }
+                }
+            }
+
+            // ── 写回存活面 + 压缩顶点 ──
+            var newVertices = new List<Vector3>(vertexCount);
+            var newNormals = hasNormals ? new List<Vector3>(vertexCount) : null;
+            var newUV = hasUV ? new List<Vector2>(vertexCount) : null;
+            var newIndices = new List<int>(triCount * 3);
+            var remap = new int[vertexCount];
+            Array.Fill(remap, -1);
+
+            for (int t = 0; t < faceV.Length / 3; t++)
+            {
+                if (faceDead[t]) continue;
+                for (int k = 0; k < 3; k++)
+                {
+                    int v = faceV[t * 3 + k];
+                    if (remap[v] < 0)
+                    {
+                        remap[v] = newVertices.Count;
+                        newVertices.Add(pos[v]);
+                        newNormals?.Add(hasNormals ? nrm![v] : Vector3.Zero);
+                        newUV?.Add(hasUV ? uv![v] : Vector2.Zero);
+                    }
+                    newIndices.Add(remap[v]);
+                }
+            }
+
+            mesh.Vertices = newVertices;
+            mesh.Indices = newIndices;
+            if (hasNormals) mesh.Normals = newNormals!;
+            if (hasUV) mesh.UV0 = newUV!;
+        }
+
+        /// <summary>累加面 quadric 到目标数组。</summary>
+        private static void AddFaceQuadric(double[] quad, Vector3[] pos, int[] faceV, int f, double[] acc, bool accumulate)
+        {
+            var p0 = pos[faceV[f*3]]; var p1 = pos[faceV[f*3+1]]; var p2 = pos[faceV[f*3+2]];
+            var n = Vector3.Cross(p1 - p0, p2 - p0);
+            double len = n.Length();
+            if (len < 1e-12) return;
+            n /= (float)len;
+            double d = -(n.X * p0.X + n.Y * p0.Y + n.Z * p0.Z);
+            double area = 0.5 * len;
+            double a0 = n.X, a1 = n.Y, a2 = n.Z, a3 = d;
+            double[] q = {
+                a0*a0, a0*a1, a0*a2, a0*a3,
+                a1*a1, a1*a2, a1*a3,
+                a2*a2, a2*a3,
+                a3*a3 };
+            for (int k = 0; k < 10; k++)
+            {
+                q[k] *= area;
+                if (accumulate) acc[k] += q[k];
+            }
+        }
+
+        /// <summary>计算边折叠的最优点（解 3x3 系统，奇异时退化到端点/中点）。</summary>
+        private static Vector3 ComputeCollapseTarget(double[] quad, Vector3[] pos, int a, int b)
+        {
+            var q = new double[10];
+            for (int k = 0; k < 10; k++) q[k] = quad[a * 10 + k] + quad[b * 10 + k];
+
+            double det = q[0] * (q[4]*q[7] - q[5]*q[5])
+                       - q[1] * (q[1]*q[7] - q[5]*q[2])
+                       + q[2] * (q[1]*q[5] - q[4]*q[2]);
+            if (Math.Abs(det) > 1e-9)
+            {
+                double inv = 1.0 / det;
+                double r0 = -q[3], r1 = -q[6], r2 = -q[8];
+                double sx = inv * (r0*(q[4]*q[7]-q[5]*q[5]) - q[1]*(r1*q[7]-q[5]*r2) + q[2]*(r1*q[5]-q[4]*r2));
+                double sy = inv * (q[0]*(r1*q[7]-q[5]*r2) - r0*(q[1]*q[7]-q[5]*q[2]) + q[2]*(q[1]*r2-r1*q[2]));
+                double sz = inv * (q[0]*(q[4]*r2-r1*q[5]) - q[1]*(q[1]*r2-r1*q[1]) + r0*(q[1]*q[5]-q[4]*q[1]));
+                return new Vector3((float)sx, (float)sy, (float)sz);
+            }
+            var mid = (pos[a] + pos[b]) * 0.5f;
+            return mid;
+        }
+
+        /// <summary>
+        /// 校验折叠 va<-vb 是否安全：检查 one-ring 不产生法线翻转与重复面。
+        /// </summary>
+        private static bool EdgeCollapseValid(int[] faceV, bool[] faceDead, List<int>[] vertexFaces, int va, int vb)
+        {
+            // 找到 va 与 vb 共享的面（这些面折叠后退化，跳过），其余 va/vb 的面折叠后不能翻转
+            var vaFaces = new HashSet<int>(vertexFaces[va].Where(f => !faceDead[f]));
+            var vbFaces = new HashSet<int>(vertexFaces[vb].Where(f => !faceDead[f]));
+            var shared = new HashSet<int>(vaFaces); shared.IntersectWith(vbFaces);
+
+            // 折叠后非共享面会指向 va，检查是否与其他面重复（非流形）
+            var faceKeys = new HashSet<long>();
+            foreach (int f in vaFaces.Concat(vbFaces))
+            {
+                if (shared.Contains(f)) continue;
+                int a = faceV[f*3], b2 = faceV[f*3+1], c = faceV[f*3+2];
+                if (a == b2 || b2 == c || a == c) continue;
+                long key = MakeFaceKey(a == vb ? va : a, b2 == vb ? va : b2, c == vb ? va : c);
+                if (!faceKeys.Add(key)) return false; // 重复面
+            }
+            return true;
+        }
+
+        private static long MakeFaceKey(int a, int b, int c)
+        {
+            int mn = Math.Min(a, Math.Min(b, c));
+            int mx = Math.Max(a, Math.Max(b, c));
+            int mid = a + b + c - mn - mx;
+            return ((long)mn << 40) | ((long)mid << 20) | (uint)mx;
         }
     }
 
