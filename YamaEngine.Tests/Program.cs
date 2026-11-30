@@ -2307,6 +2307,7 @@ try
     NpcTests.TestMemoryCapacityEvictsWeakest();
     NpcTests.TestRelationshipBidirectionalChange();
     NpcTests.TestScheduleActivityByHour();
+    NpcTests.TestScheduleActivityCrossMidnight();
     NpcTests.TestNpcCharacterTickDecaysMentality();
     NpcTests.TestNpcInteractUpdatesRelationships();
     NpcTests.TestNpcDialogueSystemPromptInjectsMentality();

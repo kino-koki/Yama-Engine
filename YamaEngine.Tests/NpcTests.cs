@@ -126,6 +126,17 @@ public static class NpcTests
         AssertTrue(sched.GetActivity(13.5f) == NpcActivityKind.Work, "下午1点半应为工作。");
     }
 
+    public static void TestScheduleActivityCrossMidnight()
+    {
+        // 23..7 跨零点：23:30、0:00、3:00、6:59 均为睡眠
+        var sched = NpcSchedule.Default();
+        AssertTrue(sched.GetActivity(23.5f) == NpcActivityKind.Sleep, "23:30 应为睡眠（跨零点）。");
+        AssertTrue(sched.GetActivity(0f) == NpcActivityKind.Sleep, "午夜 0:00 应为睡眠。");
+        AssertTrue(sched.GetActivity(3f) == NpcActivityKind.Sleep, "凌晨 3:00 应为睡眠。");
+        AssertTrue(sched.GetActivity(6.99f) == NpcActivityKind.Sleep, "6:59 应为睡眠。");
+        AssertTrue(sched.GetActivity(7.0f) == NpcActivityKind.Meal, "7:00 应脱离睡眠进入用餐。");
+    }
+
     // ── NPC 实体 ────────────────────────────────────────────────────
 
     public static void TestNpcCharacterTickDecaysMentality()
