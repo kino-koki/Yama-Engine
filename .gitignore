@@ -58,6 +58,11 @@ third_party/vcpkg/
 dotnet-sdk-cache/
 .dotnet-temp/
 .uploads/
+# 本地工具缓存 (下划线前缀: dotnet SDK / 便携 git / 诊断产物 — 免安装工具, 绝不入库)
+_dotnet-sdk/
+_portablegit/
+_portablegit_dl/
+_diag/
 
 # ── 临时文件 ──
 *.tmp

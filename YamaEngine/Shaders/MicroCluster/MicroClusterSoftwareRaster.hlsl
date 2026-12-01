@@ -32,8 +32,8 @@
 // ──────────────────────────────────────────────────────────────────────────
 cbuffer SoftwareRasterCB : register(b2)
 {
-    float4x4 gViewProjMatrix;
-    float3   gCameraPos;
+    float4x4 gSRViewProjMatrix;
+    float3   gSRCameraPos;
     uint     gVisibleClusterCount;
     float2   gInvResolution;
     uint     gTileCountX;
@@ -47,7 +47,7 @@ cbuffer SoftwareRasterCB : register(b2)
 // 属性解码常量 (匹配 C# AttributeDecodeCB)
 cbuffer AttributeDecodeCB : register(b3)
 {
-    float4x4 gInvViewProjMatrix;
+    float4x4 gSRInvViewProjMatrix;
     float3   gDecodeCameraPos;
     float    gDecodePad0;
     float2   gDecodeInvResolution;
@@ -281,9 +281,9 @@ void BinAssignCS(uint3 dispatchID : SV_DispatchThreadID)
     float3 p2 = DecodePosition(v2.PackedPosition, aabbMin, aabbRange);
 
     // 变换到裁剪空间
-    float4 c0 = mul(gViewProjMatrix, float4(p0, 1.0));
-    float4 c1 = mul(gViewProjMatrix, float4(p1, 1.0));
-    float4 c2 = mul(gViewProjMatrix, float4(p2, 1.0));
+    float4 c0 = mul(gSRViewProjMatrix, float4(p0, 1.0));
+    float4 c1 = mul(gSRViewProjMatrix, float4(p1, 1.0));
+    float4 c2 = mul(gSRViewProjMatrix, float4(p2, 1.0));
 
     // 裁剪: 全在近平面后方则跳过
     if (c0.w <= 0.0 && c1.w <= 0.0 && c2.w <= 0.0)
@@ -416,9 +416,9 @@ void TileRasterCS(uint3 groupID : SV_GroupID, uint3 groupThreadID : SV_GroupThre
         float3 p2 = DecodePosition(v2.PackedPosition, aabbMin, aabbRange);
 
         // 变换到裁剪空间
-        float4 c0 = mul(gViewProjMatrix, float4(p0, 1.0));
-        float4 c1 = mul(gViewProjMatrix, float4(p1, 1.0));
-        float4 c2 = mul(gViewProjMatrix, float4(p2, 1.0));
+        float4 c0 = mul(gSRViewProjMatrix, float4(p0, 1.0));
+        float4 c1 = mul(gSRViewProjMatrix, float4(p1, 1.0));
+        float4 c2 = mul(gSRViewProjMatrix, float4(p2, 1.0));
 
         // 透视除法
         float3 ndc0 = c0.xyz / max(c0.w, SHANYU_EPSILON);
@@ -478,14 +478,8 @@ void TileRasterCS(uint3 groupID : SV_GroupID, uint3 groupThreadID : SV_GroupThre
                 float prevDepth = gDepthUAV[pixel];
                 if (depth < prevDepth)
                 {
-                    // 原子比较交换: 仅当当前深度更小时写入
-                    uint prevBits = asuint(prevDepth);
-                    uint newBits = asuint(depth);
-                    uint originalBits;
-                    InterlockedCompareExchange(
-                        (RWStructuredBuffer<uint>)0, 0, prevBits, newBits, originalBits);
-
-                    // 二次检查 (防止竞争)
+                    // 深度测试: 读-检查-写 (R32_FLOAT UAV 无原生原子最小值;
+                    // 生产实现可改用 R32_UINT + InterlockedCompareExchange 位级比较)
                     if (depth <= gDepthUAV[pixel])
                     {
                         gDepthUAV[pixel] = depth;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Text;
 using YamaEngine.RHI;
 
 namespace YamaEngine.Shaders
@@ -245,12 +246,22 @@ namespace YamaEngine.Shaders
 
                 using var proc = Process.Start(psi);
                 if (proc == null) return (null, "无法启动 dxc.exe");
-                proc.WaitForExit(30000);
+
+                // 异步读取 stderr: 防止 dxc 输出过大时管道缓冲区写满导致进程阻塞 (死锁)。
+                // 若在 WaitForExit 之后再同步 ReadToEnd, 进程可能因 stderr 管道满而无法退出。
+                var errTask = proc.StandardError.ReadToEndAsync();
+
+                if (!proc.WaitForExit(30000))
+                {
+                    try { proc.Kill(entireProcessTree: true); } catch { }
+                    try { proc.WaitForExit(); } catch { }
+                    return (null, "dxc.exe 编译超时 (>30s)");
+                }
 
                 if (proc.ExitCode != 0)
                 {
-                    string err = proc.StandardError.ReadToEnd();
-                    return (null, err);
+                    string err = errTask.GetAwaiter().GetResult();
+                    return (null, string.IsNullOrEmpty(err) ? $"dxc.exe 返回错误码 {proc.ExitCode}" : err);
                 }
 
                 if (File.Exists(outFile))
@@ -379,28 +390,45 @@ namespace YamaEngine.Shaders
             };
         }
 
-        /// <summary>构建缓存键 (基于源码内容哈希)。</summary>
+        /// <summary>
+        /// 构建缓存键 (基于源码内容确定性哈希)。
+        /// 注意: 不能使用 string.GetHashCode() —— 它在 .NET 每次进程启动时随机化 (字符串哈希盐),
+        /// 会导致磁盘缓存键在跨进程重启后不匹配, 磁盘缓存永远失效。这里使用确定性 FNV-1a 64 位。
+        /// </summary>
         private static string BuildCacheKey(
             string source, string entryPoint, string targetProfile,
             string? sourceName, Dictionary<string, string>? defines)
         {
-            int hash = HashCode.Combine(
-                source.GetHashCode(),
-                entryPoint.GetHashCode(),
-                targetProfile.GetHashCode(),
-                sourceName?.GetHashCode() ?? 0);
+            // FNV-1a 64 位 (确定性, 与进程无关)
+            ulong hash = 14695981039346656037UL;
+            void Fold(ReadOnlySpan<byte> bytes)
+            {
+                foreach (var b in bytes)
+                {
+                    hash ^= b;
+                    hash *= 1099511628211UL;
+                }
+            }
+            void FoldString(string s) => Fold(Encoding.UTF8.GetBytes(s));
 
+            FoldString(source);
+            FoldString(entryPoint);
+            FoldString(targetProfile);
+            if (sourceName != null) FoldString(sourceName);
             if (defines != null)
             {
-                foreach (var kv in defines.OrderBy(d => d.Key))
-                    hash = HashCode.Combine(hash, kv.Key.GetHashCode(), kv.Value.GetHashCode());
+                foreach (var kv in defines.OrderBy(d => d.Key, StringComparer.Ordinal))
+                {
+                    FoldString(kv.Key);
+                    FoldString(kv.Value);
+                }
             }
 
             string name = sourceName != null
                 ? Path.GetFileNameWithoutExtension(sourceName)
                 : "shader";
 
-            return $"{name}_{entryPoint}_{targetProfile.Replace('.', '_')}_{hash:X8}";
+            return $"{name}_{entryPoint}_{targetProfile.Replace('.', '_')}_{hash:X16}";
         }
 
         public void Dispose()
