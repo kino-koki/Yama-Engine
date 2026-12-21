@@ -2,7 +2,7 @@
 
 > 使用 C# (.NET 10) 从零构建的游戏/建模引擎原型，目标对标 UE5 级渲染管线，同时保持轻量级一体化工作流。
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![License](https://img.shields.io/badge/license-MITNC--1.0-olive.svg)
 ![.NET](https://img.shields.io/badge/.NET-10.0--203-512bd4.svg)
 ![Vulkan](https://img.shields.io/badge/Vulkan-1.4-b71b1b.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078d4.svg)
@@ -171,4 +171,4 @@ python -m http.server 8899
 
 ## 许可证
 
-本项目基于 [MIT License](./LICENSE) 开源。
+本项目采用 [MITNC-1.0](./LICENSE) (MIT + NO CLAUDE License, `LicenseRef-MITNC-1.0`); 源码可用、非 OSI 开源。
