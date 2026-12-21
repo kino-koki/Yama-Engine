@@ -116,4 +116,4 @@ MaxBridge/             3ds Max 插件
 
 ## 许可证
 
-贡献的代码将在 [MIT License](./LICENSE) 下发布。提交 PR 即表示同意此许可。
+贡献的代码将在 [MITNC-1.0](./LICENSE) (MIT + NO CLAUDE License, `LicenseRef-MITNC-1.0`) 下发布；源码可用、非 OSI 开源。提交 PR 即表示同意此许可，并确认有权按该许可贡献；第三方材料仍按其原许可证处理。

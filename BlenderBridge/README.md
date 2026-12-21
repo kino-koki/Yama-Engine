@@ -260,4 +260,4 @@ N     - 侧边栏
 
 ## 许可证
 
-MIT License - Yama Engine Team
+MITNC-1.0 (MIT + NO CLAUDE License) - Yama Engine Team; 全文见仓库根目录 `LICENSE`。
