@@ -1398,7 +1398,7 @@ namespace YamaEngine.DCC
             catch (DllNotFoundException)
             {
                 Log("Assimp DLL not found. Download from: https://github.com/assimp/assimp/releases");
-                Log("Install to: C:\\Windows\\System32\\assimp.dll or project bin folder");
+                Log("Install to: place assimp.dll next to the executable (project bin folder) or on PATH");
                 return ImportScene(filePath); // 回退到内置解析器
             }
             catch (Exception ex)

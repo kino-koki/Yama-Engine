@@ -1307,9 +1307,11 @@ namespace YamaEngine.Gameplay
 
         private static Type? ResolveComponentType(string typeName)
         {
+            // 存档来自未受信文件: 只接受编译期登记过的组件类型。
+            // 不再回落 Type.GetType(typeName), 避免篡改的 TypeName 实例化任意
+            // 无参构造类型并由 RestoreComponent 的 SetValue 写入其字段。
             if (string.IsNullOrEmpty(typeName)) return null;
-            if (ComponentTypeMap.TryGetValue(typeName, out var t)) return t;
-            return Type.GetType(typeName);
+            return ComponentTypeMap.TryGetValue(typeName, out var t) ? t : null;
         }
 
         private static readonly MethodInfo HasComponentGeneric =

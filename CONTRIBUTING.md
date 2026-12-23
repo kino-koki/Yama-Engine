@@ -6,11 +6,14 @@
 
 ```bash
 # 1. Fork & Clone
-git clone https://github.com/<your-username>/YamaEngine.git
-cd YamaEngine
+git clone https://github.com/<your-username>/Yama-Engine.git
+cd Yama-Engine
 
-# 2. 还原依赖
+# 2. 还原依赖（sln 只收 7 个工程，3 个 sln 外工程需单独 restore）
 dotnet restore YamaEditor.sln
+dotnet restore YamaVulkanSandbox\YamaVulkanSandbox.csproj
+dotnet restore YamaCel2DSandbox\YamaCel2DSandbox.csproj
+dotnet restore tools\NanRepro\NanRepro.csproj
 
 # 3. 构建引擎核心
 dotnet build YamaEngine\YamaEngine.csproj -c Debug -p:Platform=x64
@@ -23,7 +26,7 @@ dotnet test YamaEngine.Tests\YamaEngine.Tests.csproj
 
 | 工具 | 版本 |
 |------|------|
-| .NET SDK | 8.0+ |
+| .NET SDK | 10.0.203（`global.json` 锁定，`rollForward: latestFeature`） |
 | Visual Studio | 2022 17.8+ |
 | Windows App SDK | 1.8+ |
 | Vulkan 驱动 | 1.3+ (推荐 1.4) |

@@ -1016,7 +1016,13 @@ namespace YamaEngine.Assets
             if (string.IsNullOrWhiteSpace(uri))
                 throw new InvalidDataException("glTF external resource URI is empty.");
 
-            string candidate = Path.IsPathRooted(uri) ? uri : Path.Combine(assetRoot, uri);
+            // 与 Importers/glTFImporter.cs 的 ResolveSafePath 保持一致:
+            // glTF URI 来自未受信文件, 绝对路径一律拒绝, 不做"落在 root 内就放行"的例外。
+            string normalizedUri = uri.Replace('\\', '/');
+            if (Path.IsPathRooted(normalizedUri))
+                throw new UnauthorizedAccessException($"glTF external resource absolute path rejected: {uri}");
+
+            string candidate = Path.Combine(assetRoot, normalizedUri);
             string fullPath = Path.GetFullPath(candidate);
             string fullRoot = Path.GetFullPath(assetRoot).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 

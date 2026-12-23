@@ -145,9 +145,12 @@ cd Yama-Engine</div>
           <span class="gmeta">约 2 分钟 · dotnet restore</span>
         </div>
         <div>
-          <p>还原 NuGet 包。Silk.NET（Vulkan 绑定）、xUnit 等依赖会自动下载。</p>
-          <div class="cmd">dotnet restore YamaEditor.sln</div>
-          <div class="tip"><b>Note</b>仓库带 NuGet.config，国内网络建议先确认能访问 api.nuget.org。</div>
+          <p>还原 NuGet 包。Silk.NET（Vulkan 绑定）、xUnit 等依赖会自动下载。sln 只收 7 个工程，另有 3 个工程不在 sln 内，需单独还原。</p>
+          <div class="cmd">dotnet restore YamaEditor.sln
+dotnet restore YamaVulkanSandbox\YamaVulkanSandbox.csproj
+dotnet restore YamaCel2DSandbox\YamaCel2DSandbox.csproj
+dotnet restore tools\NanRepro\NanRepro.csproj</div>
+          <div class="tip"><b>Note</b>仓库带 NuGet.config，源为华为云 / 腾讯云 / nuget.org，国内网络建议先确认可达。</div>
         </div>
       </div>
 
@@ -158,7 +161,7 @@ cd Yama-Engine</div>
           <span class="gmeta">约 1 分钟 · 0 错误 0 警告</span>
         </div>
         <div>
-          <p>YamaEngine 是引擎核心库（约 64 万行 C#）。当前全部托管项目 0 错误 0 警告通过编译，任何新警告都会被 -warnaserror 直接判失败。</p>
+          <p>YamaEngine 是引擎核心库（C# 1122 文件 / 641079 行；全仓约 78.96 万行可计行文本）。当前全部托管项目 0 错误 0 警告通过编译，但这是 Directory.Build.props 抑制 44 类存量警告后的口径，任何未抑制的新警告都会被 -warnaserror 直接判失败。</p>
           <div class="cmd">dotnet build YamaEngine\YamaEngine.csproj -c Debug
 
 <span class="out">// 预期输出（尾部）</span>
@@ -173,8 +176,11 @@ cd Yama-Engine</div>
           <span class="gmeta">约 3 分钟 · 1559 用例</span>
         </div>
         <div>
-          <p>测试覆盖物理解析解、ECS、动画状态机、渲染后处理等。跑完全绿说明你本机环境没问题。</p>
-          <div class="cmd">dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
+          <p>测试覆盖物理解析解、ECS、动画状态机、渲染后处理等。CI 门禁走 dotnet test（xUnit 适配层反射发现 Test* 方法，门禁口径 1559 用例）；下面是手动用的自研控制台运行器，两套口径并存。</p>
+          <div class="cmd">dotnet test YamaEngine.Tests\YamaEngine.Tests.csproj
+
+<span class="out">// 手动入口（自研控制台运行器）</span>
+dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
 
 <span class="out">// 预期输出（尾部）</span>
 <span class="out">// All YamaEngine tests passed.</span></div>
@@ -234,7 +240,7 @@ dotnet run --project YamaEditor\YamaEditor.csproj</div>
     <div class="foot-brand">
       <div>
         <a href="index.html" class="logo"><img src="assets/brand/logo-256.png" alt="Yama"> Yama</a>
-        <p>用 C#/.NET 10 从零构建的游戏与建模引擎原型。目标对标 UE5 级渲染管线，保持轻量的一体化工作流。MIT 许可。</p>
+        <p>用 C#/.NET 10 从零构建的游戏与建模引擎原型。目标对标 UE5 级渲染管线，保持轻量的一体化工作流。MITNC-1.0 许可（源码可用、非 OSI 开源）。</p>
         <div class="foot-social">
           <a class="soc" href="https://github.com/kino-koki/Yama-Engine" target="_blank" rel="noopener" aria-label="GitHub 仓库">
             <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -242,7 +248,7 @@ dotnet run --project YamaEditor\YamaEditor.csproj</div>
           <span class="soc-note">开源仓库 · 点个 Star 支持开发</span>
         </div>
       </div>
-      <div class="foot-copy">版权所有 © 2026 六安市青奈科技有限责任公司 · MIT License</div>
+      <div class="foot-copy">版权所有 © 2026 六安市青奈科技有限责任公司 · MITNC-1.0 (MIT + NO CLAUDE License)</div>
     </div>
     <div class="foot-cols">
       <div class="foot-col">

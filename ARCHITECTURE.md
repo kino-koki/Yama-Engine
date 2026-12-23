@@ -46,7 +46,7 @@ yama引擎采用分层架构，从底层 RHI 到上层编辑器。**全部托管
 | `YamaRuntime` / `BlenderBridge` / `YamaCel2DSandbox` / `YamaVulkanSandbox` | **通过**：0 错误 |
 | `YamaEngineBridge` (C++ vcxproj) | 需 Visual Studio MSBuild（`dotnet CLI` 无法导入 `Microsoft.Cpp.Default.props`，环境限制） |
 
-> 编译层面已闭环；"渲染闭环已完整接通""编辑器可启动"仍需真实 GPU 运行验证——编译通过 ≠ GPU 已验证。
+> 编译层面已闭环；基础渲染闭环已在真机验证（docs/PHASE1_GPU_VALIDATION_GUIDE.md），P0 崩溃防御已落地。仍待确认的是 ReSTIR/SVGF/PathTracer 未接入主管线、编辑器接线未经真机核验、无公开性能数据——编译通过 ≠ 接线完整。
 
 ## 真实规模（实测）
 

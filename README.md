@@ -57,10 +57,11 @@
 - **AI**：NavMesh 烘焙/查询、GOAP、行为树等算法层真实存在。
 - **音频 / ECS / 资产管线**：音频 DSP、Archetype ECS 原型、ProjectSystem/AssetDatabase 的逻辑与测试代码均为认真编写。
 
-**仍需补齐的真实短板：**
-- 高级渲染算法（MicroCluster/ProbeField/ReSTIR/SVGF/路径追踪）多为**算法原型**，尚未在真实 GPU 上完成端到端验证。
-- 引擎库与编辑器虽已编译通过，但**运行时**（如 `VulkanPipelineState` 原生崩溃 0xC0000005）仍需在真实硬件上排查。
-- 仓库根目录仍残留历史分析脚本与失真错误日志，工程卫生待清理。
+**仍需补齐的真实短板（按 2026-12-23 实测口径）：**
+- **接线缺口**：基础渲染闭环已在真机验证（`docs/PHASE1_GPU_VALIDATION_GUIDE.md`），但 `ReSTIRPipeline`/`SVGFPipeline`/`PathTracer` 尚未被 `SceneRendererReal` 调用；`MicroClusterVisibility` 已有 CPU 剔除 + LOD + GPU pass 录制并接入事件，但无画面质量或性能数据。
+- **运行时根因未定位**：`VulkanCommandList.SetPipelineState` 的空 PSO 句柄路径已转为托管异常（P0 防御落地），但 0xC0000005 在描述符/同步等未覆盖路径仍可能复现；编辑器/C++ 桥接不在无头门禁内。
+- **交付面弱**：无 release、无 tag、无包分发、无 SBOM/依赖锁，官网与文档的许可证口径曾长期滞后于 `LICENSE`（本次已统一为 MITNC-1.0）。
+- **工程历史**：2026-08-07 实测 1414 个编译错误、2026-11-01 清零；`Directory.Build.props` 显式抑制 44 类警告，「0 错误 0 警告」是抑制后口径；重复实现多组、活跃调用链很窄。
 
 ---
 
@@ -81,12 +82,12 @@
 
 ---
 
-## 技术栈（设计意图；算法层真实，GPU 端到端部分未验证）
+## 技术栈（设计意图；算法层真实，基础渲染闭环已真机验证，高级特性待接入主管线）
 
 | 领域 | 技术 |
 |------|------|
 | 图形后端 | Vulkan 1.4 (Silk.NET) + RHI 抽象层（D3D12 后端已废弃并从 csproj 排除，仅有 `D3D12Device.cs` 1 个文件残留） |
-| 渲染管线 | PBR · 级联阴影 · 路径追踪（原型）· MicroCluster（原型）· TSR · 体积雾 —— 算法层存在，多数高级特性未在真实 GPU 上验证 |
+| 渲染管线 | PBR · 级联阴影 · 路径追踪（原型）· MicroCluster · TSR · 体积雾 —— 基础链路已真机验证；ReSTIR/SVGF/PathTracer 实现完整但未接入主管线 |
 | 物理 | 纯 C# 实现（GJK/EPA/SAT/9 种关节/流体/布料）——核心算法真实手写，编译通过 |
 | AI | GOAP · NavMesh · 行为树 · LLM 集成（开发中） |
 | 动画 | Motion Matching · IK · 动画图表 · 重定向 |
@@ -100,8 +101,10 @@
 
 ## 项目结构（实测）
 
+> 规模口径（2026-12-23，`git ls-files` 实测）：全仓 tracked **1544 文件、约 78.96 万行可计行文本**（其中 C# 1122 文件 / 641079 行，含注释与空行）。下方 `YamaEngine/` 的 909 文件 / 59.3 万行为 2026-11 的引擎库快照，仅作目录结构参考，不作为当前规模基准。
+
 ```
-YamaEngine/              引擎核心库 (C# .NET 10, 909 文件, ~59.3 万行；编译通过)
+YamaEngine/              引擎核心库 (C# .NET 10, 2026-11 快照 909 文件 / ~59.3 万行；编译通过)
   ├── Rendering/           渲染管线 (126 文件)
   ├── Physics/             物理引擎 (84 文件)
   ├── AI/                  人工智能 (34 文件)
@@ -131,13 +134,18 @@ BlenderBridge / MayaBridge / MaxBridge   DCC 端插件
 | 平台 | Windows 10/11 x64 |
 
 ```powershell
-# 还原依赖
+# 还原依赖（sln 只收 7 个工程，下面 3 个 sln 外工程需单独 restore）
 dotnet restore YamaEditor.sln
+dotnet restore YamaVulkanSandbox\YamaVulkanSandbox.csproj
+dotnet restore YamaCel2DSandbox\YamaCel2DSandbox.csproj
+dotnet restore tools\NanRepro\NanRepro.csproj
 # 构建引擎核心库（0 错误）
 dotnet build YamaEngine\YamaEngine.csproj -c Debug
-# 构建编辑器（0 错误）
+# 构建编辑器（0 错误，需 Windows App SDK / VS 环境）
 dotnet build YamaEditor\YamaEditor.csproj -c Debug
-# 运行测试（自定义控制台运行器，非 xUnit；2026-11-02 实测全部通过）
+# CI 回归门禁：xUnit 适配层反射发现 Test* 方法（门禁口径 1559 用例）
+dotnet test YamaEngine.Tests\YamaEngine.Tests.csproj
+# 手动入口：自研控制台运行器（与 CI 的 dotnet test 是两套口径）
 dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
 ```
 
@@ -145,10 +153,11 @@ dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
 
 ## 下一步（在"能编译"基础上继续）
 
-1. **GPU 端到端验证**：把高级渲染算法（MicroCluster/ProbeField/ReSTIR/SVGF）接入真实 Vulkan 管线并实测。
-2. **运行时排查**：解决 `VulkanPipelineState` 原生崩溃（0xC0000005）等运行时问题。
-3. **工程卫生**：清理根目录历史脚本（`_analyze*.py`、`fix_dups*.py`、失真错误日志与 `_dup_backup/`）。
-4. **测试跑通**：确认 `YamaEngine.Tests` 全用例在真实环境通过。
+1. **主管线接线**：让 `SceneRendererReal` 真正调用 `ReSTIRPipeline`/`SVGFPipeline`/`PathTracer`，并留存出图与性能基线（目前零公开性能数据）。
+2. **运行时根因**：定位 0xC0000005 在描述符生命周期/同步原语/资源销毁竞态处的来源，而非只依赖空 PSO 句柄的托管防御。
+3. **分支合流**：把 `feat/npc-reality-core`、`external/vulkan-depth-merge`、`feat/repo-gap-closure` 上的已完成工作（NPC/Runtime、Physics/Reality、17 个深度测试、CHANGELOG/NOTICE/SECURITY/CODE_OF_CONDUCT）合入 main。
+4. **门禁扩容**：启用 `ci/` 下两个 gate；把 YamaEditor / YamaEngineBridge / 三个 sln 外工程纳入可复现构建矩阵；补 SBOM 与依赖锁文件。
+5. **重复实现收敛**：84 组近似重复实现中，静态判定无人调用的 19 份多于在用的 14 份，需逐组确认活跃实现并清理死代码。
 
 ---
 

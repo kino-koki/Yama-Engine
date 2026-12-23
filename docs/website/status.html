@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>真实状态与路线图 — Yama Engine</title>
-<meta name="description" content="1,122 个源文件、641K 行代码，全部托管项目 0 编译错误。但编译通过不等于 GPU 已验证 — 我们把完成与未完成同样清楚地摆出来。">
+<meta name="description" content="全仓 1544 个 tracked 文件、约 78.96 万行可计行文本，全部托管项目 0 编译错误；基础渲染闭环已真机验证 — 我们把完成与未完成同样清楚地摆出来。">
 <meta name="view-transition" content="same-origin">
 <meta name="theme-color" content="#FFFAEB">
 <link rel="apple-touch-icon" href="assets/brand/logo-512.png">
@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/brand/logo-32.png">
 <meta property="og:title" content="真实状态与路线图 — Yama Engine">
-<meta property="og:description" content="1,122 个源文件、641K 行代码，全部托管项目 0 编译错误。但编译通过不等于 GPU 已验证 — 我们把完成与未完成同样清楚地摆出来。">
+<meta property="og:description" content="全仓 1544 个 tracked 文件、约 78.96 万行可计行文本，全部托管项目 0 编译错误；基础渲染闭环已真机验证 — 我们把完成与未完成同样清楚地摆出来。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og/index.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -83,7 +83,7 @@
 
     <div class="open-grid reveal" style="padding-top:28px">
       <div class="open-left">
-        <p>所有托管项目在 2026-11-01 达到 0 编译错误，但编译通过不等于 GPU 已端到端验证 — Vulkan 运行时崩溃仍需在真实硬件上调试。</p>
+        <p>所有托管项目在 2026-11-01 达到 0 编译错误；基础渲染闭环已在真机验证（docs/PHASE1_GPU_VALIDATION_GUIDE.md），P0 崩溃防御已落地。仍待解决的是高级实现未接入主管线、0xC0000005 根因未定位、无公开性能数据。</p>
         <ul class="open-list">
           <li>物理引擎的 GJK / EPA / SAT 碰撞检测、9 种关节约束已全部实现，有单元测试覆盖</li>
           <li>渲染管线的 PBR + 级联阴影 + TSR 已接入 SceneRendererReal，但尚需在独显机器上验证运行时稳定性</li>
@@ -155,7 +155,7 @@
         <tr><td><span class="proj-name">YamaEngineBridge</span></td><td class="col-type proj-type">C++ vcxproj · Assimp 桥接</td><td><span class="status warn">需 VS MSBuild</span></td></tr>
       </tbody>
     </table>
-    <p class="build-note">注：编译通过不等于 GPU 已验证。高级渲染特性与运行时稳定性仍需在真实硬件上完成端到端确认。</p>
+    <p class="build-note">注：基础渲染闭环已在真机验证；ReSTIR/SVGF/PathTracer 等高级实现尚未被 SceneRendererReal 调用，运行时稳定性与性能仍缺公开数据。</p>
   </div>
 </section>
 
@@ -216,7 +216,7 @@
     <div class="foot-brand">
       <div>
         <a href="index.html" class="logo"><img src="assets/brand/logo-256.png" alt="Yama"> Yama</a>
-        <p>用 C#/.NET 10 从零构建的游戏与建模引擎原型。目标对标 UE5 级渲染管线，保持轻量的一体化工作流。MIT 许可。</p>
+        <p>用 C#/.NET 10 从零构建的游戏与建模引擎原型。目标对标 UE5 级渲染管线，保持轻量的一体化工作流。MITNC-1.0 许可（源码可用、非 OSI 开源）。</p>
       <div class="foot-social">
         <a class="soc" href="https://github.com/kino-koki/Yama-Engine" target="_blank" rel="noopener" aria-label="GitHub 仓库">
           <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -224,7 +224,7 @@
         <span class="soc-note">开源仓库 · 点个 Star 支持开发</span>
       </div>
       </div>
-      <div class="foot-copy">版权所有 © 2026 六安市青奈科技有限责任公司 · MIT License</div>
+      <div class="foot-copy">版权所有 © 2026 六安市青奈科技有限责任公司 · MITNC-1.0 (MIT + NO CLAUDE License)</div>
     </div>
 
     <div class="foot-cols">
