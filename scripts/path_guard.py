@@ -28,18 +28,37 @@ PERSONAL = [
     (r"[A-Za-z]:[\\/]+Users[\\/]", "Windows 用户目录"),
     (r"[A-Za-z]:[\\/]+Windows[\\/]+System32", "系统目录写入建议"),
     (r"E:[\\/]ccc", "历史构建缓存盘符"),
+    (r"E:[\\/]nuget", "历史本机 NuGet 缓存盘符"),
+    (r"[A-Za-z]:[\\/]+LUCKY_OS", "历史开发机工作区盘符"),
+    (r"\.trae-cn", "历史 IDE 本机工作目录"),
 ]
 DCC_FALLBACK = re.compile(r"C:[\\/]+Program Files", re.I)
 
-for f in glob.glob(ROOT + "/**/*.cs", recursive=True):
-    if "/artifacts/" in f or "/obj/" in f or "/bin/" in f:
+# 不只扫 .cs：历史手工编译响应文件 (.rsp)、PowerShell 构建脚本 (.ps1)、
+# 工程/配置 (.csproj/.props/.config) 同样会携带本机绝对路径并让别人构建失败。
+# docs/ 与 .github/ 下的历史报告与过程留痕不在此列（见 STATUS_ALIGNMENT 勘误头）。
+SCAN_EXTS = ("*.cs", "*.rsp", "*.ps1", "*.csproj", "*.props", "*.config", "*.yml")
+scan_files = []
+for ext in SCAN_EXTS:
+    scan_files += glob.glob(ROOT + "/**/" + ext, recursive=True)
+for f in sorted(set(scan_files)):
+    rp = os.path.relpath(f, ROOT).replace(os.sep, "/")
+    if ("/artifacts/" in rp or "/obj/" in rp or "/bin/" in rp
+            or rp.startswith("docs/") or rp.startswith(".github/")
+            or rp.startswith("ide/codeoss/upstream/")):
         continue
     try:
         lines = open(f, encoding="utf-8", errors="replace").read().splitlines()
     except OSError:
         continue
-    rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
+    rel = rp
     for i, line in enumerate(lines, 1):
+        stripped = line.strip()
+        # 注释里「不再写死 E:\nuget」「E 盘已移除」属于已修复说明，不是真实污染
+        is_note = (stripped.startswith(("<!--", "//", "#", "*")) or stripped.endswith("-->")) and any(
+            w in stripped for w in ("不再写死", "已移除", "已清理", "已删除", "不再依赖"))
+        if is_note:
+            continue
         for pat, desc in PERSONAL:
             if re.search(pat, line):
                 errors.append(f"[PATH] {rel}:{i}  含{desc}: {line.strip()[:120]}")
