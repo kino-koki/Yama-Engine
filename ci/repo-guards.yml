@@ -28,5 +28,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: placeholder-inventory
-          path: placeholder_inventory.csv
+          path: artifacts/placeholder_inventory.csv
           if-no-files-found: ignore

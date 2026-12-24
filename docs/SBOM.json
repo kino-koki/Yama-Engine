@@ -1,0 +1,559 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:a3320fafca5c15813b491b92be4edb56",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-23T00:00:00Z",
+    "tools": [
+      {
+        "vendor": "kino-koki",
+        "name": "manual inventory from csproj + docs/THIRD_PARTY_INVENTORY.json"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "Yama-Engine",
+      "version": "unreleased",
+      "licenses": [
+        {
+          "license": {
+            "name": "MITNC-1.0 (MIT + NO CLAUDE License)",
+            "url": "https://github.com/kino-koki/Yama-Engine/blob/main/LICENSE"
+          }
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "yama:scope",
+        "value": "declared dependencies only; no resolved transitive graph (no .NET SDK in generation environment)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "ImGui.NET",
+      "version": "1.90.8.1",
+      "purl": "pkg:nuget/ImGui.NET@1.90.8.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine/YamaEngine.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "LiteNetLib",
+      "version": "1.3.1",
+      "purl": "pkg:nuget/LiteNetLib@1.3.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine/YamaEngine.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.CodeAnalysis",
+      "version": "4.9.2",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis@4.9.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine/YamaEngine.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.CodeAnalysis.CSharp",
+      "version": "4.9.2",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.CSharp@4.9.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine/YamaEngine.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.CodeAnalysis.CSharp.Scripting",
+      "version": "4.9.2",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.CSharp.Scripting@4.9.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine/YamaEngine.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.CodeAnalysis.Scripting",
+      "version": "4.9.2",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.Scripting@4.9.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine/YamaEngine.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "17.11.1",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@17.11.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine.Tests/YamaEngine.Tests.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.Windows.SDK.BuildTools",
+      "version": "10.0.26100.4654",
+      "purl": "pkg:nuget/Microsoft.Windows.SDK.BuildTools@10.0.26100.4654",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEditor/YamaEditor.csproj"
+        },
+        {
+          "name": "yama:license",
+          "value": "UNVERIFIED - see docs/DEPENDENCY_LOCK.md"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Microsoft.WindowsAppSDK",
+      "version": "1.8.260529003",
+      "purl": "pkg:nuget/Microsoft.WindowsAppSDK@1.8.260529003",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEditor/YamaEditor.csproj"
+        },
+        {
+          "name": "yama:license",
+          "value": "UNVERIFIED - see docs/DEPENDENCY_LOCK.md"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Silk.NET.Core",
+      "version": "2.22.0",
+      "purl": "pkg:nuget/Silk.NET.Core@2.22.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEditor/YamaEditor.csproj,YamaEngine/YamaEngine.csproj,YamaVulkanSandbox/YamaVulkanSandbox.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Silk.NET.GLFW",
+      "version": "2.22.0",
+      "purl": "pkg:nuget/Silk.NET.GLFW@2.22.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaVulkanSandbox/YamaVulkanSandbox.csproj"
+        },
+        {
+          "name": "yama:license",
+          "value": "UNVERIFIED - see docs/DEPENDENCY_LOCK.md"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Silk.NET.Maths",
+      "version": "2.22.0",
+      "purl": "pkg:nuget/Silk.NET.Maths@2.22.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaVulkanSandbox/YamaVulkanSandbox.csproj"
+        },
+        {
+          "name": "yama:license",
+          "value": "UNVERIFIED - see docs/DEPENDENCY_LOCK.md"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Silk.NET.Shaderc.Native",
+      "version": "2.22.0",
+      "purl": "pkg:nuget/Silk.NET.Shaderc.Native@2.22.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaCel2DSandbox/YamaCel2DSandbox.csproj"
+        },
+        {
+          "name": "yama:license",
+          "value": "UNVERIFIED - see docs/DEPENDENCY_LOCK.md"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Silk.NET.Vulkan",
+      "version": "2.22.0",
+      "purl": "pkg:nuget/Silk.NET.Vulkan@2.22.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEditor/YamaEditor.csproj,YamaEngine/YamaEngine.csproj,YamaVulkanSandbox/YamaVulkanSandbox.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Silk.NET.Vulkan.Extensions.EXT",
+      "version": "2.22.0",
+      "purl": "pkg:nuget/Silk.NET.Vulkan.Extensions.EXT@2.22.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine/YamaEngine.csproj,YamaVulkanSandbox/YamaVulkanSandbox.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Silk.NET.Vulkan.Extensions.KHR",
+      "version": "2.22.0",
+      "purl": "pkg:nuget/Silk.NET.Vulkan.Extensions.KHR@2.22.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine/YamaEngine.csproj,YamaVulkanSandbox/YamaVulkanSandbox.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Silk.NET.Windowing",
+      "version": "2.22.0",
+      "purl": "pkg:nuget/Silk.NET.Windowing@2.22.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine/YamaEngine.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Silk.NET.Windowing.Common",
+      "version": "2.22.0",
+      "purl": "pkg:nuget/Silk.NET.Windowing.Common@2.22.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaVulkanSandbox/YamaVulkanSandbox.csproj"
+        },
+        {
+          "name": "yama:license",
+          "value": "UNVERIFIED - see docs/DEPENDENCY_LOCK.md"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Silk.NET.Windowing.Glfw",
+      "version": "2.22.0",
+      "purl": "pkg:nuget/Silk.NET.Windowing.Glfw@2.22.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaVulkanSandbox/YamaVulkanSandbox.csproj"
+        },
+        {
+          "name": "yama:license",
+          "value": "UNVERIFIED - see docs/DEPENDENCY_LOCK.md"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "StbImageSharp",
+      "version": "2.22.5",
+      "purl": "pkg:nuget/StbImageSharp@2.22.5",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine/YamaEngine.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Vortice.Mathematics",
+      "version": "1.9.3",
+      "purl": "pkg:nuget/Vortice.Mathematics@1.9.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine/YamaEngine.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xunit",
+      "version": "2.9.3",
+      "purl": "pkg:nuget/xunit@2.9.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine.Tests/YamaEngine.Tests.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xunit.runner.visualstudio",
+      "version": "2.8.2",
+      "purl": "pkg:nuget/xunit.runner.visualstudio@2.8.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:projects",
+          "value": "YamaEngine.Tests/YamaEngine.Tests.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tool",
+      "name": "Microsoft .NET SDK",
+      "version": "10.0.203",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:note",
+          "value": "SDK pinned by global.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "DirectX Shader Compiler (DXC)",
+      "version": "1.9.2609",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:note",
+          "value": "third_party/dxc/x64; binaries tracked in repo"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "name": "Code-OSS (microsoft/vscode)",
+      "version": "1.148.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:note",
+          "value": "ide/codeoss/upstream submodule, commit 661626d0e72f97806550790a98fb87116c9db825; MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Assimp",
+      "version": "unspecified",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:note",
+          "value": "YamaEngineBridge C++ bridge; BSD-3-Clause per NOTICE"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "name": "Vulkan Runtime",
+      "version": "1.3+ / 1.4 recommended",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:note",
+          "value": "provided by GPU driver, Khronos specification"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "SDL2",
+      "version": "unspecified",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:note",
+          "value": "P/Invoke; zlib per NOTICE"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "name": "Windows App SDK",
+      "version": "1.8+",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "yama:note",
+          "value": "YamaEditor WinUI 3 dependency"
+        }
+      ]
+    }
+  ]
+}

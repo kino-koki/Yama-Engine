@@ -1,0 +1,100 @@
+name: Build & Verify
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+jobs:
+  build:
+    name: Build + Test + Smoke (.NET 10 / Windows)
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 项目统一为 net10.0（global.json 锁定 SDK 10.0.203）。
+      - name: Setup .NET SDK 10.0.x
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # YamaEditor 是 WinUI 3 工程，依赖 Windows App SDK 1.8；YamaEngineBridge 是 C++ 原生桥，
+      # 需 VS MSBuild（dotnet CLI 无法导入 Microsoft.Cpp.Default.props，会报 MSB4278）。
+      # 二者均有环境依赖（Windows App SDK / VS C++ 工作负载），不属于 dotnet CLI 可构建范围。
+      # 主门禁仍为 YamaEngine + YamaEngine.Tests + YamaCLI；另见下方 sln-external job：
+      # 3 个 sln 外托管工程首次纳入 CI 构建矩阵（信息项，待收敛后转为阻断）。
+      - name: Restore
+        run: dotnet restore YamaEngine/YamaEngine.csproj && dotnet restore YamaEngine.Tests/YamaEngine.Tests.csproj && dotnet restore YamaCLI/YamaCLI.csproj
+
+      # 0 警告门禁：-warnaserror 让任何未被 Directory.Build.props 显式抑制的警告
+      # （包括新增代码引入的可空性 / 性能 / API 废弃问题）直接失败。
+      - name: Build (Debug | x64 | -warnaserror)
+        run: |
+          dotnet build YamaEngine/YamaEngine.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
+          dotnet build YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
+          dotnet build YamaCLI/YamaCLI.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
+
+      # 测试套件已接入 xUnit（YamaEngine.Tests/XunitAdapter.cs 反射发现全部自研
+      # public static void Test*() 方法并逐个以 [Theory] 执行，1559 用例）。
+      # 以 dotnet test 作为回归门禁：任何用例失败即以非 0 退出码红灯。
+      - name: Test (xUnit suite, regression gate)
+        run: dotnet test YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=x64 --no-build --logger trx --results-directory TestResults
+
+      # 无头引擎回归门禁：YamaCLI smoke 引导 EngineSystems 并 Tick 60 帧（不碰 GPU）。
+      # smoke 失败时返回非 0，作为 CI 红灯条件；任何引擎引导/音频/物理子系统回归都会在此暴露。
+      - name: Headless Engine Smoke (regression gate)
+        run: dotnet run --project YamaCLI/YamaCLI.csproj -c Debug -- smoke 60
+
+      - name: Upload build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: artifacts/
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/
+
+  # 3 个 sln 外托管工程（net10.0，非 Windows 专属 TFM，dotnet CLI 可直接构建）。
+  # 此前既不在 YamaEditor.sln 也不在 CI，属于「永不编译」的交付面缺口。
+  # 首次纳入设为信息项：实测 0 错误 0 警告后移除 continue-on-error 转为阻断门禁。
+  sln-external:
+    name: SLN-external projects (informational)
+    runs-on: windows-2022
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore + build 3 sln-external projects
+        run: |
+          dotnet restore YamaVulkanSandbox/YamaVulkanSandbox.csproj
+          dotnet restore YamaCel2DSandbox/YamaCel2DSandbox.csproj
+          dotnet restore tools/NanRepro/NanRepro.csproj
+          dotnet build YamaVulkanSandbox/YamaVulkanSandbox.csproj -c Debug --no-restore -warnaserror
+          dotnet build YamaCel2DSandbox/YamaCel2DSandbox.csproj -c Debug --no-restore -warnaserror
+          dotnet build tools/NanRepro/NanRepro.csproj -c Debug --no-restore -warnaserror
+
+  # 首次编译「已知未接入目录」的 11 个 .cs（约 7.5K 行）。
+  # 通过 csproj 的 -p:YamaIncludeUnwired=true 条件 ItemGroup 开启，默认编译不受影响。
+  # 信息项：结果用于决定是否把 5 个目录转为默认 Include，不破坏主 -warnaserror 门禁。
+  unwired-source:
+    name: Unwired sources first compile (informational)
+    runs-on: windows-2022
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Compile the 11 never-compiled .cs files
+        run: |
+          dotnet restore YamaEngine/YamaEngine.csproj
+          dotnet build YamaEngine/YamaEngine.csproj -c Debug --no-restore -warnaserror -p:YamaIncludeUnwired=true

@@ -1,5 +1,7 @@
 # Godot 3.5 原子能力矩阵（Yama-Engine 逐项核验）
 
+> **状态勘误（2026-12-23）**：本报告为历史过程留痕，其中「高级渲染算法未在真实 GPU 上验证」「渲染管线从未在真实 GPU 跑过完整 PBR 帧」「编译通过 ≠ GPU 已验证」等表述**已被后续实测取代**。基础渲染闭环已在真机验证、P0 崩溃防御已落地；当前差距是 ReSTIR/SVGF/PathTracer 未接入主管线、运行时根因未定位、无公开性能数据。规模与许可证口径同样以 [`STATUS_ALIGNMENT_2026-12-23.md`](STATUS_ALIGNMENT_2026-12-23.md)、[`../README.md`](../README.md)、`CHANGELOG.md` 为准。正文保留原样，仅作历史留痕。
+
 > 生成：2026-11-24　基准：`main@3411fcf2a5ab`（远端 tree 实测 1480 条目 / 1037 个 `.cs` / 40 篇 md）  
 > 对照：Godot 3.5 官方《特性列表》 https://docs.godotengine.org/zh-cn/3.x/about/list_of_features.html  
 > 方法：逐项落到**远端真实文件路径 + 符号证据**，由 `scripts/capability_audit.py` 机器复核。

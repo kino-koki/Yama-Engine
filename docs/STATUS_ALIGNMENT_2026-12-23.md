@@ -36,6 +36,9 @@
 - CI 门禁走 `dotnet test`（xUnit 适配层反射发现 `Test*` 方法，门禁口径 1559 用例）；`dotnet run --project YamaEngine.Tests` 是自研控制台运行器，属手动入口，两套口径并存。
 - `Directory.Build.props` 显式抑制 44 类警告，「0 错误 0 警告」是抑制后口径，不等于零技术债。
 - SDK 由 `global.json` 锁定为 10.0.203（`rollForward: latestFeature`）；`CONTRIBUTING.md` 中旧的 8.0+ 已更正。
+- 已补 `docs/SBOM.json`（CycloneDX 1.5）与 `docs/DEPENDENCY_LOCK.md`（声明式：26 个直接 NuGet 包 + SDK / 原生二进制 / submodule）；**仍缺**解析式 `packages.lock.json` 与传递依赖图，生成环境无 .NET SDK。
+- 云端 active workflow 仍只有 `.github/workflows/build.yml`（Windows x64 + 3 个托管工程）；`repo-guards` / `codeoss-gate` / `godot3-capability-gate` 与扩容版 `ci/build.matrix.yml` 均已备好落地副本但受令牌 scope 限制未生效，详见第 7 节。
+- `docs/` 下 10 份历史评估/状态报告已统一插入「状态勘误（2026-12-23）」头，正文保留作过程留痕，读者不应再从正文提取当前状态。
 
 ## 5. 未参与编译的孤儿源码
 
@@ -47,8 +50,31 @@
 - `YamaEngine/NativeInterop/NativeAudio.cs`、`NativeMath.cs`、`NativePhysics.cs`、`RustInterop.cs`
 - `YamaEngine/Plugins/ModFrameworkSystem.cs`、`PluginSystem.cs`、`ScriptHotReloadSystem.cs`
 
-不能盲目加 `<Compile Include>`：`Cinematics/SequencerSystem.cs` 与 `Sequencer/`、`Plugins/PluginSystem.cs` 与 `PluginSystem/` 存在同名类型冲突风险，会直接破坏 0 错误门禁。已在 csproj 中显性登记，需逐文件判定重命名、合并或删除后再接入。这也是「代码行数 ≠ 有效代码」的一个具体来源。
+2026-12-23 第三轮做了静态接入判定：提取这 11 个文件的 122 处类型声明（104 个唯一 `(namespace, 类型名)`），与已编译的 8688 个唯一类型逐对比对，**冲突 0**；`AllowUnsafeBlocks=true`，无 `[assembly:]` 属性、无 `global using`，`DllImport` 声明不影响编译。此前「`Cinematics/SequencerSystem.cs` 与 `Sequencer/` 同名冲突」的担心不成立——两者命名空间不同。
+
+据此在 csproj 加了**默认关闭**的条件 ItemGroup（`-p:YamaIncludeUnwired=true`），并在 `build.yml` 增加 `unwired-source` 信息项 job 首次编译这 11 个文件；`scripts/path_guard.py` 会忽略带 Condition 的 ItemGroup，不把「可选编译」误判为「默认已接入」。待 CI 实测 0 错误 0 警告后再决定默认开启，避免直接冲击 `-warnaserror` 主门禁。这也是「代码行数 ≠ 有效代码」的一个具体来源。
 
 ## 6. 仍待解决的结构性事项
 
-主管线接入 ReSTIR/SVGF/PathTracer 并留存出图与性能基线；定位 0xC0000005 根因；把三条特性分支上的已完成工作合入 main；启用 `ci/` 下两个 gate 并扩容构建矩阵；收敛 84 组重复实现；补 SBOM 与依赖锁文件。这些属于工程路线图，不因本次文档与合规收口而关闭。
+主管线接入 ReSTIR/SVGF/PathTracer 并留存出图与性能基线；定位 0xC0000005 根因；把三条特性分支上的已完成工作合入 main；收敛 84 组重复实现；补解析式依赖锁文件与传递依赖图；把信息项 CI job 转为阻断门禁。
+
+**本轮已推进**：声明式 `docs/SBOM.json`（CycloneDX 1.5）与 `docs/DEPENDENCY_LOCK.md` 已补；历史报告已统一加勘误头；`path_guard.py` 增加许可证冲突与过时 GPU 宣称检查；孤儿源码完成静态接入判定并获得默认关闭的可选编译入口；4 个 workflow 的落地副本已备好但受令牌 scope 限制尚未生效（见第 7 节）。
+
+## 7. workflow 落地限制（2026-12-23 实测）
+
+推送所用的经典 PAT 的 `X-OAuth-Scopes` 实测只有 **`repo`**，没有 `workflow`。后果：
+
+- `git push` 任何涉及 `.github/workflows/` 的提交被 GitHub 拒绝：`refusing to allow a Personal Access Token to create or update workflow .github/workflows/build.yml without workflow scope`；
+- REST `PUT /repos/kino-koki/Yama-Engine/contents/.github/workflows/...` 同样返回 404（缺 scope 时的表现），并非路径拼错；
+- 因此 `build.yml` 在云端仍是**唯一 active workflow**，本仓库此前所说「两个 gate 未启用」的成因就是它，而非没人写文件。
+
+已备好、可用但**尚未落地**的 4 份文件：
+
+| 本地落地副本 / 模板 | 云端目标 | 状态 |
+|---|---|---|
+| `.github/workflows/repo-guards.yml`（= `ci/repo-guards.yml`） | 同名路径 | 待网页端上传 |
+| `.github/workflows/codeoss-gate.yml`（= `ci/codeoss-gate.yml`） | 同名路径 | 待网页端上传；`ci/codeoss-gate.yml` 一字未动以维持 SHA-256 锁 |
+| `.github/workflows/godot3-capability-gate.yml` | 同名路径 | 待网页端上传 |
+| `ci/build.matrix.yml` | 覆盖 `.github/workflows/build.yml` | 待网页端覆盖；新增 `sln-external` 与 `unwired-source` 两个信息项 job |
+
+落地方式二选一：① 用带 `workflow` scope 的令牌重新推送这些文件；② 在 GitHub 网页端 Add file → Upload files 到 `.github/workflows/`，并用 `ci/build.matrix.yml` 的内容覆盖 `build.yml`。在此之前，本文件与 `CHANGELOG.md` 中关于这 4 个工作流的表述一律按「已备好、未生效」理解，不宣称已启用。

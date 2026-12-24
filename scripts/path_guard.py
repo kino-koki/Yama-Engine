@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Yama-Engine 静态仓库守卫（无需 .NET SDK）。
+"""Yama-Engine 静态仓库守卫（无需 .NET SDK，可在任意 Python 3 环境跑）。
 
 检查项：
   1. 个人 / 机器相关绝对路径（error）
   2. DCC 自动探测里的 Windows 常见安装路径（warn，允许但需可配置覆盖）
-  3. csproj <Compile Include> 未覆盖的孤儿 .cs（error）
+  3. csproj <Compile Include> 未覆盖的孤儿 .cs（已显性登记 -> warn，否则 error）
   4. 必需治理文件存在（error）
-  5. 占位 / 未完成信号台账（仅输出 CSV，不阻断）
+  5. 对外文本里的许可证冲突宣称（error）
+  6. 对外文本里的过时 GPU / 规模宣称（error）
+  7. 占位 / 未完成信号台账（仅输出 CSV，不阻断）
 
 退出码：有 error 则 1；仅 warn 则 0。
 """
@@ -47,10 +49,18 @@ for f in glob.glob(ROOT + "/**/*.cs", recursive=True):
 # ---- 2. 孤儿 .cs 检查 ------------------------------------------------
 # YamaEngine.csproj 设了 EnableDefaultCompileItems=false，新建目录若忘了加
 # <Compile Include="目录\**\*.cs" />，里面的代码会静默不参与编译。
+# 已在 csproj 注释中显性登记为「已知未接入目录」的，降为 warn（不等于已修好）。
 CSPROJ = os.path.join(ENGINE, "YamaEngine.csproj")
+KNOWN_UNWIRED = set()
 if os.path.exists(CSPROJ):
     s = open(CSPROJ, encoding="utf-8", errors="replace").read()
-    incs = [x.replace("\\", "/") for x in re.findall(r'<Compile\s+Include="([^"]+)"', s)]
+    m = re.search(r"登记目录:\s*([A-Za-z0-9_,\s]+)", s)
+    if m:
+        KNOWN_UNWIRED = {x.strip() for x in m.group(1).split(",") if x.strip()}
+    # 带 Condition 的 ItemGroup 只在显式传参时生效（如 YamaIncludeUnwired），
+    # 不能算作「默认参与编译」，否则会把默认未接入的目录误判成已覆盖。
+    unconditional = re.sub(r'<ItemGroup\s+Condition="[^"]*">.*?</ItemGroup>', '', s, flags=re.S)
+    incs = [x.replace("\\", "/") for x in re.findall(r'<Compile\s+Include="([^"]+)"', unconditional)]
     rems = [x.replace("\\", "/") for x in re.findall(r'<Compile\s+Remove="([^"]+)"', s)]
     wild = sorted(set(x.split("/")[0] for x in incs if "**" in x))
     singles = set(x for x in incs if "**" not in x)
@@ -64,18 +74,53 @@ if os.path.exists(CSPROJ):
             continue
         top = rel.split("/")[0]
         if "/" in rel and top not in wild:
-            errors.append(f"[ORPHAN] YamaEngine/{rel}  顶层目录 {top} 未被 csproj <Compile Include> 覆盖")
+            msg = f"[ORPHAN] YamaEngine/{rel}  顶层目录 {top} 未被 csproj <Compile Include> 覆盖"
+            (warns if top in KNOWN_UNWIRED else errors).append(
+                msg + ("（已在 csproj 显性登记为已知未接入，需逐文件判定）" if top in KNOWN_UNWIRED else "（新增，未登记）"))
 else:
     errors.append("[ORPHAN] 找不到 YamaEngine/YamaEngine.csproj")
 
 # ---- 3. 必需治理文件 -------------------------------------------------
 REQUIRED = ["README.md", "LICENSE", ".gitignore", ".editorconfig", "CONTRIBUTING.md",
-            "SECURITY.md", "CHANGELOG.md", "CODE_OF_CONDUCT.md", "NOTICE"]
+            "SECURITY.md", "CHANGELOG.md", "CODE_OF_CONDUCT.md", "NOTICE",
+            "docs/SBOM.json", "docs/DEPENDENCY_LOCK.md",
+            "docs/STATUS_ALIGNMENT_2026-12-23.md"]
 for r in REQUIRED:
     if not os.path.exists(os.path.join(ROOT, r)):
         errors.append(f"[GOV  ] 缺少治理文件: {r}")
 
-# ---- 4. 占位信号台账（不阻断） --------------------------------------
+# ---- 4. 对外文本口径检查 ---------------------------------------------
+# 只检查「本仓库自身宣称」的对外文本；Code-OSS 产品元数据、第三方依赖清单、
+# 历史评估报告里的 MIT / 旧口径不在本检查范围内（见 STATUS_ALIGNMENT 文档）。
+PUBLIC_FILES = ["README.md", "CONTRIBUTING.md", "ARCHITECTURE.md", "NOTICE",
+                "CHANGELOG.md", "docs/website/manifest.webmanifest"] + \
+               sorted(glob.glob("docs/website/*.html"))
+LICENSE_CONFLICT = [
+    "MIT 许可", "MIT License", "MIT licensed", "商用无需授权费",
+    "no legal barrier", "no royalty for commercial use",
+    "opensource.org/licenses/MIT",
+]
+GPU_STALE = [
+    "不等于 GPU 已验证", "未在真实 GPU", "尚未在真实 GPU", "GPU 上稳定",
+    "编译通过不等於 GPU", "GPU 端到端部分未验证",
+]
+for f in PUBLIC_FILES:
+    p = os.path.join(ROOT, f)
+    if not os.path.exists(p):
+        continue
+    for i, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+        # 描述「已删除/已勘误的旧宣称」的行不是新宣称；对比表里第三方列也不是
+        describing = any(k in line for k in ("删除", "移除", "统一为", "勘误", "冲突", "曾长期", "旧表述"))
+        for pat in LICENSE_CONFLICT:
+            if pat in line and not describing:
+                if '<span class="good">MIT</span>' in line or '<span class="mid">' in line:
+                    continue
+                errors.append(f"[LIC  ] {f}:{i} 与 MITNC-1.0 冲突的许可宣称: {line.strip()[:110]}")
+        for pat in GPU_STALE:
+            if pat in line:
+                errors.append(f"[GPU  ] {f}:{i} 过时 GPU 口径: {line.strip()[:110]}")
+
+# ---- 5. 占位信号台账（不阻断） --------------------------------------
 SIGS = ["TODO", "FIXME", "Stub", "stub", "Mock", "mock", "Placeholder", "placeholder",
         "NotImplementedException", "NotSupportedException", "临时", "待实现", "原型", "prototype", "未实现"]
 rows = []
@@ -91,17 +136,21 @@ for f in glob.glob(ROOT + "/**/*.cs", recursive=True):
         hit = [k for k in SIGS if k in line]
         if hit and line.strip() and not line.strip().startswith("// ///"):
             rows.append((rel, i, "|".join(hit), line.strip()[:160]))
-with open(os.path.join(ROOT, "placeholder_inventory.csv"), "w", encoding="utf-8", newline="") as fh:
+OUTDIR = os.path.join(ROOT, "artifacts")
+os.makedirs(OUTDIR, exist_ok=True)
+OUTFILE = os.path.join(OUTDIR, "placeholder_inventory.csv")
+with open(OUTFILE, "w", encoding="utf-8", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["file", "line", "signals", "text"])
     w.writerows(rows)
 
 # ---- 输出 ------------------------------------------------------------
-print(f"扫描完成：error={len(errors)}  warn={len(warns)}  占位台账={len(rows)} 行 -> placeholder_inventory.csv")
-for w in warns[:15]:
+print(f"扫描完成：error={len(errors)}  warn={len(warns)}  占位台账={len(rows)} 行 -> artifacts/placeholder_inventory.csv")
+print(f"已登记未接入目录：{', '.join(sorted(KNOWN_UNWIRED)) or '（无）'}")
+for w in warns[:20]:
     print("  WARN  " + w)
-if len(warns) > 15:
-    print(f"  ... 另有 {len(warns)-15} 条 WARN")
+if len(warns) > 20:
+    print(f"  ... 另有 {len(warns)-20} 条 WARN")
 for e in errors[:40]:
     print("  ERROR " + e)
 if len(errors) > 40:
