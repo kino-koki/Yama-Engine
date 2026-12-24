@@ -156,7 +156,7 @@ dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
 1. **主管线接线**：让 `SceneRendererReal` 真正调用 `ReSTIRPipeline`/`SVGFPipeline`/`PathTracer`，并留存出图与性能基线（目前零公开性能数据）。
 2. **运行时根因**：定位 0xC0000005 在描述符生命周期/同步原语/资源销毁竞态处的来源，而非只依赖空 PSO 句柄的托管防御。
 3. **分支合流**：把 `feat/npc-reality-core`、`external/vulkan-depth-merge`、`feat/repo-gap-closure` 上的已完成工作（NPC/Runtime、Physics/Reality、17 个深度测试、CHANGELOG/NOTICE/SECURITY/CODE_OF_CONDUCT）合入 main。
-4. **门禁落地**：`build.yml` 仍是唯一 active workflow；另 3 个静态 gate 与扩容版构建矩阵已备好落地副本（`ci/repo-guards.yml`、`ci/codeoss-gate.yml`、`ci/godot3-capability-gate.yml`、`ci/build.matrix.yml`），但推送令牌缺 `workflow` scope，`.github/workflows/` 变更会被 GitHub 拒绝，需在网页端上传/覆盖或换用带 `workflow` scope 的令牌（见 `docs/STATUS_ALIGNMENT_2026-12-23.md` 第 7 节）。落地后 3 个 sln 外工程与 11 个孤儿源码将首次进 CI（`-p:YamaIncludeUnwired=true` 信息项 job）；YamaEditor / YamaEngineBridge 仍受 Windows App SDK / VS MSBuild 环境限制；解析式 `packages.lock.json` 待具备 SDK 的环境生成。
+4. **门禁落地**：`build.yml` 仍是唯一 active workflow；另 3 个静态 gate 与扩容版构建矩阵已备好落地副本（`ci/repo-guards.yml`、`ci/codeoss-gate.yml`、`ci/godot3-capability-gate.yml`、`ci/build.matrix.yml`），但推送令牌缺 `workflow` scope，`.github/workflows/` 变更会被 GitHub 拒绝，需在网页端上传/覆盖或换用带 `workflow` scope 的令牌（见 `docs/STATUS_ALIGNMENT_2026-12-23.md` 第 7 节）。落地后 3 个 sln 外工程将首次进 CI（信息项 job）；11 个孤儿源码的可选编译入口方案经 CI 实测导致 Restore 失败已撤回，改为静态判定 + 待具备 SDK 的环境验证；YamaEditor / YamaEngineBridge 仍受 Windows App SDK / VS MSBuild 环境限制；解析式 `packages.lock.json` 待具备 SDK 的环境生成。
 5. **重复实现收敛**：84 组近似重复实现中，静态判定无人调用的 19 份多于在用的 14 份，需逐组确认活跃实现并清理死代码。
 
 ---

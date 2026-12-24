@@ -27,8 +27,8 @@
 ### 完善（2026-12-23 第三轮：门禁与构建矩阵）
 
 - 备好 `.github/workflows/codeoss-gate.yml` 与 `.github/workflows/godot3-capability-gate.yml` 落地副本；`ci/` 下保留同源模板，其中 `ci/codeoss-gate.yml` 一字未动以维持 `build_codeoss_minimal.py --check` 的 SHA-256 锁。本地实跑两个门禁全部 6 个校验脚本均 PASS。受 `workflow` scope 限制，这两份与 `repo-guards.yml` 需网页端落地。
-- 备好 `ci/build.matrix.yml`（`build.yml` 的扩容版落地模板）：新增两个信息项 job —— 3 个 sln 外工程（`YamaVulkanSandbox` / `YamaCel2DSandbox` / `tools/NanRepro`）纳入 Restore + `-warnaserror` Build；11 个从未编译的孤儿 `.cs` 通过 `-p:YamaIncludeUnwired=true` 首次编译。二者 `continue-on-error: true`，待实测收敛后转阻断。落地前需网页端用它覆盖 `.github/workflows/build.yml`。
-- `YamaEngine.csproj` 增加默认关闭的条件 ItemGroup 作为孤儿源码可选编译入口；`scripts/path_guard.py` 忽略带 Condition 的 ItemGroup，避免把「可选」误判为「默认已接入」。
+- 备好 `ci/build.matrix.yml`（`build.yml` 的扩容版落地模板）：新增信息项 job，把 3 个 sln 外工程（`YamaVulkanSandbox` / `YamaCel2DSandbox` / `tools/NanRepro`）纳入 Restore + `-warnaserror` Build，`continue-on-error: true`，待实测收敛后转阻断。落地前需网页端用它覆盖 `.github/workflows/build.yml`。
+- 曾尝试用 `YamaEngine.csproj` 的条件 ItemGroup 作孤儿源码可选编译入口，云端 CI 实测 **Restore 步骤 5 秒内确定性失败**（run 241 及 rerun 均失败），回退该 ItemGroup 后 run 242 全步骤 success，故撤回该方案；`scripts/path_guard.py` 保留忽略条件 ItemGroup 的防御逻辑。
 - 静态接入判定：11 个孤儿文件的 104 个唯一 `(namespace, 类型名)` 与已编译代码零冲突，`AllowUnsafeBlocks=true`，无 assembly 属性 / global using；撤回此前「同名类型冲突」的推断。
 - `.gitignore` 纳入 3 个守卫报告产物，避免本地实跑污染仓库；`docs/STATUS_ALIGNMENT_2026-12-23.md` 与 `README.md` 同步口径。
 

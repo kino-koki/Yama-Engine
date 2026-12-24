@@ -52,13 +52,13 @@
 
 2026-12-23 第三轮做了静态接入判定：提取这 11 个文件的 122 处类型声明（104 个唯一 `(namespace, 类型名)`），与已编译的 8688 个唯一类型逐对比对，**冲突 0**；`AllowUnsafeBlocks=true`，无 `[assembly:]` 属性、无 `global using`，`DllImport` 声明不影响编译。此前「`Cinematics/SequencerSystem.cs` 与 `Sequencer/` 同名冲突」的担心不成立——两者命名空间不同。
 
-据此在 csproj 加了**默认关闭**的条件 ItemGroup（`-p:YamaIncludeUnwired=true`），并在 `build.yml` 增加 `unwired-source` 信息项 job 首次编译这 11 个文件；`scripts/path_guard.py` 会忽略带 Condition 的 ItemGroup，不把「可选编译」误判为「默认已接入」。待 CI 实测 0 错误 0 警告后再决定默认开启，避免直接冲击 `-warnaserror` 主门禁。这也是「代码行数 ≠ 有效代码」的一个具体来源。
+据此曾尝试在 csproj 加**默认关闭**的条件 ItemGroup（`-p:YamaIncludeUnwired=true`）并配 `unwired-source` 信息项 job，但云端 CI 实测该改动让 **Restore 步骤 5 秒内确定性失败**（run 241 与 attempt 2 重跑均失败），回退之后 run 242 全步骤 success。因此**撤回可选编译入口方案**：这 11 个文件仍不参与编译，接入验证留给具备 .NET SDK 的环境逐目录做。`scripts/path_guard.py` 保留「忽略条件 ItemGroup」的防御逻辑，避免未来把可选编译误判为默认已接入。这也是「代码行数 ≠ 有效代码」的一个具体来源，以及「未编译改动必须真机验证」的一次实测教训。
 
 ## 6. 仍待解决的结构性事项
 
 主管线接入 ReSTIR/SVGF/PathTracer 并留存出图与性能基线；定位 0xC0000005 根因；把三条特性分支上的已完成工作合入 main；收敛 84 组重复实现；补解析式依赖锁文件与传递依赖图；把信息项 CI job 转为阻断门禁。
 
-**本轮已推进**：声明式 `docs/SBOM.json`（CycloneDX 1.5）与 `docs/DEPENDENCY_LOCK.md` 已补；历史报告已统一加勘误头；`path_guard.py` 增加许可证冲突与过时 GPU 宣称检查；孤儿源码完成静态接入判定并获得默认关闭的可选编译入口；4 个 workflow 的落地副本已备好但受令牌 scope 限制尚未生效（见第 7 节）。
+**本轮已推进**：声明式 `docs/SBOM.json`（CycloneDX 1.5）与 `docs/DEPENDENCY_LOCK.md` 已补；历史报告已统一加勘误头；`path_guard.py` 增加许可证冲突与过时 GPU 宣称检查；孤儿源码完成静态接入判定（可选编译入口方案实测失败已撤回）；4 个 workflow 的落地副本已备好但受令牌 scope 限制尚未生效（见第 7 节）；云端主门禁在 run 242 全绿。
 
 ## 7. workflow 落地限制（2026-12-23 实测）
 
@@ -75,6 +75,6 @@
 | `.github/workflows/repo-guards.yml`（= `ci/repo-guards.yml`） | 同名路径 | 待网页端上传 |
 | `.github/workflows/codeoss-gate.yml`（= `ci/codeoss-gate.yml`） | 同名路径 | 待网页端上传；`ci/codeoss-gate.yml` 一字未动以维持 SHA-256 锁 |
 | `.github/workflows/godot3-capability-gate.yml` | 同名路径 | 待网页端上传 |
-| `ci/build.matrix.yml` | 覆盖 `.github/workflows/build.yml` | 待网页端覆盖；新增 `sln-external` 与 `unwired-source` 两个信息项 job |
+| `ci/build.matrix.yml` | 覆盖 `.github/workflows/build.yml` | 待网页端覆盖；新增 `sln-external` 信息项 job（3 个 sln 外工程） |
 
 落地方式二选一：① 用带 `workflow` scope 的令牌重新推送这些文件；② 在 GitHub 网页端 Add file → Upload files 到 `.github/workflows/`，并用 `ci/build.matrix.yml` 的内容覆盖 `build.yml`。在此之前，本文件与 `CHANGELOG.md` 中关于这 4 个工作流的表述一律按「已备好、未生效」理解，不宣称已启用。

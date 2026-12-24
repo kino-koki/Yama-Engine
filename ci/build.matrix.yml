@@ -81,20 +81,3 @@ jobs:
           dotnet build YamaVulkanSandbox/YamaVulkanSandbox.csproj -c Debug --no-restore -warnaserror
           dotnet build YamaCel2DSandbox/YamaCel2DSandbox.csproj -c Debug --no-restore -warnaserror
           dotnet build tools/NanRepro/NanRepro.csproj -c Debug --no-restore -warnaserror
-
-  # 首次编译「已知未接入目录」的 11 个 .cs（约 7.5K 行）。
-  # 通过 csproj 的 -p:YamaIncludeUnwired=true 条件 ItemGroup 开启，默认编译不受影响。
-  # 信息项：结果用于决定是否把 5 个目录转为默认 Include，不破坏主 -warnaserror 门禁。
-  unwired-source:
-    name: Unwired sources first compile (informational)
-    runs-on: windows-2022
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
-      - name: Compile the 11 never-compiled .cs files
-        run: |
-          dotnet restore YamaEngine/YamaEngine.csproj
-          dotnet build YamaEngine/YamaEngine.csproj -c Debug --no-restore -warnaserror -p:YamaIncludeUnwired=true
