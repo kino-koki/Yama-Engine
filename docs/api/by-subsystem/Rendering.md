@@ -1,6 +1,6 @@
 # API 参考 · Rendering
 
-> 源码目录 `Rendering` 下 127 个 C# 文件、1214 个类型声明、9341 个公开/受保护成员签名。
+> 源码目录 `Rendering` 下 127 个 C# 文件、1169 个类型声明、9341 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 127 |
-| 类型声明 | 1214 |
+| 类型声明 | 1169 |
 | 公开/受保护成员 | 9341 |
 | 带 XML/行注释的类型 | 764 |
 | 源码行数（含注释与空行） | 99291 |
@@ -18,7 +18,7 @@
 
 ## 本组命名空间
 
-- `YamaEngine.Rendering` — 1192 个类型
+- `YamaEngine.Rendering` — 1147 个类型
 - `YamaEngine.RHI` — 11 个类型
 - `YamaEngine.Rendering.Water.Real` — 10 个类型
 - `YamaEngine.Rendering.Water.Real.Tests` — 1 个类型
@@ -147,12 +147,12 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string SsgiFragmentShader = @"#version 450 core` | 20 |  |
-| `const string ContactShadowsFragmentShader = @"#version 450 core` | 86 |  |
-| `const string TaaFragmentShader = @"#version 450 core` | 122 |  |
-| `const string LensFlareFragmentShader = @"#version 450 core` | 161 |  |
-| `const string VignetteFragmentShader = @"#version 450 core` | 196 |  |
-| `const string ChromaticAberrationFragmentShader = @"#version 450 core` | 216 |  |
+| `const string SsgiFragmentShader =` | 20 |  |
+| `const string ContactShadowsFragmentShader =` | 86 |  |
+| `const string TaaFragmentShader =` | 122 |  |
+| `const string LensFlareFragmentShader =` | 161 |  |
+| `const string VignetteFragmentShader =` | 196 |  |
+| `const string ChromaticAberrationFragmentShader =` | 216 |  |
 
 ### 源文件 `YamaEngine/Rendering/AdvancedPBRShading.cs`
 
@@ -1172,8 +1172,8 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string SkyFragmentShader = @"#version 450 core` | 21 |  |
-| `const string InscatterFragmentShader = @"#version 450 core` | 101 |  |
+| `const string SkyFragmentShader =` | 21 |  |
+| `const string InscatterFragmentShader =` | 101 |  |
 
 ### 源文件 `YamaEngine/Rendering/AtmosphericScattering.cs`
 
@@ -1610,7 +1610,7 @@
 
 ### 源文件 `YamaEngine/Rendering/BuiltinShaders.cs`
 
-该文件 783 行；下列 19 个类型声明。
+该文件 783 行；下列 5 个类型声明。
 文件级 using（2）：`System.Numerics`, `YamaEngine.RHI`
 
 #### `YamaEngine.Rendering.BuiltinShaders`
@@ -1683,7 +1683,7 @@
 - 类别：`public struct`
 - 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:64`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：3
+- 公开/受保护成员：23
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary>线段渲染常量（Slot 0, b0）</summary>
 
@@ -1691,164 +1691,22 @@
 | --- | ---: | --- |
 | `Matrix4x4 ViewProjectionMatrix` | 66 |  |
 | `Vector4 Color` | 67 |  |
-| `const string MeshVertexShader = @"` | 76 |  |
-
-#### `YamaEngine.Rendering.VSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:101`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:108`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string MeshPixelShader = @"` | 142 |  |
-
-#### `YamaEngine.Rendering.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:181`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string LineVertexShader = @"` | 277 |  |
-
-#### `YamaEngine.Rendering.VSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:284`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:290`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string LinePixelShader = @"` | 309 |  |
-
-#### `YamaEngine.Rendering.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:310`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：7
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
+| `const string MeshVertexShader =` | 76 |  |
+| `const string MeshPixelShader =` | 142 |  |
+| `const string LineVertexShader =` | 277 |  |
+| `const string LinePixelShader =` | 309 |  |
 | `static string GetShaderSource(string name)` | 327 | summary>获取着色器源码</summary> |
 | `const int MeshVertexStride = 32` | 341 | summary>网格顶点结构体大小（Position12 + Normal12 + UV8 = 32字节）</summary> |
 | `const int LineVertexStride = 28` | 344 | summary>线段顶点结构体大小（Position12 + Color16 = 28字节，对齐到32）</summary> |
 | `static byte[] BuildMeshVertexBuffer(` | 350 | summary> |
 | `static byte[] BuildMeshIndexBuffer(IReadOnlyList<(int A, int B, int C)> faces)` | 377 | summary> |
 | `static byte[] BuildLineVertexBuffer(IReadOnlyList<(Vector3 Pos, Vector4 Color)> vertices)` | 391 | summary>构建线段顶点缓冲区</summary> |
-| `const string PBRVertexShader = @"` | 447 |  |
-
-#### `YamaEngine.Rendering.VSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:461`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:469`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string PBRPixelShader = @"` | 493 |  |
-
-#### `YamaEngine.Rendering.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:530`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string PostProcessVertexShader = @"` | 613 | summary>后处理全屏四边形顶点着色器</summary> |
-
-#### `YamaEngine.Rendering.VSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:614`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:620`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string BloomExtractPixelShader = @"` | 636 | summary>Bloom 亮度提取像素着色器</summary> |
-
-#### `YamaEngine.Rendering.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:650`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string BloomBlurPixelShader = @"` | 666 | summary>Bloom 高斯模糊像素着色器（水平/垂直共用）</summary> |
-
-#### `YamaEngine.Rendering.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:680`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string TonemapPixelShader = @"` | 701 | summary>色调映射 + Bloom 合并像素着色器</summary> |
-
-#### `YamaEngine.Rendering.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/BuiltinShaders.cs:716`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：5
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
+| `const string PBRVertexShader =` | 447 |  |
+| `const string PBRPixelShader =` | 493 |  |
+| `const string PostProcessVertexShader =` | 613 | summary>后处理全屏四边形顶点着色器</summary> |
+| `const string BloomExtractPixelShader =` | 636 | summary>Bloom 亮度提取像素着色器</summary> |
+| `const string BloomBlurPixelShader =` | 666 | summary>Bloom 高斯模糊像素着色器（水平/垂直共用）</summary> |
+| `const string TonemapPixelShader =` | 701 | summary>色调映射 + Bloom 合并像素着色器</summary> |
 | `static RHIShaderBytecode CompileBasicVertexShader(RHIDevice device, bool debug = false)` | 749 | summary>编译基础网格顶点着色器</summary> |
 | `static RHIShaderBytecode CompileBasicPixelShader(RHIDevice device, bool debug = false)` | 756 | summary>编译基础网格像素着色器</summary> |
 | `static RHIShaderBytecode CompilePBRVertexShader(RHIDevice device, bool debug = false)` | 763 | summary>编译 PBR 顶点着色器</summary> |
@@ -1938,15 +1796,15 @@
 | --- | ---: | --- |
 | `Matrix4x4 ViewProjectionMatrix` | 76 |  |
 | `Vector4 Color` | 77 |  |
-| `const string MeshVertexShader = @"#version 450 core` | 88 | summary>顶点着色器 — 基础 PBR 网格渲染。</summary> |
-| `const string MeshFragmentShader = @"#version 450 core` | 133 | summary>片段着色器 — 基础 PBR 着色（方向光 + 环境光 + 简单 BRDF）。</summary> |
-| `const string LineVertexShader = @"#version 450 core` | 249 | summary>顶点着色器 — 线段 / Gizmo / 调试线渲染。</summary> |
-| `const string LineFragmentShader = @"#version 450 core` | 269 | summary>片段着色器 — 线段渲染。</summary> |
-| `const string GridVertexShader = @"#version 450 core` | 281 | summary>顶点着色器 — 无限编辑器网格 (屏幕空间投影)。</summary> |
-| `const string GridFragmentShader = @"#version 450 core` | 313 | summary>片段着色器 — 无限网格 (基于距离淡出)。</summary> |
-| `const string FullScreenVertexShader = @"#version 450 core` | 338 | summary>顶点着色器 — 全屏三角形 (后处理 / Blit 用)。</summary> |
-| `const string FullScreenBlitFragmentShader = @"#version 450 core` | 360 | summary>片段着色器 — 全屏 Blit (纹理直通)。</summary> |
-| `const string ShadowVertexShader = @"#version 450 core` | 374 | summary>顶点着色器 — 阴影深度 pass (仅写深度, 偏移修正)。</summary> |
+| `const string MeshVertexShader =` | 88 | summary>顶点着色器 — 基础 PBR 网格渲染。</summary> |
+| `const string MeshFragmentShader =` | 133 | summary>片段着色器 — 基础 PBR 着色（方向光 + 环境光 + 简单 BRDF）。</summary> |
+| `const string LineVertexShader =` | 249 | summary>顶点着色器 — 线段 / Gizmo / 调试线渲染。</summary> |
+| `const string LineFragmentShader =` | 269 | summary>片段着色器 — 线段渲染。</summary> |
+| `const string GridVertexShader =` | 281 | summary>顶点着色器 — 无限编辑器网格 (屏幕空间投影)。</summary> |
+| `const string GridFragmentShader =` | 313 | summary>片段着色器 — 无限网格 (基于距离淡出)。</summary> |
+| `const string FullScreenVertexShader =` | 338 | summary>顶点着色器 — 全屏三角形 (后处理 / Blit 用)。</summary> |
+| `const string FullScreenBlitFragmentShader =` | 360 | summary>片段着色器 — 全屏 Blit (纹理直通)。</summary> |
+| `const string ShadowVertexShader =` | 374 | summary>顶点着色器 — 阴影深度 pass (仅写深度, 偏移修正)。</summary> |
 | `static (string vs, string fs) GetMeshShaders()` | 409 | summary>获取基础网格渲染的顶点+片段着色器。</summary> |
 | `static (string vs, string fs) GetLineShaders()` | 412 | summary>获取线段渲染的顶点+片段着色器。</summary> |
 | `static (string vs, string fs) GetGridShaders()` | 415 | summary>获取网格渲染的顶点+片段着色器。</summary> |
@@ -4904,12 +4762,12 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string GBufferVertexShader = @"#version 450 core` | 26 |  |
-| `const string GBufferFragmentShader = @"#version 450 core` | 53 |  |
-| `const string DeferredLightingFragmentShader = @"#version 450 core` | 108 |  |
-| `const string SSAOFragmentShader = @"#version 450 core` | 214 |  |
-| `const string SSAOBlurFragmentShader = @"#version 450 core` | 276 |  |
-| `const string SSRFragmentShader = @"#version 450 core` | 299 |  |
+| `const string GBufferVertexShader =` | 26 |  |
+| `const string GBufferFragmentShader =` | 53 |  |
+| `const string DeferredLightingFragmentShader =` | 108 |  |
+| `const string SSAOFragmentShader =` | 214 |  |
+| `const string SSAOBlurFragmentShader =` | 276 |  |
+| `const string SSRFragmentShader =` | 299 |  |
 
 ### 源文件 `YamaEngine/Rendering/DemoSceneGenerator.cs`
 
@@ -5281,7 +5139,7 @@
 
 ### 源文件 `YamaEngine/Rendering/EditorGridRenderer.cs`
 
-该文件 628 行；下列 7 个类型声明。
+该文件 628 行；下列 4 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`
 
 #### `YamaEngine.Rendering.GridVertex`
@@ -5348,7 +5206,7 @@
 - 类别：`public sealed class`
 - 声明位置：`YamaEngine/Rendering/EditorGridRenderer.cs:171`
 - 继承/泛型尾缀：`: IDisposable`
-- 公开/受保护成员：8
+- 公开/受保护成员：15
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary> / 编辑器网格渲染器: 生成和渲染视口中的无限网格。 / 网格位于 XZ 平面 (Y=0), 使用 LineList 拓扑渲染。
 
@@ -5362,33 +5220,6 @@
 | `GridRenderData GenerateGridVertices(Vector3 cameraPosition)` | 237 | summary> |
 | `static string GetPipelineDescription()` | 488 | summary> |
 | `static string GetShaderCode()` | 499 | summary> |
-
-#### `YamaEngine.Rendering.VSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/EditorGridRenderer.cs:508`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/EditorGridRenderer.cs:514`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/EditorGridRenderer.cs:529`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：7
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
 | `void Invalidate()` | 550 | summary> |
 | `void UpdateSettings(GridSettings newSettings)` | 558 | summary> |
 | `List<(Vector3 Start, Vector3 End, Vector4 Color)> GetGridLines(Vector3 cameraPosition)` | 569 | summary> |
@@ -6025,7 +5856,7 @@
 
 ### 源文件 `YamaEngine/Rendering/FoliageRenderingSystem.cs`
 
-该文件 3080 行；下列 48 个类型声明。
+该文件 3080 行；下列 40 个类型声明。
 文件级 using（9）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`, `YamaEngine.Core`, `YamaEngine.RHI`, `YamaEngine.Shaders`, `YamaEngine.World`
 
 #### `YamaEngine.Rendering.FoliageConstants`
@@ -6662,94 +6493,18 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2520`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
+- 公开/受保护成员：6
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary>植被着色器源码。</summary>
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string GrassVS = @"` | 2523 | summary>草地顶点着色器（HLSL）。</summary> |
-
-#### `YamaEngine.Rendering.FoliageInstance`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2524`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2549`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string GrassPS = @"` | 2611 | summary>草地像素着色器（HLSL）。</summary> |
-
-#### `YamaEngine.Rendering.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2612`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string ImpostorVS = @"` | 2671 | summary>Impostor 顶点着色器（HLSL）。</summary> |
-
-#### `YamaEngine.Rendering.FoliageInstance`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2672`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2691`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string ImpostorPS = @"` | 2748 | summary>Impostor 像素着色器（HLSL）。</summary> |
-
-#### `YamaEngine.Rendering.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2749`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：2
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string WindFieldCS = @"` | 2776 | summary>风力 Compute Shader（更新风力场）。</summary> |
-| `const string FoliageCullCS = @"` | 2824 | summary>实例剔除 Compute Shader。</summary> |
-
-#### `YamaEngine.Rendering.FoliageInstance`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2825`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.IndirectDrawArgs`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2833`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
+| `const string GrassVS =` | 2523 | summary>草地顶点着色器（HLSL）。</summary> |
+| `const string GrassPS =` | 2611 | summary>草地像素着色器（HLSL）。</summary> |
+| `const string ImpostorVS =` | 2671 | summary>Impostor 顶点着色器（HLSL）。</summary> |
+| `const string ImpostorPS =` | 2748 | summary>Impostor 像素着色器（HLSL）。</summary> |
+| `const string WindFieldCS =` | 2776 | summary>风力 Compute Shader（更新风力场）。</summary> |
+| `const string FoliageCullCS =` | 2824 | summary>实例剔除 Compute Shader。</summary> |
 
 #### `YamaEngine.Rendering.FoliageDebugVisualizer`
 
@@ -8982,10 +8737,10 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string IrradianceFragmentShader = @"#version 450 core` | 23 |  |
-| `const string PrefilterFragmentShader = @"#version 450 core` | 63 |  |
-| `const string BrdfLutFragmentShader = @"#version 450 core` | 133 |  |
-| `const string AmbientFragmentShader = @"#version 450 core` | 200 |  |
+| `const string IrradianceFragmentShader =` | 23 |  |
+| `const string PrefilterFragmentShader =` | 63 |  |
+| `const string BrdfLutFragmentShader =` | 133 |  |
+| `const string AmbientFragmentShader =` | 200 |  |
 
 ### 源文件 `YamaEngine/Rendering/LensFlareSystem.cs`
 
@@ -11470,9 +11225,9 @@
 | `Vector2 GenerateJitter(Vector2 resolution, int frameIndex)` | 284 | summary> |
 | `Vector2 GenerateJitterNDC(Vector2 resolution, int frameIndex)` | 295 | summary> |
 | `void Dispose()` | 452 |  |
-| `const string FSR_EASU_CS = @"` | 480 | summary> |
-| `const string SharpeningPS = @"` | 567 | summary> |
-| `const string TemporalAccumulationCS = @"` | 640 | summary> |
+| `const string FSR_EASU_CS =` | 480 | summary> |
+| `const string SharpeningPS =` | 567 | summary> |
+| `const string TemporalAccumulationCS =` | 640 | summary> |
 | `const string FSR_RCAS_PS = SharpeningPS` | 761 | summary>FSR3 RCAS 像素着色器引用 (与 SharpeningPS 功能等价)。</summary> |
 
 ### 源文件 `YamaEngine/Rendering/ParticleRenderer.cs`
@@ -11518,7 +11273,7 @@
 
 ### 源文件 `YamaEngine/Rendering/ParticleShaders.cs`
 
-该文件 269 行；下列 6 个类型声明。
+该文件 269 行；下列 3 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`
 
 #### `YamaEngine.Rendering.ParticleShaders`
@@ -11550,7 +11305,7 @@
 - 类别：`public struct`
 - 声明位置：`YamaEngine/Rendering/ParticleShaders.cs:33`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：7
+- 公开/受保护成员：12
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary>发射器常量（Slot 1, b1）</summary>
 
@@ -11562,38 +11317,8 @@
 | `float _pad0` | 38 |  |
 | `float _pad1` | 39 |  |
 | `float _pad2` | 40 |  |
-| `const string ParticleVertexShader = @"` | 51 | summary> |
-
-#### `YamaEngine.Rendering.VSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/ParticleShaders.cs:67`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/ParticleShaders.cs:74`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string ParticlePixelShader = @"` | 95 | summary> |
-
-#### `YamaEngine.Rendering.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/ParticleShaders.cs:96`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：4
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
+| `const string ParticleVertexShader =` | 51 | summary> |
+| `const string ParticlePixelShader =` | 95 | summary> |
 | `const int ParticleVertexStride = 36` | 124 | summary>单个粒子四边形顶点的字节大小：Position(12) + UV(8) + Color(16) = 36</summary> |
 | `static byte[] BuildParticleQuadBuffer(` | 132 | summary> |
 | `static byte[] BuildParticleQuadBuffer(` | 161 | summary> |
@@ -12241,15 +11966,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string BloomExtractFragmentShader = @"#version 450 core` | 17 |  |
-| `const string BloomBlurFragmentShader = @"#version 450 core` | 36 |  |
-| `const string TonemapFragmentShader = @"#version 450 core` | 56 |  |
-| `const string ColorGradingFragmentShader = @"#version 450 core` | 76 |  |
-| `const string DepthOfFieldFragmentShader = @"#version 450 core` | 107 |  |
-| `const string MotionBlurFragmentShader = @"#version 450 core` | 138 |  |
-| `const string VignetteFragmentShader = @"#version 450 core` | 159 |  |
-| `const string ChromaticAberrationFragmentShader = @"#version 450 core` | 173 |  |
-| `const string CompositeFragmentShader = @"#version 450 core` | 191 |  |
+| `const string BloomExtractFragmentShader =` | 17 |  |
+| `const string BloomBlurFragmentShader =` | 36 |  |
+| `const string TonemapFragmentShader =` | 56 |  |
+| `const string ColorGradingFragmentShader =` | 76 |  |
+| `const string DepthOfFieldFragmentShader =` | 107 |  |
+| `const string MotionBlurFragmentShader =` | 138 |  |
+| `const string VignetteFragmentShader =` | 159 |  |
+| `const string ChromaticAberrationFragmentShader =` | 173 |  |
+| `const string CompositeFragmentShader =` | 191 |  |
 
 ### 源文件 `YamaEngine/Rendering/PostProcessSystem.cs`
 
@@ -17771,7 +17496,7 @@
 
 ### 源文件 `YamaEngine/Rendering/ShadowMapSystem.cs`
 
-该文件 356 行；下列 4 个类型声明。
+该文件 356 行；下列 2 个类型声明。
 文件级 using（4）：`System`, `System.Numerics`, `YamaEngine.Assets`, `YamaEngine.RHI`
 
 #### `YamaEngine.Rendering.ShadowMapSystem`
@@ -17792,7 +17517,7 @@
 - 类别：`public struct`
 - 声明位置：`YamaEngine/Rendering/ShadowMapSystem.cs:51`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：10
+- 公开/受保护成员：11
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary>阴影常量缓冲区布局（与 HLSL 侧严格对应）</summary>
 
@@ -17808,25 +17533,6 @@
 | `Matrix4x4 GetLightViewProjectionMatrix()` | 173 | summary> |
 | `RHIRootSignature? GetShadowRootSignature()` | 178 | summary> |
 | `RHIPipelineState? GetShadowPSO()` | 183 | summary> |
-
-#### `YamaEngine.Rendering.VSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/ShadowMapSystem.cs:222`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/ShadowMapSystem.cs:227`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
 | `void Dispose()` | 343 |  |
 
 ### 源文件 `YamaEngine/Rendering/ShadowSystem.cs`
@@ -18390,7 +18096,7 @@
 
 ### 源文件 `YamaEngine/Rendering/SkinnedMeshShaders.cs`
 
-该文件 185 行；下列 3 个类型声明。
+该文件 185 行；下列 1 个类型声明。
 文件级 using（2）：`System.Numerics`, `YamaEngine.Modeling`
 
 #### `YamaEngine.Rendering.SkinnedMeshShaders`
@@ -18398,32 +18104,13 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine/Rendering/SkinnedMeshShaders.cs:15`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
+- 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary> / 骨骼蒙皮着色器源码与顶点构建辅助。 / /summary>
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string SkinnedMeshVertexShader = @"` | 23 |  |
-
-#### `YamaEngine.Rendering.SkinnedVSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/SkinnedMeshShaders.cs:53`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/SkinnedMeshShaders.cs:62`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：2
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
+| `const string SkinnedMeshVertexShader =` | 23 |  |
 | `const int SkinnedVertexStride = 52` | 97 | summary>骨骼蒙皮顶点结构体大小（Position12 + Normal12 + UV8 + BoneWeights16 + BoneIndices4 = 52字节）</summary> |
 | `static byte[] BuildSkinnedMeshVertexBuffer(` | 107 | summary> |
 
@@ -20064,95 +19751,22 @@
 
 ### 源文件 `YamaEngine/Rendering/TerrainShaders.cs`
 
-该文件 140 行；下列 9 个类型声明。
+该文件 140 行；下列 1 个类型声明。
 
 #### `YamaEngine.Rendering.TerrainShaders`
 
 - 类别：`public static class`
 - 声明位置：`YamaEngine/Rendering/TerrainShaders.cs:3`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
+- 公开/受保护成员：4
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string TerrainVertexShader = @"` | 5 |  |
-
-#### `YamaEngine.Rendering.VSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/TerrainShaders.cs:15`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/TerrainShaders.cs:20`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string TerrainPixelShader = @"` | 48 |  |
-
-#### `YamaEngine.Rendering.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/TerrainShaders.cs:49`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string TerrainHullShader = @"` | 78 |  |
-
-#### `YamaEngine.Rendering.HSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/TerrainShaders.cs:79`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.HSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/TerrainShaders.cs:80`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.HSConstantOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/TerrainShaders.cs:81`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string TerrainDomainShader = @"` | 104 |  |
-
-#### `YamaEngine.Rendering.DSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/TerrainShaders.cs:105`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.DSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/TerrainShaders.cs:110`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
+| `const string TerrainVertexShader =` | 5 |  |
+| `const string TerrainPixelShader =` | 48 |  |
+| `const string TerrainHullShader =` | 78 |  |
+| `const string TerrainDomainShader =` | 104 |  |
 
 ### 源文件 `YamaEngine/Rendering/TextureManager.cs`
 
@@ -23374,72 +22988,29 @@
 
 ### 源文件 `YamaEngine/Rendering/WorldShaders.cs`
 
-该文件 949 行；下列 6 个类型声明。
+该文件 949 行；下列 1 个类型声明。
 
 #### `YamaEngine.Rendering.WorldShaders`
 
 - 类别：`public static class`
 - 声明位置：`YamaEngine/Rendering/WorldShaders.cs:25`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
+- 公开/受保护成员：12
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary> / 世界渲染着色器集 — 静态 HLSL 字符串。 / 每个着色器可由 RHIDevice.CompileShader() 编译后绑定到 PSO。
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string CommonHeader = @"` | 32 | summary>共享常量缓冲区与工具函数定义。</summary> |
-
-#### `YamaEngine.Rendering.GeometryBufferOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/WorldShaders.cs:65`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VertexInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/WorldShaders.cs:74`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutputDepth`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/WorldShaders.cs:83`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutputGeometryBuffer`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/WorldShaders.cs:89`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Rendering`
-
-#### `YamaEngine.Rendering.VSOutputFullscreen`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Rendering/WorldShaders.cs:100`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：11
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string ZPrepassVS = CommonHeader + @"` | 146 | summary> |
-| `const string ZPrepassPS = @"` | 162 | summary> |
-| `const string GeometryBufferVS = CommonHeader + @"` | 180 | summary> |
-| `const string GeometryBufferPS = CommonHeader + @"` | 216 | summary> |
-| `const string LightResolveCS = CommonHeader + @"` | 274 | summary> |
-| `const string SSAOCS = CommonHeader + @"` | 448 | summary> |
-| `const string ToneMappingPS = CommonHeader + @"` | 554 | summary> |
-| `const string FXAAPS = CommonHeader + @"` | 628 | summary> |
-| `const string TAAResolvePS = CommonHeader + @"` | 744 | summary> |
-| `const string BloomPS = CommonHeader + @"` | 815 | summary> |
-| `const string MotionBlurPS = CommonHeader + @"` | 900 | summary> |
+| `const string CommonHeader =` | 32 | summary>共享常量缓冲区与工具函数定义。</summary> |
+| `const string ZPrepassVS = CommonHeader +` | 146 | summary> |
+| `const string ZPrepassPS =` | 162 | summary> |
+| `const string GeometryBufferVS = CommonHeader +` | 180 | summary> |
+| `const string GeometryBufferPS = CommonHeader +` | 216 | summary> |
+| `const string LightResolveCS = CommonHeader +` | 274 | summary> |
+| `const string SSAOCS = CommonHeader +` | 448 | summary> |
+| `const string ToneMappingPS = CommonHeader +` | 554 | summary> |
+| `const string FXAAPS = CommonHeader +` | 628 | summary> |
+| `const string TAAResolvePS = CommonHeader +` | 744 | summary> |
+| `const string BloomPS = CommonHeader +` | 815 | summary> |
+| `const string MotionBlurPS = CommonHeader +` | 900 | summary> |
 

@@ -467,14 +467,6 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Rendering.ShorelineGenerator"), "类型应存在: YamaEngine.Rendering.ShorelineGenerator (YamaEngine/Rendering/WaterRendering.cs:237)");
     }
 
-    // 子系统 Scripting：3 个契约条目，源文件见各组声明位置。
-    public static void TestApiSurface_Scripting_0()
-    {
-        AssertTrue(TypeExists("YamaEngine.Scripting.RotatingObject"), "类型应存在: YamaEngine.Scripting.RotatingObject (YamaEngine/Scripting/ScriptTemplates.cs:93)");
-        AssertTrue(TypeExists("YamaEngine.Scripting.TriggerZone"), "类型应存在: YamaEngine.Scripting.TriggerZone (YamaEngine/Scripting/ScriptTemplates.cs:165)");
-        AssertTrue(TypeExists("YamaEngine.Scripting.FollowTarget"), "类型应存在: YamaEngine.Scripting.FollowTarget (YamaEngine/Scripting/ScriptTemplates.cs:276)");
-    }
-
     // 子系统 UI：8 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_UI_0()
     {

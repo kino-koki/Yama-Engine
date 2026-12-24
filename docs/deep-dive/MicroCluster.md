@@ -8,26 +8,26 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 5 |
-| 类型声明 | 29 |
+| 类型声明 | 23 |
 | 公开/受保护成员 | 191 |
 | 源码行数 | 3816 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 9 |
-| 平均成员/类型 | 6.59 |
+| 平均成员/类型 | 8.3 |
 
 ---
 
 ## 结构画像
 
-本组共 29 个类型声明，类型形态分布：`struct` 17、`class` 12。
-公开/受保护成员 191 个，平均每个类型 6.59 个。
-命名空间分布：`YamaEngine.MicroCluster` 29。
+本组共 23 个类型声明，类型形态分布：`class` 12、`struct` 11。
+公开/受保护成员 191 个，平均每个类型 8.3 个。
+命名空间分布：`YamaEngine.MicroCluster` 23。
 
 ## 文件清单（按行数降序）
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1611 | 15 | 28 |
+| `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1611 | 9 | 28 |
 | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 1514 | 9 | 103 |
 | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 422 | 1 | 34 |
 | `YamaEngine/MicroCluster/MicroClusterStreaming.cs` | 138 | 2 | 11 |
@@ -45,10 +45,10 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Runtime.InteropServices` | 24 |
-| `YamaEngine.Rendering` | 16 |
+| `System.Runtime.InteropServices` | 18 |
 | `System.Collections.Generic` | 14 |
 | `System.IO` | 11 |
+| `YamaEngine.Rendering` | 10 |
 | `System.Text` | 9 |
 | `YamaEngine.RHI` | 5 |
 | `System.Numerics` | 3 |
@@ -73,13 +73,7 @@
 | `Triangle` | `class` | 7 | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 100 |
 | `MicroClusterClusterData` | `struct` | 8 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 22 |
 | `MicroClusterVisibilityResult` | `struct` | 5 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 97 |
-| `MicroClusterComputeShaders` | `class` | 1 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 136 |
-| `ClusterData` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 166 |
-| `QuantizedVertex` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 182 |
-| `ClusterTriangle` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 192 |
-| `VisibleClusterEntry` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 201 |
-| `FrustumPlanes` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 212 |
-| `EdgeCollapseCandidate` | `struct` | 2 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 220 |
+| `MicroClusterComputeShaders` | `class` | 3 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 136 |
 | `VS_INPUT` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 638 |
 | `VS_OUTPUT` | `struct` | 1 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 647 |
 | `PS_INPUT` | `struct` | 2 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 796 |

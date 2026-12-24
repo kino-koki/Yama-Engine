@@ -7,7 +7,7 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 29 |
+| 类型声明 | 23 |
 | 公开/受保护成员 | 191 |
 | 涉及源文件 | 5 |
 
@@ -19,13 +19,7 @@
 | `Triangle` | `class` | 7 | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 100 |
 | `MicroClusterClusterData` | `struct` | 8 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 22 |
 | `MicroClusterVisibilityResult` | `struct` | 5 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 97 |
-| `MicroClusterComputeShaders` | `class` | 1 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 136 |
-| `ClusterData` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 166 |
-| `QuantizedVertex` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 182 |
-| `ClusterTriangle` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 192 |
-| `VisibleClusterEntry` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 201 |
-| `FrustumPlanes` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 212 |
-| `EdgeCollapseCandidate` | `struct` | 2 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 220 |
+| `MicroClusterComputeShaders` | `class` | 3 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 136 |
 | `VS_INPUT` | `struct` | 0 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 638 |
 | `VS_OUTPUT` | `struct` | 1 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 647 |
 | `PS_INPUT` | `struct` | 2 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 796 |

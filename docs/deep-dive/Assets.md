@@ -8,20 +8,20 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 34 |
-| 类型声明 | 300 |
+| 类型声明 | 295 |
 | 公开/受保护成员 | 1714 |
 | 源码行数 | 30588 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 25 |
-| 平均成员/类型 | 5.71 |
+| 平均成员/类型 | 5.81 |
 
 ---
 
 ## 结构画像
 
-本组共 300 个类型声明，类型形态分布：`class` 230、`enum` 35、`struct` 22、`record` 7、`interface` 6。
-公开/受保护成员 1714 个，平均每个类型 5.71 个。
-命名空间分布：`YamaEngine.Assets` 174、`YamaEngine.Assets.Importers` 126。
+本组共 295 个类型声明，类型形态分布：`class` 230、`enum` 35、`struct` 17、`record` 7、`interface` 6。
+公开/受保护成员 1714 个，平均每个类型 5.81 个。
+命名空间分布：`YamaEngine.Assets` 169、`YamaEngine.Assets.Importers` 126。
 
 ## 文件清单（按行数降序）
 
@@ -42,7 +42,7 @@
 | `YamaEngine/Assets/Importers/PLYImporter.cs` | 949 | 9 | 28 |
 | `YamaEngine/Assets/ObjImporter.cs` | 928 | 5 | 77 |
 | `YamaEngine/Assets/Importers/OBJImporter.cs` | 878 | 4 | 21 |
-| `YamaEngine/Assets/EngineContent.cs` | 871 | 12 | 54 |
+| `YamaEngine/Assets/EngineContent.cs` | 871 | 7 | 54 |
 | `YamaEngine/Assets/Importers/FbxBinaryParser.cs` | 778 | 5 | 51 |
 | `YamaEngine/Assets/FileSystem.cs` | 740 | 3 | 24 |
 | `YamaEngine/Assets/Importers/UsdCrateParser.cs` | 716 | 8 | 27 |
@@ -79,9 +79,9 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Collections.Generic` | 291 |
+| `System.Collections.Generic` | 286 |
 | `System.IO` | 264 |
-| `System.Numerics` | 233 |
+| `System.Numerics` | 228 |
 | `System.Text` | 167 |
 | `System.Text.Json` | 143 |
 | `System.Linq` | 134 |
@@ -90,7 +90,7 @@
 | `System.Globalization` | 82 |
 | `System.Security.Cryptography` | 55 |
 | `YamaEngine.Modeling` | 51 |
-| `YamaEngine.RHI` | 49 |
+| `YamaEngine.RHI` | 44 |
 | `YamaEngine.Audio` | 40 |
 | `YamaEngine.Rendering` | 38 |
 | `System.Collections.Concurrent` | 28 |
@@ -180,12 +180,7 @@
 | `ContentCatalogEntry` | `record` | 0 | `YamaEngine/Assets/AssetImportPipelineV2.cs` | 213 |
 | `ContentCatalogBuilderV2` | `class` | 4 | `YamaEngine/Assets/AssetImportPipelineV2.cs` | 215 |
 | `AssetMeta` | `class` | 10 | `YamaEngine/Assets/AssetMeta.cs` | 5 |
-| `EngineBuiltinShaders` | `class` | 1 | `YamaEngine/Assets/EngineContent.cs` | 26 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Assets/EngineContent.cs` | 41 |
-| `VSOutput` | `struct` | 1 | `YamaEngine/Assets/EngineContent.cs` | 49 |
-| `PSInput` | `struct` | 1 | `YamaEngine/Assets/EngineContent.cs` | 95 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Assets/EngineContent.cs` | 130 |
-| `VSOutput` | `struct` | 2 | `YamaEngine/Assets/EngineContent.cs` | 135 |
+| `EngineBuiltinShaders` | `class` | 5 | `YamaEngine/Assets/EngineContent.cs` | 26 |
 | `EngineBuiltinTextures` | `class` | 6 | `YamaEngine/Assets/EngineContent.cs` | 184 |
 | `DefaultMaterial` | `class` | 14 | `YamaEngine/Assets/EngineContent.cs` | 305 |
 | `ProceduralVertex` | `struct` | 6 | `YamaEngine/Assets/EngineContent.cs` | 369 |

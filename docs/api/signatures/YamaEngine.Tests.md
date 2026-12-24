@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Tests`
 
-> 3522 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 3523 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 3522 |
-| 不同成员名 | 3355 |
-| 涉及类型 | 243 |
+| 签名条数 | 3523 |
+| 不同成员名 | 3356 |
+| 涉及类型 | 244 |
 
 ---
 
@@ -403,7 +403,6 @@
 | `TestAdvQuaternionNormalization` | `RealityPhysicsAdvancedTests` | `static void TestAdvQuaternionNormalization()` | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 52 |
 | `TestAdvTaitEquationOfState` | `RealityPhysicsAdvancedTests` | `static void TestAdvTaitEquationOfState()` | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 112 |
 | `TestAdvTorqueChangesAngularMomentum` | `RealityPhysicsAdvancedTests` | `static void TestAdvTorqueChangesAngularMomentum()` | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 43 |
-| `TestAdvVorticityConfinementZeroOnUniformField` | `RealityPhysicsAdvancedTests` | `static void TestAdvVorticityConfinementZeroOnUniformField()` | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 143 |
 | `TestAdvWorldBuoyancyStepIsFinite` | `RealityPhysicsAdvancedTests` | `static void TestAdvWorldBuoyancyStepIsFinite()` | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 181 |
 | `TestAdvancedUILayoutSolvesFlexibleRowsAndColumns` | `RuntimeInfrastructureTests` | `static void TestAdvancedUILayoutSolvesFlexibleRowsAndColumns()` | `YamaEngine.Tests/RuntimeInfrastructureTests.cs` | 13 |
 | `TestAdvancedVisibilityWritesFrameStats` | `RenderTests` | `static void TestAdvancedVisibilityWritesFrameStats()` | `YamaEngine.Tests/RenderTests.cs` | 239 |
@@ -471,6 +470,27 @@
 | `TestAnimatorPauseResumeStop` | `CelSkeletalAnimation2DDepthTests` | `static void TestAnimatorPauseResumeStop()` | `YamaEngine.Tests/CelSkeletalAnimation2DDepthTests.cs` | 292 |
 | `TestAnimatorPlayUpdate` | `CelSkeletalAnimation2DDepthTests` | `static void TestAnimatorPlayUpdate()` | `YamaEngine.Tests/CelSkeletalAnimation2DDepthTests.cs` | 222 |
 | `TestAnimatorPlaybackSpeed` | `CelSkeletalAnimation2DDepthTests` | `static void TestAnimatorPlaybackSpeed()` | `YamaEngine.Tests/CelSkeletalAnimation2DDepthTests.cs` | 277 |
+| `TestApiSurface_AI_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_AI_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 21 |
+| `TestApiSurface_Animation_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Animation_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 37 |
+| `TestApiSurface_Animation_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_Animation_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 77 |
+| `TestApiSurface_Audio_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Audio_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 92 |
+| `TestApiSurface_Core_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Core_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 110 |
+| `TestApiSurface_Diagnostics_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Diagnostics_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 138 |
+| `TestApiSurface_Gameplay_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Gameplay_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 146 |
+| `TestApiSurface_NPC_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 161 |
+| `TestApiSurface_NPC_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 201 |
+| `TestApiSurface_NPC_2` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_2()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 241 |
+| `TestApiSurface_NPC_3` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_3()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 281 |
+| `TestApiSurface_Network_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Network_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 297 |
+| `TestApiSurface_Physics_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Physics_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 313 |
+| `TestApiSurface_Physics_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_Physics_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 353 |
+| `TestApiSurface_Rendering_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 365 |
+| `TestApiSurface_Rendering_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 405 |
+| `TestApiSurface_Rendering_2` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_2()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 445 |
+| `TestApiSurface_Scripting_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Scripting_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 471 |
+| `TestApiSurface_UI_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_UI_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 479 |
+| `TestApiSurface_VisualScript_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_VisualScript_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 492 |
+| `TestApiSurface_World_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_World_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 501 |
 | `TestApplyAngularImpulse` | `RigidBody2DRotationTests` | `static void TestApplyAngularImpulse()` | `YamaEngine.Tests/RigidBody2DRotationTests.cs` | 82 |
 | `TestApplyAngularImpulseThenStep` | `RigidBody2DRotationTests` | `static void TestApplyAngularImpulseThenStep()` | `YamaEngine.Tests/RigidBody2DRotationTests.cs` | 198 |
 | `TestApplyForce` | `RigidBody2DTests` | `static void TestApplyForce()` | `YamaEngine.Tests/RigidBody2DTests.cs` | 63 |
@@ -2201,8 +2221,6 @@
 | `TestR11IntegrateOrientationMatchesRigidBodyIntegration` | `RealityPhysicsEleventhTests` | `static void TestR11IntegrateOrientationMatchesRigidBodyIntegration()` | `YamaEngine.Tests/RealityPhysicsEleventhTests.cs` | 78 |
 | `TestR11MultiFaceStillDeterministicAfterPerFaceChange` | `RealityPhysicsEleventhTests` | `static void TestR11MultiFaceStillDeterministicAfterPerFaceChange()` | `YamaEngine.Tests/RealityPhysicsEleventhTests.cs` | 234 |
 | `TestR11PerFaceIncidentPointsStayInsideOwnFace` | `RealityPhysicsEleventhTests` | `static void TestR11PerFaceIncidentPointsStayInsideOwnFace()` | `YamaEngine.Tests/RealityPhysicsEleventhTests.cs` | 200 |
-| `TestR11PipelineFullCaSwitchDefaultOffAndNoRegression` | `RealityPhysicsEleventhTests` | `static void TestR11PipelineFullCaSwitchDefaultOffAndNoRegression()` | `YamaEngine.Tests/RealityPhysicsEleventhTests.cs` | 314 |
-| `TestR11ReduceByWrenchKeepsDeepestAndIsBounded` | `RealityPhysicsEleventhTests` | `static void TestR11ReduceByWrenchKeepsDeepestAndIsBounded()` | `YamaEngine.Tests/RealityPhysicsEleventhTests.cs` | 256 |
 | `TestR11WrenchReductionDiffersFromGeometricOnCollinearSet` | `RealityPhysicsEleventhTests` | `static void TestR11WrenchReductionDiffersFromGeometricOnCollinearSet()` | `YamaEngine.Tests/RealityPhysicsEleventhTests.cs` | 279 |
 | `TestR12AmCaEarliestToiAllPicksSmallest` | `RealityPhysicsTwelfthTests` | `static void TestR12AmCaEarliestToiAllPicksSmallest()` | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 148 |
 | `TestR12AmCaIsDeterministic` | `RealityPhysicsTwelfthTests` | `static void TestR12AmCaIsDeterministic()` | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 87 |
@@ -2213,11 +2231,9 @@
 | `TestR12AmOrientationPrecessesWhileConstantOmegaDoesNot` | `RealityPhysicsTwelfthTests` | `static void TestR12AmOrientationPrecessesWhileConstantOmegaDoesNot()` | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 55 |
 | `TestR12ContactJacobianReductionDiffersFromWrench` | `RealityPhysicsTwelfthTests` | `static void TestR12ContactJacobianReductionDiffersFromWrench()` | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 241 |
 | `TestR12ContactJacobianRowHasTangentLeverArms` | `RealityPhysicsTwelfthTests` | `static void TestR12ContactJacobianRowHasTangentLeverArms()` | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 220 |
-| `TestR12ContactJacobianWeightsChangeSelection` | `RealityPhysicsTwelfthTests` | `static void TestR12ContactJacobianWeightsChangeSelection()` | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 276 |
 | `TestR12FaceCandidatesNeverIncludeOppositeSide` | `RealityPhysicsTwelfthTests` | `static void TestR12FaceCandidatesNeverIncludeOppositeSide()` | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 174 |
 | `TestR12FaceCandidatesStillInsideOwnReferenceFace` | `RealityPhysicsTwelfthTests` | `static void TestR12FaceCandidatesStillInsideOwnReferenceFace()` | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 195 |
 | `TestR12MultiFaceBuildIsDeterministicAfterCandidateFix` | `RealityPhysicsTwelfthTests` | `static void TestR12MultiFaceBuildIsDeterministicAfterCandidateFix()` | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 300 |
-| `TestR12PipelineAmCaSwitchDefaultOffAndNoRegression` | `RealityPhysicsTwelfthTests` | `static void TestR12PipelineAmCaSwitchDefaultOffAndNoRegression()` | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 321 |
 | `TestR13EffectiveMassChangesSelection` | `RealityPhysicsThirteenthTests` | `static void TestR13EffectiveMassChangesSelection()` | `YamaEngine.Tests/RealityPhysicsThirteenthTests.cs` | 330 |
 | `TestR13EffectiveMassGrowsWithLeverArm` | `RealityPhysicsThirteenthTests` | `static void TestR13EffectiveMassGrowsWithLeverArm()` | `YamaEngine.Tests/RealityPhysicsThirteenthTests.cs` | 181 |
 | `TestR13EffectiveMassRespectsAnisotropicInertia` | `RealityPhysicsThirteenthTests` | `static void TestR13EffectiveMassRespectsAnisotropicInertia()` | `YamaEngine.Tests/RealityPhysicsThirteenthTests.cs` | 211 |
@@ -2243,7 +2259,6 @@
 | `TestR14GitmodulesPinsCodeOssTag` | `CodeOssBridgeTests` | `static void TestR14GitmodulesPinsCodeOssTag()` | `YamaEngine.Tests/CodeOssBridgeTests.cs` | 72 |
 | `TestR14InverseSqrtWhitenessIdentity` | `RealityPhysicsFourteenthTests` | `static void TestR14InverseSqrtWhitenessIdentity()` | `YamaEngine.Tests/RealityPhysicsFourteenthTests.cs` | 98 |
 | `TestR14JacobiEigenDiagonalizesK` | `RealityPhysicsFourteenthTests` | `static void TestR14JacobiEigenDiagonalizesK()` | `YamaEngine.Tests/RealityPhysicsFourteenthTests.cs` | 79 |
-| `TestR14JacobiIsDeterministic` | `RealityPhysicsFourteenthTests` | `static void TestR14JacobiIsDeterministic()` | `YamaEngine.Tests/RealityPhysicsFourteenthTests.cs` | 242 |
 | `TestR14JsonRpcQuoteEscapesAndBadFrames` | `CodeOssBridgeTests` | `static void TestR14JsonRpcQuoteEscapesAndBadFrames()` | `YamaEngine.Tests/CodeOssBridgeTests.cs` | 97 |
 | `TestR14LeverArmGrowsKAndCoupling` | `RealityPhysicsFourteenthTests` | `static void TestR14LeverArmGrowsKAndCoupling()` | `YamaEngine.Tests/RealityPhysicsFourteenthTests.cs` | 160 |
 | `TestR14LspContentLengthFrameRoundTrip` | `CodeOssBridgeTests` | `static void TestR14LspContentLengthFrameRoundTrip()` | `YamaEngine.Tests/CodeOssBridgeTests.cs` | 82 |
@@ -2297,7 +2312,6 @@
 | `TestR17DiagonalBlocksMatchSinglePointBuildKBitwise` | `RealityPhysicsSeventeenthTests` | `static void TestR17DiagonalBlocksMatchSinglePointBuildKBitwise()` | `YamaEngine.Tests/RealityPhysicsSeventeenthTests.cs` | 138 |
 | `TestR17GlobalConservesLinearAndAngularMomentum` | `RealityPhysicsSeventeenthTests` | `static void TestR17GlobalConservesLinearAndAngularMomentum()` | `YamaEngine.Tests/RealityPhysicsSeventeenthTests.cs` | 227 |
 | `TestR17GlobalLambdaInsideFrictionCone` | `RealityPhysicsSeventeenthTests` | `static void TestR17GlobalLambdaInsideFrictionCone()` | `YamaEngine.Tests/RealityPhysicsSeventeenthTests.cs` | 246 |
-| `TestR17GlobalNormalVelocityConverges` | `RealityPhysicsSeventeenthTests` | `static void TestR17GlobalNormalVelocityConverges()` | `YamaEngine.Tests/RealityPhysicsSeventeenthTests.cs` | 266 |
 | `TestR17GlobalTraceIsDeterministic` | `RealityPhysicsSeventeenthTests` | `static void TestR17GlobalTraceIsDeterministic()` | `YamaEngine.Tests/RealityPhysicsSeventeenthTests.cs` | 284 |
 | `TestR17PipelineSwitchAndThreeWayLinkage` | `RealityPhysicsSeventeenthTests` | `static void TestR17PipelineSwitchAndThreeWayLinkage()` | `YamaEngine.Tests/RealityPhysicsSeventeenthTests.cs` | 323 |
 | `TestR17SingularContextFallsBackSafely` | `RealityPhysicsSeventeenthTests` | `static void TestR17SingularContextFallsBackSafely()` | `YamaEngine.Tests/RealityPhysicsSeventeenthTests.cs` | 304 |
@@ -2307,9 +2321,7 @@
 | `TestR18IllConditionedGaussSeidelFallsBackToDirectBitwise` | `RealityPhysicsEighteenthTests` | `static void TestR18IllConditionedGaussSeidelFallsBackToDirectBitwise()` | `YamaEngine.Tests/RealityPhysicsEighteenthTests.cs` | 213 |
 | `TestR18IllConditionedJacobiFallsBackToDirectBitwise` | `RealityPhysicsEighteenthTests` | `static void TestR18IllConditionedJacobiFallsBackToDirectBitwise()` | `YamaEngine.Tests/RealityPhysicsEighteenthTests.cs` | 201 |
 | `TestR18IllConditionedPCGSolutionDriftIsCaughtByDualGate` | `RealityPhysicsEighteenthTests` | `static void TestR18IllConditionedPCGSolutionDriftIsCaughtByDualGate()` | `YamaEngine.Tests/RealityPhysicsEighteenthTests.cs` | 225 |
-| `TestR18IterativeModesConserveMomentumAndStayInsideCone` | `RealityPhysicsEighteenthTests` | `static void TestR18IterativeModesConserveMomentumAndStayInsideCone()` | `YamaEngine.Tests/RealityPhysicsEighteenthTests.cs` | 306 |
 | `TestR18IterativeTraceIsBitwiseDeterministic` | `RealityPhysicsEighteenthTests` | `static void TestR18IterativeTraceIsBitwiseDeterministic()` | `YamaEngine.Tests/RealityPhysicsEighteenthTests.cs` | 243 |
-| `TestR18NonPositiveDefiniteBlocksAreRejectedAndNoNaNEver` | `RealityPhysicsEighteenthTests` | `static void TestR18NonPositiveDefiniteBlocksAreRejectedAndNoNaNEver()` | `YamaEngine.Tests/RealityPhysicsEighteenthTests.cs` | 272 |
 | `TestR18PipelineFourSwitchLinkageKeepsSnapshotIntact` | `RealityPhysicsEighteenthTests` | `static void TestR18PipelineFourSwitchLinkageKeepsSnapshotIntact()` | `YamaEngine.Tests/RealityPhysicsEighteenthTests.cs` | 341 |
 | `TestR18WellConditionedBlockGaussSeidelConverges` | `RealityPhysicsEighteenthTests` | `static void TestR18WellConditionedBlockGaussSeidelConverges()` | `YamaEngine.Tests/RealityPhysicsEighteenthTests.cs` | 164 |
 | `TestR18WellConditionedBlockJacobiConverges` | `RealityPhysicsEighteenthTests` | `static void TestR18WellConditionedBlockJacobiConverges()` | `YamaEngine.Tests/RealityPhysicsEighteenthTests.cs` | 149 |
@@ -2489,22 +2501,18 @@
 | `TestR5ManifoldIsDeterministic` | `RealityPhysicsFifthTests` | `static void TestR5ManifoldIsDeterministic()` | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 115 |
 | `TestR5ManifoldPointCountIsBounded` | `RealityPhysicsFifthTests` | `static void TestR5ManifoldPointCountIsBounded()` | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 85 |
 | `TestR5ManifoldPointsNearContactPlane` | `RealityPhysicsFifthTests` | `static void TestR5ManifoldPointsNearContactPlane()` | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 98 |
-| `TestR5NarrowPhaseGeneratesContacts` | `RealityPhysicsFifthTests` | `static void TestR5NarrowPhaseGeneratesContacts()` | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 128 |
 | `TestR5NarrowPhaseNoHitYieldsNoContacts` | `RealityPhysicsFifthTests` | `static void TestR5NarrowPhaseNoHitYieldsNoContacts()` | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 150 |
 | `TestR5PipelineConservesTotalMomenta` | `RealityPhysicsFifthTests` | `static void TestR5PipelineConservesTotalMomenta()` | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 199 |
 | `TestR5PipelineDeterministicAndRollbackReplay` | `RealityPhysicsFifthTests` | `static void TestR5PipelineDeterministicAndRollbackReplay()` | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 227 |
 | `TestR5PipelineFixedStepsAdvanceTick` | `RealityPhysicsFifthTests` | `static void TestR5PipelineFixedStepsAdvanceTick()` | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 185 |
-| `TestR5SapFindsOverlappingPairs` | `RealityPhysicsFifthTests` | `static void TestR5SapFindsOverlappingPairs()` | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 46 |
 | `TestR5SapNoFalsePositiveWhenSeparated` | `RealityPhysicsFifthTests` | `static void TestR5SapNoFalsePositiveWhenSeparated()` | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 59 |
 | `TestR5SapOrderIsDeterministic` | `RealityPhysicsFifthTests` | `static void TestR5SapOrderIsDeterministic()` | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 70 |
 | `TestR6ConventionalStepMissesTunneling` | `RealityPhysicsSixthTests` | `static void TestR6ConventionalStepMissesTunneling()` | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 90 |
-| `TestR6StepDispatchesToToiWhenEnabled` | `RealityPhysicsSixthTests` | `static void TestR6StepDispatchesToToiWhenEnabled()` | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 248 |
 | `TestR6SweptToiHeadOnApproach` | `RealityPhysicsSixthTests` | `static void TestR6SweptToiHeadOnApproach()` | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 30 |
 | `TestR6SweptToiIsDeterministic` | `RealityPhysicsSixthTests` | `static void TestR6SweptToiIsDeterministic()` | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 73 |
 | `TestR6SweptToiLateralMiss` | `RealityPhysicsSixthTests` | `static void TestR6SweptToiLateralMiss()` | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 52 |
 | `TestR6SweptToiRotatedBoxUsesCrossAxes` | `RealityPhysicsSixthTests` | `static void TestR6SweptToiRotatedBoxUsesCrossAxes()` | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 61 |
 | `TestR6SweptToiSeparatedReturnsMinusOne` | `RealityPhysicsSixthTests` | `static void TestR6SweptToiSeparatedReturnsMinusOne()` | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 40 |
-| `TestR6ToiRollbackReplay` | `RealityPhysicsSixthTests` | `static void TestR6ToiRollbackReplay()` | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 221 |
 | `TestR6ToiStepCapturesTunneling` | `RealityPhysicsSixthTests` | `static void TestR6ToiStepCapturesTunneling()` | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 104 |
 | `TestR6ToiStepConservesLinearMomentum` | `RealityPhysicsSixthTests` | `static void TestR6ToiStepConservesLinearMomentum()` | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 119 |
 | `TestR6ToiStepConservesTotalAngularMomentum` | `RealityPhysicsSixthTests` | `static void TestR6ToiStepConservesTotalAngularMomentum()` | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 136 |
@@ -2519,34 +2527,27 @@
 | `TestR7CompleteCombustionWithExcessOxidizer` | `RealityCombustionDistributedTests` | `static void TestR7CompleteCombustionWithExcessOxidizer()` | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 79 |
 | `TestR7DeterministicReplay` | `RealityCombustionDistributedTests` | `static void TestR7DeterministicReplay()` | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 162 |
 | `TestR7ElementInventoryConservedUnderBurn` | `RealityCombustionDistributedTests` | `static void TestR7ElementInventoryConservedUnderBurn()` | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 59 |
-| `TestR7FaceClippingIsDeterministic` | `RealityPhysicsSeventhTests` | `static void TestR7FaceClippingIsDeterministic()` | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 199 |
 | `TestR7FaceClippingPointsInsideReferenceFace` | `RealityPhysicsSeventhTests` | `static void TestR7FaceClippingPointsInsideReferenceFace()` | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 186 |
 | `TestR7FaceClippingProducesBoundedPoints` | `RealityPhysicsSeventhTests` | `static void TestR7FaceClippingProducesBoundedPoints()` | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 173 |
 | `TestR7FlameFrontPropagatesFromIgnitionSource` | `RealityCombustionDistributedTests` | `static void TestR7FlameFrontPropagatesFromIgnitionSource()` | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 139 |
 | `TestR7NoFuelNoHeatReleased` | `RealityCombustionDistributedTests` | `static void TestR7NoFuelNoHeatReleased()` | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 119 |
-| `TestR7NoIgnitionNoReactionBelowIgnitionPoint` | `RealityCombustionDistributedTests` | `static void TestR7NoIgnitionNoReactionBelowIgnitionPoint()` | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 179 |
 | `TestR7NoOxidizerNoHeatReleased` | `RealityCombustionDistributedTests` | `static void TestR7NoOxidizerNoHeatReleased()` | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 128 |
 | `TestR7OverallReactionIsBalanced` | `RealityCombustionDistributedTests` | `static void TestR7OverallReactionIsBalanced()` | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 191 |
 | `TestR7OxidizerStarvedIncompleteCombustion` | `RealityCombustionDistributedTests` | `static void TestR7OxidizerStarvedIncompleteCombustion()` | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 100 |
 | `TestR7PipelineBvhSwitchReducesCcdPairs` | `RealityPhysicsSeventhTests` | `static void TestR7PipelineBvhSwitchReducesCcdPairs()` | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 232 |
 | `TestR7PipelineFaceClippingSwitchChangesManifold` | `RealityPhysicsSeventhTests` | `static void TestR7PipelineFaceClippingSwitchChangesManifold()` | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 246 |
-| `TestR7SweptBoxEnclosesWholeTrajectory` | `RealityPhysicsSeventhTests` | `static void TestR7SweptBoxEnclosesWholeTrajectory()` | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 91 |
 | `TestR7SweptPairsCatchesTunnelingPair` | `RealityPhysicsSeventhTests` | `static void TestR7SweptPairsCatchesTunnelingPair()` | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 106 |
 | `TestR7SweptPairsIsSupersetOfAllToiHits` | `RealityPhysicsSeventhTests` | `static void TestR7SweptPairsIsSupersetOfAllToiHits()` | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 127 |
 | `TestR7SweptPairsMuchSmallerThanQuadratic` | `RealityPhysicsSeventhTests` | `static void TestR7SweptPairsMuchSmallerThanQuadratic()` | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 155 |
 | `TestR8DefaultSwitchesKeepLegacyBehavior` | `RealityPhysicsEighthTests` | `static void TestR8DefaultSwitchesKeepLegacyBehavior()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 234 |
 | `TestR8DynamicTreeFindsOverlappingPairs` | `RealityPhysicsEighthTests` | `static void TestR8DynamicTreeFindsOverlappingPairs()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 38 |
 | `TestR8DynamicTreeHeightIsLogarithmic` | `RealityPhysicsEighthTests` | `static void TestR8DynamicTreeHeightIsLogarithmic()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 63 |
-| `TestR8DynamicTreeIsDeterministic` | `RealityPhysicsEighthTests` | `static void TestR8DynamicTreeIsDeterministic()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 92 |
 | `TestR8DynamicTreeMatchesStaticBvhParity` | `RealityPhysicsEighthTests` | `static void TestR8DynamicTreeMatchesStaticBvhParity()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 77 |
 | `TestR8DynamicTreePipelineMatchesSap` | `RealityPhysicsEighthTests` | `static void TestR8DynamicTreePipelineMatchesSap()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 253 |
 | `TestR8DynamicTreeRemoveAndReinsert` | `RealityPhysicsEighthTests` | `static void TestR8DynamicTreeRemoveAndReinsert()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 127 |
 | `TestR8DynamicTreeSeparatedYieldsNoPairs` | `RealityPhysicsEighthTests` | `static void TestR8DynamicTreeSeparatedYieldsNoPairs()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 52 |
 | `TestR8DynamicTreeUpdateReusesLeafWhenFatContains` | `RealityPhysicsEighthTests` | `static void TestR8DynamicTreeUpdateReusesLeafWhenFatContains()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 105 |
-| `TestR8FaceClippingIdsAreStableAndBounded` | `RealityPhysicsEighthTests` | `static void TestR8FaceClippingIdsAreStableAndBounded()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 143 |
 | `TestR8LegacySnapshotStillRestores` | `RealityPhysicsEighthTests` | `static void TestR8LegacySnapshotStillRestores()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 215 |
-| `TestR8PointWarmCachePersistsAcrossFrames` | `RealityPhysicsEighthTests` | `static void TestR8PointWarmCachePersistsAcrossFrames()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 171 |
-| `TestR8PointWarmExportImportIsDeterministic` | `RealityPhysicsEighthTests` | `static void TestR8PointWarmExportImportIsDeterministic()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 196 |
 | `TestR8PointWarmRollbackReplay` | `RealityPhysicsEighthTests` | `static void TestR8PointWarmRollbackReplay()` | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 276 |
 | `TestRVO_ClampToMaxSpeed` | `MassCrowdDepthTests` | `static void TestRVO_ClampToMaxSpeed()` | `ci/quarantine-tests/MassCrowdDepthTests.cs` | 408 |
 | `TestRVO_HeadOnAvoidance` | `MassCrowdDepthTests` | `static void TestRVO_HeadOnAvoidance()` | `ci/quarantine-tests/MassCrowdDepthTests.cs` | 393 |

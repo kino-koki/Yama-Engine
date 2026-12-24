@@ -1,6 +1,6 @@
 # API 参考 · Scripting
 
-> 源码目录 `Scripting` 下 23 个 C# 文件、227 个类型声明、1016 个公开/受保护成员签名。
+> 源码目录 `Scripting` 下 23 个 C# 文件、224 个类型声明、1002 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -8,11 +8,11 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 23 |
-| 类型声明 | 227 |
-| 公开/受保护成员 | 1016 |
-| 带 XML/行注释的类型 | 133 |
+| 类型声明 | 224 |
+| 公开/受保护成员 | 1002 |
+| 带 XML/行注释的类型 | 130 |
 | 源码行数（含注释与空行） | 11028 |
-| 涉及命名空间 | 3 |
+| 涉及命名空间 | 2 |
 
 ---
 
@@ -20,7 +20,6 @@
 
 - `YamaEngine.Scripting` — 206 个类型
 - `YamaEngine.Scripting.Abi` — 18 个类型
-- `YamaEngine.Scripting.Generated` — 3 个类型
 
 ## 类型与成员
 
@@ -1627,13 +1626,13 @@
 | `string GenerateRoslynCSharp(NodeScriptGraph graph)` | 1199 |  |
 | `CompileResult? CompileWithScriptEngine(NodeScriptGraph graph, ScriptEngine engine)` | 1261 |  |
 
-#### `YamaEngine.Scripting.Generated.NodeScriptComponent`
+#### `YamaEngine.Scripting.NodeScriptComponent`
 
 - 类别：`public struct`
 - 声明位置：`YamaEngine/Scripting/NodeScriptSystem.cs:1268`
 - 继承/泛型尾缀：`: IComponent`
 - 公开/受保护成员：4
-- 命名空间：`YamaEngine.Scripting.Generated`
+- 命名空间：`YamaEngine.Scripting`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
@@ -1642,13 +1641,13 @@
 | `bool IsEnabled` | 1272 |  |
 | `bool HasBegun` | 1273 |  |
 
-#### `YamaEngine.Scripting.Generated.NodeScriptExecutionSystem`
+#### `YamaEngine.Scripting.NodeScriptExecutionSystem`
 
 - 类别：`public sealed class`
 - 声明位置：`YamaEngine/Scripting/NodeScriptSystem.cs:1276`
 - 继承/泛型尾缀：`: ISystem`
 - 公开/受保护成员：6
-- 命名空间：`YamaEngine.Scripting.Generated`
+- 命名空间：`YamaEngine.Scripting`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
@@ -1659,13 +1658,13 @@
 | `void NotifyDestroyed(EntityComponentSystem ecs, int entity)` | 1346 |  |
 | `static Dictionary<string, object?> CreateInstanceVariables(NodeScriptGraph graph)` | 1348 |  |
 
-#### `YamaEngine.Scripting.Generated.NodeScriptRegistry`
+#### `YamaEngine.Scripting.NodeScriptRegistry`
 
 - 类别：`public sealed class`
 - 声明位置：`YamaEngine/Scripting/NodeScriptSystem.cs:1355`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：14
-- 命名空间：`YamaEngine.Scripting.Generated`
+- 命名空间：`YamaEngine.Scripting`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
@@ -2578,15 +2577,15 @@
 
 ### 源文件 `YamaEngine/Scripting/ScriptTemplates.cs`
 
-该文件 353 行；下列 4 个类型声明。
-文件级 using（3）：`System.Collections.Generic`, `System.Numerics`, `YamaEngine.Scripting`
+该文件 353 行；下列 1 个类型声明。
+文件级 using（1）：`System.Collections.Generic`
 
 #### `YamaEngine.Scripting.ScriptTemplates`
 
 - 类别：`public static class`
 - 声明位置：`YamaEngine/Scripting/ScriptTemplates.cs:27`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：5
+- 公开/受保护成员：17
 - 命名空间：`YamaEngine.Scripting`
 - 源码注释摘要：summary> / 预置脚本模板集合。每个模板是完整的 C# 源码字符串, 可直接编译。 / /summary>
 
@@ -2595,68 +2594,18 @@
 | `static IEnumerable<string> GetTemplateNames()` | 47 | summary>获取所有可用模板的名称。</summary> |
 | `static string? GetTemplate(string name)` | 54 | summary> |
 | `static IReadOnlyDictionary<string, string> GetAllTemplates()` | 62 | summary> |
-| `const string PlayerControllerSource = @"using System` | 73 | summary> |
-| `const string RotatingObjectSource = @"using System` | 88 | summary> |
-
-#### `YamaEngine.Scripting.RotatingObject`
-
-- 类别：`public class`
-- 声明位置：`YamaEngine/Scripting/ScriptTemplates.cs:93`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：8
-- 命名空间：`YamaEngine.Scripting`
-- 源码注释摘要：summary>持续旋转的物体。可配置旋转轴和速度。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `Vector3 Axis = new Vector3(0, 1, 0)` | 98 | summary>旋转轴 (会被自动归一化)。</summary> |
-| `float Speed = 45.0f` | 101 | summary>旋转速度 (度/秒)。</summary> |
-| `bool RandomAxisOnStart = false` | 104 | summary>是否在 OnStart 时随机化旋转轴。</summary> |
-| `int EntityId` | 109 | summary>绑定的实体 ID。</summary> |
-| `void OnStart()` | 113 |  |
+| `const string PlayerControllerSource =` | 73 | summary> |
+| `const string RotatingObjectSource =` | 88 | summary> |
 | `void OnUpdate(float dt)` | 133 |  |
 | `void OnDestroy()` | 144 |  |
-| `const string TriggerZoneSource = @"using System` | 160 | summary> |
-
-#### `YamaEngine.Scripting.TriggerZone`
-
-- 类别：`public class`
-- 声明位置：`YamaEngine/Scripting/ScriptTemplates.cs:165`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：9
-- 命名空间：`YamaEngine.Scripting`
-- 源码注释摘要：summary>触发区域。当其他实体进入范围时触发事件。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `float TriggerRadius = 3.0f` | 170 | summary>触发半径。</summary> |
-| `string EnterSound = ""TriggerEnter""` | 173 | summary>进入触发时播放的音效名称。</summary> |
+| `const string TriggerZoneSource =` | 160 | summary> |
 | `string ExitSound = ""TriggerExit""` | 176 | summary>离开触发时播放的音效名称。</summary> |
 | `float CheckInterval = 0.1f` | 179 | summary>检测间隔 (秒)。避免每帧检测。</summary> |
 | `int EntityId` | 184 | summary>绑定的实体 ID。</summary> |
 | `void OnStart()` | 197 |  |
 | `void OnUpdate(float dt)` | 206 |  |
 | `void OnDestroy()` | 256 |  |
-| `const string FollowTargetSource = @"using System` | 271 | summary> |
-
-#### `YamaEngine.Scripting.FollowTarget`
-
-- 类别：`public class`
-- 声明位置：`YamaEngine/Scripting/ScriptTemplates.cs:276`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：9
-- 命名空间：`YamaEngine.Scripting`
-- 源码注释摘要：summary>跟随目标。平滑追踪指定实体的位置。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `int TargetEntityId = -1` | 281 | summary>目标实体 ID (-1 表示未设置)。</summary> |
-| `float FollowSpeed = 3.0f` | 284 | summary>跟随速度 (越大越快)。</summary> |
-| `float KeepDistance = 2.0f` | 287 | summary>与目标保持的距离。</summary> |
-| `float HeightOffset = 0.0f` | 290 | summary>跟随高度偏移。</summary> |
-| `bool LookAtTarget = true` | 293 | summary>是否面向目标。</summary> |
-| `int EntityId` | 298 | summary>自身的实体 ID。</summary> |
-| `void OnStart()` | 302 |  |
+| `const string FollowTargetSource =` | 271 | summary> |
 | `void OnUpdate(float dt)` | 307 |  |
 | `void OnDestroy()` | 346 |  |
 

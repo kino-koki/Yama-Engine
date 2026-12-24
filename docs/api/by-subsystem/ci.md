@@ -1,6 +1,6 @@
 # API 参考 · ci
 
-> 源码目录 `ci` 下 26 个 C# 文件、26 个类型声明、831 个公开/受保护成员签名。
+> 源码目录 `ci` 下 26 个 C# 文件、26 个类型声明、830 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -9,7 +9,7 @@
 | --- | --- |
 | C# 文件 | 26 |
 | 类型声明 | 26 |
-| 公开/受保护成员 | 831 |
+| 公开/受保护成员 | 830 |
 | 带 XML/行注释的类型 | 12 |
 | 源码行数（含注释与空行） | 10596 |
 | 涉及命名空间 | 1 |
@@ -845,7 +845,7 @@
 - 类别：`public static class`
 - 声明位置：`ci/quarantine-tests/RealityCombustionDistributedTests.cs:13`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：9
+- 公开/受保护成员：8
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary> / 分布式反应–扩散燃烧回归：逐格点组分场 + 共享温度场。 / 覆盖：总包反应配平、元素守恒（反应+扩散下不变）、限流反应物（当量比）、
 
@@ -858,7 +858,6 @@
 | `static void TestR7NoOxidizerNoHeatReleased()` | 128 | summary>无氧化剂 -> 不产生任何热量。</summary> |
 | `static void TestR7FlameFrontPropagatesFromIgnitionSource()` | 139 | summary> |
 | `static void TestR7DeterministicReplay()` | 162 | summary>逐位确定性：两次相同初始条件的运行产生完全相同的快照。</summary> |
-| `static void TestR7NoIgnitionNoReactionBelowIgnitionPoint()` | 179 | summary>燃点门控：未达燃点时即使有燃料+氧化剂也不反应。</summary> |
 | `static void TestR7OverallReactionIsBalanced()` | 191 | summary>构造即校验总包反应配平（CH4+2O2->CO2+2H2O 对 C/H/O 净计量和为 0）。</summary> |
 
 ### 源文件 `ci/quarantine-tests/SimulationBridgeTests.cs`

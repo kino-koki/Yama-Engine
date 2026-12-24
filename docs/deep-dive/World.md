@@ -8,20 +8,20 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 8 |
-| 类型声明 | 146 |
+| 类型声明 | 142 |
 | 公开/受保护成员 | 1098 |
 | 源码行数 | 10793 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 14 |
-| 平均成员/类型 | 7.52 |
+| 平均成员/类型 | 7.73 |
 
 ---
 
 ## 结构画像
 
-本组共 146 个类型声明，类型形态分布：`class` 90、`struct` 27、`enum` 26、`interface` 3。
-公开/受保护成员 1098 个，平均每个类型 7.52 个。
-命名空间分布：`YamaEngine.World` 146。
+本组共 142 个类型声明，类型形态分布：`class` 90、`enum` 26、`struct` 23、`interface` 3。
+公开/受保护成员 1098 个，平均每个类型 7.73 个。
+命名空间分布：`YamaEngine.World` 142。
 
 ## 文件清单（按行数降序）
 
@@ -29,7 +29,7 @@
 | --- | ---: | ---: | ---: |
 | `YamaEngine/World/ProceduralGenerationSystem.cs` | 2222 | 51 | 192 |
 | `YamaEngine/World/WorldStreamingGrid.cs` | 1826 | 13 | 185 |
-| `YamaEngine/World/LandscapeGrassSystem.cs` | 1499 | 23 | 172 |
+| `YamaEngine/World/LandscapeGrassSystem.cs` | 1499 | 19 | 172 |
 | `YamaEngine/World/StreamingSystem.cs` | 1422 | 14 | 129 |
 | `YamaEngine/World/WorldStreamingSystem.cs` | 1395 | 9 | 106 |
 | `YamaEngine/World/WeatherSystem.cs` | 1099 | 16 | 135 |
@@ -51,16 +51,16 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Collections.Generic` | 135 |
-| `System.Numerics` | 135 |
-| `YamaEngine.ECS` | 97 |
+| `System.Collections.Generic` | 131 |
+| `System.Numerics` | 131 |
 | `System.Threading` | 96 |
 | `System.Threading.Tasks` | 96 |
+| `YamaEngine.ECS` | 93 |
 | `System.Linq` | 87 |
 | `YamaEngine.Modeling` | 65 |
-| `YamaEngine.RHI` | 48 |
 | `YamaEngine.Rendering` | 47 |
-| `System.Runtime.InteropServices` | 23 |
+| `YamaEngine.RHI` | 44 |
+| `System.Runtime.InteropServices` | 19 |
 | `YamaEngine.Audio` | 16 |
 | `YamaEngine.Particles` | 16 |
 | `System.Diagnostics` | 14 |
@@ -95,11 +95,7 @@
 | `GrassChunk` | `class` | 17 | `YamaEngine/World/LandscapeGrassSystem.cs` | 389 |
 | `GrassChunkPool` | `class` | 7 | `YamaEngine/World/LandscapeGrassSystem.cs` | 442 |
 | `GrassPlacementSystem` | `class` | 9 | `YamaEngine/World/LandscapeGrassSystem.cs` | 583 |
-| `GrassRenderer` | `class` | 5 | `YamaEngine/World/LandscapeGrassSystem.cs` | 811 |
-| `GrassInstance` | `struct` | 0 | `YamaEngine/World/LandscapeGrassSystem.cs` | 914 |
-| `GrassInstance` | `struct` | 0 | `YamaEngine/World/LandscapeGrassSystem.cs` | 967 |
-| `VSIn` | `struct` | 0 | `YamaEngine/World/LandscapeGrassSystem.cs` | 977 |
-| `VSOut` | `struct` | 6 | `YamaEngine/World/LandscapeGrassSystem.cs` | 978 |
+| `GrassRenderer` | `class` | 11 | `YamaEngine/World/LandscapeGrassSystem.cs` | 811 |
 | `GrassInteractor` | `struct` | 3 | `YamaEngine/World/LandscapeGrassSystem.cs` | 1207 |
 | `GrassInteractionSystem` | `class` | 6 | `YamaEngine/World/LandscapeGrassSystem.cs` | 1222 |
 | `LandscapeGrassSystem` | `class` | 17 | `YamaEngine/World/LandscapeGrassSystem.cs` | 1379 |

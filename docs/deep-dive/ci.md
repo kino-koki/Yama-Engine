@@ -9,18 +9,18 @@
 | --- | --- |
 | C# 文件 | 26 |
 | 类型声明 | 26 |
-| 公开/受保护成员 | 831 |
+| 公开/受保护成员 | 830 |
 | 源码行数 | 10596 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 22 |
-| 平均成员/类型 | 31.96 |
+| 平均成员/类型 | 31.92 |
 
 ---
 
 ## 结构画像
 
 本组共 26 个类型声明，类型形态分布：`class` 26。
-公开/受保护成员 831 个，平均每个类型 31.96 个。
+公开/受保护成员 830 个，平均每个类型 31.92 个。
 命名空间分布：`YamaEngine.Tests` 26。
 
 ## 文件清单（按行数降序）
@@ -49,7 +49,7 @@
 | `ci/quarantine-tests/NpcRuntimeTests.cs` | 260 | 1 | 23 |
 | `ci/quarantine-tests/UnityBundleVersionDepthTests.cs` | 251 | 1 | 11 |
 | `ci/quarantine-tests/UnityAssetDatabaseDepthTests.cs` | 227 | 1 | 11 |
-| `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 209 | 1 | 9 |
+| `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 209 | 1 | 8 |
 | `ci/quarantine-tests/NpcRuntimeRegression.cs` | 183 | 1 | 14 |
 | `ci/quarantine-tests/SimulationBridgeTests.cs` | 164 | 1 | 12 |
 | `ci/quarantine-tests/UnityEditorSerializationDepthTests.cs` | 129 | 1 | 11 |
@@ -122,7 +122,7 @@
 | `NpcRuntimeDeepTests` | `class` | 27 | `ci/quarantine-tests/NpcRuntimeDeepTests.cs` | 10 |
 | `NpcRuntimeRegression` | `class` | 14 | `ci/quarantine-tests/NpcRuntimeRegression.cs` | 11 |
 | `NpcRuntimeTests` | `class` | 23 | `ci/quarantine-tests/NpcRuntimeTests.cs` | 9 |
-| `RealityCombustionDistributedTests` | `class` | 9 | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 13 |
+| `RealityCombustionDistributedTests` | `class` | 8 | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 13 |
 | `SimulationBridgeTests` | `class` | 12 | `ci/quarantine-tests/SimulationBridgeTests.cs` | 10 |
 | `SmartObjectsDepthTests` | `class` | 51 | `ci/quarantine-tests/SmartObjectsDepthTests.cs` | 15 |
 | `UnityAssetDatabaseDepthTests` | `class` | 11 | `ci/quarantine-tests/UnityAssetDatabaseDepthTests.cs` | 11 |

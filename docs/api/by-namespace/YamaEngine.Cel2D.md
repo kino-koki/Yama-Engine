@@ -7,7 +7,7 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 63 |
+| 类型声明 | 61 |
 | 公开/受保护成员 | 456 |
 | 涉及源文件 | 14 |
 
@@ -72,9 +72,7 @@
 | `CelDrawItem` | `struct` | 10 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 23 |
 | `CelInstance` | `struct` | 4 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 39 |
 | `CelFrameCB` | `struct` | 3 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 49 |
-| `CelSpriteRenderer` | `class` | 3 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 60 |
-| `CelInstance` | `struct` | 0 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 110 |
-| `VSOut` | `struct` | 2 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 124 |
+| `CelSpriteRenderer` | `class` | 5 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 60 |
 | `CelSortMode2D` | `enum` | 0 | `YamaEngine/Cel2D/CelSpriteSorter2D.cs` | 10 |
 | `CelSpriteSorter2D` | `class` | 2 | `YamaEngine/Cel2D/CelSpriteSorter2D.cs` | 27 |
 | `CelSpriteBatch2D` | `class` | 3 | `YamaEngine/Cel2D/CelSpriteSorter2D.cs` | 113 |

@@ -1,6 +1,6 @@
 # API 参考 · YamaEditor
 
-> 源码目录 `YamaEditor` 下 20 个 C# 文件、52 个类型声明、328 个公开/受保护成员签名。
+> 源码目录 `YamaEditor` 下 20 个 C# 文件、49 个类型声明、328 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 20 |
-| 类型声明 | 52 |
+| 类型声明 | 49 |
 | 公开/受保护成员 | 328 |
 | 带 XML/行注释的类型 | 20 |
 | 源码行数（含注释与空行） | 6056 |
@@ -19,7 +19,7 @@
 ## 本组命名空间
 
 - `YamaEditor.Pages` — 23 个类型
-- `YamaEditor.Controls` — 14 个类型
+- `YamaEditor.Controls` — 11 个类型
 - `YamaEditor` — 10 个类型
 - `YamaEditor.Dialogs` — 5 个类型
 
@@ -53,7 +53,7 @@
 
 ### 源文件 `YamaEditor/Controls/EditorShaderCompiler.cs`
 
-该文件 88 行；下列 4 个类型声明。
+该文件 88 行；下列 1 个类型声明。
 文件级 using（5）：`System`, `System.Diagnostics`, `System.IO`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEditor.Controls.EditorShaderCompiler`
@@ -61,44 +61,14 @@
 - 类别：`internal static class`
 - 声明位置：`YamaEditor/Controls/EditorShaderCompiler.cs:18`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
+- 公开/受保护成员：5
 - 命名空间：`YamaEditor.Controls`
 - 源码注释摘要：summary> / 编辑器共享着色器编译器 —— DXC (HLSL→SPIR-V)。 / 所有编辑器渲染器共享同一个编译器实例与磁盘缓存。
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string PassthroughVS = @"` | 24 |  |
-
-#### `YamaEditor.Controls.VSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEditor/Controls/EditorShaderCompiler.cs:25`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEditor.Controls`
-
-#### `YamaEditor.Controls.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEditor/Controls/EditorShaderCompiler.cs:31`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEditor.Controls`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string PassthroughFS = @"` | 47 |  |
-
-#### `YamaEditor.Controls.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEditor/Controls/EditorShaderCompiler.cs:48`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：3
-- 命名空间：`YamaEditor.Controls`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
+| `const string PassthroughVS =` | 24 |  |
+| `const string PassthroughFS =` | 47 |  |
 | `static RHIShaderBytecode Compile(string hlsl, string entryPoint, RHIShaderStage stage, string name)` | 61 | summary>编译任意 HLSL 片段（SM 6.0 → SPIR-V）。</summary> |
 | `static RHIShaderBytecode PassthroughVertex()` | 81 | summary>直通 VS（NDC pos + color）。</summary> |
 | `static RHIShaderBytecode PassthroughPixel()` | 85 | summary>直通 FS（color → SV_Target0）。</summary> |

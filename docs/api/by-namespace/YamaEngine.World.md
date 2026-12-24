@@ -7,7 +7,7 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 147 |
+| 类型声明 | 143 |
 | 公开/受保护成员 | 1105 |
 | 涉及源文件 | 9 |
 
@@ -31,11 +31,7 @@
 | `GrassChunk` | `class` | 17 | `YamaEngine/World/LandscapeGrassSystem.cs` | 389 |
 | `GrassChunkPool` | `class` | 7 | `YamaEngine/World/LandscapeGrassSystem.cs` | 442 |
 | `GrassPlacementSystem` | `class` | 9 | `YamaEngine/World/LandscapeGrassSystem.cs` | 583 |
-| `GrassRenderer` | `class` | 5 | `YamaEngine/World/LandscapeGrassSystem.cs` | 811 |
-| `GrassInstance` | `struct` | 0 | `YamaEngine/World/LandscapeGrassSystem.cs` | 914 |
-| `GrassInstance` | `struct` | 0 | `YamaEngine/World/LandscapeGrassSystem.cs` | 967 |
-| `VSIn` | `struct` | 0 | `YamaEngine/World/LandscapeGrassSystem.cs` | 977 |
-| `VSOut` | `struct` | 6 | `YamaEngine/World/LandscapeGrassSystem.cs` | 978 |
+| `GrassRenderer` | `class` | 11 | `YamaEngine/World/LandscapeGrassSystem.cs` | 811 |
 | `GrassInteractor` | `struct` | 3 | `YamaEngine/World/LandscapeGrassSystem.cs` | 1207 |
 | `GrassInteractionSystem` | `class` | 6 | `YamaEngine/World/LandscapeGrassSystem.cs` | 1222 |
 | `LandscapeGrassSystem` | `class` | 17 | `YamaEngine/World/LandscapeGrassSystem.cs` | 1379 |

@@ -1,6 +1,6 @@
 # API 参考 · Cel2D
 
-> 源码目录 `Cel2D` 下 14 个 C# 文件、63 个类型声明、456 个公开/受保护成员签名。
+> 源码目录 `Cel2D` 下 14 个 C# 文件、61 个类型声明、456 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 14 |
-| 类型声明 | 63 |
+| 类型声明 | 61 |
 | 公开/受保护成员 | 456 |
 | 带 XML/行注释的类型 | 57 |
 | 源码行数（含注释与空行） | 3876 |
@@ -18,7 +18,7 @@
 
 ## 本组命名空间
 
-- `YamaEngine.Cel2D` — 63 个类型
+- `YamaEngine.Cel2D` — 61 个类型
 
 ## 类型与成员
 
@@ -1148,7 +1148,7 @@
 
 ### 源文件 `YamaEngine/Cel2D/CelSpriteRenderer.cs`
 
-该文件 299 行；下列 6 个类型声明。
+该文件 299 行；下列 4 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `YamaEngine.RHI`
 
 #### `YamaEngine.Cel2D.CelDrawItem`
@@ -1206,7 +1206,7 @@
 - 类别：`public sealed class`
 - 声明位置：`YamaEngine/Cel2D/CelSpriteRenderer.cs:60`
 - 继承/泛型尾缀：`: IDisposable`
-- 公开/受保护成员：3
+- 公开/受保护成员：5
 - 命名空间：`YamaEngine.Cel2D`
 - 源码注释摘要：summary> / 赛璐璐 2D 精灵渲染器。 / 按纹理分批：一次 Draw 绑定一个纹理 SRV，绘制该纹理下所有实例。
 
@@ -1215,25 +1215,6 @@
 | `bool IsInitialized` | 77 |  |
 | `CelSpriteRenderer(RHIDevice device, RHIFormat rtvFormat = RHIFormat.R16G16B16A16_Float)` | 79 |  |
 | `void Initialize()` | 86 | summary>创建管线、根签名与缓冲。</summary> |
-
-#### `YamaEngine.Cel2D.CelInstance`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Cel2D/CelSpriteRenderer.cs:110`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Cel2D`
-
-#### `YamaEngine.Cel2D.VSOut`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Cel2D/CelSpriteRenderer.cs:124`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：2
-- 命名空间：`YamaEngine.Cel2D`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
 | `void Draw(RHICommandList cmd, RHIDescriptorHandle rtv, RHITexture target,` | 217 | summary> |
 | `void Dispose()` | 290 |  |
 

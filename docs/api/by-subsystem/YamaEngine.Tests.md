@@ -1,24 +1,24 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 196 个 C# 文件、221 个类型声明、2610 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 197 个 C# 文件、222 个类型声明、2612 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 196 |
-| 类型声明 | 221 |
-| 公开/受保护成员 | 2610 |
+| C# 文件 | 197 |
+| 类型声明 | 222 |
+| 公开/受保护成员 | 2612 |
 | 带 XML/行注释的类型 | 79 |
-| 源码行数（含注释与空行） | 49628 |
+| 源码行数（含注释与空行） | 50141 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Tests` — 221 个类型
+- `YamaEngine.Tests` — 222 个类型
 
 ## 类型与成员
 
@@ -359,6 +359,43 @@
 | `static void TestAnimSyncGroupKeepsDifferentLengthClipsInPhase()` | 332 | summary> |
 | `static void TestAdditiveBlendLayerAddsRotationDelta()` | 369 | summary> |
 | `static void TestAimOffsetAdditiveWeightInterpolation()` | 414 | summary> |
+
+### 源文件 `YamaEngine.Tests/ApiSurfaceContractTests.cs`
+
+该文件 513 行；下列 1 个类型声明。
+文件级 using（2）：`System.Reflection`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.ApiSurfaceContractTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/ApiSurfaceContractTests.cs:13`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：21
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestApiSurface_AI_0()` | 21 |  |
+| `static void TestApiSurface_Animation_0()` | 37 |  |
+| `static void TestApiSurface_Animation_1()` | 77 |  |
+| `static void TestApiSurface_Audio_0()` | 92 |  |
+| `static void TestApiSurface_Core_0()` | 110 |  |
+| `static void TestApiSurface_Diagnostics_0()` | 138 |  |
+| `static void TestApiSurface_Gameplay_0()` | 146 |  |
+| `static void TestApiSurface_NPC_0()` | 161 |  |
+| `static void TestApiSurface_NPC_1()` | 201 |  |
+| `static void TestApiSurface_NPC_2()` | 241 |  |
+| `static void TestApiSurface_NPC_3()` | 281 |  |
+| `static void TestApiSurface_Network_0()` | 297 |  |
+| `static void TestApiSurface_Physics_0()` | 313 |  |
+| `static void TestApiSurface_Physics_1()` | 353 |  |
+| `static void TestApiSurface_Rendering_0()` | 365 |  |
+| `static void TestApiSurface_Rendering_1()` | 405 |  |
+| `static void TestApiSurface_Rendering_2()` | 445 |  |
+| `static void TestApiSurface_Scripting_0()` | 471 |  |
+| `static void TestApiSurface_UI_0()` | 479 |  |
+| `static void TestApiSurface_VisualScript_0()` | 492 |  |
+| `static void TestApiSurface_World_0()` | 501 |  |
 
 ### 源文件 `YamaEngine.Tests/Area2DTests.cs`
 
@@ -3743,7 +3780,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/RealityPhysicsAdvancedTests.cs:10`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：14
+- 公开/受保护成员：13
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary> / 第二批真实物理能力的回归测试：刚体角动量、摩擦锥、CCD、状态方程、 / 热浮力/对流/涡量、CSR 邻域加速一致性。全部进入 CI 的 Test step 真实执行。
 
@@ -3760,7 +3797,6 @@
 | `static void TestAdvTaitEquationOfState()` | 112 |  |
 | `static void TestAdvBoussinesqBuoyancy()` | 124 |  |
 | `static void TestAdvAdvectionIdentityAtZeroVelocity()` | 135 |  |
-| `static void TestAdvVorticityConfinementZeroOnUniformField()` | 143 |  |
 | `static void TestAdvCsrDensityMatchesFullPairwise()` | 155 |  |
 | `static void TestAdvWorldBuoyancyStepIsFinite()` | 181 |  |
 
@@ -3774,7 +3810,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/RealityPhysicsEighteenthTests.cs:13`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：12
+- 公开/受保护成员：10
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary> / 第十八轮数值回归（12 项）：块线性求解器谱系（Direct / 块 Jacobi / 块 Gauss-Seidel / 块预条件 CG）+ 诚实收敛诊断 + 双判据安全退回。
 
@@ -3789,8 +3825,6 @@
 | `static void TestR18IllConditionedGaussSeidelFallsBackToDirectBitwise()` | 213 |  |
 | `static void TestR18IllConditionedPCGSolutionDriftIsCaughtByDualGate()` | 225 |  |
 | `static void TestR18IterativeTraceIsBitwiseDeterministic()` | 243 |  |
-| `static void TestR18NonPositiveDefiniteBlocksAreRejectedAndNoNaNEver()` | 272 |  |
-| `static void TestR18IterativeModesConserveMomentumAndStayInsideCone()` | 306 |  |
 | `static void TestR18PipelineFourSwitchLinkageKeepsSnapshotIntact()` | 341 |  |
 
 ### 源文件 `YamaEngine.Tests/RealityPhysicsEighthTests.cs`
@@ -3803,7 +3837,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/RealityPhysicsEighthTests.cs:11`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：14
+- 公开/受保护成员：10
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary> / 第八轮回归（14 项）：增量动态 AABB 树、与静态 BVH 的 parity、 / 逐点持久 warm start、快照向前兼容与回滚重放。
 
@@ -3813,12 +3847,8 @@
 | `static void TestR8DynamicTreeSeparatedYieldsNoPairs()` | 52 |  |
 | `static void TestR8DynamicTreeHeightIsLogarithmic()` | 63 |  |
 | `static void TestR8DynamicTreeMatchesStaticBvhParity()` | 77 |  |
-| `static void TestR8DynamicTreeIsDeterministic()` | 92 |  |
 | `static void TestR8DynamicTreeUpdateReusesLeafWhenFatContains()` | 105 |  |
 | `static void TestR8DynamicTreeRemoveAndReinsert()` | 127 |  |
-| `static void TestR8FaceClippingIdsAreStableAndBounded()` | 143 |  |
-| `static void TestR8PointWarmCachePersistsAcrossFrames()` | 171 |  |
-| `static void TestR8PointWarmExportImportIsDeterministic()` | 196 |  |
 | `static void TestR8LegacySnapshotStillRestores()` | 215 |  |
 | `static void TestR8DefaultSwitchesKeepLegacyBehavior()` | 234 |  |
 | `static void TestR8DynamicTreePipelineMatchesSap()` | 253 |  |
@@ -3834,7 +3864,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/RealityPhysicsEleventhTests.cs:10`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：15
+- 公开/受保护成员：13
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary> / 第十一轮回归（14 项）：完整旋转 CA、多面各自入射面、wrench 独立性缩减。 / 全部进入现有 build.yml 的 Test step 真实执行。
 
@@ -3852,9 +3882,7 @@
 | `static void TestR11PerFaceIncidentPointsStayInsideOwnFace()` | 200 |  |
 | `static void TestR11IncidentFaceForPicksOppositeNormal()` | 220 |  |
 | `static void TestR11MultiFaceStillDeterministicAfterPerFaceChange()` | 234 |  |
-| `static void TestR11ReduceByWrenchKeepsDeepestAndIsBounded()` | 256 |  |
 | `static void TestR11WrenchReductionDiffersFromGeometricOnCollinearSet()` | 279 |  |
-| `static void TestR11PipelineFullCaSwitchDefaultOffAndNoRegression()` | 314 |  |
 
 ### 源文件 `YamaEngine.Tests/RealityPhysicsFifteenthTests.cs`
 
@@ -3897,7 +3925,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/RealityPhysicsFifthTests.cs:10`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：14
+- 公开/受保护成员：12
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary> / 第五轮回归（14 项）：宽相 SAP、接触流形、窄相链、统一管线、 / 守恒与回滚重放。全部进入现有 build.yml 的 Test step 真实执行。
 
@@ -3905,13 +3933,11 @@
 | --- | ---: | --- |
 | `static void TestR5AabbFromAxisAlignedObb()` | 26 |  |
 | `static void TestR5AabbEnclosesRotatedObbVertices()` | 35 |  |
-| `static void TestR5SapFindsOverlappingPairs()` | 46 |  |
 | `static void TestR5SapNoFalsePositiveWhenSeparated()` | 59 |  |
 | `static void TestR5SapOrderIsDeterministic()` | 70 |  |
 | `static void TestR5ManifoldPointCountIsBounded()` | 85 |  |
 | `static void TestR5ManifoldPointsNearContactPlane()` | 98 |  |
 | `static void TestR5ManifoldIsDeterministic()` | 115 |  |
-| `static void TestR5NarrowPhaseGeneratesContacts()` | 128 |  |
 | `static void TestR5NarrowPhaseNoHitYieldsNoContacts()` | 150 |  |
 | `static void TestR5CcdSweepReportsApproach()` | 166 |  |
 | `static void TestR5PipelineFixedStepsAdvanceTick()` | 185 |  |
@@ -3928,7 +3954,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/RealityPhysicsFourteenthTests.cs:10`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：14
+- 公开/受保护成员：13
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary> / 第十四轮物理回归（14 项）：完整 3×3 接触有效质量矩阵的非对角耦合。 / 进入现有 build.yml 的 Test step 真实执行。
 
@@ -3946,7 +3972,6 @@
 | `static void TestR14ReduceByCoupledMassIsBoundedAndDeterministic()` | 175 |  |
 | `static void TestR14CouplingChangesSelectionVsScalarReduction()` | 204 |  |
 | `static void TestR14SingularContextDoesNotCrash()` | 226 |  |
-| `static void TestR14JacobiIsDeterministic()` | 242 |  |
 | `static void TestR14NoRegressionOnDefaultPipelinePath()` | 254 |  |
 
 ### 源文件 `YamaEngine.Tests/RealityPhysicsFourthTests.cs`
@@ -3990,7 +4015,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/RealityPhysicsSeventeenthTests.cs:12`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：12
+- 公开/受保护成员：11
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary> / 第十七轮物理回归（12 项）：跨接触点 3m×3m 全局块耦合求解接进 / YrContactSolver / YrPhysicsPipeline，默认关闭零回归、对角块 parity、
 
@@ -4004,7 +4029,6 @@
 | `static void TestR17TwoPointGlobalVsSequentialProducesMeasurableDifference()` | 203 |  |
 | `static void TestR17GlobalConservesLinearAndAngularMomentum()` | 227 |  |
 | `static void TestR17GlobalLambdaInsideFrictionCone()` | 246 |  |
-| `static void TestR17GlobalNormalVelocityConverges()` | 266 |  |
 | `static void TestR17GlobalTraceIsDeterministic()` | 284 |  |
 | `static void TestR17SingularContextFallsBackSafely()` | 304 |  |
 | `static void TestR17PipelineSwitchAndThreeWayLinkage()` | 323 |  |
@@ -4019,7 +4043,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/RealityPhysicsSeventhTests.cs:11`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：14
+- 公开/受保护成员：12
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary> / 第七轮回归（14 项）：扫掠 AABB BVH 规模化、不漏报 parity、 / Sutherland-Hodgman 面裁剪流形、角速度保守 CCD、管线开关。
 
@@ -4029,13 +4053,11 @@
 | `static void TestR7BvhSeparatedYieldsNoPairs()` | 44 |  |
 | `static void TestR7BvhHeightIsLogarithmic()` | 56 |  |
 | `static void TestR7BvhIsDeterministic()` | 72 |  |
-| `static void TestR7SweptBoxEnclosesWholeTrajectory()` | 91 |  |
 | `static void TestR7SweptPairsCatchesTunnelingPair()` | 106 | summary>关键：当前分离、整帧会撞的高速对必须出现在 BVH 候选里。</summary> |
 | `static void TestR7SweptPairsIsSupersetOfAllToiHits()` | 127 | summary>parity：所有真正有 TOI 的对，必须都在扫掠 BVH 候选超集里。</summary> |
 | `static void TestR7SweptPairsMuchSmallerThanQuadratic()` | 155 |  |
 | `static void TestR7FaceClippingProducesBoundedPoints()` | 173 |  |
 | `static void TestR7FaceClippingPointsInsideReferenceFace()` | 186 |  |
-| `static void TestR7FaceClippingIsDeterministic()` | 199 |  |
 | `static void TestR7AngularInflationNeverReportsLater()` | 215 |  |
 | `static void TestR7PipelineBvhSwitchReducesCcdPairs()` | 232 |  |
 | `static void TestR7PipelineFaceClippingSwitchChangesManifold()` | 246 |  |
@@ -4079,7 +4101,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/RealityPhysicsSixthTests.cs:11`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：14
+- 公开/受保护成员：12
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary> / 第六轮回归（14 项）：15 轴扫掠 TOI、连续碰撞子步回退、 / 纯速度级求解下的严格动量/角动量守恒、确定性与回滚重放。
 
@@ -4097,8 +4119,6 @@
 | `static void TestR6ToiSubstepCountIsBounded()` | 163 |  |
 | `static void TestR6ToiStepJointsStillSolved()` | 179 |  |
 | `static void TestR6ToiStepDeterministicSnapshot()` | 199 |  |
-| `static void TestR6ToiRollbackReplay()` | 221 |  |
-| `static void TestR6StepDispatchesToToiWhenEnabled()` | 248 |  |
 
 ### 源文件 `YamaEngine.Tests/RealityPhysicsTenthTests.cs`
 
@@ -4229,7 +4249,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/RealityPhysicsTwelfthTests.cs:10`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：14
+- 公开/受保护成员：12
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary> / 第十二轮回归（14 项）：角动量版 CA、参考面候选修正、18D 接触 Jacobian 缩减。 / 全部进入现有 build.yml 的 Test step 真实执行。
 
@@ -4246,9 +4266,7 @@
 | `static void TestR12FaceCandidatesStillInsideOwnReferenceFace()` | 195 |  |
 | `static void TestR12ContactJacobianRowHasTangentLeverArms()` | 220 |  |
 | `static void TestR12ContactJacobianReductionDiffersFromWrench()` | 241 |  |
-| `static void TestR12ContactJacobianWeightsChangeSelection()` | 276 |  |
 | `static void TestR12MultiFaceBuildIsDeterministicAfterCandidateFix()` | 300 |  |
-| `static void TestR12PipelineAmCaSwitchDefaultOffAndNoRegression()` | 321 |  |
 
 ### 源文件 `YamaEngine.Tests/RemoteInspectorTests.cs`
 

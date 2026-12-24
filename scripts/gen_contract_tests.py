@@ -10,9 +10,35 @@ YamaEngine.Tests/ApiSurfaceContractTests.cs：用反射断言这些类型与方�
 """
 import subprocess, pathlib, re, collections
 
+def strip_verbatim_strings(lines):
+    """把 C# 逐字字符串 (@"...") 的内容行置空，保留行数与行号。
+
+    ScriptTemplates.cs 等文件把完整 C# 脚本文本放在 verbatim 字符串里，
+    若不剔除，静态抽取会把字符串内的 `public class X` 当成真实类型声明。
+    """
+    out = []
+    in_str = False
+    for line in lines:
+        if not in_str:
+            i = line.find('@"')
+            if i >= 0:
+                if '"' not in line[i+2:]:
+                    in_str = True
+                    out.append(line[:i])
+                else:
+                    out.append(line)
+            else:
+                out.append(line)
+        else:
+            if '"' in line:
+                in_str = False
+            out.append('')
+    return out
+
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'YamaEngine.Tests' / 'ApiSurfaceContractTests.cs'
-RE_NS = re.compile(r'\bnamespace\s+([\w.]+)')
+RE_NS = re.compile(r'(?:^|;\s*)namespace\s+([\w.]+)')
 RE_TYPE = re.compile(r'^public\s+((?:static|sealed|abstract|partial|readonly|ref|unsafe)\s+)*(class|struct|interface|enum|record)\s+(\w+)([^{;]*)')
 RE_METHOD = re.compile(r'^\s+public\s+(?!class\b|struct\b|interface\b|enum\b|record\b)(?:static\s+|virtual\s+|override\s+|async\s+|sealed\s+|readonly\s+|unsafe\s+)*([\w<>\[\],?\.]+)\s+(\w+)\s*\(')
 RE_PROP = re.compile(r'^\s+public\s+(?!class\b|struct\b|interface\b|enum\b|record\b)[\w<>\[\],?\.]+\s+(\w+)\s*(?:\{|=>|$)')
@@ -27,7 +53,7 @@ files = [f for f in subprocess.check_output(['git','ls-files','*.cs'], cwd=ROOT,
 groups = collections.defaultdict(list)
 for rel in files:
     s = (ROOT/rel).read_text(encoding='utf-8-sig', errors='replace')
-    lines = s.splitlines()
+    lines = strip_verbatim_strings(s.splitlines())
     ns = ''
     cur = None
     for i, line in enumerate(lines, 1):

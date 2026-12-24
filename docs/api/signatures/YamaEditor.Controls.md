@@ -9,7 +9,7 @@
 | --- | --- |
 | 签名条数 | 121 |
 | 不同成员名 | 99 |
-| 涉及类型 | 11 |
+| 涉及类型 | 10 |
 
 ---
 
@@ -30,7 +30,7 @@
 | `ColorB` | `MeshRenderer` | `float ColorR, ColorG, ColorB` | `YamaEditor/Controls/MeshRenderer.cs` | 38 |
 | `ColorB` | `TriangleRenderer` | `float ColorR, ColorG, ColorB` | `YamaEditor/Controls/TriangleRenderer.cs` | 29 |
 | `ColorB` | `WireframePrimitiveRenderer` | `float ColorR, ColorG, ColorB` | `YamaEditor/Controls/ViewportSceneRenderer.cs` | 213 |
-| `Compile` | `VSOutput` | `static RHIShaderBytecode Compile(string hlsl, string entryPoint, RHIShaderStage stage, string name)` | `YamaEditor/Controls/EditorShaderCompiler.cs` | 61 |
+| `Compile` | `EditorShaderCompiler` | `static RHIShaderBytecode Compile(string hlsl, string entryPoint, RHIShaderStage stage, string name)` | `YamaEditor/Controls/EditorShaderCompiler.cs` | 61 |
 | `Dispose` | `GridRenderer` | `void Dispose()` | `YamaEditor/Controls/GridRenderer.cs` | 336 |
 | `Dispose` | `MeshRenderer` | `void Dispose()` | `YamaEditor/Controls/MeshRenderer.cs` | 624 |
 | `Dispose` | `TriangleRenderer` | `void Dispose()` | `YamaEditor/Controls/TriangleRenderer.cs` | 244 |
@@ -71,10 +71,10 @@
 | `OrbitDistance` | `ViewportCamera3D` | `float OrbitDistance` | `YamaEditor/Controls/ViewportCamera3D.cs` | 119 |
 | `OrthoSize` | `ViewportCamera3D` | `float OrthoSize` | `YamaEditor/Controls/ViewportCamera3D.cs` | 105 |
 | `Pan` | `ViewportCamera3D` | `void Pan(float deltaX, float deltaY)` | `YamaEditor/Controls/ViewportCamera3D.cs` | 221 |
-| `PassthroughFS` | `VSOutput` | `const string PassthroughFS = @"` | `YamaEditor/Controls/EditorShaderCompiler.cs` | 47 |
-| `PassthroughPixel` | `VSOutput` | `static RHIShaderBytecode PassthroughPixel()` | `YamaEditor/Controls/EditorShaderCompiler.cs` | 85 |
-| `PassthroughVS` | `EditorShaderCompiler` | `const string PassthroughVS = @"` | `YamaEditor/Controls/EditorShaderCompiler.cs` | 24 |
-| `PassthroughVertex` | `VSOutput` | `static RHIShaderBytecode PassthroughVertex()` | `YamaEditor/Controls/EditorShaderCompiler.cs` | 81 |
+| `PassthroughFS` | `EditorShaderCompiler` | `const string PassthroughFS =` | `YamaEditor/Controls/EditorShaderCompiler.cs` | 47 |
+| `PassthroughPixel` | `EditorShaderCompiler` | `static RHIShaderBytecode PassthroughPixel()` | `YamaEditor/Controls/EditorShaderCompiler.cs` | 85 |
+| `PassthroughVS` | `EditorShaderCompiler` | `const string PassthroughVS =` | `YamaEditor/Controls/EditorShaderCompiler.cs` | 24 |
+| `PassthroughVertex` | `EditorShaderCompiler` | `static RHIShaderBytecode PassthroughVertex()` | `YamaEditor/Controls/EditorShaderCompiler.cs` | 81 |
 | `Pitch` | `ViewportCamera3D` | `float Pitch` | `YamaEditor/Controls/ViewportCamera3D.cs` | 70 |
 | `PosY` | `TriangleRenderer` | `float PosX, PosY` | `YamaEditor/Controls/TriangleRenderer.cs` | 28 |
 | `Position` | `MeshRenderer` | `Vector3 Position` | `YamaEditor/Controls/MeshRenderer.cs` | 45 |

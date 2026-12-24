@@ -8,20 +8,20 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 23 |
-| 类型声明 | 227 |
-| 公开/受保护成员 | 1016 |
+| 类型声明 | 224 |
+| 公开/受保护成员 | 1002 |
 | 源码行数 | 11028 |
-| 命名空间 | 3 |
+| 命名空间 | 2 |
 | 外部 using 命名空间 | 28 |
-| 平均成员/类型 | 4.48 |
+| 平均成员/类型 | 4.47 |
 
 ---
 
 ## 结构画像
 
-本组共 227 个类型声明，类型形态分布：`class` 204、`enum` 11、`struct` 10、`interface` 2。
-公开/受保护成员 1016 个，平均每个类型 4.48 个。
-命名空间分布：`YamaEngine.Scripting` 206、`YamaEngine.Scripting.Abi` 18、`YamaEngine.Scripting.Generated` 3。
+本组共 224 个类型声明，类型形态分布：`class` 201、`enum` 11、`struct` 10、`interface` 2。
+公开/受保护成员 1002 个，平均每个类型 4.47 个。
+命名空间分布：`YamaEngine.Scripting` 206、`YamaEngine.Scripting.Abi` 18。
 
 ## 文件清单（按行数降序）
 
@@ -35,7 +35,7 @@
 | `YamaEngine/Scripting/ScriptRegistry.cs` | 862 | 3 | 44 |
 | `YamaEngine/Scripting/ScriptComponent.cs` | 671 | 10 | 57 |
 | `YamaEngine/Scripting/ScriptAssemblyLoader.cs` | 435 | 3 | 23 |
-| `YamaEngine/Scripting/ScriptTemplates.cs` | 353 | 4 | 31 |
+| `YamaEngine/Scripting/ScriptTemplates.cs` | 353 | 1 | 17 |
 | `YamaEngine/Scripting/Abi/YamaScriptDeclaration.cs` | 301 | 1 | 13 |
 | `YamaEngine/Scripting/Abi/YamaScriptBindingLoader.cs` | 181 | 2 | 10 |
 | `YamaEngine/Scripting/Abi/YamaScriptHost.cs` | 173 | 1 | 23 |
@@ -68,11 +68,11 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Collections.Generic` | 222 |
-| `System.Numerics` | 202 |
+| `System.Collections.Generic` | 219 |
 | `System.Linq` | 199 |
 | `System.Reflection` | 190 |
 | `YamaEngine.ECS` | 188 |
+| `System.Numerics` | 186 |
 | `System.Text` | 168 |
 | `System.Globalization` | 162 |
 | `System.Diagnostics` | 129 |
@@ -280,10 +280,7 @@
 | `Physics` | `class` | 4 | `YamaEngine/Scripting/ScriptRuntime.cs` | 1222 |
 | `Audio` | `class` | 2 | `YamaEngine/Scripting/ScriptRuntime.cs` | 1302 |
 | `Debug` | `class` | 4 | `YamaEngine/Scripting/ScriptRuntime.cs` | 1358 |
-| `ScriptTemplates` | `class` | 5 | `YamaEngine/Scripting/ScriptTemplates.cs` | 27 |
-| `RotatingObject` | `class` | 8 | `YamaEngine/Scripting/ScriptTemplates.cs` | 93 |
-| `TriggerZone` | `class` | 9 | `YamaEngine/Scripting/ScriptTemplates.cs` | 165 |
-| `FollowTarget` | `class` | 9 | `YamaEngine/Scripting/ScriptTemplates.cs` | 276 |
+| `ScriptTemplates` | `class` | 17 | `YamaEngine/Scripting/ScriptTemplates.cs` | 27 |
 | `NodeScriptDataType` | `enum` | 0 | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 34 |
 | `PinDirection` | `enum` | 0 | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 57 |
 | `NodeType` | `enum` | 0 | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 66 |

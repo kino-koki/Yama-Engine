@@ -1,6 +1,6 @@
 # API 参考 · Assets
 
-> 源码目录 `Assets` 下 34 个 C# 文件、300 个类型声明、1714 个公开/受保护成员签名。
+> 源码目录 `Assets` 下 34 个 C# 文件、295 个类型声明、1714 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 34 |
-| 类型声明 | 300 |
+| 类型声明 | 295 |
 | 公开/受保护成员 | 1714 |
 | 带 XML/行注释的类型 | 224 |
 | 源码行数（含注释与空行） | 30588 |
@@ -18,7 +18,7 @@
 
 ## 本组命名空间
 
-- `YamaEngine.Assets` — 174 个类型
+- `YamaEngine.Assets` — 169 个类型
 - `YamaEngine.Assets.Importers` — 126 个类型
 
 ## 类型与成员
@@ -1089,7 +1089,7 @@
 
 ### 源文件 `YamaEngine/Assets/EngineContent.cs`
 
-该文件 871 行；下列 12 个类型声明。
+该文件 871 行；下列 7 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `YamaEngine.RHI`
 
 #### `YamaEngine.Assets.EngineBuiltinShaders`
@@ -1097,66 +1097,17 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine/Assets/EngineContent.cs:26`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
+- 公开/受保护成员：5
 - 命名空间：`YamaEngine.Assets`
 - 源码注释摘要：summary> / 引擎内置着色器集合。 / 所有 HLSL 代码以字符串形式内嵌，无需外部文件即可运行。
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string DefaultVertexShader = @"` | 32 | summary> |
-
-#### `YamaEngine.Assets.VSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Assets/EngineContent.cs:41`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Assets`
-
-#### `YamaEngine.Assets.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Assets/EngineContent.cs:49`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Assets`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string DefaultPixelShader = @"` | 80 | summary> |
-
-#### `YamaEngine.Assets.PSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Assets/EngineContent.cs:95`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Assets`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string WireframeVertexShader = @"` | 122 | summary> |
-
-#### `YamaEngine.Assets.VSInput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Assets/EngineContent.cs:130`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Assets`
-
-#### `YamaEngine.Assets.VSOutput`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Assets/EngineContent.cs:135`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：2
-- 命名空间：`YamaEngine.Assets`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string WireframePixelShader = @"` | 153 | summary> |
-| `const string SolidColorPixelShader = @"` | 163 | summary> |
+| `const string DefaultVertexShader =` | 32 | summary> |
+| `const string DefaultPixelShader =` | 80 | summary> |
+| `const string WireframeVertexShader =` | 122 | summary> |
+| `const string WireframePixelShader =` | 153 | summary> |
+| `const string SolidColorPixelShader =` | 163 | summary> |
 
 #### `YamaEngine.Assets.EngineBuiltinTextures`
 

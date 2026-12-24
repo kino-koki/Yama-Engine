@@ -1,6 +1,6 @@
 # API 参考 · MicroCluster
 
-> 源码目录 `MicroCluster` 下 5 个 C# 文件、29 个类型声明、191 个公开/受保护成员签名。
+> 源码目录 `MicroCluster` 下 5 个 C# 文件、23 个类型声明、191 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 5 |
-| 类型声明 | 29 |
+| 类型声明 | 23 |
 | 公开/受保护成员 | 191 |
 | 带 XML/行注释的类型 | 11 |
 | 源码行数（含注释与空行） | 3816 |
@@ -18,7 +18,7 @@
 
 ## 本组命名空间
 
-- `YamaEngine.MicroCluster` — 29 个类型
+- `YamaEngine.MicroCluster` — 23 个类型
 
 ## 类型与成员
 
@@ -67,7 +67,7 @@
 
 ### 源文件 `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs`
 
-该文件 1611 行；下列 15 个类型声明。
+该文件 1611 行；下列 9 个类型声明。
 文件级 using（3）：`System`, `System.Runtime.InteropServices`, `YamaEngine.Rendering`
 
 #### `YamaEngine.MicroCluster.MicroClusterClusterData`
@@ -110,66 +110,15 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine/MicroCluster/MicroClusterComputeShaders.cs:136`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
+- 公开/受保护成员：3
 - 命名空间：`YamaEngine.MicroCluster`
 - 源码注释摘要：summary> / MicroCluster 计算着色器集合。 / 包含所有以 HLSL 字符串常量形式定义的着色器代码，
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string SharedHLSLHeader = @"` | 146 | summary> |
-
-#### `YamaEngine.MicroCluster.ClusterData`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/MicroCluster/MicroClusterComputeShaders.cs:166`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.MicroCluster`
-
-#### `YamaEngine.MicroCluster.QuantizedVertex`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/MicroCluster/MicroClusterComputeShaders.cs:182`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.MicroCluster`
-
-#### `YamaEngine.MicroCluster.ClusterTriangle`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/MicroCluster/MicroClusterComputeShaders.cs:192`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.MicroCluster`
-
-#### `YamaEngine.MicroCluster.VisibleClusterEntry`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/MicroCluster/MicroClusterComputeShaders.cs:201`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.MicroCluster`
-
-#### `YamaEngine.MicroCluster.FrustumPlanes`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/MicroCluster/MicroClusterComputeShaders.cs:212`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.MicroCluster`
-
-#### `YamaEngine.MicroCluster.EdgeCollapseCandidate`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/MicroCluster/MicroClusterComputeShaders.cs:220`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：2
-- 命名空间：`YamaEngine.MicroCluster`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `const string ClusterCullCS = @"` | 401 | summary> |
-| `const string ClusterRenderVS = @"` | 598 | summary> |
+| `const string SharedHLSLHeader =` | 146 | summary> |
+| `const string ClusterCullCS =` | 401 | summary> |
+| `const string ClusterRenderVS =` | 598 | summary> |
 
 #### `YamaEngine.MicroCluster.VS_INPUT`
 
@@ -189,7 +138,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string ClusterRenderPS = @"` | 763 | summary> |
+| `const string ClusterRenderPS =` | 763 | summary> |
 
 #### `YamaEngine.MicroCluster.PS_INPUT`
 
@@ -201,8 +150,8 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string EdgeCollapseCS = @"` | 957 | summary> |
-| `const string ImpostorRenderVS = @"` | 1218 | summary> |
+| `const string EdgeCollapseCS =` | 957 | summary> |
+| `const string ImpostorRenderVS =` | 1218 | summary> |
 
 #### `YamaEngine.MicroCluster.IMPOSTOR_VS_INPUT`
 
@@ -222,7 +171,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string ImpostorRenderPS = @"` | 1398 | summary> |
+| `const string ImpostorRenderPS =` | 1398 | summary> |
 
 #### `YamaEngine.MicroCluster.IMPOSTOR_PS_INPUT`
 

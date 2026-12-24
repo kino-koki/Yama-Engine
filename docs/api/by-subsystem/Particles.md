@@ -1,6 +1,6 @@
 # API 参考 · Particles
 
-> 源码目录 `Particles` 下 16 个 C# 文件、274 个类型声明、1824 个公开/受保护成员签名。
+> 源码目录 `Particles` 下 16 个 C# 文件、266 个类型声明、1824 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 16 |
-| 类型声明 | 274 |
+| 类型声明 | 266 |
 | 公开/受保护成员 | 1824 |
 | 带 XML/行注释的类型 | 235 |
 | 源码行数（含注释与空行） | 15671 |
@@ -18,7 +18,7 @@
 
 ## 本组命名空间
 
-- `YamaEngine.Particles` — 274 个类型
+- `YamaEngine.Particles` — 266 个类型
 
 ## 类型与成员
 
@@ -53,7 +53,7 @@
 
 ### 源文件 `YamaEngine/Particles/FlowVFXDataChannel.cs`
 
-该文件 970 行；下列 17 个类型声明。
+该文件 970 行；下列 15 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `YamaEngine.ECS`, `YamaEngine.RHI`
 
 #### `YamaEngine.Particles.DataChannelType`
@@ -230,22 +230,6 @@
 | `uint Capacity` | 605 |  |
 | `uint ChannelType` | 606 |  |
 | `uint Pad` | 607 |  |
-
-#### `YamaEngine.Particles.GPUParticle`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Particles/FlowVFXDataChannel.cs:616`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Particles`
-
-#### `YamaEngine.Particles.DataChannelElement`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Particles/FlowVFXDataChannel.cs:618`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Particles`
 
 #### `YamaEngine.Particles.DataChannelComponent`
 
@@ -3442,7 +3426,7 @@
 
 ### 源文件 `YamaEngine/Particles/GPUParticleCompute.cs`
 
-该文件 1957 行；下列 16 个类型声明。
+该文件 1957 行；下列 13 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `YamaEngine.RHI`
 
 #### `YamaEngine.Particles.GPUComputeShaderStage`
@@ -3600,7 +3584,7 @@
 - 类别：`public class`
 - 声明位置：`YamaEngine/Particles/GPUParticleCompute.cs:602`
 - 继承/泛型尾缀：`: IDisposable`
-- 公开/受保护成员：8
+- 公开/受保护成员：10
 - 命名空间：`YamaEngine.Particles`
 - 源码注释摘要：summary> / 粒子视锥剔除器。在 GPU 计算阶段剔除视锥外和超出距离的粒子， / 只将可见粒子写入紧凑的索引列表。
 
@@ -3614,17 +3598,6 @@
 | `bool EnableDistanceCulling = true` | 623 | summary>是否启用距离剔除。</summary> |
 | `ParticleFrustumCuller(RHIDevice device)` | 626 | summary>构造。</summary> |
 | `void Initialize(int maxParticles)` | 633 | summary>初始化剔除器。</summary> |
-
-#### `YamaEngine.Particles.Particle`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Particles/GPUParticleCompute.cs:717`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：2
-- 命名空间：`YamaEngine.Particles`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
 | `void Cull(RHICommandList cmd, RHIBuffer particleBuffer, RHIBuffer aliveListBuffer,` | 771 | summary>执行视锥剔除。</summary> |
 | `void Dispose()` | 798 |  |
 
@@ -3654,7 +3627,7 @@
 - 类别：`public class`
 - 声明位置：`YamaEngine/Particles/GPUParticleCompute.cs:981`
 - 继承/泛型尾缀：`: IDisposable`
-- 公开/受保护成员：17
+- 公开/受保护成员：19
 - 命名空间：`YamaEngine.Particles`
 - 源码注释摘要：summary> / GPU 力场集成器。管理力场数据缓冲，提供力场计算着色器代码， / 在模拟阶段将重力/风力/湍流/吸引/排斥/涡旋/阻力集成到粒子速度。
 
@@ -3677,17 +3650,6 @@
 | `void RemoveAt(int index)` | 1169 | summary>移除指定索引的力场。</summary> |
 | `void Clear()` | 1177 | summary>清空所有力场。</summary> |
 | `static string GenerateIntegrationHLSL()` | 1191 | summary>生成力场集成的 HLSL 代码片段。</summary> |
-
-#### `YamaEngine.Particles.ForceField`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Particles/GPUParticleCompute.cs:1196`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：2
-- 命名空间：`YamaEngine.Particles`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
 | `IReadOnlyList<GPUForceFieldData> ForceFields` | 1272 | summary>获取力场列表（只读）。</summary> |
 | `void Dispose()` | 1274 |  |
 
@@ -3714,7 +3676,7 @@
 - 类别：`public class`
 - 声明位置：`YamaEngine/Particles/GPUParticleCompute.cs:1491`
 - 继承/泛型尾缀：`: IDisposable`
-- 公开/受保护成员：12
+- 公开/受保护成员：22
 - 命名空间：`YamaEngine.Particles`
 - 源码注释摘要：summary> / GPU 粒子计算管线主控。将粒子池、发射/模拟/剔除内核、排序器、 / 曲线采样器、力场集成器、间接绘制生成器组合为完整的 GPU 计算管线。
 
@@ -3732,17 +3694,6 @@
 | `bool IsInitialized` | 1535 | summary>是否已初始化。</summary> |
 | `GPUParticleComputePipeline(RHIDevice device)` | 1538 | summary>构造。</summary> |
 | `void Initialize(int maxParticles, bool compileShaders = true)` | 1548 | summary> |
-
-#### `YamaEngine.Particles.Particle`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Particles/GPUParticleCompute.cs:1765`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：10
-- 命名空间：`YamaEngine.Particles`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
 | `void Update(float dt, Vector3 cameraPos, Matrix4x4 viewProj, GPUEmitterParams emitterParams)` | 1780 | summary> |
 | `void RegisterCurve(string name, ParticleCurve curve)` | 1892 | summary>注册曲线到曲线采样器。</summary> |
 | `void RegisterColorCurve(string name, ColorCurve curve)` | 1898 | summary>注册颜色曲线到曲线采样器。</summary> |
@@ -3756,7 +3707,7 @@
 
 ### 源文件 `YamaEngine/Particles/GPUParticleSystem.cs`
 
-该文件 1232 行；下列 16 个类型声明。
+该文件 1232 行；下列 13 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `YamaEngine.RHI`
 
 #### `YamaEngine.Particles.GPUParticleRenderType`
@@ -4001,7 +3952,7 @@
 - 类别：`public class`
 - 声明位置：`YamaEngine/Particles/GPUParticleSystem.cs:506`
 - 继承/泛型尾缀：`: IDisposable`
-- 公开/受保护成员：6
+- 公开/受保护成员：13
 - 命名空间：`YamaEngine.Particles`
 - 源码注释摘要：summary> / GPU 粒子系统核心。管理粒子池、发射器、力场、碰撞、排序与渲染的全部 GPU 资源。 / 该系统采用环形缓冲 + 原子计数器实现 lock-free 的粒子分配/回收，
 
@@ -4013,33 +3964,6 @@
 | `IReadOnlyList<GPUColliderData> Colliders` | 566 | summary>碰撞体列表。</summary> |
 | `GPUParticleSystem(RHIDevice device)` | 568 |  |
 | `void Initialize(int maxParticles)` | 582 | summary> |
-
-#### `YamaEngine.Particles.VSOut`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Particles/GPUParticleSystem.cs:874`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Particles`
-
-#### `YamaEngine.Particles.VSOut`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Particles/GPUParticleSystem.cs:909`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Particles`
-
-#### `YamaEngine.Particles.VSOut`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/Particles/GPUParticleSystem.cs:940`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：7
-- 命名空间：`YamaEngine.Particles`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
 | `void AddEmitter(GPUEmitterDesc desc)` | 990 | summary>添加一个发射器描述。</summary> |
 | `void AddForceField(GPUForceFieldData ff)` | 993 | summary>添加力场并上传到 GPU。</summary> |
 | `void AddCollider(GPUColliderData col)` | 1001 | summary>添加碰撞体并上传到 GPU。</summary> |

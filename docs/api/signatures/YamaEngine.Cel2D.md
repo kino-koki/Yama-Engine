@@ -9,7 +9,7 @@
 | --- | --- |
 | 签名条数 | 456 |
 | 不同成员名 | 312 |
-| 涉及类型 | 57 |
+| 涉及类型 | 56 |
 
 ---
 
@@ -159,11 +159,11 @@
 | `Direction` | `CelLight2D` | `Vector2 Direction` | `YamaEngine/Cel2D/CelLight2D.cs` | 41 |
 | `Direction` | `CelParticleEmitter2D` | `float? Direction` | `YamaEngine/Cel2D/CelParticleSystem2D.cs` | 57 |
 | `Dispose` | `CelShading2DSystem` | `void Dispose()` | `YamaEngine/Cel2D/CelShading2DSystem.cs` | 177 |
-| `Dispose` | `VSOut` | `void Dispose()` | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 290 |
+| `Dispose` | `CelSpriteRenderer` | `void Dispose()` | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 290 |
 | `Drag` | `CelParticle2D` | `float Drag` | `YamaEngine/Cel2D/CelParticleSystem2D.cs` | 37 |
 | `Drag` | `CelParticleEmitter2D` | `float Drag = 0f` | `YamaEngine/Cel2D/CelParticleSystem2D.cs` | 61 |
 | `Draw` | `CelShading2DSystem` | `void Draw(RHICommandList cmd, RHIDescriptorHandle rtv, RHITexture target,` | `YamaEngine/Cel2D/CelShading2DSystem.cs` | 130 |
-| `Draw` | `VSOut` | `void Draw(RHICommandList cmd, RHIDescriptorHandle rtv, RHITexture target,` | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 217 |
+| `Draw` | `CelSpriteRenderer` | `void Draw(RHICommandList cmd, RHIDescriptorHandle rtv, RHITexture target,` | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 217 |
 | `Duration` | `CelAnimationClip` | `float Duration` | `YamaEngine/Cel2D/CelShading2D.cs` | 141 |
 | `Duration` | `CelAnimationFrame` | `float Duration` | `YamaEngine/Cel2D/CelShading2D.cs` | 120 |
 | `Duration` | `CelSkeletalClip2D` | `float Duration` | `YamaEngine/Cel2D/CelSkeletalAnimation.cs` | 272 |

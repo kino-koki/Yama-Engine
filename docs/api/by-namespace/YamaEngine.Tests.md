@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 263 |
-| 公开/受保护成员 | 3522 |
-| 涉及源文件 | 236 |
+| 类型声明 | 264 |
+| 公开/受保护成员 | 3523 |
+| 涉及源文件 | 237 |
 
 ---
 
@@ -26,6 +26,7 @@
 | `AnimationPlayerExtraDepthTests` | `class` | 15 | `YamaEngine.Tests/AnimationPlayerExtraDepthTests.cs` | 10 |
 | `AnimationStateMachineTests` | `class` | 4 | `YamaEngine.Tests/AnimationStateMachineTests.cs` | 18 |
 | `AnimationTests` | `class` | 14 | `YamaEngine.Tests/AnimationTests.cs` | 18 |
+| `ApiSurfaceContractTests` | `class` | 21 | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 13 |
 | `Area2DTests` | `class` | 15 | `YamaEngine.Tests/Area2DTests.cs` | 12 |
 | `AssetDatabaseTests` | `class` | 2 | `YamaEngine.Tests/AssetDatabaseTests.cs` | 12 |
 | `FakeTexture` | `class` | 0 | `YamaEngine.Tests/AssetHandleDepthTests.cs` | 14 |
@@ -157,23 +158,23 @@
 | `PrefabTests` | `class` | 1 | `YamaEngine.Tests/PrefabTests.cs` | 12 |
 | `ProjectSystemTests` | `class` | 2 | `YamaEngine.Tests/ProjectSystemTests.cs` | 12 |
 | `RaycastShapeTests` | `class` | 6 | `YamaEngine.Tests/RaycastShapeTests.cs` | 14 |
-| `RealityPhysicsAdvancedTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 10 |
-| `RealityPhysicsEighteenthTests` | `class` | 12 | `YamaEngine.Tests/RealityPhysicsEighteenthTests.cs` | 13 |
-| `RealityPhysicsEighthTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 11 |
-| `RealityPhysicsEleventhTests` | `class` | 15 | `YamaEngine.Tests/RealityPhysicsEleventhTests.cs` | 10 |
+| `RealityPhysicsAdvancedTests` | `class` | 13 | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 10 |
+| `RealityPhysicsEighteenthTests` | `class` | 10 | `YamaEngine.Tests/RealityPhysicsEighteenthTests.cs` | 13 |
+| `RealityPhysicsEighthTests` | `class` | 10 | `YamaEngine.Tests/RealityPhysicsEighthTests.cs` | 11 |
+| `RealityPhysicsEleventhTests` | `class` | 13 | `YamaEngine.Tests/RealityPhysicsEleventhTests.cs` | 10 |
 | `RealityPhysicsFifteenthTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsFifteenthTests.cs` | 11 |
-| `RealityPhysicsFifthTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 10 |
-| `RealityPhysicsFourteenthTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsFourteenthTests.cs` | 10 |
+| `RealityPhysicsFifthTests` | `class` | 12 | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 10 |
+| `RealityPhysicsFourteenthTests` | `class` | 13 | `YamaEngine.Tests/RealityPhysicsFourteenthTests.cs` | 10 |
 | `RealityPhysicsFourthTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsFourthTests.cs` | 11 |
-| `RealityPhysicsSeventeenthTests` | `class` | 12 | `YamaEngine.Tests/RealityPhysicsSeventeenthTests.cs` | 12 |
-| `RealityPhysicsSeventhTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 11 |
+| `RealityPhysicsSeventeenthTests` | `class` | 11 | `YamaEngine.Tests/RealityPhysicsSeventeenthTests.cs` | 12 |
+| `RealityPhysicsSeventhTests` | `class` | 12 | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 11 |
 | `RealityPhysicsSixteenthTests` | `class` | 12 | `YamaEngine.Tests/RealityPhysicsSixteenthTests.cs` | 11 |
-| `RealityPhysicsSixthTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 11 |
+| `RealityPhysicsSixthTests` | `class` | 12 | `YamaEngine.Tests/RealityPhysicsSixthTests.cs` | 11 |
 | `RealityPhysicsTenthTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsTenthTests.cs` | 10 |
 | `RealityPhysicsTests` | `class` | 9 | `YamaEngine.Tests/RealityPhysicsTests.cs` | 10 |
 | `RealityPhysicsThirdTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsThirdTests.cs` | 11 |
 | `RealityPhysicsThirteenthTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsThirteenthTests.cs` | 10 |
-| `RealityPhysicsTwelfthTests` | `class` | 14 | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 10 |
+| `RealityPhysicsTwelfthTests` | `class` | 12 | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 10 |
 | `RemoteInspectorTests` | `class` | 10 | `YamaEngine.Tests/RemoteInspectorTests.cs` | 15 |
 | `RenderTests` | `class` | 40 | `YamaEngine.Tests/RenderTests.cs` | 15 |
 | `ReplicationGraphTests` | `class` | 8 | `YamaEngine.Tests/ReplicationGraphTests.cs` | 21 |
@@ -266,7 +267,7 @@
 | `NpcRuntimeDeepTests` | `class` | 27 | `ci/quarantine-tests/NpcRuntimeDeepTests.cs` | 10 |
 | `NpcRuntimeRegression` | `class` | 14 | `ci/quarantine-tests/NpcRuntimeRegression.cs` | 11 |
 | `NpcRuntimeTests` | `class` | 23 | `ci/quarantine-tests/NpcRuntimeTests.cs` | 9 |
-| `RealityCombustionDistributedTests` | `class` | 9 | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 13 |
+| `RealityCombustionDistributedTests` | `class` | 8 | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 13 |
 | `SimulationBridgeTests` | `class` | 12 | `ci/quarantine-tests/SimulationBridgeTests.cs` | 10 |
 | `SmartObjectsDepthTests` | `class` | 51 | `ci/quarantine-tests/SmartObjectsDepthTests.cs` | 15 |
 | `UnityAssetDatabaseDepthTests` | `class` | 11 | `ci/quarantine-tests/UnityAssetDatabaseDepthTests.cs` | 11 |

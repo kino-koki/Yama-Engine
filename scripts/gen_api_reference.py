@@ -14,10 +14,36 @@
 """
 import subprocess, pathlib, re, collections
 
+def strip_verbatim_strings(lines):
+    """把 C# 逐字字符串 (@"...") 的内容行置空，保留行数与行号。
+
+    ScriptTemplates.cs 等文件把完整 C# 脚本文本放在 verbatim 字符串里，
+    若不剔除，静态抽取会把字符串内的 `public class X` 当成真实类型声明。
+    """
+    out = []
+    in_str = False
+    for line in lines:
+        if not in_str:
+            i = line.find('@"')
+            if i >= 0:
+                if '"' not in line[i+2:]:
+                    in_str = True
+                    out.append(line[:i])
+                else:
+                    out.append(line)
+            else:
+                out.append(line)
+        else:
+            if '"' in line:
+                in_str = False
+            out.append('')
+    return out
+
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs'
 
-RE_NS = re.compile(r'\bnamespace\s+([\w.]+)')
+RE_NS = re.compile(r'(?:^|;\s*)namespace\s+([\w.]+)')
 RE_USING = re.compile(r'^\s*(?:global\s+)?using\s+(?:(static)\s+)?([\w.]+)(?:\s*=\s*([\w.]+))?\s*;')
 RE_TYPE = re.compile(r'^\s*(?:\[[^\]]*\]\s*)?(?:(public|internal)\s+)?((?:static|sealed|abstract|partial|readonly|ref|unsafe)\s+)*(class|struct|interface|enum|record)\s+(\w+)([^{;]*)')
 RE_MEMBER = re.compile(r'^\s*(public|protected\s+internal|protected)\s+(?!class\b|struct\b|interface\b|enum\b|record\b)(.+)')
@@ -36,7 +62,7 @@ def extract():
             raw = p.read_text(encoding='utf-8-sig', errors='replace')
         except OSError:
             continue
-        lines = raw.splitlines()
+        lines = strip_verbatim_strings(raw.splitlines())
         refs[rel] = {k: raw.count(k) for k in KEY_SYMBOLS}
         ns = ''
         usings = []

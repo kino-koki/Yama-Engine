@@ -8,20 +8,20 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 14 |
-| 类型声明 | 63 |
+| 类型声明 | 61 |
 | 公开/受保护成员 | 456 |
 | 源码行数 | 3876 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 4 |
-| 平均成员/类型 | 7.24 |
+| 平均成员/类型 | 7.48 |
 
 ---
 
 ## 结构画像
 
-本组共 63 个类型声明，类型形态分布：`class` 42、`struct` 16、`enum` 5。
-公开/受保护成员 456 个，平均每个类型 7.24 个。
-命名空间分布：`YamaEngine.Cel2D` 63。
+本组共 61 个类型声明，类型形态分布：`class` 42、`struct` 14、`enum` 5。
+公开/受保护成员 456 个，平均每个类型 7.48 个。
+命名空间分布：`YamaEngine.Cel2D` 61。
 
 ## 文件清单（按行数降序）
 
@@ -29,7 +29,7 @@
 | --- | ---: | ---: | ---: |
 | `YamaEngine/Cel2D/CelPhysics2D.cs` | 1138 | 11 | 93 |
 | `YamaEngine/Cel2D/CelSkeletalAnimation.cs` | 358 | 12 | 60 |
-| `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 299 | 6 | 22 |
+| `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 299 | 4 | 22 |
 | `YamaEngine/Cel2D/CelParticleSystem2D.cs` | 252 | 4 | 40 |
 | `YamaEngine/Cel2D/CelShading2D.cs` | 231 | 6 | 45 |
 | `YamaEngine/Cel2D/CelLight2D.cs` | 227 | 3 | 21 |
@@ -59,10 +59,10 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Numerics` | 63 |
-| `System.Collections.Generic` | 61 |
-| `YamaEngine.RHI` | 9 |
-| `System.Runtime.InteropServices` | 6 |
+| `System.Numerics` | 61 |
+| `System.Collections.Generic` | 59 |
+| `YamaEngine.RHI` | 7 |
+| `System.Runtime.InteropServices` | 4 |
 
 ## 关键符号引用计数
 
@@ -134,9 +134,7 @@
 | `CelDrawItem` | `struct` | 10 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 23 |
 | `CelInstance` | `struct` | 4 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 39 |
 | `CelFrameCB` | `struct` | 3 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 49 |
-| `CelSpriteRenderer` | `class` | 3 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 60 |
-| `CelInstance` | `struct` | 0 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 110 |
-| `VSOut` | `struct` | 2 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 124 |
+| `CelSpriteRenderer` | `class` | 5 | `YamaEngine/Cel2D/CelSpriteRenderer.cs` | 60 |
 | `CelSortMode2D` | `enum` | 0 | `YamaEngine/Cel2D/CelSpriteSorter2D.cs` | 10 |
 | `CelSpriteSorter2D` | `class` | 2 | `YamaEngine/Cel2D/CelSpriteSorter2D.cs` | 27 |
 | `CelSpriteBatch2D` | `class` | 3 | `YamaEngine/Cel2D/CelSpriteSorter2D.cs` | 113 |

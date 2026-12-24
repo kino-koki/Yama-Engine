@@ -7,7 +7,7 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 274 |
+| 类型声明 | 266 |
 | 公开/受保护成员 | 1824 |
 | 涉及源文件 | 16 |
 
@@ -26,8 +26,6 @@
 | `FlowVFXDataChannel` | `class` | 20 | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 341 |
 | `ParticleDataChannelBridge` | `class` | 2 | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 538 |
 | `FlowVFXDataChannel` | `class` | 4 | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 594 |
-| `GPUParticle` | `struct` | 0 | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 616 |
-| `DataChannelElement` | `struct` | 0 | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 618 |
 | `DataChannelComponent` | `struct` | 6 | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 708 |
 | `DataChannelPumpSystem` | `class` | 3 | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 736 |
 | `FlowVFXDataChannelManager` | `class` | 14 | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 762 |
@@ -213,14 +211,11 @@
 | `GPUParticlePool` | `class` | 20 | `YamaEngine/Particles/GPUParticleCompute.cs` | 230 |
 | `IndirectDrawArgsData` | `struct` | 5 | `YamaEngine/Particles/GPUParticleCompute.cs` | 447 |
 | `IndirectDrawGenerator` | `class` | 7 | `YamaEngine/Particles/GPUParticleCompute.cs` | 465 |
-| `ParticleFrustumCuller` | `class` | 8 | `YamaEngine/Particles/GPUParticleCompute.cs` | 602 |
-| `Particle` | `struct` | 2 | `YamaEngine/Particles/GPUParticleCompute.cs` | 717 |
+| `ParticleFrustumCuller` | `class` | 10 | `YamaEngine/Particles/GPUParticleCompute.cs` | 602 |
 | `GPUCurveSampler` | `class` | 9 | `YamaEngine/Particles/GPUParticleCompute.cs` | 817 |
-| `GPUForceFieldIntegrator` | `class` | 17 | `YamaEngine/Particles/GPUParticleCompute.cs` | 981 |
-| `ForceField` | `struct` | 2 | `YamaEngine/Particles/GPUParticleCompute.cs` | 1196 |
+| `GPUForceFieldIntegrator` | `class` | 19 | `YamaEngine/Particles/GPUParticleCompute.cs` | 981 |
 | `ParticleDistanceSorter` | `class` | 6 | `YamaEngine/Particles/GPUParticleCompute.cs` | 1291 |
-| `GPUParticleComputePipeline` | `class` | 12 | `YamaEngine/Particles/GPUParticleCompute.cs` | 1491 |
-| `Particle` | `struct` | 10 | `YamaEngine/Particles/GPUParticleCompute.cs` | 1765 |
+| `GPUParticleComputePipeline` | `class` | 22 | `YamaEngine/Particles/GPUParticleCompute.cs` | 1491 |
 | `GPUParticleRenderType` | `enum` | 0 | `YamaEngine/Particles/GPUParticleSystem.cs` | 27 |
 | `GPUEmissionShape` | `enum` | 0 | `YamaEngine/Particles/GPUParticleSystem.cs` | 42 |
 | `GPUForceFieldType` | `enum` | 0 | `YamaEngine/Particles/GPUParticleSystem.cs` | 58 |
@@ -233,10 +228,7 @@
 | `GPUParticle` | `struct` | 7 | `YamaEngine/Particles/GPUParticleSystem.cs` | 213 |
 | `GPUEmitterDesc` | `class` | 32 | `YamaEngine/Particles/GPUParticleSystem.cs` | 231 |
 | `BitonicSorter` | `class` | 5 | `YamaEngine/Particles/GPUParticleSystem.cs` | 330 |
-| `GPUParticleSystem` | `class` | 6 | `YamaEngine/Particles/GPUParticleSystem.cs` | 506 |
-| `VSOut` | `struct` | 0 | `YamaEngine/Particles/GPUParticleSystem.cs` | 874 |
-| `VSOut` | `struct` | 0 | `YamaEngine/Particles/GPUParticleSystem.cs` | 909 |
-| `VSOut` | `struct` | 7 | `YamaEngine/Particles/GPUParticleSystem.cs` | 940 |
+| `GPUParticleSystem` | `class` | 13 | `YamaEngine/Particles/GPUParticleSystem.cs` | 506 |
 | `BeamEmissionMode` | `enum` | 0 | `YamaEngine/Particles/ParticleBeamSystem.cs` | 28 |
 | `BeamSource` | `struct` | 6 | `YamaEngine/Particles/ParticleBeamSystem.cs` | 47 |
 | `BeamTargetType` | `enum` | 0 | `YamaEngine/Particles/ParticleBeamSystem.cs` | 73 |

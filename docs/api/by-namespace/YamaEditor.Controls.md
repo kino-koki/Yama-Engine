@@ -7,7 +7,7 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 14 |
+| 类型声明 | 11 |
 | 公开/受保护成员 | 121 |
 | 涉及源文件 | 8 |
 
@@ -15,10 +15,7 @@
 
 | 类型 | 类别 | 成员数 | 源文件 | 行 |
 | --- | --- | ---: | --- | ---: |
-| `EditorShaderCompiler` | `class` | 1 | `YamaEditor/Controls/EditorShaderCompiler.cs` | 18 |
-| `VSInput` | `struct` | 0 | `YamaEditor/Controls/EditorShaderCompiler.cs` | 25 |
-| `VSOutput` | `struct` | 1 | `YamaEditor/Controls/EditorShaderCompiler.cs` | 31 |
-| `VSOutput` | `struct` | 3 | `YamaEditor/Controls/EditorShaderCompiler.cs` | 48 |
+| `EditorShaderCompiler` | `class` | 5 | `YamaEditor/Controls/EditorShaderCompiler.cs` | 18 |
 | `EngineViewport` | `class` | 19 | `YamaEditor/Controls/EngineViewport.cs` | 20 |
 | `ViewportMode` | `enum` | 0 | `YamaEditor/Controls/EngineViewport.cs` | 452 |
 | `ViewportClickEventArgs` | `class` | 4 | `YamaEditor/Controls/EngineViewport.cs` | 464 |

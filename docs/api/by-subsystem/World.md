@@ -1,6 +1,6 @@
 # API 参考 · World
 
-> 源码目录 `World` 下 8 个 C# 文件、146 个类型声明、1098 个公开/受保护成员签名。
+> 源码目录 `World` 下 8 个 C# 文件、142 个类型声明、1098 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 8 |
-| 类型声明 | 146 |
+| 类型声明 | 142 |
 | 公开/受保护成员 | 1098 |
 | 带 XML/行注释的类型 | 119 |
 | 源码行数（含注释与空行） | 10793 |
@@ -18,13 +18,13 @@
 
 ## 本组命名空间
 
-- `YamaEngine.World` — 146 个类型
+- `YamaEngine.World` — 142 个类型
 
 ## 类型与成员
 
 ### 源文件 `YamaEngine/World/LandscapeGrassSystem.cs`
 
-该文件 1499 行；下列 23 个类型声明。
+该文件 1499 行；下列 19 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `YamaEngine.ECS`, `YamaEngine.RHI`
 
 #### `YamaEngine.World.GrassConstants`
@@ -336,7 +336,7 @@
 - 类别：`public class`
 - 声明位置：`YamaEngine/World/LandscapeGrassSystem.cs:811`
 - 继承/泛型尾缀：`: IDisposable`
-- 公开/受保护成员：5
+- 公开/受保护成员：11
 - 命名空间：`YamaEngine.World`
 - 源码注释摘要：summary> / 草渲染器。负责将 CPU 放置的草簇上传 GPU, 经 Compute Shader 执行视锥剔除 + / HZB 遮挡剔除后, 用单次 <c>DrawIndexedInstancedIndirect</c> 渲染整 Chunk。
 
@@ -347,41 +347,6 @@
 | `RHIBuffer? BillboardInstanceBuffer` | 846 | summary>公告板实例缓冲（供植被系统上传实例数据）。</summary> |
 | `void RenderMeshGrass(RHICommandList cmd, RHIBuffer billboardInstanceBuffer,` | 849 | summary>渲染网格草地（植被系统调用）。</summary> |
 | `void RenderBillboardGrass(RHICommandList cmd,` | 856 | summary>渲染公告板草地（植被系统调用）。</summary> |
-
-#### `YamaEngine.World.GrassInstance`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/World/LandscapeGrassSystem.cs:914`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.World`
-
-#### `YamaEngine.World.GrassInstance`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/World/LandscapeGrassSystem.cs:967`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.World`
-
-#### `YamaEngine.World.VSIn`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/World/LandscapeGrassSystem.cs:977`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.World`
-
-#### `YamaEngine.World.VSOut`
-
-- 类别：`internal struct`
-- 声明位置：`YamaEngine/World/LandscapeGrassSystem.cs:978`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：6
-- 命名空间：`YamaEngine.World`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
 | `void SetHzbTexture(RHIDescriptorHandle hzbSRV)` | 1042 | summary>设置 HZB 遮挡贴图 SRV(由渲染器每帧提供, 0 表示不使用 HZB)。</summary> |
 | `void Render(RHICommandList cmd, IEnumerable<GrassChunk> chunks, GrassRenderCB renderCB,` | 1048 | summary> |
 | `void Initialize()` | 1076 | summary>初始化渲染器（FoliageRenderPipeline 简化接口入口；Chunk 流式数据由外部管理）。</summary> |

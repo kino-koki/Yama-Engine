@@ -9,7 +9,7 @@
 | --- | --- |
 | 签名条数 | 1009 |
 | 不同成员名 | 710 |
-| 涉及类型 | 146 |
+| 涉及类型 | 144 |
 
 ---
 
@@ -191,7 +191,7 @@
 | `DefaultAudioCodec` | `CookPlatformConfig` | `AudioCodecFormat DefaultAudioCodec` | `YamaEngine/Assets/AssetCooker.cs` | 239 |
 | `DefaultCube` | `EngineContent` | `ProceduralMesh? DefaultCube` | `YamaEngine/Assets/EngineContent.cs` | 737 |
 | `DefaultMaterial` | `EngineContent` | `DefaultMaterial DefaultMaterial` | `YamaEngine/Assets/EngineContent.cs` | 746 |
-| `DefaultPixelShader` | `VSOutput` | `const string DefaultPixelShader = @"` | `YamaEngine/Assets/EngineContent.cs` | 80 |
+| `DefaultPixelShader` | `EngineBuiltinShaders` | `const string DefaultPixelShader =` | `YamaEngine/Assets/EngineContent.cs` | 80 |
 | `DefaultPlane` | `EngineContent` | `ProceduralMesh? DefaultPlane` | `YamaEngine/Assets/EngineContent.cs` | 743 |
 | `DefaultSampleRate` | `CookPlatformConfig` | `int DefaultSampleRate` | `YamaEngine/Assets/AssetCooker.cs` | 241 |
 | `DefaultScene` | `GlTFModel` | `int? DefaultScene` | `YamaEngine/Assets/glTFImporter.cs` | 82 |
@@ -199,7 +199,7 @@
 | `DefaultTargetUnitScale` | `InterchangeSettings` | `float DefaultTargetUnitScale = 1.0f` | `YamaEngine/Assets/InterchangeSystem.cs` | 2938 |
 | `DefaultTargetUpAxis` | `InterchangeSettings` | `InterchangeUpAxis DefaultTargetUpAxis = InterchangeUpAxis.YUp` | `YamaEngine/Assets/InterchangeSystem.cs` | 2936 |
 | `DefaultTextureFormat` | `CookPlatformConfig` | `TextureCompressionFormat DefaultTextureFormat` | `YamaEngine/Assets/AssetCooker.cs` | 233 |
-| `DefaultVertexShader` | `EngineBuiltinShaders` | `const string DefaultVertexShader = @"` | `YamaEngine/Assets/EngineContent.cs` | 32 |
+| `DefaultVertexShader` | `EngineBuiltinShaders` | `const string DefaultVertexShader =` | `YamaEngine/Assets/EngineContent.cs` | 32 |
 | `DeleteMemoryFile` | `VFileSystem` | `bool DeleteMemoryFile(MountPoint memoryMount, string relativePath)` | `YamaEngine/Assets/FileSystem.cs` | 603 |
 | `DeltaTime` | `ScriptGlobals` | `float DeltaTime` | `YamaEngine/Assets/ScriptComponent.cs` | 25 |
 | `Dependencies` | `AssetEntry` | `Guid[] Dependencies` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 54 |
@@ -819,7 +819,7 @@
 | `SizeInBytes` | `ProceduralVertex` | `static readonly int SizeInBytes = System.Runtime.InteropServices.Marshal.SizeOf<ProceduralVertex>()` | `YamaEngine/Assets/EngineContent.cs` | 376 |
 | `SkeletonUid` | `InterchangeMeshNode` | `string? SkeletonUid` | `YamaEngine/Assets/InterchangeSystem.cs` | 336 |
 | `Skin` | `GlTFNode` | `int? Skin` | `YamaEngine/Assets/glTFImporter.cs` | 115 |
-| `SolidColorPixelShader` | `VSOutput` | `const string SolidColorPixelShader = @"` | `YamaEngine/Assets/EngineContent.cs` | 163 |
+| `SolidColorPixelShader` | `EngineBuiltinShaders` | `const string SolidColorPixelShader =` | `YamaEngine/Assets/EngineContent.cs` | 163 |
 | `Source` | `DependencyEdgeEntry` | `string Source` | `YamaEngine/Assets/AssetCooker.cs` | 1387 |
 | `Source` | `GlTFTexture` | `int? Source` | `YamaEngine/Assets/glTFImporter.cs` | 232 |
 | `Source` | `MissingRefEntry` | `string Source` | `YamaEngine/Assets/AssetCooker.cs` | 1396 |
@@ -970,8 +970,8 @@
 | `Width` | `LoadedTexture` | `int Width` | `YamaEngine/Assets/ResourceLoader.cs` | 275 |
 | `Width` | `TextureAsset` | `int Width` | `YamaEngine/Assets/InterchangeSystem.cs` | 2564 |
 | `Wireframe` | `DefaultMaterial` | `bool Wireframe` | `YamaEngine/Assets/EngineContent.cs` | 338 |
-| `WireframePixelShader` | `VSOutput` | `const string WireframePixelShader = @"` | `YamaEngine/Assets/EngineContent.cs` | 153 |
-| `WireframeVertexShader` | `PSInput` | `const string WireframeVertexShader = @"` | `YamaEngine/Assets/EngineContent.cs` | 122 |
+| `WireframePixelShader` | `EngineBuiltinShaders` | `const string WireframePixelShader =` | `YamaEngine/Assets/EngineContent.cs` | 153 |
+| `WireframeVertexShader` | `EngineBuiltinShaders` | `const string WireframeVertexShader =` | `YamaEngine/Assets/EngineContent.cs` | 122 |
 | `WorldMatrix` | `SceneObject` | `Matrix4x4 WorldMatrix` | `YamaEngine/Assets/AssetDatabase.cs` | 70 |
 | `WorldTransform` | `LoadedNode` | `Matrix4x4 WorldTransform` | `YamaEngine/Assets/glTFImporter.cs` | 345 |
 | `Write` | `AssetMeta` | `void Write(string path)` | `YamaEngine/Assets/AssetMeta.cs` | 45 |

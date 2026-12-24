@@ -8,20 +8,20 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 20 |
-| 类型声明 | 52 |
+| 类型声明 | 49 |
 | 公开/受保护成员 | 328 |
 | 源码行数 | 6056 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 32 |
-| 平均成员/类型 | 6.31 |
+| 平均成员/类型 | 6.69 |
 
 ---
 
 ## 结构画像
 
-本组共 52 个类型声明，类型形态分布：`class` 46、`struct` 3、`enum` 3。
-公开/受保护成员 328 个，平均每个类型 6.31 个。
-命名空间分布：`YamaEditor.Pages` 23、`YamaEditor.Controls` 14、`YamaEditor` 10、`YamaEditor.Dialogs` 5。
+本组共 49 个类型声明，类型形态分布：`class` 46、`enum` 3。
+公开/受保护成员 328 个，平均每个类型 6.69 个。
+命名空间分布：`YamaEditor.Pages` 23、`YamaEditor.Controls` 11、`YamaEditor` 10、`YamaEditor.Dialogs` 5。
 
 ## 文件清单（按行数降序）
 
@@ -45,7 +45,7 @@
 | `YamaEditor/Dialogs/SettingsDialog.cs` | 125 | 3 | 32 |
 | `YamaEditor/Controls/GridSplitter.cs` | 122 | 1 | 2 |
 | `YamaEditor/Pages/MaterialEditorPage.xaml.cs` | 105 | 2 | 10 |
-| `YamaEditor/Controls/EditorShaderCompiler.cs` | 88 | 4 | 5 |
+| `YamaEditor/Controls/EditorShaderCompiler.cs` | 88 | 1 | 5 |
 | `YamaEditor/Program.cs` | 14 | 1 | 1 |
 
 ## 行数最高的十个文件
@@ -67,18 +67,18 @@
 | --- | ---: |
 | `Microsoft.UI.Xaml` | 35 |
 | `Microsoft.UI.Xaml.Controls` | 33 |
-| `System.Diagnostics` | 31 |
 | `System.Collections.ObjectModel` | 31 |
+| `System.Diagnostics` | 28 |
 | `System.ComponentModel` | 28 |
 | `System.Runtime.CompilerServices` | 28 |
 | `System.Numerics` | 21 |
 | `YamaEngine.Core` | 19 |
 | `System.Collections.Generic` | 19 |
 | `Microsoft.UI.Xaml.Input` | 15 |
-| `System.IO` | 14 |
-| `YamaEngine.RHI` | 12 |
 | `YamaEngine.Assets` | 11 |
+| `System.IO` | 11 |
 | `Microsoft.UI.Xaml.Media` | 10 |
+| `YamaEngine.RHI` | 9 |
 | `Windows.UI` | 9 |
 | `YamaEngine.Editor` | 8 |
 | `System.Runtime.InteropServices` | 8 |
@@ -91,12 +91,12 @@
 | `Windows.Foundation` | 6 |
 | `Microsoft.UI.Xaml.Controls.Primitives` | 5 |
 | `System.Linq` | 5 |
-| `YamaEngine.Shaders` | 4 |
 | `Windows.System` | 4 |
 | `Microsoft.UI` | 4 |
 | `YamaEngine.Config` | 1 |
 | `YamaEngine.Projects` | 1 |
 | `YamaEngine.ECS` | 1 |
+| `YamaEngine.Shaders` | 1 |
 
 ## 关键符号引用计数
 
@@ -113,10 +113,7 @@
 | 类型 | 类别 | 成员数 | 源文件 | 行 |
 | --- | --- | ---: | --- | ---: |
 | `App` | `class` | 10 | `YamaEditor/App.xaml.cs` | 14 |
-| `EditorShaderCompiler` | `class` | 1 | `YamaEditor/Controls/EditorShaderCompiler.cs` | 18 |
-| `VSInput` | `struct` | 0 | `YamaEditor/Controls/EditorShaderCompiler.cs` | 25 |
-| `VSOutput` | `struct` | 1 | `YamaEditor/Controls/EditorShaderCompiler.cs` | 31 |
-| `VSOutput` | `struct` | 3 | `YamaEditor/Controls/EditorShaderCompiler.cs` | 48 |
+| `EditorShaderCompiler` | `class` | 5 | `YamaEditor/Controls/EditorShaderCompiler.cs` | 18 |
 | `EngineViewport` | `class` | 19 | `YamaEditor/Controls/EngineViewport.cs` | 20 |
 | `ViewportMode` | `enum` | 0 | `YamaEditor/Controls/EngineViewport.cs` | 452 |
 | `ViewportClickEventArgs` | `class` | 4 | `YamaEditor/Controls/EngineViewport.cs` | 464 |

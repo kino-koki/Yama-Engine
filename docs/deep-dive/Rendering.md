@@ -8,26 +8,26 @@
 | 指标 | 值 |
 | --- | --- |
 | C# 文件 | 127 |
-| 类型声明 | 1214 |
+| 类型声明 | 1169 |
 | 公开/受保护成员 | 9341 |
 | 源码行数 | 99291 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 29 |
-| 平均成员/类型 | 7.69 |
+| 平均成员/类型 | 7.99 |
 
 ---
 
 ## 结构画像
 
-本组共 1214 个类型声明，类型形态分布：`class` 646、`struct` 390、`enum` 168、`interface` 7、`record` 3。
-公开/受保护成员 9341 个，平均每个类型 7.69 个。
-命名空间分布：`YamaEngine.Rendering` 1192、`YamaEngine.RHI` 11、`YamaEngine.Rendering.Water.Real` 10、`YamaEngine.Rendering.Water.Real.Tests` 1。
+本组共 1169 个类型声明，类型形态分布：`class` 646、`struct` 345、`enum` 168、`interface` 7、`record` 3。
+公开/受保护成员 9341 个，平均每个类型 7.99 个。
+命名空间分布：`YamaEngine.Rendering` 1147、`YamaEngine.RHI` 11、`YamaEngine.Rendering.Water.Real` 10、`YamaEngine.Rendering.Water.Real.Tests` 1。
 
 ## 文件清单（按行数降序）
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 3080 | 48 | 249 |
+| `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 3080 | 40 | 249 |
 | `YamaEngine/Rendering/RenderGraphV2.cs` | 2477 | 34 | 259 |
 | `YamaEngine/Rendering/ColorGradingSystem.cs` | 2465 | 29 | 194 |
 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2147 | 16 | 190 |
@@ -66,7 +66,7 @@
 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 1034 | 13 | 94 |
 | `YamaEngine/Rendering/PostProcessVolume.cs` | 1016 | 23 | 139 |
 | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 960 | 13 | 89 |
-| `YamaEngine/Rendering/WorldShaders.cs` | 949 | 6 | 12 |
+| `YamaEngine/Rendering/WorldShaders.cs` | 949 | 1 | 12 |
 | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 934 | 11 | 84 |
 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 927 | 17 | 115 |
 | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 922 | 12 | 123 |
@@ -83,7 +83,7 @@
 | `YamaEngine/Rendering/HairRenderingSystem.cs` | 837 | 14 | 95 |
 | `YamaEngine/Rendering/SubsurfaceScattering.cs` | 830 | 11 | 70 |
 | `YamaEngine/Rendering/DecalSystem.cs` | 829 | 13 | 63 |
-| `YamaEngine/Rendering/BuiltinShaders.cs` | 783 | 19 | 43 |
+| `YamaEngine/Rendering/BuiltinShaders.cs` | 783 | 5 | 43 |
 | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 766 | 13 | 81 |
 | `YamaEngine/Rendering/NeuralSuperResolution.cs` | 763 | 4 | 27 |
 | `YamaEngine/Rendering/PostProcessingStack.cs` | 762 | 8 | 105 |
@@ -92,7 +92,7 @@
 | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 702 | 10 | 100 |
 | `YamaEngine/Rendering/BloomEffect.cs` | 681 | 6 | 46 |
 | `YamaEngine/Rendering/AdaptiveQualitySystem.cs` | 672 | 5 | 48 |
-| `YamaEngine/Rendering/EditorGridRenderer.cs` | 628 | 7 | 39 |
+| `YamaEngine/Rendering/EditorGridRenderer.cs` | 628 | 4 | 39 |
 | `YamaEngine/Rendering/TemporalSuperResolution.cs` | 611 | 8 | 72 |
 | `YamaEngine/Rendering/GpuDeferredPipeline.cs` | 610 | 8 | 83 |
 | `YamaEngine/Rendering/GPUDrivenPipeline.cs` | 570 | 8 | 73 |
@@ -115,7 +115,7 @@
 | `YamaEngine/Rendering/RenderAbstraction.cs` | 365 | 13 | 78 |
 | `YamaEngine/Rendering/SkinRenderingSystem.cs` | 365 | 8 | 61 |
 | `YamaEngine/Rendering/TemporalAntiAliasing.cs` | 359 | 3 | 47 |
-| `YamaEngine/Rendering/ShadowMapSystem.cs` | 356 | 4 | 12 |
+| `YamaEngine/Rendering/ShadowMapSystem.cs` | 356 | 2 | 12 |
 | `YamaEngine/Rendering/DeferredShadersGLSL.cs` | 351 | 1 | 6 |
 | `YamaEngine/Rendering/ParticleRenderer.cs` | 341 | 2 | 12 |
 | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 319 | 5 | 78 |
@@ -128,7 +128,7 @@
 | `YamaEngine/Rendering/Water/Real/WaterTextureGenerator.cs` | 280 | 1 | 5 |
 | `YamaEngine/Rendering/MeshShaderPipeline.cs` | 278 | 5 | 34 |
 | `YamaEngine/Rendering/ColorGrading.cs` | 271 | 11 | 37 |
-| `YamaEngine/Rendering/ParticleShaders.cs` | 269 | 6 | 15 |
+| `YamaEngine/Rendering/ParticleShaders.cs` | 269 | 3 | 15 |
 | `YamaEngine/Rendering/DepthOfFieldProcessor.cs` | 264 | 4 | 48 |
 | `YamaEngine/Rendering/EditorPostProcess.cs` | 258 | 1 | 21 |
 | `YamaEngine/Rendering/PathTracerBVHBuilder.cs` | 255 | 2 | 6 |
@@ -146,11 +146,11 @@
 | `YamaEngine/Rendering/WorldRenderer.cs` | 197 | 3 | 35 |
 | `YamaEngine/Rendering/RenderGapAudit.cs` | 192 | 3 | 17 |
 | `YamaEngine/Rendering/SoftwareRasterizer.cs` | 188 | 6 | 46 |
-| `YamaEngine/Rendering/SkinnedMeshShaders.cs` | 185 | 3 | 3 |
+| `YamaEngine/Rendering/SkinnedMeshShaders.cs` | 185 | 1 | 3 |
 | `YamaEngine/Rendering/DeferredAdvancedPipeline.cs` | 169 | 1 | 11 |
 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 158 | 7 | 25 |
 | `YamaEngine/Rendering/GpuShaderCompiler.cs` | 157 | 2 | 10 |
-| `YamaEngine/Rendering/TerrainShaders.cs` | 140 | 9 | 4 |
+| `YamaEngine/Rendering/TerrainShaders.cs` | 140 | 1 | 4 |
 | `YamaEngine/Rendering/AtmosphereShadersGLSL.cs` | 134 | 1 | 2 |
 | `YamaEngine/Rendering/VolumetricClouds.cs` | 113 | 3 | 14 |
 | `YamaEngine/Rendering/Matrix4x4Utility.cs` | 26 | 1 | 3 |
@@ -172,22 +172,22 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Numerics` | 1100 |
-| `System.Runtime.InteropServices` | 967 |
-| `System.Collections.Generic` | 891 |
-| `YamaEngine.Shaders` | 727 |
-| `System.Runtime.CompilerServices` | 285 |
+| `System.Numerics` | 1068 |
+| `System.Runtime.InteropServices` | 953 |
+| `System.Collections.Generic` | 877 |
+| `YamaEngine.Shaders` | 719 |
+| `System.Runtime.CompilerServices` | 277 |
 | `YamaEngine.ECS` | 156 |
-| `YamaEngine.Core` | 130 |
 | `System.Linq` | 130 |
+| `YamaEngine.Core` | 122 |
 | `System.Text` | 103 |
 | `System.Diagnostics` | 99 |
-| `YamaEngine.World` | 92 |
+| `YamaEngine.World` | 84 |
 | `System.IO` | 49 |
-| `YamaEngine.Modeling` | 47 |
+| `YamaEngine.Modeling` | 45 |
 | `YamaEngine.Rendering.MatrixMath` | 43 |
 | `System.Collections.Concurrent` | 36 |
-| `YamaEngine.Assets` | 32 |
+| `YamaEngine.Assets` | 30 |
 | `YamaEngine.Animation` | 28 |
 | `YamaEngine.MicroCluster` | 28 |
 | `YamaEngine.Particles` | 16 |
@@ -304,21 +304,7 @@
 | `FrameConstants` | `struct` | 9 | `YamaEngine/Rendering/BuiltinShaders.cs` | 29 |
 | `ObjectConstants` | `struct` | 7 | `YamaEngine/Rendering/BuiltinShaders.cs` | 43 |
 | `ShadowConstants` | `struct` | 4 | `YamaEngine/Rendering/BuiltinShaders.cs` | 55 |
-| `LineConstants` | `struct` | 3 | `YamaEngine/Rendering/BuiltinShaders.cs` | 64 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Rendering/BuiltinShaders.cs` | 101 |
-| `VSOutput` | `struct` | 1 | `YamaEngine/Rendering/BuiltinShaders.cs` | 108 |
-| `PSInput` | `struct` | 1 | `YamaEngine/Rendering/BuiltinShaders.cs` | 181 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Rendering/BuiltinShaders.cs` | 284 |
-| `VSOutput` | `struct` | 1 | `YamaEngine/Rendering/BuiltinShaders.cs` | 290 |
-| `PSInput` | `struct` | 7 | `YamaEngine/Rendering/BuiltinShaders.cs` | 310 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Rendering/BuiltinShaders.cs` | 461 |
-| `VSOutput` | `struct` | 1 | `YamaEngine/Rendering/BuiltinShaders.cs` | 469 |
-| `PSInput` | `struct` | 1 | `YamaEngine/Rendering/BuiltinShaders.cs` | 530 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Rendering/BuiltinShaders.cs` | 614 |
-| `VSOutput` | `struct` | 1 | `YamaEngine/Rendering/BuiltinShaders.cs` | 620 |
-| `PSInput` | `struct` | 1 | `YamaEngine/Rendering/BuiltinShaders.cs` | 650 |
-| `PSInput` | `struct` | 1 | `YamaEngine/Rendering/BuiltinShaders.cs` | 680 |
-| `PSInput` | `struct` | 5 | `YamaEngine/Rendering/BuiltinShaders.cs` | 716 |
+| `LineConstants` | `struct` | 23 | `YamaEngine/Rendering/BuiltinShaders.cs` | 64 |
 | `BuiltinShadersGLSL` | `class` | 0 | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 32 |
 | `FrameConstants` | `struct` | 9 | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 39 |
 | `ObjectConstants` | `struct` | 7 | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 53 |
@@ -502,10 +488,7 @@
 | `GridVertex` | `struct` | 4 | `YamaEngine/Rendering/EditorGridRenderer.cs` | 45 |
 | `GridSettings` | `class` | 14 | `YamaEngine/Rendering/EditorGridRenderer.cs` | 72 |
 | `GridRenderData` | `class` | 6 | `YamaEngine/Rendering/EditorGridRenderer.cs` | 141 |
-| `GridRenderer` | `class` | 8 | `YamaEngine/Rendering/EditorGridRenderer.cs` | 171 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Rendering/EditorGridRenderer.cs` | 508 |
-| `VSOutput` | `struct` | 0 | `YamaEngine/Rendering/EditorGridRenderer.cs` | 514 |
-| `PSInput` | `struct` | 7 | `YamaEngine/Rendering/EditorGridRenderer.cs` | 529 |
+| `GridRenderer` | `class` | 15 | `YamaEngine/Rendering/EditorGridRenderer.cs` | 171 |
 | `EditorPostProcessController` | `class` | 21 | `YamaEngine/Rendering/EditorPostProcess.cs` | 21 |
 | `SH2Coefficients` | `struct` | 10 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 49 |
 | `IrradianceProbe` | `struct` | 6 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 149 |
@@ -573,15 +556,7 @@
 | `FoliageDistributor` | `class` | 1 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2177 |
 | `FoliageGI` | `class` | 6 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2276 |
 | `FoliageRenderPipeline` | `class` | 12 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2348 |
-| `FoliageShaders` | `class` | 1 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2520 |
-| `FoliageInstance` | `struct` | 0 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2524 |
-| `VSOutput` | `struct` | 1 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2549 |
-| `PSInput` | `struct` | 1 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2612 |
-| `FoliageInstance` | `struct` | 0 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2672 |
-| `VSOutput` | `struct` | 1 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2691 |
-| `PSInput` | `struct` | 2 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2749 |
-| `FoliageInstance` | `struct` | 0 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2825 |
-| `IndirectDrawArgs` | `struct` | 0 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2833 |
+| `FoliageShaders` | `class` | 6 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2520 |
 | `FoliageDebugVisualizer` | `class` | 3 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2926 |
 | `FoliageUtils` | `class` | 5 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2965 |
 | `FoliageTypeManager` | `class` | 7 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 3022 |
@@ -817,10 +792,7 @@
 | `ParticleRenderer` | `class` | 5 | `YamaEngine/Rendering/ParticleRenderer.cs` | 38 |
 | `ParticleShaders` | `class` | 0 | `YamaEngine/Rendering/ParticleShaders.cs` | 18 |
 | `ParticleFrameConstants` | `struct` | 3 | `YamaEngine/Rendering/ParticleShaders.cs` | 25 |
-| `ParticleEmitterConstants` | `struct` | 7 | `YamaEngine/Rendering/ParticleShaders.cs` | 33 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Rendering/ParticleShaders.cs` | 67 |
-| `VSOutput` | `struct` | 1 | `YamaEngine/Rendering/ParticleShaders.cs` | 74 |
-| `PSInput` | `struct` | 4 | `YamaEngine/Rendering/ParticleShaders.cs` | 96 |
+| `ParticleEmitterConstants` | `struct` | 12 | `YamaEngine/Rendering/ParticleShaders.cs` | 33 |
 | `PathTracerMode` | `enum` | 0 | `YamaEngine/Rendering/PathTracer.cs` | 26 |
 | `PathTracerSettings` | `class` | 18 | `YamaEngine/Rendering/PathTracer.cs` | 39 |
 | `PathTracerReservoir` | `struct` | 8 | `YamaEngine/Rendering/PathTracer.cs` | 84 |
@@ -1152,9 +1124,7 @@
 | `AdaptiveShadowFilter` | `class` | 5 | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 1072 |
 | `ShadowFilteringSystem` | `class` | 10 | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 1164 |
 | `ShadowMapSystem` | `class` | 1 | `YamaEngine/Rendering/ShadowMapSystem.cs` | 19 |
-| `ShadowConstants` | `struct` | 10 | `YamaEngine/Rendering/ShadowMapSystem.cs` | 51 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Rendering/ShadowMapSystem.cs` | 222 |
-| `VSOutput` | `struct` | 1 | `YamaEngine/Rendering/ShadowMapSystem.cs` | 227 |
+| `ShadowConstants` | `struct` | 11 | `YamaEngine/Rendering/ShadowMapSystem.cs` | 51 |
 | `ShadowFilterMode` | `enum` | 0 | `YamaEngine/Rendering/ShadowSystem.cs` | 14 |
 | `ShadowAtlasPackMode` | `enum` | 0 | `YamaEngine/Rendering/ShadowSystem.cs` | 26 |
 | `CascadeSplitScheme` | `enum` | 0 | `YamaEngine/Rendering/ShadowSystem.cs` | 33 |
@@ -1185,9 +1155,7 @@
 | `SubsurfaceProfile` | `class` | 11 | `YamaEngine/Rendering/SkinRenderingSystem.cs` | 204 |
 | `SkinRenderingCB` | `struct` | 17 | `YamaEngine/Rendering/SkinRenderingSystem.cs` | 261 |
 | `SkinRenderingSystem` | `class` | 8 | `YamaEngine/Rendering/SkinRenderingSystem.cs` | 287 |
-| `SkinnedMeshShaders` | `class` | 1 | `YamaEngine/Rendering/SkinnedMeshShaders.cs` | 15 |
-| `SkinnedVSInput` | `struct` | 0 | `YamaEngine/Rendering/SkinnedMeshShaders.cs` | 53 |
-| `VSOutput` | `struct` | 2 | `YamaEngine/Rendering/SkinnedMeshShaders.cs` | 62 |
+| `SkinnedMeshShaders` | `class` | 3 | `YamaEngine/Rendering/SkinnedMeshShaders.cs` | 15 |
 | `SoftwareRasterConstants` | `class` | 5 | `YamaEngine/Rendering/SoftwareRasterizer.cs` | 30 |
 | `VisibilityBufferPixel` | `struct` | 14 | `YamaEngine/Rendering/SoftwareRasterizer.cs` | 49 |
 | `BinTriangleRef` | `struct` | 4 | `YamaEngine/Rendering/SoftwareRasterizer.cs` | 126 |
@@ -1268,15 +1236,7 @@
 | `TerrainRenderer` | `class` | 27 | `YamaEngine/Rendering/TerrainRenderer.cs` | 11 |
 | `TerrainVertex` | `struct` | 3 | `YamaEngine/Rendering/TerrainRenderer.cs` | 234 |
 | `TerrainConstants` | `struct` | 8 | `YamaEngine/Rendering/TerrainRenderer.cs` | 241 |
-| `TerrainShaders` | `class` | 1 | `YamaEngine/Rendering/TerrainShaders.cs` | 3 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Rendering/TerrainShaders.cs` | 15 |
-| `VSOutput` | `struct` | 1 | `YamaEngine/Rendering/TerrainShaders.cs` | 20 |
-| `PSInput` | `struct` | 1 | `YamaEngine/Rendering/TerrainShaders.cs` | 49 |
-| `HSInput` | `struct` | 0 | `YamaEngine/Rendering/TerrainShaders.cs` | 79 |
-| `HSOutput` | `struct` | 0 | `YamaEngine/Rendering/TerrainShaders.cs` | 80 |
-| `HSConstantOutput` | `struct` | 1 | `YamaEngine/Rendering/TerrainShaders.cs` | 81 |
-| `DSInput` | `struct` | 0 | `YamaEngine/Rendering/TerrainShaders.cs` | 105 |
-| `DSOutput` | `struct` | 0 | `YamaEngine/Rendering/TerrainShaders.cs` | 110 |
+| `TerrainShaders` | `class` | 4 | `YamaEngine/Rendering/TerrainShaders.cs` | 3 |
 | `TextureFormat` | `enum` | 0 | `YamaEngine/Rendering/TextureManager.cs` | 28 |
 | `TextureImportSettings` | `class` | 7 | `YamaEngine/Rendering/TextureManager.cs` | 45 |
 | `TextureManager` | `class` | 22 | `YamaEngine/Rendering/TextureManager.cs` | 76 |
@@ -1430,9 +1390,4 @@
 | `WorldRenderer` | `class` | 22 | `YamaEngine/Rendering/WorldRenderer.cs` | 13 |
 | `WorldChunk` | `class` | 8 | `YamaEngine/Rendering/WorldRenderer.cs` | 166 |
 | `Vector2Int` | `struct` | 5 | `YamaEngine/Rendering/WorldRenderer.cs` | 187 |
-| `WorldShaders` | `class` | 1 | `YamaEngine/Rendering/WorldShaders.cs` | 25 |
-| `GeometryBufferOutput` | `struct` | 0 | `YamaEngine/Rendering/WorldShaders.cs` | 65 |
-| `VertexInput` | `struct` | 0 | `YamaEngine/Rendering/WorldShaders.cs` | 74 |
-| `VSOutputDepth` | `struct` | 0 | `YamaEngine/Rendering/WorldShaders.cs` | 83 |
-| `VSOutputGeometryBuffer` | `struct` | 0 | `YamaEngine/Rendering/WorldShaders.cs` | 89 |
-| `VSOutputFullscreen` | `struct` | 11 | `YamaEngine/Rendering/WorldShaders.cs` | 100 |
+| `WorldShaders` | `class` | 12 | `YamaEngine/Rendering/WorldShaders.cs` | 25 |

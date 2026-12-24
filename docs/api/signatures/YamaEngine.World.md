@@ -9,7 +9,7 @@
 | --- | --- |
 | 签名条数 | 1105 |
 | 不同成员名 | 756 |
-| 涉及类型 | 112 |
+| 涉及类型 | 111 |
 
 ---
 
@@ -216,9 +216,9 @@
 | `Disconnect` | `PCGGraph` | `void Disconnect(PCGEdge edge)` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 607 |
 | `Dispose` | `GrassChunkPool` | `void Dispose()` | `YamaEngine/World/LandscapeGrassSystem.cs` | 549 |
 | `Dispose` | `GrassInteractionSystem` | `void Dispose()` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1359 |
+| `Dispose` | `GrassRenderer` | `void Dispose()` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1185 |
 | `Dispose` | `LandscapeGrassSystem` | `void Dispose()` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1489 |
 | `Dispose` | `StreamingThreadPool` | `void Dispose()` | `YamaEngine/World/StreamingSystem.cs` | 451 |
-| `Dispose` | `VSOut` | `void Dispose()` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1185 |
 | `DistanceScore` | `PriorityRequest` | `float DistanceScore` | `YamaEngine/World/StreamingSystem.cs` | 555 |
 | `DistanceTo` | `StreamingChunk` | `float DistanceTo(Vector3 point)` | `YamaEngine/World/WorldStreamingSystem.cs` | 126 |
 | `DistanceToCamera` | `StreamingLevel` | `float DistanceToCamera` | `YamaEngine/World/SceneStreamingSystem.cs` | 87 |
@@ -312,7 +312,7 @@
 | `Generate` | `RockDistributionGenerator` | `PCGPointData Generate(int seed, IPCGSpawner? spawner = null, int maxPoints = 3000)` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 2151 |
 | `GenerateDefaultHLODLevels` | `HLODManager` | `void GenerateDefaultHLODLevels(float farDistance = 2000f)` | `YamaEngine/World/SceneStreamingSystem.cs` | 1050 |
 | `GenerateFlat` | `TerrainHeightmap` | `void GenerateFlat()` | `YamaEngine/World/TerrainSystem.cs` | 59 |
-| `GenerateInstances` | `VSOut` | `void GenerateInstances(` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1084 |
+| `GenerateInstances` | `GrassRenderer` | `void GenerateInstances(` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1084 |
 | `GeneratePerlin` | `TerrainHeightmap` | `void GeneratePerlin(float amp=50, float freq=0.005f, int octs=4)` | `YamaEngine/World/TerrainSystem.cs` | 61 |
 | `Get` | `TerrainSplatmap` | `float Get(int x,int y,int l)` | `YamaEngine/World/TerrainSystem.cs` | 118 |
 | `GetActiveCells` | `WorldStreamingGridSystem` | `List<WorldCell> GetActiveCells()` | `YamaEngine/World/WorldStreamingGrid.cs` | 1575 |
@@ -426,7 +426,7 @@
 | `IndexCountPerInstance` | `GrassCullCB` | `uint IndexCountPerInstance` | `YamaEngine/World/LandscapeGrassSystem.cs` | 153 |
 | `IndexCountPerInstance` | `GrassIndirectArgs` | `uint IndexCountPerInstance` | `YamaEngine/World/LandscapeGrassSystem.cs` | 133 |
 | `IndirectArgsBuffer` | `GrassChunk` | `RHIBuffer IndirectArgsBuffer` | `YamaEngine/World/LandscapeGrassSystem.cs` | 410 |
-| `Initialize` | `VSOut` | `void Initialize()` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1076 |
+| `Initialize` | `GrassRenderer` | `void Initialize()` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1076 |
 | `InputPins` | `PCGGraphNode` | `IReadOnlyList<PCGPin> InputPins` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 509 |
 | `InstanceBuffer` | `GrassChunk` | `RHIBuffer InstanceBuffer` | `YamaEngine/World/LandscapeGrassSystem.cs` | 406 |
 | `InstanceCount` | `GrassCullCB` | `uint InstanceCount` | `YamaEngine/World/LandscapeGrassSystem.cs` | 149 |
@@ -770,9 +770,9 @@
 | `RemoveLevel` | `WorldComposition` | `bool RemoveLevel(Guid id)` | `YamaEngine/World/StreamingSystem.cs` | 595 |
 | `RemoveNode` | `PCGGraph` | `void RemoveNode(IPCGNode node)` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 588 |
 | `RemoveVolume` | `WorldStreamingSystem` | `bool RemoveVolume(Guid volumeId)` | `YamaEngine/World/WorldStreamingSystem.cs` | 634 |
+| `Render` | `GrassRenderer` | `void Render(RHICommandList cmd, IEnumerable<GrassChunk> chunks, GrassRenderCB renderCB,` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1048 |
+| `Render` | `GrassRenderer` | `void Render(RHICommandList cmd, Matrix4x4 viewProj, Vector3 cameraPos, RHITexture depth,` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1098 |
 | `Render` | `LandscapeGrassSystem` | `void Render(RHICommandList cmd, Vector3 cameraPos, Matrix4x4 viewProj, float time,` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1458 |
-| `Render` | `VSOut` | `void Render(RHICommandList cmd, IEnumerable<GrassChunk> chunks, GrassRenderCB renderCB,` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1048 |
-| `Render` | `VSOut` | `void Render(RHICommandList cmd, Matrix4x4 viewProj, Vector3 cameraPos, RHITexture depth,` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1098 |
 | `RenderBillboardGrass` | `GrassRenderer` | `void RenderBillboardGrass(RHICommandList cmd,` | `YamaEngine/World/LandscapeGrassSystem.cs` | 856 |
 | `RenderMeshGrass` | `GrassRenderer` | `void RenderMeshGrass(RHICommandList cmd, RHIBuffer billboardInstanceBuffer,` | `YamaEngine/World/LandscapeGrassSystem.cs` | 849 |
 | `Renderer` | `LandscapeGrassSystem` | `GrassRenderer Renderer` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1395 |
@@ -829,8 +829,8 @@
 | `SetCurrentLevel` | `WorldStreamingGridSystem` | `bool SetCurrentLevel(Guid levelId)` | `YamaEngine/World/WorldStreamingGrid.cs` | 759 |
 | `SetDataLayerLoaded` | `WorldStreamingGridSystem` | `void SetDataLayerLoaded(Guid layerId, bool loaded)` | `YamaEngine/World/WorldStreamingGrid.cs` | 1670 |
 | `SetH` | `TerrainHeightmap` | `void SetH(int x, int y, float v)` | `YamaEngine/World/TerrainSystem.cs` | 42 |
+| `SetHzbTexture` | `GrassRenderer` | `void SetHzbTexture(RHIDescriptorHandle hzbSRV)` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1042 |
 | `SetHzbTexture` | `LandscapeGrassSystem` | `void SetHzbTexture(RHIDescriptorHandle hzbSRV)` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1480 |
-| `SetHzbTexture` | `VSOut` | `void SetHzbTexture(RHIDescriptorHandle hzbSRV)` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1042 |
 | `SetLoaded` | `DataLayer` | `void SetLoaded(bool loaded)` | `YamaEngine/World/WorldStreamingGrid.cs` | 347 |
 | `SetMemoryBudget` | `SceneStreamingManager` | `void SetMemoryBudget(long bytes)` | `YamaEngine/World/SceneStreamingSystem.cs` | 692 |
 | `SetMemoryBudget` | `WorldStreamingSystem` | `void SetMemoryBudget(long budgetKB)` | `YamaEngine/World/WorldStreamingSystem.cs` | 1341 |

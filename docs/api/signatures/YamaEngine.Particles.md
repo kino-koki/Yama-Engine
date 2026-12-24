@@ -9,7 +9,7 @@
 | --- | --- |
 | 签名条数 | 1824 |
 | 不同成员名 | 993 |
-| 涉及类型 | 220 |
+| 涉及类型 | 218 |
 
 ---
 
@@ -24,28 +24,28 @@
 | `ActiveParticleCount` | `FlowVFXSimulationReal` | `int ActiveParticleCount` | `YamaEngine/Particles/FlowVFXSimulationReal.cs` | 305 |
 | `ActivePath` | `FlowVFXSystemRuntime` | `FlowVFXSimulationPath ActivePath` | `YamaEngine/Particles/FlowVFXSystem.cs` | 1879 |
 | `AddAttractor` | `GPUForceFieldIntegrator` | `void AddAttractor(Vector3 center, float strength, float radius, float falloff = 2f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1074 |
-| `AddAttractor` | `Particle` | `void AddAttractor(Vector3 center, float strength, float radius, float falloff = 2f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1922 |
+| `AddAttractor` | `GPUParticleComputePipeline` | `void AddAttractor(Vector3 center, float strength, float radius, float falloff = 2f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1922 |
 | `AddBinding` | `FlowVFXParameterStore` | `void AddBinding(string name, FlowVFXParameterType type, uint cbRegister, uint byteOffset)` | `YamaEngine/Particles/FlowVFXSystem.cs` | 246 |
 | `AddBurst` | `SpawnAccumulator` | `void AddBurst(float time, int count, bool loop = false, int loopCount = 0, float loopInterval = 1f)` | `YamaEngine/Particles/FlowVFXSimulationReal.cs` | 210 |
-| `AddCollider` | `VSOut` | `void AddCollider(GPUColliderData col)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 1001 |
+| `AddCollider` | `GPUParticleSystem` | `void AddCollider(GPUColliderData col)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 1001 |
 | `AddConfig` | `FlowVFXSubEmitterHandler` | `void AddConfig(FlowVFXSubEmitterConfig config)` | `YamaEngine/Particles/FlowVFXSystem.cs` | 943 |
 | `AddConst` | `FlowVFXScriptReal` | `int AddConst(float value)` | `YamaEngine/Particles/FlowVFXScriptReal.cs` | 154 |
 | `AddConst` | `FlowVFXScriptReal` | `int AddConst(Vector3 value)` | `YamaEngine/Particles/FlowVFXScriptReal.cs` | 155 |
 | `AddConst` | `FlowVFXScriptReal` | `int AddConst(Vector4 value)` | `YamaEngine/Particles/FlowVFXScriptReal.cs` | 156 |
 | `AddCurlNoise` | `GPUForceFieldIntegrator` | `void AddCurlNoise(float strength, float frequency, float speed)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1055 |
-| `AddCurlNoise` | `Particle` | `void AddCurlNoise(float strength, float frequency, float speed)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1916 |
+| `AddCurlNoise` | `GPUParticleComputePipeline` | `void AddCurlNoise(float strength, float frequency, float speed)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1916 |
 | `AddDataInterface` | `FlowVFXScriptReal` | `int AddDataInterface(FlowVFXDataInterfaceReal di)` | `YamaEngine/Particles/FlowVFXScriptReal.cs` | 147 |
 | `AddDependency` | `FlowVFXSystem` | `void AddDependency(string emitterName, string dependsOn)` | `YamaEngine/Particles/FlowVFXParticleSystem.cs` | 928 |
 | `AddDrag` | `GPUForceFieldIntegrator` | `void AddDrag(float strength)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1128 |
 | `AddEmitter` | `BeamSystem` | `BeamEmitter AddEmitter(BeamEmitter emitter)` | `YamaEngine/Particles/ParticleBeamSystem.cs` | 815 |
 | `AddEmitter` | `FlowVFXSystem` | `FlowVFXEmitter AddEmitter(FlowVFXEmitter emitter)` | `YamaEngine/Particles/FlowVFXParticleSystem.cs` | 921 |
-| `AddEmitter` | `VSOut` | `void AddEmitter(GPUEmitterDesc desc)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 990 |
+| `AddEmitter` | `GPUParticleSystem` | `void AddEmitter(GPUEmitterDesc desc)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 990 |
 | `AddForce` | `FlowVFXForceModule` | `FlowVFXForceField AddForce(FlowVFXForceType type, float strength, Vector3? direction = null, Vector3? center = null)` | `YamaEngine/Particles/FlowVFXParticleSystem.cs` | 669 |
 | `AddForce` | `GPUForceFieldIntegrator` | `void AddForce(GPUForceFieldData ff)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1161 |
-| `AddForceField` | `Particle` | `void AddForceField(GPUForceFieldData ff)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1904 |
-| `AddForceField` | `VSOut` | `void AddForceField(GPUForceFieldData ff)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 993 |
+| `AddForceField` | `GPUParticleComputePipeline` | `void AddForceField(GPUForceFieldData ff)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1904 |
+| `AddForceField` | `GPUParticleSystem` | `void AddForceField(GPUForceFieldData ff)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 993 |
 | `AddGravity` | `GPUForceFieldIntegrator` | `void AddGravity(Vector3 direction, float strength = 1f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1019 |
-| `AddGravity` | `Particle` | `void AddGravity(Vector3 direction, float strength = 1f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1910 |
+| `AddGravity` | `GPUParticleComputePipeline` | `void AddGravity(Vector3 direction, float strength = 1f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1910 |
 | `AddInput` | `FlowVFXModule` | `FlowVFXParameter AddInput(string name, FlowVFXParameterType type)` | `YamaEngine/Particles/FlowVFXParticleSystem.cs` | 340 |
 | `AddInput` | `ScriptNode` | `ScriptPin AddInput(string n, ScriptPinType t)` | `YamaEngine/Particles/FlowVFXScript.cs` | 122 |
 | `AddKey` | `DIDataInterfaceCurve` | `void AddKey(float time, float value, float inT = 0f, float outT = 0f)` | `YamaEngine/Particles/FlowVFXDataInterfaceReal.cs` | 74 |
@@ -58,7 +58,7 @@
 | `AddRadial` | `GPUForceFieldIntegrator` | `void AddRadial(Vector3 center, float strength, float radius)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1146 |
 | `AddRenderModule` | `FlowVFXSimulationReal` | `void AddRenderModule(FlowVFXModuleReal module)` | `YamaEngine/Particles/FlowVFXSimulationReal.cs` | 514 |
 | `AddRepeller` | `GPUForceFieldIntegrator` | `void AddRepeller(Vector3 center, float strength, float radius, float falloff = 2f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1093 |
-| `AddRepeller` | `Particle` | `void AddRepeller(Vector3 center, float strength, float radius, float falloff = 2f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1928 |
+| `AddRepeller` | `GPUParticleComputePipeline` | `void AddRepeller(Vector3 center, float strength, float radius, float falloff = 2f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1928 |
 | `AddSpawnModule` | `FlowVFXSimulationReal` | `void AddSpawnModule(FlowVFXModuleReal module)` | `YamaEngine/Particles/FlowVFXSimulationReal.cs` | 508 |
 | `AddStop` | `DIDataInterfaceGradient` | `void AddStop(float time, Vector4 color)` | `YamaEngine/Particles/FlowVFXDataInterfaceReal.cs` | 157 |
 | `AddTarget` | `ChainLightningParams` | `void AddTarget(Vector3 position)` | `YamaEngine/Particles/ParticleBeamSystem.cs` | 301 |
@@ -67,7 +67,7 @@
 | `AddVelocity` | `FlowVFXSimulationContext` | `void AddVelocity(int i, Vector3 dv)` | `YamaEngine/Particles/FlowVFXParticleSystem.cs` | 811 |
 | `AddVortex` | `GPUForceFieldIntegrator` | `void AddVortex(Vector3 center, Vector3 axis, float strength, float radius)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1112 |
 | `AddWind` | `GPUForceFieldIntegrator` | `void AddWind(Vector3 direction, float strength, float gustFrequency = 0.5f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1037 |
-| `AddWind` | `Particle` | `void AddWind(Vector3 direction, float strength, float gustFrequency = 0.5f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1934 |
+| `AddWind` | `GPUParticleComputePipeline` | `void AddWind(Vector3 direction, float strength, float gustFrequency = 0.5f)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1934 |
 | `Advance` | `EmitterSpawnState` | `SpawnState Advance(float dt)` | `YamaEngine/Particles/FlowVFXEmitterReal.cs` | 110 |
 | `AdvanceFrame` | `FlowVFXDataChannel` | `void AdvanceFrame(uint frameNumber)` | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 493 |
 | `AdvanceFrame` | `FlowVFXDataChannelManager` | `void AdvanceFrame()` | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 811 |
@@ -284,7 +284,7 @@
 | `CreateVec3` | `FlowVFXParameter` | `static FlowVFXParameter CreateVec3(string name, Vector3 value)` | `YamaEngine/Particles/FlowVFXParticleSystem.cs` | 66 |
 | `CreateWriter` | `FlowVFXDataChannel` | `DataChannelWriter CreateWriter(string name = "Writer")` | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 422 |
 | `CreateWriter` | `FlowVFXDataChannelManager` | `DataChannelWriter CreateWriter(string channelName, string writerName = "Writer")` | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 844 |
-| `Cull` | `Particle` | `void Cull(RHICommandList cmd, RHIBuffer particleBuffer, RHIBuffer aliveListBuffer,` | `YamaEngine/Particles/GPUParticleCompute.cs` | 771 |
+| `Cull` | `ParticleFrustumCuller` | `void Cull(RHICommandList cmd, RHIBuffer particleBuffer, RHIBuffer aliveListBuffer,` | `YamaEngine/Particles/GPUParticleCompute.cs` | 771 |
 | `CullKernel` | `GPUParticleComputePipeline` | `GPUComputeKernel? CullKernel` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1533 |
 | `CullPSO` | `FlowVFXGPUDispatchDesc` | `RHIPipelineState? CullPSO` | `YamaEngine/Particles/FlowVFXSystem.cs` | 1676 |
 | `Culler` | `GPUParticleComputePipeline` | `ParticleFrustumCuller? Culler` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1519 |
@@ -368,17 +368,17 @@
 | `Dispose` | `FlowVFXInstance` | `void Dispose()` | `YamaEngine/Particles/FlowVFXParticleSystem.cs` | 1271 |
 | `Dispose` | `FlowVFXParameterStore` | `void Dispose()` | `YamaEngine/Particles/FlowVFXSystem.cs` | 388 |
 | `Dispose` | `FlowVFXSystemRuntime` | `void Dispose()` | `YamaEngine/Particles/FlowVFXSystem.cs` | 2010 |
-| `Dispose` | `ForceField` | `void Dispose()` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1274 |
 | `Dispose` | `GPUComputeKernel` | `void Dispose()` | `YamaEngine/Particles/GPUParticleCompute.cs` | 191 |
 | `Dispose` | `GPUCurveSampler` | `void Dispose()` | `YamaEngine/Particles/GPUParticleCompute.cs` | 962 |
+| `Dispose` | `GPUForceFieldIntegrator` | `void Dispose()` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1274 |
+| `Dispose` | `GPUParticleComputePipeline` | `void Dispose()` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1939 |
 | `Dispose` | `GPUParticlePool` | `void Dispose()` | `YamaEngine/Particles/GPUParticleCompute.cs` | 424 |
+| `Dispose` | `GPUParticleSystem` | `void Dispose()` | `YamaEngine/Particles/GPUParticleSystem.cs` | 1185 |
 | `Dispose` | `IndirectDrawGenerator` | `void Dispose()` | `YamaEngine/Particles/GPUParticleCompute.cs` | 584 |
-| `Dispose` | `Particle` | `void Dispose()` | `YamaEngine/Particles/GPUParticleCompute.cs` | 798 |
-| `Dispose` | `Particle` | `void Dispose()` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1939 |
 | `Dispose` | `ParticleDistanceSorter` | `void Dispose()` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1471 |
+| `Dispose` | `ParticleFrustumCuller` | `void Dispose()` | `YamaEngine/Particles/GPUParticleCompute.cs` | 798 |
 | `Dispose` | `ParticleSOA` | `void Dispose()` | `YamaEngine/Particles/ParticleModules.cs` | 362 |
 | `Dispose` | `ScriptParameterBinding` | `void Dispose()` | `YamaEngine/Particles/FlowVFXScript.cs` | 663 |
-| `Dispose` | `VSOut` | `void Dispose()` | `YamaEngine/Particles/GPUParticleSystem.cs` | 1185 |
 | `DistanceAccumulator` | `EmissionModule` | `float DistanceAccumulator` | `YamaEngine/Particles/ParticleSystem.cs` | 80 |
 | `DistanceFalloff` | `ChainLightningParams` | `float DistanceFalloff = 0.5f` | `YamaEngine/Particles/ParticleBeamSystem.cs` | 288 |
 | `DistancePerParticle` | `FlowVFXEmitterReal` | `float DistancePerParticle = 0.5f` | `YamaEngine/Particles/FlowVFXEmitterReal.cs` | 678 |
@@ -589,7 +589,7 @@
 | `ForEachAlive` | `ParticleModuleBase` | `static void ForEachAlive(ParticleSOA data, Action<int> body)` | `YamaEngine/Particles/ParticleModules.cs` | 408 |
 | `ForSingle` | `FlowVFXModuleReal` | `void ForSingle(FlowVFXParticleDataReal particles, int startIndex, int count, Action<int, float> body)` | `YamaEngine/Particles/FlowVFXModulesReal.cs` | 74 |
 | `ForceFieldBuffer` | `GPUForceFieldIntegrator` | `RHIBuffer? ForceFieldBuffer` | `YamaEngine/Particles/GPUParticleCompute.cs` | 990 |
-| `ForceFields` | `ForceField` | `IReadOnlyList<GPUForceFieldData> ForceFields` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1272 |
+| `ForceFields` | `GPUForceFieldIntegrator` | `IReadOnlyList<GPUForceFieldData> ForceFields` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1272 |
 | `ForceFields` | `GPUParticleSystem` | `IReadOnlyList<GPUForceFieldData> ForceFields` | `YamaEngine/Particles/GPUParticleSystem.cs` | 564 |
 | `ForceIntegrator` | `GPUParticleComputePipeline` | `GPUForceFieldIntegrator? ForceIntegrator` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1525 |
 | `ForkDepth` | `LightningParams` | `int ForkDepth = 2` | `YamaEngine/Particles/ParticleBeamSystem.cs` | 273 |
@@ -1124,9 +1124,9 @@
 | `RegisterAll` | `PresetDataChannels` | `static void RegisterAll(FlowVFXDataChannelManager manager)` | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 903 |
 | `RegisterChannel` | `FlowVFXDataChannelManager` | `FlowVFXDataChannel RegisterChannel(string name, DataChannelType type, int capacity)` | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 787 |
 | `RegisterColorCurve` | `GPUCurveSampler` | `void RegisterColorCurve(string name, ColorCurve curve)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 863 |
-| `RegisterColorCurve` | `Particle` | `void RegisterColorCurve(string name, ColorCurve curve)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1898 |
+| `RegisterColorCurve` | `GPUParticleComputePipeline` | `void RegisterColorCurve(string name, ColorCurve curve)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1898 |
 | `RegisterCount` | `FlowVFXScriptReal` | `int RegisterCount` | `YamaEngine/Particles/FlowVFXScriptReal.cs` | 137 |
-| `RegisterCurve` | `Particle` | `void RegisterCurve(string name, ParticleCurve curve)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1892 |
+| `RegisterCurve` | `GPUParticleComputePipeline` | `void RegisterCurve(string name, ParticleCurve curve)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1892 |
 | `RegisterEmitter` | `FlowVFXGPUComputeDispatcher` | `void RegisterEmitter(string emitterName, FlowVFXGPUDispatchDesc desc)` | `YamaEngine/Particles/FlowVFXSystem.cs` | 1729 |
 | `RegisterEmitterParameter` | `FlowVFXParameterStore` | `FlowVFXParameter RegisterEmitterParameter(string emitterName, string name, FlowVFXParameterType type)` | `YamaEngine/Particles/FlowVFXSystem.cs` | 125 |
 | `RegisterModuleParameter` | `FlowVFXParameterStore` | `FlowVFXParameter RegisterModuleParameter(string emitterName, string moduleName, string name, FlowVFXParameterType type)` | `YamaEngine/Particles/FlowVFXSystem.cs` | 138 |
@@ -1138,7 +1138,7 @@
 | `Release` | `FlowVFXParticleDataReal` | `void Release(int idx)` | `YamaEngine/Particles/FlowVFXParticleSimulationReal.cs` | 109 |
 | `RemoveAt` | `GPUForceFieldIntegrator` | `void RemoveAt(int index)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1169 |
 | `RemoveEmitter` | `BeamSystem` | `bool RemoveEmitter(BeamEmitter emitter)` | `YamaEngine/Particles/ParticleBeamSystem.cs` | 822 |
-| `Render` | `VSOut` | `void Render(RHICommandList cmd, RHIDescriptorHandle rtv, RHIDescriptorHandle? dsv, RHIViewport viewport)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 1140 |
+| `Render` | `GPUParticleSystem` | `void Render(RHICommandList cmd, RHIDescriptorHandle rtv, RHIDescriptorHandle? dsv, RHIViewport viewport)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 1140 |
 | `RenderModules` | `FlowVFXParticleSimulationReal` | `List<FlowVFXModuleReal> RenderModules` | `YamaEngine/Particles/FlowVFXParticleSimulationReal.cs` | 253 |
 | `RenderType` | `FlowVFXRenderModule` | `FlowVFXRenderType RenderType = FlowVFXRenderType.Sprite` | `YamaEngine/Particles/FlowVFXParticleSystem.cs` | 530 |
 | `RenderType` | `GPUEmitterDesc` | `GPUParticleRenderType RenderType = GPUParticleRenderType.Billboard` | `YamaEngine/Particles/GPUParticleSystem.cs` | 235 |
@@ -1265,7 +1265,7 @@
 | `SetColorNode` | `SetColorNode` | `SetColorNode(uint id) : base(id, "SetColor", ScriptNodeCategory.Output)` | `YamaEngine/Particles/FlowVFXScript.cs` | 270 |
 | `SetCurve` | `FlowVFXCurveDataInterface` | `void SetCurve(ParticleCurve curve)` | `YamaEngine/Particles/FlowVFXParticleSystem.cs` | 195 |
 | `SetDataInterface` | `FlowVFXEmitter` | `void SetDataInterface(string name, FlowVFXDataInterface di)` | `YamaEngine/Particles/FlowVFXParticleSystem.cs` | 883 |
-| `SetDepthTexture` | `VSOut` | `void SetDepthTexture(RHITexture depth)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 1009 |
+| `SetDepthTexture` | `GPUParticleSystem` | `void SetDepthTexture(RHITexture depth)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 1009 |
 | `SetExpression` | `ScriptCompileContext` | `void SetExpression(ScriptPin pin, string expr)` | `YamaEngine/Particles/FlowVFXScript.cs` | 559 |
 | `SetFloat` | `FlowVFXAttributeInterface` | `void SetFloat(FlowVFXAttributeType attr, int index, float value)` | `YamaEngine/Particles/FlowVFXSystem.cs` | 607 |
 | `SetFloat` | `FlowVFXParameterStore` | `void SetFloat(string name, float value)` | `YamaEngine/Particles/FlowVFXSystem.cs` | 178 |
@@ -1498,11 +1498,11 @@
 | `Update` | `DataChannelPumpSystem` | `void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/Particles/FlowVFXDataChannel.cs` | 747 |
 | `Update` | `EcsParticleBridge` | `void Update(float deltaTime, Vector3 cameraPosition)` | `YamaEngine/Particles/EcsParticleBridge.cs` | 43 |
 | `Update` | `FlowVFXEmitterLifecycle` | `int Update(float dt, float rateOverTime)` | `YamaEngine/Particles/FlowVFXSystem.cs` | 1167 |
-| `Update` | `Particle` | `void Update(float dt, Vector3 cameraPos, Matrix4x4 viewProj, GPUEmitterParams emitterParams)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1780 |
+| `Update` | `GPUParticleComputePipeline` | `void Update(float dt, Vector3 cameraPos, Matrix4x4 viewProj, GPUEmitterParams emitterParams)` | `YamaEngine/Particles/GPUParticleCompute.cs` | 1780 |
+| `Update` | `GPUParticleSystem` | `void Update(float dt, Vector3 cameraPos, Matrix4x4 view, Matrix4x4 proj)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 1026 |
 | `Update` | `ParticleEffect` | `void Update(float dt, Vector3 cameraPos)` | `YamaEngine/Particles/ParticleSystem.cs` | 447 |
 | `Update` | `ParticleModulePipeline` | `void Update(float dt, Vector3 cameraPos, Vector3 emitterPos, Matrix4x4 view, Matrix4x4 proj)` | `YamaEngine/Particles/ParticleModules.cs` | 1000 |
 | `Update` | `ParticleSystemCore` | `void Update(float dt, Vector3 cameraPos)` | `YamaEngine/Particles/ParticleSystem.cs` | 329 |
-| `Update` | `VSOut` | `void Update(float dt, Vector3 cameraPos, Matrix4x4 view, Matrix4x4 proj)` | `YamaEngine/Particles/GPUParticleSystem.cs` | 1026 |
 | `UpdateModules` | `FlowVFXParticleSimulationReal` | `List<FlowVFXModuleReal> UpdateModules` | `YamaEngine/Particles/FlowVFXParticleSimulationReal.cs` | 250 |
 | `Upload` | `ScriptParameterBinding` | `void Upload()` | `YamaEngine/Particles/FlowVFXScript.cs` | 639 |
 | `UploadDirty` | `FlowVFXParameterStore` | `void UploadDirty(RHICommandList cmd)` | `YamaEngine/Particles/FlowVFXSystem.cs` | 304 |

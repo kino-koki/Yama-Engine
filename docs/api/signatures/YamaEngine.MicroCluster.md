@@ -9,7 +9,7 @@
 | --- | --- |
 | 签名条数 | 191 |
 | 不同成员名 | 167 |
-| 涉及类型 | 22 |
+| 涉及类型 | 21 |
 
 ---
 
@@ -45,10 +45,10 @@
 | `ClusterBuffer` | `MicroClusterVisibility` | `RHIBuffer? ClusterBuffer` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 85 |
 | `ClusterCount` | `MicroClusterFileHeader` | `uint ClusterCount` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 638 |
 | `ClusterCount` | `MicroClusterMeshHeader` | `uint ClusterCount` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 738 |
-| `ClusterCullCS` | `EdgeCollapseCandidate` | `const string ClusterCullCS = @"` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 401 |
+| `ClusterCullCS` | `MicroClusterComputeShaders` | `const string ClusterCullCS =` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 401 |
 | `ClusterId` | `MicroClusterCluster` | `int ClusterId` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 30 |
-| `ClusterRenderPS` | `VS_OUTPUT` | `const string ClusterRenderPS = @"` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 763 |
-| `ClusterRenderVS` | `EdgeCollapseCandidate` | `const string ClusterRenderVS = @"` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 598 |
+| `ClusterRenderPS` | `VS_OUTPUT` | `const string ClusterRenderPS =` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 763 |
+| `ClusterRenderVS` | `MicroClusterComputeShaders` | `const string ClusterRenderVS =` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 598 |
 | `ClusterVertex` | `ClusterVertex` | `ClusterVertex(Vector3 position, Vector3 normal, Vector2 uv)` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 180 |
 | `Clusterize` | `MicroClusterClusterizer` | `List<MicroClusterCluster> Clusterize(Mesh mesh)` | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 37 |
 | `CompressCluster` | `MicroClusterDataCompression` | `byte[] CompressCluster(MicroClusterCluster cluster)` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 1028 |
@@ -71,7 +71,7 @@
 | `Dispose` | `MicroClusterClusterizer` | `void Dispose()` | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 35 |
 | `Dispose` | `MicroClusterStreaming` | `void Dispose()` | `YamaEngine/MicroCluster/MicroClusterStreaming.cs` | 124 |
 | `Dispose` | `MicroClusterVisibility` | `void Dispose()` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 412 |
-| `EdgeCollapseCS` | `PS_INPUT` | `const string EdgeCollapseCS = @"` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 957 |
+| `EdgeCollapseCS` | `PS_INPUT` | `const string EdgeCollapseCS =` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 957 |
 | `Encode` | `NormalOctahedralEncoder` | `static void Encode(Vector3 normal, out ushort octX, out ushort octY)` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 499 |
 | `EncodeToUInt32` | `NormalOctahedralEncoder` | `static uint EncodeToUInt32(Vector3 normal)` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 600 |
 | `EndFrame` | `MicroClusterVisibility` | `void EndFrame()` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 295 |
@@ -99,8 +99,8 @@
 | `HeaderSize` | `MicroClusterFileHeader` | `static readonly int HeaderSize = 28` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 647 |
 | `HeaderSize` | `MicroClusterMeshHeader` | `static readonly int HeaderSize = 56` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 768 |
 | `Id` | `MicroClusterCluster` | `int Id` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 77 |
-| `ImpostorRenderPS` | `IMPOSTOR_VS_OUTPUT` | `const string ImpostorRenderPS = @"` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1398 |
-| `ImpostorRenderVS` | `PS_INPUT` | `const string ImpostorRenderVS = @"` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1218 |
+| `ImpostorRenderPS` | `IMPOSTOR_VS_OUTPUT` | `const string ImpostorRenderPS =` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1398 |
+| `ImpostorRenderVS` | `PS_INPUT` | `const string ImpostorRenderVS =` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1218 |
 | `Index` | `Triangle` | `int Index` | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 106 |
 | `Indices` | `Mesh` | `List<int> Indices` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 213 |
 | `Indices` | `MicroClusterCluster` | `List<ushort> Indices` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 36 |
@@ -172,7 +172,7 @@
 | `ScreenSpaceError` | `MicroClusterClusterData` | `float ScreenSpaceError` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 61 |
 | `SetMaxStreamingBandwidth` | `MicroClusterStreaming` | `void SetMaxStreamingBandwidth(long bytesPerSecond)` | `YamaEngine/MicroCluster/MicroClusterStreaming.cs` | 38 |
 | `ShaderNames` | `IMPOSTOR_PS_INPUT` | `static readonly string[] ShaderNames = new string[]` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1585 |
-| `SharedHLSLHeader` | `MicroClusterComputeShaders` | `const string SharedHLSLHeader = @"` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 146 |
+| `SharedHLSLHeader` | `MicroClusterComputeShaders` | `const string SharedHLSLHeader =` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 146 |
 | `SharesEdge` | `Triangle` | `bool SharesEdge(Triangle other)` | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 118 |
 | `TargetTrianglesPerCluster` | `MicroClusterClusterizer` | `int TargetTrianglesPerCluster` | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 15 |
 | `ToArray` | `BitStream` | `byte[] ToArray()` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 392 |

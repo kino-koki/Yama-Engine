@@ -7,7 +7,7 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 174 |
+| 类型声明 | 169 |
 | 公开/受保护成员 | 1009 |
 | 涉及源文件 | 19 |
 
@@ -77,12 +77,7 @@
 | `ContentCatalogEntry` | `record` | 0 | `YamaEngine/Assets/AssetImportPipelineV2.cs` | 213 |
 | `ContentCatalogBuilderV2` | `class` | 4 | `YamaEngine/Assets/AssetImportPipelineV2.cs` | 215 |
 | `AssetMeta` | `class` | 10 | `YamaEngine/Assets/AssetMeta.cs` | 5 |
-| `EngineBuiltinShaders` | `class` | 1 | `YamaEngine/Assets/EngineContent.cs` | 26 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Assets/EngineContent.cs` | 41 |
-| `VSOutput` | `struct` | 1 | `YamaEngine/Assets/EngineContent.cs` | 49 |
-| `PSInput` | `struct` | 1 | `YamaEngine/Assets/EngineContent.cs` | 95 |
-| `VSInput` | `struct` | 0 | `YamaEngine/Assets/EngineContent.cs` | 130 |
-| `VSOutput` | `struct` | 2 | `YamaEngine/Assets/EngineContent.cs` | 135 |
+| `EngineBuiltinShaders` | `class` | 5 | `YamaEngine/Assets/EngineContent.cs` | 26 |
 | `EngineBuiltinTextures` | `class` | 6 | `YamaEngine/Assets/EngineContent.cs` | 184 |
 | `DefaultMaterial` | `class` | 14 | `YamaEngine/Assets/EngineContent.cs` | 305 |
 | `ProceduralVertex` | `struct` | 6 | `YamaEngine/Assets/EngineContent.cs` | 369 |

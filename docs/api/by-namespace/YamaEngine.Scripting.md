@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | 类型声明 | 206 |
-| 公开/受保护成员 | 845 |
+| 公开/受保护成员 | 855 |
 | 涉及源文件 | 10 |
 
 ---
@@ -118,6 +118,9 @@
 | `CompiledNodeScript` | `class` | 0 | `YamaEngine/Scripting/NodeScriptSystem.cs` | 1135 |
 | `ICompiledNodeScript` | `interface` | 0 | `YamaEngine/Scripting/NodeScriptSystem.cs` | 1136 |
 | `NodeScriptCompiler` | `class` | 7 | `YamaEngine/Scripting/NodeScriptSystem.cs` | 1138 |
+| `NodeScriptComponent` | `struct` | 4 | `YamaEngine/Scripting/NodeScriptSystem.cs` | 1268 |
+| `NodeScriptExecutionSystem` | `class` | 6 | `YamaEngine/Scripting/NodeScriptSystem.cs` | 1276 |
+| `NodeScriptRegistry` | `class` | 14 | `YamaEngine/Scripting/NodeScriptSystem.cs` | 1355 |
 | `LoadedAssemblyInfo` | `class` | 6 | `YamaEngine/Scripting/ScriptAssemblyLoader.cs` | 17 |
 | `ScriptLoadContext` | `class` | 3 | `YamaEngine/Scripting/ScriptAssemblyLoader.cs` | 50 |
 | `ScriptAssemblyLoader` | `class` | 14 | `YamaEngine/Scripting/ScriptAssemblyLoader.cs` | 133 |
@@ -163,10 +166,7 @@
 | `Physics` | `class` | 4 | `YamaEngine/Scripting/ScriptRuntime.cs` | 1222 |
 | `Audio` | `class` | 2 | `YamaEngine/Scripting/ScriptRuntime.cs` | 1302 |
 | `Debug` | `class` | 4 | `YamaEngine/Scripting/ScriptRuntime.cs` | 1358 |
-| `ScriptTemplates` | `class` | 5 | `YamaEngine/Scripting/ScriptTemplates.cs` | 27 |
-| `RotatingObject` | `class` | 8 | `YamaEngine/Scripting/ScriptTemplates.cs` | 93 |
-| `TriggerZone` | `class` | 9 | `YamaEngine/Scripting/ScriptTemplates.cs` | 165 |
-| `FollowTarget` | `class` | 9 | `YamaEngine/Scripting/ScriptTemplates.cs` | 276 |
+| `ScriptTemplates` | `class` | 17 | `YamaEngine/Scripting/ScriptTemplates.cs` | 27 |
 | `NodeScriptDataType` | `enum` | 0 | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 34 |
 | `PinDirection` | `enum` | 0 | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 57 |
 | `NodeType` | `enum` | 0 | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 66 |
