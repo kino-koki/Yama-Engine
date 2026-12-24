@@ -115,16 +115,6 @@
     <!-- 真实物理内核：XPBD / PBF / 热结构耦合 / 守恒账本 / 可选 Rust 数值热点 -->
     <Compile Include="Reality\**\*.cs" />
 
-    <!-- 未接入源码的可选编译入口（默认关闭）：仅当显式传入 -p:YamaIncludeUnwired=true
-         时编译上述 5 个目录，用于 CI 首次实测这 11 个文件的真实编译状态。 -->
-    <ItemGroup Condition="'$(YamaIncludeUnwired)' == 'true'">
-      <Compile Include="Cinematics\**\*.cs" />
-      <Compile Include="IO\**\*.cs" />
-      <Compile Include="Jobs\**\*.cs" />
-      <Compile Include="NativeInterop\**\*.cs" />
-      <Compile Include="Plugins\**\*.cs" />
-    </ItemGroup>
-
     <!-- 已知未接入目录（11 个 .cs，约 7.5K 行，见 docs/STATUS_ALIGNMENT_2026-12-23.md）：
          登记目录: Cinematics, IO, Jobs, NativeInterop, Plugins
          静态扫描结论：104 个唯一 (namespace, 类型名) 与已编译代码零冲突，
