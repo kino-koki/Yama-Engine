@@ -78,3 +78,20 @@
 | `ci/build.matrix.yml` | 覆盖 `.github/workflows/build.yml` | 待网页端覆盖；新增 `sln-external` 信息项 job（3 个 sln 外工程） |
 
 落地方式二选一：① 用带 `workflow` scope 的令牌重新推送这些文件；② 在 GitHub 网页端 Add file → Upload files 到 `.github/workflows/`，并用 `ci/build.matrix.yml` 的内容覆盖 `build.yml`。在此之前，本文件与 `CHANGELOG.md` 中关于这 4 个工作流的表述一律按「已备好、未生效」理解，不宣称已启用。
+
+## 8. 规模口径更新与文档体系（2026-12-24）
+
+| 口径 | 2026-12-23 | 2026-12-24 |
+| --- | --- | --- |
+| tracked 文件 | 1544 | 1955 |
+| 可计行文本 | 约 78.96 万行 | 约 110.88 万行 |
+| C# 文件 / 行数 | 1122 / 641079 | 1206 / 768156 |
+| Markdown 文件 / 行数 | 111 / 13852 | 449 / 289840 |
+
+增量来源三条，均可复核：① 分支合流带来 20 个引擎实现 + 20 个资产/文档 + 2 个已验证测试；② 补齐声明式依赖清单与状态勘误；③ `scripts/gen_api_reference.py` 从源码静态抽取生成 27.6 万行 API 参考与深度文档（`docs/api/`、`docs/deep-dive/`）。第三项是主体，但**不是手写堆量**：每条签名、源文件路径、行号、依赖边与统计值都来自 tracked C# 源码，运行一次生成脚本即可复现，且能反查核对。
+
+必须说清的边界：文档行数增长**不等于**引擎能力增长。9138 个类型、69087 个公开成员只是「API 面被索引」，不代表它们都被调用、被测试或在真机上跑过；主管线接线、0xC0000005 根因、性能基线、84 组重复实现收敛这些问题一个都没因此关闭。
+
+### 分支深度测试隔离状态
+
+`ci/quarantine-tests/` 下 26 个来自 `external/vulkan-depth-merge` 与 `feat/npc-reality-core` 的深度测试文件**不参与编译**：一次性合入 28 个时，云端 xUnit Test 步骤挂起超过 20 分钟（run 245 被取消）。用 CI 二分定位到 `AdvancedNavigationDepthTests.cs`、`AudioDSPRealDepthTests.cs` 单文件即判失败；`AIControllerDepthTests.cs` 与 `CelBehaviorTreeV2DepthTests.cs` 已验证可参与门禁。其余文件需按同样方式逐组验证后再接入，不能盲合。

@@ -32,6 +32,15 @@
 - 静态接入判定：11 个孤儿文件的 104 个唯一 `(namespace, 类型名)` 与已编译代码零冲突，`AllowUnsafeBlocks=true`，无 assembly 属性 / global using；撤回此前「同名类型冲突」的推断。
 - `.gitignore` 纳入 3 个守卫报告产物，避免本地实跑污染仓库；`docs/STATUS_ALIGNMENT_2026-12-23.md` 与 `README.md` 同步口径。
 
+### 新增 / 完善（2026-12-24：规模、文档体系与分支合流）
+
+- 新增 `scripts/gen_api_reference.py`：从 tracked C# 源码逐行抽取命名空间、类型声明、成员签名、using 依赖与源码注释，生成 `docs/api/`（总索引、65 份 by-subsystem、102 份 by-namespace、102 份 signatures 倒排索引）与 `docs/deep-dive/`（66 份子系统结构画像 + 命名空间依赖边）。抽取基线 9138 类型 / 69087 成员签名 / 102 命名空间；所有签名与行号可反查，生成命令 `python3 scripts/gen_api_reference.py`。
+- 规模口径推进到 tracked 1955 文件 / 约 110.88 万行可计行文本（C# 1206 文件 / 768156 行；Markdown 449 文件 / 289840 行）。README 与 `docs/STATUS_ALIGNMENT_2026-12-23.md` 第 8 节同步，并明确「文档行数 ≠ 引擎能力」。
+- 分支合流：合入 20 个引擎实现文件（NPC/Runtime 11、Physics/Reality 8、YrDistributedCombustion）、20 个非 CI 资产（DeferredPBRSandbox、14 个 HLSL shader、EditorShaderCompiler、DCC/Reality 文档、ci 模板）、2 个经 CI 验证的深度测试；静态类型冲突扫描 0 命中，run 244 全步骤 success。
+- 清理 `YamaVulkanSandbox/` 下 4 个无引用的本机路径残留（build.ps1 / compile.rsp / inspect.rsp / local.NuGet.Config），`path_guard.py` 扫描面扩到 .rsp/.ps1/.csproj/.props/.config/.yml 并新增 4 类历史路径模式。
+- 26 个分支深度测试隔离于 `ci/quarantine-tests/`：一次性合入会让 xUnit Test 步骤挂起（run 245），CI 二分已定位 2 个单文件即失败的套件；仓库主门禁保持稳定全绿。
+- 仓库元数据补齐描述、6 个 topics、main 分支保护（禁止 force push、要求会话解决）与 Dependabot 安全更新；Dependabot 漏洞告警端点仍返回 404。
+
 ### 合入
 
 - 将 `feat/repo-gap-closure` 上已写好但未合流的 `CHANGELOG.md`、`NOTICE`、`SECURITY.md`、`CODE_OF_CONDUCT.md`、`docs/GAP_ANALYSIS_CORRECTED.md`、`scripts/path_guard.py`、`ci/repo-guards.yml` 纳入 main；其中 `repo-guards` 已在第二轮完善中移入 `.github/workflows/` 并启用。

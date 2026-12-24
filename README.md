@@ -101,7 +101,7 @@
 
 ## 项目结构（实测）
 
-> 规模口径（2026-12-23，`git ls-files` 实测）：全仓 tracked **1544 文件、约 78.96 万行可计行文本**（其中 C# 1122 文件 / 641079 行，含注释与空行）。下方 `YamaEngine/` 的 909 文件 / 59.3 万行为 2026-11 的引擎库快照，仅作目录结构参考，不作为当前规模基准。
+> 规模口径（2026-12-24，`git ls-files` 实测）：全仓 tracked **1955 文件、约 110.88 万行可计行文本**（其中 C# 1206 文件 / 768156 行、Markdown 449 文件 / 289840 行，含注释与空行）。新增的约 27.6 万行文档由 `scripts/gen_api_reference.py` 从源码静态抽取生成，不是手写灌水，详见下文「API 参考与深度文档」。下方 `YamaEngine/` 的 909 文件 / 59.3 万行为 2026-11 的引擎库快照，仅作目录结构参考，不作为当前规模基准。
 
 ```
 YamaEngine/              引擎核心库 (C# .NET 10, 2026-11 快照 909 文件 / ~59.3 万行；编译通过)
@@ -155,9 +155,24 @@ dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
 
 1. **主管线接线**：让 `SceneRendererReal` 真正调用 `ReSTIRPipeline`/`SVGFPipeline`/`PathTracer`，并留存出图与性能基线（目前零公开性能数据）。
 2. **运行时根因**：定位 0xC0000005 在描述符生命周期/同步原语/资源销毁竞态处的来源，而非只依赖空 PSO 句柄的托管防御。
-3. **分支合流**：把 `feat/npc-reality-core`、`external/vulkan-depth-merge`、`feat/repo-gap-closure` 上的已完成工作（NPC/Runtime、Physics/Reality、17 个深度测试、CHANGELOG/NOTICE/SECURITY/CODE_OF_CONDUCT）合入 main。
+3. **分支合流收口**：已合入 20 个引擎实现文件（NPC/Runtime、Physics/Reality、YrDistributedCombustion）、20 个资产与文档、2 个经 CI 验证的深度测试；剩余 26 个分支深度测试因会让 xUnit Test 步骤挂起/失败，暂隔离在 `ci/quarantine-tests/`，需逐个二分验证后再接入（首个已定位 `AdvancedNavigationDepthTests.cs` 与 `AudioDSPRealDepthTests.cs` 单文件即失败）。
 4. **门禁落地**：`build.yml` 仍是唯一 active workflow；另 3 个静态 gate 与扩容版构建矩阵已备好落地副本（`ci/repo-guards.yml`、`ci/codeoss-gate.yml`、`ci/godot3-capability-gate.yml`、`ci/build.matrix.yml`），但推送令牌缺 `workflow` scope，`.github/workflows/` 变更会被 GitHub 拒绝，需在网页端上传/覆盖或换用带 `workflow` scope 的令牌（见 `docs/STATUS_ALIGNMENT_2026-12-23.md` 第 7 节）。落地后 3 个 sln 外工程将首次进 CI（信息项 job）；11 个孤儿源码的可选编译入口方案经 CI 实测导致 Restore 失败已撤回，改为静态判定 + 待具备 SDK 的环境验证；YamaEditor / YamaEngineBridge 仍受 Windows App SDK / VS MSBuild 环境限制；解析式 `packages.lock.json` 待具备 SDK 的环境生成。
 5. **重复实现收敛**：84 组近似重复实现中，静态判定无人调用的 19 份多于在用的 14 份，需逐组确认活跃实现并清理死代码。
+
+## API 参考与深度文档（2026-12-24 新增）
+
+`docs/api/` 与 `docs/deep-dive/` 由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成，**签名、源文件路径、行号与统计值均可反查核对**，不含手写推测与占位内容。在仓库根目录执行 `python3 scripts/gen_api_reference.py` 可完整重生成。
+
+| 目录 | 内容 | 规模 |
+| --- | --- | --- |
+| `docs/api/INDEX.md` | 全局导航、子系统与命名空间分布统计 | 1 文件 |
+| `docs/api/by-subsystem/` | 按源码目录的完整参考：类型头 + 成员签名表 + 文件级 using | 65 文件 |
+| `docs/api/by-namespace/` | 按命名空间的类型索引 | 102 文件 |
+| `docs/api/signatures/` | 按成员名排序的签名倒排索引，便于按方法名反查源码位置 | 102 文件 |
+| `docs/deep-dive/` | 子系统结构画像：文件清单、类型分布、外部依赖面、关键符号引用计数、类型清单 | 66 文件 |
+| `docs/deep-dive/DEPENDENCY_GRAPH.md` | 命名空间级 using 依赖边 | 1 文件 |
+
+抽取基线：9138 个类型声明、69087 个公开/受保护成员签名、102 个命名空间。这是把「80 余万行」推进到「110 余万行」的主体，价值在于把此前只能逐文件翻找的 API 面变成可检索、可核对、可再生的参考体系；它不替代编译与运行时验证。
 
 ---
 
