@@ -33,6 +33,7 @@
 - `.gitignore` 纳入 3 个守卫报告产物，避免本地实跑污染仓库；`docs/STATUS_ALIGNMENT_2026-12-23.md` 与 `README.md` 同步口径。
 
 ### 新增 / 完善（2026-12-24：规模、文档体系与分支合流）
+- 修正 `scripts/gen_contract_tests.py`：泛型类型的 CLR 全名需带 `` `arity `` 后缀（如 `YamaEngine.Core.SoftAssetPtr`1`），否则反射断言误报；同时修正同行中部的 `namespace` 声明识别、过滤构造函数名。首次云端运行暴露该问题（run 262 Test 步骤红），已按真实类型名重生成。
 
 - 新增 `scripts/gen_api_reference.py`：从 tracked C# 源码逐行抽取命名空间、类型声明、成员签名、using 依赖与源码注释，生成 `docs/api/`（总索引、65 份 by-subsystem、102 份 by-namespace、102 份 signatures 倒排索引）与 `docs/deep-dive/`（66 份子系统结构画像 + 命名空间依赖边）。抽取基线 9138 类型 / 69087 成员签名 / 102 命名空间；所有签名与行号可反查，生成命令 `python3 scripts/gen_api_reference.py`。
 - 规模口径推进到 tracked 1955 文件 / 约 110.88 万行可计行文本（C# 1206 文件 / 768156 行；Markdown 449 文件 / 289840 行）。README 与 `docs/STATUS_ALIGNMENT_2026-12-23.md` 第 8 节同步，并明确「文档行数 ≠ 引擎能力」。

@@ -13,7 +13,7 @@ import subprocess, pathlib, re, collections
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'YamaEngine.Tests' / 'ApiSurfaceContractTests.cs'
 RE_NS = re.compile(r'\bnamespace\s+([\w.]+)')
-RE_TYPE = re.compile(r'^public\s+((?:static|sealed|abstract|partial|readonly|ref|unsafe)\s+)*(class|struct|interface|enum|record)\s+(\w+)')
+RE_TYPE = re.compile(r'^public\s+((?:static|sealed|abstract|partial|readonly|ref|unsafe)\s+)*(class|struct|interface|enum|record)\s+(\w+)([^{;]*)')
 RE_METHOD = re.compile(r'^\s+public\s+(?!class\b|struct\b|interface\b|enum\b|record\b)(?:static\s+|virtual\s+|override\s+|async\s+|sealed\s+|readonly\s+|unsafe\s+)*([\w<>\[\],?\.]+)\s+(\w+)\s*\(')
 RE_PROP = re.compile(r'^\s+public\s+(?!class\b|struct\b|interface\b|enum\b|record\b)[\w<>\[\],?\.]+\s+(\w+)\s*(?:\{|=>|$)')
 
@@ -35,7 +35,11 @@ for rel in files:
         if m: ns = m.group(1); continue
         t = RE_TYPE.match(line)
         if t:
-            cur = {'name': (ns + '.' if ns else '') + t.group(3), 'file': rel, 'line': i,
+            # 泛型类型在 CLR 全名中带 `arity 后缀，Assembly.GetType 必须用该形式
+            gm = re.match(r'\s*<(.+?)>', t.group(4))
+            arity = gm.group(1).count(',') + 1 if gm else 0
+            clr_name = t.group(3) + ('`' + str(arity) if arity else '')
+            cur = {'name': (ns + '.' if ns else '') + clr_name, 'file': rel, 'line': i,
                    'methods': [], 'props': []}
             groups[subsystem(rel)].append(cur)
             continue

@@ -196,9 +196,9 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Core.AssetHandleRegistry"), "类型应存在: YamaEngine.Core.AssetHandleRegistry (YamaEngine/Core/AssetHandle.cs:59)");
         AssertTrue(HasMethod("YamaEngine.Core.AssetHandleRegistry", "Clear"), "方法应存在: YamaEngine.Core.AssetHandleRegistry.Clear");
         AssertTrue(HasMethod("YamaEngine.Core.AssetHandleRegistry", "IsLoaded"), "方法应存在: YamaEngine.Core.AssetHandleRegistry.IsLoaded");
-        AssertTrue(TypeExists("YamaEngine.Core.SoftAssetPtr"), "类型应存在: YamaEngine.Core.SoftAssetPtr (YamaEngine/Core/AssetHandle.cs:93)");
-        AssertTrue(HasMethod("YamaEngine.Core.SoftAssetPtr", "Get"), "方法应存在: YamaEngine.Core.SoftAssetPtr.Get");
-        AssertTrue(HasMethod("YamaEngine.Core.SoftAssetPtr", "SetHandle"), "方法应存在: YamaEngine.Core.SoftAssetPtr.SetHandle");
+        AssertTrue(TypeExists("YamaEngine.Core.SoftAssetPtr`1"), "类型应存在: YamaEngine.Core.SoftAssetPtr`1 (YamaEngine/Core/AssetHandle.cs:93)");
+        AssertTrue(HasMethod("YamaEngine.Core.SoftAssetPtr`1", "Get"), "方法应存在: YamaEngine.Core.SoftAssetPtr`1.Get");
+        AssertTrue(HasMethod("YamaEngine.Core.SoftAssetPtr`1", "SetHandle"), "方法应存在: YamaEngine.Core.SoftAssetPtr`1.SetHandle");
         AssertTrue(TypeExists("YamaEngine.Core.CheatManager"), "类型应存在: YamaEngine.Core.CheatManager (YamaEngine/Core/CheatManager.cs:11)");
         AssertTrue(HasMethod("YamaEngine.Core.CheatManager", "Autocomplete"), "方法应存在: YamaEngine.Core.CheatManager.Autocomplete");
         AssertTrue(HasMethod("YamaEngine.Core.CheatManager", "Execute"), "方法应存在: YamaEngine.Core.CheatManager.Execute");
