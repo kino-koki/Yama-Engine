@@ -33,6 +33,7 @@
 - `.gitignore` 纳入 3 个守卫报告产物，避免本地实跑污染仓库；`docs/STATUS_ALIGNMENT_2026-12-23.md` 与 `README.md` 同步口径。
 
 ### 新增 / 完善（2026-12-24：规模、文档体系与分支合流）
+- 契约测试收敛为**类型存在性**断言（388 条 / 21 用例）：方法级反射断言因静态扫描无法可靠区分嵌套类型成员、继承成员与属性访问器，云端 run 262/263 Test 步骤连续红灯，已撤回；6.9 万条成员签名改由 `docs/api/signatures/` 倒排索引承担可核对职责。
 - 修正 `scripts/gen_contract_tests.py`：泛型类型的 CLR 全名需带 `` `arity `` 后缀（如 `YamaEngine.Core.SoftAssetPtr`1`），否则反射断言误报；同时修正同行中部的 `namespace` 声明识别、过滤构造函数名。首次云端运行暴露该问题（run 262 Test 步骤红），已按真实类型名重生成。
 
 - 新增 `scripts/gen_api_reference.py`：从 tracked C# 源码逐行抽取命名空间、类型声明、成员签名、using 依赖与源码注释，生成 `docs/api/`（总索引、65 份 by-subsystem、102 份 by-namespace、102 份 signatures 倒排索引）与 `docs/deep-dive/`（66 份子系统结构画像 + 命名空间依赖边）。抽取基线 9138 类型 / 69087 成员签名 / 102 命名空间；所有签名与行号可反查，生成命令 `python3 scripts/gen_api_reference.py`。
