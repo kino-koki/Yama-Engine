@@ -149,6 +149,9 @@
    "member": "FromJson",
    "args": [
     "string"
+   ],
+   "arg_values": [
+    "\"{}\""
    ]
   },
   {
@@ -346,6 +349,10 @@
    "args": [
     "string",
     "string"
+   ],
+   "arg_values": [
+    "\"{}\"",
+    "\"1.0.0\""
    ]
   },
   {
@@ -901,6 +908,9 @@
    "member": "DeserializeFromJson",
    "args": [
     "string"
+   ],
+   "arg_values": [
+    "\"{}\""
    ]
   },
   {
@@ -1349,15 +1359,6 @@
    ]
   },
   {
-   "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
-   "lines": 697,
-   "domain": "Runtime",
-   "kind": "ctor",
-   "type": "YamaEngine.Runtime.AsyncComputeManager",
-   "member": "ctor",
-   "args": []
-  },
-  {
    "file": "YamaEngine/Runtime/GeneratedCatalog/RuntimeGeneratedCatalogCore.cs",
    "lines": 72,
    "domain": "Runtime",
@@ -1408,6 +1409,9 @@
    "member": "FromJson",
    "args": [
     "string"
+   ],
+   "arg_values": [
+    "\"{}\""
    ]
   },
   {
@@ -1453,7 +1457,8 @@
   }
  ],
  "skipped": {
-  "无可安全执行入口": 90
+  "无可安全执行入口": 90,
+  "构造体含运行时副作用，显式排除": 1
  },
  "rows": [
   {

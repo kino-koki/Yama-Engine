@@ -9,10 +9,10 @@
 让实现获得真实编译引用，但引用者只是「登记表面」，因此审计器判为 A2——**登记不等于能力**。
 本执行计划对覆盖到的每个文件至少做一次**真实执行**，且由门禁分段逐个核对结果。
 
-- 覆盖文件 **151** / 241，覆盖行数 **289419** / 337026（85.87%）
-- 剩余未覆盖 **90** 文件 / **47607** 行，如实保留为 A2，不强凑调用
-- 执行方式分布：{'ctor': 28, 'field': 17, 'method': 42, 'prop': 4, 'component': 60}
-- 子系统域数：**30**；跳过统计：{'无可安全执行入口': 90}
+- 覆盖文件 **150** / 241，覆盖行数 **288722** / 337026（85.67%）
+- 剩余未覆盖 **91** 文件 / **48304** 行，如实保留为 A2，不强凑调用
+- 执行方式分布：{'ctor': 27, 'field': 17, 'method': 42, 'prop': 4, 'component': 60}
+- 子系统域数：**30**；跳过统计：{'无可安全执行入口': 90, '构造体含运行时副作用，显式排除': 1}
 
 ## 四种执行方式
 
@@ -183,7 +183,6 @@
 | Rendering | `YamaEngine/Rendering/SkinRenderingSystem.cs` | 365 | method | `YamaEngine.Rendering.WrappedDiffuseSSS.WrappedCosine` |
 | Rendering | `YamaEngine/Rendering/SubsurfaceScattering.cs` | 830 | method | `YamaEngine.Rendering.BurleySSSMapping.EvaluateDiffusionProfile` |
 | Rendering | `YamaEngine/Rendering/Water/Real/EfficientWaterRenderer.cs` | 530 | ctor | `YamaEngine.Rendering.Water.Real.WaterGeometry.ctor` |
-| Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | ctor | `YamaEngine.Runtime.AsyncComputeManager.ctor` |
 | Runtime | `YamaEngine/Runtime/GeneratedCatalog/RuntimeGeneratedCatalogCore.cs` | 72 | method | `YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault` |
 | Scripting | `YamaEngine/Scripting/ScriptTemplates.cs` | 353 | method | `YamaEngine.Scripting.ScriptTemplates.GetTemplate` |
 | UI | `YamaEngine/UI/CanvasLayer.cs` | 225 | ctor | `YamaEngine.UI.CanvasLayerReal.ctor` |
@@ -220,6 +219,7 @@
 - `YamaEngine/ECS/ComponentChunkIterator.cs`（792 行）
 - `YamaEngine/Animation/AnimationRetargetingReal.cs`（755 行）
 - `YamaEngine/AI/PathSmoother.cs`（706 行）
+- `YamaEngine/Runtime/AsyncComputeManager.cs`（697 行）
 - `YamaEngine/UI/WidgetSystem.cs`（682 行）
 - `YamaEngine/Localization/LocalizationAssetSystem.cs`（679 行）
 - `YamaEngine/ECS/SystemScheduler.cs`（660 行）

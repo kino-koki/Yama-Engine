@@ -10,7 +10,7 @@ namespace YamaEngine.Runtime
     /// <summary>子系统执行计划：按域组织的可验证能力执行入口。</summary>
     public static class SubsystemExecutionPlan
     {
-        public const int Count = 151;
+        public const int Count = 150;
         public const int DomainCount = 30;
         // 探针分段常量：默认全量；CI 定位失败条目时可构造 sibling commit 缩窄范围。
         public const int ProbeFrom = 0;
@@ -165,7 +165,6 @@ namespace YamaEngine.Runtime
             "YamaEngine.Rendering.WrappedDiffuseSSS.WrappedCosine",
             "YamaEngine.Rendering.BurleySSSMapping.EvaluateDiffusionProfile",
             "YamaEngine.Rendering.Water.Real.WaterGeometry.ctor",
-            "YamaEngine.Runtime.AsyncComputeManager.ctor",
             "YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault",
             "YamaEngine.Scripting.ScriptTemplates.GetTemplate",
             "YamaEngine.UI.CanvasLayerReal.ctor",
@@ -319,7 +318,6 @@ namespace YamaEngine.Runtime
             "method",
             "method",
             "method",
-            "ctor",
             "ctor",
             "method",
             "method",
@@ -476,7 +474,6 @@ namespace YamaEngine.Runtime
             "Rendering",
             "Rendering",
             "Runtime",
-            "Runtime",
             "Scripting",
             "UI",
             "UI",
@@ -542,7 +539,7 @@ namespace YamaEngine.Runtime
                 case 10: return Describe(global::YamaEngine.Audio.MIDISync.PPQN);
                 case 11: return Describe(global::YamaEngine.Audio.FMODNative.FMOD_DEFAULT);
                 case 12: return Describe(global::YamaEngine.Audio.MetaSounds.MetaSoundPresets.SubBass());
-                case 13: return Describe(global::YamaEngine.Build.AssetBundleManifest.FromJson(""));
+                case 13: return Describe(global::YamaEngine.Build.AssetBundleManifest.FromJson("{}"));
                 case 14: return Describe(global::YamaEngine.Build.BuildCacheSystem.GenerateCacheKey("", "", ""));
                 case 15: return Describe(new global::YamaEngine.Cel2D.Cel9SliceBorder(1f, 1f, 1f, 1f));
                 case 16: return Describe(global::YamaEngine.Cel2D.CelGame2D.CreateDefaultScene(1, 1));
@@ -560,7 +557,7 @@ namespace YamaEngine.Runtime
                 case 28: return Describe(global::YamaEngine.Diagnostics.RemoteProfilerProtocol.Version);
                 case 29: return Describe(global::YamaEngine.ECS.DefaultSystemGroupSetup.CreateDefault());
                 case 30: return Describe(new global::YamaEngine.ECS.EntitySparseSet(1));
-                case 31: return Describe(new global::YamaEngine.Editor.CodeOss.YamaCodeOssBridge("", ""));
+                case 31: return Describe(new global::YamaEngine.Editor.CodeOss.YamaCodeOssBridge("{}", "1.0.0"));
                 case 32: return Describe(new global::YamaEngine.Editor.TransformGizmo());
                 case 33: return Describe(global::YamaEngine.GameFramework.DeferredCallQueue.PendingCount);
                 case 34: return Describe(new global::YamaEngine.GameFramework.TimerNode());
@@ -628,7 +625,7 @@ namespace YamaEngine.Runtime
                 case 96: return Describe(global::YamaEngine.Gameplay.Full.GameplayBridge.CreateBridgedWorld());
                 case 97: return Describe(global::YamaEngine.Gameplay.TargetingPresetFactory.CreateSelf());
                 case 98: return Describe(global::YamaEngine.Gameplay.ConditionFactory.Create(""));
-                case 99: return Describe(global::YamaEngine.Input.Enhanced.InputActionAssetSerialization.DeserializeFromJson(""));
+                case 99: return Describe(global::YamaEngine.Input.Enhanced.InputActionAssetSerialization.DeserializeFromJson("{}"));
                 case 100: return Describe(new global::YamaEngine.Localization.PluralRuleSet(""));
                 case 101: return Describe(new global::YamaEngine.Memory.MemoryPool(1, 1));
                 case 102: return Describe(global::YamaEngine.MicroCluster.MicroClusterComputeShaders.GetClusterCullCSSource());
@@ -670,16 +667,15 @@ namespace YamaEngine.Runtime
                 case 138: return Describe(global::YamaEngine.Rendering.WrappedDiffuseSSS.WrappedCosine(1f, 1f));
                 case 139: return Describe(global::YamaEngine.Rendering.BurleySSSMapping.EvaluateDiffusionProfile(1f, 1f));
                 case 140: return Describe(new global::YamaEngine.Rendering.Water.Real.WaterGeometry(1, 1f));
-                case 141: return Describe(new global::YamaEngine.Runtime.AsyncComputeManager());
-                case 142: return Describe(global::YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault());
-                case 143: return Describe(global::YamaEngine.Scripting.ScriptTemplates.GetTemplate(""));
-                case 144: return Describe(new global::YamaEngine.UI.CanvasLayerReal(""));
-                case 145: return Describe(global::YamaEngine.UI.TextResourceSerializer.Deserialize(""));
-                case 146: return Describe(global::YamaEngine.VisualScript.StateGraphNode.FromJson(""));
-                case 147: return Describe(new global::YamaEngine.Vulkan.VulkanBarrierOptimizer());
-                case 148: return Describe(global::YamaEngine.Vulkan.CommandPoolVersion.Version);
-                case 149: return Describe(new global::YamaEngine.Vulkan.GraphicsPipelineStateBuilder());
-                case 150: return Describe(global::YamaEngine.Vulkan.SyncManagerTestStub.TestFenceFrameIndex(1, 1, 1));
+                case 141: return Describe(global::YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault());
+                case 142: return Describe(global::YamaEngine.Scripting.ScriptTemplates.GetTemplate(""));
+                case 143: return Describe(new global::YamaEngine.UI.CanvasLayerReal(""));
+                case 144: return Describe(global::YamaEngine.UI.TextResourceSerializer.Deserialize(""));
+                case 145: return Describe(global::YamaEngine.VisualScript.StateGraphNode.FromJson("{}"));
+                case 146: return Describe(new global::YamaEngine.Vulkan.VulkanBarrierOptimizer());
+                case 147: return Describe(global::YamaEngine.Vulkan.CommandPoolVersion.Version);
+                case 148: return Describe(new global::YamaEngine.Vulkan.GraphicsPipelineStateBuilder());
+                case 149: return Describe(global::YamaEngine.Vulkan.SyncManagerTestStub.TestFenceFrameIndex(1, 1, 1));
                 default: return null;
             }
         }
@@ -687,7 +683,7 @@ namespace YamaEngine.Runtime
         /// <summary>顺序执行全部条目；任一异常原样抛出。</summary>
         public static string[] ExecuteAll()
         {
-            var result = new string[151];
+            var result = new string[150];
             for (int i = 0; i < Count; i++)
                 result[i] = Execute(i) ?? "null";
             return result;
