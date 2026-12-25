@@ -5,7 +5,7 @@
 顺序（依赖方向）：
     深度层重新采集 -> 深度层生成 -> 分帧调度器 -> 审计台账刷新 ->
     组级矩阵（内部自刷新台账）-> 功能点台账 -> API 参考 -> 契约测试 ->
-    静态守卫 -> 抽样验收 / 全量复核
+    静态守卫 -> 文档口径同步 -> 抽样验收 / 全量复核
 
 用法（仓库根目录）：python3 scripts/regen_all.py [--full]
 """
@@ -22,6 +22,7 @@ STEPS = [
     ['scripts/gen_api_reference.py'],
     ['scripts/gen_contract_tests.py'],
     ['scripts/path_guard.py'],
+    ['scripts/sync_docs_figures.py'],
 ]
 
 

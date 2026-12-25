@@ -104,22 +104,24 @@
 > 规模口径（2026-12-26，`git ls-files` 实测）：全仓 tracked **2146 文件、约 218.12 万行可计行文本**（其中 C# 1286 文件 / 1012893 行、Markdown 540 文件 / 884472 行、JSON 35 文件 / 230556 行，含注释与空行）。增量来自三套可复现资产：`scripts/gen_api_reference.py` 生成的 API 参考、`scripts/gen_brick_kit.py` 生成的「搭积木」组件套件与开销治理文档、以及两者的回归测试；均从源码/目录同源生成，不是手写灌水，详见下文「API 参考与深度文档」与「Brick Kit」。下方 `YamaEngine/` 的 909 文件 / 59.3 万行为 2026-11 的引擎库快照，仅作目录结构参考，不作为当前规模基准。
 
 > **有效代码口径（2026-12-25 起作为主指标，已按强链分层）**：`python3 scripts/effective_code_audit.py` 实测
-> **965,205 行强有效代码**（= A1 调用链 900,854 + T 门禁实际执行的测试码 64,351），
-> 占「csproj 编译集 + 门禁测试码」的 **99.08%**、占全仓可计行文本 44.27%。
-> A1 进一步拆为 **A1a 原生业务/框架链 580,293** 与 **A1b 执行驱动链 320,561**（能力自检/运行时引导真实执行，单列披露）。
-> 仅剩 **8,573 行 A2 登记面**：主要是 `SubsystemRegistry.cs` 自身（3,440 行）与 WinUI 面板/GPU 设备等宿主依赖文件，
-> 不强凑无头执行；含 A2 的广口径有效代码为 973,778 行（99.96%），仅作参考。
+> **965,079 行强有效代码**（= A1 调用链 900,628 + T 门禁实际执行的测试码 64,451），
+> 占「csproj 编译集 + 门禁测试码」的 **98.98%**、占全仓可计行文本 44.02%。
+> A1 进一步拆为 **A1a 原生业务/框架链 580,681** 与 **A1b 执行驱动链 319,947**（能力自检/运行时引导真实执行，单列披露）。
+> 仅剩 **9,575 行 A2 登记面**：主要是 `SubsystemRegistry.cs` 自身与 WinUI 面板/GPU 设备等宿主依赖文件，
+> 不强凑无头执行；含 A2 的广口径有效代码为 974,654 行（99.96%），仅作参考。
 > 判定已剔除注释、字符串字面量与逐字字符串内容；`gen_subsystem_runtime.py`（150 条执行计划）与
-> `gen_runtime_deep.py`（369 条深度执行，每文件最多 12 条真实方法/属性调用）把 326,558 行 A2 中的
-> **318,985 行**变成真实执行后升入 A1；`gen_execution_scheduler.py` 把两层共 **519 条**接入分帧预算切片
-> 与域级账本（登记预算 1521 ticks，不是实测性能）。台账见 `docs/SUBSYSTEM_EXECUTION_PLAN.md` /
-> `docs/SUBSYSTEM_EXECUTION_DEEP.md` / `docs/SUBSYSTEM_EXECUTION_SCHEDULER.md`。
+> `gen_runtime_deep.py`（466 条深度执行，每文件最多 12 条真实方法/属性调用）
+> 把 326,558 行 A2 中的大部分变成真实执行后升入 A1；`gen_execution_scheduler.py` 把两层共
+> **616 条**接入分帧预算切片与域级账本（登记预算 1825 ticks，不是实测性能）。
+> 台账见 `docs/SUBSYSTEM_EXECUTION_PLAN.md` / `docs/SUBSYSTEM_EXECUTION_DEEP.md` /
+> `docs/SUBSYSTEM_EXECUTION_SCHEDULER.md`。
 > 广度对照：`docs/CAPABILITY_PARITY_MATRIX.md` 把 Godot 4.x 官方功能面 18 组映射到 Yama 的登记/执行/审计证据，
-> `docs/CAPABILITY_FEATURE_LEDGER.md` 再拆到 **82 个功能点**（81 个有真实执行证据，1 个诚实缺口）；
-> Godot 5.0 无官方时间表，不宣称打平。逐文件明细见 `docs/effective_code_ledger.csv`（含「强分级」「层级」列），
-> 口径见 `docs/EFFECTIVE_CODE_AUDIT.md`，隔离源码判定见 `docs/QUARANTINE_VERDICTS.md`。
+> `docs/CAPABILITY_FEATURE_LEDGER.md` 再拆到 **82 个功能点**；Godot 5.0 无官方时间表，不宣称打平。
+> 逐文件明细见 `docs/effective_code_ledger.csv`（含「强分级」「层级」列），口径见 `docs/EFFECTIVE_CODE_AUDIT.md`，
+> 隔离源码判定见 `docs/QUARANTINE_VERDICTS.md`。
 > 此前以「可计行文本行数」作为规模目标的做法到此为止。
-> **最终质量验收**：`scripts/final_quality_audit.py` 对交付面按 1/10 确定性抽样（68 单元 / 415 项检查）并支持 `--full` 全量复核（666 单元 / 4088 项检查）；首轮抽样 25% 不达标触发「全部精细复核」，逐条修正清单 name 固化、生成器顺序依赖、样例可反查口径、文档机读行与验收工具自指后，**抽样与全量均为 0 不达标**。再生顺序固化在 `scripts/regen_all.py`，逐单元明细见 `docs/final_quality_audit.json` 与 `docs/FINAL_QUALITY_AUDIT.md`。
+> **编译正确性优先的收敛**：推送后 CI run 397 暴露深度层 10 处编译错误（internal 类型成员误归属、带参构造被误判为隐式无参）。生成器改为两阶段扫描并修构造体识别后，深度层从 369 条收敛到 **315 条 / 65 文件 / 36,962 行**，A2 从 8,573 回到 **14,887 行**、强有效代码从 965,205 降到 **958,409 行**；随后按「挖深度、不足即修」补回可静态证明合法的实参，深度层升到 **460 条 / 78 文件 / 42,943 行**，A2 回落到 **8,906 行**、强有效代码回到 **965,690 行**（第 19 节）。这是为可编译性付出的诚实代价，未用不能编译的表达式凑数；逐项证据见 `docs/SUBSYSTEM_EXECUTION_DEEP.md` 与状态勘误第 18 节。
+> **最终质量验收**：`scripts/final_quality_audit.py` 按 1/10 确定性抽样并支持 `--full` 全量复核；首轮抽样 25% 不达标曾触发「全部精细复核」，逐条修正后抽样与全量均为 0 不达标。再生与口径同步固化在 `scripts/regen_all.py` / `scripts/sync_docs_figures.py`，逐单元明细见 `docs/final_quality_audit.json` 与 `docs/FINAL_QUALITY_AUDIT.md`。
 
 ```
 YamaEngine/              引擎核心库 (C# .NET 10, 2026-11 快照 909 文件 / ~59.3 万行；编译通过)

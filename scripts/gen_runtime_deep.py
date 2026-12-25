@@ -29,6 +29,74 @@ import gen_subsystem_runtime as R1
 ROOT = G.ROOT
 MANIFEST = ROOT / 'docs' / 'subsystem_execution_deep_manifest.json'
 
+# 深度修复：全仓已知 public 类型表 + 可安全无参构造集合。
+# 之前生成器对「构造/方法参数类型不在 ARGS」直接放弃整个类型的实例成员，
+# 导致 26 个文件成为 A2 登记面。现在用可静态证明合法的实参补回：
+#   struct / enum / record  -> default(global::Full)
+#   class 且构造体安全无参 -> new global::Full()
+# 不构造未知类型、不传 null!、不吞异常；门禁真实执行会暴露任何副作用。
+_TYPE_TABLE = None
+
+
+def type_table():
+    global _TYPE_TABLE
+    if _TYPE_TABLE is not None:
+        return _TYPE_TABLE
+    known, safe_ctor, explicit = {}, set(), collections.defaultdict(list)
+    # 构造签名：full -> {(必填参数数, 总参数数)}，用于判定 `new T()` 与 `new T(args)` 是否真能编译
+    ctor_sigs = collections.defaultdict(set)
+    reg = json.loads((ROOT / 'docs/subsystem_registry_manifest.json').read_text(encoding='utf-8'))['entries']
+    for e in reg:
+        known[e['full']] = e['kind']
+    for q in (ROOT / 'docs/api/by-namespace').glob('*.md'):
+        ns = q.stem
+        for m in re.finditer(r'^\| `(\w+)` \| `(class|struct|interface|enum|record)`',
+                             q.read_text(encoding='utf-8'), re.M):
+            known.setdefault(ns + '.' + m.group(1), m.group(2))
+    # 显式构造体扫描：记录能给出合法实参的构造（尤其无参构造）
+    for q in (ROOT / 'YamaEngine').rglob('*.cs'):
+        try:
+            cl = G.clean(q.read_text(encoding='utf-8-sig', errors='replace').splitlines())
+        except Exception:
+            continue
+        ns, depth, top = '', 0, 0
+        cur, td, kind = None, -1, None
+        for i, l in enumerate(cl):
+            m = RE_NS.search(l)
+            if m:
+                ns = m.group(1)
+                top = 0 if l.rstrip().endswith(';') else 1
+                continue
+            t = RE_TYPE.match(l) if depth == top else None
+            if t:
+                cur = (ns + '.' if ns else '') + t.group(3)
+                td, kind = depth, t.group(2)
+            if cur and depth == td + 1:
+                rc = RE_CTOR.match(l)
+                if rc and rc.group(1) == cur.split('.')[-1]:
+                    ps = rc.group(2).strip()
+                    parts = [x.strip() for x in ps.split(',')] if ps else []
+                    total = len(parts)
+                    required = sum(1 for x in parts if '=' not in x)
+                    ctor_sigs[cur].add((required, total))
+                    a = param_args(rc.group(2), {cur: kind}, ns, known, safe_ctor)
+                    if a is not None and ctor_body_safe(cl, i, 14) is not None:
+                        explicit[cur].append(a)
+            depth += l.count('{') - l.count('}')
+    # 无显式构造（或显式无参构造安全）的具体类型可 new T()
+    for full, k in known.items():
+        if k not in ('class', 'struct', 'record'):
+            continue
+        sigs = ctor_sigs.get(full)
+        if not sigs:
+            # 无显式构造 -> C# 隐式无参构造
+            safe_ctor.add(full)
+        elif any(req == 0 for req, _ in sigs):
+            # 存在全可选参数的构造 -> new T() 合法
+            safe_ctor.add(full)
+    _TYPE_TABLE = (known, safe_ctor, ctor_sigs)
+    return _TYPE_TABLE
+
 # 每文件最多真实执行条目数；ip（属性消费）强度低于方法调用，单独限流。
 MAX_PER_FILE = 12
 MAX_IP_PER_FILE = 2
@@ -52,36 +120,55 @@ ARGS = {
 BAD = re.compile(
     r'\b(File|Directory|Path|Stream|Socket|Http|Tcp|Udp|Network|Random|Console|Thread|Task|'
     r'Process|Sleep|Stopwatch|DateTime|Guid|RHIDevice|Vulkan|GPU|Vk|Marshal|'
-    r'DllImport|unsafe|lock|Parallel|SpinWait|throw|Parse|Json|Serialize|Deserialize|'
+    r'DllImport|unsafe|lock|Parallel|SpinWait|throw|Parse|Json|Serialize|Deserialize|ImGui|'
     r'Reflection|Activator|GetType|Invoke)\b|\bgoto\b',
     re.IGNORECASE)
 RE_TYPE = G.RE_TYPE
 RE_NS = G.RE_NS
+# 任意可见性类型声明：非 public 类型出现时立即切断 cur，避免其成员被归给上一个 public 类型。
+RE_ANY_TYPE = re.compile(r'^\s*(?:(?:public|internal|private|protected)\s+)?'
+                         r'(?:(?:static|sealed|abstract|partial|readonly|ref|unsafe)\s+)*'
+                         r'(class|struct|interface|enum|record)\s+(\w+)')
 RE_SM = re.compile(r'^\s*public\s+static\s+([\w<>\[\],\.\?]+)\s+(\w+)\s*\(([^)]*)\)\s*$')
 RE_IM = re.compile(r'^\s*public\s+(?:virtual\s+|override\s+|sealed\s+)?'
                    r'([\w<>\[\],\.\?]+)\s+(\w+)\s*\(([^)]*)\)\s*$')
 RE_IP = re.compile(r'^\s*public\s+(?:readonly\s+)?([\w<>\[\],\.\?]+)\s+(\w+)\s*=>\s*([^;]+);\s*$')
 RE_FIELD = re.compile(r'^\s*public\s+readonly\s+([\w<>\[\],\.\?]+)\s+(\w+)\s*;\s*$')
 RE_AUTO_PROP = re.compile(r'^\s*public\s+([\w<>\[\],\.\?]+)\s+(\w+)\s*\{\s*get;\s*(?:set;\s*)?\}\s*$')
-RE_CTOR = re.compile(r'^\s*public\s+(\w+)\s*\(([^)]*)\)\s*$')
+RE_CTOR = re.compile(r'^\s*public\s+(\w+)\s*\(([^)]*)\)\s*(?::[^{;]+)?(?:\{.*)?\s*$')
 
 
-def arg_expr(pt):
+def arg_expr(pt, known=None, safe_ctor=None):
     pt = pt.strip()
     if pt in ARGS:
         return ARGS[pt]
-    if pt.startswith('global::') or pt.startswith('System.'):
+    if pt.startswith('global::') or pt.startswith('System.') or '<' in pt or '[' in pt:
         return None
+    if not known:
+        return None
+    full = pt if pt in known else None
+    if not full:
+        cands = [x for x in known if x.split('.')[-1] == pt]
+        if len(cands) == 1:
+            full = cands[0]
+    if not full:
+        return None
+    k = known[full]
+    if k in ('struct', 'enum', 'record'):
+        return 'default(global::' + full + ')'
+    if k == 'class' and full in (safe_ctor or set()):
+        return 'new global::' + full + '()'
     return None
 
 
-def param_args(s, type_kinds=None, ns=''):
+def param_args(s, type_kinds=None, ns='', known=None, safe_ctor=None):
     s = s.strip()
     if not s:
         return []
     out = []
     for seg in s.split(','):
         # 去掉默认值（含 ", " 的泛型默认值不在此列，保守跳过）
+        has_default = '=' in seg
         seg = seg.split('=')[0].strip()
         w = seg.split()
         if not w:
@@ -90,7 +177,7 @@ def param_args(s, type_kinds=None, ns=''):
             w = w[1:]
         if not w:
             return None
-        e = arg_expr(w[0])
+        e = arg_expr(w[0], known, safe_ctor)
         if e is None and type_kinds:
             # 自定义 enum / struct：default(T) 是确定性合法实参；class 不用（避免 null 调用）
             short = w[0].split('.')[-1]
@@ -99,12 +186,27 @@ def param_args(s, type_kinds=None, ns=''):
                     e = f'default(global::{full})'
                     break
         if e is None:
+            # 带默认值的尾随参数可安全省略（C# 可选参数），其余仍不可解则放弃
+            if has_default and all('=' in x for x in s.split(',')[len(out):]):
+                return out
             return None
         out.append(e)
     return out
 
 
 def body_at(cl, i, limit=40):
+    """取方法/构造体之后的语句；表达式体方法（=> ...;）取声明行箭头后的内容。
+
+    之前表达式体方法被当成「块体」读取下一行，导致把后续类型声明当方法体，
+    既误判 BAD 又误判 need_return，属于静态深度漏检。
+    """
+    decl = cl[i].strip()
+    if '=>' in decl and decl.rstrip().endswith(';'):
+        return [decl.split('=>', 1)[1].strip().rstrip(';')]
+    # 单行块体：`public TextBox() { Width = 200; ... }`
+    if '{' in decl and '}' in decl and decl.rfind('}') > decl.find('{'):
+        inner = decl[decl.find('{') + 1:decl.rfind('}')].strip()
+        return [inner] if inner else []
     j = i + 1
     b = []
     if j < len(cl) and cl[j].strip() == '{':
@@ -115,6 +217,25 @@ def body_at(cl, i, limit=40):
     return b
 
 
+# 构造体专用：允许 `?? throw new ArgumentNullException(...)` 这类参数校验，
+# 因为生成器提供的实参恒非 null（new/default/基础值），校验分支不会触发。
+BAD_CTOR = re.compile(BAD.pattern.replace('|throw', ''))
+ARG_THROW = re.compile(r'throw\s+new\s+Argument(Null|OutOfRange)?Exception\b')
+
+
+def ctor_body_safe(cl, i, limit=14):
+    b = body_at(cl, i, limit)
+    if not b or len(b) >= limit:
+        return None
+    text = '\n'.join(b)
+    if BAD_CTOR.search(text):
+        return None
+    for line in b:
+        if 'throw' in line and not ARG_THROW.search(line):
+            return None
+    return text
+
+
 def safe_body(cl, i, limit=40, need_return=False):
     b = body_at(cl, i, limit)
     if len(b) >= limit:
@@ -122,19 +243,29 @@ def safe_body(cl, i, limit=40, need_return=False):
     text = '\n'.join(b)
     if BAD.search(text):
         return None
-    if need_return and 'return' not in text:
+    # 非 void 方法必有返回值由 C# 编译器保证；表达式体也是合法返回，
+    # 不必静态找 'return' 关键字（旧口径误杀表达式体方法）。
+    if need_return and not b:
         return None
     return text
 
 
 def scan(f):
-    """返回该文件的候选执行条目列表（按优先级排序）。"""
+    """两阶段扫描：先收集类型元信息与候选，再按真实构造可用性决定实例表达式。
+
+    修复过两类真实编译缺陷（CI run 397 annotations）：
+      1. internal static class PerceptionMath 的 RotateY 被归给上一个 public 类型；
+      2. `Type(int id) { ... }` / `Type(Skeleton s) : base(s) { }` 这类显式构造未被识别，
+         生成器误以为存在隐式无参构造。
+    """
+    known, safe_ctor, ctor_sigs = type_table()
     cl = G.clean((ROOT / f).read_text(encoding='utf-8-sig', errors='replace').splitlines())
     ns, depth, top = '', 0, 0
     cur, td, kind = None, -1, None
-    type_kinds = {}   # 全名 -> class/struct/enum/record，用于 default(T) 实参
-    out = []
-    ctor_expr = None
+    type_kinds = {}
+    meta = {}          # 全名 -> {kind, mods, has_ctor, paramless, ctor_expr}
+    out, pending = [], []
+
     for i, l in enumerate(cl):
         m = RE_NS.search(l)
         if m:
@@ -142,62 +273,82 @@ def scan(f):
             top = 0 if l.rstrip().endswith(';') else 1
             continue
         t = RE_TYPE.match(l) if depth == top else None
+        any_t = RE_ANY_TYPE.match(l) if depth == top else None
+        if any_t and not t:
+            cur, td, kind = None, -1, None   # 非 public 类型：切断归属
         if t:
             prev = '\n'.join(cl[max(0, i - 3):i])
             if '[Obsolete' in prev or re.search(r'\s*<', t.group(4)):
-                cur, td, kind, ctor_expr = None, -1, None, None
+                cur, td, kind = None, -1, None
             else:
                 cur = (ns + '.' if ns else '') + t.group(3)
                 td, kind = depth, t.group(2)
                 type_kinds[cur] = t.group(2)
-                # 具体 class/struct 的隐式无参构造；static/abstract/interface 不允许
                 mods = l[:l.find(t.group(2))] if t.group(2) in l else ''
-                if (kind in ('class', 'struct', 'record') and
-                        not re.search(r'\b(static|abstract)\b', mods)):
-                    ctor_expr = f'new global::{cur}()'
-                else:
-                    ctor_expr = None
+                meta[cur] = {'kind': kind, 'mods': mods, 'has_ctor': False,
+                             'paramless': False, 'ctor_expr': None}
         if cur is None:
             depth += l.count('{') - l.count('}')
             continue
-        # 构造体：仅具体 class / struct 的无参或简单参数构造
         rc = RE_CTOR.match(l)
         if rc and depth == td + 1 and rc.group(1) == cur.split('.')[-1]:
-            a = param_args(rc.group(2), type_kinds, ns)
-            if a is not None and safe_body(cl, i, 14) is not None and kind != 'static':
-                ctor_expr = f'new global::{cur}(' + ', '.join(a) + ')'
-            else:
-                # 显式构造不安全：撤回隐式构造，避免绕过筛选
-                ctor_expr = None
+            mi = meta[cur]
+            mi['has_ctor'] = True
+            args = rc.group(2).strip()
+            if not args:
+                mi['paramless'] = True
+            a = param_args(args, type_kinds, ns, known, safe_ctor)
+            if a is not None and ctor_body_safe(cl, i, 14) is not None:
+                mi['ctor_expr'] = 'new global::' + cur + '(' + ', '.join(a) + ')'
         sm = RE_SM.match(l)
         if sm and depth == td + 1:
-            a = param_args(sm.group(3), type_kinds, ns)
+            a = param_args(sm.group(3), type_kinds, ns, known, safe_ctor)
             if a is not None and safe_body(cl, i, 40, sm.group(1) != 'void') is not None:
                 out.append({'kind': 'sm', 'type': cur, 'member': sm.group(2),
-                            'expr': f'global::{cur}.{sm.group(2)}(' + ', '.join(a) + ')',
+                            'expr': 'global::' + cur + '.' + sm.group(2) + '(' + ', '.join(a) + ')',
                             'ret': sm.group(1)})
         im = RE_IM.match(l)
-        if im and depth == td + 1 and ctor_expr:
-            a = param_args(im.group(3), type_kinds, ns)
+        if im and depth == td + 1:
+            a = param_args(im.group(3), type_kinds, ns, known, safe_ctor)
             if a is not None and safe_body(cl, i, 40, im.group(1) != 'void') is not None:
-                out.append({'kind': 'im', 'type': cur, 'member': im.group(2),
-                            'expr': ctor_expr + f'.{im.group(2)}(' + ', '.join(a) + ')',
-                            'ret': im.group(1)})
+                pending.append({'kind': 'im', 'type': cur, 'member': im.group(2),
+                                'expr': '@CTOR@.' + im.group(2) + '(' + ', '.join(a) + ')',
+                                'ret': im.group(1)})
         ip = RE_IP.match(l)
-        if ip and depth == td + 1 and ctor_expr and not BAD.search(ip.group(3)):
-            out.append({'kind': 'ip', 'type': cur, 'member': ip.group(2),
-                        'expr': ctor_expr + f'.{ip.group(2)}', 'ret': ip.group(1)})
+        if ip and depth == td + 1 and not BAD.search(ip.group(3)):
+            pending.append({'kind': 'ip', 'type': cur, 'member': ip.group(2),
+                            'expr': '@CTOR@.' + ip.group(2), 'ret': ip.group(1)})
         ap = RE_AUTO_PROP.match(l)
         if ap and depth == td + 1:
-            target = ctor_expr or (f'default(global::{cur})' if kind == 'struct' else None)
-            if target:
-                out.append({'kind': 'ip', 'type': cur, 'member': ap.group(2),
-                            'expr': target + f'.{ap.group(2)}', 'ret': ap.group(1)})
+            pending.append({'kind': 'ip', 'type': cur, 'member': ap.group(2),
+                            'expr': '@CTOR@.' + ap.group(2), 'ret': ap.group(1),
+                            'allow_default': kind == 'struct'})
         rf = RE_FIELD.match(l)
         if rf and depth == td + 1 and kind == 'struct' and rf.group(1) in ARGS:
             out.append({'kind': 'ip', 'type': cur, 'member': rf.group(2),
-                        'expr': f'default(global::{cur}).{rf.group(2)}', 'ret': rf.group(1)})
+                        'expr': 'default(global::' + cur + ').' + rf.group(2), 'ret': rf.group(1)})
         depth += l.count('{') - l.count('}')
+
+    # 第二阶段：只给确实可构造的类型生成实例表达式
+    ctor_of = {}
+    for full, mi in meta.items():
+        if mi['ctor_expr']:
+            ctor_of[full] = mi['ctor_expr']
+        elif (mi['kind'] in ('class', 'struct', 'record') and
+              not re.search(r'\b(static|abstract)\b', mi['mods']) and
+              not mi['has_ctor']):
+            ctor_of[full] = 'new global::' + full + '()'   # 确认无显式构造 -> 隐式无参
+        # 有显式构造但无安全/无参构造：不提供，避免 new T() 编译失败
+    for e in pending:
+        t = e['type']
+        ctor = ctor_of.get(t)
+        if ctor is None and e.get('allow_default') and meta[t]['kind'] == 'struct':
+            ctor = 'default(global::' + t + ')'
+        if ctor is None:
+            continue
+        e['expr'] = e['expr'].replace('@CTOR@', ctor)
+        e.pop('allow_default', None)
+        out.append(e)
     return out
 
 
@@ -237,6 +388,34 @@ def collect():
             e['candidates'] = len(c)
             entries.append(e)
     return entries, skipped, rest
+
+
+def constructor_expr_valid(expr, ctor_sigs):
+    """校验表达式里所有 `new global::T(...)` 的实参个数落在真实构造签名 [必填, 总数] 内。"""
+    for m in re.finditer(r'new global::([A-Za-z_][\w.]*)\(', expr):
+        full = m.group(1)
+        sigs = ctor_sigs.get(full)
+        if not sigs:
+            continue  # 无显式构造 -> 隐式无参，由 safe_ctor 保证
+        j, level = m.end(), 1
+        while j < len(expr) and level:
+            if expr[j] == '(':
+                level += 1
+            elif expr[j] == ')':
+                level -= 1
+            j += 1
+        inner = expr[m.end():j - 1].strip()
+        n, lv = (1 if inner else 0), 0
+        for ch in inner:
+            if ch == '(':
+                lv += 1
+            elif ch == ')':
+                lv -= 1
+            elif ch == ',' and lv == 0:
+                n += 1
+        if not any(req <= n <= total for req, total in sigs):
+            return False, full + ' 需要 ' + str(sorted(sigs)) + ' 个实参，实际 ' + str(n)
+    return True, ''
 
 
 def emit_code(entries):
@@ -502,7 +681,8 @@ def emit_doc(entries, skipped, rest):
         f'  候选未覆盖文件 {len(rest)} 个，其中 {dict(skipped)}；每文件最多 {MAX_PER_FILE} 条、ip 最多 {MAX_IP_PER_FILE} 条',
         f'- 执行方式分布：{dict(kinds)}；覆盖子系统域 **{len(domains)}** 个', '',
         '## 安全筛选', '',
-        '- 方法体 / 构造体 ≤39 行，无 goto、throw、Parse、Json、序列化、反射、IO/网络/设备/时间/随机/线程/unsafe/lock（有界循环允许）；',
+        '- 方法体 ≤39 行，无 goto、throw、Parse、Json、序列化、反射、IO/网络/设备/时间/随机/线程/unsafe/lock（有界循环允许）；',
+          '- 构造体 ≤14 行，额外允许 `?? throw new Argument...Exception` 参数校验（实参恒非 null）；'
         '- 顶层 public 具体类型，跳过泛型类、嵌套类型与 `[Obsolete]`；',
         '- 参数必须能由静态合法表达式构造，不传空串到已知 JSON 解析器；',
         '- **异常原样抛出**，由 dotnet test 判红；不吞异常、不降阈值、不伪造结果。', '',
@@ -546,6 +726,11 @@ def main():
             'entries': entries, 'skipped': dict(skipped), 'rest': rest,
         }, ensure_ascii=False, indent=1), encoding='utf-8')
         print('采集并固化清单')
+    _, _, sigs = type_table()
+    for e in entries:
+        ok, why = constructor_expr_valid(e['expr'], sigs)
+        if not ok:
+            raise RuntimeError('生成了不可编译的构造表达式: ' + e['name'] + ' / ' + why)
     print('覆盖', len({e['file'] for e in entries}), '文件 /',
           sum({e['file']: e['lines'] for e in entries}.values()), '行 /', len(entries), '条',
           '方式', dict(collections.Counter(e['kind'] for e in entries)), '跳过', dict(skipped))

@@ -41,8 +41,8 @@ public static class CapabilityParityMatrixTests
     {
         int sum = 0;
         foreach (var e in CapabilityParityMatrix.Items()) sum += e.Execution;
-        AssertEqual(652, sum, "执行条目合计");
-        AssertEqual(652, CapabilityParityMatrix.TotalExecutionEntries,
+        AssertEqual(848, sum, "执行条目合计");
+        AssertEqual(848, CapabilityParityMatrix.TotalExecutionEntries,
                    "常量与逐组求和一致");
         AssertTrue(CapabilityParityMatrix.TryGet("NodeSceneSystem", out var ev_NodeSceneSystem) && ev_NodeSceneSystem.Execution > 0, "NodeSceneSystem 应有执行证据");
         AssertTrue(CapabilityParityMatrix.TryGet("ScriptingLanguages", out var ev_ScriptingLanguages) && ev_ScriptingLanguages.Execution > 0, "ScriptingLanguages 应有执行证据");

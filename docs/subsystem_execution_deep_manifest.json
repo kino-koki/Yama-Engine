@@ -4,27 +4,39 @@
  "entries": [
   {
    "kind": "sm",
-   "type": "YamaEngine.AI.EnhancedPerceptionComponent",
-   "member": "RotateY",
-   "expr": "global::YamaEngine.AI.EnhancedPerceptionComponent.RotateY(global::System.Numerics.Vector3.One, 1f)",
-   "ret": "Vector3",
-   "name": "YamaEngine.AI.EnhancedPerceptionComponent.RotateY#0",
+   "type": "YamaEngine.AI.ForgettingCurve",
+   "member": "Retention",
+   "expr": "global::YamaEngine.AI.ForgettingCurve.Retention(1f, 1f)",
+   "ret": "float",
+   "name": "YamaEngine.AI.ForgettingCurve.Retention#0",
    "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
    "lines": 809,
    "domain": "AI",
-   "candidates": 17
+   "candidates": 23
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.AI.ForgettingCurve",
+   "member": "Reinforce",
+   "expr": "global::YamaEngine.AI.ForgettingCurve.Reinforce(1f, 1)",
+   "ret": "float",
+   "name": "YamaEngine.AI.ForgettingCurve.Reinforce#1",
+   "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
+   "lines": 809,
+   "domain": "AI",
+   "candidates": 23
   },
   {
    "kind": "im",
    "type": "YamaEngine.AI.EnhancedPerceptionTarget",
    "member": "SyncFromActor",
-   "expr": "new global::YamaEngine.AI.EnhancedPerceptionTarget().SyncFromActor()",
+   "expr": "new global::YamaEngine.AI.EnhancedPerceptionTarget(1).SyncFromActor()",
    "ret": "void",
-   "name": "YamaEngine.AI.EnhancedPerceptionTarget.SyncFromActor#1",
+   "name": "YamaEngine.AI.EnhancedPerceptionTarget.SyncFromActor#2",
    "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
    "lines": 809,
    "domain": "AI",
-   "candidates": 17
+   "candidates": 23
   },
   {
    "kind": "im",
@@ -32,11 +44,11 @@
    "member": "AddBox",
    "expr": "new global::YamaEngine.AI.AABBOcclusionChecker().AddBox(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)",
    "ret": "void",
-   "name": "YamaEngine.AI.AABBOcclusionChecker.AddBox#2",
+   "name": "YamaEngine.AI.AABBOcclusionChecker.AddBox#3",
    "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
    "lines": 809,
    "domain": "AI",
-   "candidates": 17
+   "candidates": 23
   },
   {
    "kind": "im",
@@ -44,11 +56,11 @@
    "member": "IsOccluded",
    "expr": "new global::YamaEngine.AI.AABBOcclusionChecker().IsOccluded(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)",
    "ret": "bool",
-   "name": "YamaEngine.AI.AABBOcclusionChecker.IsOccluded#3",
+   "name": "YamaEngine.AI.AABBOcclusionChecker.IsOccluded#4",
    "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
    "lines": 809,
    "domain": "AI",
-   "candidates": 17
+   "candidates": 23
   },
   {
    "kind": "im",
@@ -56,11 +68,59 @@
    "member": "HearingStrength",
    "expr": "new global::YamaEngine.AI.PerceptionFilter().HearingStrength(global::System.Numerics.Vector3.One, 1f, global::System.Numerics.Vector3.One, 1f)",
    "ret": "float",
-   "name": "YamaEngine.AI.PerceptionFilter.HearingStrength#4",
+   "name": "YamaEngine.AI.PerceptionFilter.HearingStrength#5",
    "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
    "lines": 809,
    "domain": "AI",
-   "candidates": 17
+   "candidates": 23
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.AI.EnhancedSightSense",
+   "member": "Update",
+   "expr": "new global::YamaEngine.AI.EnhancedSightSense().Update(new global::YamaEngine.AI.EnhancedPerceptionComponent(), 1f, 1f)",
+   "ret": "void",
+   "name": "YamaEngine.AI.EnhancedSightSense.Update#6",
+   "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
+   "lines": 809,
+   "domain": "AI",
+   "candidates": 23
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.AI.EnhancedSightSense",
+   "member": "DebugDraw",
+   "expr": "new global::YamaEngine.AI.EnhancedSightSense().DebugDraw(new global::YamaEngine.AI.EnhancedPerceptionComponent(), new global::YamaEngine.AI.PerceptionDebugDraw())",
+   "ret": "void",
+   "name": "YamaEngine.AI.EnhancedSightSense.DebugDraw#7",
+   "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
+   "lines": 809,
+   "domain": "AI",
+   "candidates": 23
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.AI.EnhancedHearingSense",
+   "member": "Update",
+   "expr": "new global::YamaEngine.AI.EnhancedHearingSense().Update(new global::YamaEngine.AI.EnhancedPerceptionComponent(), 1f, 1f)",
+   "ret": "void",
+   "name": "YamaEngine.AI.EnhancedHearingSense.Update#8",
+   "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
+   "lines": 809,
+   "domain": "AI",
+   "candidates": 23
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.AI.EnhancedHearingSense",
+   "member": "DebugDraw",
+   "expr": "new global::YamaEngine.AI.EnhancedHearingSense().DebugDraw(new global::YamaEngine.AI.EnhancedPerceptionComponent(), new global::YamaEngine.AI.PerceptionDebugDraw())",
+   "ret": "void",
+   "name": "YamaEngine.AI.EnhancedHearingSense.DebugDraw#9",
+   "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
+   "lines": 809,
+   "domain": "AI",
+   "candidates": 23
   },
   {
    "kind": "im",
@@ -68,83 +128,23 @@
    "member": "DropScent",
    "expr": "new global::YamaEngine.AI.EnhancedSmellSense().DropScent(1, global::System.Numerics.Vector3.One, 1f)",
    "ret": "void",
-   "name": "YamaEngine.AI.EnhancedSmellSense.DropScent#5",
+   "name": "YamaEngine.AI.EnhancedSmellSense.DropScent#10",
    "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
    "lines": 809,
    "domain": "AI",
-   "candidates": 17
+   "candidates": 23
   },
   {
    "kind": "im",
-   "type": "YamaEngine.AI.ShortTermMemory",
-   "member": "Record",
-   "expr": "new global::YamaEngine.AI.ShortTermMemory().Record(1, global::System.Numerics.Vector3.One, 1f, 1f)",
-   "ret": "void",
-   "name": "YamaEngine.AI.ShortTermMemory.Record#6",
-   "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
-   "lines": 809,
-   "domain": "AI",
-   "candidates": 17
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.AI.ShortTermMemory",
+   "type": "YamaEngine.AI.EnhancedSmellSense",
    "member": "Update",
-   "expr": "new global::YamaEngine.AI.ShortTermMemory().Update(1f)",
+   "expr": "new global::YamaEngine.AI.EnhancedSmellSense().Update(new global::YamaEngine.AI.EnhancedPerceptionComponent(), 1f, 1f)",
    "ret": "void",
-   "name": "YamaEngine.AI.ShortTermMemory.Update#7",
+   "name": "YamaEngine.AI.EnhancedSmellSense.Update#11",
    "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
    "lines": 809,
    "domain": "AI",
-   "candidates": 17
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.AI.ShortTermMemory",
-   "member": "LastKnownPosition",
-   "expr": "new global::YamaEngine.AI.ShortTermMemory().LastKnownPosition(1)",
-   "ret": "Vector3?",
-   "name": "YamaEngine.AI.ShortTermMemory.LastKnownPosition#8",
-   "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
-   "lines": 809,
-   "domain": "AI",
-   "candidates": 17
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.AI.LongTermMemory",
-   "member": "Encounter",
-   "expr": "new global::YamaEngine.AI.LongTermMemory().Encounter(\"{}\", 1f, 1f)",
-   "ret": "void",
-   "name": "YamaEngine.AI.LongTermMemory.Encounter#9",
-   "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
-   "lines": 809,
-   "domain": "AI",
-   "candidates": 17
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.AI.LongTermMemory",
-   "member": "Confidence",
-   "expr": "new global::YamaEngine.AI.LongTermMemory().Confidence(\"{}\", 1f)",
-   "ret": "float",
-   "name": "YamaEngine.AI.LongTermMemory.Confidence#10",
-   "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
-   "lines": 809,
-   "domain": "AI",
-   "candidates": 17
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.AI.PerceptionMemorySystem",
-   "member": "Update",
-   "expr": "new global::YamaEngine.AI.PerceptionMemorySystem().Update(1f)",
-   "ret": "void",
-   "name": "YamaEngine.AI.PerceptionMemorySystem.Update#11",
-   "file": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
-   "lines": 809,
-   "domain": "AI",
-   "candidates": 17
+   "candidates": 23
   },
   {
    "kind": "sm",
@@ -181,102 +181,6 @@
    "lines": 69,
    "domain": "AI",
    "candidates": 3
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.AI.FunnelSmoother",
-   "member": "AddPortal",
-   "expr": "new global::YamaEngine.AI.FunnelSmoother().AddPortal(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, 1)",
-   "ret": "void",
-   "name": "YamaEngine.AI.FunnelSmoother.AddPortal#0",
-   "file": "YamaEngine/AI/PathSmoother.cs",
-   "lines": 706,
-   "domain": "AI",
-   "candidates": 11
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.AI.FunnelSmoother",
-   "member": "Clear",
-   "expr": "new global::YamaEngine.AI.FunnelSmoother().Clear()",
-   "ret": "void",
-   "name": "YamaEngine.AI.FunnelSmoother.Clear#1",
-   "file": "YamaEngine/AI/PathSmoother.cs",
-   "lines": 706,
-   "domain": "AI",
-   "candidates": 11
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.AI.FunnelSmoother",
-   "member": "Smooth",
-   "expr": "new global::YamaEngine.AI.FunnelSmoother().Smooth(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)",
-   "ret": "List<Vector3>",
-   "name": "YamaEngine.AI.FunnelSmoother.Smooth#2",
-   "file": "YamaEngine/AI/PathSmoother.cs",
-   "lines": 706,
-   "domain": "AI",
-   "candidates": 11
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.AI.PathCorridor",
-   "member": "Reset",
-   "expr": "new global::YamaEngine.AI.PathCorridor().Reset(global::System.Numerics.Vector3.One)",
-   "ret": "void",
-   "name": "YamaEngine.AI.PathCorridor.Reset#3",
-   "file": "YamaEngine/AI/PathSmoother.cs",
-   "lines": 706,
-   "domain": "AI",
-   "candidates": 11
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.AI.PathCorridor",
-   "member": "Move",
-   "expr": "new global::YamaEngine.AI.PathCorridor().Move(global::System.Numerics.Vector3.One, 1f)",
-   "ret": "bool",
-   "name": "YamaEngine.AI.PathCorridor.Move#4",
-   "file": "YamaEngine/AI/PathSmoother.cs",
-   "lines": 706,
-   "domain": "AI",
-   "candidates": 11
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.AI.PathCorridor",
-   "member": "GetRemainingPath",
-   "expr": "new global::YamaEngine.AI.PathCorridor().GetRemainingPath()",
-   "ret": "List<Vector3>",
-   "name": "YamaEngine.AI.PathCorridor.GetRemainingPath#5",
-   "file": "YamaEngine/AI/PathSmoother.cs",
-   "lines": 706,
-   "domain": "AI",
-   "candidates": 11
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.AI.PathCorridor",
-   "member": "Position",
-   "expr": "new global::YamaEngine.AI.PathCorridor().Position",
-   "ret": "Vector3",
-   "name": "YamaEngine.AI.PathCorridor.Position#6",
-   "file": "YamaEngine/AI/PathSmoother.cs",
-   "lines": 706,
-   "domain": "AI",
-   "candidates": 11
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.AI.PathCorridor",
-   "member": "HasPath",
-   "expr": "new global::YamaEngine.AI.PathCorridor().HasPath",
-   "ret": "bool",
-   "name": "YamaEngine.AI.PathCorridor.HasPath#7",
-   "file": "YamaEngine/AI/PathSmoother.cs",
-   "lines": 706,
-   "domain": "AI",
-   "candidates": 11
   },
   {
    "kind": "im",
@@ -387,100 +291,28 @@
    "candidates": 14
   },
   {
-   "kind": "im",
-   "type": "YamaEngine.Animation.BlendSpaces.BlendSpace3D",
-   "member": "Rebuild",
-   "expr": "new global::YamaEngine.Animation.BlendSpaces.BlendSpace3D().Rebuild()",
-   "ret": "void",
-   "name": "YamaEngine.Animation.BlendSpaces.BlendSpace3D.Rebuild#0",
-   "file": "YamaEngine/Animation/BlendSpace3DSystem.cs",
-   "lines": 410,
-   "domain": "Animation",
-   "candidates": 12
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Animation.BlendSpaces.BlendSpace3D",
-   "member": "GetTetrahedra",
-   "expr": "new global::YamaEngine.Animation.BlendSpaces.BlendSpace3D().GetTetrahedra()",
-   "ret": "List<BlendSpaceTetrahedron>",
-   "name": "YamaEngine.Animation.BlendSpaces.BlendSpace3D.GetTetrahedra#1",
-   "file": "YamaEngine/Animation/BlendSpace3DSystem.cs",
-   "lines": 410,
-   "domain": "Animation",
-   "candidates": 12
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Animation.BlendSpaces.BlendSpace3D",
-   "member": "Tetrahedralize",
-   "expr": "new global::YamaEngine.Animation.BlendSpaces.BlendSpace3D().Tetrahedralize()",
-   "ret": "List<BlendSpaceTetrahedron>",
-   "name": "YamaEngine.Animation.BlendSpaces.BlendSpace3D.Tetrahedralize#2",
-   "file": "YamaEngine/Animation/BlendSpace3DSystem.cs",
-   "lines": 410,
-   "domain": "Animation",
-   "candidates": 12
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Animation.BlendSpaces.BlendSpace3D",
-   "member": "GetSampleWeights",
-   "expr": "new global::YamaEngine.Animation.BlendSpaces.BlendSpace3D().GetSampleWeights(global::System.Numerics.Vector3.One)",
-   "ret": "List<BlendSampleWeight>",
-   "name": "YamaEngine.Animation.BlendSpaces.BlendSpace3D.GetSampleWeights#3",
-   "file": "YamaEngine/Animation/BlendSpace3DSystem.cs",
-   "lines": 410,
-   "domain": "Animation",
-   "candidates": 12
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Animation.BlendSpaces.BlendSpace3D",
-   "member": "Sample",
-   "expr": "new global::YamaEngine.Animation.BlendSpaces.BlendSpace3D().Sample()",
-   "ret": "AnimPoseOutput",
-   "name": "YamaEngine.Animation.BlendSpaces.BlendSpace3D.Sample#4",
-   "file": "YamaEngine/Animation/BlendSpace3DSystem.cs",
-   "lines": 410,
-   "domain": "Animation",
-   "candidates": 12
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Animation.BlendSpaces.BlendSpace3D",
-   "member": "Sample",
-   "expr": "new global::YamaEngine.Animation.BlendSpaces.BlendSpace3D().Sample(global::System.Numerics.Vector3.One, 1f)",
-   "ret": "AnimPoseOutput",
-   "name": "YamaEngine.Animation.BlendSpaces.BlendSpace3D.Sample#5",
-   "file": "YamaEngine/Animation/BlendSpace3DSystem.cs",
-   "lines": 410,
-   "domain": "Animation",
-   "candidates": 12
-  },
-  {
    "kind": "ip",
    "type": "YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D",
    "member": "Clip",
-   "expr": "new global::YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D().Clip",
+   "expr": "new global::YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D(new global::YamaEngine.Animation.AnimationClip(), global::System.Numerics.Vector3.One).Clip",
    "ret": "AnimationClip",
-   "name": "YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D.Clip#6",
+   "name": "YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D.Clip#0",
    "file": "YamaEngine/Animation/BlendSpace3DSystem.cs",
    "lines": 410,
    "domain": "Animation",
-   "candidates": 12
+   "candidates": 3
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D",
    "member": "Position",
-   "expr": "new global::YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D().Position",
+   "expr": "new global::YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D(new global::YamaEngine.Animation.AnimationClip(), global::System.Numerics.Vector3.One).Position",
    "ret": "Vector3",
-   "name": "YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D.Position#7",
+   "name": "YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D.Position#1",
    "file": "YamaEngine/Animation/BlendSpace3DSystem.cs",
    "lines": 410,
    "domain": "Animation",
-   "candidates": 12
+   "candidates": 3
   },
   {
    "kind": "im",
@@ -772,39 +604,135 @@
   },
   {
    "kind": "im",
+   "type": "YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance",
+   "member": "SetParameter",
+   "expr": "new global::YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).SetParameter(\"{}\", 1f)",
+   "ret": "void",
+   "name": "YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.SetParameter#0",
+   "file": "YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs",
+   "lines": 413,
+   "domain": "Audio",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance",
+   "member": "Trigger",
+   "expr": "new global::YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).Trigger()",
+   "ret": "void",
+   "name": "YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.Trigger#1",
+   "file": "YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs",
+   "lines": 413,
+   "domain": "Audio",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance",
+   "member": "ReadInput",
+   "expr": "new global::YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).ReadInput(new global::YamaEngine.Audio.MetaSounds.MetaSoundNode(), 1, 1)",
+   "ret": "float",
+   "name": "YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.ReadInput#2",
+   "file": "YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs",
+   "lines": 413,
+   "domain": "Audio",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance",
+   "member": "Eval",
+   "expr": "new global::YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).Eval(new global::YamaEngine.Audio.MetaSounds.MetaSoundNode(), 1, 1)",
+   "ret": "float",
+   "name": "YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.Eval#3",
+   "file": "YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs",
+   "lines": 413,
+   "domain": "Audio",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance",
+   "member": "IsTriggered",
+   "expr": "new global::YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).IsTriggered(new global::YamaEngine.Audio.MetaSounds.MetaSoundNode(), 1, 1)",
+   "ret": "bool",
+   "name": "YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.IsTriggered#4",
+   "file": "YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs",
+   "lines": 413,
+   "domain": "Audio",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Audio.MetaSounds.MetaSoundVoice",
+   "member": "ReadSamples",
+   "expr": "new global::YamaEngine.Audio.MetaSounds.MetaSoundVoice(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).ReadSamples(new float[] { 1f }, 1, 1)",
+   "ret": "bool",
+   "name": "YamaEngine.Audio.MetaSounds.MetaSoundVoice.ReadSamples#5",
+   "file": "YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs",
+   "lines": 413,
+   "domain": "Audio",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Audio.MetaSounds.MetaSoundVoice",
+   "member": "RenderInto",
+   "expr": "new global::YamaEngine.Audio.MetaSounds.MetaSoundVoice(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).RenderInto(new float[] { 1f }, 1, 1, 1)",
+   "ret": "bool",
+   "name": "YamaEngine.Audio.MetaSounds.MetaSoundVoice.RenderInto#6",
+   "file": "YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs",
+   "lines": 413,
+   "domain": "Audio",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Audio.MetaSounds.MetaSoundVoice",
+   "member": "RenderToClip",
+   "expr": "new global::YamaEngine.Audio.MetaSounds.MetaSoundVoice(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).RenderToClip(1f, 1)",
+   "ret": "AudioSampleClip",
+   "name": "YamaEngine.Audio.MetaSounds.MetaSoundVoice.RenderToClip#7",
+   "file": "YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs",
+   "lines": 413,
+   "domain": "Audio",
+   "candidates": 8
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Build.AdvancedCodeHealthAnalyzer",
+   "member": "AnalyzeText",
+   "expr": "global::YamaEngine.Build.AdvancedCodeHealthAnalyzer.AnalyzeText(\"{}\", \"{}\")",
+   "ret": "CodeHealthReport",
+   "name": "YamaEngine.Build.AdvancedCodeHealthAnalyzer.AnalyzeText#0",
+   "file": "YamaEngine/Build/AdvancedBuildValidationAndCodeHealth.cs",
+   "lines": 104,
+   "domain": "Build",
+   "candidates": 3
+  },
+  {
+   "kind": "im",
    "type": "YamaEngine.Build.AdvancedBuildValidationPipeline",
    "member": "RequireSetting",
    "expr": "new global::YamaEngine.Build.AdvancedBuildValidationPipeline().RequireSetting(\"{}\", \"{}\")",
    "ret": "AdvancedBuildValidationPipeline",
-   "name": "YamaEngine.Build.AdvancedBuildValidationPipeline.RequireSetting#0",
+   "name": "YamaEngine.Build.AdvancedBuildValidationPipeline.RequireSetting#1",
    "file": "YamaEngine/Build/AdvancedBuildValidationAndCodeHealth.cs",
    "lines": 104,
    "domain": "Build",
-   "candidates": 4
+   "candidates": 3
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.Build.BuildValidationSnapshot",
-   "member": "Files",
-   "expr": "new global::YamaEngine.Build.BuildValidationSnapshot().Files",
-   "ret": "HashSet<string>",
-   "name": "YamaEngine.Build.BuildValidationSnapshot.Files#1",
+   "type": "YamaEngine.Build.BuildValidationReport",
+   "member": "Success",
+   "expr": "new global::YamaEngine.Build.BuildValidationReport().Success",
+   "ret": "bool",
+   "name": "YamaEngine.Build.BuildValidationReport.Success#2",
    "file": "YamaEngine/Build/AdvancedBuildValidationAndCodeHealth.cs",
    "lines": 104,
    "domain": "Build",
-   "candidates": 4
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.Build.BuildValidationSnapshot",
-   "member": "Directories",
-   "expr": "new global::YamaEngine.Build.BuildValidationSnapshot().Directories",
-   "ret": "HashSet<string>",
-   "name": "YamaEngine.Build.BuildValidationSnapshot.Directories#2",
-   "file": "YamaEngine/Build/AdvancedBuildValidationAndCodeHealth.cs",
-   "lines": 104,
-   "domain": "Build",
-   "candidates": 4
+   "candidates": 3
   },
   {
    "kind": "ip",
@@ -917,14 +845,26 @@
   {
    "kind": "im",
    "type": "YamaEngine.Cel2D.CelAnimationStateMachine2D",
-   "member": "Enter",
-   "expr": "new global::YamaEngine.Cel2D.CelAnimationStateMachine2D().Enter(\"{}\")",
-   "ret": "bool",
-   "name": "YamaEngine.Cel2D.CelAnimationStateMachine2D.Enter#0",
+   "member": "BindSprite",
+   "expr": "new global::YamaEngine.Cel2D.CelAnimationStateMachine2D().BindSprite(new global::YamaEngine.Cel2D.CelSpriteData())",
+   "ret": "void",
+   "name": "YamaEngine.Cel2D.CelAnimationStateMachine2D.BindSprite#0",
    "file": "YamaEngine/Cel2D/CelAnimationStateMachine2D.cs",
    "lines": 154,
    "domain": "Cel2D",
-   "candidates": 4
+   "candidates": 5
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Cel2D.CelAnimationStateMachine2D",
+   "member": "Enter",
+   "expr": "new global::YamaEngine.Cel2D.CelAnimationStateMachine2D().Enter(\"{}\")",
+   "ret": "bool",
+   "name": "YamaEngine.Cel2D.CelAnimationStateMachine2D.Enter#1",
+   "file": "YamaEngine/Cel2D/CelAnimationStateMachine2D.cs",
+   "lines": 154,
+   "domain": "Cel2D",
+   "candidates": 5
   },
   {
    "kind": "im",
@@ -932,11 +872,11 @@
    "member": "Update",
    "expr": "new global::YamaEngine.Cel2D.CelAnimationStateMachine2D().Update(1f)",
    "ret": "void",
-   "name": "YamaEngine.Cel2D.CelAnimationStateMachine2D.Update#1",
+   "name": "YamaEngine.Cel2D.CelAnimationStateMachine2D.Update#2",
    "file": "YamaEngine/Cel2D/CelAnimationStateMachine2D.cs",
    "lines": 154,
    "domain": "Cel2D",
-   "candidates": 4
+   "candidates": 5
   },
   {
    "kind": "im",
@@ -944,11 +884,11 @@
    "member": "Fire",
    "expr": "new global::YamaEngine.Cel2D.CelAnimationStateMachine2D().Fire(\"{}\")",
    "ret": "bool",
-   "name": "YamaEngine.Cel2D.CelAnimationStateMachine2D.Fire#2",
+   "name": "YamaEngine.Cel2D.CelAnimationStateMachine2D.Fire#3",
    "file": "YamaEngine/Cel2D/CelAnimationStateMachine2D.cs",
    "lines": 154,
    "domain": "Cel2D",
-   "candidates": 4
+   "candidates": 5
   },
   {
    "kind": "ip",
@@ -956,11 +896,47 @@
    "member": "TriggerKey",
    "expr": "new global::YamaEngine.Cel2D.CelAnimTransition2D().TriggerKey",
    "ret": "string?",
-   "name": "YamaEngine.Cel2D.CelAnimTransition2D.TriggerKey#3",
+   "name": "YamaEngine.Cel2D.CelAnimTransition2D.TriggerKey#4",
    "file": "YamaEngine/Cel2D/CelAnimationStateMachine2D.cs",
    "lines": 154,
    "domain": "Cel2D",
-   "candidates": 4
+   "candidates": 5
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Character.CharacterDNAExtensions",
+   "member": "ComputeDifference",
+   "expr": "global::YamaEngine.Character.CharacterDNAExtensions.ComputeDifference(new global::YamaEngine.Character.CharacterDNA(), new global::YamaEngine.Character.CharacterDNA())",
+   "ret": "float",
+   "name": "YamaEngine.Character.CharacterDNAExtensions.ComputeDifference#0",
+   "file": "YamaEngine/Character/CharacterDNA.cs",
+   "lines": 561,
+   "domain": "Character",
+   "candidates": 6
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Character.CharacterDNAExtensions",
+   "member": "DeepClone",
+   "expr": "global::YamaEngine.Character.CharacterDNAExtensions.DeepClone(new global::YamaEngine.Character.CharacterDNA())",
+   "ret": "CharacterDNA",
+   "name": "YamaEngine.Character.CharacterDNAExtensions.DeepClone#1",
+   "file": "YamaEngine/Character/CharacterDNA.cs",
+   "lines": 561,
+   "domain": "Character",
+   "candidates": 6
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Character.DnaPresetLibrary",
+   "member": "ApplyPreset",
+   "expr": "global::YamaEngine.Character.DnaPresetLibrary.ApplyPreset(new global::YamaEngine.Character.CharacterDNA(), \"{}\")",
+   "ret": "bool",
+   "name": "YamaEngine.Character.DnaPresetLibrary.ApplyPreset#2",
+   "file": "YamaEngine/Character/CharacterDNA.cs",
+   "lines": 561,
+   "domain": "Character",
+   "candidates": 6
   },
   {
    "kind": "im",
@@ -968,11 +944,11 @@
    "member": "Instantiate",
    "expr": "new global::YamaEngine.Character.DnaPreset().Instantiate()",
    "ret": "CharacterDNA",
-   "name": "YamaEngine.Character.DnaPreset.Instantiate#0",
+   "name": "YamaEngine.Character.DnaPreset.Instantiate#3",
    "file": "YamaEngine/Character/CharacterDNA.cs",
    "lines": 561,
    "domain": "Character",
-   "candidates": 3
+   "candidates": 6
   },
   {
    "kind": "ip",
@@ -980,11 +956,11 @@
    "member": "Invert",
    "expr": "new global::YamaEngine.Character.DnaMorphMapping().Invert",
    "ret": "bool",
-   "name": "YamaEngine.Character.DnaMorphMapping.Invert#1",
+   "name": "YamaEngine.Character.DnaMorphMapping.Invert#4",
    "file": "YamaEngine/Character/CharacterDNA.cs",
    "lines": 561,
    "domain": "Character",
-   "candidates": 3
+   "candidates": 6
   },
   {
    "kind": "ip",
@@ -992,11 +968,23 @@
    "member": "Offset",
    "expr": "new global::YamaEngine.Character.DnaMorphMapping().Offset",
    "ret": "float",
-   "name": "YamaEngine.Character.DnaMorphMapping.Offset#2",
+   "name": "YamaEngine.Character.DnaMorphMapping.Offset#5",
    "file": "YamaEngine/Character/CharacterDNA.cs",
    "lines": 561,
    "domain": "Character",
-   "candidates": 3
+   "candidates": 6
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced",
+   "member": "NewDocument",
+   "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().NewDocument()",
+   "ret": "void",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.NewDocument#0",
+   "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
+   "lines": 431,
+   "domain": "CodeEditing",
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1004,11 +992,11 @@
    "member": "SaveCurrentDocument",
    "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().SaveCurrentDocument()",
    "ret": "void",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.SaveCurrentDocument#0",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.SaveCurrentDocument#1",
    "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
    "lines": 431,
    "domain": "CodeEditing",
-   "candidates": 28
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1016,11 +1004,11 @@
    "member": "SaveAllDocuments",
    "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().SaveAllDocuments()",
    "ret": "void",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.SaveAllDocuments#1",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.SaveAllDocuments#2",
    "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
    "lines": 431,
    "domain": "CodeEditing",
-   "candidates": 28
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1028,11 +1016,11 @@
    "member": "RequestCompletion",
    "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().RequestCompletion(1)",
    "ret": "void",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.RequestCompletion#2",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.RequestCompletion#3",
    "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
    "lines": 431,
    "domain": "CodeEditing",
-   "candidates": 28
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1040,11 +1028,11 @@
    "member": "HideCompletion",
    "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().HideCompletion()",
    "ret": "void",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.HideCompletion#3",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.HideCompletion#4",
    "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
    "lines": 431,
    "domain": "CodeEditing",
-   "candidates": 28
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1052,11 +1040,11 @@
    "member": "RequestSignatureHelp",
    "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().RequestSignatureHelp(1)",
    "ret": "void",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.RequestSignatureHelp#4",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.RequestSignatureHelp#5",
    "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
    "lines": 431,
    "domain": "CodeEditing",
-   "candidates": 28
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1064,11 +1052,11 @@
    "member": "HideSignatureHelp",
    "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().HideSignatureHelp()",
    "ret": "void",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.HideSignatureHelp#5",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.HideSignatureHelp#6",
    "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
    "lines": 431,
    "domain": "CodeEditing",
-   "candidates": 28
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1076,11 +1064,11 @@
    "member": "RefreshDiagnostics",
    "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().RefreshDiagnostics()",
    "ret": "void",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.RefreshDiagnostics#6",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.RefreshDiagnostics#7",
    "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
    "lines": 431,
    "domain": "CodeEditing",
-   "candidates": 28
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1088,11 +1076,11 @@
    "member": "RefreshBreakpoints",
    "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().RefreshBreakpoints()",
    "ret": "void",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.RefreshBreakpoints#7",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.RefreshBreakpoints#8",
    "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
    "lines": 431,
    "domain": "CodeEditing",
-   "candidates": 28
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1100,11 +1088,11 @@
    "member": "FormatDocument",
    "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().FormatDocument()",
    "ret": "void",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.FormatDocument#8",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.FormatDocument#9",
    "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
    "lines": 431,
    "domain": "CodeEditing",
-   "candidates": 28
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1112,11 +1100,11 @@
    "member": "GetFoldRanges",
    "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().GetFoldRanges()",
    "ret": "IReadOnlyList<FoldRange>",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.GetFoldRanges#9",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.GetFoldRanges#10",
    "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
    "lines": 431,
    "domain": "CodeEditing",
-   "candidates": 28
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1124,23 +1112,11 @@
    "member": "FindAll",
    "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().FindAll(\"{}\")",
    "ret": "void",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.FindAll#10",
+   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.FindAll#11",
    "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
    "lines": 431,
    "domain": "CodeEditing",
-   "candidates": 28
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced",
-   "member": "ReplaceCurrent",
-   "expr": "new global::YamaEngine.CodeEditing.CodeEditorViewModelAdvanced().ReplaceCurrent(\"{}\")",
-   "ret": "void",
-   "name": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.ReplaceCurrent#11",
-   "file": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
-   "lines": 431,
-   "domain": "CodeEditing",
-   "candidates": 28
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -1200,7 +1176,7 @@
    "file": "YamaEngine/Core/ThreadPoolManager.cs",
    "lines": 244,
    "domain": "Core",
-   "candidates": 6
+   "candidates": 3
   },
   {
    "kind": "im",
@@ -1212,31 +1188,19 @@
    "file": "YamaEngine/Core/ThreadPoolManager.cs",
    "lines": 244,
    "domain": "Core",
-   "candidates": 6
+   "candidates": 3
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.Core.ThreadPoolManager",
-   "member": "WorkerCount",
-   "expr": "new global::YamaEngine.Core.ThreadPoolManager().WorkerCount",
-   "ret": "int",
-   "name": "YamaEngine.Core.ThreadPoolManager.WorkerCount#2",
+   "type": "YamaEngine.Core.TaskHandle",
+   "member": "Name",
+   "expr": "new global::YamaEngine.Core.TaskHandle().Name",
+   "ret": "string",
+   "name": "YamaEngine.Core.TaskHandle.Name#2",
    "file": "YamaEngine/Core/ThreadPoolManager.cs",
    "lines": 244,
    "domain": "Core",
-   "candidates": 6
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.Core.ThreadPoolManager",
-   "member": "TotalScheduled",
-   "expr": "new global::YamaEngine.Core.ThreadPoolManager().TotalScheduled",
-   "ret": "int",
-   "name": "YamaEngine.Core.ThreadPoolManager.TotalScheduled#3",
-   "file": "YamaEngine/Core/ThreadPoolManager.cs",
-   "lines": 244,
-   "domain": "Core",
-   "candidates": 6
+   "candidates": 3
   },
   {
    "kind": "ip",
@@ -1263,28 +1227,52 @@
    "candidates": 4
   },
   {
-   "kind": "ip",
+   "kind": "im",
    "type": "YamaEngine.ECS.ArchetypeGraph",
-   "member": "NodeCount",
-   "expr": "new global::YamaEngine.ECS.ArchetypeGraph().NodeCount",
-   "ret": "int",
-   "name": "YamaEngine.ECS.ArchetypeGraph.NodeCount#0",
+   "member": "Dispose",
+   "expr": "new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).Dispose()",
+   "ret": "void",
+   "name": "YamaEngine.ECS.ArchetypeGraph.Dispose#0",
    "file": "YamaEngine/ECS/ArchetypeGraph.cs",
    "lines": 480,
    "domain": "ECS",
-   "candidates": 3
+   "candidates": 5
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.ECS.ArchetypeGraph",
+   "member": "ToDebugString",
+   "expr": "new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).ToDebugString()",
+   "ret": "string",
+   "name": "YamaEngine.ECS.ArchetypeGraph.ToDebugString#1",
+   "file": "YamaEngine/ECS/ArchetypeGraph.cs",
+   "lines": 480,
+   "domain": "ECS",
+   "candidates": 5
+  },
+  {
+   "kind": "ip",
+   "type": "YamaEngine.ECS.ArchetypeGraph",
+   "member": "NodeCount",
+   "expr": "new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).NodeCount",
+   "ret": "int",
+   "name": "YamaEngine.ECS.ArchetypeGraph.NodeCount#2",
+   "file": "YamaEngine/ECS/ArchetypeGraph.cs",
+   "lines": 480,
+   "domain": "ECS",
+   "candidates": 5
   },
   {
    "kind": "ip",
    "type": "YamaEngine.ECS.ArchetypeGraph",
    "member": "AddEdgeCount",
-   "expr": "new global::YamaEngine.ECS.ArchetypeGraph().AddEdgeCount",
+   "expr": "new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).AddEdgeCount",
    "ret": "int",
-   "name": "YamaEngine.ECS.ArchetypeGraph.AddEdgeCount#1",
+   "name": "YamaEngine.ECS.ArchetypeGraph.AddEdgeCount#3",
    "file": "YamaEngine/ECS/ArchetypeGraph.cs",
    "lines": 480,
    "domain": "ECS",
-   "candidates": 3
+   "candidates": 5
   },
   {
    "kind": "sm",
@@ -1296,7 +1284,7 @@
    "file": "YamaEngine/ECS/ComponentChunkIterator.cs",
    "lines": 792,
    "domain": "ECS",
-   "candidates": 5
+   "candidates": 2
   },
   {
    "kind": "sm",
@@ -1308,43 +1296,7 @@
    "file": "YamaEngine/ECS/ComponentChunkIterator.cs",
    "lines": 792,
    "domain": "ECS",
-   "candidates": 5
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.ECS.ComponentChunkIterator",
-   "member": "ChunkCount",
-   "expr": "new global::YamaEngine.ECS.ComponentChunkIterator().ChunkCount",
-   "ret": "int",
-   "name": "YamaEngine.ECS.ComponentChunkIterator.ChunkCount#2",
-   "file": "YamaEngine/ECS/ComponentChunkIterator.cs",
-   "lines": 792,
-   "domain": "ECS",
-   "candidates": 5
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.ECS.ArchetypeChunkArray",
-   "member": "ChunkCount",
-   "expr": "new global::YamaEngine.ECS.ArchetypeChunkArray().ChunkCount",
-   "ret": "int",
-   "name": "YamaEngine.ECS.ArchetypeChunkArray.ChunkCount#3",
-   "file": "YamaEngine/ECS/ComponentChunkIterator.cs",
-   "lines": 792,
-   "domain": "ECS",
-   "candidates": 5
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.ECS.SystemScheduler",
-   "member": "Update",
-   "expr": "new global::YamaEngine.ECS.SystemScheduler().Update(1f)",
-   "ret": "void",
-   "name": "YamaEngine.ECS.SystemScheduler.Update#0",
-   "file": "YamaEngine/ECS/SystemScheduler.cs",
-   "lines": 660,
-   "domain": "ECS",
-   "candidates": 8
+   "candidates": 2
   },
   {
    "kind": "im",
@@ -1352,35 +1304,35 @@
    "member": "ToString",
    "expr": "new global::YamaEngine.ECS.SchedulerStats().ToString()",
    "ret": "string",
-   "name": "YamaEngine.ECS.SchedulerStats.ToString#1",
+   "name": "YamaEngine.ECS.SchedulerStats.ToString#0",
    "file": "YamaEngine/ECS/SystemScheduler.cs",
    "lines": 660,
    "domain": "ECS",
-   "candidates": 8
+   "candidates": 3
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.ECS.SystemScheduler",
-   "member": "SystemCount",
-   "expr": "new global::YamaEngine.ECS.SystemScheduler().SystemCount",
+   "type": "YamaEngine.ECS.SchedulerStats",
+   "member": "TotalSystemUpdates",
+   "expr": "new global::YamaEngine.ECS.SchedulerStats().TotalSystemUpdates",
    "ret": "int",
-   "name": "YamaEngine.ECS.SystemScheduler.SystemCount#2",
+   "name": "YamaEngine.ECS.SchedulerStats.TotalSystemUpdates#1",
    "file": "YamaEngine/ECS/SystemScheduler.cs",
    "lines": 660,
    "domain": "ECS",
-   "candidates": 8
+   "candidates": 3
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.ECS.SystemScheduler",
-   "member": "NeedsRebuild",
-   "expr": "new global::YamaEngine.ECS.SystemScheduler().NeedsRebuild",
-   "ret": "bool",
-   "name": "YamaEngine.ECS.SystemScheduler.NeedsRebuild#3",
+   "type": "YamaEngine.ECS.SchedulerStats",
+   "member": "TotalErrors",
+   "expr": "new global::YamaEngine.ECS.SchedulerStats().TotalErrors",
+   "ret": "int",
+   "name": "YamaEngine.ECS.SchedulerStats.TotalErrors#2",
    "file": "YamaEngine/ECS/SystemScheduler.cs",
    "lines": 660,
    "domain": "ECS",
-   "candidates": 8
+   "candidates": 3
   },
   {
    "kind": "im",
@@ -1452,7 +1404,7 @@
    "file": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
    "lines": 445,
    "domain": "Editor",
-   "candidates": 10
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -1464,7 +1416,7 @@
    "file": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
    "lines": 445,
    "domain": "Editor",
-   "candidates": 10
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -1476,7 +1428,19 @@
    "file": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
    "lines": 445,
    "domain": "Editor",
-   "candidates": 10
+   "candidates": 12
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator",
+   "member": "RegisterInstance",
+   "expr": "new global::YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator().RegisterInstance(new global::YamaEngine.Editor.LevelEditor.PrefabInstance())",
+   "ret": "void",
+   "name": "YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator.RegisterInstance#3",
+   "file": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
+   "lines": 445,
+   "domain": "Editor",
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -1484,11 +1448,11 @@
    "member": "GetInstances",
    "expr": "new global::YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator().GetInstances(\"{}\")",
    "ret": "IReadOnlyList<PrefabInstance>",
-   "name": "YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator.GetInstances#3",
+   "name": "YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator.GetInstances#4",
    "file": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
    "lines": 445,
    "domain": "Editor",
-   "candidates": 10
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -1496,11 +1460,11 @@
    "member": "PropagateChanges",
    "expr": "new global::YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator().PropagateChanges(\"{}\")",
    "ret": "int",
-   "name": "YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator.PropagateChanges#4",
+   "name": "YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator.PropagateChanges#5",
    "file": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
    "lines": 445,
    "domain": "Editor",
-   "candidates": 10
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -1508,11 +1472,11 @@
    "member": "MarkObjectAdded",
    "expr": "new global::YamaEngine.Editor.LevelEditor.PrefabVariant().MarkObjectAdded(\"{}\")",
    "ret": "void",
-   "name": "YamaEngine.Editor.LevelEditor.PrefabVariant.MarkObjectAdded#5",
+   "name": "YamaEngine.Editor.LevelEditor.PrefabVariant.MarkObjectAdded#6",
    "file": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
    "lines": 445,
    "domain": "Editor",
-   "candidates": 10
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -1520,11 +1484,23 @@
    "member": "MarkObjectRemoved",
    "expr": "new global::YamaEngine.Editor.LevelEditor.PrefabVariant().MarkObjectRemoved(\"{}\")",
    "ret": "void",
-   "name": "YamaEngine.Editor.LevelEditor.PrefabVariant.MarkObjectRemoved#6",
+   "name": "YamaEngine.Editor.LevelEditor.PrefabVariant.MarkObjectRemoved#7",
    "file": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
    "lines": 445,
    "domain": "Editor",
-   "candidates": 10
+   "candidates": 12
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Editor.LevelEditor.PrefabWorkflowManager",
+   "member": "CreateVariantFromInstance",
+   "expr": "new global::YamaEngine.Editor.LevelEditor.PrefabWorkflowManager().CreateVariantFromInstance(new global::YamaEngine.Editor.LevelEditor.PrefabInstance(), \"{}\", \"{}\")",
+   "ret": "string",
+   "name": "YamaEngine.Editor.LevelEditor.PrefabWorkflowManager.CreateVariantFromInstance#8",
+   "file": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
+   "lines": 445,
+   "domain": "Editor",
+   "candidates": 12
   },
   {
    "kind": "ip",
@@ -1532,11 +1508,11 @@
    "member": "IsNested",
    "expr": "new global::YamaEngine.Editor.LevelEditor.PrefabInstance().IsNested",
    "ret": "bool",
-   "name": "YamaEngine.Editor.LevelEditor.PrefabInstance.IsNested#7",
+   "name": "YamaEngine.Editor.LevelEditor.PrefabInstance.IsNested#9",
    "file": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
    "lines": 445,
    "domain": "Editor",
-   "candidates": 10
+   "candidates": 12
   },
   {
    "kind": "ip",
@@ -1544,23 +1520,11 @@
    "member": "IsLoadedInScene",
    "expr": "new global::YamaEngine.Editor.LevelEditor.PrefabInstance().IsLoadedInScene",
    "ret": "bool",
-   "name": "YamaEngine.Editor.LevelEditor.PrefabInstance.IsLoadedInScene#8",
+   "name": "YamaEngine.Editor.LevelEditor.PrefabInstance.IsLoadedInScene#10",
    "file": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
    "lines": 445,
    "domain": "Editor",
-   "candidates": 10
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Editor.Panels.TimelineEditorPanel",
-   "member": "Render",
-   "expr": "new global::YamaEngine.Editor.Panels.TimelineEditorPanel().Render()",
-   "ret": "void",
-   "name": "YamaEngine.Editor.Panels.TimelineEditorPanel.Render#0",
-   "file": "YamaEngine/Editor/Panels/TimelineEditorPanel.cs",
-   "lines": 267,
-   "domain": "Editor",
-   "candidates": 2
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -1568,11 +1532,35 @@
    "member": "Reset",
    "expr": "new global::YamaEngine.Editor.Panels.TimelineEditorPanel().Reset()",
    "ret": "void",
-   "name": "YamaEngine.Editor.Panels.TimelineEditorPanel.Reset#1",
+   "name": "YamaEngine.Editor.Panels.TimelineEditorPanel.Reset#0",
    "file": "YamaEngine/Editor/Panels/TimelineEditorPanel.cs",
    "lines": 267,
    "domain": "Editor",
-   "candidates": 2
+   "candidates": 1
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.EngineApplication",
+   "member": "Run",
+   "expr": "new global::YamaEngine.EngineApplication().Run()",
+   "ret": "int",
+   "name": "YamaEngine.EngineApplication.Run#0",
+   "file": "YamaEngine/EngineApplication.cs",
+   "lines": 1831,
+   "domain": "Root",
+   "candidates": 4
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.EngineApplication",
+   "member": "Dispose",
+   "expr": "new global::YamaEngine.EngineApplication().Dispose()",
+   "ret": "void",
+   "name": "YamaEngine.EngineApplication.Dispose#1",
+   "file": "YamaEngine/EngineApplication.cs",
+   "lines": 1831,
+   "domain": "Root",
+   "candidates": 4
   },
   {
    "kind": "ip",
@@ -1580,11 +1568,11 @@
    "member": "AssetDatabase",
    "expr": "new global::YamaEngine.EngineApplication().AssetDatabase",
    "ret": "AssetDatabase?",
-   "name": "YamaEngine.EngineApplication.AssetDatabase#0",
+   "name": "YamaEngine.EngineApplication.AssetDatabase#2",
    "file": "YamaEngine/EngineApplication.cs",
    "lines": 1831,
    "domain": "Root",
-   "candidates": 2
+   "candidates": 4
   },
   {
    "kind": "ip",
@@ -1592,41 +1580,77 @@
    "member": "Config",
    "expr": "new global::YamaEngine.EngineApplication().Config",
    "ret": "AppConfig",
-   "name": "YamaEngine.EngineApplication.Config#1",
+   "name": "YamaEngine.EngineApplication.Config#3",
    "file": "YamaEngine/EngineApplication.cs",
    "lines": 1831,
    "domain": "Root",
-   "candidates": 2
+   "candidates": 4
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.GameFramework.GameObjectPool",
+   "member": "Get",
+   "expr": "new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).Get()",
+   "ret": "GameObjectReal",
+   "name": "YamaEngine.GameFramework.GameObjectPool.Get#0",
+   "file": "YamaEngine/GameFramework/GameObjectPool.cs",
+   "lines": 108,
+   "domain": "GameFramework",
+   "candidates": 7
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.GameFramework.GameObjectPool",
+   "member": "Release",
+   "expr": "new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).Release(new global::YamaEngine.GameFramework.GameObjectReal())",
+   "ret": "bool",
+   "name": "YamaEngine.GameFramework.GameObjectPool.Release#1",
+   "file": "YamaEngine/GameFramework/GameObjectPool.cs",
+   "lines": 108,
+   "domain": "GameFramework",
+   "candidates": 7
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.GameFramework.GameObjectPool",
+   "member": "ClearAvailable",
+   "expr": "new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).ClearAvailable()",
+   "ret": "int",
+   "name": "YamaEngine.GameFramework.GameObjectPool.ClearAvailable#2",
+   "file": "YamaEngine/GameFramework/GameObjectPool.cs",
+   "lines": 108,
+   "domain": "GameFramework",
+   "candidates": 7
   },
   {
    "kind": "ip",
    "type": "YamaEngine.GameFramework.GameObjectPool",
    "member": "AvailableCount",
-   "expr": "new global::YamaEngine.GameFramework.GameObjectPool().AvailableCount",
+   "expr": "new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).AvailableCount",
    "ret": "int",
-   "name": "YamaEngine.GameFramework.GameObjectPool.AvailableCount#0",
+   "name": "YamaEngine.GameFramework.GameObjectPool.AvailableCount#3",
    "file": "YamaEngine/GameFramework/GameObjectPool.cs",
    "lines": 108,
    "domain": "GameFramework",
-   "candidates": 4
+   "candidates": 7
   },
   {
    "kind": "ip",
    "type": "YamaEngine.GameFramework.GameObjectPool",
    "member": "LeasedCount",
-   "expr": "new global::YamaEngine.GameFramework.GameObjectPool().LeasedCount",
+   "expr": "new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).LeasedCount",
    "ret": "int",
-   "name": "YamaEngine.GameFramework.GameObjectPool.LeasedCount#1",
+   "name": "YamaEngine.GameFramework.GameObjectPool.LeasedCount#4",
    "file": "YamaEngine/GameFramework/GameObjectPool.cs",
    "lines": 108,
    "domain": "GameFramework",
-   "candidates": 4
+   "candidates": 7
   },
   {
    "kind": "ip",
    "type": "YamaEngine.GameFramework.PackedScene",
    "member": "Name",
-   "expr": "new global::YamaEngine.GameFramework.PackedScene().Name",
+   "expr": "new global::YamaEngine.GameFramework.PackedScene(new global::YamaEngine.GameFramework.GameObjectReal()).Name",
    "ret": "string",
    "name": "YamaEngine.GameFramework.PackedScene.Name#0",
    "file": "YamaEngine/GameFramework/PackedScene.cs",
@@ -1638,7 +1662,7 @@
    "kind": "ip",
    "type": "YamaEngine.GameFramework.PackedScene",
    "member": "ChildCount",
-   "expr": "new global::YamaEngine.GameFramework.PackedScene().ChildCount",
+   "expr": "new global::YamaEngine.GameFramework.PackedScene(new global::YamaEngine.GameFramework.GameObjectReal()).ChildCount",
    "ret": "int",
    "name": "YamaEngine.GameFramework.PackedScene.ChildCount#1",
    "file": "YamaEngine/GameFramework/PackedScene.cs",
@@ -1648,27 +1672,27 @@
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.Gameplay.AchievementSystem",
-   "member": "Definitions",
-   "expr": "new global::YamaEngine.Gameplay.AchievementSystem().Definitions",
-   "ret": "IReadOnlyCollection<AchievementDef>",
-   "name": "YamaEngine.Gameplay.AchievementSystem.Definitions#0",
+   "type": "YamaEngine.Gameplay.AchievementDef",
+   "member": "Hidden",
+   "expr": "new global::YamaEngine.Gameplay.AchievementDef().Hidden",
+   "ret": "bool",
+   "name": "YamaEngine.Gameplay.AchievementDef.Hidden#0",
    "file": "YamaEngine/Gameplay/AchievementSystem.cs",
    "lines": 268,
    "domain": "Gameplay",
-   "candidates": 9
+   "candidates": 1
   },
   {
-   "kind": "ip",
-   "type": "YamaEngine.Gameplay.AchievementSystem",
-   "member": "UnlockedCount",
-   "expr": "new global::YamaEngine.Gameplay.AchievementSystem().UnlockedCount",
-   "ret": "int",
-   "name": "YamaEngine.Gameplay.AchievementSystem.UnlockedCount#1",
-   "file": "YamaEngine/Gameplay/AchievementSystem.cs",
-   "lines": 268,
+   "kind": "im",
+   "type": "YamaEngine.Gameplay.DialogueCondition",
+   "member": "Evaluate",
+   "expr": "new global::YamaEngine.Gameplay.DialogueCondition().Evaluate(new global::YamaEngine.Gameplay.DialogueSystem())",
+   "ret": "bool",
+   "name": "YamaEngine.Gameplay.DialogueCondition.Evaluate#0",
+   "file": "YamaEngine/Gameplay/DialogueSystem.cs",
+   "lines": 1198,
    "domain": "Gameplay",
-   "candidates": 9
+   "candidates": 41
   },
   {
    "kind": "im",
@@ -1676,11 +1700,11 @@
    "member": "GetLocalizedDisplayName",
    "expr": "new global::YamaEngine.Gameplay.DialogueSpeaker().GetLocalizedDisplayName()",
    "ret": "string",
-   "name": "YamaEngine.Gameplay.DialogueSpeaker.GetLocalizedDisplayName#0",
+   "name": "YamaEngine.Gameplay.DialogueSpeaker.GetLocalizedDisplayName#1",
    "file": "YamaEngine/Gameplay/DialogueSystem.cs",
    "lines": 1198,
    "domain": "Gameplay",
-   "candidates": 18
+   "candidates": 41
   },
   {
    "kind": "im",
@@ -1688,11 +1712,11 @@
    "member": "GetLocalizedText",
    "expr": "new global::YamaEngine.Gameplay.DialogueChoice().GetLocalizedText()",
    "ret": "string",
-   "name": "YamaEngine.Gameplay.DialogueChoice.GetLocalizedText#1",
+   "name": "YamaEngine.Gameplay.DialogueChoice.GetLocalizedText#2",
    "file": "YamaEngine/Gameplay/DialogueSystem.cs",
    "lines": 1198,
    "domain": "Gameplay",
-   "candidates": 18
+   "candidates": 41
   },
   {
    "kind": "im",
@@ -1700,11 +1724,59 @@
    "member": "GetLocalizedText",
    "expr": "new global::YamaEngine.Gameplay.DialogueNode().GetLocalizedText()",
    "ret": "string",
-   "name": "YamaEngine.Gameplay.DialogueNode.GetLocalizedText#2",
+   "name": "YamaEngine.Gameplay.DialogueNode.GetLocalizedText#3",
    "file": "YamaEngine/Gameplay/DialogueSystem.cs",
    "lines": 1198,
    "domain": "Gameplay",
-   "candidates": 18
+   "candidates": 41
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Gameplay.DialogueGraph",
+   "member": "AddNode",
+   "expr": "new global::YamaEngine.Gameplay.DialogueGraph().AddNode(new global::YamaEngine.Gameplay.DialogueNode())",
+   "ret": "void",
+   "name": "YamaEngine.Gameplay.DialogueGraph.AddNode#4",
+   "file": "YamaEngine/Gameplay/DialogueSystem.cs",
+   "lines": 1198,
+   "domain": "Gameplay",
+   "candidates": 41
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Gameplay.DialogueGraph",
+   "member": "AddSpeaker",
+   "expr": "new global::YamaEngine.Gameplay.DialogueGraph().AddSpeaker(new global::YamaEngine.Gameplay.DialogueSpeaker())",
+   "ret": "void",
+   "name": "YamaEngine.Gameplay.DialogueGraph.AddSpeaker#5",
+   "file": "YamaEngine/Gameplay/DialogueSystem.cs",
+   "lines": 1198,
+   "domain": "Gameplay",
+   "candidates": 41
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Gameplay.DialogueGraph",
+   "member": "Validate",
+   "expr": "new global::YamaEngine.Gameplay.DialogueGraph().Validate()",
+   "ret": "List<string>",
+   "name": "YamaEngine.Gameplay.DialogueGraph.Validate#6",
+   "file": "YamaEngine/Gameplay/DialogueSystem.cs",
+   "lines": 1198,
+   "domain": "Gameplay",
+   "candidates": 41
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Gameplay.DialogueHistory",
+   "member": "Add",
+   "expr": "new global::YamaEngine.Gameplay.DialogueHistory().Add(new global::YamaEngine.Gameplay.DialogueHistoryEntry())",
+   "ret": "void",
+   "name": "YamaEngine.Gameplay.DialogueHistory.Add#7",
+   "file": "YamaEngine/Gameplay/DialogueSystem.cs",
+   "lines": 1198,
+   "domain": "Gameplay",
+   "candidates": 41
   },
   {
    "kind": "im",
@@ -1712,35 +1784,47 @@
    "member": "Clear",
    "expr": "new global::YamaEngine.Gameplay.DialogueHistory().Clear()",
    "ret": "void",
-   "name": "YamaEngine.Gameplay.DialogueHistory.Clear#3",
+   "name": "YamaEngine.Gameplay.DialogueHistory.Clear#8",
    "file": "YamaEngine/Gameplay/DialogueSystem.cs",
    "lines": 1198,
    "domain": "Gameplay",
-   "candidates": 18
+   "candidates": 41
   },
   {
-   "kind": "ip",
-   "type": "YamaEngine.Gameplay.DialogueCondition",
-   "member": "Threshold",
-   "expr": "new global::YamaEngine.Gameplay.DialogueCondition().Threshold",
-   "ret": "float",
-   "name": "YamaEngine.Gameplay.DialogueCondition.Threshold#4",
+   "kind": "im",
+   "type": "YamaEngine.Gameplay.DialogueHistory",
+   "member": "ExportText",
+   "expr": "new global::YamaEngine.Gameplay.DialogueHistory().ExportText()",
+   "ret": "string",
+   "name": "YamaEngine.Gameplay.DialogueHistory.ExportText#9",
    "file": "YamaEngine/Gameplay/DialogueSystem.cs",
    "lines": 1198,
    "domain": "Gameplay",
-   "candidates": 18
+   "candidates": 41
   },
   {
-   "kind": "ip",
-   "type": "YamaEngine.Gameplay.DialogueChoice",
-   "member": "Condition",
-   "expr": "new global::YamaEngine.Gameplay.DialogueChoice().Condition",
-   "ret": "DialogueCondition?",
-   "name": "YamaEngine.Gameplay.DialogueChoice.Condition#5",
+   "kind": "im",
+   "type": "YamaEngine.Gameplay.DialogueSystem",
+   "member": "RegisterGraph",
+   "expr": "new global::YamaEngine.Gameplay.DialogueSystem().RegisterGraph(new global::YamaEngine.Gameplay.DialogueGraph())",
+   "ret": "void",
+   "name": "YamaEngine.Gameplay.DialogueSystem.RegisterGraph#10",
    "file": "YamaEngine/Gameplay/DialogueSystem.cs",
    "lines": 1198,
    "domain": "Gameplay",
-   "candidates": 18
+   "candidates": 41
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Gameplay.DialogueSystem",
+   "member": "SetVariable",
+   "expr": "new global::YamaEngine.Gameplay.DialogueSystem().SetVariable(new global::YamaEngine.Gameplay.DialogueVariable())",
+   "ret": "void",
+   "name": "YamaEngine.Gameplay.DialogueSystem.SetVariable#11",
+   "file": "YamaEngine/Gameplay/DialogueSystem.cs",
+   "lines": 1198,
+   "domain": "Gameplay",
+   "candidates": 41
   },
   {
    "kind": "im",
@@ -1752,7 +1836,7 @@
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 24
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -1764,103 +1848,7 @@
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 24
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizedAudioAsset",
-   "member": "SetAudioPath",
-   "expr": "new global::YamaEngine.Localization.LocalizedAudioAsset().SetAudioPath(\"{}\", \"{}\")",
-   "ret": "void",
-   "name": "YamaEngine.Localization.LocalizedAudioAsset.SetAudioPath#2",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 24
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizedImageAsset",
-   "member": "SetImagePath",
-   "expr": "new global::YamaEngine.Localization.LocalizedImageAsset().SetImagePath(\"{}\", \"{}\")",
-   "ret": "void",
-   "name": "YamaEngine.Localization.LocalizedImageAsset.SetImagePath#3",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 24
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizedVideoAsset",
-   "member": "SetVideoPath",
-   "expr": "new global::YamaEngine.Localization.LocalizedVideoAsset().SetVideoPath(\"{}\", \"{}\")",
-   "ret": "void",
-   "name": "YamaEngine.Localization.LocalizedVideoAsset.SetVideoPath#4",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 24
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizedFontAsset",
-   "member": "GetFontConfig",
-   "expr": "new global::YamaEngine.Localization.LocalizedFontAsset().GetFontConfig(\"{}\")",
-   "ret": "FontConfig?",
-   "name": "YamaEngine.Localization.LocalizedFontAsset.GetFontConfig#5",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 24
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizedFontAsset",
-   "member": "GetFontPath",
-   "expr": "new global::YamaEngine.Localization.LocalizedFontAsset().GetFontPath(\"{}\")",
-   "ret": "string?",
-   "name": "YamaEngine.Localization.LocalizedFontAsset.GetFontPath#6",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 24
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizedFontAsset",
-   "member": "GetSizeScale",
-   "expr": "new global::YamaEngine.Localization.LocalizedFontAsset().GetSizeScale(\"{}\")",
-   "ret": "float",
-   "name": "YamaEngine.Localization.LocalizedFontAsset.GetSizeScale#7",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 24
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizedFontAsset",
-   "member": "GetScaledSize",
-   "expr": "new global::YamaEngine.Localization.LocalizedFontAsset().GetScaledSize(\"{}\", 1f)",
-   "ret": "float",
-   "name": "YamaEngine.Localization.LocalizedFontAsset.GetScaledSize#8",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 24
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizedFontAsset",
-   "member": "GetAssetPath",
-   "expr": "new global::YamaEngine.Localization.LocalizedFontAsset().GetAssetPath(\"{}\")",
-   "ret": "string?",
-   "name": "YamaEngine.Localization.LocalizedFontAsset.GetAssetPath#9",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 24
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -1868,11 +1856,11 @@
    "member": "GetAsset",
    "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAsset(\"{}\")",
    "ret": "LocalizationAsset?",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.GetAsset#10",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.GetAsset#2",
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 24
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -1880,11 +1868,83 @@
    "member": "GetAssetsByType",
    "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAssetsByType(default(global::YamaEngine.Localization.LocalizationAssetType))",
    "ret": "IEnumerable<LocalizationAsset>",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.GetAssetsByType#11",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.GetAssetsByType#3",
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 24
+   "candidates": 12
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
+   "member": "CreateAudioAsset",
+   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateAudioAsset(\"{}\")",
+   "ret": "LocalizedAudioAsset",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateAudioAsset#4",
+   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
+   "lines": 679,
+   "domain": "Localization",
+   "candidates": 12
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
+   "member": "CreateImageAsset",
+   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateImageAsset(\"{}\")",
+   "ret": "LocalizedImageAsset",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateImageAsset#5",
+   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
+   "lines": 679,
+   "domain": "Localization",
+   "candidates": 12
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
+   "member": "CreateVideoAsset",
+   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateVideoAsset(\"{}\")",
+   "ret": "LocalizedVideoAsset",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateVideoAsset#6",
+   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
+   "lines": 679,
+   "domain": "Localization",
+   "candidates": 12
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
+   "member": "CreateFontAsset",
+   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateFontAsset(\"{}\")",
+   "ret": "LocalizedFontAsset",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateFontAsset#7",
+   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
+   "lines": 679,
+   "domain": "Localization",
+   "candidates": 12
+  },
+  {
+   "kind": "ip",
+   "type": "YamaEngine.Localization.LocalizedTextAsset",
+   "member": "SupportsRichText",
+   "expr": "new global::YamaEngine.Localization.LocalizedTextAsset().SupportsRichText",
+   "ret": "bool",
+   "name": "YamaEngine.Localization.LocalizedTextAsset.SupportsRichText#8",
+   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
+   "lines": 679,
+   "domain": "Localization",
+   "candidates": 12
+  },
+  {
+   "kind": "ip",
+   "type": "YamaEngine.Localization.LocalizedTextAsset",
+   "member": "SupportsMarkdown",
+   "expr": "new global::YamaEngine.Localization.LocalizedTextAsset().SupportsMarkdown",
+   "ret": "bool",
+   "name": "YamaEngine.Localization.LocalizedTextAsset.SupportsMarkdown#9",
+   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
+   "lines": 679,
+   "domain": "Localization",
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -1923,16 +1983,64 @@
    "candidates": 12
   },
   {
+   "kind": "sm",
+   "type": "YamaEngine.Modeling.UVUnwrapper",
+   "member": "ProjectPlanar",
+   "expr": "global::YamaEngine.Modeling.UVUnwrapper.ProjectPlanar(new global::YamaEngine.Modeling.EditableMesh(), default(global::YamaEngine.Modeling.UvProjectionAxis))",
+   "ret": "void",
+   "name": "YamaEngine.Modeling.UVUnwrapper.ProjectPlanar#0",
+   "file": "YamaEngine/Modeling/UVUnwrapper.cs",
+   "lines": 536,
+   "domain": "Modeling",
+   "candidates": 6
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Modeling.UVUnwrapper",
+   "member": "ProjectBox",
+   "expr": "global::YamaEngine.Modeling.UVUnwrapper.ProjectBox(new global::YamaEngine.Modeling.EditableMesh())",
+   "ret": "void",
+   "name": "YamaEngine.Modeling.UVUnwrapper.ProjectBox#1",
+   "file": "YamaEngine/Modeling/UVUnwrapper.cs",
+   "lines": 536,
+   "domain": "Modeling",
+   "candidates": 6
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Modeling.UVUnwrapper",
+   "member": "ProjectSpherical",
+   "expr": "global::YamaEngine.Modeling.UVUnwrapper.ProjectSpherical(new global::YamaEngine.Modeling.EditableMesh())",
+   "ret": "void",
+   "name": "YamaEngine.Modeling.UVUnwrapper.ProjectSpherical#2",
+   "file": "YamaEngine/Modeling/UVUnwrapper.cs",
+   "lines": 536,
+   "domain": "Modeling",
+   "candidates": 6
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Modeling.UVUnwrapper",
+   "member": "MarkSeamBySharpAngle",
+   "expr": "global::YamaEngine.Modeling.UVUnwrapper.MarkSeamBySharpAngle(new global::YamaEngine.Modeling.EditableMesh(), 1f)",
+   "ret": "IReadOnlyList<int>",
+   "name": "YamaEngine.Modeling.UVUnwrapper.MarkSeamBySharpAngle#3",
+   "file": "YamaEngine/Modeling/UVUnwrapper.cs",
+   "lines": 536,
+   "domain": "Modeling",
+   "candidates": 6
+  },
+  {
    "kind": "ip",
    "type": "YamaEngine.Modeling.MeshChart",
    "member": "VertexSet",
    "expr": "new global::YamaEngine.Modeling.MeshChart().VertexSet",
    "ret": "IReadOnlyCollection<int>",
-   "name": "YamaEngine.Modeling.MeshChart.VertexSet#0",
+   "name": "YamaEngine.Modeling.MeshChart.VertexSet#4",
    "file": "YamaEngine/Modeling/UVUnwrapper.cs",
    "lines": 536,
    "domain": "Modeling",
-   "candidates": 2
+   "candidates": 6
   },
   {
    "kind": "ip",
@@ -1940,11 +2048,11 @@
    "member": "VertexList",
    "expr": "new global::YamaEngine.Modeling.MeshChart().VertexList",
    "ret": "List<int>",
-   "name": "YamaEngine.Modeling.MeshChart.VertexList#1",
+   "name": "YamaEngine.Modeling.MeshChart.VertexList#5",
    "file": "YamaEngine/Modeling/UVUnwrapper.cs",
    "lines": 536,
    "domain": "Modeling",
-   "candidates": 2
+   "candidates": 6
   },
   {
    "kind": "im",
@@ -1956,7 +2064,7 @@
    "file": "YamaEngine/NPC/NpcDecisionSystem.cs",
    "lines": 192,
    "domain": "NPC",
-   "candidates": 4
+   "candidates": 5
   },
   {
    "kind": "im",
@@ -1968,7 +2076,7 @@
    "file": "YamaEngine/NPC/NpcDecisionSystem.cs",
    "lines": 192,
    "domain": "NPC",
-   "candidates": 4
+   "candidates": 5
   },
   {
    "kind": "im",
@@ -1980,7 +2088,19 @@
    "file": "YamaEngine/NPC/NpcDecisionSystem.cs",
    "lines": 192,
    "domain": "NPC",
-   "candidates": 4
+   "candidates": 5
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.NPC.NpcDecisionSystem",
+   "member": "RegisterNpc",
+   "expr": "new global::YamaEngine.NPC.NpcDecisionSystem().RegisterNpc(new global::YamaEngine.NPC.NpcCharacter())",
+   "ret": "NpcCharacter",
+   "name": "YamaEngine.NPC.NpcDecisionSystem.RegisterNpc#3",
+   "file": "YamaEngine/NPC/NpcDecisionSystem.cs",
+   "lines": 192,
+   "domain": "NPC",
+   "candidates": 5
   },
   {
    "kind": "ip",
@@ -1988,71 +2108,95 @@
    "member": "NpcCount",
    "expr": "new global::YamaEngine.NPC.NpcDecisionSystem().NpcCount",
    "ret": "int",
-   "name": "YamaEngine.NPC.NpcDecisionSystem.NpcCount#3",
+   "name": "YamaEngine.NPC.NpcDecisionSystem.NpcCount#4",
    "file": "YamaEngine/NPC/NpcDecisionSystem.cs",
    "lines": 192,
    "domain": "NPC",
-   "candidates": 4
+   "candidates": 5
   },
   {
    "kind": "im",
    "type": "YamaEngine.NPC.Runtime.NpcCharacterHost",
    "member": "DescribePersona",
-   "expr": "new global::YamaEngine.NPC.Runtime.NpcCharacterHost().DescribePersona(\"{}\")",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).DescribePersona(\"{}\")",
    "ret": "string",
    "name": "YamaEngine.NPC.Runtime.NpcCharacterHost.DescribePersona#0",
    "file": "YamaEngine/NPC/Runtime/NpcRuntimeAdapter.cs",
    "lines": 142,
    "domain": "NPC",
-   "candidates": 6
+   "candidates": 8
   },
   {
    "kind": "im",
    "type": "YamaEngine.NPC.Runtime.NpcCharacterHost",
    "member": "ReadValence",
-   "expr": "new global::YamaEngine.NPC.Runtime.NpcCharacterHost().ReadValence(\"{}\")",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).ReadValence(\"{}\")",
    "ret": "float",
    "name": "YamaEngine.NPC.Runtime.NpcCharacterHost.ReadValence#1",
    "file": "YamaEngine/NPC/Runtime/NpcRuntimeAdapter.cs",
    "lines": 142,
    "domain": "NPC",
-   "candidates": 6
+   "candidates": 8
   },
   {
    "kind": "im",
    "type": "YamaEngine.NPC.Runtime.NpcCharacterHost",
    "member": "ReadRelationship",
-   "expr": "new global::YamaEngine.NPC.Runtime.NpcCharacterHost().ReadRelationship(\"{}\", \"{}\")",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).ReadRelationship(\"{}\", \"{}\")",
    "ret": "float",
    "name": "YamaEngine.NPC.Runtime.NpcCharacterHost.ReadRelationship#2",
    "file": "YamaEngine/NPC/Runtime/NpcRuntimeAdapter.cs",
    "lines": 142,
    "domain": "NPC",
-   "candidates": 6
+   "candidates": 8
   },
   {
    "kind": "im",
    "type": "YamaEngine.NPC.Runtime.NpcCharacterHost",
    "member": "RecallSummary",
-   "expr": "new global::YamaEngine.NPC.Runtime.NpcCharacterHost().RecallSummary(\"{}\", 1)",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).RecallSummary(\"{}\", 1)",
    "ret": "string",
    "name": "YamaEngine.NPC.Runtime.NpcCharacterHost.RecallSummary#3",
    "file": "YamaEngine/NPC/Runtime/NpcRuntimeAdapter.cs",
    "lines": 142,
    "domain": "NPC",
-   "candidates": 6
+   "candidates": 8
   },
   {
    "kind": "im",
    "type": "YamaEngine.NPC.Runtime.NpcCharacterHost",
    "member": "OnReflect",
-   "expr": "new global::YamaEngine.NPC.Runtime.NpcCharacterHost().OnReflect(\"{}\", \"{}\", \"{}\", 1f)",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).OnReflect(\"{}\", \"{}\", \"{}\", 1f)",
    "ret": "void",
    "name": "YamaEngine.NPC.Runtime.NpcCharacterHost.OnReflect#4",
    "file": "YamaEngine/NPC/Runtime/NpcRuntimeAdapter.cs",
    "lines": 142,
    "domain": "NPC",
-   "candidates": 6
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.NPC.Runtime.NpcBrainExecutor",
+   "member": "Bind",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcBrainExecutor().Bind(\"{}\", new global::YamaEngine.NPC.NpcCharacter(), 1f)",
+   "ret": "void",
+   "name": "YamaEngine.NPC.Runtime.NpcBrainExecutor.Bind#5",
+   "file": "YamaEngine/NPC/Runtime/NpcRuntimeAdapter.cs",
+   "lines": 142,
+   "domain": "NPC",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.NPC.Runtime.NpcBrainExecutor",
+   "member": "Apply",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcBrainExecutor().Apply(new global::YamaEngine.NPC.Runtime.NpcRtCommand())",
+   "ret": "bool",
+   "name": "YamaEngine.NPC.Runtime.NpcBrainExecutor.Apply#6",
+   "file": "YamaEngine/NPC/Runtime/NpcRuntimeAdapter.cs",
+   "lines": 142,
+   "domain": "NPC",
+   "candidates": 8
   },
   {
    "kind": "im",
@@ -2060,11 +2204,11 @@
    "member": "Stop",
    "expr": "new global::YamaEngine.NPC.Runtime.NpcBrainExecutor().Stop(\"{}\")",
    "ret": "void",
-   "name": "YamaEngine.NPC.Runtime.NpcBrainExecutor.Stop#5",
+   "name": "YamaEngine.NPC.Runtime.NpcBrainExecutor.Stop#7",
    "file": "YamaEngine/NPC/Runtime/NpcRuntimeAdapter.cs",
    "lines": 142,
    "domain": "NPC",
-   "candidates": 6
+   "candidates": 8
   },
   {
    "kind": "im",
@@ -2076,7 +2220,43 @@
    "file": "YamaEngine/NPC/Runtime/NpcRuntimeNavigation.cs",
    "lines": 176,
    "domain": "NPC",
-   "candidates": 5
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner",
+   "member": "WaypointCount",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().WaypointCount(\"{}\")",
+   "ret": "int",
+   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner.WaypointCount#1",
+   "file": "YamaEngine/NPC/Runtime/NpcRuntimeNavigation.cs",
+   "lines": 176,
+   "domain": "NPC",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner",
+   "member": "ReplanCount",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().ReplanCount(\"{}\")",
+   "ret": "int",
+   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner.ReplanCount#2",
+   "file": "YamaEngine/NPC/Runtime/NpcRuntimeNavigation.cs",
+   "lines": 176,
+   "domain": "NPC",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner",
+   "member": "CurrentWaypoint",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().CurrentWaypoint(\"{}\")",
+   "ret": "Vector3?",
+   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner.CurrentWaypoint#3",
+   "file": "YamaEngine/NPC/Runtime/NpcRuntimeNavigation.cs",
+   "lines": 176,
+   "domain": "NPC",
+   "candidates": 9
   },
   {
    "kind": "im",
@@ -2084,11 +2264,11 @@
    "member": "SetDestination",
    "expr": "new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().SetDestination(\"{}\", global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)",
    "ret": "void",
-   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner.SetDestination#1",
+   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner.SetDestination#4",
    "file": "YamaEngine/NPC/Runtime/NpcRuntimeNavigation.cs",
    "lines": 176,
    "domain": "NPC",
-   "candidates": 5
+   "candidates": 9
   },
   {
    "kind": "im",
@@ -2096,11 +2276,11 @@
    "member": "Tick",
    "expr": "new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Tick(\"{}\", global::System.Numerics.Vector3.One, 1f)",
    "ret": "Vector3?",
-   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner.Tick#2",
+   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner.Tick#5",
    "file": "YamaEngine/NPC/Runtime/NpcRuntimeNavigation.cs",
    "lines": 176,
    "domain": "NPC",
-   "candidates": 5
+   "candidates": 9
   },
   {
    "kind": "im",
@@ -2108,23 +2288,95 @@
    "member": "Cancel",
    "expr": "new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Cancel(\"{}\")",
    "ret": "void",
-   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner.Cancel#3",
+   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner.Cancel#6",
    "file": "YamaEngine/NPC/Runtime/NpcRuntimeNavigation.cs",
    "lines": 176,
    "domain": "NPC",
-   "candidates": 5
+   "candidates": 9
   },
   {
    "kind": "im",
-   "type": "YamaEngine.NPC.Runtime.NpcRtWaypointExecutor",
-   "member": "Stop",
-   "expr": "new global::YamaEngine.NPC.Runtime.NpcRtWaypointExecutor().Stop(\"{}\")",
+   "type": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner",
+   "member": "Capture",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Capture(new global::YamaEngine.NPC.Runtime.NpcRtStateBag(), \"{}\")",
    "ret": "void",
-   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointExecutor.Stop#4",
+   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner.Capture#7",
    "file": "YamaEngine/NPC/Runtime/NpcRuntimeNavigation.cs",
    "lines": 176,
    "domain": "NPC",
-   "candidates": 5
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner",
+   "member": "Restore",
+   "expr": "new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Restore(new global::YamaEngine.NPC.Runtime.NpcRtStateBag(), \"{}\")",
+   "ret": "void",
+   "name": "YamaEngine.NPC.Runtime.NpcRtWaypointPlanner.Restore#8",
+   "file": "YamaEngine/NPC/Runtime/NpcRuntimeNavigation.cs",
+   "lines": 176,
+   "domain": "NPC",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Network.ObjectInterpolator",
+   "member": "AddSample",
+   "expr": "new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).AddSample(default(global::YamaEngine.Network.TimedSample))",
+   "ret": "void",
+   "name": "YamaEngine.Network.ObjectInterpolator.AddSample#0",
+   "file": "YamaEngine/Network/NetworkInterpolator.cs",
+   "lines": 994,
+   "domain": "Network",
+   "candidates": 10
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Network.ObjectInterpolator",
+   "member": "GetInterpolatedValue",
+   "expr": "new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).GetInterpolatedValue(1L)",
+   "ret": "InterpolationResult",
+   "name": "YamaEngine.Network.ObjectInterpolator.GetInterpolatedValue#1",
+   "file": "YamaEngine/Network/NetworkInterpolator.cs",
+   "lines": 994,
+   "domain": "Network",
+   "candidates": 10
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Network.ObjectInterpolator",
+   "member": "Clear",
+   "expr": "new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).Clear()",
+   "ret": "void",
+   "name": "YamaEngine.Network.ObjectInterpolator.Clear#2",
+   "file": "YamaEngine/Network/NetworkInterpolator.cs",
+   "lines": 994,
+   "domain": "Network",
+   "candidates": 10
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Network.ObjectInterpolator",
+   "member": "GetStatistics",
+   "expr": "new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).GetStatistics()",
+   "ret": "string",
+   "name": "YamaEngine.Network.ObjectInterpolator.GetStatistics#3",
+   "file": "YamaEngine/Network/NetworkInterpolator.cs",
+   "lines": 994,
+   "domain": "Network",
+   "candidates": 10
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Network.ObjectInterpolator",
+   "member": "Dispose",
+   "expr": "new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).Dispose()",
+   "ret": "void",
+   "name": "YamaEngine.Network.ObjectInterpolator.Dispose#4",
+   "file": "YamaEngine/Network/NetworkInterpolator.cs",
+   "lines": 994,
+   "domain": "Network",
+   "candidates": 10
   },
   {
    "kind": "im",
@@ -2132,11 +2384,11 @@
    "member": "GetInterpolatedValue",
    "expr": "new global::YamaEngine.Network.NetworkInterpolator().GetInterpolatedValue(1u)",
    "ret": "InterpolationResult",
-   "name": "YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue#0",
+   "name": "YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue#5",
    "file": "YamaEngine/Network/NetworkInterpolator.cs",
    "lines": 994,
    "domain": "Network",
-   "candidates": 4
+   "candidates": 10
   },
   {
    "kind": "im",
@@ -2144,35 +2396,35 @@
    "member": "Dispose",
    "expr": "new global::YamaEngine.Network.NetworkInterpolator().Dispose()",
    "ret": "void",
-   "name": "YamaEngine.Network.NetworkInterpolator.Dispose#1",
+   "name": "YamaEngine.Network.NetworkInterpolator.Dispose#6",
    "file": "YamaEngine/Network/NetworkInterpolator.cs",
    "lines": 994,
    "domain": "Network",
-   "candidates": 4
+   "candidates": 10
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Network.ObjectInterpolator",
    "member": "ObjectId",
-   "expr": "new global::YamaEngine.Network.ObjectInterpolator().ObjectId",
+   "expr": "new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).ObjectId",
    "ret": "uint",
-   "name": "YamaEngine.Network.ObjectInterpolator.ObjectId#2",
+   "name": "YamaEngine.Network.ObjectInterpolator.ObjectId#7",
    "file": "YamaEngine/Network/NetworkInterpolator.cs",
    "lines": 994,
    "domain": "Network",
-   "candidates": 4
+   "candidates": 10
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Network.ObjectInterpolator",
    "member": "Config",
-   "expr": "new global::YamaEngine.Network.ObjectInterpolator().Config",
+   "expr": "new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).Config",
    "ret": "InterpolationConfig",
-   "name": "YamaEngine.Network.ObjectInterpolator.Config#3",
+   "name": "YamaEngine.Network.ObjectInterpolator.Config#8",
    "file": "YamaEngine/Network/NetworkInterpolator.cs",
    "lines": 994,
    "domain": "Network",
-   "candidates": 4
+   "candidates": 10
   },
   {
    "kind": "ip",
@@ -2285,14 +2537,50 @@
   {
    "kind": "im",
    "type": "YamaEngine.Particles.FlowVFXParameterStore",
-   "member": "GetSystemParameter",
-   "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().GetSystemParameter(\"{}\")",
-   "ret": "FlowVFXParameter?",
-   "name": "YamaEngine.Particles.FlowVFXParameterStore.GetSystemParameter#0",
+   "member": "RegisterSystemParameter",
+   "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().RegisterSystemParameter(\"{}\", default(global::YamaEngine.Particles.FlowVFXParameterType))",
+   "ret": "FlowVFXParameter",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.RegisterSystemParameter#0",
    "file": "YamaEngine/Particles/FlowVFXSystem.cs",
    "lines": 2019,
    "domain": "Particles",
-   "candidates": 59
+   "candidates": 89
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Particles.FlowVFXParameterStore",
+   "member": "RegisterEmitterParameter",
+   "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().RegisterEmitterParameter(\"{}\", \"{}\", default(global::YamaEngine.Particles.FlowVFXParameterType))",
+   "ret": "FlowVFXParameter",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.RegisterEmitterParameter#1",
+   "file": "YamaEngine/Particles/FlowVFXSystem.cs",
+   "lines": 2019,
+   "domain": "Particles",
+   "candidates": 89
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Particles.FlowVFXParameterStore",
+   "member": "RegisterModuleParameter",
+   "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().RegisterModuleParameter(\"{}\", \"{}\", \"{}\", default(global::YamaEngine.Particles.FlowVFXParameterType))",
+   "ret": "FlowVFXParameter",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.RegisterModuleParameter#2",
+   "file": "YamaEngine/Particles/FlowVFXSystem.cs",
+   "lines": 2019,
+   "domain": "Particles",
+   "candidates": 89
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Particles.FlowVFXParameterStore",
+   "member": "GetSystemParameter",
+   "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().GetSystemParameter(\"{}\")",
+   "ret": "FlowVFXParameter?",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.GetSystemParameter#3",
+   "file": "YamaEngine/Particles/FlowVFXSystem.cs",
+   "lines": 2019,
+   "domain": "Particles",
+   "candidates": 89
   },
   {
    "kind": "im",
@@ -2300,11 +2588,11 @@
    "member": "SetFloat",
    "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().SetFloat(\"{}\", 1f)",
    "ret": "void",
-   "name": "YamaEngine.Particles.FlowVFXParameterStore.SetFloat#1",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.SetFloat#4",
    "file": "YamaEngine/Particles/FlowVFXSystem.cs",
    "lines": 2019,
    "domain": "Particles",
-   "candidates": 59
+   "candidates": 89
   },
   {
    "kind": "im",
@@ -2312,11 +2600,11 @@
    "member": "SetVector3",
    "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().SetVector3(\"{}\", global::System.Numerics.Vector3.One)",
    "ret": "void",
-   "name": "YamaEngine.Particles.FlowVFXParameterStore.SetVector3#2",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.SetVector3#5",
    "file": "YamaEngine/Particles/FlowVFXSystem.cs",
    "lines": 2019,
    "domain": "Particles",
-   "candidates": 59
+   "candidates": 89
   },
   {
    "kind": "im",
@@ -2324,11 +2612,11 @@
    "member": "SetColor",
    "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().SetColor(\"{}\", global::System.Numerics.Vector4.One)",
    "ret": "void",
-   "name": "YamaEngine.Particles.FlowVFXParameterStore.SetColor#3",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.SetColor#6",
    "file": "YamaEngine/Particles/FlowVFXSystem.cs",
    "lines": 2019,
    "domain": "Particles",
-   "candidates": 59
+   "candidates": 89
   },
   {
    "kind": "im",
@@ -2336,11 +2624,11 @@
    "member": "MarkDirty",
    "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().MarkDirty(\"{}\")",
    "ret": "void",
-   "name": "YamaEngine.Particles.FlowVFXParameterStore.MarkDirty#4",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.MarkDirty#7",
    "file": "YamaEngine/Particles/FlowVFXSystem.cs",
    "lines": 2019,
    "domain": "Particles",
-   "candidates": 59
+   "candidates": 89
   },
   {
    "kind": "im",
@@ -2348,83 +2636,47 @@
    "member": "MarkAllDirty",
    "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().MarkAllDirty()",
    "ret": "void",
-   "name": "YamaEngine.Particles.FlowVFXParameterStore.MarkAllDirty#5",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.MarkAllDirty#8",
    "file": "YamaEngine/Particles/FlowVFXSystem.cs",
    "lines": 2019,
    "domain": "Particles",
-   "candidates": 59
+   "candidates": 89
   },
   {
    "kind": "im",
    "type": "YamaEngine.Particles.FlowVFXParameterStore",
-   "member": "GetConstantBuffer",
-   "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().GetConstantBuffer(1u)",
-   "ret": "RHIBuffer?",
-   "name": "YamaEngine.Particles.FlowVFXParameterStore.GetConstantBuffer#6",
-   "file": "YamaEngine/Particles/FlowVFXSystem.cs",
-   "lines": 2019,
-   "domain": "Particles",
-   "candidates": 59
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Particles.FlowVFXParameterStore",
-   "member": "Dispose",
-   "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().Dispose()",
+   "member": "AddBinding",
+   "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().AddBinding(\"{}\", default(global::YamaEngine.Particles.FlowVFXParameterType), 1u, 1u)",
    "ret": "void",
-   "name": "YamaEngine.Particles.FlowVFXParameterStore.Dispose#7",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.AddBinding#9",
    "file": "YamaEngine/Particles/FlowVFXSystem.cs",
    "lines": 2019,
    "domain": "Particles",
-   "candidates": 59
+   "candidates": 89
   },
   {
    "kind": "im",
-   "type": "YamaEngine.Particles.FlowVFXAttributeInterface",
-   "member": "GetVector3",
-   "expr": "new global::YamaEngine.Particles.FlowVFXAttributeInterface().GetVector3(default(global::YamaEngine.Particles.FlowVFXAttributeType), 1)",
-   "ret": "Vector3",
-   "name": "YamaEngine.Particles.FlowVFXAttributeInterface.GetVector3#8",
+   "type": "YamaEngine.Particles.FlowVFXParameterStore",
+   "member": "InitializeGPU",
+   "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().InitializeGPU(new global::YamaEngine.RHI.RHIDevice())",
+   "ret": "void",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.InitializeGPU#10",
    "file": "YamaEngine/Particles/FlowVFXSystem.cs",
    "lines": 2019,
    "domain": "Particles",
-   "candidates": 59
+   "candidates": 89
   },
   {
    "kind": "im",
-   "type": "YamaEngine.Particles.FlowVFXAttributeInterface",
-   "member": "GetVector4",
-   "expr": "new global::YamaEngine.Particles.FlowVFXAttributeInterface().GetVector4(default(global::YamaEngine.Particles.FlowVFXAttributeType), 1)",
-   "ret": "Vector4",
-   "name": "YamaEngine.Particles.FlowVFXAttributeInterface.GetVector4#9",
+   "type": "YamaEngine.Particles.FlowVFXParameterStore",
+   "member": "UploadDirty",
+   "expr": "new global::YamaEngine.Particles.FlowVFXParameterStore().UploadDirty(new global::YamaEngine.RHI.RHICommandList())",
+   "ret": "void",
+   "name": "YamaEngine.Particles.FlowVFXParameterStore.UploadDirty#11",
    "file": "YamaEngine/Particles/FlowVFXSystem.cs",
    "lines": 2019,
    "domain": "Particles",
-   "candidates": 59
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Particles.FlowVFXAttributeInterface",
-   "member": "GetVector2",
-   "expr": "new global::YamaEngine.Particles.FlowVFXAttributeInterface().GetVector2(default(global::YamaEngine.Particles.FlowVFXAttributeType), 1)",
-   "ret": "Vector2",
-   "name": "YamaEngine.Particles.FlowVFXAttributeInterface.GetVector2#10",
-   "file": "YamaEngine/Particles/FlowVFXSystem.cs",
-   "lines": 2019,
-   "domain": "Particles",
-   "candidates": 59
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Particles.FlowVFXAttributeInterface",
-   "member": "GetFloat",
-   "expr": "new global::YamaEngine.Particles.FlowVFXAttributeInterface().GetFloat(default(global::YamaEngine.Particles.FlowVFXAttributeType), 1)",
-   "ret": "float",
-   "name": "YamaEngine.Particles.FlowVFXAttributeInterface.GetFloat#11",
-   "file": "YamaEngine/Particles/FlowVFXSystem.cs",
-   "lines": 2019,
-   "domain": "Particles",
-   "candidates": 59
+   "candidates": 89
   },
   {
    "kind": "im",
@@ -2472,7 +2724,19 @@
    "file": "YamaEngine/Physics/ClothSimulationSystem.cs",
    "lines": 488,
    "domain": "Physics",
-   "candidates": 11
+   "candidates": 12
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Physics.ClothSimulationSystem",
+   "member": "PinParticle",
+   "expr": "new global::YamaEngine.Physics.ClothSimulationSystem().PinParticle(1)",
+   "ret": "void",
+   "name": "YamaEngine.Physics.ClothSimulationSystem.PinParticle#1",
+   "file": "YamaEngine/Physics/ClothSimulationSystem.cs",
+   "lines": 488,
+   "domain": "Physics",
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -2480,11 +2744,11 @@
    "member": "UnpinParticle",
    "expr": "new global::YamaEngine.Physics.ClothSimulationSystem().UnpinParticle(1, 1f)",
    "ret": "void",
-   "name": "YamaEngine.Physics.ClothSimulationSystem.UnpinParticle#1",
+   "name": "YamaEngine.Physics.ClothSimulationSystem.UnpinParticle#2",
    "file": "YamaEngine/Physics/ClothSimulationSystem.cs",
    "lines": 488,
    "domain": "Physics",
-   "candidates": 11
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -2492,11 +2756,11 @@
    "member": "Step",
    "expr": "new global::YamaEngine.Physics.ClothSimulationSystem().Step(1f)",
    "ret": "void",
-   "name": "YamaEngine.Physics.ClothSimulationSystem.Step#2",
+   "name": "YamaEngine.Physics.ClothSimulationSystem.Step#3",
    "file": "YamaEngine/Physics/ClothSimulationSystem.cs",
    "lines": 488,
    "domain": "Physics",
-   "candidates": 11
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -2504,11 +2768,11 @@
    "member": "GetPositions",
    "expr": "new global::YamaEngine.Physics.ClothSimulationSystem().GetPositions()",
    "ret": "Vector3[]",
-   "name": "YamaEngine.Physics.ClothSimulationSystem.GetPositions#3",
+   "name": "YamaEngine.Physics.ClothSimulationSystem.GetPositions#4",
    "file": "YamaEngine/Physics/ClothSimulationSystem.cs",
    "lines": 488,
    "domain": "Physics",
-   "candidates": 11
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -2516,11 +2780,11 @@
    "member": "GetTornConstraintCount",
    "expr": "new global::YamaEngine.Physics.ClothSimulationSystem().GetTornConstraintCount()",
    "ret": "int",
-   "name": "YamaEngine.Physics.ClothSimulationSystem.GetTornConstraintCount#4",
+   "name": "YamaEngine.Physics.ClothSimulationSystem.GetTornConstraintCount#5",
    "file": "YamaEngine/Physics/ClothSimulationSystem.cs",
    "lines": 488,
    "domain": "Physics",
-   "candidates": 11
+   "candidates": 12
   },
   {
    "kind": "im",
@@ -2528,11 +2792,11 @@
    "member": "ApplyForce",
    "expr": "new global::YamaEngine.Physics.ClothSimulationSystem().ApplyForce(1, global::System.Numerics.Vector3.One)",
    "ret": "void",
-   "name": "YamaEngine.Physics.ClothSimulationSystem.ApplyForce#5",
+   "name": "YamaEngine.Physics.ClothSimulationSystem.ApplyForce#6",
    "file": "YamaEngine/Physics/ClothSimulationSystem.cs",
    "lines": 488,
    "domain": "Physics",
-   "candidates": 11
+   "candidates": 12
   },
   {
    "kind": "ip",
@@ -2540,11 +2804,11 @@
    "member": "BoundaryMin",
    "expr": "new global::YamaEngine.Physics.ClothSimulationSystem().BoundaryMin",
    "ret": "Vector3?",
-   "name": "YamaEngine.Physics.ClothSimulationSystem.BoundaryMin#6",
+   "name": "YamaEngine.Physics.ClothSimulationSystem.BoundaryMin#7",
    "file": "YamaEngine/Physics/ClothSimulationSystem.cs",
    "lines": 488,
    "domain": "Physics",
-   "candidates": 11
+   "candidates": 12
   },
   {
    "kind": "ip",
@@ -2552,11 +2816,47 @@
    "member": "BoundaryMax",
    "expr": "new global::YamaEngine.Physics.ClothSimulationSystem().BoundaryMax",
    "ret": "Vector3?",
-   "name": "YamaEngine.Physics.ClothSimulationSystem.BoundaryMax#7",
+   "name": "YamaEngine.Physics.ClothSimulationSystem.BoundaryMax#8",
    "file": "YamaEngine/Physics/ClothSimulationSystem.cs",
    "lines": 488,
    "domain": "Physics",
-   "candidates": 11
+   "candidates": 12
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Physics.DebugColors",
+   "member": "ForBodyState",
+   "expr": "global::YamaEngine.Physics.DebugColors.ForBodyState(default(global::YamaEngine.Physics.BodyDebugState))",
+   "ret": "Vector4",
+   "name": "YamaEngine.Physics.DebugColors.ForBodyState#0",
+   "file": "YamaEngine/Physics/PhysicsDebugger.cs",
+   "lines": 2572,
+   "domain": "Physics",
+   "candidates": 54
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Physics.DebugColors",
+   "member": "ForCollisionSeverity",
+   "expr": "global::YamaEngine.Physics.DebugColors.ForCollisionSeverity(default(global::YamaEngine.Physics.CollisionSeverity))",
+   "ret": "Vector4",
+   "name": "YamaEngine.Physics.DebugColors.ForCollisionSeverity#1",
+   "file": "YamaEngine/Physics/PhysicsDebugger.cs",
+   "lines": 2572,
+   "domain": "Physics",
+   "candidates": 54
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Physics.PhysicsDebugger",
+   "member": "CompareSnapshots",
+   "expr": "global::YamaEngine.Physics.PhysicsDebugger.CompareSnapshots(new global::YamaEngine.Physics.DebugSnapshot(), new global::YamaEngine.Physics.DebugSnapshot())",
+   "ret": "string",
+   "name": "YamaEngine.Physics.PhysicsDebugger.CompareSnapshots#2",
+   "file": "YamaEngine/Physics/PhysicsDebugger.cs",
+   "lines": 2572,
+   "domain": "Physics",
+   "candidates": 54
   },
   {
    "kind": "im",
@@ -2564,59 +2864,119 @@
    "member": "Clone",
    "expr": "new global::YamaEngine.Physics.DebugDrawConfig().Clone()",
    "ret": "DebugDrawConfig",
-   "name": "YamaEngine.Physics.DebugDrawConfig.Clone#0",
+   "name": "YamaEngine.Physics.DebugDrawConfig.Clone#3",
    "file": "YamaEngine/Physics/PhysicsDebugger.cs",
    "lines": 2572,
    "domain": "Physics",
-   "candidates": 10
+   "candidates": 54
   },
   {
    "kind": "im",
-   "type": "YamaEngine.Physics.DebugSnapshot",
-   "member": "ToString",
-   "expr": "new global::YamaEngine.Physics.DebugSnapshot().ToString()",
-   "ret": "string",
-   "name": "YamaEngine.Physics.DebugSnapshot.ToString#1",
+   "type": "YamaEngine.Physics.PhysicsDebugger",
+   "member": "Dispose",
+   "expr": "new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).Dispose()",
+   "ret": "void",
+   "name": "YamaEngine.Physics.PhysicsDebugger.Dispose#4",
    "file": "YamaEngine/Physics/PhysicsDebugger.cs",
    "lines": 2572,
    "domain": "Physics",
-   "candidates": 10
+   "candidates": 54
   },
   {
-   "kind": "ip",
+   "kind": "im",
    "type": "YamaEngine.Physics.PhysicsDebugger",
-   "member": "Config",
-   "expr": "new global::YamaEngine.Physics.PhysicsDebugger().Config",
-   "ret": "DebugDrawConfig",
-   "name": "YamaEngine.Physics.PhysicsDebugger.Config#2",
+   "member": "BeginFrame",
+   "expr": "new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).BeginFrame()",
+   "ret": "void",
+   "name": "YamaEngine.Physics.PhysicsDebugger.BeginFrame#5",
    "file": "YamaEngine/Physics/PhysicsDebugger.cs",
    "lines": 2572,
    "domain": "Physics",
-   "candidates": 10
+   "candidates": 54
   },
   {
-   "kind": "ip",
+   "kind": "im",
    "type": "YamaEngine.Physics.PhysicsDebugger",
-   "member": "HasSelection",
-   "expr": "new global::YamaEngine.Physics.PhysicsDebugger().HasSelection",
-   "ret": "bool",
-   "name": "YamaEngine.Physics.PhysicsDebugger.HasSelection#3",
+   "member": "EndFrame",
+   "expr": "new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).EndFrame()",
+   "ret": "void",
+   "name": "YamaEngine.Physics.PhysicsDebugger.EndFrame#6",
    "file": "YamaEngine/Physics/PhysicsDebugger.cs",
    "lines": 2572,
    "domain": "Physics",
-   "candidates": 10
+   "candidates": 54
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Physics.PhysicsDebugger",
+   "member": "UpdateTime",
+   "expr": "new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).UpdateTime(1.0)",
+   "ret": "void",
+   "name": "YamaEngine.Physics.PhysicsDebugger.UpdateTime#7",
+   "file": "YamaEngine/Physics/PhysicsDebugger.cs",
+   "lines": 2572,
+   "domain": "Physics",
+   "candidates": 54
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Physics.PhysicsDebugger",
+   "member": "DrawAxes",
+   "expr": "new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).DrawAxes(global::System.Numerics.Vector3.One, 1f, true)",
+   "ret": "void",
+   "name": "YamaEngine.Physics.PhysicsDebugger.DrawAxes#8",
+   "file": "YamaEngine/Physics/PhysicsDebugger.cs",
+   "lines": 2572,
+   "domain": "Physics",
+   "candidates": 54
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Physics.PhysicsDebugger",
+   "member": "ClearPersistent",
+   "expr": "new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).ClearPersistent()",
+   "ret": "void",
+   "name": "YamaEngine.Physics.PhysicsDebugger.ClearPersistent#9",
+   "file": "YamaEngine/Physics/PhysicsDebugger.cs",
+   "lines": 2572,
+   "domain": "Physics",
+   "candidates": 54
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Physics.PhysicsDebugger",
+   "member": "LogWarning",
+   "expr": "new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).LogWarning(\"{}\")",
+   "ret": "void",
+   "name": "YamaEngine.Physics.PhysicsDebugger.LogWarning#10",
+   "file": "YamaEngine/Physics/PhysicsDebugger.cs",
+   "lines": 2572,
+   "domain": "Physics",
+   "candidates": 54
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Physics.PhysicsDebugger",
+   "member": "SetWarningLifetime",
+   "expr": "new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).SetWarningLifetime(1f)",
+   "ret": "void",
+   "name": "YamaEngine.Physics.PhysicsDebugger.SetWarningLifetime#11",
+   "file": "YamaEngine/Physics/PhysicsDebugger.cs",
+   "lines": 2572,
+   "domain": "Physics",
+   "candidates": 54
   },
   {
    "kind": "im",
    "type": "YamaEngine.Physics.EnhancedPhysicsBody",
    "member": "ApplyImpulse",
-   "expr": "new global::YamaEngine.Physics.EnhancedPhysicsBody().ApplyImpulse(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)",
+   "expr": "new global::YamaEngine.Physics.EnhancedPhysicsBody(1).ApplyImpulse(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)",
    "ret": "void",
    "name": "YamaEngine.Physics.EnhancedPhysicsBody.ApplyImpulse#0",
    "file": "YamaEngine/Physics/PhysicsEngineEnhanced.cs",
    "lines": 607,
    "domain": "Physics",
-   "candidates": 5
+   "candidates": 8
   },
   {
    "kind": "im",
@@ -2628,31 +2988,67 @@
    "file": "YamaEngine/Physics/PhysicsEngineEnhanced.cs",
    "lines": 607,
    "domain": "Physics",
-   "candidates": 5
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Physics.PhysicsEngineEnhanced",
+   "member": "Raycast",
+   "expr": "new global::YamaEngine.Physics.PhysicsEngineEnhanced().Raycast(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, 1f)",
+   "ret": "RayHitEnhanced?",
+   "name": "YamaEngine.Physics.PhysicsEngineEnhanced.Raycast#2",
+   "file": "YamaEngine/Physics/PhysicsEngineEnhanced.cs",
+   "lines": 607,
+   "domain": "Physics",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Physics.PhysicsEngineEnhanced",
+   "member": "SphereCast",
+   "expr": "new global::YamaEngine.Physics.PhysicsEngineEnhanced().SphereCast(global::System.Numerics.Vector3.One, 1f, global::System.Numerics.Vector3.One, 1f)",
+   "ret": "RayHitEnhanced?",
+   "name": "YamaEngine.Physics.PhysicsEngineEnhanced.SphereCast#3",
+   "file": "YamaEngine/Physics/PhysicsEngineEnhanced.cs",
+   "lines": 607,
+   "domain": "Physics",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Physics.PhysicsEngineEnhanced",
+   "member": "GenerateDebugLines",
+   "expr": "new global::YamaEngine.Physics.PhysicsEngineEnhanced().GenerateDebugLines()",
+   "ret": "List<DebugLine>",
+   "name": "YamaEngine.Physics.PhysicsEngineEnhanced.GenerateDebugLines#4",
+   "file": "YamaEngine/Physics/PhysicsEngineEnhanced.cs",
+   "lines": 607,
+   "domain": "Physics",
+   "candidates": 8
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Physics.EnhancedPhysicsBody",
    "member": "IsStatic",
-   "expr": "new global::YamaEngine.Physics.EnhancedPhysicsBody().IsStatic",
+   "expr": "new global::YamaEngine.Physics.EnhancedPhysicsBody(1).IsStatic",
    "ret": "bool",
-   "name": "YamaEngine.Physics.EnhancedPhysicsBody.IsStatic#2",
+   "name": "YamaEngine.Physics.EnhancedPhysicsBody.IsStatic#5",
    "file": "YamaEngine/Physics/PhysicsEngineEnhanced.cs",
    "lines": 607,
    "domain": "Physics",
-   "candidates": 5
+   "candidates": 8
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Physics.EnhancedPhysicsBody",
    "member": "IsKinematic",
-   "expr": "new global::YamaEngine.Physics.EnhancedPhysicsBody().IsKinematic",
+   "expr": "new global::YamaEngine.Physics.EnhancedPhysicsBody(1).IsKinematic",
    "ret": "bool",
-   "name": "YamaEngine.Physics.EnhancedPhysicsBody.IsKinematic#3",
+   "name": "YamaEngine.Physics.EnhancedPhysicsBody.IsKinematic#6",
    "file": "YamaEngine/Physics/PhysicsEngineEnhanced.cs",
    "lines": 607,
    "domain": "Physics",
-   "candidates": 5
+   "candidates": 8
   },
   {
    "kind": "im",
@@ -2664,7 +3060,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 17
+   "candidates": 18
   },
   {
    "kind": "im",
@@ -2676,7 +3072,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 17
+   "candidates": 18
   },
   {
    "kind": "im",
@@ -2688,7 +3084,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 17
+   "candidates": 18
   },
   {
    "kind": "im",
@@ -2700,7 +3096,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 17
+   "candidates": 18
   },
   {
    "kind": "im",
@@ -2712,7 +3108,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 17
+   "candidates": 18
   },
   {
    "kind": "im",
@@ -2724,7 +3120,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 17
+   "candidates": 18
   },
   {
    "kind": "im",
@@ -2736,7 +3132,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 17
+   "candidates": 18
   },
   {
    "kind": "im",
@@ -2748,7 +3144,19 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 17
+   "candidates": 18
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Physics.Real.PhysicsComponent",
+   "member": "RemoveCollider",
+   "expr": "new global::YamaEngine.Physics.Real.PhysicsComponent().RemoveCollider(new global::YamaEngine.Physics.Real.Collider())",
+   "ret": "void",
+   "name": "YamaEngine.Physics.Real.PhysicsComponent.RemoveCollider#8",
+   "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
+   "lines": 275,
+   "domain": "Physics",
+   "candidates": 18
   },
   {
    "kind": "im",
@@ -2756,11 +3164,11 @@
    "member": "Dispose",
    "expr": "new global::YamaEngine.Physics.Real.PhysicsComponent().Dispose()",
    "ret": "void",
-   "name": "YamaEngine.Physics.Real.PhysicsComponent.Dispose#8",
+   "name": "YamaEngine.Physics.Real.PhysicsComponent.Dispose#9",
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 17
+   "candidates": 18
   },
   {
    "kind": "ip",
@@ -2768,11 +3176,11 @@
    "member": "Name",
    "expr": "new global::YamaEngine.Physics.Real.PhysicsComponent().Name",
    "ret": "string",
-   "name": "YamaEngine.Physics.Real.PhysicsComponent.Name#9",
+   "name": "YamaEngine.Physics.Real.PhysicsComponent.Name#10",
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 17
+   "candidates": 18
   },
   {
    "kind": "ip",
@@ -2780,11 +3188,11 @@
    "member": "Material",
    "expr": "new global::YamaEngine.Physics.Real.PhysicsComponent().Material",
    "ret": "PhysicsMaterial?",
-   "name": "YamaEngine.Physics.Real.PhysicsComponent.Material#10",
+   "name": "YamaEngine.Physics.Real.PhysicsComponent.Material#11",
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 17
+   "candidates": 18
   },
   {
    "kind": "im",
@@ -2796,7 +3204,7 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
   },
   {
    "kind": "im",
@@ -2808,7 +3216,7 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
   },
   {
    "kind": "im",
@@ -2820,7 +3228,7 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
   },
   {
    "kind": "im",
@@ -2832,7 +3240,7 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
   },
   {
    "kind": "im",
@@ -2844,7 +3252,7 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
   },
   {
    "kind": "im",
@@ -2856,7 +3264,7 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
   },
   {
    "kind": "im",
@@ -2868,7 +3276,7 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
   },
   {
    "kind": "im",
@@ -2880,7 +3288,7 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
   },
   {
    "kind": "im",
@@ -2892,7 +3300,7 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
   },
   {
    "kind": "im",
@@ -2904,7 +3312,7 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
   },
   {
    "kind": "im",
@@ -2916,7 +3324,7 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
   },
   {
    "kind": "im",
@@ -2928,7 +3336,19 @@
    "file": "YamaEngine/Physics/RopeSimulationSystem.cs",
    "lines": 623,
    "domain": "Physics",
-   "candidates": 24
+   "candidates": 25
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Physics.UnityFixedJoint",
+   "member": "Create",
+   "expr": "global::YamaEngine.Physics.UnityFixedJoint.Create(default(global::YamaEngine.Physics.PhysicsSystemHandle), 1u, 1u)",
+   "ret": "UnityFixedJoint",
+   "name": "YamaEngine.Physics.UnityFixedJoint.Create#0",
+   "file": "YamaEngine/Physics/UnityJointSystem.cs",
+   "lines": 446,
+   "domain": "Physics",
+   "candidates": 20
   },
   {
    "kind": "im",
@@ -2936,11 +3356,11 @@
    "member": "SetLimits",
    "expr": "new global::YamaEngine.Physics.UnityHingeJoint().SetLimits(1f, 1f)",
    "ret": "void",
-   "name": "YamaEngine.Physics.UnityHingeJoint.SetLimits#0",
+   "name": "YamaEngine.Physics.UnityHingeJoint.SetLimits#1",
    "file": "YamaEngine/Physics/UnityJointSystem.cs",
    "lines": 446,
    "domain": "Physics",
-   "candidates": 19
+   "candidates": 20
   },
   {
    "kind": "im",
@@ -2948,11 +3368,11 @@
    "member": "SetMotor",
    "expr": "new global::YamaEngine.Physics.UnityHingeJoint().SetMotor(default(global::YamaEngine.Physics.JointDrive))",
    "ret": "void",
-   "name": "YamaEngine.Physics.UnityHingeJoint.SetMotor#1",
+   "name": "YamaEngine.Physics.UnityHingeJoint.SetMotor#2",
    "file": "YamaEngine/Physics/UnityJointSystem.cs",
    "lines": 446,
    "domain": "Physics",
-   "candidates": 19
+   "candidates": 20
   },
   {
    "kind": "im",
@@ -2960,11 +3380,11 @@
    "member": "UpdateConfiguration",
    "expr": "new global::YamaEngine.Physics.UnityConfigurableJoint().UpdateConfiguration()",
    "ret": "void",
-   "name": "YamaEngine.Physics.UnityConfigurableJoint.UpdateConfiguration#2",
+   "name": "YamaEngine.Physics.UnityConfigurableJoint.UpdateConfiguration#3",
    "file": "YamaEngine/Physics/UnityJointSystem.cs",
    "lines": 446,
    "domain": "Physics",
-   "candidates": 19
+   "candidates": 20
   },
   {
    "kind": "im",
@@ -2972,11 +3392,11 @@
    "member": "SetTargetPosition",
    "expr": "new global::YamaEngine.Physics.UnityConfigurableJoint().SetTargetPosition(global::System.Numerics.Vector3.One)",
    "ret": "void",
-   "name": "YamaEngine.Physics.UnityConfigurableJoint.SetTargetPosition#3",
+   "name": "YamaEngine.Physics.UnityConfigurableJoint.SetTargetPosition#4",
    "file": "YamaEngine/Physics/UnityJointSystem.cs",
    "lines": 446,
    "domain": "Physics",
-   "candidates": 19
+   "candidates": 20
   },
   {
    "kind": "im",
@@ -2984,11 +3404,11 @@
    "member": "SetTargetVelocity",
    "expr": "new global::YamaEngine.Physics.UnityConfigurableJoint().SetTargetVelocity(global::System.Numerics.Vector3.One)",
    "ret": "void",
-   "name": "YamaEngine.Physics.UnityConfigurableJoint.SetTargetVelocity#4",
+   "name": "YamaEngine.Physics.UnityConfigurableJoint.SetTargetVelocity#5",
    "file": "YamaEngine/Physics/UnityJointSystem.cs",
    "lines": 446,
    "domain": "Physics",
-   "candidates": 19
+   "candidates": 20
   },
   {
    "kind": "ip",
@@ -2996,11 +3416,11 @@
    "member": "Axis",
    "expr": "new global::YamaEngine.Physics.UnityHingeJoint().Axis",
    "ret": "Vector3",
-   "name": "YamaEngine.Physics.UnityHingeJoint.Axis#5",
+   "name": "YamaEngine.Physics.UnityHingeJoint.Axis#6",
    "file": "YamaEngine/Physics/UnityJointSystem.cs",
    "lines": 446,
    "domain": "Physics",
-   "candidates": 19
+   "candidates": 20
   },
   {
    "kind": "ip",
@@ -3008,11 +3428,11 @@
    "member": "Anchor",
    "expr": "new global::YamaEngine.Physics.UnityHingeJoint().Anchor",
    "ret": "Vector3",
-   "name": "YamaEngine.Physics.UnityHingeJoint.Anchor#6",
+   "name": "YamaEngine.Physics.UnityHingeJoint.Anchor#7",
    "file": "YamaEngine/Physics/UnityJointSystem.cs",
    "lines": 446,
    "domain": "Physics",
-   "candidates": 19
+   "candidates": 20
   },
   {
    "kind": "im",
@@ -3144,7 +3564,7 @@
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 49
+   "candidates": 50
   },
   {
    "kind": "im",
@@ -3156,7 +3576,7 @@
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 49
+   "candidates": 50
   },
   {
    "kind": "im",
@@ -3168,7 +3588,19 @@
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 49
+   "candidates": 50
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.PluginSystem.PluginMarket",
+   "member": "ReplyToReview",
+   "expr": "new global::YamaEngine.PluginSystem.PluginMarket().ReplyToReview(\"{}\", new global::YamaEngine.PluginSystem.PluginReview())",
+   "ret": "bool",
+   "name": "YamaEngine.PluginSystem.PluginMarket.ReplyToReview#3",
+   "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
+   "lines": 1073,
+   "domain": "PluginSystem",
+   "candidates": 50
   },
   {
    "kind": "im",
@@ -3176,11 +3608,11 @@
    "member": "ModerateReview",
    "expr": "new global::YamaEngine.PluginSystem.PluginMarket().ModerateReview(\"{}\", default(global::YamaEngine.PluginSystem.ReviewStatus))",
    "ret": "bool",
-   "name": "YamaEngine.PluginSystem.PluginMarket.ModerateReview#3",
+   "name": "YamaEngine.PluginSystem.PluginMarket.ModerateReview#4",
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 49
+   "candidates": 50
   },
   {
    "kind": "im",
@@ -3188,11 +3620,11 @@
    "member": "CalculateRating",
    "expr": "new global::YamaEngine.PluginSystem.PluginMarket().CalculateRating(\"{}\")",
    "ret": "double",
-   "name": "YamaEngine.PluginSystem.PluginMarket.CalculateRating#4",
+   "name": "YamaEngine.PluginSystem.PluginMarket.CalculateRating#5",
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 49
+   "candidates": 50
   },
   {
    "kind": "im",
@@ -3200,11 +3632,11 @@
    "member": "ClearSearchCache",
    "expr": "new global::YamaEngine.PluginSystem.PluginMarket().ClearSearchCache()",
    "ret": "void",
-   "name": "YamaEngine.PluginSystem.PluginMarket.ClearSearchCache#5",
+   "name": "YamaEngine.PluginSystem.PluginMarket.ClearSearchCache#6",
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 49
+   "candidates": 50
   },
   {
    "kind": "im",
@@ -3212,11 +3644,11 @@
    "member": "ClearDetailCache",
    "expr": "new global::YamaEngine.PluginSystem.PluginMarket().ClearDetailCache()",
    "ret": "void",
-   "name": "YamaEngine.PluginSystem.PluginMarket.ClearDetailCache#6",
+   "name": "YamaEngine.PluginSystem.PluginMarket.ClearDetailCache#7",
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 49
+   "candidates": 50
   },
   {
    "kind": "im",
@@ -3224,11 +3656,11 @@
    "member": "ClearAllCache",
    "expr": "new global::YamaEngine.PluginSystem.PluginMarket().ClearAllCache()",
    "ret": "void",
-   "name": "YamaEngine.PluginSystem.PluginMarket.ClearAllCache#7",
+   "name": "YamaEngine.PluginSystem.PluginMarket.ClearAllCache#8",
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 49
+   "candidates": 50
   },
   {
    "kind": "im",
@@ -3236,11 +3668,11 @@
    "member": "GetStats",
    "expr": "new global::YamaEngine.PluginSystem.PluginMarket().GetStats()",
    "ret": "string",
-   "name": "YamaEngine.PluginSystem.PluginMarket.GetStats#8",
+   "name": "YamaEngine.PluginSystem.PluginMarket.GetStats#9",
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 49
+   "candidates": 50
   },
   {
    "kind": "ip",
@@ -3248,11 +3680,11 @@
    "member": "DownloadSize",
    "expr": "new global::YamaEngine.PluginSystem.MarketPluginInfo().DownloadSize",
    "ret": "long",
-   "name": "YamaEngine.PluginSystem.MarketPluginInfo.DownloadSize#9",
+   "name": "YamaEngine.PluginSystem.MarketPluginInfo.DownloadSize#10",
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 49
+   "candidates": 50
   },
   {
    "kind": "ip",
@@ -3260,11 +3692,35 @@
    "member": "DownloadCount",
    "expr": "new global::YamaEngine.PluginSystem.MarketPluginInfo().DownloadCount",
    "ret": "long",
-   "name": "YamaEngine.PluginSystem.MarketPluginInfo.DownloadCount#10",
+   "name": "YamaEngine.PluginSystem.MarketPluginInfo.DownloadCount#11",
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 49
+   "candidates": 50
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Reality.ContactFriction",
+   "member": "InsideCone",
+   "expr": "global::YamaEngine.Reality.ContactFriction.InsideCone(default(global::YamaEngine.Reality.RVec3), 1f, 1f)",
+   "ret": "bool",
+   "name": "YamaEngine.Reality.ContactFriction.InsideCone#0",
+   "file": "YamaEngine/Reality/ContactFriction.cs",
+   "lines": 54,
+   "domain": "Reality",
+   "candidates": 1
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Reality.YrFluidRigid",
+   "member": "SurfaceVelocity",
+   "expr": "global::YamaEngine.Reality.YrFluidRigid.SurfaceVelocity(new global::YamaEngine.Reality.RigidBody3D(), default(global::YamaEngine.Reality.RVec3))",
+   "ret": "RVec3",
+   "name": "YamaEngine.Reality.YrFluidRigid.SurfaceVelocity#0",
+   "file": "YamaEngine/Reality/YrFluidRigid.cs",
+   "lines": 74,
+   "domain": "Reality",
+   "candidates": 1
   },
   {
    "kind": "im",
@@ -3351,28 +3807,76 @@
    "candidates": 5
   },
   {
-   "kind": "ip",
+   "kind": "im",
    "type": "YamaEngine.Rendering.DeferredGpuRenderer",
-   "member": "Plan",
-   "expr": "new global::YamaEngine.Rendering.DeferredGpuRenderer().Plan",
-   "ret": "GpuFramePlan?",
-   "name": "YamaEngine.Rendering.DeferredGpuRenderer.Plan#0",
+   "member": "Initialize",
+   "expr": "new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Initialize()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.DeferredGpuRenderer.Initialize#0",
    "file": "YamaEngine/Rendering/DeferredGpuRenderer.cs",
    "lines": 438,
    "domain": "Rendering",
-   "candidates": 4
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.DeferredGpuRenderer",
+   "member": "SetMaterial",
+   "expr": "new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).SetMaterial(default(global::YamaEngine.Rendering.DeferredMaterialUBO))",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.DeferredGpuRenderer.SetMaterial#1",
+   "file": "YamaEngine/Rendering/DeferredGpuRenderer.cs",
+   "lines": 438,
+   "domain": "Rendering",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.DeferredGpuRenderer",
+   "member": "Execute",
+   "expr": "new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHICommandList(), default(global::YamaEngine.Rendering.DeferredLightingUBO))",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.DeferredGpuRenderer.Execute#2",
+   "file": "YamaEngine/Rendering/DeferredGpuRenderer.cs",
+   "lines": 438,
+   "domain": "Rendering",
+   "candidates": 8
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.DeferredGpuRenderer",
+   "member": "Dispose",
+   "expr": "new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.DeferredGpuRenderer.Dispose#3",
+   "file": "YamaEngine/Rendering/DeferredGpuRenderer.cs",
+   "lines": 438,
+   "domain": "Rendering",
+   "candidates": 8
+  },
+  {
+   "kind": "ip",
+   "type": "YamaEngine.Rendering.DeferredGpuRenderer",
+   "member": "Plan",
+   "expr": "new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Plan",
+   "ret": "GpuFramePlan?",
+   "name": "YamaEngine.Rendering.DeferredGpuRenderer.Plan#4",
+   "file": "YamaEngine/Rendering/DeferredGpuRenderer.cs",
+   "lines": 438,
+   "domain": "Rendering",
+   "candidates": 8
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Rendering.DeferredGpuRenderer",
    "member": "TargetCount",
-   "expr": "new global::YamaEngine.Rendering.DeferredGpuRenderer().TargetCount",
+   "expr": "new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).TargetCount",
    "ret": "int",
-   "name": "YamaEngine.Rendering.DeferredGpuRenderer.TargetCount#1",
+   "name": "YamaEngine.Rendering.DeferredGpuRenderer.TargetCount#5",
    "file": "YamaEngine/Rendering/DeferredGpuRenderer.cs",
    "lines": 438,
    "domain": "Rendering",
-   "candidates": 4
+   "candidates": 8
   },
   {
    "kind": "im",
@@ -3384,43 +3888,139 @@
    "file": "YamaEngine/Rendering/DepthOfFieldProcessor.cs",
    "lines": 264,
    "domain": "Rendering",
-   "candidates": 2
+   "candidates": 6
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.DOFProcessorConfig",
+   "member": "ComputeCoCSmoothstep",
+   "expr": "new global::YamaEngine.Rendering.DOFProcessorConfig().ComputeCoCSmoothstep(1f)",
+   "ret": "float",
+   "name": "YamaEngine.Rendering.DOFProcessorConfig.ComputeCoCSmoothstep#1",
+   "file": "YamaEngine/Rendering/DepthOfFieldProcessor.cs",
+   "lines": 264,
+   "domain": "Rendering",
+   "candidates": 6
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.DepthOfFieldProcessor",
+   "member": "Execute",
+   "expr": "new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHITexture(), new global::YamaEngine.RHI.RHITexture(), global::System.Numerics.Matrix4x4.Identity)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.DepthOfFieldProcessor.Execute#2",
+   "file": "YamaEngine/Rendering/DepthOfFieldProcessor.cs",
+   "lines": 264,
+   "domain": "Rendering",
+   "candidates": 6
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.DepthOfFieldProcessor",
+   "member": "Resize",
+   "expr": "new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.DepthOfFieldProcessor.Resize#3",
+   "file": "YamaEngine/Rendering/DepthOfFieldProcessor.cs",
+   "lines": 264,
+   "domain": "Rendering",
+   "candidates": 6
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.DepthOfFieldProcessor",
+   "member": "Dispose",
+   "expr": "new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.DepthOfFieldProcessor.Dispose#4",
+   "file": "YamaEngine/Rendering/DepthOfFieldProcessor.cs",
+   "lines": 264,
+   "domain": "Rendering",
+   "candidates": 6
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Rendering.DepthOfFieldProcessor",
    "member": "Config",
-   "expr": "new global::YamaEngine.Rendering.DepthOfFieldProcessor().Config",
+   "expr": "new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Config",
    "ret": "DOFProcessorConfig",
-   "name": "YamaEngine.Rendering.DepthOfFieldProcessor.Config#1",
+   "name": "YamaEngine.Rendering.DepthOfFieldProcessor.Config#5",
    "file": "YamaEngine/Rendering/DepthOfFieldProcessor.cs",
    "lines": 264,
    "domain": "Rendering",
-   "candidates": 2
+   "candidates": 6
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.DynamicResolutionScaler",
+   "member": "Update",
+   "expr": "new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).Update(1f)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.DynamicResolutionScaler.Update#0",
+   "file": "YamaEngine/Rendering/DynamicResolutionScaler.cs",
+   "lines": 229,
+   "domain": "Rendering",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.DynamicResolutionScaler",
+   "member": "UpsampleToOutput",
+   "expr": "new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).UpsampleToOutput()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.DynamicResolutionScaler.UpsampleToOutput#1",
+   "file": "YamaEngine/Rendering/DynamicResolutionScaler.cs",
+   "lines": 229,
+   "domain": "Rendering",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.DynamicResolutionScaler",
+   "member": "GetStats",
+   "expr": "new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).GetStats()",
+   "ret": "DRSStats",
+   "name": "YamaEngine.Rendering.DynamicResolutionScaler.GetStats#2",
+   "file": "YamaEngine/Rendering/DynamicResolutionScaler.cs",
+   "lines": 229,
+   "domain": "Rendering",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.DynamicResolutionScaler",
+   "member": "Dispose",
+   "expr": "new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).Dispose()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.DynamicResolutionScaler.Dispose#3",
+   "file": "YamaEngine/Rendering/DynamicResolutionScaler.cs",
+   "lines": 229,
+   "domain": "Rendering",
+   "candidates": 9
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Rendering.DynamicResolutionScaler",
    "member": "CurrentScale",
-   "expr": "new global::YamaEngine.Rendering.DynamicResolutionScaler().CurrentScale",
+   "expr": "new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).CurrentScale",
    "ret": "float",
-   "name": "YamaEngine.Rendering.DynamicResolutionScaler.CurrentScale#0",
+   "name": "YamaEngine.Rendering.DynamicResolutionScaler.CurrentScale#4",
    "file": "YamaEngine/Rendering/DynamicResolutionScaler.cs",
    "lines": 229,
    "domain": "Rendering",
-   "candidates": 5
+   "candidates": 9
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Rendering.DynamicResolutionScaler",
    "member": "CurrentWidth",
-   "expr": "new global::YamaEngine.Rendering.DynamicResolutionScaler().CurrentWidth",
+   "expr": "new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).CurrentWidth",
    "ret": "int",
-   "name": "YamaEngine.Rendering.DynamicResolutionScaler.CurrentWidth#1",
+   "name": "YamaEngine.Rendering.DynamicResolutionScaler.CurrentWidth#5",
    "file": "YamaEngine/Rendering/DynamicResolutionScaler.cs",
    "lines": 229,
    "domain": "Rendering",
-   "candidates": 5
+   "candidates": 9
   },
   {
    "kind": "sm",
@@ -3432,7 +4032,7 @@
    "file": "YamaEngine/Rendering/EyeRenderingSystem.cs",
    "lines": 317,
    "domain": "Rendering",
-   "candidates": 4
+   "candidates": 9
   },
   {
    "kind": "sm",
@@ -3444,31 +4044,103 @@
    "file": "YamaEngine/Rendering/EyeRenderingSystem.cs",
    "lines": 317,
    "domain": "Rendering",
-   "candidates": 4
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.EyeRenderingSystem",
+   "member": "Initialize",
+   "expr": "new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Initialize()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.EyeRenderingSystem.Initialize#2",
+   "file": "YamaEngine/Rendering/EyeRenderingSystem.cs",
+   "lines": 317,
+   "domain": "Rendering",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.EyeRenderingSystem",
+   "member": "SetPupilSize",
+   "expr": "new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).SetPupilSize(1f)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.EyeRenderingSystem.SetPupilSize#3",
+   "file": "YamaEngine/Rendering/EyeRenderingSystem.cs",
+   "lines": 317,
+   "domain": "Rendering",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.EyeRenderingSystem",
+   "member": "SetLookAt",
+   "expr": "new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).SetLookAt(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.EyeRenderingSystem.SetLookAt#4",
+   "file": "YamaEngine/Rendering/EyeRenderingSystem.cs",
+   "lines": 317,
+   "domain": "Rendering",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.EyeRenderingSystem",
+   "member": "Render",
+   "expr": "new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Render(new global::YamaEngine.RHI.RHICommandList(), new global::YamaEngine.Rendering.CameraData(), 1)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.EyeRenderingSystem.Render#5",
+   "file": "YamaEngine/Rendering/EyeRenderingSystem.cs",
+   "lines": 317,
+   "domain": "Rendering",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.EyeRenderingSystem",
+   "member": "Dispose",
+   "expr": "new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Dispose()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.EyeRenderingSystem.Dispose#6",
+   "file": "YamaEngine/Rendering/EyeRenderingSystem.cs",
+   "lines": 317,
+   "domain": "Rendering",
+   "candidates": 9
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Rendering.EyeRenderingSystem",
    "member": "Parameters",
-   "expr": "new global::YamaEngine.Rendering.EyeRenderingSystem().Parameters",
+   "expr": "new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Parameters",
    "ret": "EyeParameters",
-   "name": "YamaEngine.Rendering.EyeRenderingSystem.Parameters#2",
+   "name": "YamaEngine.Rendering.EyeRenderingSystem.Parameters#7",
    "file": "YamaEngine/Rendering/EyeRenderingSystem.cs",
    "lines": 317,
    "domain": "Rendering",
-   "candidates": 4
+   "candidates": 9
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Rendering.EyeRenderingSystem",
    "member": "SpecParams",
-   "expr": "new global::YamaEngine.Rendering.EyeRenderingSystem().SpecParams",
+   "expr": "new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).SpecParams",
    "ret": "CorneaSpecularParams",
-   "name": "YamaEngine.Rendering.EyeRenderingSystem.SpecParams#3",
+   "name": "YamaEngine.Rendering.EyeRenderingSystem.SpecParams#8",
    "file": "YamaEngine/Rendering/EyeRenderingSystem.cs",
    "lines": 317,
    "domain": "Rendering",
-   "candidates": 4
+   "candidates": 9
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Rendering.LightweightLightingConfig",
+   "member": "AutoDetect",
+   "expr": "global::YamaEngine.Rendering.LightweightLightingConfig.AutoDetect(1, 1)",
+   "ret": "LightweightLightingConfig",
+   "name": "YamaEngine.Rendering.LightweightLightingConfig.AutoDetect#0",
+   "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
+   "lines": 934,
+   "domain": "Rendering",
+   "candidates": 20
   },
   {
    "kind": "sm",
@@ -3476,11 +4148,11 @@
    "member": "ACESFilm",
    "expr": "global::YamaEngine.Rendering.ToneMapper.ACESFilm(global::System.Numerics.Vector3.One, 1f)",
    "ret": "Vector3",
-   "name": "YamaEngine.Rendering.ToneMapper.ACESFilm#0",
+   "name": "YamaEngine.Rendering.ToneMapper.ACESFilm#1",
    "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
    "lines": 934,
    "domain": "Rendering",
-   "candidates": 11
+   "candidates": 20
   },
   {
    "kind": "sm",
@@ -3488,11 +4160,11 @@
    "member": "Reinhard",
    "expr": "global::YamaEngine.Rendering.ToneMapper.Reinhard(global::System.Numerics.Vector3.One, 1f)",
    "ret": "Vector3",
-   "name": "YamaEngine.Rendering.ToneMapper.Reinhard#1",
+   "name": "YamaEngine.Rendering.ToneMapper.Reinhard#2",
    "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
    "lines": 934,
    "domain": "Rendering",
-   "candidates": 11
+   "candidates": 20
   },
   {
    "kind": "sm",
@@ -3500,47 +4172,107 @@
    "member": "Linear",
    "expr": "global::YamaEngine.Rendering.ToneMapper.Linear(global::System.Numerics.Vector3.One, 1f)",
    "ret": "Vector3",
-   "name": "YamaEngine.Rendering.ToneMapper.Linear#2",
+   "name": "YamaEngine.Rendering.ToneMapper.Linear#3",
    "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
    "lines": 934,
    "domain": "Rendering",
-   "candidates": 11
+   "candidates": 20
   },
   {
-   "kind": "ip",
-   "type": "YamaEngine.Rendering.VolumetricLightBeam",
-   "member": "LightPosition",
-   "expr": "new global::YamaEngine.Rendering.VolumetricLightBeam().LightPosition",
+   "kind": "im",
+   "type": "YamaEngine.Rendering.LUTColorGrading",
+   "member": "UpdateLUT",
+   "expr": "new global::YamaEngine.Rendering.LUTColorGrading(new global::YamaEngine.Rendering.LightweightLightingConfig()).UpdateLUT()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.LUTColorGrading.UpdateLUT#4",
+   "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
+   "lines": 934,
+   "domain": "Rendering",
+   "candidates": 20
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.LUTColorGrading",
+   "member": "SampleLUT",
+   "expr": "new global::YamaEngine.Rendering.LUTColorGrading(new global::YamaEngine.Rendering.LightweightLightingConfig()).SampleLUT(global::System.Numerics.Vector3.One)",
    "ret": "Vector3",
-   "name": "YamaEngine.Rendering.VolumetricLightBeam.LightPosition#3",
+   "name": "YamaEngine.Rendering.LUTColorGrading.SampleLUT#5",
    "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
    "lines": 934,
    "domain": "Rendering",
-   "candidates": 11
+   "candidates": 20
   },
   {
-   "kind": "ip",
+   "kind": "im",
+   "type": "YamaEngine.Rendering.LUTColorGrading",
+   "member": "LoadPreset",
+   "expr": "new global::YamaEngine.Rendering.LUTColorGrading(new global::YamaEngine.Rendering.LightweightLightingConfig()).LoadPreset(default(global::YamaEngine.Rendering.ColorGradingPreset))",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.LUTColorGrading.LoadPreset#6",
+   "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
+   "lines": 934,
+   "domain": "Rendering",
+   "candidates": 20
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VolumetricLightBeam",
+   "member": "ComputeBeamContribution",
+   "expr": "new global::YamaEngine.Rendering.VolumetricLightBeam(new global::YamaEngine.Rendering.LightweightLightingConfig()).ComputeBeamContribution(global::System.Numerics.Vector3.One)",
+   "ret": "Vector3",
+   "name": "YamaEngine.Rendering.VolumetricLightBeam.ComputeBeamContribution#7",
+   "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
+   "lines": 934,
+   "domain": "Rendering",
+   "candidates": 20
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.AtmosphericScatteringApprox",
+   "member": "ComputeSkyColor",
+   "expr": "new global::YamaEngine.Rendering.AtmosphericScatteringApprox(new global::YamaEngine.Rendering.LightweightLightingConfig()).ComputeSkyColor(global::System.Numerics.Vector3.One)",
+   "ret": "Vector3",
+   "name": "YamaEngine.Rendering.AtmosphericScatteringApprox.ComputeSkyColor#8",
+   "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
+   "lines": 934,
+   "domain": "Rendering",
+   "candidates": 20
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.AtmosphericScatteringApprox",
+   "member": "ComputeFogColor",
+   "expr": "new global::YamaEngine.Rendering.AtmosphericScatteringApprox(new global::YamaEngine.Rendering.LightweightLightingConfig()).ComputeFogColor(global::System.Numerics.Vector3.One, 1f, 1f)",
+   "ret": "Vector3",
+   "name": "YamaEngine.Rendering.AtmosphericScatteringApprox.ComputeFogColor#9",
+   "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
+   "lines": 934,
+   "domain": "Rendering",
+   "candidates": 20
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.LightweightBloom",
+   "member": "Composite",
+   "expr": "new global::YamaEngine.Rendering.LightweightBloom(new global::YamaEngine.Rendering.LightweightLightingConfig()).Composite(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)",
+   "ret": "Vector3",
+   "name": "YamaEngine.Rendering.LightweightBloom.Composite#10",
+   "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
+   "lines": 934,
+   "domain": "Rendering",
+   "candidates": 20
+  },
+  {
+   "kind": "im",
    "type": "YamaEngine.Rendering.LightweightLightingPipeline",
-   "member": "GodRays",
-   "expr": "new global::YamaEngine.Rendering.LightweightLightingPipeline().GodRays",
-   "ret": "ScreenSpaceGodRays",
-   "name": "YamaEngine.Rendering.LightweightLightingPipeline.GodRays#4",
+   "member": "EstimateCostMS",
+   "expr": "new global::YamaEngine.Rendering.LightweightLightingPipeline().EstimateCostMS(1, 1)",
+   "ret": "float",
+   "name": "YamaEngine.Rendering.LightweightLightingPipeline.EstimateCostMS#11",
    "file": "YamaEngine/Rendering/LightweightLightingSystem.cs",
    "lines": 934,
    "domain": "Rendering",
-   "candidates": 11
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.Rendering.MeshImportPipeline",
-   "member": "LogMessages",
-   "expr": "new global::YamaEngine.Rendering.MeshImportPipeline().LogMessages",
-   "ret": "IReadOnlyList<string>",
-   "name": "YamaEngine.Rendering.MeshImportPipeline.LogMessages#0",
-   "file": "YamaEngine/Rendering/MeshImportPipeline.cs",
-   "lines": 1247,
-   "domain": "Rendering",
-   "candidates": 1
+   "candidates": 20
   },
   {
    "kind": "im",
@@ -3552,7 +4284,7 @@
    "file": "YamaEngine/Rendering/MotionBlurSystem.cs",
    "lines": 222,
    "domain": "Rendering",
-   "candidates": 6
+   "candidates": 9
   },
   {
    "kind": "im",
@@ -3564,7 +4296,43 @@
    "file": "YamaEngine/Rendering/MotionBlurSystem.cs",
    "lines": 222,
    "domain": "Rendering",
-   "candidates": 6
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.MotionBlurSystem",
+   "member": "Execute",
+   "expr": "new global::YamaEngine.Rendering.MotionBlurSystem(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHITexture(), new global::YamaEngine.RHI.RHITexture(), new global::YamaEngine.RHI.RHITexture())",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.MotionBlurSystem.Execute#2",
+   "file": "YamaEngine/Rendering/MotionBlurSystem.cs",
+   "lines": 222,
+   "domain": "Rendering",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.MotionBlurSystem",
+   "member": "Resize",
+   "expr": "new global::YamaEngine.Rendering.MotionBlurSystem(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.MotionBlurSystem.Resize#3",
+   "file": "YamaEngine/Rendering/MotionBlurSystem.cs",
+   "lines": 222,
+   "domain": "Rendering",
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.MotionBlurSystem",
+   "member": "Dispose",
+   "expr": "new global::YamaEngine.Rendering.MotionBlurSystem(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.MotionBlurSystem.Dispose#4",
+   "file": "YamaEngine/Rendering/MotionBlurSystem.cs",
+   "lines": 222,
+   "domain": "Rendering",
+   "candidates": 9
   },
   {
    "kind": "ip",
@@ -3572,11 +4340,11 @@
    "member": "AngularVelocity",
    "expr": "new global::YamaEngine.Rendering.CameraMotionData().AngularVelocity",
    "ret": "Vector3",
-   "name": "YamaEngine.Rendering.CameraMotionData.AngularVelocity#2",
+   "name": "YamaEngine.Rendering.CameraMotionData.AngularVelocity#5",
    "file": "YamaEngine/Rendering/MotionBlurSystem.cs",
    "lines": 222,
    "domain": "Rendering",
-   "candidates": 6
+   "candidates": 9
   },
   {
    "kind": "ip",
@@ -3584,11 +4352,11 @@
    "member": "LinearVelocity",
    "expr": "new global::YamaEngine.Rendering.CameraMotionData().LinearVelocity",
    "ret": "Vector3",
-   "name": "YamaEngine.Rendering.CameraMotionData.LinearVelocity#3",
+   "name": "YamaEngine.Rendering.CameraMotionData.LinearVelocity#6",
    "file": "YamaEngine/Rendering/MotionBlurSystem.cs",
    "lines": 222,
    "domain": "Rendering",
-   "candidates": 6
+   "candidates": 9
   },
   {
    "kind": "im",
@@ -3600,7 +4368,7 @@
    "file": "YamaEngine/Rendering/MultiResolutionRenderer.cs",
    "lines": 301,
    "domain": "Rendering",
-   "candidates": 5
+   "candidates": 10
   },
   {
    "kind": "im",
@@ -3612,31 +4380,91 @@
    "file": "YamaEngine/Rendering/MultiResolutionRenderer.cs",
    "lines": 301,
    "domain": "Rendering",
-   "candidates": 5
+   "candidates": 10
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.MultiResolutionRenderer",
+   "member": "UpdateGaze",
+   "expr": "new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).UpdateGaze(1f, 1f)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.MultiResolutionRenderer.UpdateGaze#2",
+   "file": "YamaEngine/Rendering/MultiResolutionRenderer.cs",
+   "lines": 301,
+   "domain": "Rendering",
+   "candidates": 10
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.MultiResolutionRenderer",
+   "member": "SetRenderTargetsForRegion",
+   "expr": "new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).SetRenderTargetsForRegion(1)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.MultiResolutionRenderer.SetRenderTargetsForRegion#3",
+   "file": "YamaEngine/Rendering/MultiResolutionRenderer.cs",
+   "lines": 301,
+   "domain": "Rendering",
+   "candidates": 10
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.MultiResolutionRenderer",
+   "member": "Composite",
+   "expr": "new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Composite()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.MultiResolutionRenderer.Composite#4",
+   "file": "YamaEngine/Rendering/MultiResolutionRenderer.cs",
+   "lines": 301,
+   "domain": "Rendering",
+   "candidates": 10
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.MultiResolutionRenderer",
+   "member": "Resize",
+   "expr": "new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.MultiResolutionRenderer.Resize#5",
+   "file": "YamaEngine/Rendering/MultiResolutionRenderer.cs",
+   "lines": 301,
+   "domain": "Rendering",
+   "candidates": 10
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.MultiResolutionRenderer",
+   "member": "Dispose",
+   "expr": "new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.MultiResolutionRenderer.Dispose#6",
+   "file": "YamaEngine/Rendering/MultiResolutionRenderer.cs",
+   "lines": 301,
+   "domain": "Rendering",
+   "candidates": 10
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Rendering.MultiResolutionRenderer",
    "member": "Width",
-   "expr": "new global::YamaEngine.Rendering.MultiResolutionRenderer().Width",
+   "expr": "new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Width",
    "ret": "int",
-   "name": "YamaEngine.Rendering.MultiResolutionRenderer.Width#2",
+   "name": "YamaEngine.Rendering.MultiResolutionRenderer.Width#7",
    "file": "YamaEngine/Rendering/MultiResolutionRenderer.cs",
    "lines": 301,
    "domain": "Rendering",
-   "candidates": 5
+   "candidates": 10
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Rendering.MultiResolutionRenderer",
    "member": "Height",
-   "expr": "new global::YamaEngine.Rendering.MultiResolutionRenderer().Height",
+   "expr": "new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Height",
    "ret": "int",
-   "name": "YamaEngine.Rendering.MultiResolutionRenderer.Height#3",
+   "name": "YamaEngine.Rendering.MultiResolutionRenderer.Height#8",
    "file": "YamaEngine/Rendering/MultiResolutionRenderer.cs",
    "lines": 301,
    "domain": "Rendering",
-   "candidates": 5
+   "candidates": 10
   },
   {
    "kind": "im",
@@ -3663,40 +4491,196 @@
    "candidates": 2
   },
   {
-   "kind": "ip",
+   "kind": "im",
    "type": "YamaEngine.Rendering.HZBBuilder",
-   "member": "MipLevels",
-   "expr": "new global::YamaEngine.Rendering.HZBBuilder().MipLevels",
-   "ret": "int",
-   "name": "YamaEngine.Rendering.HZBBuilder.MipLevels#0",
+   "member": "Build",
+   "expr": "new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).Build(new float[] { 1f }, 1, 1)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.HZBBuilder.Build#0",
    "file": "YamaEngine/Rendering/ScreenSpaceReflections.cs",
    "lines": 1061,
    "domain": "Rendering",
-   "candidates": 1
+   "candidates": 4
   },
   {
-   "kind": "ip",
-   "type": "YamaEngine.Rendering.PhysicalPageAllocation",
-   "member": "IsFree",
-   "expr": "new global::YamaEngine.Rendering.PhysicalPageAllocation().IsFree",
-   "ret": "bool",
-   "name": "YamaEngine.Rendering.PhysicalPageAllocation.IsFree#0",
-   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
-   "lines": 1180,
+   "kind": "im",
+   "type": "YamaEngine.Rendering.HZBBuilder",
+   "member": "SampleDepth",
+   "expr": "new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).SampleDepth(1, 1f, 1f)",
+   "ret": "float",
+   "name": "YamaEngine.Rendering.HZBBuilder.SampleDepth#1",
+   "file": "YamaEngine/Rendering/ScreenSpaceReflections.cs",
+   "lines": 1061,
+   "domain": "Rendering",
+   "candidates": 4
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.FSR2Upscaler",
+   "member": "ResetHistory",
+   "expr": "new global::YamaEngine.Rendering.FSR2Upscaler(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).ResetHistory()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.FSR2Upscaler.ResetHistory#2",
+   "file": "YamaEngine/Rendering/ScreenSpaceReflections.cs",
+   "lines": 1061,
    "domain": "Rendering",
    "candidates": 4
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.Rendering.VSMPageTable",
-   "member": "MaxPhysicalPages",
-   "expr": "new global::YamaEngine.Rendering.VSMPageTable().MaxPhysicalPages",
+   "type": "YamaEngine.Rendering.HZBBuilder",
+   "member": "MipLevels",
+   "expr": "new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).MipLevels",
    "ret": "int",
-   "name": "YamaEngine.Rendering.VSMPageTable.MaxPhysicalPages#1",
+   "name": "YamaEngine.Rendering.HZBBuilder.MipLevels#3",
+   "file": "YamaEngine/Rendering/ScreenSpaceReflections.cs",
+   "lines": 1061,
+   "domain": "Rendering",
+   "candidates": 4
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VSMPageTable",
+   "member": "RequestPage",
+   "expr": "new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).RequestPage(1, 1, 1, 1, 1)",
+   "ret": "int",
+   "name": "YamaEngine.Rendering.VSMPageTable.RequestPage#0",
    "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
    "lines": 1180,
    "domain": "Rendering",
-   "candidates": 4
+   "candidates": 17
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VSMPageTable",
+   "member": "MarkPageResident",
+   "expr": "new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).MarkPageResident(1L)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.VSMPageTable.MarkPageResident#1",
+   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "lines": 1180,
+   "domain": "Rendering",
+   "candidates": 17
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VSMPageTable",
+   "member": "MarkPageDirty",
+   "expr": "new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).MarkPageDirty(1L, 1)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.VSMPageTable.MarkPageDirty#2",
+   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "lines": 1180,
+   "domain": "Rendering",
+   "candidates": 17
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VSMPageTable",
+   "member": "MarkAllDirty",
+   "expr": "new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).MarkAllDirty(1)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.VSMPageTable.MarkAllDirty#3",
+   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "lines": 1180,
+   "domain": "Rendering",
+   "candidates": 17
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VSMPageTable",
+   "member": "FindPhysicalPage",
+   "expr": "new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).FindPhysicalPage(1, 1, 1, 1)",
+   "ret": "int",
+   "name": "YamaEngine.Rendering.VSMPageTable.FindPhysicalPage#4",
+   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "lines": 1180,
+   "domain": "Rendering",
+   "candidates": 17
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VSMPageTable",
+   "member": "GetPagesNeedingRasterization",
+   "expr": "new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).GetPagesNeedingRasterization()",
+   "ret": "List<VSMPage>",
+   "name": "YamaEngine.Rendering.VSMPageTable.GetPagesNeedingRasterization#5",
+   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "lines": 1180,
+   "domain": "Rendering",
+   "candidates": 17
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VSMPageTable",
+   "member": "GetClippedRangeUV",
+   "expr": "new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).GetClippedRangeUV(global::System.Numerics.Vector2.One, 1, 1)",
+   "ret": "Vector2",
+   "name": "YamaEngine.Rendering.VSMPageTable.GetClippedRangeUV#6",
+   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "lines": 1180,
+   "domain": "Rendering",
+   "candidates": 17
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VisibilityCache",
+   "member": "BeginFrame",
+   "expr": "new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).BeginFrame()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.VisibilityCache.BeginFrame#7",
+   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "lines": 1180,
+   "domain": "Rendering",
+   "candidates": 17
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VisibilityCache",
+   "member": "IsPageCached",
+   "expr": "new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).IsPageCached(1L)",
+   "ret": "bool",
+   "name": "YamaEngine.Rendering.VisibilityCache.IsPageCached#8",
+   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "lines": 1180,
+   "domain": "Rendering",
+   "candidates": 17
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VisibilityCache",
+   "member": "EndFrame",
+   "expr": "new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).EndFrame()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.VisibilityCache.EndFrame#9",
+   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "lines": 1180,
+   "domain": "Rendering",
+   "candidates": 17
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.VisibilityCache",
+   "member": "GetHitRate",
+   "expr": "new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).GetHitRate()",
+   "ret": "float",
+   "name": "YamaEngine.Rendering.VisibilityCache.GetHitRate#10",
+   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "lines": 1180,
+   "domain": "Rendering",
+   "candidates": 17
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.PageStreaming",
+   "member": "EnqueueRequest",
+   "expr": "new global::YamaEngine.Rendering.PageStreaming(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).EnqueueRequest(1L, 1f, 1)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.PageStreaming.EnqueueRequest#11",
+   "file": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "lines": 1180,
+   "domain": "Rendering",
+   "candidates": 17
   },
   {
    "kind": "sm",
@@ -3708,7 +4692,7 @@
    "file": "YamaEngine/Rendering/ToneMappingStack.cs",
    "lines": 255,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 13
   },
   {
    "kind": "sm",
@@ -3720,7 +4704,7 @@
    "file": "YamaEngine/Rendering/ToneMappingStack.cs",
    "lines": 255,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 13
   },
   {
    "kind": "sm",
@@ -3732,7 +4716,7 @@
    "file": "YamaEngine/Rendering/ToneMappingStack.cs",
    "lines": 255,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 13
   },
   {
    "kind": "sm",
@@ -3744,7 +4728,7 @@
    "file": "YamaEngine/Rendering/ToneMappingStack.cs",
    "lines": 255,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 13
   },
   {
    "kind": "sm",
@@ -3756,7 +4740,7 @@
    "file": "YamaEngine/Rendering/ToneMappingStack.cs",
    "lines": 255,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 13
   },
   {
    "kind": "sm",
@@ -3768,7 +4752,7 @@
    "file": "YamaEngine/Rendering/ToneMappingStack.cs",
    "lines": 255,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 13
   },
   {
    "kind": "sm",
@@ -3780,31 +4764,79 @@
    "file": "YamaEngine/Rendering/ToneMappingStack.cs",
    "lines": 255,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 13
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.ToneMappingStack",
+   "member": "Execute",
+   "expr": "new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHITexture())",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.ToneMappingStack.Execute#7",
+   "file": "YamaEngine/Rendering/ToneMappingStack.cs",
+   "lines": 255,
+   "domain": "Rendering",
+   "candidates": 13
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.ToneMappingStack",
+   "member": "ApplyToneMappingCPU",
+   "expr": "new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).ApplyToneMappingCPU(global::System.Numerics.Vector3.One)",
+   "ret": "Vector3",
+   "name": "YamaEngine.Rendering.ToneMappingStack.ApplyToneMappingCPU#8",
+   "file": "YamaEngine/Rendering/ToneMappingStack.cs",
+   "lines": 255,
+   "domain": "Rendering",
+   "candidates": 13
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.ToneMappingStack",
+   "member": "Resize",
+   "expr": "new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.ToneMappingStack.Resize#9",
+   "file": "YamaEngine/Rendering/ToneMappingStack.cs",
+   "lines": 255,
+   "domain": "Rendering",
+   "candidates": 13
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Rendering.ToneMappingStack",
    "member": "Config",
-   "expr": "new global::YamaEngine.Rendering.ToneMappingStack().Config",
+   "expr": "new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Config",
    "ret": "ToneMappingConfig",
-   "name": "YamaEngine.Rendering.ToneMappingStack.Config#7",
+   "name": "YamaEngine.Rendering.ToneMappingStack.Config#10",
    "file": "YamaEngine/Rendering/ToneMappingStack.cs",
    "lines": 255,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 13
   },
   {
    "kind": "ip",
    "type": "YamaEngine.Rendering.ToneMappingStack",
    "member": "AverageLuminance",
-   "expr": "new global::YamaEngine.Rendering.ToneMappingStack().AverageLuminance",
+   "expr": "new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).AverageLuminance",
    "ret": "float",
-   "name": "YamaEngine.Rendering.ToneMappingStack.AverageLuminance#8",
+   "name": "YamaEngine.Rendering.ToneMappingStack.AverageLuminance#11",
    "file": "YamaEngine/Rendering/ToneMappingStack.cs",
    "lines": 255,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 13
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.Rendering.CloudDensitySampler",
+   "member": "FBM",
+   "expr": "global::YamaEngine.Rendering.CloudDensitySampler.FBM(global::System.Numerics.Vector3.One, 1)",
+   "ret": "float",
+   "name": "YamaEngine.Rendering.CloudDensitySampler.FBM#0",
+   "file": "YamaEngine/Rendering/VolumetricCloudRenderer.cs",
+   "lines": 319,
+   "domain": "Rendering",
+   "candidates": 2
   },
   {
    "kind": "im",
@@ -3812,11 +4844,11 @@
    "member": "ApplyPreset",
    "expr": "new global::YamaEngine.Rendering.VolumetricCloudConfig().ApplyPreset(default(global::YamaEngine.Rendering.CloudPreset))",
    "ret": "void",
-   "name": "YamaEngine.Rendering.VolumetricCloudConfig.ApplyPreset#0",
+   "name": "YamaEngine.Rendering.VolumetricCloudConfig.ApplyPreset#1",
    "file": "YamaEngine/Rendering/VolumetricCloudRenderer.cs",
    "lines": 319,
    "domain": "Rendering",
-   "candidates": 1
+   "candidates": 2
   },
   {
    "kind": "im",
@@ -3846,85 +4878,97 @@
    "kind": "im",
    "type": "YamaEngine.Rendering.RippleSimulation",
    "member": "AddImpulse",
-   "expr": "new global::YamaEngine.Rendering.RippleSimulation().AddImpulse(global::System.Numerics.Vector2.One, 1f, 1f)",
+   "expr": "new global::YamaEngine.Rendering.RippleSimulation(new global::YamaEngine.RHI.RHIDevice()).AddImpulse(global::System.Numerics.Vector2.One, 1f, 1f)",
    "ret": "void",
    "name": "YamaEngine.Rendering.RippleSimulation.AddImpulse#0",
    "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
    "lines": 1059,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 15
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.RippleSimulation",
+   "member": "Update",
+   "expr": "new global::YamaEngine.Rendering.RippleSimulation(new global::YamaEngine.RHI.RHIDevice()).Update(new global::YamaEngine.RHI.RHICommandList(), 1f, 1f, global::System.Numerics.Vector2.One)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.RippleSimulation.Update#1",
+   "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
+   "lines": 1059,
+   "domain": "Rendering",
+   "candidates": 15
   },
   {
    "kind": "im",
    "type": "YamaEngine.Rendering.RippleSimulation",
    "member": "Dispose",
-   "expr": "new global::YamaEngine.Rendering.RippleSimulation().Dispose()",
+   "expr": "new global::YamaEngine.Rendering.RippleSimulation(new global::YamaEngine.RHI.RHIDevice()).Dispose()",
    "ret": "void",
-   "name": "YamaEngine.Rendering.RippleSimulation.Dispose#1",
+   "name": "YamaEngine.Rendering.RippleSimulation.Dispose#2",
    "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
    "lines": 1059,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 15
   },
   {
    "kind": "im",
-   "type": "YamaEngine.Rendering.SplashParticleGenerator",
-   "member": "DetectAndEmit",
-   "expr": "new global::YamaEngine.Rendering.SplashParticleGenerator().DetectAndEmit(default(global::YamaEngine.Rendering.WaterInteractionComponent), 1f, 1f, 1f)",
-   "ret": "bool",
-   "name": "YamaEngine.Rendering.SplashParticleGenerator.DetectAndEmit#2",
-   "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
-   "lines": 1059,
-   "domain": "Rendering",
-   "candidates": 10
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Rendering.SplashParticleGenerator",
+   "type": "YamaEngine.Rendering.FoamSimulation",
    "member": "Update",
-   "expr": "new global::YamaEngine.Rendering.SplashParticleGenerator().Update(1f, global::System.Numerics.Vector3.One, global::System.Numerics.Matrix4x4.Identity, global::System.Numerics.Matrix4x4.Identity)",
+   "expr": "new global::YamaEngine.Rendering.FoamSimulation(new global::YamaEngine.RHI.RHIDevice()).Update(new global::YamaEngine.RHI.RHICommandList(), default(global::YamaEngine.RHI.RHIDescriptorHandle), 1f, 1f, global::System.Numerics.Vector2.One)",
    "ret": "void",
-   "name": "YamaEngine.Rendering.SplashParticleGenerator.Update#3",
+   "name": "YamaEngine.Rendering.FoamSimulation.Update#3",
    "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
    "lines": 1059,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 15
   },
   {
    "kind": "im",
    "type": "YamaEngine.Rendering.FoamSimulation",
    "member": "Dispose",
-   "expr": "new global::YamaEngine.Rendering.FoamSimulation().Dispose()",
+   "expr": "new global::YamaEngine.Rendering.FoamSimulation(new global::YamaEngine.RHI.RHIDevice()).Dispose()",
    "ret": "void",
    "name": "YamaEngine.Rendering.FoamSimulation.Dispose#4",
    "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
    "lines": 1059,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 15
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.WetnessMap",
+   "member": "Update",
+   "expr": "new global::YamaEngine.Rendering.WetnessMap(new global::YamaEngine.RHI.RHIDevice()).Update(new global::YamaEngine.RHI.RHICommandList(), 1f)",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.WetnessMap.Update#5",
+   "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
+   "lines": 1059,
+   "domain": "Rendering",
+   "candidates": 15
   },
   {
    "kind": "im",
    "type": "YamaEngine.Rendering.WetnessMap",
    "member": "AddWetSpot",
-   "expr": "new global::YamaEngine.Rendering.WetnessMap().AddWetSpot(global::System.Numerics.Vector2.One, 1f)",
+   "expr": "new global::YamaEngine.Rendering.WetnessMap(new global::YamaEngine.RHI.RHIDevice()).AddWetSpot(global::System.Numerics.Vector2.One, 1f)",
    "ret": "void",
-   "name": "YamaEngine.Rendering.WetnessMap.AddWetSpot#5",
+   "name": "YamaEngine.Rendering.WetnessMap.AddWetSpot#6",
    "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
    "lines": 1059,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 15
   },
   {
    "kind": "im",
    "type": "YamaEngine.Rendering.WetnessMap",
    "member": "Dispose",
-   "expr": "new global::YamaEngine.Rendering.WetnessMap().Dispose()",
+   "expr": "new global::YamaEngine.Rendering.WetnessMap(new global::YamaEngine.RHI.RHIDevice()).Dispose()",
    "ret": "void",
-   "name": "YamaEngine.Rendering.WetnessMap.Dispose#6",
+   "name": "YamaEngine.Rendering.WetnessMap.Dispose#7",
    "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
    "lines": 1059,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 15
   },
   {
    "kind": "im",
@@ -3932,35 +4976,47 @@
    "member": "ApplyDefaults",
    "expr": "new global::YamaEngine.Rendering.WaterBodyInteraction(default(global::YamaEngine.Rendering.WaterBodyType)).ApplyDefaults()",
    "ret": "void",
-   "name": "YamaEngine.Rendering.WaterBodyInteraction.ApplyDefaults#7",
+   "name": "YamaEngine.Rendering.WaterBodyInteraction.ApplyDefaults#8",
    "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
    "lines": 1059,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 15
   },
   {
-   "kind": "ip",
-   "type": "YamaEngine.Rendering.WaterBodyInteraction",
-   "member": "FlowVector",
-   "expr": "new global::YamaEngine.Rendering.WaterBodyInteraction(default(global::YamaEngine.Rendering.WaterBodyType)).FlowVector",
-   "ret": "Vector2",
-   "name": "YamaEngine.Rendering.WaterBodyInteraction.FlowVector#8",
-   "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
-   "lines": 1059,
-   "domain": "Rendering",
-   "candidates": 10
-  },
-  {
-   "kind": "ip",
+   "kind": "im",
    "type": "YamaEngine.Rendering.WaterInteractionSystem",
-   "member": "Name",
-   "expr": "new global::YamaEngine.Rendering.WaterInteractionSystem().Name",
-   "ret": "string",
-   "name": "YamaEngine.Rendering.WaterInteractionSystem.Name#9",
+   "member": "Initialize",
+   "expr": "new global::YamaEngine.Rendering.WaterInteractionSystem(new global::YamaEngine.RHI.RHIDevice(), default(global::YamaEngine.Rendering.WaterBodyType)).Initialize()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.WaterInteractionSystem.Initialize#9",
    "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
    "lines": 1059,
    "domain": "Rendering",
-   "candidates": 10
+   "candidates": 15
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.WaterInteractionSystem",
+   "member": "ApplyBodyToSubsystems",
+   "expr": "new global::YamaEngine.Rendering.WaterInteractionSystem(new global::YamaEngine.RHI.RHIDevice(), default(global::YamaEngine.Rendering.WaterBodyType)).ApplyBodyToSubsystems()",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.WaterInteractionSystem.ApplyBodyToSubsystems#10",
+   "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
+   "lines": 1059,
+   "domain": "Rendering",
+   "candidates": 15
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Rendering.WaterInteractionSystem",
+   "member": "Update",
+   "expr": "new global::YamaEngine.Rendering.WaterInteractionSystem(new global::YamaEngine.RHI.RHIDevice(), default(global::YamaEngine.Rendering.WaterBodyType)).Update(1f, new global::YamaEngine.ECS.EntityComponentSystem())",
+   "ret": "void",
+   "name": "YamaEngine.Rendering.WaterInteractionSystem.Update#11",
+   "file": "YamaEngine/Rendering/WaterInteractionSystem.cs",
+   "lines": 1059,
+   "domain": "Rendering",
+   "candidates": 15
   },
   {
    "kind": "im",
@@ -3972,7 +5028,7 @@
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 23
+   "candidates": 16
   },
   {
    "kind": "im",
@@ -3984,7 +5040,7 @@
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 23
+   "candidates": 16
   },
   {
    "kind": "im",
@@ -3996,7 +5052,7 @@
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 23
+   "candidates": 16
   },
   {
    "kind": "im",
@@ -4008,7 +5064,7 @@
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 23
+   "candidates": 16
   },
   {
    "kind": "ip",
@@ -4020,7 +5076,7 @@
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 23
+   "candidates": 16
   },
   {
    "kind": "ip",
@@ -4032,7 +5088,19 @@
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 23
+   "candidates": 16
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.Testing.AdvancedAutomationRunner",
+   "member": "Run",
+   "expr": "new global::YamaEngine.Testing.AdvancedAutomationRunner().Run(new global::YamaEngine.Testing.AutomationRunFilter())",
+   "ret": "AutomationRunReport",
+   "name": "YamaEngine.Testing.AdvancedAutomationRunner.Run#0",
+   "file": "YamaEngine/Testing/AdvancedAutomationAndBenchmarking.cs",
+   "lines": 123,
+   "domain": "Testing",
+   "candidates": 1
   },
   {
    "kind": "im",
@@ -4044,7 +5112,7 @@
    "file": "YamaEngine/UI/CPUParticles2D.cs",
    "lines": 272,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 10
   },
   {
    "kind": "im",
@@ -4056,31 +5124,43 @@
    "file": "YamaEngine/UI/CPUParticles2D.cs",
    "lines": 272,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 10
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.CPUParticles2D",
+   "member": "GetParticles",
+   "expr": "new global::YamaEngine.UI.CPUParticles2D(\"{}\").GetParticles()",
+   "ret": "IReadOnlyList<Particle2D>",
+   "name": "YamaEngine.UI.CPUParticles2D.GetParticles#2",
+   "file": "YamaEngine/UI/CPUParticles2D.cs",
+   "lines": 272,
+   "domain": "UI",
+   "candidates": 10
   },
   {
    "kind": "im",
    "type": "YamaEngine.UI.CPUParticles2D",
    "member": "Update",
-   "expr": "new global::YamaEngine.UI.CPUParticles2D().Update(1f)",
+   "expr": "new global::YamaEngine.UI.CPUParticles2D(\"{}\").Update(1f)",
    "ret": "void",
-   "name": "YamaEngine.UI.CPUParticles2D.Update#2",
+   "name": "YamaEngine.UI.CPUParticles2D.Update#3",
    "file": "YamaEngine/UI/CPUParticles2D.cs",
    "lines": 272,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 10
   },
   {
    "kind": "im",
    "type": "YamaEngine.UI.CPUParticles2D",
    "member": "Restart",
-   "expr": "new global::YamaEngine.UI.CPUParticles2D().Restart()",
+   "expr": "new global::YamaEngine.UI.CPUParticles2D(\"{}\").Restart()",
    "ret": "void",
-   "name": "YamaEngine.UI.CPUParticles2D.Restart#3",
+   "name": "YamaEngine.UI.CPUParticles2D.Restart#4",
    "file": "YamaEngine/UI/CPUParticles2D.cs",
    "lines": 272,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 10
   },
   {
    "kind": "ip",
@@ -4088,179 +5168,155 @@
    "member": "StopCount",
    "expr": "new global::YamaEngine.UI.ColorRamp().StopCount",
    "ret": "int",
-   "name": "YamaEngine.UI.ColorRamp.StopCount#4",
+   "name": "YamaEngine.UI.ColorRamp.StopCount#5",
    "file": "YamaEngine/UI/CPUParticles2D.cs",
    "lines": 272,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 10
   },
   {
    "kind": "ip",
    "type": "YamaEngine.UI.CPUParticles2D",
    "member": "OneShot",
-   "expr": "new global::YamaEngine.UI.CPUParticles2D().OneShot",
+   "expr": "new global::YamaEngine.UI.CPUParticles2D(\"{}\").OneShot",
    "ret": "bool",
-   "name": "YamaEngine.UI.CPUParticles2D.OneShot#5",
+   "name": "YamaEngine.UI.CPUParticles2D.OneShot#6",
    "file": "YamaEngine/UI/CPUParticles2D.cs",
    "lines": 272,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 10
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.EcsUIBridge",
+   "member": "Dispose",
+   "expr": "new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Dispose()",
+   "ret": "void",
+   "name": "YamaEngine.UI.EcsUIBridge.Dispose#0",
+   "file": "YamaEngine/UI/EcsUIBridge.cs",
+   "lines": 287,
+   "domain": "UI",
+   "candidates": 5
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.EcsUIBridge",
+   "member": "Update",
+   "expr": "new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Update(1f, global::System.Numerics.Vector2.One)",
+   "ret": "void",
+   "name": "YamaEngine.UI.EcsUIBridge.Update#1",
+   "file": "YamaEngine/UI/EcsUIBridge.cs",
+   "lines": 287,
+   "domain": "UI",
+   "candidates": 5
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.EcsUIBridge",
+   "member": "Tick",
+   "expr": "new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Tick(1f)",
+   "ret": "void",
+   "name": "YamaEngine.UI.EcsUIBridge.Tick#2",
+   "file": "YamaEngine/UI/EcsUIBridge.cs",
+   "lines": 287,
+   "domain": "UI",
+   "candidates": 5
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.EcsUIBridge",
+   "member": "GetCanvas",
+   "expr": "new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).GetCanvas(1)",
+   "ret": "CanvasPanelWidget?",
+   "name": "YamaEngine.UI.EcsUIBridge.GetCanvas#3",
+   "file": "YamaEngine/UI/EcsUIBridge.cs",
+   "lines": 287,
+   "domain": "UI",
+   "candidates": 5
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.EcsUIBridge",
+   "member": "Cleanup",
+   "expr": "new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Cleanup()",
+   "ret": "void",
+   "name": "YamaEngine.UI.EcsUIBridge.Cleanup#4",
+   "file": "YamaEngine/UI/EcsUIBridge.cs",
+   "lines": 287,
+   "domain": "UI",
+   "candidates": 5
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.UI.ParallaxBackground",
+   "member": "PredictScreenOffset",
+   "expr": "global::YamaEngine.UI.ParallaxBackground.PredictScreenOffset(global::System.Numerics.Vector2.One, global::System.Numerics.Vector2.One, global::System.Numerics.Vector2.One)",
+   "ret": "Vector2",
+   "name": "YamaEngine.UI.ParallaxBackground.PredictScreenOffset#0",
+   "file": "YamaEngine/UI/Parallax2D.cs",
+   "lines": 137,
+   "domain": "UI",
+   "candidates": 7
   },
   {
    "kind": "im",
    "type": "YamaEngine.UI.ParallaxBackground",
    "member": "UpdateScroll",
-   "expr": "new global::YamaEngine.UI.ParallaxBackground().UpdateScroll()",
+   "expr": "new global::YamaEngine.UI.ParallaxBackground(\"{}\").UpdateScroll()",
    "ret": "void",
-   "name": "YamaEngine.UI.ParallaxBackground.UpdateScroll#0",
+   "name": "YamaEngine.UI.ParallaxBackground.UpdateScroll#1",
    "file": "YamaEngine/UI/Parallax2D.cs",
    "lines": 137,
    "domain": "UI",
-   "candidates": 6
+   "candidates": 7
   },
   {
    "kind": "ip",
    "type": "YamaEngine.UI.ParallaxBackground",
    "member": "Layer",
-   "expr": "new global::YamaEngine.UI.ParallaxBackground().Layer",
+   "expr": "new global::YamaEngine.UI.ParallaxBackground(\"{}\").Layer",
    "ret": "int",
-   "name": "YamaEngine.UI.ParallaxBackground.Layer#1",
+   "name": "YamaEngine.UI.ParallaxBackground.Layer#2",
    "file": "YamaEngine/UI/Parallax2D.cs",
    "lines": 137,
    "domain": "UI",
-   "candidates": 6
+   "candidates": 7
   },
   {
    "kind": "ip",
    "type": "YamaEngine.UI.ParallaxBackground",
    "member": "Camera",
-   "expr": "new global::YamaEngine.UI.ParallaxBackground().Camera",
+   "expr": "new global::YamaEngine.UI.ParallaxBackground(\"{}\").Camera",
    "ret": "Camera2D?",
-   "name": "YamaEngine.UI.ParallaxBackground.Camera#2",
+   "name": "YamaEngine.UI.ParallaxBackground.Camera#3",
    "file": "YamaEngine/UI/Parallax2D.cs",
    "lines": 137,
    "domain": "UI",
-   "candidates": 6
+   "candidates": 7
   },
   {
    "kind": "im",
-   "type": "YamaEngine.UI.RigidBody2D",
-   "member": "ApplyImpulse",
-   "expr": "new global::YamaEngine.UI.RigidBody2D().ApplyImpulse(global::System.Numerics.Vector2.One)",
+   "type": "YamaEngine.UI.RigidBodyWorld",
+   "member": "AddBody",
+   "expr": "new global::YamaEngine.UI.RigidBodyWorld().AddBody(new global::YamaEngine.UI.RigidBody2D())",
    "ret": "void",
-   "name": "YamaEngine.UI.RigidBody2D.ApplyImpulse#0",
+   "name": "YamaEngine.UI.RigidBodyWorld.AddBody#0",
    "file": "YamaEngine/UI/RigidBody2D.cs",
    "lines": 393,
    "domain": "UI",
-   "candidates": 18
+   "candidates": 5
   },
   {
    "kind": "im",
-   "type": "YamaEngine.UI.RigidBody2D",
-   "member": "ApplyImpulseAtOffset",
-   "expr": "new global::YamaEngine.UI.RigidBody2D().ApplyImpulseAtOffset(global::System.Numerics.Vector2.One, global::System.Numerics.Vector2.One)",
+   "type": "YamaEngine.UI.RigidBodyWorld",
+   "member": "AddStatic",
+   "expr": "new global::YamaEngine.UI.RigidBodyWorld().AddStatic(new global::YamaEngine.UI.PhysicsBody2D())",
    "ret": "void",
-   "name": "YamaEngine.UI.RigidBody2D.ApplyImpulseAtOffset#1",
+   "name": "YamaEngine.UI.RigidBodyWorld.AddStatic#1",
    "file": "YamaEngine/UI/RigidBody2D.cs",
    "lines": 393,
    "domain": "UI",
-   "candidates": 18
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.UI.RigidBody2D",
-   "member": "ApplyTorque",
-   "expr": "new global::YamaEngine.UI.RigidBody2D().ApplyTorque(1f, 1f)",
-   "ret": "void",
-   "name": "YamaEngine.UI.RigidBody2D.ApplyTorque#2",
-   "file": "YamaEngine/UI/RigidBody2D.cs",
-   "lines": 393,
-   "domain": "UI",
-   "candidates": 18
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.UI.RigidBody2D",
-   "member": "ApplyAngularImpulse",
-   "expr": "new global::YamaEngine.UI.RigidBody2D().ApplyAngularImpulse(1f)",
-   "ret": "void",
-   "name": "YamaEngine.UI.RigidBody2D.ApplyAngularImpulse#3",
-   "file": "YamaEngine/UI/RigidBody2D.cs",
-   "lines": 393,
-   "domain": "UI",
-   "candidates": 18
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.UI.RigidBody2D",
-   "member": "IntegrateRotation",
-   "expr": "new global::YamaEngine.UI.RigidBody2D().IntegrateRotation(1f)",
-   "ret": "void",
-   "name": "YamaEngine.UI.RigidBody2D.IntegrateRotation#4",
-   "file": "YamaEngine/UI/RigidBody2D.cs",
-   "lines": 393,
-   "domain": "UI",
-   "candidates": 18
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.UI.RigidBody2D",
-   "member": "ApplyForce",
-   "expr": "new global::YamaEngine.UI.RigidBody2D().ApplyForce(global::System.Numerics.Vector2.One, 1f)",
-   "ret": "void",
-   "name": "YamaEngine.UI.RigidBody2D.ApplyForce#5",
-   "file": "YamaEngine/UI/RigidBody2D.cs",
-   "lines": 393,
-   "domain": "UI",
-   "candidates": 18
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.UI.RigidBody2D",
-   "member": "IntegrateGravity",
-   "expr": "new global::YamaEngine.UI.RigidBody2D().IntegrateGravity(global::System.Numerics.Vector2.One, 1f)",
-   "ret": "void",
-   "name": "YamaEngine.UI.RigidBody2D.IntegrateGravity#6",
-   "file": "YamaEngine/UI/RigidBody2D.cs",
-   "lines": 393,
-   "domain": "UI",
-   "candidates": 18
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.UI.RigidBody2D",
-   "member": "IntegratePosition",
-   "expr": "new global::YamaEngine.UI.RigidBody2D().IntegratePosition(1f)",
-   "ret": "void",
-   "name": "YamaEngine.UI.RigidBody2D.IntegratePosition#7",
-   "file": "YamaEngine/UI/RigidBody2D.cs",
-   "lines": 393,
-   "domain": "UI",
-   "candidates": 18
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.UI.RigidBody2D",
-   "member": "ResolveBounce",
-   "expr": "new global::YamaEngine.UI.RigidBody2D().ResolveBounce(global::System.Numerics.Vector2.One)",
-   "ret": "void",
-   "name": "YamaEngine.UI.RigidBody2D.ResolveBounce#8",
-   "file": "YamaEngine/UI/RigidBody2D.cs",
-   "lines": 393,
-   "domain": "UI",
-   "candidates": 18
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.UI.RigidBody2D",
-   "member": "UpdateSleep",
-   "expr": "new global::YamaEngine.UI.RigidBody2D().UpdateSleep()",
-   "ret": "bool",
-   "name": "YamaEngine.UI.RigidBody2D.UpdateSleep#9",
-   "file": "YamaEngine/UI/RigidBody2D.cs",
-   "lines": 393,
-   "domain": "UI",
-   "candidates": 18
+   "candidates": 5
   },
   {
    "kind": "im",
@@ -4268,23 +5324,35 @@
    "member": "Step",
    "expr": "new global::YamaEngine.UI.RigidBodyWorld().Step(1f)",
    "ret": "void",
-   "name": "YamaEngine.UI.RigidBodyWorld.Step#10",
+   "name": "YamaEngine.UI.RigidBodyWorld.Step#2",
    "file": "YamaEngine/UI/RigidBody2D.cs",
    "lines": 393,
    "domain": "UI",
-   "candidates": 18
+   "candidates": 5
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.UI.RigidBody2D",
-   "member": "LinearVelocity",
-   "expr": "new global::YamaEngine.UI.RigidBody2D().LinearVelocity",
-   "ret": "Vector2",
-   "name": "YamaEngine.UI.RigidBody2D.LinearVelocity#11",
+   "type": "YamaEngine.UI.RigidBodyWorld",
+   "member": "BodyCount",
+   "expr": "new global::YamaEngine.UI.RigidBodyWorld().BodyCount",
+   "ret": "int",
+   "name": "YamaEngine.UI.RigidBodyWorld.BodyCount#3",
    "file": "YamaEngine/UI/RigidBody2D.cs",
    "lines": 393,
    "domain": "UI",
-   "candidates": 18
+   "candidates": 5
+  },
+  {
+   "kind": "ip",
+   "type": "YamaEngine.UI.RigidBodyWorld",
+   "member": "StaticCount",
+   "expr": "new global::YamaEngine.UI.RigidBodyWorld().StaticCount",
+   "ret": "int",
+   "name": "YamaEngine.UI.RigidBodyWorld.StaticCount#4",
+   "file": "YamaEngine/UI/RigidBody2D.cs",
+   "lines": 393,
+   "domain": "UI",
+   "candidates": 5
   },
   {
    "kind": "ip",
@@ -4299,40 +5367,100 @@
    "candidates": 1
   },
   {
+   "kind": "sm",
+   "type": "YamaEngine.UI.TileMapAutotileExtensions",
+   "member": "SetAutoTileRules",
+   "expr": "global::YamaEngine.UI.TileMapAutotileExtensions.SetAutoTileRules(new global::YamaEngine.UI.TileMap(), new global::YamaEngine.UI.AutoTileRules())",
+   "ret": "void",
+   "name": "YamaEngine.UI.TileMapAutotileExtensions.SetAutoTileRules#0",
+   "file": "YamaEngine/UI/TileMapAutotile.cs",
+   "lines": 220,
+   "domain": "UI",
+   "candidates": 9
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.UI.TileMapAutotileExtensions",
+   "member": "GetAutoTileRules",
+   "expr": "global::YamaEngine.UI.TileMapAutotileExtensions.GetAutoTileRules(new global::YamaEngine.UI.TileMap())",
+   "ret": "AutoTileRules?",
+   "name": "YamaEngine.UI.TileMapAutotileExtensions.GetAutoTileRules#1",
+   "file": "YamaEngine/UI/TileMapAutotile.cs",
+   "lines": 220,
+   "domain": "UI",
+   "candidates": 9
+  },
+  {
+   "kind": "sm",
+   "type": "YamaEngine.UI.TileMapAutotileExtensions",
+   "member": "ClearAutoTileRules",
+   "expr": "global::YamaEngine.UI.TileMapAutotileExtensions.ClearAutoTileRules(new global::YamaEngine.UI.TileMap())",
+   "ret": "void",
+   "name": "YamaEngine.UI.TileMapAutotileExtensions.ClearAutoTileRules#2",
+   "file": "YamaEngine/UI/TileMapAutotile.cs",
+   "lines": 220,
+   "domain": "UI",
+   "candidates": 9
+  },
+  {
    "kind": "im",
    "type": "YamaEngine.UI.AutoTileRules",
    "member": "AddCandidate",
    "expr": "new global::YamaEngine.UI.AutoTileRules().AddCandidate(1, default(global::YamaEngine.UI.TileNeighbor))",
    "ret": "void",
-   "name": "YamaEngine.UI.AutoTileRules.AddCandidate#0",
+   "name": "YamaEngine.UI.AutoTileRules.AddCandidate#3",
    "file": "YamaEngine/UI/TileMapAutotile.cs",
    "lines": 220,
    "domain": "UI",
-   "candidates": 5
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.AutoTileRules",
+   "member": "PickTileForMask",
+   "expr": "new global::YamaEngine.UI.AutoTileRules().PickTileForMask(default(global::YamaEngine.UI.TileNeighbor))",
+   "ret": "int",
+   "name": "YamaEngine.UI.AutoTileRules.PickTileForMask#4",
+   "file": "YamaEngine/UI/TileMapAutotile.cs",
+   "lines": 220,
+   "domain": "UI",
+   "candidates": 9
   },
   {
    "kind": "ip",
    "type": "YamaEngine.UI.AutoTileCandidate",
    "member": "TileId",
-   "expr": "new global::YamaEngine.UI.AutoTileCandidate().TileId",
+   "expr": "new global::YamaEngine.UI.AutoTileCandidate(1, default(global::YamaEngine.UI.TileNeighbor)).TileId",
    "ret": "int",
-   "name": "YamaEngine.UI.AutoTileCandidate.TileId#1",
+   "name": "YamaEngine.UI.AutoTileCandidate.TileId#5",
    "file": "YamaEngine/UI/TileMapAutotile.cs",
    "lines": 220,
    "domain": "UI",
-   "candidates": 5
+   "candidates": 9
   },
   {
    "kind": "ip",
    "type": "YamaEngine.UI.AutoTileCandidate",
    "member": "TemplateMask",
-   "expr": "new global::YamaEngine.UI.AutoTileCandidate().TemplateMask",
+   "expr": "new global::YamaEngine.UI.AutoTileCandidate(1, default(global::YamaEngine.UI.TileNeighbor)).TemplateMask",
    "ret": "TileNeighbor",
-   "name": "YamaEngine.UI.AutoTileCandidate.TemplateMask#2",
+   "name": "YamaEngine.UI.AutoTileCandidate.TemplateMask#6",
    "file": "YamaEngine/UI/TileMapAutotile.cs",
    "lines": 220,
    "domain": "UI",
-   "candidates": 5
+   "candidates": 9
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.WidgetTree",
+   "member": "RemoveRoot",
+   "expr": "new global::YamaEngine.UI.WidgetTree().RemoveRoot(new global::YamaEngine.UI.WidgetBase())",
+   "ret": "bool",
+   "name": "YamaEngine.UI.WidgetTree.RemoveRoot#0",
+   "file": "YamaEngine/UI/WidgetSystem.cs",
+   "lines": 682,
+   "domain": "UI",
+   "candidates": 35
   },
   {
    "kind": "im",
@@ -4340,11 +5468,11 @@
    "member": "Clear",
    "expr": "new global::YamaEngine.UI.WidgetTree().Clear()",
    "ret": "void",
-   "name": "YamaEngine.UI.WidgetTree.Clear#0",
+   "name": "YamaEngine.UI.WidgetTree.Clear#1",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 35
   },
   {
    "kind": "im",
@@ -4352,11 +5480,11 @@
    "member": "MarkLayoutDirty",
    "expr": "new global::YamaEngine.UI.WidgetTree().MarkLayoutDirty()",
    "ret": "void",
-   "name": "YamaEngine.UI.WidgetTree.MarkLayoutDirty#1",
+   "name": "YamaEngine.UI.WidgetTree.MarkLayoutDirty#2",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 35
   },
   {
    "kind": "im",
@@ -4364,11 +5492,11 @@
    "member": "GetSortedRoots",
    "expr": "new global::YamaEngine.UI.WidgetTree().GetSortedRoots()",
    "ret": "List<WidgetBase>",
-   "name": "YamaEngine.UI.WidgetTree.GetSortedRoots#2",
+   "name": "YamaEngine.UI.WidgetTree.GetSortedRoots#3",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 35
   },
   {
    "kind": "im",
@@ -4376,11 +5504,11 @@
    "member": "GetTotalWidgetCount",
    "expr": "new global::YamaEngine.UI.WidgetTree().GetTotalWidgetCount()",
    "ret": "int",
-   "name": "YamaEngine.UI.WidgetTree.GetTotalWidgetCount#3",
+   "name": "YamaEngine.UI.WidgetTree.GetTotalWidgetCount#4",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 35
   },
   {
    "kind": "im",
@@ -4388,11 +5516,11 @@
    "member": "FindWidgetByName",
    "expr": "new global::YamaEngine.UI.WidgetTree().FindWidgetByName(\"{}\")",
    "ret": "WidgetBase",
-   "name": "YamaEngine.UI.WidgetTree.FindWidgetByName#4",
+   "name": "YamaEngine.UI.WidgetTree.FindWidgetByName#5",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 35
   },
   {
    "kind": "im",
@@ -4400,39 +5528,75 @@
    "member": "UpdateLayout",
    "expr": "new global::YamaEngine.UI.WidgetTree().UpdateLayout()",
    "ret": "void",
-   "name": "YamaEngine.UI.WidgetTree.UpdateLayout#5",
+   "name": "YamaEngine.UI.WidgetTree.UpdateLayout#6",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 35
   },
   {
-   "kind": "ip",
-   "type": "YamaEngine.UI.HitTestResult",
-   "member": "IsValid",
-   "expr": "new global::YamaEngine.UI.HitTestResult().IsValid",
-   "ret": "bool",
-   "name": "YamaEngine.UI.HitTestResult.IsValid#6",
+   "kind": "im",
+   "type": "YamaEngine.UI.WidgetSystem",
+   "member": "Initialize",
+   "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).Initialize(1f, 1f)",
+   "ret": "void",
+   "name": "YamaEngine.UI.WidgetSystem.Initialize#7",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 35
   },
   {
-   "kind": "ip",
-   "type": "YamaEngine.UI.WidgetTree",
-   "member": "Roots",
-   "expr": "new global::YamaEngine.UI.WidgetTree().Roots",
-   "ret": "IReadOnlyList<WidgetBase>",
-   "name": "YamaEngine.UI.WidgetTree.Roots#7",
+   "kind": "im",
+   "type": "YamaEngine.UI.WidgetSystem",
+   "member": "CreateCanvas",
+   "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).CreateCanvas(\"{}\")",
+   "ret": "CanvasPanel",
+   "name": "YamaEngine.UI.WidgetSystem.CreateCanvas#8",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 9
+   "candidates": 35
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.WidgetSystem",
+   "member": "RemoveCanvas",
+   "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).RemoveCanvas(new global::YamaEngine.UI.CanvasPanel())",
+   "ret": "void",
+   "name": "YamaEngine.UI.WidgetSystem.RemoveCanvas#9",
+   "file": "YamaEngine/UI/WidgetSystem.cs",
+   "lines": 682,
+   "domain": "UI",
+   "candidates": 35
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.WidgetSystem",
+   "member": "GetCanvases",
+   "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).GetCanvases()",
+   "ret": "List<CanvasPanel>",
+   "name": "YamaEngine.UI.WidgetSystem.GetCanvases#10",
+   "file": "YamaEngine/UI/WidgetSystem.cs",
+   "lines": 682,
+   "domain": "UI",
+   "candidates": 35
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.WidgetSystem",
+   "member": "AddToViewport",
+   "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).AddToViewport(new global::YamaEngine.UI.WidgetBase())",
+   "ret": "WidgetBase",
+   "name": "YamaEngine.UI.WidgetSystem.AddToViewport#11",
+   "file": "YamaEngine/UI/WidgetSystem.cs",
+   "lines": 682,
+   "domain": "UI",
+   "candidates": 35
   }
  ],
  "skipped": {
-  "无安全执行入口": 14
+  "无安全执行入口": 11
  },
  "rest": [
   "YamaEngine/AI/EnhancedPerceptionSystem.cs",

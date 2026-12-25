@@ -11,9 +11,9 @@
     "Core"
    ],
    "registry": 120,
-   "execution": 91,
-   "a1a": 54908,
-   "a1b": 233676,
+   "execution": 98,
+   "a1a": 55296,
+   "a1b": 234064,
    "a2": 115,
    "state": "executed"
   },
@@ -39,7 +39,7 @@
     "Projects"
    ],
    "registry": 25,
-   "execution": 22,
+   "execution": 23,
    "a1a": 10008,
    "a1b": 1879,
    "a2": 126,
@@ -52,10 +52,10 @@
     "UI"
    ],
    "registry": 46,
-   "execution": 42,
+   "execution": 51,
    "a1a": 15022,
-   "a1b": 3058,
-   "a2": 287,
+   "a1b": 3345,
+   "a2": 0,
    "state": "executed"
   },
   {
@@ -67,10 +67,10 @@
     "MicroCluster"
    ],
    "registry": 292,
-   "execution": 71,
+   "execution": 121,
    "a1a": 107501,
-   "a1b": 23805,
-   "a2": 1156,
+   "a1b": 22558,
+   "a2": 2403,
    "state": "executed"
   },
   {
@@ -81,10 +81,10 @@
     "Platform"
    ],
    "registry": 282,
-   "execution": 70,
+   "execution": 120,
    "a1a": 98047,
-   "a1b": 24092,
-   "a2": 1156,
+   "a1b": 22845,
+   "a2": 2403,
    "state": "executed"
   },
   {
@@ -94,10 +94,10 @@
     "Scripting"
    ],
    "registry": 217,
-   "execution": 65,
+   "execution": 115,
    "a1a": 84550,
-   "a1b": 18578,
-   "a2": 1156,
+   "a1b": 17331,
+   "a2": 2403,
    "state": "executed"
   },
   {
@@ -108,7 +108,7 @@
     "Character"
    ],
    "registry": 43,
-   "execution": 23,
+   "execution": 20,
    "a1a": 26970,
    "a1b": 4306,
    "a2": 43,
@@ -121,10 +121,10 @@
     "Reality"
    ],
    "registry": 100,
-   "execution": 69,
+   "execution": 85,
    "a1a": 63036,
-   "a1b": 10764,
-   "a2": 128,
+   "a1b": 10892,
+   "a2": 0,
    "state": "executed"
   },
   {
@@ -134,10 +134,10 @@
     "NPC"
    ],
    "registry": 96,
-   "execution": 44,
+   "execution": 43,
    "a1a": 40923,
-   "a1b": 5499,
-   "a2": 0,
+   "a1b": 4793,
+   "a2": 706,
    "state": "executed"
   },
   {
@@ -146,10 +146,10 @@
     "Audio"
    ],
    "registry": 83,
-   "execution": 24,
+   "execution": 32,
    "a1a": 27491,
-   "a1b": 4406,
-   "a2": 413,
+   "a1b": 4819,
+   "a2": 0,
    "state": "executed"
   },
   {
@@ -158,7 +158,7 @@
     "Localization"
    ],
    "registry": 19,
-   "execution": 16,
+   "execution": 14,
    "a1a": 4110,
    "a1b": 1858,
    "a2": 0,
@@ -171,10 +171,10 @@
     "Testing"
    ],
    "registry": 32,
-   "execution": 7,
+   "execution": 8,
    "a1a": 6769,
-   "a1b": 1451,
-   "a2": 3668,
+   "a1b": 1574,
+   "a2": 3545,
    "state": "executed"
   },
   {
@@ -183,7 +183,7 @@
     "Network"
    ],
    "registry": 13,
-   "execution": 13,
+   "execution": 18,
    "a1a": 24653,
    "a1b": 2216,
    "a2": 0,
@@ -197,7 +197,7 @@
     "Input"
    ],
    "registry": 45,
-   "execution": 21,
+   "execution": 22,
    "a1a": 41357,
    "a1b": 4938,
    "a2": 2637,
@@ -239,7 +239,7 @@
     "DataSystem"
    ],
    "registry": 94,
-   "execution": 29,
+   "execution": 33,
    "a1a": 50645,
    "a1b": 11313,
    "a2": 0,
@@ -289,41 +289,42 @@
   "Vulkan": 51
  },
  "execution_domains": {
-  "AI": 25,
-  "Animation": 20,
-  "Audio": 24,
+  "AI": 17,
+  "Animation": 14,
+  "Audio": 32,
   "Build": 14,
-  "Cel2D": 7,
-  "Core": 6,
+  "Cel2D": 8,
+  "Core": 5,
   "DCC": 1,
   "DataSystem": 3,
   "Diagnostics": 7,
-  "ECS": 12,
-  "Editor": 18,
-  "GameFramework": 6,
-  "Gameplay": 72,
+  "ECS": 11,
+  "Editor": 19,
+  "GameFramework": 9,
+  "Gameplay": 77,
   "Input": 1,
-  "Localization": 16,
+  "Localization": 14,
   "Memory": 1,
   "MicroCluster": 1,
-  "Modeling": 3,
-  "NPC": 19,
+  "Modeling": 7,
+  "NPC": 26,
   "Particles": 15,
-  "Physics": 56,
+  "Physics": 70,
   "Platform": 2,
   "RHI": 2,
-  "Reality": 13,
-  "Rendering": 64,
+  "Reality": 15,
+  "Rendering": 114,
   "Runtime": 7,
   "Scripting": 1,
-  "UI": 35,
+  "UI": 43,
   "VisualScript": 1,
   "Vulkan": 4,
   "Assets": 8,
-  "Character": 3,
+  "Character": 6,
   "CodeEditing": 16,
-  "Root": 2,
-  "Network": 13,
-  "PluginSystem": 21
+  "Root": 4,
+  "Network": 18,
+  "PluginSystem": 22,
+  "Testing": 1
  }
 }

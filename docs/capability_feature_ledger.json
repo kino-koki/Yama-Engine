@@ -10,7 +10,7 @@
     "GameFramework"
    ],
    "registry": 90,
-   "execution": 78,
+   "execution": 86,
    "sample": "YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle; YamaEngine.GameFramework.DeferredCallQueue.PendingCount",
    "state": "executed"
   },
@@ -22,7 +22,7 @@
     "Runtime"
    ],
    "registry": 96,
-   "execution": 79,
+   "execution": 84,
    "sample": "YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle; YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault",
    "state": "executed"
   },
@@ -34,7 +34,7 @@
     "GameFramework"
    ],
    "registry": 24,
-   "execution": 12,
+   "execution": 14,
    "sample": "YamaEngine.Core.CheatManager.Execute; YamaEngine.GameFramework.DeferredCallQueue.PendingCount",
    "state": "executed"
   },
@@ -46,7 +46,7 @@
     "Gameplay"
    ],
    "registry": 106,
-   "execution": 78,
+   "execution": 82,
    "sample": "YamaEngine.Core.CheatManager.Execute; YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle",
    "state": "executed"
   },
@@ -58,7 +58,7 @@
     "Editor"
    ],
    "registry": 29,
-   "execution": 19,
+   "execution": 20,
    "sample": "YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -70,7 +70,7 @@
     "Editor"
    ],
    "registry": 29,
-   "execution": 19,
+   "execution": 20,
    "sample": "YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -82,7 +82,7 @@
     "Runtime"
    ],
    "registry": 38,
-   "execution": 25,
+   "execution": 26,
    "sample": "YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault",
    "state": "executed"
   },
@@ -94,8 +94,8 @@
     "Network"
    ],
    "registry": 23,
-   "execution": 20,
-   "sample": "YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault; YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue",
+   "execution": 25,
+   "sample": "YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault; YamaEngine.Network.ObjectInterpolator.AddSample",
    "state": "executed"
   },
   {
@@ -106,7 +106,7 @@
     "UI"
    ],
    "registry": 54,
-   "execution": 53,
+   "execution": 62,
    "sample": "YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
    "state": "executed"
   },
@@ -129,7 +129,7 @@
     "Core"
    ],
    "registry": 21,
-   "execution": 7,
+   "execution": 6,
    "sample": "YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Core.CheatManager.Execute",
    "state": "executed"
   },
@@ -152,8 +152,8 @@
     "Editor"
    ],
    "registry": 32,
-   "execution": 34,
-   "sample": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.SaveCurrentDocument; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "execution": 35,
+   "sample": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.NewDocument; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
   {
@@ -164,7 +164,7 @@
     "DCC"
    ],
    "registry": 23,
-   "execution": 22,
+   "execution": 23,
    "sample": "YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.DCC.DccConnectorCatalog.CreateDefault",
    "state": "executed"
   },
@@ -175,7 +175,7 @@
     "PluginSystem"
    ],
    "registry": 19,
-   "execution": 21,
+   "execution": 22,
    "sample": "YamaEngine.PluginSystem.PatchContext.SetReturnValue",
    "state": "executed"
   },
@@ -197,7 +197,7 @@
     "Cel2D"
    ],
    "registry": 20,
-   "execution": 7,
+   "execution": 8,
    "sample": "YamaEngine.Cel2D.Cel9SliceBorder.ctor",
    "state": "executed"
   },
@@ -209,7 +209,7 @@
     "UI"
    ],
    "registry": 46,
-   "execution": 42,
+   "execution": 51,
    "sample": "YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
    "state": "executed"
   },
@@ -221,7 +221,7 @@
     "Cel2D"
    ],
    "registry": 108,
-   "execution": 63,
+   "execution": 78,
    "sample": "YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Cel2D.Cel9SliceBorder.ctor",
    "state": "executed"
   },
@@ -233,7 +233,7 @@
     "Editor"
    ],
    "registry": 48,
-   "execution": 25,
+   "execution": 27,
    "sample": "YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -245,7 +245,7 @@
     "UI"
    ],
    "registry": 46,
-   "execution": 42,
+   "execution": 51,
    "sample": "YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
    "state": "executed"
   },
@@ -257,7 +257,7 @@
     "Gameplay"
    ],
    "registry": 302,
-   "execution": 136,
+   "execution": 191,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle",
    "state": "executed"
   },
@@ -269,7 +269,7 @@
     "Vulkan"
    ],
    "registry": 267,
-   "execution": 68,
+   "execution": 118,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Vulkan.VulkanBarrierOptimizer.ctor",
    "state": "executed"
   },
@@ -281,7 +281,7 @@
     "Platform"
    ],
    "registry": 231,
-   "execution": 66,
+   "execution": 116,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType",
    "state": "executed"
   },
@@ -293,7 +293,7 @@
     "RHI"
    ],
    "registry": 238,
-   "execution": 66,
+   "execution": 116,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version",
    "state": "executed"
   },
@@ -316,7 +316,7 @@
     "Rendering"
    ],
    "registry": 216,
-   "execution": 64,
+   "execution": 114,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },
@@ -327,7 +327,7 @@
     "Rendering"
    ],
    "registry": 216,
-   "execution": 64,
+   "execution": 114,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },
@@ -338,7 +338,7 @@
     "Rendering"
    ],
    "registry": 216,
-   "execution": 64,
+   "execution": 114,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },
@@ -349,7 +349,7 @@
     "Rendering"
    ],
    "registry": 216,
-   "execution": 64,
+   "execution": 114,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },
@@ -373,7 +373,7 @@
     "Rendering"
    ],
    "registry": 219,
-   "execution": 65,
+   "execution": 115,
    "sample": "YamaEngine.MicroCluster.MicroClusterComputeShaders.GetClusterCullCSSource; YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },
@@ -385,7 +385,7 @@
     "Scripting"
    ],
    "registry": 217,
-   "execution": 65,
+   "execution": 115,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Scripting.ScriptTemplates.GetTemplate",
    "state": "executed"
   },
@@ -397,7 +397,7 @@
     "RHI"
    ],
    "registry": 238,
-   "execution": 66,
+   "execution": 116,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version",
    "state": "executed"
   },
@@ -409,7 +409,7 @@
     "Editor"
    ],
    "registry": 244,
-   "execution": 82,
+   "execution": 133,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -421,7 +421,7 @@
     "Rendering"
    ],
    "registry": 276,
-   "execution": 78,
+   "execution": 128,
    "sample": "YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },
@@ -432,7 +432,7 @@
     "Animation"
    ],
    "registry": 37,
-   "execution": 20,
+   "execution": 14,
    "sample": "YamaEngine.Animation.AnimBlendSpaceNode.ctor",
    "state": "executed"
   },
@@ -444,7 +444,7 @@
     "Skinning"
    ],
    "registry": 38,
-   "execution": 20,
+   "execution": 14,
    "sample": "YamaEngine.Animation.AnimBlendSpaceNode.ctor",
    "state": "executed"
   },
@@ -456,8 +456,8 @@
     "Character"
    ],
    "registry": 42,
-   "execution": 23,
-   "sample": "YamaEngine.Animation.AnimBlendSpaceNode.ctor; YamaEngine.Character.DnaPreset.Instantiate",
+   "execution": 20,
+   "sample": "YamaEngine.Animation.AnimBlendSpaceNode.ctor; YamaEngine.Character.CharacterDNAExtensions.ComputeDifference",
    "state": "executed"
   },
   {
@@ -467,7 +467,7 @@
     "Animation"
    ],
    "registry": 37,
-   "execution": 20,
+   "execution": 14,
    "sample": "YamaEngine.Animation.AnimBlendSpaceNode.ctor",
    "state": "executed"
   },
@@ -479,7 +479,7 @@
     "Modeling"
    ],
    "registry": 46,
-   "execution": 21,
+   "execution": 26,
    "sample": "YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Modeling.BoolMathUtil.Epsilon",
    "state": "executed"
   },
@@ -491,7 +491,7 @@
     "Reality"
    ],
    "registry": 100,
-   "execution": 69,
+   "execution": 85,
    "sample": "YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Reality.EquationOfState.CohesionFactor",
    "state": "executed"
   },
@@ -502,7 +502,7 @@
     "Physics"
    ],
    "registry": 88,
-   "execution": 56,
+   "execution": 70,
    "sample": "YamaEngine.Physics.CharacterStateSnapshot.Jumped",
    "state": "executed"
   },
@@ -514,8 +514,8 @@
     "Character"
    ],
    "registry": 93,
-   "execution": 59,
-   "sample": "YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Character.DnaPreset.Instantiate",
+   "execution": 76,
+   "sample": "YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Character.CharacterDNAExtensions.ComputeDifference",
    "state": "executed"
   },
   {
@@ -526,7 +526,7 @@
     "Reality"
    ],
    "registry": 100,
-   "execution": 69,
+   "execution": 85,
    "sample": "YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Reality.EquationOfState.CohesionFactor",
    "state": "executed"
   },
@@ -538,7 +538,7 @@
     "NPC"
    ],
    "registry": 96,
-   "execution": 44,
+   "execution": 43,
    "sample": "YamaEngine.AI.GOAPAction_MoveTo.ctor; YamaEngine.NPC.NpcBrainKeys.Brain",
    "state": "executed"
   },
@@ -550,7 +550,7 @@
     "NPC"
    ],
    "registry": 96,
-   "execution": 44,
+   "execution": 43,
    "sample": "YamaEngine.AI.GOAPAction_MoveTo.ctor; YamaEngine.NPC.NpcBrainKeys.Brain",
    "state": "executed"
   },
@@ -562,7 +562,7 @@
     "NPC"
    ],
    "registry": 96,
-   "execution": 44,
+   "execution": 43,
    "sample": "YamaEngine.AI.GOAPAction_MoveTo.ctor; YamaEngine.NPC.NpcBrainKeys.Brain",
    "state": "executed"
   },
@@ -573,7 +573,7 @@
     "Audio"
    ],
    "registry": 83,
-   "execution": 24,
+   "execution": 32,
    "sample": "YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion",
    "state": "executed"
   },
@@ -584,7 +584,7 @@
     "Audio"
    ],
    "registry": 83,
-   "execution": 24,
+   "execution": 32,
    "sample": "YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion",
    "state": "executed"
   },
@@ -595,7 +595,7 @@
     "Audio"
    ],
    "registry": 83,
-   "execution": 24,
+   "execution": 32,
    "sample": "YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion",
    "state": "executed"
   },
@@ -607,7 +607,7 @@
     "Diagnostics"
    ],
    "registry": 108,
-   "execution": 31,
+   "execution": 39,
    "sample": "YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion; YamaEngine.Diagnostics.AdvancedProfileSummary.ctor",
    "state": "executed"
   },
@@ -618,7 +618,7 @@
     "Localization"
    ],
    "registry": 19,
-   "execution": 16,
+   "execution": 14,
    "sample": "YamaEngine.Localization.PluralRuleSet.ctor",
    "state": "executed"
   },
@@ -629,7 +629,7 @@
     "Localization"
    ],
    "registry": 19,
-   "execution": 16,
+   "execution": 14,
    "sample": "YamaEngine.Localization.PluralRuleSet.ctor",
    "state": "executed"
   },
@@ -641,7 +641,7 @@
     "UI"
    ],
    "registry": 45,
-   "execution": 51,
+   "execution": 57,
    "sample": "YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
    "state": "executed"
   },
@@ -653,7 +653,7 @@
     "UI"
    ],
    "registry": 45,
-   "execution": 51,
+   "execution": 57,
    "sample": "YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
    "state": "executed"
   },
@@ -698,8 +698,8 @@
     "Testing"
    ],
    "registry": 32,
-   "execution": 7,
-   "sample": "YamaEngine.Diagnostics.AdvancedProfileSummary.ctor",
+   "execution": 8,
+   "sample": "YamaEngine.Diagnostics.AdvancedProfileSummary.ctor; YamaEngine.Testing.AdvancedAutomationRunner.Run",
    "state": "executed"
   },
   {
@@ -710,7 +710,7 @@
     "Editor"
    ],
    "registry": 53,
-   "execution": 25,
+   "execution": 26,
    "sample": "YamaEngine.Diagnostics.AdvancedProfileSummary.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -721,8 +721,8 @@
     "Network"
    ],
    "registry": 13,
-   "execution": 13,
-   "sample": "YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue",
+   "execution": 18,
+   "sample": "YamaEngine.Network.ObjectInterpolator.AddSample",
    "state": "executed"
   },
   {
@@ -732,8 +732,8 @@
     "Network"
    ],
    "registry": 13,
-   "execution": 13,
-   "sample": "YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue",
+   "execution": 18,
+   "sample": "YamaEngine.Network.ObjectInterpolator.AddSample",
    "state": "executed"
   },
   {
@@ -743,8 +743,8 @@
     "Network"
    ],
    "registry": 13,
-   "execution": 13,
-   "sample": "YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue",
+   "execution": 18,
+   "sample": "YamaEngine.Network.ObjectInterpolator.AddSample",
    "state": "executed"
   },
   {
@@ -754,8 +754,8 @@
     "Network"
    ],
    "registry": 13,
-   "execution": 13,
-   "sample": "YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue",
+   "execution": 18,
+   "sample": "YamaEngine.Network.ObjectInterpolator.AddSample",
    "state": "executed"
   },
   {
@@ -766,7 +766,7 @@
     "Editor"
    ],
    "registry": 43,
-   "execution": 20,
+   "execution": 21,
    "sample": "YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -778,7 +778,7 @@
     "Editor"
    ],
    "registry": 43,
-   "execution": 20,
+   "execution": 21,
    "sample": "YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -790,7 +790,7 @@
     "Scripting"
    ],
    "registry": 29,
-   "execution": 19,
+   "execution": 20,
    "sample": "YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Scripting.ScriptTemplates.GetTemplate",
    "state": "executed"
   },
@@ -802,7 +802,7 @@
     "Editor"
    ],
    "registry": 47,
-   "execution": 34,
+   "execution": 33,
    "sample": "YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -814,7 +814,7 @@
     "Editor"
    ],
    "registry": 47,
-   "execution": 39,
+   "execution": 41,
    "sample": "YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -885,7 +885,7 @@
     "UI"
    ],
    "registry": 54,
-   "execution": 53,
+   "execution": 62,
    "sample": "YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
    "state": "executed"
   },
@@ -920,7 +920,7 @@
     "Editor"
    ],
    "registry": 41,
-   "execution": 21,
+   "execution": 22,
    "sample": "YamaEngine.DataSystem.BinaryFormatWriter.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -931,7 +931,7 @@
     "Modeling"
    ],
    "registry": 18,
-   "execution": 3,
+   "execution": 7,
    "sample": "YamaEngine.Modeling.BoolMathUtil.Epsilon",
    "state": "executed"
   },

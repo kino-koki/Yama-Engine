@@ -1,15 +1,15 @@
 {
  "summary": {
   "population": {
-   "exec": 519,
+   "exec": 616,
    "features": 82,
    "groups": 18,
-   "files": 47
+   "files": 36
   },
-  "sample_size": 68,
+  "sample_size": 77,
   "sample_ratio": "1/10 (i % 10 == 0)",
   "mode": "sample",
-  "checks_total": 415,
+  "checks_total": 529,
   "bad_units": 0,
   "bad_rate": 0.0,
   "threshold": 0.1,
@@ -192,6 +192,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -204,6 +205,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -216,6 +218,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -228,6 +231,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -240,6 +244,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -252,6 +257,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -264,6 +270,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -276,6 +283,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -288,6 +296,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -300,6 +309,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -312,6 +322,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -324,6 +335,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -336,6 +348,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -348,6 +361,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -360,6 +374,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -372,6 +387,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -384,6 +400,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -396,6 +413,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -408,6 +426,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -420,6 +439,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -432,6 +452,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -444,6 +465,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -456,6 +478,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -468,6 +491,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -480,6 +504,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -492,6 +517,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -504,6 +530,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -516,6 +543,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -528,6 +556,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -540,6 +569,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -552,6 +582,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -564,6 +595,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -576,6 +608,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -588,6 +621,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -600,6 +634,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -612,6 +647,7 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -624,6 +660,137 @@
     "分段测试覆盖": true,
     "名称唯一": true,
     "域与文件路径一致": true,
+    "构造签名可编译": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:520:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "构造签名可编译": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:530:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "构造签名可编译": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:540:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "构造签名可编译": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:550:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "构造签名可编译": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:560:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "构造签名可编译": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:570:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "构造签名可编译": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:580:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "构造签名可编译": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:590:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "构造签名可编译": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:600:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "构造签名可编译": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:610:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "构造签名可编译": true,
     "类型可解析": true
    }
   },
@@ -742,7 +909,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Runtime/SubsystemExecutionScheduler.cs",
+   "unit": "file:docs/CAPABILITY_PARITY_MATRIX.md",
    "checks": {
     "非空": true,
     "无占位反模式": true,
@@ -750,7 +917,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Runtime.md",
+   "unit": "file:docs/api/by-subsystem/YamaEngine.Tests.md",
    "checks": {
     "非空": true,
     "无占位反模式": true,
@@ -758,15 +925,7 @@
    }
   },
   {
-   "unit": "file:docs/deep-dive/DEPENDENCY_GRAPH.md",
-   "checks": {
-    "非空": true,
-    "无占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:scripts/final_quality_audit.py",
+   "unit": "file:docs/subsystem_execution_deep_manifest.json",
    "checks": {
     "非空": true,
     "无占位反模式": true,

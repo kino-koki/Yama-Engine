@@ -29,24 +29,24 @@
 
 | 功能面组 | Yama 域 | 登记 | 真实执行 | A1a | A1b | A2 | 状态 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `NodeSceneSystem` | `Gameplay`, `GameFramework`, `Runtime`, `Core` | 120 | 91 | 54908 | 233676 | 115 | `executed` |
+| `NodeSceneSystem` | `Gameplay`, `GameFramework`, `Runtime`, `Core` | 120 | 98 | 55296 | 234064 | 115 | `executed` |
 | `ScriptingLanguages` | `Scripting`, `VisualScript`, `CodeEditing` | 12 | 18 | 23681 | 1978 | 0 | `executed` |
-| `NativeExtension` | `PluginSystem`, `DCC`, `Projects` | 25 | 22 | 10008 | 1879 | 126 | `executed` |
-| `Dedicated2D` | `Cel2D`, `UI` | 46 | 42 | 15022 | 3058 | 287 | `executed` |
-| `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 71 | 107501 | 23805 | 1156 | `executed` |
-| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 70 | 98047 | 24092 | 1156 | `executed` |
-| `ShaderAuthoring` | `Rendering`, `Scripting` | 217 | 65 | 84550 | 18578 | 1156 | `executed` |
-| `AnimationEditor` | `Animation`, `Skinning`, `Character` | 43 | 23 | 26970 | 4306 | 43 | `executed` |
-| `Physics3D2D` | `Physics`, `Reality` | 100 | 69 | 63036 | 10764 | 128 | `executed` |
-| `NavigationPathfinding` | `AI`, `NPC` | 96 | 44 | 40923 | 5499 | 0 | `executed` |
-| `AudioBusEffects` | `Audio` | 83 | 24 | 27491 | 4406 | 413 | `executed` |
-| `Internationalization` | `Localization` | 19 | 16 | 4110 | 1858 | 0 | `executed` |
-| `ProfilerDebugger` | `Diagnostics`, `Testing` | 32 | 7 | 6769 | 1451 | 3668 | `executed` |
-| `MultiplayerNetworking` | `Network` | 13 | 13 | 24653 | 2216 | 0 | `executed` |
-| `CrossPlatformEditor` | `Editor`, `Platform`, `Input` | 45 | 21 | 41357 | 4938 | 2637 | `executed` |
+| `NativeExtension` | `PluginSystem`, `DCC`, `Projects` | 25 | 23 | 10008 | 1879 | 126 | `executed` |
+| `Dedicated2D` | `Cel2D`, `UI` | 46 | 51 | 15022 | 3345 | 0 | `executed` |
+| `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 121 | 107501 | 22558 | 2403 | `executed` |
+| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 120 | 98047 | 22845 | 2403 | `executed` |
+| `ShaderAuthoring` | `Rendering`, `Scripting` | 217 | 115 | 84550 | 17331 | 2403 | `executed` |
+| `AnimationEditor` | `Animation`, `Skinning`, `Character` | 43 | 20 | 26970 | 4306 | 43 | `executed` |
+| `Physics3D2D` | `Physics`, `Reality` | 100 | 85 | 63036 | 10892 | 0 | `executed` |
+| `NavigationPathfinding` | `AI`, `NPC` | 96 | 43 | 40923 | 4793 | 706 | `executed` |
+| `AudioBusEffects` | `Audio` | 83 | 32 | 27491 | 4819 | 0 | `executed` |
+| `Internationalization` | `Localization` | 19 | 14 | 4110 | 1858 | 0 | `executed` |
+| `ProfilerDebugger` | `Diagnostics`, `Testing` | 32 | 8 | 6769 | 1574 | 3545 | `executed` |
+| `MultiplayerNetworking` | `Network` | 13 | 18 | 24653 | 2216 | 0 | `executed` |
+| `CrossPlatformEditor` | `Editor`, `Platform`, `Input` | 45 | 22 | 41357 | 4938 | 2637 | `executed` |
 | `XRTools` | `Platform`, `RHI` | 37 | 4 | 13636 | 3113 | 0 | `executed` |
 | `ExportAndPackaging` | `Build`, `Assets`, `Memory` | 83 | 23 | 37149 | 8843 | 0 | `executed` |
-| `AssetAndContentTools` | `Assets`, `Modeling`, `Particles`, `DataSystem` | 94 | 29 | 50645 | 11313 | 0 | `executed` |
+| `AssetAndContentTools` | `Assets`, `Modeling`, `Particles`, `DataSystem` | 94 | 33 | 50645 | 11313 | 0 | `executed` |
 
 ## 缺口（如实保留）
 

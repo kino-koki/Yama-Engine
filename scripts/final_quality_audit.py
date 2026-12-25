@@ -107,6 +107,9 @@ def name_counts(plan, deep):
     return _NAMES_CACHE['counts']
 
 
+_CTOR_SIGS = {}
+
+
 def check_exec(i, e, layer, plan, deep, expr_cache, plan_cases, deep_cases,
                plan_intervals, deep_intervals, reg_types):
     checks = {}
@@ -128,6 +131,9 @@ def check_exec(i, e, layer, plan, deep, expr_cache, plan_cases, deep_cases,
     checks['分段测试覆盖'] = cov
     checks['名称唯一'] = name_counts(plan, deep)[e['name']] == 1
     checks['域与文件路径一致'] = e['domain'] == R1.domain_of(e['file'])
+    if layer == 'deep':
+        ok, _ = D.constructor_expr_valid(e['expr'], _CTOR_SIGS)
+        checks['构造签名可编译'] = ok
     if layer == 'deep':
         # 类型部分必须能在注册表 / API 参考类型集合中解析
         t = e['type']
@@ -251,6 +257,8 @@ def idempotency_check(files):
 def main():
     plan, deep, reg, feats, groups, regc, execc, tier = load_all()
     reg_types = resolvable_types(reg)
+    global _CTOR_SIGS
+    _, _, _CTOR_SIGS = D.type_table()
     expr_cache = cached_scan()
     plan_cases = case_lines('YamaEngine/Runtime/SubsystemExecutionPlan.cs')
     deep_cases = case_lines('YamaEngine/Runtime/SubsystemExecutionDeep.cs')
@@ -260,7 +268,15 @@ def main():
                                     r'TestDeepRun_(\d+)_(\d+)')
     ledger_text = read('YamaEngine/Diagnostics/CapabilityFeatureLedger.cs')
     matrix_text = read('YamaEngine/Diagnostics/CapabilityParityMatrix.cs')
-    staged = subprocess.check_output(['git', 'diff', '--cached', '--name-only'], cwd=ROOT, text=True).splitlines()
+    # 文件单元取工作区全部变更（已暂存 / 未暂存 / 未跟踪），排除 workflow 落地副本
+    raw = subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True).splitlines()
+    staged = []
+    for line in raw:
+        f = line[3:].strip()
+        if ' -> ' in f:
+            f = f.split(' -> ')[-1]
+        if f and not f.startswith('.github/workflows/') and f not in staged:
+            staged.append(f)
 
     units = []
     full = '--full' in sys.argv
@@ -316,7 +332,7 @@ def main():
         f'- 失败项分布：{dict(failed_checks) if failed_checks else "无"}', '',
         '## 质量预期', '',
         '| 单元类型 | 检查项 |', '| --- | --- |',
-        '| 执行条目 | 清单字段完整 / 表达式可在源码反查 / 生成 case 行一致 / 名称唯一 / 分段测试覆盖 / 域与文件路径一致 / 类型可解析 |',
+        '| 执行条目 | 清单字段完整 / 表达式可在源码反查 / 生成 case 行一致 / 名称唯一 / 分段测试覆盖 / 域与文件路径一致 / 类型可解析 / 构造签名可编译 |',
         '| 功能点 | 字段完整 / 登记与执行数与清单重算一致 / state 自洽 / 样例类型可解析 / .cs 台账行一致 |',
         '| 功能面组 | 数字与重算一致 / state 自洽 / .cs 台账行一致 |',
         '| 文件 | 非空 / 无占位反模式 / 生成器幂等或文档数字与审计一致 |', '',

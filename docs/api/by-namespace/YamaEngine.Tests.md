@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | 类型声明 | 265 |
-| 公开/受保护成员 | 3423 |
+| 公开/受保护成员 | 3433 |
 | 涉及源文件 | 238 |
 
 ---
@@ -221,7 +221,7 @@
 | `StandardShaderDepthTests` | `class` | 10 | `YamaEngine.Tests/StandardShaderDepthTests.cs` | 19 |
 | `StreamingTests` | `class` | 22 | `YamaEngine.Tests/StreamingTests.cs` | 15 |
 | `SubsystemCapabilityProbeTests` | `class` | 6 | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 9 |
-| `SubsystemExecutionDeepTests` | `class` | 41 | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 9 |
+| `SubsystemExecutionDeepTests` | `class` | 51 | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 9 |
 | `SubsystemExecutionPlanTests` | `class` | 11 | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 10 |
 | `SubsystemExecutionSchedulerTests` | `class` | 5 | `YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs` | 9 |
 | `SubsystemRegistryTests` | `class` | 16 | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 10 |
