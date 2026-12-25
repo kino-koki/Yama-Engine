@@ -5,6 +5,15 @@
 
 ## [Unreleased]
 
+### 主指标纠偏：强链分层与真实能力探针（2026-12-25）
+
+- `scripts/effective_code_audit.py` 把 A 拆为 **A1**（引用者来自业务/框架调用链）与 **A2**（引用者只来自登记表面：`SubsystemRegistry.cs` / `BrickCatalogWiring.cs`）。主指标改为 **强有效代码 = A1 + T**；广口径 A + T 单列。CSV 增加「强分级」「登记表面引用者数」列，`docs/EFFECTIVE_CODE_AUDIT.md` 明确写出「登记不等于能力」。
+- 诚实纠偏前后：广口径 967,812 行里只有 **563,886 行 A1** 属于真实调用链，另有 **340,465 行 A2** 只是 typeof 登记面；强有效代码 627,347 行（64.80%）。
+- 新增 `scripts/gen_capability_probe.py`：从登记清单涉及源码中静态筛出 25 个可证明安全的 public static 无参非 void 方法（≤39 行、无循环/IO/网络/设备/时间/随机/线程、顶层类型、异常原样抛出），生成 `SubsystemCapabilityProbe.cs` 与门禁测试逐个真实调用；`BrickCatalogWiring.Diagnostics()` 引用探针数。目标文件获得非登记表面引用，**A1 563,886 → 577,899**、强有效代码 **627,347 → 641,435**（66.24%），A2 340,465 → 326,558。
+- `NpcRuntimeRegression.cs` 用 `c486275` 为基准重新单文件探针（run 319）：原编译依赖问题已随 19 个深度测试接入消失，Build success 但 Test 仍失败，判定为真实语义不一致；8 个 failure 的具体断言受 Azure Blob job log 403 限制无法取得，故不做猜测式修复。9 个隔离测试 + 6 个死实现的逐项证据与最终处置固化在 `docs/QUARANTINE_VERDICTS.md`。
+- 重跑生成器：API 参考 11439 类型 / 107359 签名，契约 2805 断言 / 89 用例，Test* 用例 3008。静态守卫 PASS、codeoss 锁 OK。
+
+
 ### 有效代码收口：子系统注册表（2026-12-25）
 
 - 新增 `scripts/gen_subsystem_registry.py` + `docs/subsystem_registry_manifest.json`（一次采集的可复现快照）：

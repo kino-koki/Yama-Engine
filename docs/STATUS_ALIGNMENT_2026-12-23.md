@@ -191,3 +191,25 @@ Git Data API（`git/trees`）写入 `.github/workflows/` 路径同样返回 404�
 ### 13.1 采集口径修正（run 313 红灯后）
 
 check-run annotations 给出了确切编译错误：3 个嵌套 public 类型（`WalkReport`/`ChaosReport`/`ThreadPoolStats`）被误判为顶层，触发 CS0234；4 个 `[Obsolete]` 类型（`BodyRigSystem` 等）触发 CS0618 并被 `-warnaserror` 判失败。修正后清单从 1119 条收敛为 1111 条，采集输入可从 `479a27b` 的 `docs/effective_code_ledger.csv` 复现（`--collect-from`）。最终口径以第 13 节修正后的数字为准。
+
+## 14. 强链分层纠偏（2026-12-25 第三轮）
+
+第 13 节的「有效代码 967,812 行」把 typeof 登记也算进了调用链，口径偏宽。本轮按引用者来源拆分：
+
+| 指标 | 第 13 节 | 分层纠偏 | 能力探针落地后 |
+| --- | --- | --- | --- |
+| A1 业务/框架调用链 | 未区分 | 563886 | 577899 |
+| A2 仅登记表面引用 | 未区分 | 340465 | 326558 |
+| T 门禁测试码 | 63461 | 63461 | 63536 |
+| **强有效代码 A1+T（主指标）** | — | **627347** | **641435** |
+| 广口径 A+T（参考） | 967812 | 967812 | 967993 |
+| 强口径占编译集+测试码 | — | 64.80% | 66.24% |
+| 广口径占比 | 99.96% | 99.96% | 99.96% |
+
+登记表面 = `YamaEngine/Diagnostics/SubsystemRegistry.cs` 与 `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs`。
+A2 的实现获得真实编译引用，但引用只来自 typeof / 按名装配，**不等于业务管线在调用这些算法**，
+因此不计入主指标。`scripts/gen_capability_probe.py` 用 25 个静态筛过的安全纯方法做真实调用，
+把 12 个文件约 1.4 万行从 A2 升 A1；该提升是真实执行，不是新增行数。
+
+口径修正不涉及降阈值或删断言：9 个隔离深度测试（D 级 8156 行中的测试部分）保持隔离，
+`NpcRuntimeRegression.cs` 补测（run 319）Build success / Test failure，证据见 `docs/QUARANTINE_VERDICTS.md`。

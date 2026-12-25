@@ -30,3 +30,9 @@ python3 scripts/path_guard.py
 ```
 
 移出后由云端 `-warnaserror` 构建与 dotnet test 验证编译集没有断裂。
+
+## 最终处置（2026-12-25）
+
+6 份隔离实现保留为**参考实现**（见 `docs/QUARANTINE_VERDICTS.md`）：不删除、不复活、
+不计入有效代码任何口径；`gen_api_reference.py` 已排除该目录。84 组近似重复实现中未收敛部分
+仍需逐组人工确认活跃实现，本台账不宣称全部收敛。
