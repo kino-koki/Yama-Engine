@@ -68,6 +68,7 @@ for rel in files:
     s = (ROOT/rel).read_text(encoding='utf-8-sig', errors='replace')
     lines = strip_verbatim_strings(s.splitlines())
     ns = ''
+    allow_indent = rel.startswith('YamaEngine/Gameplay/Bricks/')
     cur = None
     depth = 0
     conditional = 0
