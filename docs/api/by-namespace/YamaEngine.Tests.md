@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 259 |
-| 公开/受保护成员 | 3352 |
-| 涉及源文件 | 232 |
+| 类型声明 | 260 |
+| 公开/受保护成员 | 3358 |
+| 涉及源文件 | 233 |
 
 ---
 
@@ -218,6 +218,7 @@
 | `Sprite2DCameraTests` | `class` | 13 | `YamaEngine.Tests/Sprite2DCameraTests.cs` | 13 |
 | `StandardShaderDepthTests` | `class` | 10 | `YamaEngine.Tests/StandardShaderDepthTests.cs` | 19 |
 | `StreamingTests` | `class` | 22 | `YamaEngine.Tests/StreamingTests.cs` | 15 |
+| `SubsystemCapabilityProbeTests` | `class` | 6 | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 9 |
 | `SubsystemRegistryTests` | `class` | 16 | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 10 |
 | `SwarmIntelligenceTests` | `class` | 6 | `YamaEngine.Tests/SwarmIntelligenceTests.cs` | 14 |
 | `TacticalAnalysisTests` | `class` | 10 | `YamaEngine.Tests/TacticalAnalysisTests.cs` | 14 |

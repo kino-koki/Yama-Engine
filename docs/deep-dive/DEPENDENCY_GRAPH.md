@@ -31,7 +31,7 @@
 | `YamaEngine.Bricks.UI` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Vfx` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.World` | `YamaEngine.Bricks` | 200 |
-| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 199 |
+| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 200 |
 | `YamaEngine.Scripting` | `YamaEngine.ECS` | 188 |
 | `YamaEngine.Rendering` | `YamaEngine.ECS` | 156 |
 | `YamaEngine.AI` | `YamaEngine.ECS` | 153 |
@@ -240,6 +240,7 @@
 | `YamaEngine.Rendering` | `YamaEngine.ShaderGraph` | 5 |
 | `YamaEngine.Runtime` | `YamaEngine.Input` | 5 |
 | `YamaEngine.Tests` | `YamaEngine.CodeEditing` | 5 |
+| `YamaEngine.Tests` | `YamaEngine.Diagnostics` | 5 |
 | `YamaEngine.Tests` | `YamaEngine.Editor` | 5 |
 | `YamaEngine.Tests` | `YamaEngine.Scripting.Abi` | 5 |
 | `YamaEngine.Audio.MetaSounds` | `YamaEngine.Audio` | 4 |
@@ -258,7 +259,6 @@
 | `YamaEngine.Runtime.Physics` | `YamaEngine.Physics` | 4 |
 | `YamaEngine.Shaders` | `YamaEngine.RHI` | 4 |
 | `YamaEngine.Skinning` | `YamaEngine.Modeling` | 4 |
-| `YamaEngine.Tests` | `YamaEngine.Diagnostics` | 4 |
 | `YamaEngine.Tests` | `YamaEngine.Skinning` | 4 |
 | `PhysDiag` | `YamaEngine.Physics.Real` | 3 |
 | `YamaEditor.Controls` | `Windows.System` | 3 |

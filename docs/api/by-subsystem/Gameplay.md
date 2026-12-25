@@ -11,7 +11,7 @@
 | 类型声明 | 2798 |
 | 公开/受保护成员 | 41446 |
 | 带 XML/行注释的类型 | 2783 |
-| 源码行数（含注释与空行） | 259596 |
+| 源码行数（含注释与空行） | 259597 |
 | 涉及命名空间 | 16 |
 
 ---
@@ -17116,7 +17116,7 @@
 
 ### 源文件 `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs`
 
-该文件 4887 行；下列 1 个类型声明。
+该文件 4888 行；下列 1 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `YamaEngine.Bricks`, `YamaEngine.Diagnostics`
 
 #### `YamaEngine.Bricks.BrickCatalogWiring`

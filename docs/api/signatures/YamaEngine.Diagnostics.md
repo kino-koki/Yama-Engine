@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Diagnostics`
 
-> 847 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 852 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 847 |
-| 不同成员名 | 614 |
-| 涉及类型 | 96 |
+| 签名条数 | 852 |
+| 不同成员名 | 617 |
+| 涉及类型 | 97 |
 
 ---
 
@@ -152,6 +152,7 @@
 | `Count` | `AdvancedProfileSummary` | `readonly int Count` | `YamaEngine/Diagnostics/AdvancedDiagnosticsInfrastructure.cs` | 12 |
 | `Count` | `FrameTimeChartData` | `int Count` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 78 |
 | `Count` | `MemoryAllocRecord` | `readonly int Count` | `YamaEngine/Diagnostics/MemoryTracker.cs` | 23 |
+| `Count` | `SubsystemCapabilityProbe` | `const int Count = 25` | `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs` | 12 |
 | `CountIn` | `SubsystemRegistry` | `static int CountIn(string domain)` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3398 |
 | `Counters` | `GPUProfiler` | `Dictionary<GPUCounter, long> Counters` | `YamaEngine/Diagnostics/GPUProfiler.cs` | 64 |
 | `CpuMs` | `FrameStatsPanel` | `float CpuMs` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 703 |
@@ -191,6 +192,7 @@
 | `DetectBottlenecks` | `ProfilerReportSystem` | `List<BottleneckDetection> DetectBottlenecks(ProfilerReport report)` | `YamaEngine/Diagnostics/ProfilerReportSystem.cs` | 268 |
 | `DetectLeaks` | `MemoryProfiler` | `List<LeakSuspect> DetectLeaks()` | `YamaEngine/Diagnostics/MemoryProfiler.cs` | 91 |
 | `DetectedBottleneck` | `GPUProfiler` | `GPUBottleneckType DetectedBottleneck` | `YamaEngine/Diagnostics/GPUProfiler.cs` | 58 |
+| `Diagnostics` | `SubsystemCapabilityProbe` | `static string Diagnostics()` | `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs` | 98 |
 | `Diagnostics` | `SubsystemRegistry` | `static string Diagnostics()` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3432 |
 | `Disable` | `RecoverySystem` | `void Disable()` | `YamaEngine/Diagnostics/CrashReporter.cs` | 242 |
 | `Disconnect` | `RemoteProfilerClient` | `void Disconnect()` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 572 |
@@ -400,6 +402,8 @@
 | `InnerException` | `CrashReport` | `string InnerException` | `YamaEngine/Diagnostics/CrashReporter.cs` | 28 |
 | `Input` | `Colors` | `const uint Input = 0xFFAAAAFF;       // 淡蓝` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 101 |
 | `Instance` | `Profiler` | `static Profiler Instance` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 742 |
+| `Invoke` | `SubsystemCapabilityProbe` | `static string? Invoke(int index)` | `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs` | 48 |
+| `InvokeAll` | `SubsystemCapabilityProbe` | `static string[] InvokeAll()` | `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs` | 89 |
 | `IsBackground` | `ThreadSnapshot` | `bool IsBackground` | `YamaEngine/Diagnostics/CrashReporter.cs` | 122 |
 | `IsCapturing` | `FrameDebugger` | `static bool IsCapturing` | `YamaEngine/Diagnostics/FrameDebugger.cs` | 19 |
 | `IsConnected` | `RemoteClientInfo` | `bool IsConnected` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 178 |
@@ -504,6 +508,7 @@
 | `Name` | `ProfilerSessionSummary` | `string Name` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 532 |
 | `Name` | `RenderPassStats` | `string Name` | `YamaEngine/Diagnostics/GPUProfiler.cs` | 17 |
 | `Name` | `ThreadSnapshot` | `string Name` | `YamaEngine/Diagnostics/CrashReporter.cs` | 121 |
+| `Names` | `SubsystemCapabilityProbe` | `static string[] Names()` | `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs` | 15 |
 | `Network` | `Colors` | `const uint Network = 0xFF88FF88;      // 浅绿` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 98 |
 | `Network` | `Profiler` | `NetworkProfiler Network` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 733 |
 | `Network` | `ProfilerColors` | `const uint Network = 0xFF9C27B0` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 694 |

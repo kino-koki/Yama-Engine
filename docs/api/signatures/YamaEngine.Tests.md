@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Tests`
 
-> 3352 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 3358 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 3352 |
-| 不同成员名 | 3195 |
-| 涉及类型 | 239 |
+| 签名条数 | 3358 |
+| 不同成员名 | 3201 |
+| 涉及类型 | 240 |
 
 ---
 
@@ -875,6 +875,12 @@
 | `TestCanvasLayerStackLookup` | `CanvasLayerTests` | `static void TestCanvasLayerStackLookup()` | `YamaEngine.Tests/CanvasLayerTests.cs` | 173 |
 | `TestCanvasLayerStackRemove` | `CanvasLayerTests` | `static void TestCanvasLayerStackRemove()` | `YamaEngine.Tests/CanvasLayerTests.cs` | 190 |
 | `TestCapabilityMatrixIsWellFormed` | `RepoContractTests` | `void TestCapabilityMatrixIsWellFormed()` | `YamaEngine.Tests/RepoContractTests.cs` | 52 |
+| `TestCapabilityProbeInvokeAll` | `SubsystemCapabilityProbeTests` | `static void TestCapabilityProbeInvokeAll()` | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 67 |
+| `TestCapabilityProbeInvoke_000_010` | `SubsystemCapabilityProbeTests` | `static void TestCapabilityProbeInvoke_000_010()` | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 34 |
+| `TestCapabilityProbeInvoke_010_020` | `SubsystemCapabilityProbeTests` | `static void TestCapabilityProbeInvoke_010_020()` | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 45 |
+| `TestCapabilityProbeInvoke_020_025` | `SubsystemCapabilityProbeTests` | `static void TestCapabilityProbeInvoke_020_025()` | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 56 |
+| `TestCapabilityProbeNamesUnique` | `SubsystemCapabilityProbeTests` | `static void TestCapabilityProbeNamesUnique()` | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 22 |
+| `TestCapabilityProbeShape` | `SubsystemCapabilityProbeTests` | `static void TestCapabilityProbeShape()` | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 12 |
 | `TestCapsuleCircleOverlap` | `Area2DTests` | `static void TestCapsuleCircleOverlap()` | `YamaEngine.Tests/Area2DTests.cs` | 123 |
 | `TestCapsuleComputeWeight` | `PostProcessVolumeDepthTests` | `static void TestCapsuleComputeWeight()` | `YamaEngine.Tests/PostProcessVolumeDepthTests.cs` | 139 |
 | `TestCapsuleShapeRaycastCylinderAndCaps` | `RaycastShapeTests` | `static void TestCapsuleShapeRaycastCylinderAndCaps()` | `YamaEngine.Tests/RaycastShapeTests.cs` | 149 |

@@ -1,24 +1,24 @@
 # API 参考 · Diagnostics
 
-> 源码目录 `Diagnostics` 下 21 个 C# 文件、118 个类型声明、840 个公开/受保护成员签名。
+> 源码目录 `Diagnostics` 下 22 个 C# 文件、119 个类型声明、845 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 21 |
-| 类型声明 | 118 |
-| 公开/受保护成员 | 840 |
-| 带 XML/行注释的类型 | 84 |
-| 源码行数（含注释与空行） | 10381 |
+| C# 文件 | 22 |
+| 类型声明 | 119 |
+| 公开/受保护成员 | 845 |
+| 带 XML/行注释的类型 | 85 |
+| 源码行数（含注释与空行） | 10486 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Diagnostics` — 118 个类型
+- `YamaEngine.Diagnostics` — 119 个类型
 
 ## 类型与成员
 
@@ -2248,6 +2248,28 @@
 | `void SaveJSONReport(string path)` | 981 | summary>保存 JSON 报告。</summary> |
 | `List<RegressionCheckResult> CheckRegression(ProfilerReportData baseline)` | 985 | summary>回归检测。</summary> |
 | `void ResetAll()` | 989 | summary>重置所有子系统。</summary> |
+
+### 源文件 `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs`
+
+该文件 105 行；下列 1 个类型声明。
+文件级 using（2）：`System`, `System.Collections.Generic`
+
+#### `YamaEngine.Diagnostics.SubsystemCapabilityProbe`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs:10`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：5
+- 命名空间：`YamaEngine.Diagnostics`
+- 源码注释摘要：summary>子系统能力探针：把登记面实现变成编译集内真实可执行的调用。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `const int Count = 25` | 12 |  |
+| `static string[] Names()` | 15 | summary>与 Invoke 下标一致的完整方法名。</summary> |
+| `static string? Invoke(int index)` | 48 | summary>按下标真实调用；返回可核对的结果摘要，越界返回 null。</summary> |
+| `static string[] InvokeAll()` | 89 | summary>顺序调用全部探针，返回每个结果摘要；任一异常原样抛出。</summary> |
+| `static string Diagnostics()` | 98 | summary>可核对诊断：探针数、覆盖文件数、结果摘要数。</summary> |
 
 ### 源文件 `YamaEngine/Diagnostics/SubsystemRegistry.cs`
 

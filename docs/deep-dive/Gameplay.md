@@ -10,7 +10,7 @@
 | C# 文件 | 82 |
 | 类型声明 | 2798 |
 | 公开/受保护成员 | 41446 |
-| 源码行数 | 259596 |
+| 源码行数 | 259597 |
 | 命名空间 | 16 |
 | 外部 using 命名空间 | 24 |
 | 平均成员/类型 | 14.81 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 4887 | 1 | 9 |
+| `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 4888 | 1 | 9 |
 | `YamaEngine/Gameplay/Bricks/TransformBricks1.cs` | 3784 | 40 | 644 |
 | `YamaEngine/Gameplay/Bricks/TransformBricks2.cs` | 3784 | 40 | 644 |
 | `YamaEngine/Gameplay/Bricks/TransformBricks3.cs` | 3784 | 40 | 644 |
@@ -112,7 +112,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` — 4887 行
+- `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` — 4888 行
 - `YamaEngine/Gameplay/Bricks/TransformBricks1.cs` — 3784 行
 - `YamaEngine/Gameplay/Bricks/TransformBricks2.cs` — 3784 行
 - `YamaEngine/Gameplay/Bricks/TransformBricks3.cs` — 3784 行

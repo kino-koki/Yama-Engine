@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 120 |
-| 公开/受保护成员 | 847 |
-| 涉及源文件 | 22 |
+| 类型声明 | 121 |
+| 公开/受保护成员 | 852 |
+| 涉及源文件 | 23 |
 
 ---
 
@@ -132,6 +132,7 @@
 | `ProfilerColors` | `class` | 4 | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 689 |
 | `FrameStatsPanel` | `class` | 13 | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 698 |
 | `Profiler` | `class` | 37 | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 719 |
+| `SubsystemCapabilityProbe` | `class` | 5 | `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs` | 10 |
 | `SubsystemRegistry` | `class` | 11 | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 10 |
 | `CPUHotSpot` | `class` | 4 | `YamaEngine/EngineSubsystemScaffold.cs` | 268 |
 | `LeakSuspect` | `class` | 3 | `YamaEngine/EngineSubsystemScaffold.cs` | 296 |

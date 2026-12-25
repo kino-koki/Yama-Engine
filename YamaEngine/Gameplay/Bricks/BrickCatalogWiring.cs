@@ -4880,7 +4880,8 @@ namespace YamaEngine.Bricks
                    " ticks=" + b.CpuTicks.ToString() +
                    " managed=" + b.ManagedBytes.ToString() +
                    " alloc=" + b.AllocBytes.ToString() +
-                   " registry=" + SubsystemRegistry.RegisteredCount.ToString();
+                   " registry=" + SubsystemRegistry.RegisteredCount.ToString() +
+                   " probes=" + SubsystemCapabilityProbe.Count.ToString();
         }
     }
 }

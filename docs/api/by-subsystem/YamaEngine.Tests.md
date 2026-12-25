@@ -1,24 +1,24 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 218 个 C# 文件、243 个类型声明、3271 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 219 个 C# 文件、244 个类型声明、3277 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 218 |
-| 类型声明 | 243 |
-| 公开/受保护成员 | 3271 |
+| C# 文件 | 219 |
+| 类型声明 | 244 |
+| 公开/受保护成员 | 3277 |
 | 带 XML/行注释的类型 | 85 |
-| 源码行数（含注释与空行） | 60742 |
+| 源码行数（含注释与空行） | 60817 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Tests` — 243 个类型
+- `YamaEngine.Tests` — 244 个类型
 
 ## 类型与成员
 
@@ -5946,6 +5946,28 @@
 | `static void TestSelectLodDistanceBranches()` | 323 |  |
 | `static void TestSelectLodBoundaryPrecision()` | 345 |  |
 | `static void TestShouldLoadByDistance()` | 364 |  |
+
+### 源文件 `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs`
+
+该文件 75 行；下列 1 个类型声明。
+文件级 using（3）：`System`, `YamaEngine.Diagnostics`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.SubsystemCapabilityProbeTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/SubsystemCapabilityProbeTests.cs:9`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：6
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestCapabilityProbeShape()` | 12 |  |
+| `static void TestCapabilityProbeNamesUnique()` | 22 |  |
+| `static void TestCapabilityProbeInvoke_000_010()` | 34 |  |
+| `static void TestCapabilityProbeInvoke_010_020()` | 45 |  |
+| `static void TestCapabilityProbeInvoke_020_025()` | 56 |  |
+| `static void TestCapabilityProbeInvokeAll()` | 67 |  |
 
 ### 源文件 `YamaEngine.Tests/SubsystemRegistryTests.cs`
 

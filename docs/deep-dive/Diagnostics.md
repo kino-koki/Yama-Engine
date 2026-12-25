@@ -7,21 +7,21 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 21 |
-| 类型声明 | 118 |
-| 公开/受保护成员 | 840 |
-| 源码行数 | 10381 |
+| C# 文件 | 22 |
+| 类型声明 | 119 |
+| 公开/受保护成员 | 845 |
+| 源码行数 | 10486 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 20 |
-| 平均成员/类型 | 7.12 |
+| 平均成员/类型 | 7.1 |
 
 ---
 
 ## 结构画像
 
-本组共 118 个类型声明，类型形态分布：`class` 85、`enum` 21、`struct` 9、`interface` 2、`record` 1。
-公开/受保护成员 840 个，平均每个类型 7.12 个。
-命名空间分布：`YamaEngine.Diagnostics` 118。
+本组共 119 个类型声明，类型形态分布：`class` 86、`enum` 21、`struct` 9、`interface` 2、`record` 1。
+公开/受保护成员 845 个，平均每个类型 7.1 个。
+命名空间分布：`YamaEngine.Diagnostics` 119。
 
 ## 文件清单（按行数降序）
 
@@ -45,6 +45,7 @@
 | `YamaEngine/Diagnostics/FrameDebugger.cs` | 142 | 3 | 20 |
 | `YamaEngine/Diagnostics/NetworkProfiler.cs` | 110 | 4 | 15 |
 | `YamaEngine/Diagnostics/MemoryProfiler.cs` | 109 | 2 | 18 |
+| `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs` | 105 | 1 | 5 |
 | `YamaEngine/Diagnostics/PerformanceMonitor.cs` | 80 | 1 | 12 |
 | `YamaEngine/Diagnostics/CrashReporterConfig.cs` | 73 | 1 | 8 |
 | `YamaEngine/Diagnostics/LogConsoleSystem.cs` | 40 | 1 | 4 |
@@ -66,7 +67,7 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Collections.Generic` | 97 |
+| `System.Collections.Generic` | 98 |
 | `System.Diagnostics` | 85 |
 | `System.Text` | 82 |
 | `System.Linq` | 64 |
@@ -219,4 +220,5 @@
 | `ProfilerColors` | `class` | 4 | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 689 |
 | `FrameStatsPanel` | `class` | 13 | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 698 |
 | `Profiler` | `class` | 37 | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 719 |
+| `SubsystemCapabilityProbe` | `class` | 5 | `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs` | 10 |
 | `SubsystemRegistry` | `class` | 11 | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 10 |
