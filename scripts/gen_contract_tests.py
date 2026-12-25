@@ -40,6 +40,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'YamaEngine.Tests' / 'ApiSurfaceContractTests.cs'
 RE_NS = re.compile(r'(?:^|;\s*)namespace\s+([\w.]+)')
 RE_TYPE = re.compile(r'^\s*public\s+((?:static|sealed|abstract|partial|readonly|ref|unsafe)\s+)*(class|struct|interface|enum|record)\s+(\w+)([^{;]*)')
+RE_TYPE_TOP = re.compile(r'^public\s+((?:static|sealed|abstract|partial|readonly|ref|unsafe)\s+)*(class|struct|interface|enum|record)\s+(\w+)([^{;]*)')
 RE_METHOD = re.compile(r'^\s+public\s+(?!class\b|struct\b|interface\b|enum\b|record\b)(?:static\s+|virtual\s+|override\s+|async\s+|sealed\s+|readonly\s+|unsafe\s+)*([\w<>\[\],?\.]+)\s+(\w+)\s*\(')
 RE_PROP = re.compile(r'^\s+public\s+(?!class\b|struct\b|interface\b|enum\b|record\b)[\w<>\[\],?\.]+\s+(\w+)\s*(?:\{|=>|$)')
 
@@ -80,7 +81,7 @@ for rel in files:
         m = RE_NS.search(code)
         if m: ns = m.group(1)
         # 条件编译块内的类型不一定存在于当前配置，跳过以保证断言可验证
-        t = RE_TYPE.match(code) if (depth <= 1 and conditional == 0) else None
+        t = (RE_TYPE if allow_indent else RE_TYPE_TOP).match(code) if (depth <= 1 and conditional == 0) else None
         if t:
             # 泛型类型在 CLR 全名中带 `arity 后缀，Assembly.GetType 必须用该形式
             gm = re.match(r'\s*<(.+?)>', t.group(4))
