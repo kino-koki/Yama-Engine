@@ -7,12 +7,12 @@
 
 | 指标 | 值 |
 | --- | --- |
-| tracked C# 文件 | 1268 |
-| 类型声明 | 11480 |
-| 公开 / 受保护成员签名 | 107901 |
+| tracked C# 文件 | 1253 |
+| 类型声明 | 11429 |
+| 公开 / 受保护成员签名 | 107258 |
 | 命名空间 | 114 |
-| 源码子系统分组 | 65 |
-| 命名空间依赖边（去重） | 349 |
+| 源码子系统分组 | 64 |
+| 命名空间依赖边（去重） | 345 |
 
 ---
 
@@ -30,7 +30,7 @@
 | [AI](by-subsystem/AI.md) | 34 | 595 | 4034 | 40083 |
 | [Animation](by-subsystem/Animation.md) | 40 | 374 | 2682 | 28389 |
 | [Assets](by-subsystem/Assets.md) | 34 | 295 | 1714 | 30588 |
-| [Audio](by-subsystem/Audio.md) | 41 | 403 | 3012 | 33108 |
+| [Audio](by-subsystem/Audio.md) | 40 | 389 | 2916 | 32488 |
 | [Build](by-subsystem/Build.md) | 14 | 136 | 909 | 13663 |
 | [Cel2D](by-subsystem/Cel2D.md) | 14 | 61 | 456 | 3876 |
 | [Character](by-subsystem/Character.md) | 6 | 49 | 359 | 2627 |
@@ -59,7 +59,7 @@
 | [Networking](by-subsystem/Networking.md) | 3 | 98 | 820 | 6976 |
 | [Packages](by-subsystem/Packages.md) | 2 | 18 | 111 | 856 |
 | [Particles](by-subsystem/Particles.md) | 16 | 266 | 1824 | 15671 |
-| [Physics](by-subsystem/Physics.md) | 92 | 717 | 6512 | 69975 |
+| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6323 | 67255 |
 | [Platform](by-subsystem/Platform.md) | 7 | 47 | 839 | 5699 |
 | [Platforms](by-subsystem/Platforms.md) | 1 | 16 | 194 | 994 |
 | [PluginSystem](by-subsystem/PluginSystem.md) | 8 | 115 | 904 | 8070 |
@@ -69,7 +69,7 @@
 | [Projects](by-subsystem/Projects.md) | 1 | 2 | 11 | 126 |
 | [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11050 |
 | [Reality](by-subsystem/Reality.md) | 45 | 80 | 688 | 7967 |
-| [Rendering](by-subsystem/Rendering.md) | 127 | 1169 | 9341 | 99291 |
+| [Rendering](by-subsystem/Rendering.md) | 126 | 1162 | 9284 | 98988 |
 | [Runtime](by-subsystem/Runtime.md) | 10 | 94 | 573 | 6026 |
 | [Scenes](by-subsystem/Scenes.md) | 3 | 16 | 121 | 2245 |
 | [Scripting](by-subsystem/Scripting.md) | 23 | 224 | 1002 | 11028 |
@@ -87,10 +87,9 @@
 | [YamaCel2DSandbox](by-subsystem/YamaCel2DSandbox.md) | 4 | 4 | 4 | 537 |
 | [YamaEditor](by-subsystem/YamaEditor.md) | 20 | 49 | 328 | 6056 |
 | [YamaEngine(root)](by-subsystem/YamaEngine_root_.md) | 3 | 29 | 182 | 2502 |
-| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 198 | 223 | 2700 | 51317 |
+| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 215 | 240 | 3229 | 60161 |
 | [YamaRuntime](by-subsystem/YamaRuntime.md) | 1 | 1 | 1 | 69 |
 | [YamaVulkanSandbox](by-subsystem/YamaVulkanSandbox.md) | 4 | 4 | 32 | 4555 |
-| [ci](by-subsystem/ci.md) | 26 | 26 | 830 | 10596 |
 | [tools](by-subsystem/tools.md) | 3 | 4 | 4 | 231 |
 
 ## 命名空间分布
@@ -118,7 +117,7 @@
 | `YamaEngine.Animation.RuntimeGraph` | 21 | 122 |
 | `YamaEngine.Assets` | 169 | 1009 |
 | `YamaEngine.Assets.Importers` | 126 | 705 |
-| `YamaEngine.Audio` | 315 | 2477 |
+| `YamaEngine.Audio` | 301 | 2381 |
 | `YamaEngine.Audio.Effects` | 26 | 119 |
 | `YamaEngine.Audio.MetaSounds` | 14 | 76 |
 | `YamaEngine.Audio.Middleware` | 48 | 340 |
@@ -171,10 +170,10 @@
 | `YamaEngine.Networking` | 98 | 820 |
 | `YamaEngine.Packages` | 18 | 111 |
 | `YamaEngine.Particles` | 266 | 1824 |
-| `YamaEngine.Physics` | 631 | 5761 |
+| `YamaEngine.Physics` | 614 | 5631 |
 | `YamaEngine.Physics.Advanced` | 20 | 145 |
 | `YamaEngine.Physics.Advanced.Tests` | 1 | 11 |
-| `YamaEngine.Physics.Real` | 32 | 310 |
+| `YamaEngine.Physics.Real` | 28 | 251 |
 | `YamaEngine.Physics.Real.Tests` | 1 | 7 |
 | `YamaEngine.Physics.Reality` | 33 | 287 |
 | `YamaEngine.Platform` | 47 | 839 |
@@ -187,7 +186,7 @@
 | `YamaEngine.RHI` | 225 | 1639 |
 | `YamaEngine.RHI.Vulkan` | 82 | 977 |
 | `YamaEngine.Reality` | 80 | 688 |
-| `YamaEngine.Rendering` | 1153 | 9231 |
+| `YamaEngine.Rendering` | 1146 | 9174 |
 | `YamaEngine.Rendering.Water.Real` | 10 | 89 |
 | `YamaEngine.Rendering.Water.Real.Tests` | 1 | 8 |
 | `YamaEngine.Runtime` | 79 | 454 |
@@ -202,7 +201,7 @@
 | `YamaEngine.Shaders` | 25 | 212 |
 | `YamaEngine.Skinning` | 7 | 44 |
 | `YamaEngine.Testing` | 41 | 149 |
-| `YamaEngine.Tests` | 265 | 3611 |
+| `YamaEngine.Tests` | 256 | 3310 |
 | `YamaEngine.UI` | 230 | 1753 |
 | `YamaEngine.VFX` | 178 | 1510 |
 | `YamaEngine.VisualScript` | 100 | 831 |

@@ -7,21 +7,21 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 41 |
-| 类型声明 | 403 |
-| 公开/受保护成员 | 3012 |
-| 源码行数 | 33108 |
+| C# 文件 | 40 |
+| 类型声明 | 389 |
+| 公开/受保护成员 | 2916 |
+| 源码行数 | 32488 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 14 |
-| 平均成员/类型 | 7.47 |
+| 平均成员/类型 | 7.5 |
 
 ---
 
 ## 结构画像
 
-本组共 403 个类型声明，类型形态分布：`class` 293、`enum` 91、`struct` 15、`interface` 4。
-公开/受保护成员 3012 个，平均每个类型 7.47 个。
-命名空间分布：`YamaEngine.Audio` 315、`YamaEngine.Audio.Middleware` 48、`YamaEngine.Audio.Effects` 26、`YamaEngine.Audio.MetaSounds` 14。
+本组共 389 个类型声明，类型形态分布：`class` 283、`enum` 88、`struct` 14、`interface` 4。
+公开/受保护成员 2916 个，平均每个类型 7.5 个。
+命名空间分布：`YamaEngine.Audio` 301、`YamaEngine.Audio.Middleware` 48、`YamaEngine.Audio.Effects` 26、`YamaEngine.Audio.MetaSounds` 14。
 
 ## 文件清单（按行数降序）
 
@@ -49,7 +49,6 @@
 | `YamaEngine/Audio/AudioSyncSystem.cs` | 765 | 15 | 108 |
 | `YamaEngine/Audio/FlacDecoder.cs` | 763 | 2 | 25 |
 | `YamaEngine/Audio/AudioBankSystem.cs` | 656 | 9 | 69 |
-| `YamaEngine/Audio/WwiseAudioSystem.cs` | 620 | 14 | 96 |
 | `YamaEngine/Audio/FMODAudioSystem.cs` | 589 | 7 | 90 |
 | `YamaEngine/Audio/AudioSoundSystem.cs` | 550 | 11 | 68 |
 | `YamaEngine/Audio/Audio3DSpatialSystem.cs` | 514 | 9 | 64 |
@@ -86,18 +85,18 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Collections.Generic` | 382 |
-| `System.Numerics` | 197 |
+| `System.Collections.Generic` | 368 |
+| `System.Numerics` | 183 |
 | `YamaEngine.ECS` | 80 |
 | `System.Threading` | 75 |
 | `System.IO` | 59 |
 | `YamaEngine.Assets.Importers` | 57 |
 | `System.Text` | 35 |
 | `YamaEngine.Physics` | 35 |
-| `System.Runtime.InteropServices` | 34 |
 | `System.Linq` | 32 |
 | `System.Globalization` | 26 |
 | `System.Threading.Tasks` | 21 |
+| `System.Runtime.InteropServices` | 20 |
 | `System.Security.Cryptography` | 2 |
 | `System.Collections.Concurrent` | 1 |
 
@@ -504,17 +503,3 @@
 | `VorbisCodebook` | `class` | 36 | `YamaEngine/Audio/VorbisDecoder.cs` | 333 |
 | `MdctLookup` | `class` | 10 | `YamaEngine/Audio/VorbisDecoder.cs` | 1421 |
 | `WasapiAudioOutput` | `class` | 17 | `YamaEngine/Audio/WasapiAudioOutput.cs` | 22 |
-| `WwiseNative` | `class` | 7 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 21 |
-| `AkTransform` | `struct` | 5 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 101 |
-| `WwiseActionType` | `enum` | 0 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 129 |
-| `WwiseFadeCurve` | `enum` | 0 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 137 |
-| `WwisePreparationType` | `enum` | 0 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 148 |
-| `WwiseBank` | `class` | 7 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 155 |
-| `WwiseEvent` | `class` | 6 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 189 |
-| `WwiseRTPC` | `class` | 5 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 220 |
-| `WwiseSwitch` | `class` | 5 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 250 |
-| `WwiseState` | `class` | 5 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 272 |
-| `WwiseBus` | `class` | 7 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 295 |
-| `WwiseAudioSource` | `class` | 17 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 330 |
-| `WwiseAudioListener` | `class` | 9 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 394 |
-| `WwiseAudioSystem` | `class` | 23 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 422 |

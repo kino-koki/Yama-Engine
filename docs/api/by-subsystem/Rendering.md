@@ -1,24 +1,24 @@
 # API 参考 · Rendering
 
-> 源码目录 `Rendering` 下 127 个 C# 文件、1169 个类型声明、9341 个公开/受保护成员签名。
+> 源码目录 `Rendering` 下 126 个 C# 文件、1162 个类型声明、9284 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 127 |
-| 类型声明 | 1169 |
-| 公开/受保护成员 | 9341 |
-| 带 XML/行注释的类型 | 764 |
-| 源码行数（含注释与空行） | 99291 |
+| C# 文件 | 126 |
+| 类型声明 | 1162 |
+| 公开/受保护成员 | 9284 |
+| 带 XML/行注释的类型 | 759 |
+| 源码行数（含注释与空行） | 98988 |
 | 涉及命名空间 | 4 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Rendering` — 1147 个类型
+- `YamaEngine.Rendering` — 1140 个类型
 - `YamaEngine.RHI` — 11 个类型
 - `YamaEngine.Rendering.Water.Real` — 10 个类型
 - `YamaEngine.Rendering.Water.Real.Tests` — 1 个类型
@@ -2897,150 +2897,6 @@
 | `void Render(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 invViewProj,` | 1062 | summary>渲染一帧。</summary> |
 | `string GetDebugInfo()` | 1181 | summary>获取聚簇调试信息。</summary> |
 | `void Dispose()` | 1194 |  |
-
-### 源文件 `YamaEngine/Rendering/ClusteredForwardRenderer.cs`
-
-该文件 303 行；下列 7 个类型声明。
-文件级 using（9）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Linq`, `System.Numerics`, `System.Runtime.InteropServices`, `System.Text`, `YamaEngine.RHI`, `YamaEngine.Shaders`
-
-#### `YamaEngine.Rendering.ClusteredForwardConfig`
-
-- 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusteredForwardRenderer.cs:29`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：15
-- 命名空间：`YamaEngine.Rendering`
-- 源码注释摘要：summary>Forward+ 渲染器配置。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `int TileSize = 16` | 31 |  |
-| `int MaxLightsPerTile = 64` | 32 |  |
-| `int MaxTotalLights = 2048` | 33 |  |
-| `bool EnableZPrePass = true` | 34 |  |
-| `bool EnableCSM = true` | 35 |  |
-| `int CSMCount = 4` | 36 |  |
-| `int CSMResolution = 2048` | 37 |  |
-| `float CSMSplitExp = 0.75f` | 38 |  |
-| `bool EnableOIT = false` | 39 |  |
-| `bool DepthBounds = true` | 40 |  |
-| `bool UseComputeCulling = true` | 41 |  |
-| `bool EnableDebugOverlay = false` | 42 |  |
-| `static ClusteredForwardConfig Default` | 43 |  |
-| `static ClusteredForwardConfig Performance` | 44 |  |
-| `static ClusteredForwardConfig Quality` | 45 |  |
-
-#### `YamaEngine.Rendering.FPTileData`
-
-- 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/ClusteredForwardRenderer.cs:50`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：4
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `float MinDepth` | 52 |  |
-| `float MaxDepth` | 53 |  |
-| `uint LightCount` | 54 |  |
-| `uint LightOffset` | 55 |  |
-
-#### `YamaEngine.Rendering.FPLightingCB`
-
-- 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/ClusteredForwardRenderer.cs:60`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：14
-- 命名空间：`YamaEngine.Rendering`
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `Matrix4x4 InvViewProj` | 62 |  |
-| `Vector3 CameraPos` | 63 |  |
-| `float NearPlane` | 64 |  |
-| `float FarPlane` | 65 |  |
-| `Vector2 ScreenSize` | 66 |  |
-| `Vector2 InvScreenSize` | 67 |  |
-| `Vector2 TileSize` | 68 |  |
-| `float InvTileSizeX` | 69 |  |
-| `float InvTileSizeY` | 70 |  |
-| `Vector2 TileCount` | 71 |  |
-| `int MaxLightsPerTile` | 72 |  |
-| `int LightCount` | 73 |  |
-| `int DepthBounds` | 74 |  |
-| `float Pad0` | 75 |  |
-
-#### `YamaEngine.Rendering.FPTileDepthReducer`
-
-- 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusteredForwardRenderer.cs:79`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：6
-- 命名空间：`YamaEngine.Rendering`
-- 源码注释摘要：summary>Forward+ tile 深度范围计算器（compute shader 或 CPU fallback）。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `int GridX` | 85 |  |
-| `int GridY` | 86 |  |
-| `FPTileData[] Tiles` | 87 |  |
-| `FPTileDepthReducer(ClusteredForwardConfig config)` | 89 |  |
-| `void Init(int sw, int sh)` | 91 |  |
-| `void ComputeDepthRanges(RHITexture depthTex, RHICommandList cmd)` | 103 | summary>CPU 端计算 tile 的 depth range（从深度缓冲读取）。</summary> |
-
-#### `YamaEngine.Rendering.FPLightCuller`
-
-- 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusteredForwardRenderer.cs:118`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：8
-- 命名空间：`YamaEngine.Rendering`
-- 源码注释摘要：summary>Forward+ 光源剔除器（2.5D：tile + depth range）。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `FPTileData[] TileData` | 125 |  |
-| `uint[] LightIndices` | 126 |  |
-| `int GridX` | 127 |  |
-| `int GridY` | 128 |  |
-| `FPLightCuller(ClusteredForwardConfig config)` | 130 |  |
-| `void Init(int sw, int sh)` | 132 |  |
-| `void CullLights(GPULight[] lights, FPTileData[] depthTiles, Matrix4x4 invViewProj, Matrix4x4 viewProj, int sw, int sh)` | 142 | summary>2.5D 光源剔除：利用 tile 的 depth range 做更精确的测试。</summary> |
-| `float GetAverageLightsPerTile()` | 199 |  |
-
-#### `YamaEngine.Rendering.FPStats`
-
-- 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/ClusteredForwardRenderer.cs:208`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：2
-- 命名空间：`YamaEngine.Rendering`
-- 源码注释摘要：summary>Forward+ 统计。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `double TotalMs, ZPrePassMs, DepthReduceMs, LightCullMs, ShadeMs` | 210 |  |
-| `int DrawCalls, Lights, Tiles, AvgLightsPerTileInt` | 211 |  |
-
-#### `YamaEngine.Rendering.ClusteredForwardRenderer`
-
-- 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusteredForwardRenderer.cs:215`
-- 继承/泛型尾缀：`: IDisposable`
-- 公开/受保护成员：8
-- 命名空间：`YamaEngine.Rendering`
-- 源码注释摘要：summary>yama Forward+ 渲染器。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `ClusteredForwardConfig Config` | 225 |  |
-| `FPStats LastStats` | 226 |  |
-| `RHITexture? Output` | 227 |  |
-| `ClusteredForwardRenderer(RHIDevice device, ClusteredForwardConfig? config = null)` | 229 |  |
-| `void Resize(int w, int h)` | 236 |  |
-| `void Render(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 invViewProj, Vector3 camPos, float near, float far, GPULight[] lights, RenderMeshInstance[] meshes)` | 249 |  |
-| `string GetDebugInfo()` | 300 |  |
-| `void Dispose()` | 301 |  |
 
 ### 源文件 `YamaEngine/Rendering/ClusteredLighting.cs`
 

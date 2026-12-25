@@ -7,21 +7,21 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 92 |
-| 类型声明 | 717 |
-| 公开/受保护成员 | 6512 |
-| 源码行数 | 69975 |
+| C# 文件 | 88 |
+| 类型声明 | 696 |
+| 公开/受保护成员 | 6323 |
+| 源码行数 | 67255 |
 | 命名空间 | 6 |
-| 外部 using 命名空间 | 21 |
+| 外部 using 命名空间 | 18 |
 | 平均成员/类型 | 9.08 |
 
 ---
 
 ## 结构画像
 
-本组共 717 个类型声明，类型形态分布：`class` 383、`struct` 210、`enum` 106、`interface` 18。
-公开/受保护成员 6512 个，平均每个类型 9.08 个。
-命名空间分布：`YamaEngine.Physics` 630、`YamaEngine.Physics.Reality` 33、`YamaEngine.Physics.Real` 32、`YamaEngine.Physics.Advanced` 20、`YamaEngine.Physics.Advanced.Tests` 1、`YamaEngine.Physics.Real.Tests` 1。
+本组共 696 个类型声明，类型形态分布：`class` 375、`struct` 201、`enum` 103、`interface` 17。
+公开/受保护成员 6323 个，平均每个类型 9.08 个。
+命名空间分布：`YamaEngine.Physics` 613、`YamaEngine.Physics.Reality` 33、`YamaEngine.Physics.Real` 28、`YamaEngine.Physics.Advanced` 20、`YamaEngine.Physics.Advanced.Tests` 1、`YamaEngine.Physics.Real.Tests` 1。
 
 ## 文件清单（按行数降序）
 
@@ -52,7 +52,6 @@
 | `YamaEngine/Physics/ShapeDatabase.cs` | 1029 | 7 | 105 |
 | `YamaEngine/Physics/PhysicsProfiler.cs` | 1001 | 16 | 139 |
 | `YamaEngine/Physics/MagnetismSystem.cs` | 946 | 11 | 85 |
-| `YamaEngine/Physics/DestructibleSystem.cs` | 934 | 6 | 46 |
 | `YamaEngine/Physics/RagdollSystem.cs` | 899 | 7 | 56 |
 | `YamaEngine/Physics/ClothDestructionSystem.cs` | 879 | 15 | 101 |
 | `YamaEngine/Physics/PhysicsWorldReal.cs` | 831 | 3 | 46 |
@@ -60,7 +59,6 @@
 | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 789 | 11 | 62 |
 | `YamaEngine/Physics/Advanced/ClothSimulator.cs` | 788 | 7 | 53 |
 | `YamaEngine/Physics/CharacterControllerReal.cs` | 784 | 4 | 30 |
-| `YamaEngine/Physics/Real/EnhancedContactSolver.cs` | 737 | 4 | 59 |
 | `YamaEngine/Physics/RigidBodyDynamics.cs` | 696 | 9 | 66 |
 | `YamaEngine/Physics/Advanced/SoftBodySimulator.cs` | 688 | 7 | 49 |
 | `YamaEngine/Physics/FluidParticleSystem.cs` | 683 | 4 | 44 |
@@ -72,7 +70,6 @@
 | `YamaEngine/Physics/RopeSimulationSystem.cs` | 623 | 3 | 47 |
 | `YamaEngine/Physics/Real/Colliders.cs` | 609 | 10 | 65 |
 | `YamaEngine/Physics/PhysicsEngineEnhanced.cs` | 607 | 9 | 66 |
-| `YamaEngine/Physics/PBDSolver.cs` | 598 | 8 | 57 |
 | `YamaEngine/Physics/PhysicsMaterial.cs` | 594 | 5 | 66 |
 | `YamaEngine/Physics/SoftBodyPhysicsSystem.cs` | 586 | 6 | 48 |
 | `YamaEngine/Physics/UnityRaycastSystem.cs` | 585 | 3 | 33 |
@@ -88,7 +85,6 @@
 | `YamaEngine/Physics/Real/RealPhysicsEngine.cs` | 478 | 3 | 43 |
 | `YamaEngine/Physics/UnityRigidbodySystem.cs` | 461 | 5 | 34 |
 | `YamaEngine/Physics/CharacterController.cs` | 453 | 4 | 45 |
-| `YamaEngine/Physics/ContactSolverEnhanced.cs` | 451 | 3 | 27 |
 | `YamaEngine/Physics/UnityJointSystem.cs` | 446 | 8 | 59 |
 | `YamaEngine/Physics/ContactSolver.cs` | 433 | 1 | 22 |
 | `YamaEngine/Physics/UnityCollisionEventsSystem.cs` | 433 | 4 | 44 |
@@ -137,13 +133,13 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Numerics` | 675 |
-| `System.Collections.Generic` | 594 |
+| `System.Numerics` | 654 |
+| `System.Collections.Generic` | 573 |
 | `System.Runtime.CompilerServices` | 278 |
 | `System.Runtime.InteropServices` | 145 |
 | `System.Linq` | 114 |
 | `System.Text` | 96 |
-| `YamaEngine.ECS` | 71 |
+| `YamaEngine.ECS` | 65 |
 | `System.Diagnostics` | 63 |
 | `System.IO` | 62 |
 | `System.Globalization` | 60 |
@@ -153,9 +149,6 @@
 | `System.IO.Compression` | 28 |
 | `System.Threading.Tasks` | 23 |
 | `YamaEngine.Rendering` | 11 |
-| `YamaEngine.Modeling` | 6 |
-| `YamaEngine.Particles` | 6 |
-| `YamaEngine.Audio` | 6 |
 | `YamaEngine.Assets` | 3 |
 | `System.Text.Json` | 3 |
 
@@ -165,7 +158,7 @@
 
 | 符号 | 出现次数 |
 | --- | ---: |
-| `EntityComponentSystem` | 17 |
+| `EntityComponentSystem` | 11 |
 
 ## 类型清单（按源文件顺序）
 
@@ -384,15 +377,6 @@
 | `DistanceConstraint` | `class` | 4 | `YamaEngine/Physics/Constraints.cs` | 273 |
 | `ConstraintFactory` | `class` | 8 | `YamaEngine/Physics/Constraints.cs` | 328 |
 | `ContactSolver` | `class` | 22 | `YamaEngine/Physics/ContactSolver.cs` | 28 |
-| `FrictionConfig` | `struct` | 5 | `YamaEngine/Physics/ContactSolverEnhanced.cs` | 30 |
-| `EnhancedContactSolverData` | `struct` | 18 | `YamaEngine/Physics/ContactSolverEnhanced.cs` | 58 |
-| `ContactSolverEnhanced` | `class` | 4 | `YamaEngine/Physics/ContactSolverEnhanced.cs` | 107 |
-| `FractureMethod` | `enum` | 0 | `YamaEngine/Physics/DestructibleSystem.cs` | 49 |
-| `FractureRequest` | `class` | 6 | `YamaEngine/Physics/DestructibleSystem.cs` | 64 |
-| `FractureResult` | `class` | 6 | `YamaEngine/Physics/DestructibleSystem.cs` | 88 |
-| `FractureProcessor` | `class` | 2 | `YamaEngine/Physics/DestructibleSystem.cs` | 113 |
-| `DestructibleSystem` | `class` | 16 | `YamaEngine/Physics/DestructibleSystem.cs` | 491 |
-| `ChunkState` | `enum` | 16 | `YamaEngine/Physics/DestructibleSystem.cs` | 550 |
 | `DestructionType` | `enum` | 0 | `YamaEngine/Physics/DestructionSystem.cs` | 25 |
 | `Fragment` | `struct` | 9 | `YamaEngine/Physics/DestructionSystem.cs` | 34 |
 | `DestructionSystem` | `class` | 25 | `YamaEngine/Physics/DestructionSystem.cs` | 50 |
@@ -469,14 +453,6 @@
 | `ISupportShape` | `interface` | 0 | `YamaEngine/Physics/NarrowphaseSystem.cs` | 70 |
 | `NarrowphaseSystem` | `class` | 15 | `YamaEngine/Physics/NarrowphaseSystem.cs` | 81 |
 | `TriangleShape` | `class` | 9 | `YamaEngine/Physics/NarrowphaseSystem.cs` | 1189 |
-| `PBDParticle` | `struct` | 9 | `YamaEngine/Physics/PBDSolver.cs` | 34 |
-| `PBDConstraintType` | `enum` | 0 | `YamaEngine/Physics/PBDSolver.cs` | 59 |
-| `IPBDConstraint` | `interface` | 0 | `YamaEngine/Physics/PBDSolver.cs` | 73 |
-| `DistancePBDConstraint` | `struct` | 7 | `YamaEngine/Physics/PBDSolver.cs` | 86 |
-| `CollisionPBDConstraint` | `struct` | 7 | `YamaEngine/Physics/PBDSolver.cs` | 129 |
-| `VolumePBDConstraint` | `struct` | 6 | `YamaEngine/Physics/PBDSolver.cs` | 182 |
-| `ShapeMatchingPBDConstraint` | `struct` | 8 | `YamaEngine/Physics/PBDSolver.cs` | 249 |
-| `PBDSolver` | `class` | 20 | `YamaEngine/Physics/PBDSolver.cs` | 402 |
 | `ParticleType` | `enum` | 0 | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 34 |
 | `ParticleBehavior` | `enum` | 0 | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 50 |
 | `ParticleSystemConfig` | `struct` | 21 | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 80 |
@@ -721,10 +697,6 @@
 | `Solver` | `class` | 3 | `YamaEngine/Physics/Real/Constraints.cs` | 175 |
 | `Contact` | `struct` | 18 | `YamaEngine/Physics/Real/ContactManager.cs` | 10 |
 | `ContactManager` | `class` | 8 | `YamaEngine/Physics/Real/ContactManager.cs` | 39 |
-| `EnhancedContact` | `struct` | 26 | `YamaEngine/Physics/Real/EnhancedContactSolver.cs` | 32 |
-| `EnhancedSolverSettings` | `class` | 12 | `YamaEngine/Physics/Real/EnhancedContactSolver.cs` | 78 |
-| `EnhancedContactSolver` | `class` | 14 | `YamaEngine/Physics/Real/EnhancedContactSolver.cs` | 120 |
-| `SolverStats` | `struct` | 7 | `YamaEngine/Physics/Real/EnhancedContactSolver.cs` | 724 |
 | `PhysicsComponent` | `class` | 33 | `YamaEngine/Physics/Real/PhysicsComponent.cs` | 8 |
 | `RealPhysicsEngineExtensions` | `class` | 1 | `YamaEngine/Physics/Real/PhysicsComponent.cs` | 268 |
 | `RealPhysicsEngine` | `class` | 22 | `YamaEngine/Physics/Real/RealPhysicsEngine.cs` | 12 |

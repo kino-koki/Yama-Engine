@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 1153 |
-| 公开/受保护成员 | 9231 |
-| 涉及源文件 | 125 |
+| 类型声明 | 1146 |
+| 公开/受保护成员 | 9174 |
+| 涉及源文件 | 124 |
 
 ---
 
@@ -165,13 +165,6 @@
 | `RenderObjectCB` | `struct` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 950 |
 | `ClusterForwardStats` | `struct` | 13 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 962 |
 | `ClusterForwardRenderer` | `class` | 9 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 980 |
-| `ClusteredForwardConfig` | `class` | 15 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 29 |
-| `FPTileData` | `struct` | 4 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 50 |
-| `FPLightingCB` | `struct` | 14 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 60 |
-| `FPTileDepthReducer` | `class` | 6 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 79 |
-| `FPLightCuller` | `class` | 8 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 118 |
-| `FPStats` | `struct` | 2 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 208 |
-| `ClusteredForwardRenderer` | `class` | 8 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 215 |
 | `LightType` | `enum` | 0 | `YamaEngine/Rendering/ClusteredLighting.cs` | 25 |
 | `GPULight` | `struct` | 11 | `YamaEngine/Rendering/ClusteredLighting.cs` | 40 |
 | `ClusteredLightingSettings` | `class` | 9 | `YamaEngine/Rendering/ClusteredLighting.cs` | 56 |

@@ -7,10 +7,10 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 127 |
-| 类型声明 | 1169 |
-| 公开/受保护成员 | 9341 |
-| 源码行数 | 99291 |
+| C# 文件 | 126 |
+| 类型声明 | 1162 |
+| 公开/受保护成员 | 9284 |
+| 源码行数 | 98988 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 29 |
 | 平均成员/类型 | 7.99 |
@@ -19,9 +19,9 @@
 
 ## 结构画像
 
-本组共 1169 个类型声明，类型形态分布：`class` 646、`struct` 345、`enum` 168、`interface` 7、`record` 3。
-公开/受保护成员 9341 个，平均每个类型 7.99 个。
-命名空间分布：`YamaEngine.Rendering` 1147、`YamaEngine.RHI` 11、`YamaEngine.Rendering.Water.Real` 10、`YamaEngine.Rendering.Water.Real.Tests` 1。
+本组共 1162 个类型声明，类型形态分布：`class` 642、`struct` 342、`enum` 168、`interface` 7、`record` 3。
+公开/受保护成员 9284 个，平均每个类型 7.99 个。
+命名空间分布：`YamaEngine.Rendering` 1140、`YamaEngine.RHI` 11、`YamaEngine.Rendering.Water.Real` 10、`YamaEngine.Rendering.Water.Real.Tests` 1。
 
 ## 文件清单（按行数降序）
 
@@ -120,7 +120,6 @@
 | `YamaEngine/Rendering/ParticleRenderer.cs` | 341 | 2 | 12 |
 | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 319 | 5 | 78 |
 | `YamaEngine/Rendering/EyeRenderingSystem.cs` | 317 | 7 | 62 |
-| `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 303 | 7 | 57 |
 | `YamaEngine/Rendering/MultiResolutionRenderer.cs` | 301 | 5 | 52 |
 | `YamaEngine/Rendering/HybridShading.cs` | 286 | 9 | 37 |
 | `YamaEngine/Rendering/WaterRendering.cs` | 283 | 12 | 51 |
@@ -172,16 +171,16 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Numerics` | 1068 |
-| `System.Runtime.InteropServices` | 953 |
-| `System.Collections.Generic` | 877 |
-| `YamaEngine.Shaders` | 719 |
+| `System.Numerics` | 1061 |
+| `System.Runtime.InteropServices` | 946 |
+| `System.Collections.Generic` | 870 |
+| `YamaEngine.Shaders` | 712 |
 | `System.Runtime.CompilerServices` | 277 |
 | `YamaEngine.ECS` | 156 |
-| `System.Linq` | 130 |
+| `System.Linq` | 123 |
 | `YamaEngine.Core` | 122 |
-| `System.Text` | 103 |
-| `System.Diagnostics` | 99 |
+| `System.Text` | 96 |
+| `System.Diagnostics` | 92 |
 | `YamaEngine.World` | 84 |
 | `System.IO` | 49 |
 | `YamaEngine.Modeling` | 45 |
@@ -366,13 +365,6 @@
 | `RenderObjectCB` | `struct` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 950 |
 | `ClusterForwardStats` | `struct` | 13 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 962 |
 | `ClusterForwardRenderer` | `class` | 9 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 980 |
-| `ClusteredForwardConfig` | `class` | 15 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 29 |
-| `FPTileData` | `struct` | 4 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 50 |
-| `FPLightingCB` | `struct` | 14 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 60 |
-| `FPTileDepthReducer` | `class` | 6 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 79 |
-| `FPLightCuller` | `class` | 8 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 118 |
-| `FPStats` | `struct` | 2 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 208 |
-| `ClusteredForwardRenderer` | `class` | 8 | `YamaEngine/Rendering/ClusteredForwardRenderer.cs` | 215 |
 | `LightType` | `enum` | 0 | `YamaEngine/Rendering/ClusteredLighting.cs` | 25 |
 | `GPULight` | `struct` | 11 | `YamaEngine/Rendering/ClusteredLighting.cs` | 40 |
 | `ClusteredLightingSettings` | `class` | 9 | `YamaEngine/Rendering/ClusteredLighting.cs` | 56 |

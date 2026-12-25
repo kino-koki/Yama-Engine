@@ -7,7 +7,7 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 依赖边 | 349 |
+| 依赖边 | 345 |
 | 涉及源命名空间 | 79 |
 | 涉及目标命名空间 | 79 |
 
@@ -17,9 +17,8 @@
 
 | 源命名空间 | 引用命名空间 | 出现次数 |
 | --- | --- | ---: |
-| `YamaEngine.Rendering` | `YamaEngine.RHI` | 1005 |
-| `YamaEngine.Rendering` | `YamaEngine.Shaders` | 708 |
-| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 204 |
+| `YamaEngine.Rendering` | `YamaEngine.RHI` | 998 |
+| `YamaEngine.Rendering` | `YamaEngine.Shaders` | 701 |
 | `YamaEngine.Bricks.AI` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Animation` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Audio` | `YamaEngine.Bricks` | 200 |
@@ -32,6 +31,7 @@
 | `YamaEngine.Bricks.UI` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Vfx` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.World` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 196 |
 | `YamaEngine.Scripting` | `YamaEngine.ECS` | 188 |
 | `YamaEngine.Rendering` | `YamaEngine.ECS` | 156 |
 | `YamaEngine.AI` | `YamaEngine.ECS` | 153 |
@@ -47,8 +47,8 @@
 | `YamaEngine.Gameplay` | `YamaEngine.Gameplay.Effects` | 80 |
 | `YamaEngine.Editor.LevelEditor` | `YamaEngine.Assets` | 75 |
 | `YamaEngine.Scripting` | `YamaEngine.Core` | 73 |
-| `YamaEngine.Physics` | `YamaEngine.ECS` | 71 |
 | `YamaEngine.Core` | `YamaEngine.ECS` | 66 |
+| `YamaEngine.Physics` | `YamaEngine.ECS` | 65 |
 | `YamaEngine.World` | `YamaEngine.Modeling` | 65 |
 | `YamaEngine.Animation` | `YamaEngine.RHI` | 63 |
 | `YamaEngine.Core` | `YamaEngine.Networking` | 63 |
@@ -102,7 +102,6 @@
 | `YamaEngine.Core` | `YamaEngine.Materials` | 33 |
 | `YamaEngine.Core` | `YamaEngine.Scenes` | 33 |
 | `YamaEngine.Core` | `YamaEngine.UI` | 33 |
-| `YamaEngine.Tests` | `YamaEngine.AI` | 33 |
 | `YamaEngine.Animation` | `YamaEngine.Audio` | 31 |
 | `YamaEngine.Animation` | `YamaEngine.Particles` | 31 |
 | `YamaEngine.Audio` | `YamaEngine.Assets.Importers` | 31 |
@@ -113,6 +112,7 @@
 | `YamaEngine.Materials` | `YamaEngine.Scripting` | 28 |
 | `YamaEngine.Rendering` | `YamaEngine.Animation` | 28 |
 | `YamaEngine.Rendering` | `YamaEngine.MicroCluster` | 28 |
+| `YamaEngine.Tests` | `YamaEngine.AI` | 28 |
 | `YamaEngine.Assets` | `YamaEngine.Materials` | 26 |
 | `YamaEngine.Audio.Middleware` | `YamaEngine.Assets.Importers` | 26 |
 | `YamaEngine.ShaderGraph` | `YamaEngine.Rendering` | 26 |
@@ -127,12 +127,12 @@
 | `YamaEngine.Gameplay` | `YamaEngine.Physics` | 20 |
 | `YamaEngine.Materials` | `Vortice.D3DCompiler` | 20 |
 | `YamaEngine.Editor` | `YamaEngine.Scenes` | 19 |
-| `YamaEngine.Tests` | `YamaEngine.Reality` | 19 |
 | `YamaEngine.Tests` | `YamaEngine.Rendering` | 19 |
 | `YamaEngine.GameFramework` | `YamaEngine.Core` | 18 |
 | `YamaEngine.Gameplay` | `YamaEngine.Modeling` | 18 |
 | `YamaEngine.Gameplay` | `YamaEngine.Skinning` | 18 |
 | `YamaEngine.Gameplay.Effects` | `YamaEngine.ECS` | 18 |
+| `YamaEngine.Tests` | `YamaEngine.Reality` | 18 |
 | `YamaEngine.Gameplay` | `YamaEngine.Audio` | 17 |
 | `YamaEngine.Gameplay` | `YamaEngine.UI` | 17 |
 | `YamaEngine.Networking` | `YamaEngine.Network` | 17 |
@@ -154,7 +154,6 @@
 | `YamaEngine.Materials` | `YamaEngine.ECS` | 14 |
 | `YamaEngine.Scenes` | `YamaEngine.Assets` | 14 |
 | `YamaEngine.Scenes` | `YamaEngine.Rendering` | 14 |
-| `YamaEngine.Tests` | `YamaEngine.ECS` | 14 |
 | `YamaEngine.AI` | `YamaEngine.Rendering` | 13 |
 | `YamaEngine.Animation` | `YamaEngine.Assets` | 13 |
 | `YamaEngine.Physics` | `YamaEngine.Rendering` | 13 |
@@ -162,7 +161,6 @@
 | `YamaEngine.Rendering` | `YamaEngine.Vulkan` | 13 |
 | `YamaEngine.ShaderGraph` | `YamaEngine.RHI` | 13 |
 | `YamaEngine.Tests` | `YamaEngine.Core` | 13 |
-| `YamaEngine.Tests` | `YamaEngine.GameFramework` | 13 |
 | `YamaEngine.AI` | `YamaEngine.Modeling` | 12 |
 | `YamaEngine.Animation.ControlRig` | `YamaEngine.Skinning` | 12 |
 | `YamaEngine.Audio` | `YamaEngine.Audio.Effects` | 12 |
@@ -170,6 +168,8 @@
 | `YamaEngine.Core` | `YamaEngine.DCC` | 12 |
 | `YamaEngine.Core` | `YamaEngine.Scripting.Abi` | 12 |
 | `YamaEngine.Tests` | `YamaEngine.Animation` | 12 |
+| `YamaEngine.Tests` | `YamaEngine.ECS` | 12 |
+| `YamaEngine.Tests` | `YamaEngine.GameFramework` | 12 |
 | `YamaEngine` | `YamaEngine.RHI` | 11 |
 | `YamaEngine.Core` | `YamaEngine.Localization` | 11 |
 | `YamaEngine.Editor` | `YamaEngine.Scripting` | 11 |
@@ -218,16 +218,13 @@
 | `YamaEngine.NPC.AiNpc` | `YamaEngine.Animation` | 7 |
 | `YamaEngine.Prefabs` | `YamaEngine.Assets` | 7 |
 | `YamaEngine.Rendering.Water.Real` | `YamaEngine.Core` | 7 |
-| `YamaEngine.Tests` | `YamaEngine.Audio` | 7 |
 | `YamaEngine.Tests` | `YamaEngine.Runtime` | 7 |
 | `YamaEditor.Pages` | `Windows.Foundation` | 6 |
 | `YamaEngine.Assets` | `YamaEngine.Prefabs` | 6 |
 | `YamaEngine.Editor` | `YamaEngine.Audio` | 6 |
 | `YamaEngine.Editor.CodeOss` | `YamaEngine.Reality` | 6 |
 | `YamaEngine.NPC.Runtime` | `YamaEngine.Physics.Reality` | 6 |
-| `YamaEngine.Physics` | `YamaEngine.Audio` | 6 |
-| `YamaEngine.Physics` | `YamaEngine.Modeling` | 6 |
-| `YamaEngine.Physics` | `YamaEngine.Particles` | 6 |
+| `YamaEngine.Tests` | `YamaEngine.Audio` | 6 |
 | `YamaEngine.Tests` | `YamaEngine.Physics` | 6 |
 | `YamaEditor.Pages` | `Windows.Storage.Pickers` | 5 |
 | `YamaEngine.Build` | `YamaEngine.Animation` | 5 |
@@ -261,7 +258,6 @@
 | `YamaEngine.Runtime.Physics` | `YamaEngine.Physics` | 4 |
 | `YamaEngine.Shaders` | `YamaEngine.RHI` | 4 |
 | `YamaEngine.Skinning` | `YamaEngine.Modeling` | 4 |
-| `YamaEngine.Tests` | `YamaEngine.NPC.Runtime` | 4 |
 | `YamaEngine.Tests` | `YamaEngine.Skinning` | 4 |
 | `PhysDiag` | `YamaEngine.Physics.Real` | 3 |
 | `YamaEditor.Controls` | `Windows.System` | 3 |
@@ -278,8 +274,8 @@
 | `YamaEngine.Tests` | `YamaEngine.Diagnostics` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.Editor.Panels` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.Materials` | 3 |
+| `YamaEngine.Tests` | `YamaEngine.NPC.Runtime` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.Physics.Real` | 3 |
-| `YamaEngine.Tests` | `YamaEngine.Physics.Reality` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.RHI` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.Vulkan` | 3 |
 | `YamaEditor.Dialogs` | `Windows.Storage.Pickers` | 2 |
@@ -315,6 +311,7 @@
 | `YamaEngine.Tests` | `YamaEngine.NPC.AiNpc` | 2 |
 | `YamaEngine.Tests` | `YamaEngine.Packages` | 2 |
 | `YamaEngine.Tests` | `YamaEngine.Particles` | 2 |
+| `YamaEngine.Tests` | `YamaEngine.Physics.Reality` | 2 |
 | `YamaEngine.Tests` | `YamaEngine.Prefabs` | 2 |
 | `YamaEngine.Tests` | `YamaEngine.Processing` | 2 |
 | `YamaEngine.Tests` | `YamaEngine.Projects` | 2 |
@@ -363,6 +360,5 @@
 | `YamaEngine.Tests` | `YamaEngine.Input.Enhanced` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.MicroCluster` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.Rendering.BokehKernel` | 1 |
-| `YamaEngine.Tests` | `YamaEngine.Sequencer` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.ShaderGraph` | 1 |
 | `YamaEngine.UI` | `YamaEngine.ECS` | 1 |

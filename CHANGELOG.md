@@ -5,10 +5,17 @@
 
 ## [Unreleased]
 
+### 收敛（2026-12-25 收尾）
+
+- 隔离 6 份零外部引用的死实现（3642 行）到 `ci/dead-duplicates/`，理由与未处理项见 `docs/DUPLICATE_CONVERGENCE.md`；`gen_api_reference.py` 排除隔离目录，API 参考口径收紧到 11429 类型 / 107258 成员签名。
+- `SmartObjectsDepthTests.cs` 补测确认为 Test 挂起（run 306 取消），保守隔离；最终 19 个深度测试参与编译、9 个隔离。
+- 全仓口径统一为 2103 文件 / 约 214.13 万行；官网、README、CHANGELOG 与本文件数字一致。
+
+
 ### 新增 / 修复（2026-12-25：交付面、官网口径与深度测试接入）
 
 - 交付面补齐：设置仓库 description、homepage（`https://kino-koki.github.io/Yama-Engine/`）、6 个 topics；启用 GitHub Pages（源 `/docs`）并新增 `docs/index.html` 入口；创建首个 prerelease `v0.1.0-prototype`，正文明确「非稳定版、不承诺对标 UE5 的能力、预算登记非实测」。
-- 官网与 README 口径对齐到 2100 文件 / 约 214.19 万行、2508 个候选用例；`status.html` / `status-en.html` 路线图把「真实 GPU 端到端验证」改为「崩溃根因与性能基线」、「工程卫生与 CI 闭环」改为已完成项，避免把已落地工作仍写成规划中。
+- 官网与 README 口径对齐到 2103 文件 / 约 214.13 万行、2508 个候选用例；`status.html` / `status-en.html` 路线图把「真实 GPU 端到端验证」改为「崩溃根因与性能基线」、「工程卫生与 CI 闭环」改为已完成项，避免把已落地工作仍写成规划中。
 - 分支深度测试逐个验证：25 个隔离候选各以 sibling commit 触发独立 CI run，16 个判定 success 后接入 `YamaEngine.Tests/`（参与编译总数达 19），8 个判定 failure、1 个未获判定者继续隔离；逐文件 sha 与结论见 `docs/DEPTH_TEST_LANDING.md`。
 - 实测记录 workflow 落地的硬约束：令牌仅 `repo` scope，git push、REST contents、Git Data API 三条路径写 `.github/workflows/` 均被拒（同 API 写 `docs/` 成功），4 份落地副本仍需网页端上传或带 `workflow` scope 的令牌。
 
@@ -28,12 +35,12 @@
 - 开销治理：`BrickCost` / `BrickBudgetLedger` / `BrickChangeSet` / `BrickDiagnostics`，
   10 个变体各有真实策略行为；`docs/brick-kit/budget/` 提供字段级开销账与操作预算矩阵。
   所有预算为**登记预算**，非真机性能实测，已在 README、指南与状态勘误中显式声明。
-- 重跑 `gen_api_reference.py`：抽取基线推进到 11480 类型 / 107901 成员签名 / 116 命名空间，
+- 重跑 `gen_api_reference.py`：抽取基线推进到 11429 类型 / 107258 成员签名 / 116 命名空间，
   `docs/api/` 与 `docs/deep-dive/` 共 364 份文档。
 - 重跑 `gen_contract_tests.py`：契约从 385 条 / 20 用例扩到 10359 条 / 320 用例，
   覆盖全部顶层 public 类型；生成器改为只扫描 csproj 实际编译文件、跟踪花括号深度排除嵌套类、
   跳过条件编译块，断言集合与编译集合差集为 0。
-- 规模口径推进到 tracked 2100 文件 / 约 214.19 万行（C# 1268 / 1006560；Markdown 529 / 882666；
+- 规模口径推进到 tracked 2103 文件 / 约 214.13 万行（C# 1268 / 1006560；Markdown 529 / 882666；
   JSON 29 / 211110）；README 与 `docs/STATUS_ALIGNMENT_2026-12-23.md` 第 9 节同步，并明确
   「文档行数 ≠ 引擎能力」「预算登记 ≠ 实测」。
 
@@ -71,7 +78,7 @@
 - 修正 `scripts/gen_contract_tests.py`：泛型类型的 CLR 全名需带 `` `arity `` 后缀（如 `YamaEngine.Core.SoftAssetPtr`1`），否则反射断言误报；同时修正同行中部的 `namespace` 声明识别、过滤构造函数名。首次云端运行暴露该问题（run 262 Test 步骤红），已按真实类型名重生成。
 
 - 新增 `scripts/gen_api_reference.py`：从 tracked C# 源码逐行抽取命名空间、类型声明、成员签名、using 依赖与源码注释，生成 `docs/api/`（总索引、65 份 by-subsystem、103 份 by-namespace、103 份 signatures 倒排索引）与 `docs/deep-dive/`（66 份子系统结构画像 + 命名空间依赖边）。抽取基线 9063 类型 / 69074 成员签名 / 103 命名空间；所有签名与行号可反查，生成命令 `python3 scripts/gen_api_reference.py`。
-- 规模口径推进到 tracked 1955 文件 / 约 214.19 万行可计行文本（C# 1206 文件 / 767771 行；Markdown 449 文件 / 289063 行）。README 与 `docs/STATUS_ALIGNMENT_2026-12-23.md` 第 8 节同步，并明确「文档行数 ≠ 引擎能力」。
+- 规模口径推进到 tracked 1955 文件 / 约 214.13 万行可计行文本（C# 1206 文件 / 767771 行；Markdown 449 文件 / 289063 行）。README 与 `docs/STATUS_ALIGNMENT_2026-12-23.md` 第 8 节同步，并明确「文档行数 ≠ 引擎能力」。
 - 分支合流：合入 20 个引擎实现文件（NPC/Runtime 11、Physics/Reality 8、YrDistributedCombustion）、20 个非 CI 资产（DeferredPBRSandbox、14 个 HLSL shader、EditorShaderCompiler、DCC/Reality 文档、ci 模板）、2 个经 CI 验证的深度测试；静态类型冲突扫描 0 命中，run 244 全步骤 success。
 - 清理 `YamaVulkanSandbox/` 下 4 个无引用的本机路径残留（build.ps1 / compile.rsp / inspect.rsp / local.NuGet.Config），`path_guard.py` 扫描面扩到 .rsp/.ps1/.csproj/.props/.config/.yml 并新增 4 类历史路径模式。
 - 26 个分支深度测试隔离于 `ci/quarantine-tests/`：一次性合入会让 xUnit Test 步骤挂起（run 245），CI 二分已定位 2 个单文件即失败的套件；仓库主门禁保持稳定全绿。

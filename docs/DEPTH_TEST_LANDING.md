@@ -2,13 +2,13 @@
 
 > 判定方法：每个候选构造以 main 为父的 sibling commit，push 到 `master` 触发独立 CI run；
 > 由云端 `dotnet test`（xUnit 适配层）给出 success/failure，不用吞异常、降阈值或 Compile Remove 制造假绿。
-> 25 个隔离候选逐一实测，24 个完成判定，1 个因 run 排队无结论，按「未验证」保守隔离。
+> 25 个隔离候选逐一实测，24 个完成判定，1 个补测后 Test 步骤挂起超 9 分钟（run 306 取消），按「不可接入」保守隔离。
 
 ## 判定汇总
 
 - 可接入并已移入 `YamaEngine.Tests/`：**16** 个
 - 判定失败，保留在 `ci/quarantine-tests/`：**8** 个
-- 未获判定，保守隔离：**1** 个
+- 挂起/未获判定，保守隔离：**1** 个
 
 ## 逐文件判定（sha 为探针 commit）
 
@@ -29,7 +29,7 @@
 | `NpcRuntimeTests.cs` | success | `1b85d6f3` |
 | `RealityCombustionDistributedTests.cs` | failure | `bd6682a6` |
 | `SimulationBridgeTests.cs` | success | `8ea1a9b8` |
-| `SmartObjectsDepthTests.cs` | unknown | `d4324a08` |
+| `SmartObjectsDepthTests.cs` | hang（Test 步骤 >9 分钟无结论，run 306 已取消） | `d4324a08` |
 | `UnityAssetDatabaseDepthTests.cs` | success | `efdf6e65` |
 | `UnityBuildPipelineDepthTests.cs` | success | `3a0c85bc` |
 | `UnityBundleVersionDepthTests.cs` | success | `d7406143` |

@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 315 |
-| 公开/受保护成员 | 2477 |
-| 涉及源文件 | 32 |
+| 类型声明 | 301 |
+| 公开/受保护成员 | 2381 |
+| 涉及源文件 | 31 |
 
 ---
 
@@ -316,17 +316,3 @@
 | `VorbisCodebook` | `class` | 36 | `YamaEngine/Audio/VorbisDecoder.cs` | 333 |
 | `MdctLookup` | `class` | 10 | `YamaEngine/Audio/VorbisDecoder.cs` | 1421 |
 | `WasapiAudioOutput` | `class` | 17 | `YamaEngine/Audio/WasapiAudioOutput.cs` | 22 |
-| `WwiseNative` | `class` | 7 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 21 |
-| `AkTransform` | `struct` | 5 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 101 |
-| `WwiseActionType` | `enum` | 0 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 129 |
-| `WwiseFadeCurve` | `enum` | 0 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 137 |
-| `WwisePreparationType` | `enum` | 0 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 148 |
-| `WwiseBank` | `class` | 7 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 155 |
-| `WwiseEvent` | `class` | 6 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 189 |
-| `WwiseRTPC` | `class` | 5 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 220 |
-| `WwiseSwitch` | `class` | 5 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 250 |
-| `WwiseState` | `class` | 5 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 272 |
-| `WwiseBus` | `class` | 7 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 295 |
-| `WwiseAudioSource` | `class` | 17 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 330 |
-| `WwiseAudioListener` | `class` | 9 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 394 |
-| `WwiseAudioSystem` | `class` | 23 | `YamaEngine/Audio/WwiseAudioSystem.cs` | 422 |

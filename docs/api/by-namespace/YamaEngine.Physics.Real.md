@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 32 |
-| 公开/受保护成员 | 310 |
-| 涉及源文件 | 8 |
+| 类型声明 | 28 |
+| 公开/受保护成员 | 251 |
+| 涉及源文件 | 7 |
 
 ---
 
@@ -34,10 +34,6 @@
 | `Solver` | `class` | 3 | `YamaEngine/Physics/Real/Constraints.cs` | 175 |
 | `Contact` | `struct` | 18 | `YamaEngine/Physics/Real/ContactManager.cs` | 10 |
 | `ContactManager` | `class` | 8 | `YamaEngine/Physics/Real/ContactManager.cs` | 39 |
-| `EnhancedContact` | `struct` | 26 | `YamaEngine/Physics/Real/EnhancedContactSolver.cs` | 32 |
-| `EnhancedSolverSettings` | `class` | 12 | `YamaEngine/Physics/Real/EnhancedContactSolver.cs` | 78 |
-| `EnhancedContactSolver` | `class` | 14 | `YamaEngine/Physics/Real/EnhancedContactSolver.cs` | 120 |
-| `SolverStats` | `struct` | 7 | `YamaEngine/Physics/Real/EnhancedContactSolver.cs` | 724 |
 | `PhysicsComponent` | `class` | 33 | `YamaEngine/Physics/Real/PhysicsComponent.cs` | 8 |
 | `RealPhysicsEngineExtensions` | `class` | 1 | `YamaEngine/Physics/Real/PhysicsComponent.cs` | 268 |
 | `RealPhysicsEngine` | `class` | 22 | `YamaEngine/Physics/Real/RealPhysicsEngine.cs` | 12 |

@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 265 |
-| 公开/受保护成员 | 3611 |
-| 涉及源文件 | 238 |
+| 类型声明 | 256 |
+| 公开/受保护成员 | 3310 |
+| 涉及源文件 | 229 |
 
 ---
 
@@ -26,7 +26,7 @@
 | `AnimationPlayerExtraDepthTests` | `class` | 15 | `YamaEngine.Tests/AnimationPlayerExtraDepthTests.cs` | 10 |
 | `AnimationStateMachineTests` | `class` | 4 | `YamaEngine.Tests/AnimationStateMachineTests.cs` | 18 |
 | `AnimationTests` | `class` | 14 | `YamaEngine.Tests/AnimationTests.cs` | 18 |
-| `ApiSurfaceContractTests` | `class` | 20 | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 13 |
+| `ApiSurfaceContractTests` | `class` | 89 | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 13 |
 | `Area2DTests` | `class` | 15 | `YamaEngine.Tests/Area2DTests.cs` | 12 |
 | `AssetDatabaseTests` | `class` | 2 | `YamaEngine.Tests/AssetDatabaseTests.cs` | 12 |
 | `FakeTexture` | `class` | 0 | `YamaEngine.Tests/AssetHandleDepthTests.cs` | 14 |
@@ -61,6 +61,7 @@
 | `CelAnimStateMachine2DDepthTests` | `class` | 14 | `YamaEngine.Tests/CelAnimStateMachine2DDepthTests.cs` | 14 |
 | `CelBehaviorTreeV2DepthTests` | `class` | 68 | `YamaEngine.Tests/CelBehaviorTreeV2DepthTests.cs` | 13 |
 | `CelCameraProjectionDepthTests` | `class` | 14 | `YamaEngine.Tests/CelCameraProjectionDepthTests.cs` | 9 |
+| `CelGOAPDepthTests` | `class` | 47 | `YamaEngine.Tests/CelGOAPDepthTests.cs` | 13 |
 | `CelGame2DDepthTests` | `class` | 14 | `YamaEngine.Tests/CelGame2DDepthTests.cs` | 10 |
 | `CelParticleSystem2DDepthTests` | `class` | 20 | `YamaEngine.Tests/CelParticleSystem2DDepthTests.cs` | 17 |
 | `CelPhysics2DDepthTests` | `class` | 23 | `YamaEngine.Tests/CelPhysics2DDepthTests.cs` | 11 |
@@ -102,6 +103,7 @@
 | `EQSTests` | `class` | 6 | `YamaEngine.Tests/EQSTests.cs` | 19 |
 | `EditorAssetPipelineV2Tests` | `class` | 3 | `YamaEngine.Tests/EditorAssetPipelineV2Tests.cs` | 11 |
 | `EditorTests` | `class` | 5 | `YamaEngine.Tests/EditorTests.cs` | 13 |
+| `EnhancedPerceptionDepthTests` | `class` | 46 | `YamaEngine.Tests/EnhancedPerceptionDepthTests.cs` | 15 |
 | `FileSystemDepthTests` | `class` | 5 | `YamaEngine.Tests/FileSystemDepthTests.cs` | 12 |
 | `FixedStepClockTests` | `class` | 10 | `YamaEngine.Tests/FixedStepClockTests.cs` | 11 |
 | `FlowVFXDepthTests` | `class` | 26 | `YamaEngine.Tests/FlowVFXDepthTests.cs` | 19 |
@@ -123,14 +125,18 @@
 | `KinematicBody2DTests` | `class` | 9 | `YamaEngine.Tests/KinematicBody2DTests.cs` | 11 |
 | `KnownLimitations` | `class` | 0 | `YamaEngine.Tests/KnownLimitations.cs` | 21 |
 | `Gap` | `class` | 10 | `YamaEngine.Tests/KnownLimitations.cs` | 23 |
+| `LLMIntelligenceDepthTests` | `class` | 51 | `YamaEngine.Tests/LLMIntelligenceDepthTests.cs` | 16 |
 | `LODDepthTests` | `class` | 9 | `YamaEngine.Tests/LODDepthTests.cs` | 19 |
 | `Light2DDepthTests` | `class` | 15 | `YamaEngine.Tests/Light2DDepthTests.cs` | 15 |
+| `MassCrowdDepthTests` | `class` | 45 | `YamaEngine.Tests/MassCrowdDepthTests.cs` | 14 |
 | `MaterialTests` | `class` | 3 | `YamaEngine.Tests/MaterialTests.cs` | 12 |
 | `MecanimDepthTests` | `class` | 20 | `YamaEngine.Tests/MecanimDepthTests.cs` | 22 |
 | `MeshTests` | `class` | 6 | `YamaEngine.Tests/MeshTests.cs` | 12 |
 | `MicroClusterVisibilityTests` | `class` | 7 | `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 20 |
 | `MontageNotifyTests` | `class` | 12 | `YamaEngine.Tests/MontageNotifyTests.cs` | 19 |
 | `MovieRenderAndPngTests` | `class` | 28 | `YamaEngine.Tests/MovieRenderAndPngTests.cs` | 16 |
+| `NavMeshBakingRealDepthTests` | `class` | 31 | `YamaEngine.Tests/NavMeshBakingRealDepthTests.cs` | 14 |
+| `NavMeshQueryRealDepthTests` | `class` | 39 | `YamaEngine.Tests/NavMeshQueryRealDepthTests.cs` | 15 |
 | `NavMeshQueryTests` | `class` | 28 | `YamaEngine.Tests/NavMeshQueryTests.cs` | 16 |
 | `Navigation2DTests` | `class` | 18 | `YamaEngine.Tests/Navigation2DTests.cs` | 11 |
 | `NetworkDepthTests` | `class` | 24 | `YamaEngine.Tests/NetworkDepthTests.cs` | 21 |
@@ -144,6 +150,8 @@
 | `FailLLMProvider` | `class` | 5 | `YamaEngine.Tests/NpcBrainTests.cs` | 763 |
 | `NpcBrainWiringTests` | `class` | 12 | `YamaEngine.Tests/NpcBrainWiringTests.cs` | 14 |
 | `NpcPerceptionRenderLodTests` | `class` | 3 | `YamaEngine.Tests/NpcPerceptionRenderLodTests.cs` | 15 |
+| `NpcRuntimeDeepTests` | `class` | 27 | `YamaEngine.Tests/NpcRuntimeDeepTests.cs` | 10 |
+| `NpcRuntimeTests` | `class` | 23 | `YamaEngine.Tests/NpcRuntimeTests.cs` | 9 |
 | `MockLLMProvider` | `class` | 7 | `YamaEngine.Tests/NpcTests.cs` | 14 |
 | `NpcTests` | `class` | 13 | `YamaEngine.Tests/NpcTests.cs` | 42 |
 | `ORCAAvoidanceTests` | `class` | 10 | `YamaEngine.Tests/ORCAAvoidanceTests.cs` | 15 |
@@ -202,6 +210,7 @@
 | `ShaderGraphDepthTests` | `class` | 27 | `YamaEngine.Tests/ShaderGraphDepthTests.cs` | 22 |
 | `ShaderMaterialTests` | `class` | 17 | `YamaEngine.Tests/ShaderMaterialTests.cs` | 10 |
 | `ShurikenParticleDepthTests` | `class` | 30 | `YamaEngine.Tests/ShurikenParticleDepthTests.cs` | 20 |
+| `SimulationBridgeTests` | `class` | 12 | `YamaEngine.Tests/SimulationBridgeTests.cs` | 10 |
 | `SkinningDepthTests` | `class` | 18 | `YamaEngine.Tests/SkinningDepthTests.cs` | 18 |
 | `SpatialReasoningTests` | `class` | 11 | `YamaEngine.Tests/SpatialReasoningTests.cs` | 13 |
 | `Sprite2DCameraTests` | `class` | 13 | `YamaEngine.Tests/Sprite2DCameraTests.cs` | 13 |
@@ -224,10 +233,18 @@
 | `UIControlsDepthTests` | `class` | 17 | `YamaEngine.Tests/UIControlsDepthTests.cs` | 23 |
 | `UILayoutDepthTests` | `class` | 11 | `YamaEngine.Tests/UILayoutDepthTests.cs` | 10 |
 | `UnityAssetBundleDepthTests` | `class` | 14 | `YamaEngine.Tests/UnityAssetBundleDepthTests.cs` | 11 |
+| `UnityAssetDatabaseDepthTests` | `class` | 11 | `YamaEngine.Tests/UnityAssetDatabaseDepthTests.cs` | 11 |
+| `UnityBuildPipelineDepthTests` | `class` | 19 | `YamaEngine.Tests/UnityBuildPipelineDepthTests.cs` | 11 |
+| `UnityBundleVersionDepthTests` | `class` | 11 | `YamaEngine.Tests/UnityBundleVersionDepthTests.cs` | 11 |
+| `UnityColorGradingDepthTests` | `class` | 24 | `YamaEngine.Tests/UnityColorGradingDepthTests.cs` | 12 |
+| `UnityCoroutineYieldDepthTests` | `class` | 20 | `YamaEngine.Tests/UnityCoroutineYieldDepthTests.cs` | 12 |
+| `UnityEditorSerializationDepthTests` | `class` | 11 | `YamaEngine.Tests/UnityEditorSerializationDepthTests.cs` | 10 |
 | `UnityLightingDepthTests` | `class` | 10 | `YamaEngine.Tests/UnityLightingDepthTests.cs` | 12 |
+| `UnityPackageVersionDepthTests` | `class` | 22 | `YamaEngine.Tests/UnityPackageVersionDepthTests.cs` | 10 |
 | `UnityPhysicsDepthTests` | `class` | 24 | `YamaEngine.Tests/UnityPhysicsDepthTests.cs` | 12 |
 | `UnityPostProcessDepthTests` | `class` | 16 | `YamaEngine.Tests/UnityPostProcessDepthTests.cs` | 13 |
 | `UnityReflectionProbeDepthTests` | `class` | 7 | `YamaEngine.Tests/UnityReflectionProbeDepthTests.cs` | 11 |
+| `UnitySceneManagerDepthTests` | `class` | 21 | `YamaEngine.Tests/UnitySceneManagerDepthTests.cs` | 10 |
 | `UtilityAIAndPathSmootherTests` | `class` | 19 | `YamaEngine.Tests/UtilityAIAndPathSmootherTests.cs` | 15 |
 | `VFXTests` | `class` | 6 | `YamaEngine.Tests/VFXTests.cs` | 13 |
 | `VisualBlueprintRuntimeTests` | `class` | 8 | `YamaEngine.Tests/VisualBlueprintRuntimeTests.cs` | 22 |
@@ -254,29 +271,3 @@
 | `RenderTests` | `class` | 9 | `YamaEngine/Testing/RenderTests.cs` | 10 |
 | `RuntimeTests` | `class` | 9 | `YamaEngine/Testing/RuntimeTests.cs` | 9 |
 | `SceneTests` | `class` | 5 | `YamaEngine/Testing/SceneTests.cs` | 9 |
-| `AdvancedNavigationDepthTests` | `class` | 32 | `ci/quarantine-tests/AdvancedNavigationDepthTests.cs` | 14 |
-| `AudioDSPRealDepthTests` | `class` | 75 | `ci/quarantine-tests/AudioDSPRealDepthTests.cs` | 13 |
-| `CelEQSDepthTests` | `class` | 51 | `ci/quarantine-tests/CelEQSDepthTests.cs` | 14 |
-| `CelFSMDepthTests` | `class` | 30 | `ci/quarantine-tests/CelFSMDepthTests.cs` | 10 |
-| `CelGOAPDepthTests` | `class` | 47 | `ci/quarantine-tests/CelGOAPDepthTests.cs` | 13 |
-| `CelStateTreeDepthTests` | `class` | 68 | `ci/quarantine-tests/CelStateTreeDepthTests.cs` | 14 |
-| `EnhancedPerceptionDepthTests` | `class` | 46 | `ci/quarantine-tests/EnhancedPerceptionDepthTests.cs` | 15 |
-| `LLMIntelligenceDepthTests` | `class` | 51 | `ci/quarantine-tests/LLMIntelligenceDepthTests.cs` | 16 |
-| `MassCrowdDepthTests` | `class` | 45 | `ci/quarantine-tests/MassCrowdDepthTests.cs` | 14 |
-| `NavMeshBakingRealDepthTests` | `class` | 31 | `ci/quarantine-tests/NavMeshBakingRealDepthTests.cs` | 14 |
-| `NavMeshQueryRealDepthTests` | `class` | 39 | `ci/quarantine-tests/NavMeshQueryRealDepthTests.cs` | 15 |
-| `NpcRuntimeDeepTests` | `class` | 27 | `ci/quarantine-tests/NpcRuntimeDeepTests.cs` | 10 |
-| `NpcRuntimeRegression` | `class` | 14 | `ci/quarantine-tests/NpcRuntimeRegression.cs` | 11 |
-| `NpcRuntimeTests` | `class` | 23 | `ci/quarantine-tests/NpcRuntimeTests.cs` | 9 |
-| `RealityCombustionDistributedTests` | `class` | 8 | `ci/quarantine-tests/RealityCombustionDistributedTests.cs` | 13 |
-| `SimulationBridgeTests` | `class` | 12 | `ci/quarantine-tests/SimulationBridgeTests.cs` | 10 |
-| `SmartObjectsDepthTests` | `class` | 51 | `ci/quarantine-tests/SmartObjectsDepthTests.cs` | 15 |
-| `UnityAssetDatabaseDepthTests` | `class` | 11 | `ci/quarantine-tests/UnityAssetDatabaseDepthTests.cs` | 11 |
-| `UnityBuildPipelineDepthTests` | `class` | 19 | `ci/quarantine-tests/UnityBuildPipelineDepthTests.cs` | 11 |
-| `UnityBundleVersionDepthTests` | `class` | 11 | `ci/quarantine-tests/UnityBundleVersionDepthTests.cs` | 11 |
-| `UnityCinemachineDepthTests` | `class` | 41 | `ci/quarantine-tests/UnityCinemachineDepthTests.cs` | 15 |
-| `UnityColorGradingDepthTests` | `class` | 24 | `ci/quarantine-tests/UnityColorGradingDepthTests.cs` | 12 |
-| `UnityCoroutineYieldDepthTests` | `class` | 20 | `ci/quarantine-tests/UnityCoroutineYieldDepthTests.cs` | 12 |
-| `UnityEditorSerializationDepthTests` | `class` | 11 | `ci/quarantine-tests/UnityEditorSerializationDepthTests.cs` | 10 |
-| `UnityPackageVersionDepthTests` | `class` | 22 | `ci/quarantine-tests/UnityPackageVersionDepthTests.cs` | 10 |
-| `UnitySceneManagerDepthTests` | `class` | 21 | `ci/quarantine-tests/UnitySceneManagerDepthTests.cs` | 10 |

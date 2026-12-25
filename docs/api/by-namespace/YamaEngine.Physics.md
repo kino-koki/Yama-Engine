@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 631 |
-| 公开/受保护成员 | 5761 |
-| 涉及源文件 | 72 |
+| 类型声明 | 614 |
+| 公开/受保护成员 | 5631 |
+| 涉及源文件 | 69 |
 
 ---
 
@@ -206,15 +206,6 @@
 | `DistanceConstraint` | `class` | 4 | `YamaEngine/Physics/Constraints.cs` | 273 |
 | `ConstraintFactory` | `class` | 8 | `YamaEngine/Physics/Constraints.cs` | 328 |
 | `ContactSolver` | `class` | 22 | `YamaEngine/Physics/ContactSolver.cs` | 28 |
-| `FrictionConfig` | `struct` | 5 | `YamaEngine/Physics/ContactSolverEnhanced.cs` | 30 |
-| `EnhancedContactSolverData` | `struct` | 18 | `YamaEngine/Physics/ContactSolverEnhanced.cs` | 58 |
-| `ContactSolverEnhanced` | `class` | 4 | `YamaEngine/Physics/ContactSolverEnhanced.cs` | 107 |
-| `FractureMethod` | `enum` | 0 | `YamaEngine/Physics/DestructibleSystem.cs` | 49 |
-| `FractureRequest` | `class` | 6 | `YamaEngine/Physics/DestructibleSystem.cs` | 64 |
-| `FractureResult` | `class` | 6 | `YamaEngine/Physics/DestructibleSystem.cs` | 88 |
-| `FractureProcessor` | `class` | 2 | `YamaEngine/Physics/DestructibleSystem.cs` | 113 |
-| `DestructibleSystem` | `class` | 16 | `YamaEngine/Physics/DestructibleSystem.cs` | 491 |
-| `ChunkState` | `enum` | 16 | `YamaEngine/Physics/DestructibleSystem.cs` | 550 |
 | `DestructionType` | `enum` | 0 | `YamaEngine/Physics/DestructionSystem.cs` | 25 |
 | `Fragment` | `struct` | 9 | `YamaEngine/Physics/DestructionSystem.cs` | 34 |
 | `DestructionSystem` | `class` | 25 | `YamaEngine/Physics/DestructionSystem.cs` | 50 |
@@ -291,14 +282,6 @@
 | `ISupportShape` | `interface` | 0 | `YamaEngine/Physics/NarrowphaseSystem.cs` | 70 |
 | `NarrowphaseSystem` | `class` | 15 | `YamaEngine/Physics/NarrowphaseSystem.cs` | 81 |
 | `TriangleShape` | `class` | 9 | `YamaEngine/Physics/NarrowphaseSystem.cs` | 1189 |
-| `PBDParticle` | `struct` | 9 | `YamaEngine/Physics/PBDSolver.cs` | 34 |
-| `PBDConstraintType` | `enum` | 0 | `YamaEngine/Physics/PBDSolver.cs` | 59 |
-| `IPBDConstraint` | `interface` | 0 | `YamaEngine/Physics/PBDSolver.cs` | 73 |
-| `DistancePBDConstraint` | `struct` | 7 | `YamaEngine/Physics/PBDSolver.cs` | 86 |
-| `CollisionPBDConstraint` | `struct` | 7 | `YamaEngine/Physics/PBDSolver.cs` | 129 |
-| `VolumePBDConstraint` | `struct` | 6 | `YamaEngine/Physics/PBDSolver.cs` | 182 |
-| `ShapeMatchingPBDConstraint` | `struct` | 8 | `YamaEngine/Physics/PBDSolver.cs` | 249 |
-| `PBDSolver` | `class` | 20 | `YamaEngine/Physics/PBDSolver.cs` | 402 |
 | `ParticleType` | `enum` | 0 | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 34 |
 | `ParticleBehavior` | `enum` | 0 | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 50 |
 | `ParticleSystemConfig` | `struct` | 21 | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 80 |

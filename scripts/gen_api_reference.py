@@ -54,6 +54,9 @@ KEY_SYMBOLS = ('EngineApplication', 'SceneRendererReal', 'ReSTIRPipeline', 'SVGF
 
 def extract():
     files = subprocess.check_output(['git', 'ls-files', '*.cs'], cwd=ROOT, text=True).splitlines()
+    # 隔离源码（未通过 CI 验证的深度测试、静态收敛的死实现）不参与 API 参考：
+    # 它们不在 csproj 编译集中，纳入会让索引口径大于实际可编译面。
+    files = [f for f in files if not f.startswith(('ci/quarantine-tests/', 'ci/dead-duplicates/'))]
     types = []
     refs = {}
     for rel in files:
