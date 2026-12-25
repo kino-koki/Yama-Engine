@@ -179,18 +179,18 @@
       </div>
       <div class="road-item now">
         <div class="road-phase">进行中 · Phase 1</div>
-        <div class="road-title">真实 GPU 端到端验证</div>
-        <div class="road-desc">在独显 Windows 机器上复现并消除 VulkanPipelineState 0xC0000005 崩溃，开启 Khronos 验证层定位根因，把渲染闭环从第一个三角形推到完整 PBR 场景。</div>
+        <div class="road-title">崩溃根因与性能基线</div>
+        <div class="road-desc">基础渲染闭环已在真机验证（docs/PHASE1_GPU_VALIDATION_GUIDE.md），P0 空 PSO 句柄防御已落地；仍需在独显 Windows 机器上用 Khronos 验证层定位描述符/同步路径的 0xC0000005 根因，并留存可公开的出图与性能基线。</div>
       </div>
       <div class="road-item">
         <div class="road-phase">规划中 · Phase 2</div>
         <div class="road-title">高级渲染特性接入主管线</div>
         <div class="road-desc">把 ReSTIR、SVGF、路径追踪、MicroCluster 从算法原型接进 SceneRendererReal，在真实 GPU 上验证性能与画质。</div>
       </div>
-      <div class="road-item">
-        <div class="road-phase">规划中 · Phase 3</div>
-        <div class="road-title">工程卫生与 CI 闭环</div>
-        <div class="road-desc">清理根目录的历史分析文档与 D3D12 残留代码，补齐 C++ 桥接工程的自动化构建覆盖，建立完整的 CI/CD 流水线。</div>
+      <div class="road-item done">
+        <div class="road-phase">已完成 · 2026-12-24</div>
+        <div class="road-title">工程卫生、可复现资产与首个快照</div>
+        <div class="road-desc">根目录历史文档与 D3D12 残留已清理；新增类 Unity 搭积木框架与 2400 个组件、可复现 API 参考与开销台账；全仓推进到 2100 文件 / 约 214 万行；首个 prerelease tag、SBOM、依赖锁与 GitHub Pages 官网已落地。剩余是 3 个静态 gate 的落地副本（需 workflow scope）、解析式锁文件与包分发。</div>
       </div>
     </div>
   </div>

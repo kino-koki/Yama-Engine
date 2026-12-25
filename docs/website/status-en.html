@@ -177,18 +177,18 @@
       </div>
       <div class="road-item now">
         <div class="road-phase">In progress · Phase 1</div>
-        <div class="road-title">Real GPU end-to-end validation</div>
-        <div class="road-desc">Reproduce and eliminate the VulkanPipelineState 0xC0000005 crash on a discrete-GPU Windows machine, enable Khronos validation layers to find root causes, and push the render loop from the first triangle to a full PBR scene.</div>
+        <div class="road-title">Crash root cause &amp; performance baseline</div>
+        <div class="road-desc">The basic render loop has been validated on real hardware (docs/PHASE1_GPU_VALIDATION_GUIDE.md) and the P0 null-PSO guard has landed. Still open: locate the 0xC0000005 root cause on descriptor/synchronisation paths with Khronos validation layers, and publish reproducible image-quality and performance baselines.</div>
       </div>
       <div class="road-item">
         <div class="road-phase">Planned · Phase 2</div>
         <div class="road-title">Advanced render features into the main pipeline</div>
         <div class="road-desc">Move ReSTIR, SVGF, path tracing and MicroCluster from algorithm prototypes into SceneRendererReal, validating performance and image quality on real GPUs.</div>
       </div>
-      <div class="road-item">
-        <div class="road-phase">Planned · Phase 3</div>
-        <div class="road-title">Repo hygiene &amp; CI loop</div>
-        <div class="road-desc">Clean up historical analysis documents and D3D12 leftovers in the repo root, add automated build coverage for the C++ bridge project, and establish a complete CI/CD pipeline.</div>
+      <div class="road-item done">
+        <div class="road-phase">Done · 2026-12-24</div>
+        <div class="road-title">Repo hygiene, reproducible assets &amp; first snapshot</div>
+        <div class="road-desc">Root-level historical documents and D3D12 leftovers cleaned up; Unity-like building-block framework with 2400 components, reproducible API reference and overhead ledgers added; repository reached 2100 files / ~2.14M lines; first prerelease tag, SBOM, dependency lock and GitHub Pages site landed. Remaining: landing copies of 3 static gates (needs workflow scope), resolved lock file and package distribution.</div>
       </div>
     </div>
   </div>

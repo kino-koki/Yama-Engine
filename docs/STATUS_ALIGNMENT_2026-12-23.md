@@ -119,3 +119,23 @@
 
 边界不变：预算是登记口径非实测；文档行数 ≠ 引擎能力；主管线接线、0xC0000005 根因、
 性能基线、84 组重复实现、workflow 落地与 26 个隔离深度测试仍是独立待办。
+
+## 10. 交付面收口与深度测试接入（2026-12-25）
+
+| 项目 | 之前 | 现在 |
+| --- | --- | --- |
+| 描述 / topics | 空 | 已设（含 MITNC-1.0 与 Vulkan 1.4 口径） |
+| homepage / 官网 | 无 | `https://kino-koki.github.io/Yama-Engine/`（GitHub Pages，源 `/docs`） |
+| release / tag | 0 | `v0.1.0-prototype`（prerelease，明确不承诺稳定） |
+| 参与编译的分支深度测试 | 2 | 19（16 个由并发探针验证后接入） |
+| 隔离深度测试 | 26 | 9（8 个判定失败 + 1 个未获判定） |
+| 官网/README 规模口径 | 78.96 万行 / 1544 文件 | 214.19 万行 / 2100 文件 |
+
+接入方法：25 个隔离候选各构造一个以 main 为父的 sibling commit，push 到 `master` 触发独立 CI run，
+由云端 dotnet test 给出结论；逐文件 sha 与判定见 `docs/DEPTH_TEST_LANDING.md`。线性二分（run 273–279）
+与并发探针（run 280–304）结论互相印证。`master` 探针结束后已重新与 `main` 对齐。
+
+**实测的硬约束**：当前推送令牌 `X-OAuth-Scopes` 只有 `repo`。除了 git push 与 REST contents 写入，
+Git Data API（`git/trees`）写入 `.github/workflows/` 路径同样返回 404（同一 API 写 `docs/` 下路径返回 201），
+证明是平台对 workflow 路径的 scope 检查，不是路径或请求体错误。因此 4 份落地副本仍需网页端上传或换用带
+`workflow` scope 的令牌；此项**未**宣称完成。

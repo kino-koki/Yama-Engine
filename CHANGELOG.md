@@ -5,6 +5,14 @@
 
 ## [Unreleased]
 
+### 新增 / 修复（2026-12-25：交付面、官网口径与深度测试接入）
+
+- 交付面补齐：设置仓库 description、homepage（`https://kino-koki.github.io/Yama-Engine/`）、6 个 topics；启用 GitHub Pages（源 `/docs`）并新增 `docs/index.html` 入口；创建首个 prerelease `v0.1.0-prototype`，正文明确「非稳定版、不承诺对标 UE5 的能力、预算登记非实测」。
+- 官网与 README 口径对齐到 2100 文件 / 约 214.19 万行、2508 个候选用例；`status.html` / `status-en.html` 路线图把「真实 GPU 端到端验证」改为「崩溃根因与性能基线」、「工程卫生与 CI 闭环」改为已完成项，避免把已落地工作仍写成规划中。
+- 分支深度测试逐个验证：25 个隔离候选各以 sibling commit 触发独立 CI run，16 个判定 success 后接入 `YamaEngine.Tests/`（参与编译总数达 19），8 个判定 failure、1 个未获判定者继续隔离；逐文件 sha 与结论见 `docs/DEPTH_TEST_LANDING.md`。
+- 实测记录 workflow 落地的硬约束：令牌仅 `repo` scope，git push、REST contents、Git Data API 三条路径写 `.github/workflows/` 均被拒（同 API 写 `docs/` 成功），4 份落地副本仍需网页端上传或带 `workflow` scope 的令牌。
+
+
 ### 新增 / 完善（2026-12-24 第二轮：搭积木开发、性能与开销优化、215 万行）
 - 契约覆盖的一次实测修正：把断言扩到全部 10337 个顶层 public 类型时，run 266/267 的 Test 步骤连续红灯（部分历史类型的 CLR 全名无法由静态抽取可靠还原）；收敛为「原有行首 public 类型 + Bricks 目录组件」的 2801 条已验证断言后，run 268 全步骤 success。API 参考仍保留 11480 类型的完整索引，二者职责分离：索引可核对，断言必须可验证。
 

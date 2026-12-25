@@ -60,7 +60,7 @@
 **仍需补齐的真实短板（按 2026-12-23 实测口径）：**
 - **接线缺口**：基础渲染闭环已在真机验证（`docs/PHASE1_GPU_VALIDATION_GUIDE.md`），但 `ReSTIRPipeline`/`SVGFPipeline`/`PathTracer` 尚未被 `SceneRendererReal` 调用；`MicroClusterVisibility` 已有 CPU 剔除 + LOD + GPU pass 录制并接入事件，但无画面质量或性能数据。
 - **运行时根因未定位**：`VulkanCommandList.SetPipelineState` 的空 PSO 句柄路径已转为托管异常（P0 防御落地），但 0xC0000005 在描述符/同步等未覆盖路径仍可能复现；编辑器/C++ 桥接不在无头门禁内。
-- **交付面弱**：无 release、无 tag、无包分发；已补声明式 `docs/SBOM.json`（CycloneDX 1.5）与 `docs/DEPENDENCY_LOCK.md`，但仍缺解析式 `packages.lock.json` 与传递依赖图；官网与文档的许可证口径曾长期滞后于 `LICENSE`（本次已统一为 MITNC-1.0）。
+- **交付面**：已有首个 prerelease tag `v0.1.0-prototype`、声明式 `docs/SBOM.json`（CycloneDX 1.5）与 `docs/DEPENDENCY_LOCK.md`，并启用 GitHub Pages（`https://kino-koki.github.io/Yama-Engine/`，源 `/docs`）与仓库 homepage/description/topics；仍缺包分发、解析式 `packages.lock.json` 与传递依赖图。官网与文档的许可证口径曾长期滞后于 `LICENSE`（已统一为 MITNC-1.0）。
 - **工程历史**：2026-08-07 实测 1414 个编译错误、2026-11-01 清零；`Directory.Build.props` 显式抑制 44 类警告，「0 错误 0 警告」是抑制后口径；重复实现多组、活跃调用链很窄。
 
 ---
@@ -175,7 +175,7 @@ dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
 
 1. **主管线接线**：让 `SceneRendererReal` 真正调用 `ReSTIRPipeline`/`SVGFPipeline`/`PathTracer`，并留存出图与性能基线（目前零公开性能数据）。
 2. **运行时根因**：定位 0xC0000005 在描述符生命周期/同步原语/资源销毁竞态处的来源，而非只依赖空 PSO 句柄的托管防御。
-3. **分支合流收口**：已合入 20 个引擎实现文件（NPC/Runtime、Physics/Reality、YrDistributedCombustion）、20 个资产与文档、2 个经 CI 验证的深度测试；剩余 26 个分支深度测试因会让 xUnit Test 步骤挂起/失败，暂隔离在 `ci/quarantine-tests/`，需逐个二分验证后再接入（首个已定位 `AdvancedNavigationDepthTests.cs` 与 `AudioDSPRealDepthTests.cs` 单文件即失败）。
+3. **分支合流收口**：已合入 20 个引擎实现文件（NPC/Runtime、Physics/Reality、YrDistributedCombustion）、20 个资产与文档、以及经云端 CI 逐个验证的 19 个深度测试；剩余 9 个判定失败/未获判定者隔离在 `ci/quarantine-tests/`，逐文件 sha 与结论见 `docs/DEPTH_TEST_LANDING.md`。
 4. **门禁落地**：`build.yml` 仍是唯一 active workflow；另 3 个静态 gate 与扩容版构建矩阵已备好落地副本（`ci/repo-guards.yml`、`ci/codeoss-gate.yml`、`ci/godot3-capability-gate.yml`、`ci/build.matrix.yml`），但推送令牌缺 `workflow` scope，`.github/workflows/` 变更会被 GitHub 拒绝，需在网页端上传/覆盖或换用带 `workflow` scope 的令牌（见 `docs/STATUS_ALIGNMENT_2026-12-23.md` 第 7 节）。落地后 3 个 sln 外工程将首次进 CI（信息项 job）；11 个孤儿源码的可选编译入口方案经 CI 实测导致 Restore 失败已撤回，改为静态判定 + 待具备 SDK 的环境验证；YamaEditor / YamaEngineBridge 仍受 Windows App SDK / VS MSBuild 环境限制；解析式 `packages.lock.json` 待具备 SDK 的环境生成。
 5. **重复实现收敛**：84 组近似重复实现中，静态判定无人调用的 19 份多于在用的 14 份，需逐组确认活跃实现并清理死代码。
 
