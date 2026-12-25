@@ -211,6 +211,8 @@ def emit_plan(entries):
         '        // 探针分段常量：默认全量；CI 定位失败条目时可构造 sibling commit 缩窄范围。',
         '        public const int ProbeFrom = 0;',
         '        public const int ProbeTo = Count;',
+        '        // 按执行方式探针：空串表示全量；CI 定位失败条目时可填 method/component/ctor/field/prop。',
+        '        public const string ProbeKind = "";',
         '',
         '        private static int _executions;',
         '        /// <summary>累计真实执行条目次数（确定性，不含墙钟）。</summary>',
@@ -274,6 +276,8 @@ def emit_plan(entries):
           '        {',
           '            _executions++;',
           '            if (index < ProbeFrom || index >= ProbeTo) return "skipped";',
+          '            if (ProbeKind.Length > 0 &&',
+          '                !string.Equals(_kinds[index], ProbeKind, StringComparison.Ordinal)) return "skipped";',
           '            switch (index)',
           '            {',
     ]
