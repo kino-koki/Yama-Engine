@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Tests`
 
-> 3523 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 3611 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 3523 |
-| 不同成员名 | 3356 |
-| 涉及类型 | 244 |
+| 签名条数 | 3611 |
+| 不同成员名 | 3444 |
+| 涉及类型 | 245 |
 
 ---
 
@@ -487,10 +487,9 @@
 | `TestApiSurface_Rendering_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 365 |
 | `TestApiSurface_Rendering_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 405 |
 | `TestApiSurface_Rendering_2` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_2()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 445 |
-| `TestApiSurface_Scripting_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Scripting_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 471 |
-| `TestApiSurface_UI_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_UI_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 479 |
-| `TestApiSurface_VisualScript_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_VisualScript_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 492 |
-| `TestApiSurface_World_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_World_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 501 |
+| `TestApiSurface_UI_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_UI_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 471 |
+| `TestApiSurface_VisualScript_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_VisualScript_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 484 |
+| `TestApiSurface_World_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_World_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 493 |
 | `TestApplyAngularImpulse` | `RigidBody2DRotationTests` | `static void TestApplyAngularImpulse()` | `YamaEngine.Tests/RigidBody2DRotationTests.cs` | 82 |
 | `TestApplyAngularImpulseThenStep` | `RigidBody2DRotationTests` | `static void TestApplyAngularImpulseThenStep()` | `YamaEngine.Tests/RigidBody2DRotationTests.cs` | 198 |
 | `TestApplyForce` | `RigidBody2DTests` | `static void TestApplyForce()` | `YamaEngine.Tests/RigidBody2DTests.cs` | 63 |
@@ -677,6 +676,95 @@
 | `TestBrainUserOverride` | `UnityCinemachineDepthTests` | `static void TestBrainUserOverride()` | `ci/quarantine-tests/UnityCinemachineDepthTests.cs` | 362 |
 | `TestBrainUserOverrideBlocksUpdate` | `UnityCinemachineDepthTests` | `static void TestBrainUserOverrideBlocksUpdate()` | `ci/quarantine-tests/UnityCinemachineDepthTests.cs` | 376 |
 | `TestBranchConditionalExecution` | `VisualBlueprintRuntimeTests` | `static void TestBranchConditionalExecution()` | `YamaEngine.Tests/VisualBlueprintRuntimeTests.cs` | 141 |
+| `TestBrickBatchSchedulerBudgetSlice` | `BrickKitTests` | `static void TestBrickBatchSchedulerBudgetSlice()` | `YamaEngine.Tests/BrickKitTests.cs` | 76 |
+| `TestBrickBudgetLedger` | `BrickKitTests` | `static void TestBrickBudgetLedger()` | `YamaEngine.Tests/BrickKitTests.cs` | 90 |
+| `TestBrickChangeSetDrain` | `BrickKitTests` | `static void TestBrickChangeSetDrain()` | `YamaEngine.Tests/BrickKitTests.cs` | 51 |
+| `TestBrickCostVisitorNoClosure` | `BrickKitTests` | `static void TestBrickCostVisitorNoClosure()` | `YamaEngine.Tests/BrickKitTests.cs` | 101 |
+| `TestBrickCursorZeroAllocWalk` | `BrickKitTests` | `static void TestBrickCursorZeroAllocWalk()` | `YamaEngine.Tests/BrickKitTests.cs` | 164 |
+| `TestBrickDiagnosticsDescribe` | `BrickKitTests` | `static void TestBrickDiagnosticsDescribe()` | `YamaEngine.Tests/BrickKitTests.cs` | 144 |
+| `TestBrickEntitySerializeContainsKind` | `BrickKitTests` | `static void TestBrickEntitySerializeContainsKind()` | `YamaEngine.Tests/BrickKitTests.cs` | 174 |
+| `TestBrickEntityTotalCost` | `BrickKitTests` | `static void TestBrickEntityTotalCost()` | `YamaEngine.Tests/BrickKitTests.cs` | 184 |
+| `TestBrickFillScratch` | `BrickKitTests` | `static void TestBrickFillScratch()` | `YamaEngine.Tests/BrickKitTests.cs` | 192 |
+| `TestBrickHotPathCounter` | `BrickKitTests` | `static void TestBrickHotPathCounter()` | `YamaEngine.Tests/BrickKitTests.cs` | 154 |
+| `TestBrickPoolRentReturn` | `BrickKitTests` | `static void TestBrickPoolRentReturn()` | `YamaEngine.Tests/BrickKitTests.cs` | 64 |
+| `TestBrickPrefabCloneIndependence` | `BrickKitTests` | `static void TestBrickPrefabCloneIndependence()` | `YamaEngine.Tests/BrickKitTests.cs` | 111 |
+| `TestBrickSceneCreateFindDestroy` | `BrickKitTests` | `static void TestBrickSceneCreateFindDestroy()` | `YamaEngine.Tests/BrickKitTests.cs` | 16 |
+| `TestBrickScenePoolReuse` | `BrickKitTests` | `static void TestBrickScenePoolReuse()` | `YamaEngine.Tests/BrickKitTests.cs` | 28 |
+| `TestBrickSceneQueryCache` | `BrickKitTests` | `static void TestBrickSceneQueryCache()` | `YamaEngine.Tests/BrickKitTests.cs` | 122 |
+| `TestBrickTickBudgeted` | `BrickKitTests` | `static void TestBrickTickBudgeted()` | `YamaEngine.Tests/BrickKitTests.cs` | 135 |
+| `TestBrickWriterReaderRoundtrip` | `BrickKitTests` | `static void TestBrickWriterReaderRoundtrip()` | `YamaEngine.Tests/BrickKitTests.cs` | 38 |
+| `TestBrick_AI_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_AI_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 540 |
+| `TestBrick_AI_0Contract` | `BrickKitTests` | `static void TestBrick_AI_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 528 |
+| `TestBrick_AI_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_AI_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 554 |
+| `TestBrick_AI_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_AI_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 581 |
+| `TestBrick_AI_137Contract` | `BrickKitTests` | `static void TestBrick_AI_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 569 |
+| `TestBrick_AI_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_AI_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 595 |
+| `TestBrick_Animation_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_Animation_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 868 |
+| `TestBrick_Animation_0Contract` | `BrickKitTests` | `static void TestBrick_Animation_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 856 |
+| `TestBrick_Animation_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Animation_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 882 |
+| `TestBrick_Animation_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_Animation_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 909 |
+| `TestBrick_Animation_137Contract` | `BrickKitTests` | `static void TestBrick_Animation_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 897 |
+| `TestBrick_Animation_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Animation_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 923 |
+| `TestBrick_Audio_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_Audio_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 458 |
+| `TestBrick_Audio_0Contract` | `BrickKitTests` | `static void TestBrick_Audio_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 446 |
+| `TestBrick_Audio_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Audio_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 472 |
+| `TestBrick_Audio_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_Audio_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 499 |
+| `TestBrick_Audio_137Contract` | `BrickKitTests` | `static void TestBrick_Audio_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 487 |
+| `TestBrick_Audio_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Audio_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 513 |
+| `TestBrick_Diagnostics_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_Diagnostics_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 1114 |
+| `TestBrick_Diagnostics_0Contract` | `BrickKitTests` | `static void TestBrick_Diagnostics_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 1102 |
+| `TestBrick_Diagnostics_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Diagnostics_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 1128 |
+| `TestBrick_Diagnostics_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_Diagnostics_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 1155 |
+| `TestBrick_Diagnostics_137Contract` | `BrickKitTests` | `static void TestBrick_Diagnostics_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 1143 |
+| `TestBrick_Diagnostics_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Diagnostics_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 1169 |
+| `TestBrick_Gameplay_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_Gameplay_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 704 |
+| `TestBrick_Gameplay_0Contract` | `BrickKitTests` | `static void TestBrick_Gameplay_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 692 |
+| `TestBrick_Gameplay_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Gameplay_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 718 |
+| `TestBrick_Gameplay_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_Gameplay_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 745 |
+| `TestBrick_Gameplay_137Contract` | `BrickKitTests` | `static void TestBrick_Gameplay_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 733 |
+| `TestBrick_Gameplay_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Gameplay_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 759 |
+| `TestBrick_Network_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_Network_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 786 |
+| `TestBrick_Network_0Contract` | `BrickKitTests` | `static void TestBrick_Network_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 774 |
+| `TestBrick_Network_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Network_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 800 |
+| `TestBrick_Network_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_Network_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 827 |
+| `TestBrick_Network_137Contract` | `BrickKitTests` | `static void TestBrick_Network_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 815 |
+| `TestBrick_Network_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Network_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 841 |
+| `TestBrick_Physics_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_Physics_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 376 |
+| `TestBrick_Physics_0Contract` | `BrickKitTests` | `static void TestBrick_Physics_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 364 |
+| `TestBrick_Physics_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Physics_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 390 |
+| `TestBrick_Physics_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_Physics_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 417 |
+| `TestBrick_Physics_137Contract` | `BrickKitTests` | `static void TestBrick_Physics_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 405 |
+| `TestBrick_Physics_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Physics_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 431 |
+| `TestBrick_Rendering_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_Rendering_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 294 |
+| `TestBrick_Rendering_0Contract` | `BrickKitTests` | `static void TestBrick_Rendering_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 282 |
+| `TestBrick_Rendering_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Rendering_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 308 |
+| `TestBrick_Rendering_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_Rendering_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 335 |
+| `TestBrick_Rendering_137Contract` | `BrickKitTests` | `static void TestBrick_Rendering_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 323 |
+| `TestBrick_Rendering_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Rendering_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 349 |
+| `TestBrick_Transform_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_Transform_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 212 |
+| `TestBrick_Transform_0Contract` | `BrickKitTests` | `static void TestBrick_Transform_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 200 |
+| `TestBrick_Transform_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Transform_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 226 |
+| `TestBrick_Transform_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_Transform_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 253 |
+| `TestBrick_Transform_137Contract` | `BrickKitTests` | `static void TestBrick_Transform_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 241 |
+| `TestBrick_Transform_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Transform_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 267 |
+| `TestBrick_UI_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_UI_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 622 |
+| `TestBrick_UI_0Contract` | `BrickKitTests` | `static void TestBrick_UI_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 610 |
+| `TestBrick_UI_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_UI_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 636 |
+| `TestBrick_UI_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_UI_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 663 |
+| `TestBrick_UI_137Contract` | `BrickKitTests` | `static void TestBrick_UI_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 651 |
+| `TestBrick_UI_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_UI_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 677 |
+| `TestBrick_Vfx_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_Vfx_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 950 |
+| `TestBrick_Vfx_0Contract` | `BrickKitTests` | `static void TestBrick_Vfx_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 938 |
+| `TestBrick_Vfx_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Vfx_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 964 |
+| `TestBrick_Vfx_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_Vfx_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 991 |
+| `TestBrick_Vfx_137Contract` | `BrickKitTests` | `static void TestBrick_Vfx_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 979 |
+| `TestBrick_Vfx_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_Vfx_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 1005 |
+| `TestBrick_World_0CloneSerialize` | `BrickKitTests` | `static void TestBrick_World_0CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 1032 |
+| `TestBrick_World_0Contract` | `BrickKitTests` | `static void TestBrick_World_0Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 1020 |
+| `TestBrick_World_0StrategyAndReset` | `BrickKitTests` | `static void TestBrick_World_0StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 1046 |
+| `TestBrick_World_137CloneSerialize` | `BrickKitTests` | `static void TestBrick_World_137CloneSerialize()` | `YamaEngine.Tests/BrickKitTests.cs` | 1073 |
+| `TestBrick_World_137Contract` | `BrickKitTests` | `static void TestBrick_World_137Contract()` | `YamaEngine.Tests/BrickKitTests.cs` | 1061 |
+| `TestBrick_World_137StrategyAndReset` | `BrickKitTests` | `static void TestBrick_World_137StrategyAndReset()` | `YamaEngine.Tests/BrickKitTests.cs` | 1087 |
 | `TestBridgeStatsDetectNewPasses` | `GapAuditTests` | `static void TestBridgeStatsDetectNewPasses()` | `YamaEngine.Tests/GapAuditTests.cs` | 107 |
 | `TestBufferBarrierAccessOverlapLogic` | `VulkanBackendTests` | `static void TestBufferBarrierAccessOverlapLogic()` | `YamaEngine.Tests/VulkanBackendTests.cs` | 68 |
 | `TestBuildBehaviorPrompt` | `LLMIntelligenceDepthTests` | `static void TestBuildBehaviorPrompt()` | `ci/quarantine-tests/LLMIntelligenceDepthTests.cs` | 329 |

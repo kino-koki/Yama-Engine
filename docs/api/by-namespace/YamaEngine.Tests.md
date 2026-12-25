@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 264 |
-| 公开/受保护成员 | 3523 |
-| 涉及源文件 | 237 |
+| 类型声明 | 265 |
+| 公开/受保护成员 | 3611 |
+| 涉及源文件 | 238 |
 
 ---
 
@@ -26,7 +26,7 @@
 | `AnimationPlayerExtraDepthTests` | `class` | 15 | `YamaEngine.Tests/AnimationPlayerExtraDepthTests.cs` | 10 |
 | `AnimationStateMachineTests` | `class` | 4 | `YamaEngine.Tests/AnimationStateMachineTests.cs` | 18 |
 | `AnimationTests` | `class` | 14 | `YamaEngine.Tests/AnimationTests.cs` | 18 |
-| `ApiSurfaceContractTests` | `class` | 21 | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 13 |
+| `ApiSurfaceContractTests` | `class` | 20 | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 13 |
 | `Area2DTests` | `class` | 15 | `YamaEngine.Tests/Area2DTests.cs` | 12 |
 | `AssetDatabaseTests` | `class` | 2 | `YamaEngine.Tests/AssetDatabaseTests.cs` | 12 |
 | `FakeTexture` | `class` | 0 | `YamaEngine.Tests/AssetHandleDepthTests.cs` | 14 |
@@ -45,6 +45,7 @@
 | `BlendSpace3DTests` | `class` | 6 | `YamaEngine.Tests/BlendSpace3DTests.cs` | 19 |
 | `BlendTree2DModeTests` | `class` | 8 | `YamaEngine.Tests/BlendTree2DModeTests.cs` | 11 |
 | `BlueprintEditorIntegrationTests` | `class` | 6 | `YamaEngine.Tests/BlueprintEditorIntegrationTests.cs` | 21 |
+| `BrickKitTests` | `class` | 89 | `YamaEngine.Tests/BrickKitTests.cs` | 13 |
 | `BroadphaseRealTests` | `class` | 5 | `YamaEngine.Tests/BroadphaseRealTests.cs` | 15 |
 | `BroadphaseTests` | `class` | 6 | `YamaEngine.Tests/BroadphaseTests.cs` | 14 |
 | `BuildPipelineDepthTests` | `class` | 7 | `YamaEngine.Tests/BuildPipelineDepthTests.cs` | 12 |

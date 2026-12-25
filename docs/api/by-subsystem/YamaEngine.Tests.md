@@ -1,24 +1,24 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 197 个 C# 文件、222 个类型声明、2612 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 198 个 C# 文件、223 个类型声明、2700 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 197 |
-| 类型声明 | 222 |
-| 公开/受保护成员 | 2612 |
+| C# 文件 | 198 |
+| 类型声明 | 223 |
+| 公开/受保护成员 | 2700 |
 | 带 XML/行注释的类型 | 79 |
-| 源码行数（含注释与空行） | 50141 |
+| 源码行数（含注释与空行） | 51317 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Tests` — 222 个类型
+- `YamaEngine.Tests` — 223 个类型
 
 ## 类型与成员
 
@@ -362,7 +362,7 @@
 
 ### 源文件 `YamaEngine.Tests/ApiSurfaceContractTests.cs`
 
-该文件 513 行；下列 1 个类型声明。
+该文件 505 行；下列 1 个类型声明。
 文件级 using（2）：`System.Reflection`, `static YamaEngine.Tests.TestHelpers`
 
 #### `YamaEngine.Tests.ApiSurfaceContractTests`
@@ -370,7 +370,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/ApiSurfaceContractTests.cs:13`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：21
+- 公开/受保护成员：20
 - 命名空间：`YamaEngine.Tests`
 
 | 成员签名 | 行 | 摘要 |
@@ -392,10 +392,9 @@
 | `static void TestApiSurface_Rendering_0()` | 365 |  |
 | `static void TestApiSurface_Rendering_1()` | 405 |  |
 | `static void TestApiSurface_Rendering_2()` | 445 |  |
-| `static void TestApiSurface_Scripting_0()` | 471 |  |
-| `static void TestApiSurface_UI_0()` | 479 |  |
-| `static void TestApiSurface_VisualScript_0()` | 492 |  |
-| `static void TestApiSurface_World_0()` | 501 |  |
+| `static void TestApiSurface_UI_0()` | 471 |  |
+| `static void TestApiSurface_VisualScript_0()` | 484 |  |
+| `static void TestApiSurface_World_0()` | 493 |  |
 
 ### 源文件 `YamaEngine.Tests/Area2DTests.cs`
 
@@ -792,6 +791,111 @@
 | `static void TestBlueprintEditorPanelAddNode()` | 110 | summary>BlueprintEditorPanel：NewBlueprint + AddNode 添加节点到画布。</summary> |
 | `static void TestBlueprintEditorPanelUndoRedo()` | 123 | summary>BlueprintEditorPanel：AddNode → Undo → Redo（撤销/重做）。</summary> |
 | `static void TestBlueprintEditorPanelRegistered()` | 139 | summary>BlueprintEditorPanel：注册为 EditorPanel 子类且标题正确。</summary> |
+
+### 源文件 `YamaEngine.Tests/BrickKitTests.cs`
+
+该文件 1184 行；下列 1 个类型声明。
+文件级 using（4）：`System`, `System.Collections.Generic`, `YamaEngine.Bricks`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.BrickKitTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/BrickKitTests.cs:13`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：89
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestBrickSceneCreateFindDestroy()` | 16 |  |
+| `static void TestBrickScenePoolReuse()` | 28 |  |
+| `static void TestBrickWriterReaderRoundtrip()` | 38 |  |
+| `static void TestBrickChangeSetDrain()` | 51 |  |
+| `static void TestBrickPoolRentReturn()` | 64 |  |
+| `static void TestBrickBatchSchedulerBudgetSlice()` | 76 |  |
+| `static void TestBrickBudgetLedger()` | 90 |  |
+| `static void TestBrickCostVisitorNoClosure()` | 101 |  |
+| `static void TestBrickPrefabCloneIndependence()` | 111 |  |
+| `static void TestBrickSceneQueryCache()` | 122 |  |
+| `static void TestBrickTickBudgeted()` | 135 |  |
+| `static void TestBrickDiagnosticsDescribe()` | 144 |  |
+| `static void TestBrickHotPathCounter()` | 154 |  |
+| `static void TestBrickCursorZeroAllocWalk()` | 164 |  |
+| `static void TestBrickEntitySerializeContainsKind()` | 174 |  |
+| `static void TestBrickEntityTotalCost()` | 184 |  |
+| `static void TestBrickFillScratch()` | 192 |  |
+| `static void TestBrick_Transform_0Contract()` | 200 |  |
+| `static void TestBrick_Transform_0CloneSerialize()` | 212 |  |
+| `static void TestBrick_Transform_0StrategyAndReset()` | 226 |  |
+| `static void TestBrick_Transform_137Contract()` | 241 |  |
+| `static void TestBrick_Transform_137CloneSerialize()` | 253 |  |
+| `static void TestBrick_Transform_137StrategyAndReset()` | 267 |  |
+| `static void TestBrick_Rendering_0Contract()` | 282 |  |
+| `static void TestBrick_Rendering_0CloneSerialize()` | 294 |  |
+| `static void TestBrick_Rendering_0StrategyAndReset()` | 308 |  |
+| `static void TestBrick_Rendering_137Contract()` | 323 |  |
+| `static void TestBrick_Rendering_137CloneSerialize()` | 335 |  |
+| `static void TestBrick_Rendering_137StrategyAndReset()` | 349 |  |
+| `static void TestBrick_Physics_0Contract()` | 364 |  |
+| `static void TestBrick_Physics_0CloneSerialize()` | 376 |  |
+| `static void TestBrick_Physics_0StrategyAndReset()` | 390 |  |
+| `static void TestBrick_Physics_137Contract()` | 405 |  |
+| `static void TestBrick_Physics_137CloneSerialize()` | 417 |  |
+| `static void TestBrick_Physics_137StrategyAndReset()` | 431 |  |
+| `static void TestBrick_Audio_0Contract()` | 446 |  |
+| `static void TestBrick_Audio_0CloneSerialize()` | 458 |  |
+| `static void TestBrick_Audio_0StrategyAndReset()` | 472 |  |
+| `static void TestBrick_Audio_137Contract()` | 487 |  |
+| `static void TestBrick_Audio_137CloneSerialize()` | 499 |  |
+| `static void TestBrick_Audio_137StrategyAndReset()` | 513 |  |
+| `static void TestBrick_AI_0Contract()` | 528 |  |
+| `static void TestBrick_AI_0CloneSerialize()` | 540 |  |
+| `static void TestBrick_AI_0StrategyAndReset()` | 554 |  |
+| `static void TestBrick_AI_137Contract()` | 569 |  |
+| `static void TestBrick_AI_137CloneSerialize()` | 581 |  |
+| `static void TestBrick_AI_137StrategyAndReset()` | 595 |  |
+| `static void TestBrick_UI_0Contract()` | 610 |  |
+| `static void TestBrick_UI_0CloneSerialize()` | 622 |  |
+| `static void TestBrick_UI_0StrategyAndReset()` | 636 |  |
+| `static void TestBrick_UI_137Contract()` | 651 |  |
+| `static void TestBrick_UI_137CloneSerialize()` | 663 |  |
+| `static void TestBrick_UI_137StrategyAndReset()` | 677 |  |
+| `static void TestBrick_Gameplay_0Contract()` | 692 |  |
+| `static void TestBrick_Gameplay_0CloneSerialize()` | 704 |  |
+| `static void TestBrick_Gameplay_0StrategyAndReset()` | 718 |  |
+| `static void TestBrick_Gameplay_137Contract()` | 733 |  |
+| `static void TestBrick_Gameplay_137CloneSerialize()` | 745 |  |
+| `static void TestBrick_Gameplay_137StrategyAndReset()` | 759 |  |
+| `static void TestBrick_Network_0Contract()` | 774 |  |
+| `static void TestBrick_Network_0CloneSerialize()` | 786 |  |
+| `static void TestBrick_Network_0StrategyAndReset()` | 800 |  |
+| `static void TestBrick_Network_137Contract()` | 815 |  |
+| `static void TestBrick_Network_137CloneSerialize()` | 827 |  |
+| `static void TestBrick_Network_137StrategyAndReset()` | 841 |  |
+| `static void TestBrick_Animation_0Contract()` | 856 |  |
+| `static void TestBrick_Animation_0CloneSerialize()` | 868 |  |
+| `static void TestBrick_Animation_0StrategyAndReset()` | 882 |  |
+| `static void TestBrick_Animation_137Contract()` | 897 |  |
+| `static void TestBrick_Animation_137CloneSerialize()` | 909 |  |
+| `static void TestBrick_Animation_137StrategyAndReset()` | 923 |  |
+| `static void TestBrick_Vfx_0Contract()` | 938 |  |
+| `static void TestBrick_Vfx_0CloneSerialize()` | 950 |  |
+| `static void TestBrick_Vfx_0StrategyAndReset()` | 964 |  |
+| `static void TestBrick_Vfx_137Contract()` | 979 |  |
+| `static void TestBrick_Vfx_137CloneSerialize()` | 991 |  |
+| `static void TestBrick_Vfx_137StrategyAndReset()` | 1005 |  |
+| `static void TestBrick_World_0Contract()` | 1020 |  |
+| `static void TestBrick_World_0CloneSerialize()` | 1032 |  |
+| `static void TestBrick_World_0StrategyAndReset()` | 1046 |  |
+| `static void TestBrick_World_137Contract()` | 1061 |  |
+| `static void TestBrick_World_137CloneSerialize()` | 1073 |  |
+| `static void TestBrick_World_137StrategyAndReset()` | 1087 |  |
+| `static void TestBrick_Diagnostics_0Contract()` | 1102 |  |
+| `static void TestBrick_Diagnostics_0CloneSerialize()` | 1114 |  |
+| `static void TestBrick_Diagnostics_0StrategyAndReset()` | 1128 |  |
+| `static void TestBrick_Diagnostics_137Contract()` | 1143 |  |
+| `static void TestBrick_Diagnostics_137CloneSerialize()` | 1155 |  |
+| `static void TestBrick_Diagnostics_137StrategyAndReset()` | 1169 |  |
 
 ### 源文件 `YamaEngine.Tests/BroadphaseRealTests.cs`
 

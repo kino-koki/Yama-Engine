@@ -7,26 +7,27 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 197 |
-| 类型声明 | 222 |
-| 公开/受保护成员 | 2612 |
-| 源码行数 | 50141 |
+| C# 文件 | 198 |
+| 类型声明 | 223 |
+| 公开/受保护成员 | 2700 |
+| 源码行数 | 51317 |
 | 命名空间 | 1 |
-| 外部 using 命名空间 | 72 |
-| 平均成员/类型 | 11.77 |
+| 外部 using 命名空间 | 73 |
+| 平均成员/类型 | 12.11 |
 
 ---
 
 ## 结构画像
 
-本组共 222 个类型声明，类型形态分布：`class` 219、`struct` 3。
-公开/受保护成员 2612 个，平均每个类型 11.77 个。
-命名空间分布：`YamaEngine.Tests` 222。
+本组共 223 个类型声明，类型形态分布：`class` 220、`struct` 3。
+公开/受保护成员 2700 个，平均每个类型 12.11 个。
+命名空间分布：`YamaEngine.Tests` 223。
 
 ## 文件清单（按行数降序）
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
+| `YamaEngine.Tests/BrickKitTests.cs` | 1184 | 1 | 89 |
 | `YamaEngine.Tests/SceneObjectTests.cs` | 983 | 2 | 49 |
 | `YamaEngine.Tests/RepoContractTests.cs` | 840 | 1 | 37 |
 | `YamaEngine.Tests/CelBehaviorTreeV2DepthTests.cs` | 824 | 1 | 68 |
@@ -40,8 +41,8 @@
 | `YamaEngine.Tests/NavMeshQueryTests.cs` | 534 | 1 | 28 |
 | `YamaEngine.Tests/SceneWorldDepthTests.cs` | 520 | 2 | 25 |
 | `YamaEngine.Tests/ShaderGraphDepthTests.cs` | 520 | 1 | 27 |
-| `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 513 | 1 | 21 |
 | `YamaEngine.Tests/ImporterDepthTests.cs` | 510 | 1 | 13 |
+| `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 505 | 1 | 20 |
 | `YamaEngine.Tests/CelZoneGraphDepthTests.cs` | 505 | 1 | 33 |
 | `YamaEngine.Tests/DataAssetDepthTests.cs` | 486 | 5 | 23 |
 | `YamaEngine.Tests/SceneTreeTests.cs` | 474 | 1 | 41 |
@@ -227,6 +228,7 @@
 
 ## 行数最高的十个文件
 
+- `YamaEngine.Tests/BrickKitTests.cs` — 1184 行
 - `YamaEngine.Tests/SceneObjectTests.cs` — 983 行
 - `YamaEngine.Tests/RepoContractTests.cs` — 840 行
 - `YamaEngine.Tests/CelBehaviorTreeV2DepthTests.cs` — 824 行
@@ -236,15 +238,14 @@
 - `YamaEngine.Tests/AudioRealDecoderTests.cs` — 646 行
 - `YamaEngine.Tests/ShurikenParticleDepthTests.cs` — 585 行
 - `YamaEngine.Tests/FlowVFXDepthTests.cs` — 578 行
-- `YamaEngine.Tests/PostProcessVolumeDepthTests.cs` — 535 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `YamaEngine.Tests.TestHelpers` | 178 |
+| `YamaEngine.Tests.TestHelpers` | 179 |
 | `System.Numerics` | 137 |
-| `System.Collections.Generic` | 100 |
+| `System.Collections.Generic` | 101 |
 | `System.Linq` | 62 |
 | `System.IO` | 59 |
 | `YamaEngine.UI` | 29 |
@@ -311,7 +312,7 @@
 | `AnimationPlayerExtraDepthTests` | `class` | 15 | `YamaEngine.Tests/AnimationPlayerExtraDepthTests.cs` | 10 |
 | `AnimationStateMachineTests` | `class` | 4 | `YamaEngine.Tests/AnimationStateMachineTests.cs` | 18 |
 | `AnimationTests` | `class` | 14 | `YamaEngine.Tests/AnimationTests.cs` | 18 |
-| `ApiSurfaceContractTests` | `class` | 21 | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 13 |
+| `ApiSurfaceContractTests` | `class` | 20 | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 13 |
 | `Area2DTests` | `class` | 15 | `YamaEngine.Tests/Area2DTests.cs` | 12 |
 | `AssetDatabaseTests` | `class` | 2 | `YamaEngine.Tests/AssetDatabaseTests.cs` | 12 |
 | `FakeTexture` | `class` | 0 | `YamaEngine.Tests/AssetHandleDepthTests.cs` | 14 |
@@ -330,6 +331,7 @@
 | `BlendSpace3DTests` | `class` | 6 | `YamaEngine.Tests/BlendSpace3DTests.cs` | 19 |
 | `BlendTree2DModeTests` | `class` | 8 | `YamaEngine.Tests/BlendTree2DModeTests.cs` | 11 |
 | `BlueprintEditorIntegrationTests` | `class` | 6 | `YamaEngine.Tests/BlueprintEditorIntegrationTests.cs` | 21 |
+| `BrickKitTests` | `class` | 89 | `YamaEngine.Tests/BrickKitTests.cs` | 13 |
 | `BroadphaseRealTests` | `class` | 5 | `YamaEngine.Tests/BroadphaseRealTests.cs` | 15 |
 | `BroadphaseTests` | `class` | 6 | `YamaEngine.Tests/BroadphaseTests.cs` | 14 |
 | `BuildPipelineDepthTests` | `class` | 7 | `YamaEngine.Tests/BuildPipelineDepthTests.cs` | 12 |

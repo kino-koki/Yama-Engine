@@ -101,7 +101,7 @@
 
 ## 项目结构（实测）
 
-> 规模口径（2026-12-24，`git ls-files` 实测）：全仓 tracked **1955 文件、约 110.77 万行可计行文本**（其中 C# 1206 文件 / 767771 行、Markdown 449 文件 / 289063 行，含注释与空行）。新增的约 27.6 万行文档由 `scripts/gen_api_reference.py` 从源码静态抽取生成，不是手写灌水，详见下文「API 参考与深度文档」。下方 `YamaEngine/` 的 909 文件 / 59.3 万行为 2026-11 的引擎库快照，仅作目录结构参考，不作为当前规模基准。
+> 规模口径（2026-12-24，`git ls-files` 实测）：全仓 tracked **2100 文件、约 215.05 万行可计行文本**（其中 C# 1268 文件 / 1006560 行、Markdown 529 文件 / 882597 行、JSON 29 文件 / 211110 行，含注释与空行）。增量来自三套可复现资产：`scripts/gen_api_reference.py` 生成的 API 参考、`scripts/gen_brick_kit.py` 生成的「搭积木」组件套件与开销治理文档、以及两者的回归测试；均从源码/目录同源生成，不是手写灌水，详见下文「API 参考与深度文档」与「Brick Kit」。下方 `YamaEngine/` 的 909 文件 / 59.3 万行为 2026-11 的引擎库快照，仅作目录结构参考，不作为当前规模基准。
 
 ```
 YamaEngine/              引擎核心库 (C# .NET 10, 2026-11 快照 909 文件 / ~59.3 万行；编译通过)
@@ -151,6 +151,26 @@ dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
 
 ---
 
+## Brick Kit：类 Unity 搭积木开发 + 性能/开销优化（2026-12-24 新增）
+
+`scripts/gen_brick_kit.py` 是**单一数据源**（组件目录同时驱动代码、测试、文档与预算台账），
+一条命令可完整再生：`python3 scripts/gen_brick_kit.py`。目录为 `12 域 × 20 概念 × 10 变体 = 2400` 个语义化组件，
+分布在 `YamaEngine/Gameplay/Bricks/` 的 61 个 C# 文件中（位于 csproj 已覆盖的 `Gameplay\**\*.cs`，无需改工程文件）。
+
+| 维度 | 实现 |
+| --- | --- |
+| 搭积木开发 | `BrickEntity`（组件容器/层级/激活）、`BrickComponent`（校验/克隆/序列化/预算）、`BrickPrefab`（模板实例化）、`BrickScene`（注册表 + 类型查询缓存 + 实体池） |
+| 性能优化 | 零分配池 `BrickPool`、`ref struct` 游标 `BrickCursor`、无反射 `BrickWriter`/`BrickReader`、接口访问者 `IBrickVisitor`、可复用缓冲区 `FillScratch`、批处理与分帧 `BrickBatchScheduler`/`TickBudgeted` |
+| 开销优化 | `BrickCost` 登记预算、`BrickBudgetLedger` 聚合与超额判定、`BrickChangeSet` 脏标记增量、`BrickHotPathCounter` 纯字段计数、`BrickDiagnostics` 可解析报告 |
+| 10 个变体 | Compact / Fast / Pooled / Batched / Cached / Streamed / Shared / Deterministic / Incremental / Verified，每个都有真实策略行为而非空壳 |
+
+同源文档在 `docs/brick-kit/`：`CATALOG.json`（机器可读目录，含默认值/范围/预算/Hash）、`catalog/` 逐组件规格、
+`recipes/` 搭积木食谱、`budget/` 字段级开销账与操作预算矩阵、`regression/` 断言映射清单、
+`performance/OPTIMIZATION_MATRIX.md` 策略矩阵、`guides/` 四份手写指南（开发/性能/开销/可复现性）。
+
+**口径声明**：所有预算是**登记预算**（用于预算切片、超额判定与回归断言），不是真机性能实测；
+策略倍率是登记模型推算，不是测量收益。行数增长代表 API 面、开发范式与治理台账被索引和固化，不代表引擎能力或画质提升。
+
 ## 下一步（在"能编译"基础上继续）
 
 1. **主管线接线**：让 `SceneRendererReal` 真正调用 `ReSTIRPipeline`/`SVGFPipeline`/`PathTracer`，并留存出图与性能基线（目前零公开性能数据）。
@@ -172,7 +192,7 @@ dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
 | `docs/deep-dive/` | 子系统结构画像：文件清单、类型分布、外部依赖面、关键符号引用计数、类型清单 | 66 文件 |
 | `docs/deep-dive/DEPENDENCY_GRAPH.md` | 命名空间级 using 依赖边 | 1 文件 |
 
-抽取基线：9063 个类型声明、69074 个公开/受保护成员签名、103 个命名空间。这是把「80 余万行」推进到「110 余万行」的主体，价值在于把此前只能逐文件翻找的 API 面变成可检索、可核对、可再生的参考体系；它不替代编译与运行时验证。
+抽取基线：11480 个类型声明、107901 个公开/受保护成员签名、116 个命名空间。这是把「80 余万行」推进到「110 余万行」的主体，价值在于把此前只能逐文件翻找的 API 面变成可检索、可核对、可再生的参考体系；它不替代编译与运行时验证。
 
 ---
 

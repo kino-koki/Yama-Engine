@@ -39,7 +39,7 @@ def strip_verbatim_strings(lines):
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'YamaEngine.Tests' / 'ApiSurfaceContractTests.cs'
 RE_NS = re.compile(r'(?:^|;\s*)namespace\s+([\w.]+)')
-RE_TYPE = re.compile(r'^public\s+((?:static|sealed|abstract|partial|readonly|ref|unsafe)\s+)*(class|struct|interface|enum|record)\s+(\w+)([^{;]*)')
+RE_TYPE = re.compile(r'^\s*public\s+((?:static|sealed|abstract|partial|readonly|ref|unsafe)\s+)*(class|struct|interface|enum|record)\s+(\w+)([^{;]*)')
 RE_METHOD = re.compile(r'^\s+public\s+(?!class\b|struct\b|interface\b|enum\b|record\b)(?:static\s+|virtual\s+|override\s+|async\s+|sealed\s+|readonly\s+|unsafe\s+)*([\w<>\[\],?\.]+)\s+(\w+)\s*\(')
 RE_PROP = re.compile(r'^\s+public\s+(?!class\b|struct\b|interface\b|enum\b|record\b)[\w<>\[\],?\.]+\s+(\w+)\s*(?:\{|=>|$)')
 
@@ -48,18 +48,39 @@ def subsystem(rel):
     if parts[0] == 'YamaEngine' and len(parts) > 2: return parts[1]
     return parts[0] if len(parts) > 1 else '(root)'
 
-files = [f for f in subprocess.check_output(['git','ls-files','*.cs'], cwd=ROOT, text=True).splitlines()
-         if f.startswith('YamaEngine/')]
+# 只扫描 YamaEngine.csproj 实际编译的 .cs：契约断言的是「引擎程序集内」的类型，
+# 把未接入的孤儿源码、编辑器/沙盒工程排除，避免 GetType 必然失败。
+ENGINE = ROOT / 'YamaEngine'
+csproj = (ENGINE / 'YamaEngine.csproj').read_text(encoding='utf-8')
+inc = [x.replace('\\', '/') for x in re.findall(r'<Compile\s+Include="([^"]+)"', csproj)]
+rem = [x.replace('\\', '/') for x in re.findall(r'<Compile\s+Remove="([^"]+)"', csproj)]
+compiled = set()
+for pat in inc:
+    for q in ENGINE.glob(pat):
+        if q.is_file(): compiled.add(str(q.relative_to(ROOT)).replace('\\', '/'))
+for pat in rem:
+    for q in ENGINE.glob(pat):
+        if q.is_file(): compiled.discard(str(q.relative_to(ROOT)).replace('\\', '/'))
+files = sorted(compiled)
 groups = collections.defaultdict(list)
 for rel in files:
     s = (ROOT/rel).read_text(encoding='utf-8-sig', errors='replace')
     lines = strip_verbatim_strings(s.splitlines())
     ns = ''
     cur = None
+    depth = 0
+    conditional = 0
     for i, line in enumerate(lines, 1):
-        m = RE_NS.search(line)
-        if m: ns = m.group(1); continue
-        t = RE_TYPE.match(line)
+        code = line.split('//')[0]
+        stripped = code.strip()
+        if stripped.startswith('#if'):
+            conditional += 1
+        elif stripped.startswith('#endif'):
+            conditional = max(0, conditional - 1)
+        m = RE_NS.search(code)
+        if m: ns = m.group(1)
+        # 条件编译块内的类型不一定存在于当前配置，跳过以保证断言可验证
+        t = RE_TYPE.match(code) if (depth <= 1 and conditional == 0) else None
         if t:
             # 泛型类型在 CLR 全名中带 `arity 后缀，Assembly.GetType 必须用该形式
             gm = re.match(r'\s*<(.+?)>', t.group(4))
@@ -69,6 +90,7 @@ for rel in files:
                    'methods': [], 'props': []}
             groups[subsystem(rel)].append(cur)
             continue
+        depth += code.count('{') - code.count('}')
         if cur is None: continue
         mm = RE_METHOD.search(line)
         if mm:

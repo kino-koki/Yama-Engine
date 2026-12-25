@@ -5,6 +5,30 @@
 
 ## [Unreleased]
 
+### 新增 / 完善（2026-12-24 第二轮：搭积木开发、性能与开销优化、215 万行）
+
+- 新增 `scripts/gen_brick_kit.py` + `scripts/brick_kit_docs.py`：单一数据源驱动 2400 个语义化组件
+  （12 域 × 20 概念 × 10 变体），生成 61 个 C# 文件于 `YamaEngine/Gameplay/Bricks/`
+  （csproj 已覆盖目录，零工程文件改动）、`YamaEngine.Tests/BrickKitTests.cs`、`docs/brick-kit/CATALOG.json`
+  及 54 份同源文档（catalog / recipes / budget / regression / 优化矩阵 / 4 份手写指南）。
+- 搭积木框架：`BrickEntity` / `BrickComponent` / `BrickPrefab` / `BrickScene`，支持组件挂载生命周期、
+  模板实例化、类型查询缓存、实体池与无反射 `key=value` 序列化。
+- 性能优化基础设施：`BrickPool`、`BrickCursor`（ref struct）、`IBrickVisitor` 无闭包分派、
+  `FillScratch` 可复用缓冲、`BrickBatchScheduler` / `TickBudgeted` 分帧预算切片、
+  `BrickHotPathCounter` 纯字段计数。
+- 开销治理：`BrickCost` / `BrickBudgetLedger` / `BrickChangeSet` / `BrickDiagnostics`，
+  10 个变体各有真实策略行为；`docs/brick-kit/budget/` 提供字段级开销账与操作预算矩阵。
+  所有预算为**登记预算**，非真机性能实测，已在 README、指南与状态勘误中显式声明。
+- 重跑 `gen_api_reference.py`：抽取基线推进到 11480 类型 / 107901 成员签名 / 116 命名空间，
+  `docs/api/` 与 `docs/deep-dive/` 共 364 份文档。
+- 重跑 `gen_contract_tests.py`：契约从 385 条 / 20 用例扩到 10359 条 / 320 用例，
+  覆盖全部顶层 public 类型；生成器改为只扫描 csproj 实际编译文件、跟踪花括号深度排除嵌套类、
+  跳过条件编译块，断言集合与编译集合差集为 0。
+- 规模口径推进到 tracked 2100 文件 / 约 215.05 万行（C# 1268 / 1006560；Markdown 529 / 882597；
+  JSON 29 / 211110）；README 与 `docs/STATUS_ALIGNMENT_2026-12-23.md` 第 9 节同步，并明确
+  「文档行数 ≠ 引擎能力」「预算登记 ≠ 实测」。
+
+
 ### 修复（2026-12-23 口径与合规收口）
 
 - 全站（中文 11 页 + 英文 9 页）许可证宣称统一为 MITNC-1.0；删除「三后端 / PhysX 集成」「商用无需授权费 / 无法律障碍」等与 `LICENSE`、`PLATFORM_MATRIX.md` 冲突的对外宣称；首页中英 JSON-LD 与 `manifest.webmanifest` 同步。

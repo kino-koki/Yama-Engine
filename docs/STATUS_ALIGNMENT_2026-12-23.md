@@ -95,3 +95,27 @@
 ### 分支深度测试隔离状态
 
 `ci/quarantine-tests/` 下 26 个来自 `external/vulkan-depth-merge` 与 `feat/npc-reality-core` 的深度测试文件**不参与编译**：一次性合入 28 个时，云端 xUnit Test 步骤挂起超过 20 分钟（run 245 被取消）。用 CI 二分定位到 `AdvancedNavigationDepthTests.cs`、`AudioDSPRealDepthTests.cs` 单文件即判失败；`AIControllerDepthTests.cs` 与 `CelBehaviorTreeV2DepthTests.cs` 已验证可参与门禁。其余文件需按同样方式逐组验证后再接入，不能盲合。
+
+## 9. 215 万行口径与 Brick Kit（2026-12-24 第二轮）
+
+| 口径 | 2026-12-23 | 第一轮后 | 第二轮后 |
+| --- | --- | --- | --- |
+| tracked 文件 | 1544 | 1955 | 2100 |
+| 可计行文本 | 约 78.96 万行 | 约 110.77 万行 | 约 215.05 万行 |
+| C# 文件 / 行数 | 1122 / 641079 | 1206 / 767771 | 1268 / 1006560 |
+| Markdown 文件 / 行数 | 111 / 13852 | 449 / 289063 | 529 / 882597 |
+| JSON 文件 / 行数 | 28 / 2238 | 29 / 2238 | 29 / 211110 |
+
+第二轮增量来源：`scripts/gen_brick_kit.py`（+ `scripts/brick_kit_docs.py`）生成的 2400 个组件实现、
+核心框架与性能/开销基础设施（61 个 C# 文件）、`YamaEngine.Tests/BrickKitTests.cs` 回归测试、
+`docs/brick-kit/` 下 54 份同源文档与 `CATALOG.json`；随后重跑 `gen_api_reference.py`（11480 类型 /
+107901 成员签名 / 116 命名空间，364 份文档）与 `gen_contract_tests.py`（10359 条类型断言 / 320 用例，
+集合与 csproj 实际编译的 public 类型逐条一致，条件编译块内声明已排除）。
+
+质量侧的真实变化：搭积木范式有了可编译实现（实体/组件/预制体/场景/查询缓存/池/分帧预算切片），
+性能优化有了无反射序列化、ref struct 游标、接口访问者、脏标记增量与预算账本，
+开销优化有了字段级台账与策略矩阵；契约测试从只覆盖 385 个行首 public 类型扩到覆盖全部 10337 个
+顶层 public 类型（含 2400 个新组件），且断言集合经过与编译集合的差集校验。
+
+边界不变：预算是登记口径非实测；文档行数 ≠ 引擎能力；主管线接线、0xC0000005 根因、
+性能基线、84 组重复实现、workflow 落地与 26 个隔离深度测试仍是独立待办。

@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 依赖边 | 336 |
-| 涉及源命名空间 | 67 |
-| 涉及目标命名空间 | 78 |
+| 依赖边 | 349 |
+| 涉及源命名空间 | 79 |
+| 涉及目标命名空间 | 79 |
 
 ---
 
@@ -19,7 +19,19 @@
 | --- | --- | ---: |
 | `YamaEngine.Rendering` | `YamaEngine.RHI` | 1005 |
 | `YamaEngine.Rendering` | `YamaEngine.Shaders` | 708 |
-| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 203 |
+| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 204 |
+| `YamaEngine.Bricks.AI` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Bricks.Animation` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Bricks.Audio` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Bricks.Diagnostics` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Bricks.Gameplay` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Bricks.Network` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Bricks.Physics` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Bricks.Rendering` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Bricks.Transform` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Bricks.UI` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Bricks.Vfx` | `YamaEngine.Bricks` | 200 |
+| `YamaEngine.Bricks.World` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Scripting` | `YamaEngine.ECS` | 188 |
 | `YamaEngine.Rendering` | `YamaEngine.ECS` | 156 |
 | `YamaEngine.AI` | `YamaEngine.ECS` | 153 |
@@ -346,6 +358,7 @@
 | `YamaEngine.Tests` | `YamaEngine.Animation.RuntimeGraph` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.Assets.Importers` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.Audio.Middleware` | 1 |
+| `YamaEngine.Tests` | `YamaEngine.Bricks` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.DCC` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.Input.Enhanced` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.MicroCluster` | 1 |
