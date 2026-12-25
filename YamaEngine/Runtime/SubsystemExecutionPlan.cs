@@ -522,6 +522,8 @@ namespace YamaEngine.Runtime
         public static string? Execute(int index)
         {
             _executions++;
+            // 越界语义优先于探针跳过，避免探针常量改变公开 API 行为。
+            if (index < 0 || index >= Count) return null;
             if (index < ProbeFrom || index >= ProbeTo) return "skipped";
             if (ProbeKind.Length > 0 &&
                 !string.Equals(_kinds[index], ProbeKind, StringComparison.Ordinal)) return "skipped";
