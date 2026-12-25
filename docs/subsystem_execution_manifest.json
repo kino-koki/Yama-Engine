@@ -194,13 +194,11 @@
    "file": "YamaEngine/Cel2D/CelSkeletalAnimation.cs",
    "lines": 358,
    "domain": "Cel2D",
-   "kind": "method",
-   "type": "YamaEngine.Cel2D.CelSkeletalAnimator2D",
-   "member": "LerpAngle",
+   "kind": "ctor",
+   "type": "YamaEngine.Cel2D.CelPose2D",
+   "member": "ctor",
    "args": [
-    "float",
-    "float",
-    "float"
+    "int"
    ]
   },
   {

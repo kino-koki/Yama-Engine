@@ -48,6 +48,10 @@ RE_READONLY_FIELD = re.compile(r'^\s*public\s+readonly\s+'
 RE_CTOR = re.compile(r'^\s*public\s+(\w+)\s*\(([^)]*)\)\s*$')
 RE_TYPE = G.RE_TYPE
 RE_NS = G.RE_NS
+# 任意类型声明（含 internal / 嵌套）：用于阻断把方法误归属到前一个 public 类型
+RE_ANY_TYPE = re.compile(r'^\s*(?:\[[^\]]*\]\s*)?(?:public|internal|private|protected)?\s*'
+                         r'((?:static|sealed|abstract|partial|readonly|ref|unsafe)\s+)*'
+                         r'(class|struct|interface|enum|record)\s+(\w+)')
 
 
 def domain_of(f):
@@ -94,6 +98,9 @@ def collect(candidates):
                 top = 0 if l.rstrip().endswith(';') else 1
                 continue
             t = RE_TYPE.match(l) if depth == top else None
+            any_t = RE_ANY_TYPE.match(l) if depth == top else None
+            if any_t and not t:
+                cur, td = None, -1   # internal / private 类型：阻断误归属
             if t:
                 prev = '\n'.join(cl[max(0, i - 3):i])
                 if '[Obsolete' in prev or re.search(r'\s*<', t.group(4)):

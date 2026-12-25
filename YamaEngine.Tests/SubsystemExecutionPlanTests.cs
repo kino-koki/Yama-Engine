@@ -26,9 +26,9 @@ public static class SubsystemExecutionPlanTests
     {
         var k = SubsystemExecutionPlan.KindCounts();
         AssertEqual(60, k["component"], "方式 component 条目数");
-        AssertEqual(27, k["ctor"], "方式 ctor 条目数");
+        AssertEqual(28, k["ctor"], "方式 ctor 条目数");
         AssertEqual(17, k["field"], "方式 field 条目数");
-        AssertEqual(43, k["method"], "方式 method 条目数");
+        AssertEqual(42, k["method"], "方式 method 条目数");
         AssertEqual(4, k["prop"], "方式 prop 条目数");
         AssertEqual(5, k.Count, "方式种类数");
         var d = SubsystemExecutionPlan.DomainCounts();

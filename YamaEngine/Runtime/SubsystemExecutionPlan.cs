@@ -36,7 +36,7 @@ namespace YamaEngine.Runtime
             "YamaEngine.Build.BuildCacheSystem.GenerateCacheKey",
             "YamaEngine.Cel2D.Cel9SliceBorder.ctor",
             "YamaEngine.Cel2D.CelGame2D.CreateDefaultScene",
-            "YamaEngine.Cel2D.CelSkeletalAnimator2D.LerpAngle",
+            "YamaEngine.Cel2D.CelPose2D.ctor",
             "YamaEngine.Core.CheatManager.Execute",
             "YamaEngine.Core.PluginManifest.FromJson",
             "YamaEngine.DCC.DccConnectorCatalog.CreateDefault",
@@ -191,7 +191,7 @@ namespace YamaEngine.Runtime
             "method",
             "ctor",
             "method",
-            "method",
+            "ctor",
             "method",
             "method",
             "method",
@@ -536,7 +536,7 @@ namespace YamaEngine.Runtime
                 case 14: return Describe(global::YamaEngine.Build.BuildCacheSystem.GenerateCacheKey("", "", ""));
                 case 15: return Describe(new global::YamaEngine.Cel2D.Cel9SliceBorder(1f, 1f, 1f, 1f));
                 case 16: return Describe(global::YamaEngine.Cel2D.CelGame2D.CreateDefaultScene(1, 1));
-                case 17: return Describe(global::YamaEngine.Cel2D.CelSkeletalAnimator2D.LerpAngle(1f, 1f, 1f));
+                case 17: return Describe(new global::YamaEngine.Cel2D.CelPose2D(1));
                 case 18: return Describe(global::YamaEngine.Core.CheatManager.Execute(""));
                 case 19: return Describe(global::YamaEngine.Core.PluginManifest.FromJson(""));
                 case 20: return Describe(global::YamaEngine.DCC.DccConnectorCatalog.CreateDefault());

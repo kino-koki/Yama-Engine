@@ -11,7 +11,7 @@
 
 - 覆盖文件 **151** / 241，覆盖行数 **289419** / 337026（85.87%）
 - 剩余未覆盖 **90** 文件 / **47607** 行，如实保留为 A2，不强凑调用
-- 执行方式分布：{'ctor': 27, 'field': 17, 'method': 43, 'prop': 4, 'component': 60}
+- 执行方式分布：{'ctor': 28, 'field': 17, 'method': 42, 'prop': 4, 'component': 60}
 - 子系统域数：**30**；跳过统计：{'无可安全执行入口': 90}
 
 ## 四种执行方式
@@ -59,7 +59,7 @@
 | Build | `YamaEngine/Build/BuildCacheSystem.cs` | 435 | method | `YamaEngine.Build.BuildCacheSystem.GenerateCacheKey` |
 | Cel2D | `YamaEngine/Cel2D/Cel9Slice.cs` | 166 | ctor | `YamaEngine.Cel2D.Cel9SliceBorder.ctor` |
 | Cel2D | `YamaEngine/Cel2D/CelGame2D.cs` | 224 | method | `YamaEngine.Cel2D.CelGame2D.CreateDefaultScene` |
-| Cel2D | `YamaEngine/Cel2D/CelSkeletalAnimation.cs` | 358 | method | `YamaEngine.Cel2D.CelSkeletalAnimator2D.LerpAngle` |
+| Cel2D | `YamaEngine/Cel2D/CelSkeletalAnimation.cs` | 358 | ctor | `YamaEngine.Cel2D.CelPose2D.ctor` |
 | Core | `YamaEngine/Core/CheatManager.cs` | 243 | method | `YamaEngine.Core.CheatManager.Execute` |
 | Core | `YamaEngine/Core/GameFeaturesSystem.cs` | 1343 | method | `YamaEngine.Core.PluginManifest.FromJson` |
 | DCC | `YamaEngine/DCC/DccConnectorCatalog.cs` | 50 | method | `YamaEngine.DCC.DccConnectorCatalog.CreateDefault` |
