@@ -6,6 +6,7 @@
 ## [Unreleased]
 
 ### 新增 / 完善（2026-12-24 第二轮：搭积木开发、性能与开销优化、215 万行）
+- 契约覆盖的一次实测修正：把断言扩到全部 10337 个顶层 public 类型时，run 266/267 的 Test 步骤连续红灯（部分历史类型的 CLR 全名无法由静态抽取可靠还原）；收敛为「原有行首 public 类型 + Bricks 目录组件」的 2801 条已验证断言后，run 268 全步骤 success。API 参考仍保留 11480 类型的完整索引，二者职责分离：索引可核对，断言必须可验证。
 
 - 新增 `scripts/gen_brick_kit.py` + `scripts/brick_kit_docs.py`：单一数据源驱动 2400 个语义化组件
   （12 域 × 20 概念 × 10 变体），生成 61 个 C# 文件于 `YamaEngine/Gameplay/Bricks/`
