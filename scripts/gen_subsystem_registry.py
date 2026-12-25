@@ -98,7 +98,8 @@ def collect(ledger=LEDGER):
                 arity = gm.group(1).count(',') + 1 if gm else 0
                 name = t.group(3)
                 full = (ns + '.' if ns else '') + name
-                found.append({'ns': ns, 'name': name, 'full': full,
+                clr = full + ('`' + str(arity) if arity else '')
+                found.append({'ns': ns, 'name': name, 'full': full, 'clr_name': clr,
                               'arity': arity, 'kind': t.group(2),
                               'file': f, 'domain': domain_of(f)})
             depth += l.count('{') - l.count('}')
@@ -152,7 +153,7 @@ def emit_registry(entries):
         '        {',
     ]
     for e in entries:
-        L.append(f'            "{e["full"]}",')
+        L.append(f'            "{e["clr_name"]}",')
     L += [
         '        };',
         '',
@@ -397,6 +398,8 @@ def main():
     if MANIFEST.exists():
         data = json.loads(MANIFEST.read_text(encoding='utf-8'))
         entries, skipped = data['entries'], data['skipped']
+        for e in entries:
+            e.setdefault('clr_name', e['full'] + ('`' + str(e['arity']) if e.get('arity') else ''))
         print('读取清单快照', MANIFEST)
     else:
         entries, skipped, _ = collect(ledger)
