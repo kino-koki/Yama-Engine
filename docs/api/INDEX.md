@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| tracked C# 文件 | 1253 |
-| 类型声明 | 11429 |
-| 公开 / 受保护成员签名 | 107258 |
+| tracked C# 文件 | 1255 |
+| 类型声明 | 11433 |
+| 公开 / 受保护成员签名 | 107296 |
 | 命名空间 | 114 |
 | 源码子系统分组 | 64 |
 | 命名空间依赖边（去重） | 345 |
@@ -69,7 +69,7 @@
 | [Projects](by-subsystem/Projects.md) | 1 | 2 | 11 | 126 |
 | [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11050 |
 | [Reality](by-subsystem/Reality.md) | 45 | 80 | 688 | 7967 |
-| [Rendering](by-subsystem/Rendering.md) | 126 | 1162 | 9284 | 98988 |
+| [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9312 | 99158 |
 | [Runtime](by-subsystem/Runtime.md) | 10 | 94 | 573 | 6026 |
 | [Scenes](by-subsystem/Scenes.md) | 3 | 16 | 121 | 2245 |
 | [Scripting](by-subsystem/Scripting.md) | 23 | 224 | 1002 | 11028 |
@@ -87,7 +87,7 @@
 | [YamaCel2DSandbox](by-subsystem/YamaCel2DSandbox.md) | 4 | 4 | 4 | 537 |
 | [YamaEditor](by-subsystem/YamaEditor.md) | 20 | 49 | 328 | 6056 |
 | [YamaEngine(root)](by-subsystem/YamaEngine_root_.md) | 3 | 29 | 182 | 2502 |
-| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 215 | 240 | 3229 | 60161 |
+| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 216 | 241 | 3239 | 60359 |
 | [YamaRuntime](by-subsystem/YamaRuntime.md) | 1 | 1 | 1 | 69 |
 | [YamaVulkanSandbox](by-subsystem/YamaVulkanSandbox.md) | 4 | 4 | 32 | 4555 |
 | [tools](by-subsystem/tools.md) | 3 | 4 | 4 | 231 |
@@ -186,7 +186,7 @@
 | `YamaEngine.RHI` | 225 | 1639 |
 | `YamaEngine.RHI.Vulkan` | 82 | 977 |
 | `YamaEngine.Reality` | 80 | 688 |
-| `YamaEngine.Rendering` | 1146 | 9174 |
+| `YamaEngine.Rendering` | 1149 | 9202 |
 | `YamaEngine.Rendering.Water.Real` | 10 | 89 |
 | `YamaEngine.Rendering.Water.Real.Tests` | 1 | 8 |
 | `YamaEngine.Runtime` | 79 | 454 |
@@ -201,7 +201,7 @@
 | `YamaEngine.Shaders` | 25 | 212 |
 | `YamaEngine.Skinning` | 7 | 44 |
 | `YamaEngine.Testing` | 41 | 149 |
-| `YamaEngine.Tests` | 256 | 3310 |
+| `YamaEngine.Tests` | 257 | 3320 |
 | `YamaEngine.UI` | 230 | 1753 |
 | `YamaEngine.VFX` | 178 | 1510 |
 | `YamaEngine.VisualScript` | 100 | 831 |

@@ -271,6 +271,25 @@ namespace YamaEngine.Rendering
             _postProcess = postProcess;
         }
 
+        // ── 高级光照接线（CPU 算法层显式入口；GPU command-list 级集成仍需真机） ──
+        private AdvancedLightingBridge? _advancedLighting;
+
+        /// <summary>当前启用的高级光照接线层；未启用时为 null。</summary>
+        public AdvancedLightingBridge? AdvancedLighting => _advancedLighting;
+
+        /// <summary>创建并启用 ReSTIR → SVGF 接线层（默认不自动执行，由调用方逐帧驱动）。</summary>
+        public AdvancedLightingBridge EnableAdvancedLighting(
+            ReSTIRConfig restirConfig, SVGFConfig svgfConfig, int width, int height)
+        {
+            _advancedLighting = new AdvancedLightingBridge(restirConfig, svgfConfig, width, height);
+            _advancedLighting.Enabled = true;
+            return _advancedLighting;
+        }
+
+        /// <summary>执行一帧高级光照链；未启用或输入无效时返回 null。</summary>
+        public AdvancedLightingResult? ExecuteAdvancedLighting(AdvancedLightingFrameInput input)
+            => _advancedLighting?.Execute(input);
+
         /// <summary>获取或加载纹理 SRV。缓存已加载的纹理 SRV，避免重复创建。</summary>
         private RHIDescriptorHandle GetOrLoadTextureSRV(string? textureAssetPath)
         {

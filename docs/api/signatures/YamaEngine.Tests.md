@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Tests`
 
-> 3310 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 3320 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 3310 |
-| 不同成员名 | 3153 |
-| 涉及类型 | 236 |
+| 签名条数 | 3320 |
+| 不同成员名 | 3163 |
+| 涉及类型 | 237 |
 
 ---
 
@@ -393,6 +393,16 @@
 | `TestAdvTaitEquationOfState` | `RealityPhysicsAdvancedTests` | `static void TestAdvTaitEquationOfState()` | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 112 |
 | `TestAdvTorqueChangesAngularMomentum` | `RealityPhysicsAdvancedTests` | `static void TestAdvTorqueChangesAngularMomentum()` | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 43 |
 | `TestAdvWorldBuoyancyStepIsFinite` | `RealityPhysicsAdvancedTests` | `static void TestAdvWorldBuoyancyStepIsFinite()` | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 181 |
+| `TestAdvancedLightingDiagnosticsParseable` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingDiagnosticsParseable()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 171 |
+| `TestAdvancedLightingDisabledSkips` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingDisabledSkips()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 83 |
+| `TestAdvancedLightingExecuteChain` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingExecuteChain()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 94 |
+| `TestAdvancedLightingFrameAdvance` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingFrameAdvance()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 111 |
+| `TestAdvancedLightingInputValidation` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingInputValidation()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 69 |
+| `TestAdvancedLightingInvalidInputSkips` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingInvalidInputSkips()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 150 |
+| `TestAdvancedLightingNoisyColorOverride` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingNoisyColorOverride()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 135 |
+| `TestAdvancedLightingResetKeepsCounters` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingResetKeepsCounters()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 159 |
+| `TestAdvancedLightingResizeResetsDenoiser` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingResizeResetsDenoiser()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 123 |
+| `TestAdvancedLightingSceneRendererWiring` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingSceneRendererWiring()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 186 |
 | `TestAdvancedUILayoutSolvesFlexibleRowsAndColumns` | `RuntimeInfrastructureTests` | `static void TestAdvancedUILayoutSolvesFlexibleRowsAndColumns()` | `YamaEngine.Tests/RuntimeInfrastructureTests.cs` | 13 |
 | `TestAdvancedVisibilityWritesFrameStats` | `RenderTests` | `static void TestAdvancedVisibilityWritesFrameStats()` | `YamaEngine.Tests/RenderTests.cs` | 239 |
 | `TestAgentStateValues` | `MassCrowdDepthTests` | `static void TestAgentStateValues()` | `YamaEngine.Tests/MassCrowdDepthTests.cs` | 28 |

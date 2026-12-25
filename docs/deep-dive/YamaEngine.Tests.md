@@ -7,21 +7,21 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 215 |
-| 类型声明 | 240 |
-| 公开/受保护成员 | 3229 |
-| 源码行数 | 60161 |
+| C# 文件 | 216 |
+| 类型声明 | 241 |
+| 公开/受保护成员 | 3239 |
+| 源码行数 | 60359 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 76 |
-| 平均成员/类型 | 13.45 |
+| 平均成员/类型 | 13.44 |
 
 ---
 
 ## 结构画像
 
-本组共 240 个类型声明，类型形态分布：`class` 237、`struct` 3。
-公开/受保护成员 3229 个，平均每个类型 13.45 个。
-命名空间分布：`YamaEngine.Tests` 240。
+本组共 241 个类型声明，类型形态分布：`class` 238、`struct` 3。
+公开/受保护成员 3239 个，平均每个类型 13.44 个。
+命名空间分布：`YamaEngine.Tests` 241。
 
 ## 文件清单（按行数降序）
 
@@ -155,6 +155,7 @@
 | `YamaEngine.Tests/GpuPipelineTests.cs` | 202 | 1 | 10 |
 | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 201 | 1 | 13 |
 | `YamaEngine.Tests/AITests.cs` | 200 | 1 | 8 |
+| `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 198 | 1 | 10 |
 | `YamaEngine.Tests/CelRenderLayers2DDepthTests.cs` | 196 | 1 | 12 |
 | `YamaEngine.Tests/RaycastShapeTests.cs` | 196 | 1 | 6 |
 | `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 192 | 1 | 7 |
@@ -260,15 +261,15 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `YamaEngine.Tests.TestHelpers` | 196 |
-| `System.Numerics` | 146 |
+| `YamaEngine.Tests.TestHelpers` | 197 |
+| `System.Numerics` | 147 |
 | `System.Collections.Generic` | 108 |
 | `System.Linq` | 68 |
 | `System.IO` | 62 |
 | `YamaEngine.UI` | 29 |
 | `YamaEngine.AI` | 28 |
 | `YamaEngine.Assets` | 23 |
-| `YamaEngine.Rendering` | 19 |
+| `YamaEngine.Rendering` | 20 |
 | `YamaEngine.Reality` | 18 |
 | `System.Text.Json` | 17 |
 | `System.Text` | 13 |
@@ -292,11 +293,11 @@
 | `System.Net` | 6 |
 | `YamaEngine.Audio` | 6 |
 | `YamaEngine.Physics` | 6 |
+| `System.Reflection` | 5 |
 | `YamaEngine.Editor` | 5 |
 | `YamaEngine.CodeEditing` | 5 |
 | `YamaEngine.Scripting.Abi` | 5 |
 | `YamaEngine.Skinning` | 4 |
-| `System.Reflection` | 4 |
 | `YamaEngine.Editor.Panels` | 3 |
 | `YamaEngine.Vulkan` | 3 |
 | `YamaEngine.Diagnostics` | 3 |
@@ -308,7 +309,8 @@
 | 符号 | 出现次数 |
 | --- | ---: |
 | `EngineApplication` | 1 |
-| `PathTracer` | 18 |
+| `SceneRendererReal` | 1 |
+| `PathTracer` | 20 |
 | `EntityComponentSystem` | 13 |
 | `MicroClusterVisibility` | 9 |
 
@@ -321,6 +323,7 @@
 | `AIControllerDepthTests` | `class` | 62 | `YamaEngine.Tests/AIControllerDepthTests.cs` | 16 |
 | `AIControllerTests` | `class` | 4 | `YamaEngine.Tests/AIControllerTests.cs` | 11 |
 | `AITests` | `class` | 8 | `YamaEngine.Tests/AITests.cs` | 14 |
+| `AdvancedLightingBridgeTests` | `class` | 10 | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 12 |
 | `AiNpcIntegrationTests` | `class` | 24 | `YamaEngine.Tests/AiNpcIntegrationTests.cs` | 23 |
 | `KimodoTestJson` | `class` | 1 | `YamaEngine.Tests/AiNpcIntegrationTests.cs` | 455 |
 | `AnimGraphEditorTests` | `class` | 6 | `YamaEngine.Tests/AnimGraphEditorTests.cs` | 20 |

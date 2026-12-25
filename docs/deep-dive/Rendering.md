@@ -7,10 +7,10 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 126 |
-| 类型声明 | 1162 |
-| 公开/受保护成员 | 9284 |
-| 源码行数 | 98988 |
+| C# 文件 | 127 |
+| 类型声明 | 1165 |
+| 公开/受保护成员 | 9312 |
+| 源码行数 | 99158 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 29 |
 | 平均成员/类型 | 7.99 |
@@ -19,9 +19,9 @@
 
 ## 结构画像
 
-本组共 1162 个类型声明，类型形态分布：`class` 642、`struct` 342、`enum` 168、`interface` 7、`record` 3。
-公开/受保护成员 9284 个，平均每个类型 7.99 个。
-命名空间分布：`YamaEngine.Rendering` 1140、`YamaEngine.RHI` 11、`YamaEngine.Rendering.Water.Real` 10、`YamaEngine.Rendering.Water.Real.Tests` 1。
+本组共 1165 个类型声明，类型形态分布：`class` 645、`struct` 342、`enum` 168、`interface` 7、`record` 3。
+公开/受保护成员 9312 个，平均每个类型 7.99 个。
+命名空间分布：`YamaEngine.Rendering` 1143、`YamaEngine.RHI` 11、`YamaEngine.Rendering.Water.Real` 10、`YamaEngine.Rendering.Water.Real.Tests` 1。
 
 ## 文件清单（按行数降序）
 
@@ -37,7 +37,7 @@
 | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 1819 | 21 | 195 |
 | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 1661 | 11 | 119 |
 | `YamaEngine/Rendering/RayTracingReflections.cs` | 1563 | 25 | 163 |
-| `YamaEngine/Rendering/SceneRendererReal.cs` | 1525 | 2 | 37 |
+| `YamaEngine/Rendering/SceneRendererReal.cs` | 1544 | 2 | 40 |
 | `YamaEngine/Rendering/ShadowSystem.cs` | 1507 | 22 | 169 |
 | `YamaEngine/Rendering/HairRenderer.cs` | 1494 | 11 | 115 |
 | `YamaEngine/Rendering/WaterRenderer.cs` | 1476 | 20 | 210 |
@@ -149,6 +149,7 @@
 | `YamaEngine/Rendering/DeferredAdvancedPipeline.cs` | 169 | 1 | 11 |
 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 158 | 7 | 25 |
 | `YamaEngine/Rendering/GpuShaderCompiler.cs` | 157 | 2 | 10 |
+| `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 151 | 3 | 25 |
 | `YamaEngine/Rendering/TerrainShaders.cs` | 140 | 1 | 4 |
 | `YamaEngine/Rendering/AtmosphereShadersGLSL.cs` | 134 | 1 | 2 |
 | `YamaEngine/Rendering/VolumetricClouds.cs` | 113 | 3 | 14 |
@@ -171,7 +172,7 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Numerics` | 1061 |
+| `System.Numerics` | 1064 |
 | `System.Runtime.InteropServices` | 946 |
 | `System.Collections.Generic` | 870 |
 | `YamaEngine.Shaders` | 712 |
@@ -194,8 +195,8 @@
 | `YamaEngine.Diagnostics` | 15 |
 | `YamaEngine.Vulkan` | 13 |
 | `YamaEngine.Skinning` | 13 |
+| `System.Globalization` | 6 |
 | `YamaEngine.ShaderGraph` | 5 |
-| `System.Globalization` | 3 |
 | `YamaEngine.Assets.Importers` | 3 |
 | `YamaEngine.DCC` | 3 |
 | `System.Reflection` | 3 |
@@ -208,10 +209,10 @@
 | 符号 | 出现次数 |
 | --- | ---: |
 | `EngineApplication` | 1 |
-| `SceneRendererReal` | 22 |
-| `ReSTIRPipeline` | 2 |
-| `SVGFPipeline` | 2 |
-| `PathTracer` | 97 |
+| `SceneRendererReal` | 24 |
+| `ReSTIRPipeline` | 5 |
+| `SVGFPipeline` | 5 |
+| `PathTracer` | 103 |
 | `EntityComponentSystem` | 20 |
 | `MicroClusterVisibility` | 11 |
 
@@ -227,6 +228,9 @@
 | `AdaptiveQualityState` | `struct` | 9 | `YamaEngine/Rendering/AdaptiveQualitySystem.cs` | 199 |
 | `AdaptiveQualitySystem` | `class` | 25 | `YamaEngine/Rendering/AdaptiveQualitySystem.cs` | 230 |
 | `AdditionalEffectShadersGLSL` | `class` | 6 | `YamaEngine/Rendering/AdditionalEffectShadersGLSL.cs` | 16 |
+| `AdvancedLightingFrameInput` | `class` | 9 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 19 |
+| `AdvancedLightingResult` | `class` | 8 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 50 |
+| `AdvancedLightingBridge` | `class` | 8 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 74 |
 | `PBRMath` | `class` | 7 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 34 |
 | `AdvancedMaterialParameters` | `struct` | 24 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 87 |
 | `GGXNDF` | `class` | 6 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 171 |
@@ -1065,7 +1069,7 @@
 | `RenderPrimitive` | `class` | 2 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 115 |
 | `SceneResourceManager` | `class` | 4 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 127 |
 | `MeshGPUResources` | `class` | 7 | `YamaEngine/Rendering/SceneRendererReal.cs` | 44 |
-| `SceneRendererReal` | `class` | 30 | `YamaEngine/Rendering/SceneRendererReal.cs` | 76 |
+| `SceneRendererReal` | `class` | 33 | `YamaEngine/Rendering/SceneRendererReal.cs` | 76 |
 | `AOAlgorithm` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 40 |
 | `AOQualityPreset` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 51 |
 | `AOBlurMode` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 64 |

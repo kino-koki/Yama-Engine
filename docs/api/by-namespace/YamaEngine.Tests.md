@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 256 |
-| 公开/受保护成员 | 3310 |
-| 涉及源文件 | 229 |
+| 类型声明 | 257 |
+| 公开/受保护成员 | 3320 |
+| 涉及源文件 | 230 |
 
 ---
 
@@ -18,6 +18,7 @@
 | `AIControllerDepthTests` | `class` | 62 | `YamaEngine.Tests/AIControllerDepthTests.cs` | 16 |
 | `AIControllerTests` | `class` | 4 | `YamaEngine.Tests/AIControllerTests.cs` | 11 |
 | `AITests` | `class` | 8 | `YamaEngine.Tests/AITests.cs` | 14 |
+| `AdvancedLightingBridgeTests` | `class` | 10 | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 12 |
 | `AiNpcIntegrationTests` | `class` | 24 | `YamaEngine.Tests/AiNpcIntegrationTests.cs` | 23 |
 | `KimodoTestJson` | `class` | 1 | `YamaEngine.Tests/AiNpcIntegrationTests.cs` | 455 |
 | `AnimGraphEditorTests` | `class` | 6 | `YamaEngine.Tests/AnimGraphEditorTests.cs` | 20 |

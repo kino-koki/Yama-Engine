@@ -1,24 +1,24 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 215 个 C# 文件、240 个类型声明、3229 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 216 个 C# 文件、241 个类型声明、3239 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 215 |
-| 类型声明 | 240 |
-| 公开/受保护成员 | 3229 |
+| C# 文件 | 216 |
+| 类型声明 | 241 |
+| 公开/受保护成员 | 3239 |
 | 带 XML/行注释的类型 | 85 |
-| 源码行数（含注释与空行） | 60161 |
+| 源码行数（含注释与空行） | 60359 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Tests` — 240 个类型
+- `YamaEngine.Tests` — 241 个类型
 
 ## 类型与成员
 
@@ -145,6 +145,32 @@
 | `static void TestAlignmentBehaviorMatchesNeighborVelocity()` | 142 |  |
 | `static void TestCohesionBehaviorSeeksGroupCenter()` | 155 |  |
 | `static void TestPathOptimizationCornersAndTortuosity()` | 169 |  |
+
+### 源文件 `YamaEngine.Tests/AdvancedLightingBridgeTests.cs`
+
+该文件 198 行；下列 1 个类型声明。
+文件级 using（5）：`System`, `System.Numerics`, `System.Reflection`, `YamaEngine.Rendering`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.AdvancedLightingBridgeTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/AdvancedLightingBridgeTests.cs:12`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：10
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestAdvancedLightingInputValidation()` | 69 |  |
+| `static void TestAdvancedLightingDisabledSkips()` | 83 |  |
+| `static void TestAdvancedLightingExecuteChain()` | 94 |  |
+| `static void TestAdvancedLightingFrameAdvance()` | 111 |  |
+| `static void TestAdvancedLightingResizeResetsDenoiser()` | 123 |  |
+| `static void TestAdvancedLightingNoisyColorOverride()` | 135 |  |
+| `static void TestAdvancedLightingInvalidInputSkips()` | 150 |  |
+| `static void TestAdvancedLightingResetKeepsCounters()` | 159 |  |
+| `static void TestAdvancedLightingDiagnosticsParseable()` | 171 |  |
+| `static void TestAdvancedLightingSceneRendererWiring()` | 186 |  |
 
 ### 源文件 `YamaEngine.Tests/AiNpcIntegrationTests.cs`
 

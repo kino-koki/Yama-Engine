@@ -31,7 +31,7 @@
 | `YamaEngine.Bricks.UI` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Vfx` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.World` | `YamaEngine.Bricks` | 200 |
-| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 196 |
+| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 197 |
 | `YamaEngine.Scripting` | `YamaEngine.ECS` | 188 |
 | `YamaEngine.Rendering` | `YamaEngine.ECS` | 156 |
 | `YamaEngine.AI` | `YamaEngine.ECS` | 153 |
@@ -126,8 +126,8 @@
 | `YamaEngine.Editor.Panels` | `YamaEngine.ECS` | 21 |
 | `YamaEngine.Gameplay` | `YamaEngine.Physics` | 20 |
 | `YamaEngine.Materials` | `Vortice.D3DCompiler` | 20 |
+| `YamaEngine.Tests` | `YamaEngine.Rendering` | 20 |
 | `YamaEngine.Editor` | `YamaEngine.Scenes` | 19 |
-| `YamaEngine.Tests` | `YamaEngine.Rendering` | 19 |
 | `YamaEngine.GameFramework` | `YamaEngine.Core` | 18 |
 | `YamaEngine.Gameplay` | `YamaEngine.Modeling` | 18 |
 | `YamaEngine.Gameplay` | `YamaEngine.Skinning` | 18 |

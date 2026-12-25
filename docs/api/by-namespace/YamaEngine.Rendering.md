@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 1146 |
-| 公开/受保护成员 | 9174 |
-| 涉及源文件 | 124 |
+| 类型声明 | 1149 |
+| 公开/受保护成员 | 9202 |
+| 涉及源文件 | 125 |
 
 ---
 
@@ -27,6 +27,9 @@
 | `AdaptiveQualityState` | `struct` | 9 | `YamaEngine/Rendering/AdaptiveQualitySystem.cs` | 199 |
 | `AdaptiveQualitySystem` | `class` | 25 | `YamaEngine/Rendering/AdaptiveQualitySystem.cs` | 230 |
 | `AdditionalEffectShadersGLSL` | `class` | 6 | `YamaEngine/Rendering/AdditionalEffectShadersGLSL.cs` | 16 |
+| `AdvancedLightingFrameInput` | `class` | 9 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 19 |
+| `AdvancedLightingResult` | `class` | 8 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 50 |
+| `AdvancedLightingBridge` | `class` | 8 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 74 |
 | `PBRMath` | `class` | 7 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 34 |
 | `AdvancedMaterialParameters` | `struct` | 24 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 87 |
 | `GGXNDF` | `class` | 6 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 171 |
@@ -854,7 +857,7 @@
 | `RenderPrimitive` | `class` | 2 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 115 |
 | `SceneResourceManager` | `class` | 4 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 127 |
 | `MeshGPUResources` | `class` | 7 | `YamaEngine/Rendering/SceneRendererReal.cs` | 44 |
-| `SceneRendererReal` | `class` | 30 | `YamaEngine/Rendering/SceneRendererReal.cs` | 76 |
+| `SceneRendererReal` | `class` | 33 | `YamaEngine/Rendering/SceneRendererReal.cs` | 76 |
 | `AOAlgorithm` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 40 |
 | `AOQualityPreset` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 51 |
 | `AOBlurMode` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 64 |
