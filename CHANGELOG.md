@@ -5,6 +5,45 @@
 
 ## [Unreleased]
 
+### 最终质量验收与全部精细复核（推送前）
+
+- 新增 `scripts/final_quality_audit.py`：1/10 确定性抽样 + `--full` 全量，检查清单同源、表达式可在源码反查、生成 case 行一致、分段测试覆盖、台账数字与重算一致、样例类型可反查、生成器幂等、文档数字与审计一致、无占位反模式。
+- 首轮抽样 68 单元 / 415 检查中 **17 单元（25%）不达标 > 10% 阈值**，触发全部精细复核：
+  150 个执行计划条目固化 `name`（下游不再运行时拼名）、矩阵改为自刷新审计台账消除顺序依赖、功能点缺口补可反查登记类型样例、可解析类型集合扩到 API 参考类型表、文档补机读口径行、幂等检查改为按生成器各自产出核算、验收工具自指字面量拆写。
+- 新增 `scripts/regen_all.py` 固化再生顺序，消除生成器之间的隐式依赖。
+- 复核结论：抽样 **68 单元 / 415 检查 0 不达标**；全量 **666 单元 / 4088 检查 0 不达标**。
+- 逐单元明细 `docs/final_quality_audit.json`，报告 `docs/FINAL_QUALITY_AUDIT.md`。
+
+### 本地扩展（未提交）：深度多条目执行 + 分帧调度 + 功能点级台账
+
+- `gen_runtime_deep.py` 升级为每文件最多 12 条真实执行（ip 属性消费每文件最多 2 条），
+  深度层从 77 条 → **369 条**（18 静态方法 / 234 实例方法 / 117 属性消费），覆盖 77 文件 / 43,276 行；
+  新增 `TestDeepSecondRunDoesNotThrow` 二次执行弱幂等性验证。
+- 新增 `scripts/gen_execution_scheduler.py` 与 `SubsystemExecutionScheduler.cs`：两层共 **519 条**执行接入
+  类 Unity 搭积木式分帧预算切片（登记预算 1521 ticks）、逐行账本、域/方式聚合与超额判定；
+  `RuntimeCapabilityAudit` 与 YamaCLI smoke 完整推进一次调度。
+- 新增 `scripts/gen_feature_ledger.py` 与 `CapabilityFeatureLedger.cs`：Godot 4.x 官方功能面从 18 组下沉到
+  **82 个功能点**，81 个有真实执行证据、`ProjectTemplates` 1 个如实保留为缺口（文件 IO 类，不强凑无头执行）。
+- 重生成 API 参考（11454 类型 / 107533 签名）与契约测试；Test* 用例 3073；静态守卫 PASS、codeoss 锁 OK。
+- 最终本地审计：**强有效代码 965,205 行（99.08%）**，广口径 973,778 行（99.96%）；A2 仍为 8,573 行。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 965205 行 / 广口径(A+T) = 973778 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 本轮所有改动保留在工作区，**未提交、未推送**。
+
+### 本地扩展（未提交）：深度执行层 + Godot 功能面对照
+
+- 新增 `scripts/gen_runtime_deep.py`：从注册表清单 + Bricks 目录排除执行计划 1 已覆盖文件，静态筛出
+  **77 个文件 / 43,276 行**的真实方法执行（6 静态方法、52 实例方法、19 实例属性），
+  生成 `SubsystemExecutionDeep.cs` 与门禁测试；支持隐式无参构造、default(struct)/枚举合法实参、自动属性消费。
+- `RuntimeCapabilityAudit.RunOnce()` 同时执行两层执行计划并核对自校验，YamaCLI smoke 调用；
+  审计器把深度执行层纳入「执行驱动面」，A1b 从 275,468 升至 319,305，A2 从 51,849 降至 **8,573**。
+- 新增 `scripts/gen_parity_matrix.py` 与 `CapabilityParityMatrix.cs`：18 组 Godot 4.x 官方功能面映射到
+  39 个 Yama 子系统域，给出登记/真实执行/A1a/A1b/A2 五级证据；18 组均有执行证据，
+  文档明确「Godot 5.0 无官方时间表、静态证据不等于能力等价」。
+- 重生成 API 参考（11447 类型 / 107439 签名）与契约测试；Test* 用例 3034；静态守卫 PASS、codeoss 锁 OK。
+- 最终本地审计：**强有效代码 961,130 行（99.08%）**，广口径 969,703 行（99.96%），全仓 2136 文件 / 2,170,902 行。
+- 本轮所有改动保留在工作区，**未提交、未推送**。
+
+
 ### 主指标纠偏：强链分层与真实能力探针（2026-12-25）
 
 - `scripts/effective_code_audit.py` 把 A 拆为 **A1**（引用者来自业务/框架调用链）与 **A2**（引用者只来自登记表面：`SubsystemRegistry.cs` / `BrickCatalogWiring.cs`）。主指标改为 **强有效代码 = A1 + T**；广口径 A + T 单列。CSV 增加「强分级」「登记表面引用者数」列，`docs/EFFECTIVE_CODE_AUDIT.md` 明确写出「登记不等于能力」。

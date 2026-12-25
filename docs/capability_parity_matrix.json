@@ -1,0 +1,329 @@
+{
+ "generator": "scripts/gen_parity_matrix.py",
+ "note": "Godot 4.x 官方功能面分组 -> Yama 静态证据；Godot 5.0 无官方时间表，不宣称打平",
+ "groups": [
+  {
+   "group": "NodeSceneSystem",
+   "domains": [
+    "Gameplay",
+    "GameFramework",
+    "Runtime",
+    "Core"
+   ],
+   "registry": 120,
+   "execution": 91,
+   "a1a": 54908,
+   "a1b": 233676,
+   "a2": 115,
+   "state": "executed"
+  },
+  {
+   "group": "ScriptingLanguages",
+   "domains": [
+    "Scripting",
+    "VisualScript",
+    "CodeEditing"
+   ],
+   "registry": 12,
+   "execution": 18,
+   "a1a": 23681,
+   "a1b": 1978,
+   "a2": 0,
+   "state": "executed"
+  },
+  {
+   "group": "NativeExtension",
+   "domains": [
+    "PluginSystem",
+    "DCC",
+    "Projects"
+   ],
+   "registry": 25,
+   "execution": 22,
+   "a1a": 10008,
+   "a1b": 1879,
+   "a2": 126,
+   "state": "executed"
+  },
+  {
+   "group": "Dedicated2D",
+   "domains": [
+    "Cel2D",
+    "UI"
+   ],
+   "registry": 46,
+   "execution": 42,
+   "a1a": 15022,
+   "a1b": 3058,
+   "a2": 287,
+   "state": "executed"
+  },
+  {
+   "group": "3DRendering",
+   "domains": [
+    "Rendering",
+    "RHI",
+    "Vulkan",
+    "MicroCluster"
+   ],
+   "registry": 292,
+   "execution": 71,
+   "a1a": 107501,
+   "a1b": 23805,
+   "a2": 1156,
+   "state": "executed"
+  },
+  {
+   "group": "RendererVariants",
+   "domains": [
+    "Rendering",
+    "Vulkan",
+    "Platform"
+   ],
+   "registry": 282,
+   "execution": 70,
+   "a1a": 98047,
+   "a1b": 24092,
+   "a2": 1156,
+   "state": "executed"
+  },
+  {
+   "group": "ShaderAuthoring",
+   "domains": [
+    "Rendering",
+    "Scripting"
+   ],
+   "registry": 217,
+   "execution": 65,
+   "a1a": 84550,
+   "a1b": 18578,
+   "a2": 1156,
+   "state": "executed"
+  },
+  {
+   "group": "AnimationEditor",
+   "domains": [
+    "Animation",
+    "Skinning",
+    "Character"
+   ],
+   "registry": 43,
+   "execution": 23,
+   "a1a": 26970,
+   "a1b": 4306,
+   "a2": 43,
+   "state": "executed"
+  },
+  {
+   "group": "Physics3D2D",
+   "domains": [
+    "Physics",
+    "Reality"
+   ],
+   "registry": 100,
+   "execution": 69,
+   "a1a": 63036,
+   "a1b": 10764,
+   "a2": 128,
+   "state": "executed"
+  },
+  {
+   "group": "NavigationPathfinding",
+   "domains": [
+    "AI",
+    "NPC"
+   ],
+   "registry": 96,
+   "execution": 44,
+   "a1a": 40923,
+   "a1b": 5499,
+   "a2": 0,
+   "state": "executed"
+  },
+  {
+   "group": "AudioBusEffects",
+   "domains": [
+    "Audio"
+   ],
+   "registry": 83,
+   "execution": 24,
+   "a1a": 27491,
+   "a1b": 4406,
+   "a2": 413,
+   "state": "executed"
+  },
+  {
+   "group": "Internationalization",
+   "domains": [
+    "Localization"
+   ],
+   "registry": 19,
+   "execution": 16,
+   "a1a": 4110,
+   "a1b": 1858,
+   "a2": 0,
+   "state": "executed"
+  },
+  {
+   "group": "ProfilerDebugger",
+   "domains": [
+    "Diagnostics",
+    "Testing"
+   ],
+   "registry": 32,
+   "execution": 7,
+   "a1a": 6769,
+   "a1b": 1451,
+   "a2": 3668,
+   "state": "executed"
+  },
+  {
+   "group": "MultiplayerNetworking",
+   "domains": [
+    "Network"
+   ],
+   "registry": 13,
+   "execution": 13,
+   "a1a": 24653,
+   "a1b": 2216,
+   "a2": 0,
+   "state": "executed"
+  },
+  {
+   "group": "CrossPlatformEditor",
+   "domains": [
+    "Editor",
+    "Platform",
+    "Input"
+   ],
+   "registry": 45,
+   "execution": 21,
+   "a1a": 41357,
+   "a1b": 4938,
+   "a2": 2637,
+   "state": "executed"
+  },
+  {
+   "group": "XRTools",
+   "domains": [
+    "Platform",
+    "RHI"
+   ],
+   "registry": 37,
+   "execution": 4,
+   "a1a": 13636,
+   "a1b": 3113,
+   "a2": 0,
+   "state": "executed"
+  },
+  {
+   "group": "ExportAndPackaging",
+   "domains": [
+    "Build",
+    "Assets",
+    "Memory"
+   ],
+   "registry": 83,
+   "execution": 23,
+   "a1a": 37149,
+   "a1b": 8843,
+   "a2": 0,
+   "state": "executed"
+  },
+  {
+   "group": "AssetAndContentTools",
+   "domains": [
+    "Assets",
+    "Modeling",
+    "Particles",
+    "DataSystem"
+   ],
+   "registry": 94,
+   "execution": 29,
+   "a1a": 50645,
+   "a1b": 11313,
+   "a2": 0,
+   "state": "executed"
+  }
+ ],
+ "gaps": [],
+ "registry_domains": {
+  "AI": 71,
+  "Animation": 37,
+  "Assets": 16,
+  "Audio": 83,
+  "Build": 60,
+  "Cel2D": 20,
+  "Character": 5,
+  "CodeEditing": 4,
+  "Core": 20,
+  "DCC": 4,
+  "DataSystem": 13,
+  "Diagnostics": 25,
+  "ECS": 23,
+  "Editor": 28,
+  "Root": 1,
+  "GameFramework": 4,
+  "Gameplay": 86,
+  "Input": 2,
+  "Localization": 19,
+  "Memory": 7,
+  "MicroCluster": 3,
+  "Modeling": 18,
+  "NPC": 25,
+  "Network": 13,
+  "Particles": 47,
+  "Physics": 88,
+  "Platform": 15,
+  "PluginSystem": 19,
+  "Projects": 2,
+  "RHI": 22,
+  "Reality": 12,
+  "Rendering": 216,
+  "Runtime": 10,
+  "Scripting": 1,
+  "Skinning": 1,
+  "Testing": 7,
+  "UI": 26,
+  "VisualScript": 7,
+  "Vulkan": 51
+ },
+ "execution_domains": {
+  "AI": 25,
+  "Animation": 20,
+  "Audio": 24,
+  "Build": 14,
+  "Cel2D": 7,
+  "Core": 6,
+  "DCC": 1,
+  "DataSystem": 3,
+  "Diagnostics": 7,
+  "ECS": 12,
+  "Editor": 18,
+  "GameFramework": 6,
+  "Gameplay": 72,
+  "Input": 1,
+  "Localization": 16,
+  "Memory": 1,
+  "MicroCluster": 1,
+  "Modeling": 3,
+  "NPC": 19,
+  "Particles": 15,
+  "Physics": 56,
+  "Platform": 2,
+  "RHI": 2,
+  "Reality": 13,
+  "Rendering": 64,
+  "Runtime": 7,
+  "Scripting": 1,
+  "UI": 35,
+  "VisualScript": 1,
+  "Vulkan": 4,
+  "Assets": 8,
+  "Character": 3,
+  "CodeEditing": 16,
+  "Root": 2,
+  "Network": 13,
+  "PluginSystem": 21
+ }
+}

@@ -1,24 +1,24 @@
 # API 参考 · Runtime
 
-> 源码目录 `Runtime` 下 11 个 C# 文件、96 个类型声明、587 个公开/受保护成员签名。
+> 源码目录 `Runtime` 下 13 个 C# 文件、100 个类型声明、641 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 11 |
-| 类型声明 | 96 |
-| 公开/受保护成员 | 587 |
-| 带 XML/行注释的类型 | 49 |
-| 源码行数（含注释与空行） | 6799 |
+| C# 文件 | 13 |
+| 类型声明 | 100 |
+| 公开/受保护成员 | 641 |
+| 带 XML/行注释的类型 | 53 |
+| 源码行数（含注释与空行） | 10678 |
 | 涉及命名空间 | 4 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Runtime` — 81 个类型
+- `YamaEngine.Runtime` — 85 个类型
 - `YamaEngine.Runtime.Scripting` — 8 个类型
 - `YamaEngine.Runtime.Physics` — 4 个类型
 - `YamaEngine.Runtime.GeneratedCatalog` — 3 个类型
@@ -605,7 +605,7 @@
 
 ### 源文件 `YamaEngine/Runtime/RuntimeFeatureSuite.cs`
 
-该文件 944 行；下列 37 个类型声明。
+该文件 963 行；下列 37 个类型声明。
 文件级 using（7）：`System.IO.Compression`, `System.Numerics`, `System.Text`, `System.Text.Json`, `YamaEngine.Assets`, `YamaEngine.ECS`, `YamaEngine.Rendering`
 
 #### `YamaEngine.Runtime.IComponent`
@@ -1664,9 +1664,41 @@
 | `string GetStats()` | 1053 | summary> |
 | `void Dispose()` | 1068 |  |
 
+### 源文件 `YamaEngine/Runtime/SubsystemExecutionDeep.cs`
+
+该文件 1596 行；下列 1 个类型声明。
+文件级 using（2）：`System`, `System.Collections.Generic`
+
+#### `YamaEngine.Runtime.SubsystemExecutionDeep`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine/Runtime/SubsystemExecutionDeep.cs:10`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：15
+- 命名空间：`YamaEngine.Runtime`
+- 源码注释摘要：summary>深度执行层：把执行计划 1 未覆盖的登记面文件接入真实方法执行。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `const int Count = 369` | 12 |  |
+| `const int ProbeFrom = 0` | 13 |  |
+| `const int ProbeTo = Count` | 14 |  |
+| `const string ProbeKind = ""` | 15 |  |
+| `static int Executions` | 18 |  |
+| `static IReadOnlyList<string> Names()` | 1137 |  |
+| `static IReadOnlyList<string> Kinds()` | 1138 |  |
+| `static IReadOnlyList<string> Domains()` | 1139 |  |
+| `static string? Execute(int index)` | 1149 | summary>按下标真实执行一个条目；越界返回 null，异常原样抛出。</summary> |
+| `static string[] ExecuteAll()` | 1531 |  |
+| `static string[] ExecuteDomain(string domain)` | 1538 |  |
+| `static Dictionary<string, int> KindCounts()` | 1548 |  |
+| `static Dictionary<string, int> DomainCounts()` | 1559 |  |
+| `static bool Verify(out string reason)` | 1570 |  |
+| `static string Diagnostics()` | 1585 |  |
+
 ### 源文件 `YamaEngine/Runtime/SubsystemExecutionPlan.cs`
 
-该文件 753 行；下列 1 个类型声明。
+该文件 759 行；下列 1 个类型声明。
 文件级 using（3）：`System`, `System.Collections.Generic`, `YamaEngine.Bricks`
 
 #### `YamaEngine.Runtime.SubsystemExecutionPlan`
@@ -1674,23 +1706,103 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine/Runtime/SubsystemExecutionPlan.cs:11`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：13
+- 公开/受保护成员：16
 - 命名空间：`YamaEngine.Runtime`
 - 源码注释摘要：summary>子系统执行计划：按域组织的可验证能力执行入口。</summary>
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const int Count = 151` | 13 |  |
+| `const int Count = 150` | 13 |  |
 | `const int DomainCount = 30` | 14 |  |
-| `static int Executions` | 18 | summary>累计真实执行条目次数（确定性，不含墙钟）。</summary> |
-| `static IReadOnlyList<string> Names()` | 486 | summary>与 Execute 下标一致的完整成员名。</summary> |
-| `static IReadOnlyList<string> Kinds()` | 488 | summary>执行方式：method / component / ctor / field。</summary> |
-| `static IReadOnlyList<string> Domains()` | 490 | summary>子系统域。</summary> |
-| `static string? Execute(int index)` | 517 | summary>按下标真实执行一个条目；越界返回 null，异常原样抛出。</summary> |
-| `static string[] ExecuteAll()` | 678 | summary>顺序执行全部条目；任一异常原样抛出。</summary> |
-| `static string[] ExecuteDomain(string domain)` | 687 | summary>只执行指定子系统域的条目。</summary> |
-| `static Dictionary<string, int> KindCounts()` | 698 | summary>按执行方式聚合条目数。</summary> |
-| `static Dictionary<string, int> DomainCounts()` | 710 | summary>按子系统域聚合条目数。</summary> |
-| `static bool Verify(out string reason)` | 722 | summary>自校验：数组长度、名称唯一、方式/域合法、条目数。</summary> |
-| `static string Diagnostics()` | 741 | summary>可核对诊断：条目数、域数、各方式计数、累计执行次数。</summary> |
+| `const int ProbeFrom = 0` | 16 |  |
+| `const int ProbeTo = Count` | 17 |  |
+| `const string ProbeKind = ""` | 19 |  |
+| `static int Executions` | 23 | summary>累计真实执行条目次数（确定性，不含墙钟）。</summary> |
+| `static IReadOnlyList<string> Names()` | 488 | summary>与 Execute 下标一致的完整成员名。</summary> |
+| `static IReadOnlyList<string> Kinds()` | 490 | summary>执行方式：method / component / ctor / field。</summary> |
+| `static IReadOnlyList<string> Domains()` | 492 | summary>子系统域。</summary> |
+| `static string? Execute(int index)` | 519 | summary>按下标真实执行一个条目；越界返回 null，异常原样抛出。</summary> |
+| `static string[] ExecuteAll()` | 684 | summary>顺序执行全部条目；任一异常原样抛出。</summary> |
+| `static string[] ExecuteDomain(string domain)` | 693 | summary>只执行指定子系统域的条目。</summary> |
+| `static Dictionary<string, int> KindCounts()` | 704 | summary>按执行方式聚合条目数。</summary> |
+| `static Dictionary<string, int> DomainCounts()` | 716 | summary>按子系统域聚合条目数。</summary> |
+| `static bool Verify(out string reason)` | 728 | summary>自校验：数组长度、名称唯一、方式/域合法、条目数。</summary> |
+| `static string Diagnostics()` | 747 | summary>可核对诊断：条目数、域数、各方式计数、累计执行次数。</summary> |
+
+### 源文件 `YamaEngine/Runtime/SubsystemExecutionScheduler.cs`
+
+该文件 2258 行；下列 3 个类型声明。
+文件级 using（2）：`System`, `System.Collections.Generic`
+
+#### `YamaEngine.Runtime.ExecutionScheduleOptions`
+
+- 类别：`public sealed class`
+- 声明位置：`YamaEngine/Runtime/SubsystemExecutionScheduler.cs:10`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：3
+- 命名空间：`YamaEngine.Runtime`
+- 源码注释摘要：summary>帧预算选项：每帧最多消耗多少登记预算 ticks。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `int BudgetPerFrame` | 12 |  |
+| `int MaxStepsPerTick` | 13 |  |
+| `int MaxFrames` | 14 |  |
+
+#### `YamaEngine.Runtime.ExecutionLedgerRow`
+
+- 类别：`public readonly struct`
+- 声明位置：`YamaEngine/Runtime/SubsystemExecutionScheduler.cs:18`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：9
+- 命名空间：`YamaEngine.Runtime`
+- 源码注释摘要：summary>单个执行条目的登记预算账本行。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `readonly int Index` | 20 |  |
+| `readonly string Name` | 21 |  |
+| `readonly string Domain` | 22 |  |
+| `readonly string Kind` | 23 |  |
+| `readonly int BudgetTicks` | 24 |  |
+| `readonly int Frame` | 25 |  |
+| `readonly string Result` | 26 |  |
+| `ExecutionLedgerRow(int index, string name, string domain, string kind,` | 27 |  |
+| `override string ToString()` | 31 |  |
+
+#### `YamaEngine.Runtime.SubsystemExecutionScheduler`
+
+- 类别：`public sealed class`
+- 声明位置：`YamaEngine/Runtime/SubsystemExecutionScheduler.cs:37`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：24
+- 命名空间：`YamaEngine.Runtime`
+- 源码注释摘要：summary>把两层执行计划（Plan + Deep）按分帧预算推进的调度器。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `const int TotalEntries = 519` | 39 |  |
+| `const int PlanEntries = 150` | 40 |  |
+| `const int DeepEntries = 369` | 41 |  |
+| `const int TotalBudgetTicks = 1521` | 42 |  |
+| `const int DomainCount = 36` | 43 |  |
+| `SubsystemExecutionScheduler(ExecutionScheduleOptions? options = null)` | 53 |  |
+| `int Cursor` | 56 |  |
+| `int Frame` | 57 |  |
+| `int FrameTicks` | 58 |  |
+| `int Skipped` | 59 |  |
+| `bool IsComplete` | 60 |  |
+| `IReadOnlyList<ExecutionLedgerRow> Ledger` | 61 |  |
+| `IReadOnlyDictionary<string, int> DomainTicks` | 62 |  |
+| `static IReadOnlyList<string> Names()` | 2153 |  |
+| `static IReadOnlyList<string> Domains()` | 2154 |  |
+| `static IReadOnlyList<string> Kinds()` | 2155 |  |
+| `static IReadOnlyList<int> Budget()` | 2156 |  |
+| `static string ExecuteAt(int index)` | 2159 | summary>按下标取一个执行条目的真实结果（Plan 优先，其后 Deep）。</summary> |
+| `int Tick()` | 2168 | summary>消耗一帧预算；返回本帧真实执行条目数。</summary> |
+| `int RunToCompletion()` | 2192 | summary>推进到全部完成；返回帧数。异常原样抛出。</summary> |
+| `Dictionary<string, int> KindTicks()` | 2206 | summary>按方式聚合登记预算。</summary> |
+| `bool IsWithinBudget(out string reason)` | 2219 | summary>超额判定：账本累计不得超过登记总预算。</summary> |
+| `static bool Verify(out string reason)` | 2228 | summary>自校验：数组长度、常量一致、名称唯一、预算为正。</summary> |
+| `string Diagnostics()` | 2247 | summary>可核对诊断：条目、游标、帧、账本行、跳过数、预算内。</summary> |
 

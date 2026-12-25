@@ -1,20 +1,23 @@
 # 签名倒排索引 · `YamaEngine.Diagnostics`
 
-> 852 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 893 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 852 |
-| 不同成员名 | 617 |
-| 涉及类型 | 97 |
+| 签名条数 | 893 |
+| 不同成员名 | 641 |
+| 涉及类型 | 101 |
 
 ---
 
 | 成员名 | 所属类型 | 签名 | 源文件 | 行 |
 | --- | --- | --- | --- | ---: |
+| `A1a` | `ParityEvidence` | `readonly int A1a` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 16 |
+| `A1b` | `ParityEvidence` | `readonly int A1b` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 17 |
+| `A2` | `ParityEvidence` | `readonly int A2` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 18 |
 | `AI` | `Colors` | `const uint AI = 0xFFAA44AA;           // 紫色` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 106 |
 | `ActiveAllocationCount` | `MemorySnapshot` | `int ActiveAllocationCount` | `YamaEngine/Diagnostics/MemoryProfiler.cs` | 18 |
 | `ActiveAllocations` | `MemoryStats` | `int ActiveAllocations` | `YamaEngine/Diagnostics/MemoryTracker.cs` | 43 |
@@ -150,11 +153,14 @@
 | `ConnectionCount` | `NetworkProfiler` | `int ConnectionCount` | `YamaEngine/Diagnostics/NetworkProfiler.cs` | 55 |
 | `ConnectionCount` | `ProfilerReportData` | `int ConnectionCount` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 416 |
 | `Count` | `AdvancedProfileSummary` | `readonly int Count` | `YamaEngine/Diagnostics/AdvancedDiagnosticsInfrastructure.cs` | 12 |
+| `Count` | `CapabilityFeatureLedger` | `const int Count = 82` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 31 |
 | `Count` | `FrameTimeChartData` | `int Count` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 78 |
 | `Count` | `MemoryAllocRecord` | `readonly int Count` | `YamaEngine/Diagnostics/MemoryTracker.cs` | 23 |
 | `Count` | `SubsystemCapabilityProbe` | `const int Count = 25` | `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs` | 12 |
 | `CountIn` | `SubsystemRegistry` | `static int CountIn(string domain)` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3398 |
 | `Counters` | `GPUProfiler` | `Dictionary<GPUCounter, long> Counters` | `YamaEngine/Diagnostics/GPUProfiler.cs` | 64 |
+| `Coverage` | `CapabilityFeatureLedger` | `static double Coverage()` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 153 |
+| `Coverage` | `CapabilityParityMatrix` | `static double Coverage()` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 85 |
 | `CpuMs` | `FrameStatsPanel` | `float CpuMs` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 703 |
 | `CpuProfilingEnabled` | `Profiler` | `bool CpuProfilingEnabled` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 754 |
 | `CpuScope` | `ProfilerColors` | `const uint CpuScope = 0xFF4CAF50` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 691 |
@@ -192,6 +198,8 @@
 | `DetectBottlenecks` | `ProfilerReportSystem` | `List<BottleneckDetection> DetectBottlenecks(ProfilerReport report)` | `YamaEngine/Diagnostics/ProfilerReportSystem.cs` | 268 |
 | `DetectLeaks` | `MemoryProfiler` | `List<LeakSuspect> DetectLeaks()` | `YamaEngine/Diagnostics/MemoryProfiler.cs` | 91 |
 | `DetectedBottleneck` | `GPUProfiler` | `GPUBottleneckType DetectedBottleneck` | `YamaEngine/Diagnostics/GPUProfiler.cs` | 58 |
+| `Diagnostics` | `CapabilityFeatureLedger` | `static string Diagnostics()` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 178 |
+| `Diagnostics` | `CapabilityParityMatrix` | `static string Diagnostics()` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 122 |
 | `Diagnostics` | `SubsystemCapabilityProbe` | `static string Diagnostics()` | `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs` | 98 |
 | `Diagnostics` | `SubsystemRegistry` | `static string Diagnostics()` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3432 |
 | `Disable` | `RecoverySystem` | `void Disable()` | `YamaEngine/Diagnostics/CrashReporter.cs` | 242 |
@@ -206,6 +214,8 @@
 | `DoesNotThrow` | `Assert` | `static void DoesNotThrow(Action action, string message = "",` | `YamaEngine/Diagnostics/Assert.cs` | 271 |
 | `DomainCount` | `SubsystemRegistry` | `const int DomainCount = 39` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 13 |
 | `DomainCounts` | `SubsystemRegistry` | `static Dictionary<string, int> DomainCounts()` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3386 |
+| `Domains` | `FeatureEvidence` | `readonly string Domains` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 14 |
+| `Domains` | `ParityEvidence` | `readonly string Domains` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 13 |
 | `DrawCallChange` | `ReportComparison` | `int DrawCallChange` | `YamaEngine/Diagnostics/ProfilerReportSystem.cs` | 118 |
 | `DrawCalls` | `FrameStatsPanel` | `int DrawCalls` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 705 |
 | `DrawCalls` | `GPUOverlayData` | `int DrawCalls` | `YamaEngine/Diagnostics/GPUProfiler.cs` | 26 |
@@ -255,6 +265,10 @@
 | `ExceptionMessage` | `CrashReport` | `string ExceptionMessage` | `YamaEngine/Diagnostics/CrashReporter.cs` | 26 |
 | `ExceptionType` | `AdvancedCrashReport` | `string ExceptionType` | `YamaEngine/Diagnostics/AdvancedDiagnosticsInfrastructure.cs` | 119 |
 | `ExceptionType` | `CrashReport` | `string ExceptionType` | `YamaEngine/Diagnostics/CrashReporter.cs` | 25 |
+| `ExecutedCount` | `CapabilityFeatureLedger` | `const int ExecutedCount = 81` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 33 |
+| `ExecutedGroupCount` | `CapabilityParityMatrix` | `const int ExecutedGroupCount = 18` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 37 |
+| `Execution` | `FeatureEvidence` | `readonly int Execution` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 16 |
+| `Execution` | `ParityEvidence` | `readonly int Execution` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 15 |
 | `ExportCSV` | `ProfilerReportSystem` | `string ExportCSV(ProfilerReport report)` | `YamaEngine/Diagnostics/ProfilerReportSystem.cs` | 600 |
 | `ExportCapture` | `FrameDebugger` | `static void ExportCapture(string filePath)` | `YamaEngine/Diagnostics/FrameDebugger.cs` | 98 |
 | `ExportChromeTracingJson` | `Profiler` | `string ExportChromeTracingJson()` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 934 |
@@ -275,6 +289,8 @@
 | `FPS_1Percent` | `ProfilerReport` | `double FPS_1Percent` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 451 |
 | `Fatal` | `Log` | `static void Fatal(string message, LogCategory category = LogCategory.Default,` | `YamaEngine/Diagnostics/Logger.cs` | 368 |
 | `Fatal` | `Logger` | `static void Fatal(string message, LogCategory category = LogCategory.Default)` | `YamaEngine/Diagnostics/Logger.cs` | 422 |
+| `Feature` | `FeatureEvidence` | `readonly string Feature` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 13 |
+| `FeatureEvidence` | `FeatureEvidence` | `FeatureEvidence(string group, string feature, string domains,` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 19 |
 | `FileLogSink` | `FileLogSink` | `FileLogSink(string directory, string fileName = "YamaEngine.log")` | `YamaEngine/Diagnostics/Logger.cs` | 152 |
 | `Find` | `SubsystemRegistry` | `static Type? Find(string fullName)` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3368 |
 | `Flush` | `BufferedLogSink` | `void Flush()` | `YamaEngine/Diagnostics/Logger.cs` | 248 |
@@ -282,6 +298,7 @@
 | `Flush` | `ConsoleLogSink` | `void Flush()` | `YamaEngine/Diagnostics/Logger.cs` | 141 |
 | `Flush` | `FileLogSink` | `void Flush()` | `YamaEngine/Diagnostics/Logger.cs` | 183 |
 | `Flush` | `Log` | `static void Flush()` | `YamaEngine/Diagnostics/Logger.cs` | 394 |
+| `ForGroup` | `CapabilityFeatureLedger` | `static FeatureEvidence[] ForGroup(string group)` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 133 |
 | `ForceReport` | `CrashReporter` | `static void ForceReport(Exception ex)` | `YamaEngine/Diagnostics/CrashReporter.cs` | 571 |
 | `FormattedMessage` | `LogEntry` | `string FormattedMessage` | `YamaEngine/Diagnostics/Logger.cs` | 88 |
 | `FormattedValue` | `OverlayMetricData` | `string FormattedValue` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 121 |
@@ -315,6 +332,8 @@
 | `GPUDriver` | `SystemInfo` | `string GPUDriver` | `YamaEngine/Diagnostics/CrashReporter.cs` | 101 |
 | `GPUTimeChart` | `ProfilerOverlaySystem` | `FrameTimeChartData GPUTimeChart` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 166 |
 | `GPUTimeMs` | `RemoteFrameDataMessage` | `double GPUTimeMs` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 192 |
+| `Gaps` | `CapabilityFeatureLedger` | `static string[] Gaps()` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 144 |
+| `Gaps` | `CapabilityParityMatrix` | `static string[] Gaps()` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 76 |
 | `Generate` | `ProfilerReport` | `ProfilerReportData Generate(Profiler profiler)` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 495 |
 | `GenerateOverlayText` | `ProfilerOverlaySystem` | `string GenerateOverlayText()` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 360 |
 | `GenerateReport` | `EngineHealthReport` | `static string GenerateReport()` | `YamaEngine/Diagnostics/MemoryTracker.cs` | 237 |
@@ -382,6 +401,10 @@
 | `GpuProfilingEnabled` | `Profiler` | `bool GpuProfilingEnabled` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 757 |
 | `GpuTimeChangeMs` | `ReportComparison` | `double GpuTimeChangeMs` | `YamaEngine/Diagnostics/ProfilerReportSystem.cs` | 120 |
 | `GpuTimeHistory` | `ProfilerReportData` | `float[] GpuTimeHistory` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 420 |
+| `Group` | `FeatureEvidence` | `readonly string Group` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 12 |
+| `Group` | `ParityEvidence` | `readonly string Group` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 12 |
+| `GroupCount` | `CapabilityFeatureLedger` | `const int GroupCount = 18` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 32 |
+| `GroupCount` | `CapabilityParityMatrix` | `const int GroupCount = 18` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 36 |
 | `HandleCrash` | `CrashHandler` | `void HandleCrash(Exception ex, bool isTerminating)` | `YamaEngine/Diagnostics/CrashReporter.cs` | 349 |
 | `HandleKeyDown` | `ProfilerOverlaySystem` | `void HandleKeyDown(string key, bool ctrl = false, bool shift = false)` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 247 |
 | `Handler` | `CrashReporter` | `static CrashHandler? Handler` | `YamaEngine/Diagnostics/CrashReporter.cs` | 563 |
@@ -427,6 +450,8 @@
 | `IsVisible` | `ProfilerOverlaySystem` | `bool IsVisible` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 158 |
 | `IsWarning` | `OverlayMetricData` | `bool IsWarning` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 127 |
 | `Issues` | `ProjectDiagnosticsReport` | `List<ProjectDiagnosticIssue> Issues` | `YamaEngine/Diagnostics/EngineDiagnostics.cs` | 131 |
+| `Items` | `CapabilityFeatureLedger` | `static IReadOnlyList<FeatureEvidence> Items()` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 121 |
+| `Items` | `CapabilityParityMatrix` | `static IReadOnlyList<ParityEvidence> Items()` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 63 |
 | `KeyBindings` | `ProfilerOverlaySystem` | `OverlayKeyBindings KeyBindings` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 161 |
 | `Label` | `FrameEvent` | `string Label` | `YamaEngine/Diagnostics/FrameDebugger.cs` | 137 |
 | `Label` | `FrameSnapshot` | `string Label` | `YamaEngine/Diagnostics/FrameDebugger.cs` | 125 |
@@ -557,6 +582,7 @@
 | `PacketLossRate` | `NetworkProfiler` | `float PacketLossRate` | `YamaEngine/Diagnostics/NetworkProfiler.cs` | 52 |
 | `Parent` | `CallTreeNode` | `CallTreeNode? Parent` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 140 |
 | `Parent` | `ProfilerSample` | `ProfilerSample? Parent` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 169 |
+| `ParityEvidence` | `ParityEvidence` | `ParityEvidence(string group, string domains, int registry, int execution,` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 20 |
 | `Particles` | `Colors` | `const uint Particles = 0xFFFF6688;   // 粉红` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 104 |
 | `PeakGpuMs` | `GPUProfiler` | `double PeakGpuMs` | `YamaEngine/Diagnostics/GPUProfiler.cs` | 55 |
 | `PeakGpuMs` | `ProfilerReportData` | `double PeakGpuMs` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 402 |
@@ -621,6 +647,8 @@
 | `Register` | `CrashHandler` | `void Register()` | `YamaEngine/Diagnostics/CrashReporter.cs` | 321 |
 | `RegisterMarker` | `ProfilerSession` | `ProfilerMarker RegisterMarker(ProfilerMarker marker)` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 382 |
 | `RegisteredCount` | `SubsystemRegistry` | `const int RegisteredCount = 1111` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 12 |
+| `Registry` | `FeatureEvidence` | `readonly int Registry` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 15 |
+| `Registry` | `ParityEvidence` | `readonly int Registry` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 14 |
 | `RegressionPercent` | `RegressionCheckResult` | `double RegressionPercent` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 430 |
 | `RemoteEndPoint` | `RemoteClientInfo` | `EndPoint? RemoteEndPoint` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 168 |
 | `RemoteEndpoint` | `CrashReporterConfig` | `string? RemoteEndpoint` | `YamaEngine/Diagnostics/CrashReporterConfig.cs` | 40 |
@@ -662,6 +690,7 @@
 | `ResetPeaks` | `ProfilerOverlaySystem` | `void ResetPeaks()` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 508 |
 | `RootSamples` | `ProfilerThread` | `IReadOnlyList<ProfilerSample> RootSamples` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 206 |
 | `Run` | `EngineDiagnostics` | `static ProjectDiagnosticsReport Run(ProjectDiagnosticsOptions options)` | `YamaEngine/Diagnostics/EngineDiagnostics.cs` | 12 |
+| `Sample` | `FeatureEvidence` | `readonly string Sample` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 17 |
 | `SampleCount` | `ProfilerThread` | `long SampleCount` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 212 |
 | `SampleRate` | `AudioSourceStats` | `int SampleRate` | `YamaEngine/Diagnostics/AudioProfiler.cs` | 32 |
 | `SampleThresholdMs` | `ProfilerSession` | `double SampleThresholdMs` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 329 |
@@ -718,6 +747,8 @@
 | `StartTimeMs` | `ProfilerSample` | `double StartTimeMs` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 159 |
 | `StartTimestamp` | `ProfilerSample` | `long StartTimestamp` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 153 |
 | `StartTimestamp` | `ScopeFrame` | `readonly long StartTimestamp` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 227 |
+| `State` | `FeatureEvidence` | `readonly string State` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 18 |
+| `State` | `ParityEvidence` | `readonly string State` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 19 |
 | `State` | `ProfilerSession` | `ProfilerSessionState State` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 289 |
 | `Stats` | `CallTreeNode` | `ProfileSampleStats Stats` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 139 |
 | `StdDevFrameTimeMs` | `FPSStatistics` | `double StdDevFrameTimeMs` | `YamaEngine/Diagnostics/CPUProfiler.cs` | 32 |
@@ -730,6 +761,8 @@
 | `Streaming` | `Colors` | `const uint Streaming = 0xFF88CCFF;    // 天蓝` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 103 |
 | `StreamingBufferBytes` | `AudioMemoryStats` | `long StreamingBufferBytes` | `YamaEngine/Diagnostics/AudioProfiler.cs` | 149 |
 | `StreamingMs` | `AudioCPUStats` | `double StreamingMs` | `YamaEngine/Diagnostics/AudioProfiler.cs` | 64 |
+| `StrongLines` | `ParityEvidence` | `int StrongLines` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 26 |
+| `StrongLinesTotal` | `CapabilityParityMatrix` | `static long StrongLinesTotal()` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 89 |
 | `Subscribe` | `RemoteProfilerClient` | `void Subscribe(RemoteDataChannel channels)` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 736 |
 | `Subscriptions` | `RemoteClientInfo` | `RemoteDataChannel Subscriptions` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 172 |
 | `Success` | `ProjectDiagnosticsReport` | `bool Success` | `YamaEngine/Diagnostics/EngineDiagnostics.cs` | 130 |
@@ -772,12 +805,15 @@
 | `ToJson` | `CrashReport` | `string ToJson()` | `YamaEngine/Diagnostics/CrashReporter.cs` | 36 |
 | `ToJson` | `CrashReporterConfig` | `string ToJson()` | `YamaEngine/Diagnostics/CrashReporterConfig.cs` | 46 |
 | `ToPlainText` | `CrashReport` | `string ToPlainText()` | `YamaEngine/Diagnostics/CrashReporter.cs` | 45 |
+| `ToString` | `FeatureEvidence` | `override string ToString()` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 23 |
+| `ToString` | `ParityEvidence` | `override string ToString()` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 27 |
 | `ToggleOverlay` | `OverlayKeyBindings` | `string ToggleOverlay` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 142 |
 | `TotalActiveTimeMs` | `ProfilerThread` | `double TotalActiveTimeMs` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 209 |
 | `TotalAllocatedBytes` | `MemoryProfiler` | `long TotalAllocatedBytes` | `YamaEngine/Diagnostics/MemoryProfiler.cs` | 31 |
 | `TotalAllocatedBytes` | `MemoryStats` | `long TotalAllocatedBytes` | `YamaEngine/Diagnostics/MemoryTracker.cs` | 38 |
 | `TotalBytes` | `AudioMemoryStats` | `long TotalBytes` | `YamaEngine/Diagnostics/AudioProfiler.cs` | 153 |
 | `TotalBytes` | `MemorySnapshot` | `long TotalBytes` | `YamaEngine/Diagnostics/MemoryProfiler.cs` | 15 |
+| `TotalExecutionEntries` | `CapabilityParityMatrix` | `const int TotalExecutionEntries = 652` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 38 |
 | `TotalFrameMs` | `CPUFrameTiming` | `float TotalFrameMs` | `YamaEngine/Diagnostics/CPUProfiler.cs` | 19 |
 | `TotalFrameTimeMs` | `FrameSnapshot` | `double TotalFrameTimeMs` | `YamaEngine/Diagnostics/FrameDebugger.cs` | 127 |
 | `TotalFreedBytes` | `MemoryStats` | `long TotalFreedBytes` | `YamaEngine/Diagnostics/MemoryTracker.cs` | 39 |
@@ -789,6 +825,7 @@
 | `TotalMemoryMB` | `TrendDataPoint` | `long TotalMemoryMB` | `YamaEngine/Diagnostics/ProfilerReportSystem.cs` | 135 |
 | `TotalMs` | `AudioCPUStats` | `double TotalMs` | `YamaEngine/Diagnostics/AudioProfiler.cs` | 66 |
 | `TotalMs` | `ProfileSampleStats` | `double TotalMs` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 85 |
+| `TotalRegistryEntries` | `CapabilityParityMatrix` | `const int TotalRegistryEntries = 1639` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 39 |
 | `Trace` | `Log` | `static void Trace(string message, LogCategory category = LogCategory.Default,` | `YamaEngine/Diagnostics/Logger.cs` | 347 |
 | `Trace` | `Logger` | `static void Trace(string message, LogCategory category = LogCategory.Default)` | `YamaEngine/Diagnostics/Logger.cs` | 412 |
 | `TrackAllocation` | `MemoryProfiler` | `int TrackAllocation(long bytes, string name, MemoryCategory category)` | `YamaEngine/Diagnostics/MemoryProfiler.cs` | 45 |
@@ -801,6 +838,8 @@
 | `TriggerSnapshot` | `RemoteProfilerClient` | `void TriggerSnapshot()` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 727 |
 | `True` | `Ensures` | `static void True(bool condition, string message = "",` | `YamaEngine/Diagnostics/Assert.cs` | 402 |
 | `True` | `Requires` | `static void True(bool condition, string message = "",` | `YamaEngine/Diagnostics/Assert.cs` | 375 |
+| `TryGet` | `CapabilityFeatureLedger` | `static bool TryGet(string feature, out FeatureEvidence evidence)` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 123 |
+| `TryGet` | `CapabilityParityMatrix` | `static bool TryGet(string group, out ParityEvidence evidence)` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 66 |
 | `Type` | `AudioBottleneckResult` | `AudioBottleneckType Type` | `YamaEngine/Diagnostics/AudioProfiler.cs` | 238 |
 | `Type` | `BottleneckDetection` | `BottleneckType Type` | `YamaEngine/Diagnostics/ProfilerReportSystem.cs` | 50 |
 | `Type` | `ProfilerEvent` | `ProfilerEventType Type` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 242 |
@@ -822,6 +861,8 @@
 | `Value` | `OverlayMetricData` | `double Value` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 119 |
 | `Value` | `ProfilerEvent` | `double Value` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 245 |
 | `Values` | `FrameTimeChartData` | `float[] Values` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 74 |
+| `Verify` | `CapabilityFeatureLedger` | `static bool Verify(out string reason)` | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 155 |
+| `Verify` | `CapabilityParityMatrix` | `static bool Verify(out string reason)` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 97 |
 | `Verify` | `SubsystemRegistry` | `static bool Verify(out string reason)` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3408 |
 | `Version` | `RemoteProfilerProtocol` | `const int Version = 1` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 97 |
 | `Vertices` | `FrameStatsPanel` | `long Vertices` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 707 |

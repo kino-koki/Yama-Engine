@@ -181,7 +181,17 @@ def collect(candidates):
             continue
         if key in ARG_OVERRIDES:
             e['arg_values'] = ARG_OVERRIDES[key]
+        # 清单同源：稳定唯一名固化进 manifest，下游（调度器/功能点台账）不再运行时拼名。
+        e['name'] = e['type'] + '.' + e['member']
         entries.append(e)
+    # 名称唯一性自校验：重复则加序号后缀，保证 519 条全局可反查、不互相覆盖。
+    seen = collections.Counter()
+    for e in entries:
+        seen[e['name']] += 1
+        if seen[e['name']] > 1:
+            e['name'] += '#' + str(seen[e['name']] - 1)
+    if len({e['name'] for e in entries}) != len(entries):
+        raise RuntimeError('执行计划清单名称不唯一')
     return entries, skipped, rows
 
 
@@ -244,7 +254,7 @@ def emit_plan(entries):
         '        {',
     ]
     for e in entries:
-        L.append(f'            "{e["type"]}.{e["member"]}",')
+        L.append(f'            "{e["name"]}",')
     L += [
         '        };',
         '',

@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 121 |
-| 公开/受保护成员 | 852 |
-| 涉及源文件 | 23 |
+| 类型声明 | 125 |
+| 公开/受保护成员 | 893 |
+| 涉及源文件 | 25 |
 
 ---
 
@@ -40,6 +40,10 @@
 | `CPUFrameTiming` | `class` | 3 | `YamaEngine/Diagnostics/CPUProfiler.cs` | 15 |
 | `FPSStatistics` | `class` | 8 | `YamaEngine/Diagnostics/CPUProfiler.cs` | 23 |
 | `CPUProfiler` | `class` | 13 | `YamaEngine/Diagnostics/CPUProfiler.cs` | 36 |
+| `FeatureEvidence` | `struct` | 9 | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 10 |
+| `CapabilityFeatureLedger` | `class` | 10 | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 29 |
+| `ParityEvidence` | `struct` | 11 | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 10 |
+| `CapabilityParityMatrix` | `class` | 11 | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 34 |
 | `CrashReport` | `class` | 15 | `YamaEngine/Diagnostics/CrashReporter.cs` | 19 |
 | `SystemInfo` | `class` | 10 | `YamaEngine/Diagnostics/CrashReporter.cs` | 93 |
 | `EngineStateInfo` | `class` | 7 | `YamaEngine/Diagnostics/CrashReporter.cs` | 107 |

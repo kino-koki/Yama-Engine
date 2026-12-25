@@ -1,24 +1,24 @@
 # API 参考 · Diagnostics
 
-> 源码目录 `Diagnostics` 下 22 个 C# 文件、119 个类型声明、845 个公开/受保护成员签名。
+> 源码目录 `Diagnostics` 下 24 个 C# 文件、123 个类型声明、886 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 22 |
-| 类型声明 | 119 |
-| 公开/受保护成员 | 845 |
-| 带 XML/行注释的类型 | 85 |
-| 源码行数（含注释与空行） | 10486 |
+| C# 文件 | 24 |
+| 类型声明 | 123 |
+| 公开/受保护成员 | 886 |
+| 带 XML/行注释的类型 | 89 |
+| 源码行数（含注释与空行） | 10804 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Diagnostics` — 119 个类型
+- `YamaEngine.Diagnostics` — 123 个类型
 
 ## 类型与成员
 
@@ -473,6 +473,105 @@
 | `List<CPUHotSpot> GetHotSpots(CallTreeNode? root, int count = 10)` | 129 | summary>获取调用热点（最多 count 个）。</summary> |
 | `float[] GetFrameTimeHistory()` | 148 | summary>获取帧时间历史。</summary> |
 | `void Reset()` | 156 | summary>重置统计。</summary> |
+
+### 源文件 `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs`
+
+该文件 185 行；下列 2 个类型声明。
+文件级 using（2）：`System`, `System.Collections.Generic`
+
+#### `YamaEngine.Diagnostics.FeatureEvidence`
+
+- 类别：`public readonly struct`
+- 声明位置：`YamaEngine/Diagnostics/CapabilityFeatureLedger.cs:10`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：9
+- 命名空间：`YamaEngine.Diagnostics`
+- 源码注释摘要：summary>单个功能点的可核对证据。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `readonly string Group` | 12 |  |
+| `readonly string Feature` | 13 |  |
+| `readonly string Domains` | 14 |  |
+| `readonly int Registry` | 15 |  |
+| `readonly int Execution` | 16 |  |
+| `readonly string Sample` | 17 |  |
+| `readonly string State` | 18 |  |
+| `FeatureEvidence(string group, string feature, string domains,` | 19 |  |
+| `override string ToString()` | 23 |  |
+
+#### `YamaEngine.Diagnostics.CapabilityFeatureLedger`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine/Diagnostics/CapabilityFeatureLedger.cs:29`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：10
+- 命名空间：`YamaEngine.Diagnostics`
+- 源码注释摘要：summary>功能点级能力台账：18 组拆成 82 个可核对功能点。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `const int Count = 82` | 31 |  |
+| `const int GroupCount = 18` | 32 |  |
+| `const int ExecutedCount = 81` | 33 |  |
+| `static IReadOnlyList<FeatureEvidence> Items()` | 121 |  |
+| `static bool TryGet(string feature, out FeatureEvidence evidence)` | 123 |  |
+| `static FeatureEvidence[] ForGroup(string group)` | 133 | summary>取指定组下的全部功能点。</summary> |
+| `static string[] Gaps()` | 144 | summary>没有真实执行证据的功能点，如实列出。</summary> |
+| `static double Coverage()` | 153 | summary>组级覆盖率（有执行证据的功能点 / 全部功能点）。</summary> |
+| `static bool Verify(out string reason)` | 155 |  |
+| `static string Diagnostics()` | 178 |  |
+
+### 源文件 `YamaEngine/Diagnostics/CapabilityParityMatrix.cs`
+
+该文件 133 行；下列 2 个类型声明。
+文件级 using（2）：`System`, `System.Collections.Generic`
+
+#### `YamaEngine.Diagnostics.ParityEvidence`
+
+- 类别：`public readonly struct`
+- 声明位置：`YamaEngine/Diagnostics/CapabilityParityMatrix.cs:10`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：11
+- 命名空间：`YamaEngine.Diagnostics`
+- 源码注释摘要：summary>单个功能域组的可核对证据。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `readonly string Group` | 12 |  |
+| `readonly string Domains` | 13 |  |
+| `readonly int Registry` | 14 |  |
+| `readonly int Execution` | 15 |  |
+| `readonly int A1a` | 16 |  |
+| `readonly int A1b` | 17 |  |
+| `readonly int A2` | 18 |  |
+| `readonly string State` | 19 |  |
+| `ParityEvidence(string group, string domains, int registry, int execution,` | 20 |  |
+| `int StrongLines` | 26 |  |
+| `override string ToString()` | 27 |  |
+
+#### `YamaEngine.Diagnostics.CapabilityParityMatrix`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine/Diagnostics/CapabilityParityMatrix.cs:34`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：11
+- 命名空间：`YamaEngine.Diagnostics`
+- 源码注释摘要：summary>Godot 功能面对照矩阵：18 组，证据来自可复现清单，不手工填数。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `const int GroupCount = 18` | 36 |  |
+| `const int ExecutedGroupCount = 18` | 37 |  |
+| `const int TotalExecutionEntries = 652` | 38 |  |
+| `const int TotalRegistryEntries = 1639` | 39 |  |
+| `static IReadOnlyList<ParityEvidence> Items()` | 63 |  |
+| `static bool TryGet(string group, out ParityEvidence evidence)` | 66 | summary>按组名取证据；未找到返回 false。</summary> |
+| `static string[] Gaps()` | 76 | summary>没有真实执行证据的组（如实列出，不粉饰）。</summary> |
+| `static double Coverage()` | 85 | summary>执行证据覆盖率（组级，18 组为分母）。</summary> |
+| `static long StrongLinesTotal()` | 89 | summary>强有效代码行合计（A1a + A1b），按组口径求和。</summary> |
+| `static bool Verify(out string reason)` | 97 | summary>自校验：数组长度、常量一致、状态合法、名称唯一。</summary> |
+| `static string Diagnostics()` | 122 | summary>可核对诊断：组数、覆盖、执行条目、缺口数、强链行数。</summary> |
 
 ### 源文件 `YamaEngine/Diagnostics/CrashReporter.cs`
 

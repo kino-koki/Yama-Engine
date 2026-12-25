@@ -1,0 +1,777 @@
+{
+ "summary": {
+  "population": {
+   "exec": 519,
+   "features": 82,
+   "groups": 18,
+   "files": 47
+  },
+  "sample_size": 68,
+  "sample_ratio": "1/10 (i % 10 == 0)",
+  "mode": "sample",
+  "checks_total": 415,
+  "bad_units": 0,
+  "bad_rate": 0.0,
+  "threshold": 0.1,
+  "trigger_full_rework": false,
+  "failed_checks": {},
+  "bad_units_detail": []
+ },
+ "units": [
+  {
+   "unit": "exec:0:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:10:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:20:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:30:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:40:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:50:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:60:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:70:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:80:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:90:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:100:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:110:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:120:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:130:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:140:plan",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true
+   }
+  },
+  {
+   "unit": "exec:150:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:160:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:170:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:180:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:190:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:200:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:210:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:220:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:230:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:240:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:250:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:260:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:270:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:280:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:290:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:300:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:310:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:320:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:330:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:340:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:350:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:360:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:370:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:380:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:390:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:400:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:410:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:420:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:430:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:440:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:450:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:460:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:470:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:480:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:490:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:500:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "exec:510:deep",
+   "checks": {
+    "清单字段完整": true,
+    "表达式可在源码反查": true,
+    "生成 case 行一致": true,
+    "分段测试覆盖": true,
+    "名称唯一": true,
+    "域与文件路径一致": true,
+    "类型可解析": true
+   }
+  },
+  {
+   "unit": "feature:0:NodeAndSceneTree",
+   "checks": {
+    "字段完整": true,
+    "登记与执行数与清单重算一致": true,
+    "state 自洽": true,
+    "样例类型可解析": true,
+    ".cs 台账行一致": true
+   }
+  },
+  {
+   "unit": "feature:10:CSharpDotNet",
+   "checks": {
+    "字段完整": true,
+    "登记与执行数与清单重算一致": true,
+    "state 自洽": true,
+    "样例类型可解析": true,
+    ".cs 台账行一致": true
+   }
+  },
+  {
+   "unit": "feature:20:9SliceAndControls",
+   "checks": {
+    "字段完整": true,
+    "登记与执行数与清单重算一致": true,
+    "state 自洽": true,
+    "样例类型可解析": true,
+    ".cs 台账行一致": true
+   }
+  },
+  {
+   "unit": "feature:30:HardwareRayTracingFoundation",
+   "checks": {
+    "字段完整": true,
+    "登记与执行数与清单重算一致": true,
+    "state 自洽": true,
+    "样例类型可解析": true,
+    ".cs 台账行一致": true
+   }
+  },
+  {
+   "unit": "feature:40:3DVertexSnap",
+   "checks": {
+    "字段完整": true,
+    "登记与执行数与清单重算一致": true,
+    "state 自洽": true,
+    "样例类型可解析": true,
+    ".cs 台账行一致": true
+   }
+  },
+  {
+   "unit": "feature:50:ReverbCompressorLimiter",
+   "checks": {
+    "字段完整": true,
+    "登记与执行数与清单重算一致": true,
+    "state 自洽": true,
+    "样例类型可解析": true,
+    ".cs 台账行一致": true
+   }
+  },
+  {
+   "unit": "feature:60:VisualDebugger",
+   "checks": {
+    "字段完整": true,
+    "登记与执行数与清单重算一致": true,
+    "state 自洽": true,
+    "样例类型可解析": true,
+    ".cs 台账行一致": true
+   }
+  },
+  {
+   "unit": "feature:70:OpenXRAndWebXR",
+   "checks": {
+    "字段完整": true,
+    "登记与执行数与清单重算一致": true,
+    "state 自洽": true,
+    "样例类型可解析": true,
+    ".cs 台账行一致": true
+   }
+  },
+  {
+   "unit": "feature:80:ParticlesAndVFX",
+   "checks": {
+    "字段完整": true,
+    "登记与执行数与清单重算一致": true,
+    "state 自洽": true,
+    "样例类型可解析": true,
+    ".cs 台账行一致": true
+   }
+  },
+  {
+   "unit": "group:0:NodeSceneSystem",
+   "checks": {
+    "数字与重算一致": true,
+    "state 自洽": true,
+    ".cs 台账行一致": true
+   }
+  },
+  {
+   "unit": "group:10:AudioBusEffects",
+   "checks": {
+    "数字与重算一致": true,
+    "state 自洽": true,
+    ".cs 台账行一致": true
+   }
+  },
+  {
+   "unit": "file:CHANGELOG.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "文档数字与审计一致": true
+   }
+  },
+  {
+   "unit": "file:YamaEngine/Runtime/SubsystemExecutionScheduler.cs",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/api/by-namespace/YamaEngine.Runtime.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/DEPENDENCY_GRAPH.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:scripts/final_quality_audit.py",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  }
+ ]
+}

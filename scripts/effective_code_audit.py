@@ -122,6 +122,7 @@ def main():
                         'YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs'}
     # 执行驱动面：真实调用/实例化，但仍不是业务调用链；单列披露避免虚高。
     execution_surface = {'YamaEngine/Runtime/SubsystemExecutionPlan.cs',
+                         'YamaEngine/Runtime/SubsystemExecutionDeep.cs',
                          'YamaEngine/Runtime/RuntimeFeatureSuite.cs'}
     grade, strong, tier = {}, {}, {}
     for f in compiled:
@@ -229,8 +230,10 @@ def main():
           f'- 广口径有效代码占比：{100.0 * effective / engine_plus_tests:.2f}%',
           f'- 强有效代码占全仓可计行文本：{100.0 * strong_effective / total_lines:.2f}%', '',
           '## 口径边界', '',
-          '- **A1b 的诚实说明**：`SubsystemExecutionPlan.cs` 与 `RuntimeFeatureSuite.cs` 通过真实调用/',
-          '  实例化/字段消费执行子系统能力，并由 dotnet test 与 YamaCLI headless smoke 实际跑一遍；',
+          '- **A1b 的诚实说明**：`SubsystemExecutionPlan.cs` / `SubsystemExecutionDeep.cs` /',
+          '  `RuntimeFeatureSuite.cs` 通过真实调用/'
+          '  实例化/字段消费/方法调用执行子系统能力（含深度执行层），并由 dotnet test 与',
+          '  YamaCLI headless smoke 实际跑一遍；',
           '  这比 typeof 登记面（A2）强，但仍是「能力自检 / 运行时引导」而非业务管线调用，单列披露。',
           '- **A2 的诚实说明**：`SubsystemRegistry.cs` 用 `typeof` 登记类型、`BrickCatalogWiring.cs` 按名装配，',
           '  它们让实现文件获得真实编译引用，但这只是「登记面」，不等于业务管线在调用这些算法。',

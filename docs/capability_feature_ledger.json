@@ -1,0 +1,965 @@
+{
+ "generator": "scripts/gen_feature_ledger.py",
+ "note": "Godot 4.x 官方功能面功能点级台账；Godot 5.0 无官方时间表，不宣称打平",
+ "features": [
+  {
+   "group": "NodeSceneSystem",
+   "feature": "NodeAndSceneTree",
+   "domains": [
+    "Gameplay",
+    "GameFramework"
+   ],
+   "registry": 90,
+   "execution": 78,
+   "sample": "YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle; YamaEngine.GameFramework.DeferredCallQueue.PendingCount",
+   "state": "executed"
+  },
+  {
+   "group": "NodeSceneSystem",
+   "feature": "SceneInstancing",
+   "domains": [
+    "Gameplay",
+    "Runtime"
+   ],
+   "registry": 96,
+   "execution": 79,
+   "sample": "YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle; YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault",
+   "state": "executed"
+  },
+  {
+   "group": "NodeSceneSystem",
+   "feature": "Signals",
+   "domains": [
+    "Core",
+    "GameFramework"
+   ],
+   "registry": 24,
+   "execution": 12,
+   "sample": "YamaEngine.Core.CheatManager.Execute; YamaEngine.GameFramework.DeferredCallQueue.PendingCount",
+   "state": "executed"
+  },
+  {
+   "group": "NodeSceneSystem",
+   "feature": "NodePathReference",
+   "domains": [
+    "Core",
+    "Gameplay"
+   ],
+   "registry": 106,
+   "execution": 78,
+   "sample": "YamaEngine.Core.CheatManager.Execute; YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle",
+   "state": "executed"
+  },
+  {
+   "group": "NodeSceneSystem",
+   "feature": "RunScriptsInEditor",
+   "domains": [
+    "Scripting",
+    "Editor"
+   ],
+   "registry": 29,
+   "execution": 19,
+   "sample": "YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "NodeSceneSystem",
+   "feature": "LiveScriptReload",
+   "domains": [
+    "Scripting",
+    "Editor"
+   ],
+   "registry": 29,
+   "execution": 19,
+   "sample": "YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "NodeSceneSystem",
+   "feature": "LiveSceneEditing",
+   "domains": [
+    "Editor",
+    "Runtime"
+   ],
+   "registry": 38,
+   "execution": 25,
+   "sample": "YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault",
+   "state": "executed"
+  },
+  {
+   "group": "NodeSceneSystem",
+   "feature": "MultipleRunningInstances",
+   "domains": [
+    "Runtime",
+    "Network"
+   ],
+   "registry": 23,
+   "execution": 20,
+   "sample": "YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault; YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue",
+   "state": "executed"
+  },
+  {
+   "group": "NodeSceneSystem",
+   "feature": "EmbeddedGameWindow",
+   "domains": [
+    "Editor",
+    "UI"
+   ],
+   "registry": 54,
+   "execution": 53,
+   "sample": "YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "ScriptingLanguages",
+   "feature": "GDScriptLikeLanguage",
+   "domains": [
+    "Scripting"
+   ],
+   "registry": 1,
+   "execution": 1,
+   "sample": "YamaEngine.Scripting.ScriptTemplates.GetTemplate",
+   "state": "executed"
+  },
+  {
+   "group": "ScriptingLanguages",
+   "feature": "CSharpDotNet",
+   "domains": [
+    "Scripting",
+    "Core"
+   ],
+   "registry": 21,
+   "execution": 7,
+   "sample": "YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Core.CheatManager.Execute",
+   "state": "executed"
+  },
+  {
+   "group": "ScriptingLanguages",
+   "feature": "VisualScripting",
+   "domains": [
+    "VisualScript"
+   ],
+   "registry": 7,
+   "execution": 1,
+   "sample": "YamaEngine.VisualScript.StateGraphNode.FromJson",
+   "state": "executed"
+  },
+  {
+   "group": "ScriptingLanguages",
+   "feature": "CodeEditingIntegration",
+   "domains": [
+    "CodeEditing",
+    "Editor"
+   ],
+   "registry": 32,
+   "execution": 34,
+   "sample": "YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.SaveCurrentDocument; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "NativeExtension",
+   "feature": "GDExtensionCppRustZig",
+   "domains": [
+    "PluginSystem",
+    "DCC"
+   ],
+   "registry": 23,
+   "execution": 22,
+   "sample": "YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.DCC.DccConnectorCatalog.CreateDefault",
+   "state": "executed"
+  },
+  {
+   "group": "NativeExtension",
+   "feature": "PluginExtensionPoints",
+   "domains": [
+    "PluginSystem"
+   ],
+   "registry": 19,
+   "execution": 21,
+   "sample": "YamaEngine.PluginSystem.PatchContext.SetReturnValue",
+   "state": "executed"
+  },
+  {
+   "group": "NativeExtension",
+   "feature": "ProjectTemplates",
+   "domains": [
+    "Projects"
+   ],
+   "registry": 2,
+   "execution": 0,
+   "sample": "YamaEngine.Projects.YamaProject",
+   "state": "registered"
+  },
+  {
+   "group": "Dedicated2D",
+   "feature": "Dedicated2DPixelCoordinates",
+   "domains": [
+    "Cel2D"
+   ],
+   "registry": 20,
+   "execution": 7,
+   "sample": "YamaEngine.Cel2D.Cel9SliceBorder.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "Dedicated2D",
+   "feature": "2DNodes",
+   "domains": [
+    "Cel2D",
+    "UI"
+   ],
+   "registry": 46,
+   "execution": 42,
+   "sample": "YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "Dedicated2D",
+   "feature": "2DPhysics",
+   "domains": [
+    "Physics",
+    "Cel2D"
+   ],
+   "registry": 108,
+   "execution": 63,
+   "sample": "YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Cel2D.Cel9SliceBorder.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "Dedicated2D",
+   "feature": "ScenePaint",
+   "domains": [
+    "Cel2D",
+    "Editor"
+   ],
+   "registry": 48,
+   "execution": 25,
+   "sample": "YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "Dedicated2D",
+   "feature": "9SliceAndControls",
+   "domains": [
+    "Cel2D",
+    "UI"
+   ],
+   "registry": 46,
+   "execution": 42,
+   "sample": "YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "3DRendering",
+   "feature": "3DNodes",
+   "domains": [
+    "Rendering",
+    "Gameplay"
+   ],
+   "registry": 302,
+   "execution": 136,
+   "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle",
+   "state": "executed"
+  },
+  {
+   "group": "RendererVariants",
+   "feature": "ForwardPlusRenderer",
+   "domains": [
+    "Rendering",
+    "Vulkan"
+   ],
+   "registry": 267,
+   "execution": 68,
+   "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Vulkan.VulkanBarrierOptimizer.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "RendererVariants",
+   "feature": "MobileRenderer",
+   "domains": [
+    "Rendering",
+    "Platform"
+   ],
+   "registry": 231,
+   "execution": 66,
+   "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType",
+   "state": "executed"
+  },
+  {
+   "group": "RendererVariants",
+   "feature": "CompatibilityRenderer",
+   "domains": [
+    "Rendering",
+    "RHI"
+   ],
+   "registry": 238,
+   "execution": 66,
+   "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version",
+   "state": "executed"
+  },
+  {
+   "group": "3DRendering",
+   "feature": "RenderingDeviceAbstraction",
+   "domains": [
+    "RHI",
+    "Vulkan"
+   ],
+   "registry": 73,
+   "execution": 6,
+   "sample": "YamaEngine.RHI.RHIDeviceExtensionsVersion.Version; YamaEngine.Vulkan.VulkanBarrierOptimizer.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "3DRendering",
+   "feature": "VolumetricFogAndGI",
+   "domains": [
+    "Rendering"
+   ],
+   "registry": 216,
+   "execution": 64,
+   "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
+   "state": "executed"
+  },
+  {
+   "group": "3DRendering",
+   "feature": "SSAOAndSSR",
+   "domains": [
+    "Rendering"
+   ],
+   "registry": 216,
+   "execution": 64,
+   "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
+   "state": "executed"
+  },
+  {
+   "group": "3DRendering",
+   "feature": "GlowAndHDR",
+   "domains": [
+    "Rendering"
+   ],
+   "registry": 216,
+   "execution": 64,
+   "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
+   "state": "executed"
+  },
+  {
+   "group": "3DRendering",
+   "feature": "RectAreaLights",
+   "domains": [
+    "Rendering"
+   ],
+   "registry": 216,
+   "execution": 64,
+   "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
+   "state": "executed"
+  },
+  {
+   "group": "3DRendering",
+   "feature": "HardwareRayTracingFoundation",
+   "domains": [
+    "Vulkan",
+    "RHI"
+   ],
+   "registry": 73,
+   "execution": 6,
+   "sample": "YamaEngine.Vulkan.VulkanBarrierOptimizer.ctor; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version",
+   "state": "executed"
+  },
+  {
+   "group": "3DRendering",
+   "feature": "MeshAndClusterGeometry",
+   "domains": [
+    "MicroCluster",
+    "Rendering"
+   ],
+   "registry": 219,
+   "execution": 65,
+   "sample": "YamaEngine.MicroCluster.MicroClusterComputeShaders.GetClusterCullCSSource; YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
+   "state": "executed"
+  },
+  {
+   "group": "ShaderAuthoring",
+   "feature": "ShaderLanguage",
+   "domains": [
+    "Rendering",
+    "Scripting"
+   ],
+   "registry": 217,
+   "execution": 65,
+   "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Scripting.ScriptTemplates.GetTemplate",
+   "state": "executed"
+  },
+  {
+   "group": "ShaderAuthoring",
+   "feature": "2D3DComputeShaders",
+   "domains": [
+    "Rendering",
+    "RHI"
+   ],
+   "registry": 238,
+   "execution": 66,
+   "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version",
+   "state": "executed"
+  },
+  {
+   "group": "ShaderAuthoring",
+   "feature": "VisualShaderPreview",
+   "domains": [
+    "Rendering",
+    "Editor"
+   ],
+   "registry": 244,
+   "execution": 82,
+   "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "ShaderAuthoring",
+   "feature": "ShaderBakeForLoadTime",
+   "domains": [
+    "Build",
+    "Rendering"
+   ],
+   "registry": 276,
+   "execution": 78,
+   "sample": "YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
+   "state": "executed"
+  },
+  {
+   "group": "AnimationEditor",
+   "feature": "AnimateAnyProperty",
+   "domains": [
+    "Animation"
+   ],
+   "registry": 37,
+   "execution": 20,
+   "sample": "YamaEngine.Animation.AnimBlendSpaceNode.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "AnimationEditor",
+   "feature": "SkeletalAnimation",
+   "domains": [
+    "Animation",
+    "Skinning"
+   ],
+   "registry": 38,
+   "execution": 20,
+   "sample": "YamaEngine.Animation.AnimBlendSpaceNode.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "AnimationEditor",
+   "feature": "AnimationTreeStateMachine",
+   "domains": [
+    "Animation",
+    "Character"
+   ],
+   "registry": 42,
+   "execution": 23,
+   "sample": "YamaEngine.Animation.AnimBlendSpaceNode.ctor; YamaEngine.Character.DnaPreset.Instantiate",
+   "state": "executed"
+  },
+  {
+   "group": "AnimationEditor",
+   "feature": "BlendAndRootMotion",
+   "domains": [
+    "Animation"
+   ],
+   "registry": 37,
+   "execution": 20,
+   "sample": "YamaEngine.Animation.AnimBlendSpaceNode.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "AnimationEditor",
+   "feature": "3DVertexSnap",
+   "domains": [
+    "Editor",
+    "Modeling"
+   ],
+   "registry": 46,
+   "execution": 21,
+   "sample": "YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Modeling.BoolMathUtil.Epsilon",
+   "state": "executed"
+  },
+  {
+   "group": "Physics3D2D",
+   "feature": "Bullet3DPhysics",
+   "domains": [
+    "Physics",
+    "Reality"
+   ],
+   "registry": 100,
+   "execution": 69,
+   "sample": "YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Reality.EquationOfState.CohesionFactor",
+   "state": "executed"
+  },
+  {
+   "group": "Physics3D2D",
+   "feature": "RigidBodiesJointsVehicles",
+   "domains": [
+    "Physics"
+   ],
+   "registry": 88,
+   "execution": 56,
+   "sample": "YamaEngine.Physics.CharacterStateSnapshot.Jumped",
+   "state": "executed"
+  },
+  {
+   "group": "Physics3D2D",
+   "feature": "RagdollAndCharacter",
+   "domains": [
+    "Physics",
+    "Character"
+   ],
+   "registry": 93,
+   "execution": 59,
+   "sample": "YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Character.DnaPreset.Instantiate",
+   "state": "executed"
+  },
+  {
+   "group": "Physics3D2D",
+   "feature": "ContinuousCollisionAndFluid",
+   "domains": [
+    "Physics",
+    "Reality"
+   ],
+   "registry": 100,
+   "execution": 69,
+   "sample": "YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Reality.EquationOfState.CohesionFactor",
+   "state": "executed"
+  },
+  {
+   "group": "NavigationPathfinding",
+   "feature": "NavigationServerAStar",
+   "domains": [
+    "AI",
+    "NPC"
+   ],
+   "registry": 96,
+   "execution": 44,
+   "sample": "YamaEngine.AI.GOAPAction_MoveTo.ctor; YamaEngine.NPC.NpcBrainKeys.Brain",
+   "state": "executed"
+  },
+  {
+   "group": "NavigationPathfinding",
+   "feature": "DynamicObstaclesAndCrowd",
+   "domains": [
+    "AI",
+    "NPC"
+   ],
+   "registry": 96,
+   "execution": 44,
+   "sample": "YamaEngine.AI.GOAPAction_MoveTo.ctor; YamaEngine.NPC.NpcBrainKeys.Brain",
+   "state": "executed"
+  },
+  {
+   "group": "NavigationPathfinding",
+   "feature": "3DNavmeshGeneration",
+   "domains": [
+    "AI",
+    "NPC"
+   ],
+   "registry": 96,
+   "execution": 44,
+   "sample": "YamaEngine.AI.GOAPAction_MoveTo.ctor; YamaEngine.NPC.NpcBrainKeys.Brain",
+   "state": "executed"
+  },
+  {
+   "group": "AudioBusEffects",
+   "feature": "2D3DAudioPlayback",
+   "domains": [
+    "Audio"
+   ],
+   "registry": 83,
+   "execution": 24,
+   "sample": "YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion",
+   "state": "executed"
+  },
+  {
+   "group": "AudioBusEffects",
+   "feature": "BusEffectChain",
+   "domains": [
+    "Audio"
+   ],
+   "registry": 83,
+   "execution": 24,
+   "sample": "YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion",
+   "state": "executed"
+  },
+  {
+   "group": "AudioBusEffects",
+   "feature": "ReverbCompressorLimiter",
+   "domains": [
+    "Audio"
+   ],
+   "registry": 83,
+   "execution": 24,
+   "sample": "YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion",
+   "state": "executed"
+  },
+  {
+   "group": "AudioBusEffects",
+   "feature": "RealtimeSpectrum",
+   "domains": [
+    "Audio",
+    "Diagnostics"
+   ],
+   "registry": 108,
+   "execution": 31,
+   "sample": "YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion; YamaEngine.Diagnostics.AdvancedProfileSummary.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "Internationalization",
+   "feature": "CsvTranslationTables",
+   "domains": [
+    "Localization"
+   ],
+   "registry": 19,
+   "execution": 16,
+   "sample": "YamaEngine.Localization.PluralRuleSet.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "Internationalization",
+   "feature": "POFilesAndStringExtraction",
+   "domains": [
+    "Localization"
+   ],
+   "registry": 19,
+   "execution": 16,
+   "sample": "YamaEngine.Localization.PluralRuleSet.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "Internationalization",
+   "feature": "RTLAndLineBreaking",
+   "domains": [
+    "Localization",
+    "UI"
+   ],
+   "registry": 45,
+   "execution": 51,
+   "sample": "YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "Internationalization",
+   "feature": "EmojiFontFallback",
+   "domains": [
+    "Localization",
+    "UI"
+   ],
+   "registry": 45,
+   "execution": 51,
+   "sample": "YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "ProfilerDebugger",
+   "feature": "CPUAndGPUFrameProfiler",
+   "domains": [
+    "Diagnostics"
+   ],
+   "registry": 25,
+   "execution": 7,
+   "sample": "YamaEngine.Diagnostics.AdvancedProfileSummary.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "ProfilerDebugger",
+   "feature": "MemoryAndNodeMonitors",
+   "domains": [
+    "Diagnostics"
+   ],
+   "registry": 25,
+   "execution": 7,
+   "sample": "YamaEngine.Diagnostics.AdvancedProfileSummary.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "ProfilerDebugger",
+   "feature": "CustomPerformanceMonitors",
+   "domains": [
+    "Diagnostics"
+   ],
+   "registry": 25,
+   "execution": 7,
+   "sample": "YamaEngine.Diagnostics.AdvancedProfileSummary.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "ProfilerDebugger",
+   "feature": "TracyAndPerfettoTracing",
+   "domains": [
+    "Diagnostics",
+    "Testing"
+   ],
+   "registry": 32,
+   "execution": 7,
+   "sample": "YamaEngine.Diagnostics.AdvancedProfileSummary.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "ProfilerDebugger",
+   "feature": "VisualDebugger",
+   "domains": [
+    "Diagnostics",
+    "Editor"
+   ],
+   "registry": 53,
+   "execution": 25,
+   "sample": "YamaEngine.Diagnostics.AdvancedProfileSummary.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "MultiplayerNetworking",
+   "feature": "MultiplayerAPIAndRPC",
+   "domains": [
+    "Network"
+   ],
+   "registry": 13,
+   "execution": 13,
+   "sample": "YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue",
+   "state": "executed"
+  },
+  {
+   "group": "MultiplayerNetworking",
+   "feature": "StateSyncAndPrediction",
+   "domains": [
+    "Network"
+   ],
+   "registry": 13,
+   "execution": 13,
+   "sample": "YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue",
+   "state": "executed"
+  },
+  {
+   "group": "MultiplayerNetworking",
+   "feature": "ServerAuthority",
+   "domains": [
+    "Network"
+   ],
+   "registry": 13,
+   "execution": 13,
+   "sample": "YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue",
+   "state": "executed"
+  },
+  {
+   "group": "MultiplayerNetworking",
+   "feature": "ENetWebSocketWebRTC",
+   "domains": [
+    "Network"
+   ],
+   "registry": 13,
+   "execution": 13,
+   "sample": "YamaEngine.Network.NetworkInterpolator.GetInterpolatedValue",
+   "state": "executed"
+  },
+  {
+   "group": "CrossPlatformEditor",
+   "feature": "WindowsMacLinuxBSD",
+   "domains": [
+    "Platform",
+    "Editor"
+   ],
+   "registry": 43,
+   "execution": 20,
+   "sample": "YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "CrossPlatformEditor",
+   "feature": "AndroidTabletEditing",
+   "domains": [
+    "Platform",
+    "Editor"
+   ],
+   "registry": 43,
+   "execution": 20,
+   "sample": "YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "CrossPlatformEditor",
+   "feature": "OfflineReferenceDocs",
+   "domains": [
+    "Editor",
+    "Scripting"
+   ],
+   "registry": 29,
+   "execution": 19,
+   "sample": "YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Scripting.ScriptTemplates.GetTemplate",
+   "state": "executed"
+  },
+  {
+   "group": "CrossPlatformEditor",
+   "feature": "CommunityTranslations",
+   "domains": [
+    "Localization",
+    "Editor"
+   ],
+   "registry": 47,
+   "execution": 34,
+   "sample": "YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "CrossPlatformEditor",
+   "feature": "EditorPluginsAndAssetStore",
+   "domains": [
+    "PluginSystem",
+    "Editor"
+   ],
+   "registry": 47,
+   "execution": 39,
+   "sample": "YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "XRTools",
+   "feature": "OpenXRAndWebXR",
+   "domains": [
+    "Platform",
+    "RHI"
+   ],
+   "registry": 37,
+   "execution": 4,
+   "sample": "YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version",
+   "state": "executed"
+  },
+  {
+   "group": "XRTools",
+   "feature": "XRExport",
+   "domains": [
+    "Build",
+    "Platform"
+   ],
+   "registry": 75,
+   "execution": 16,
+   "sample": "YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType",
+   "state": "executed"
+  },
+  {
+   "group": "ExportAndPackaging",
+   "feature": "DesktopMobileWebExport",
+   "domains": [
+    "Build",
+    "Platform"
+   ],
+   "registry": 75,
+   "execution": 16,
+   "sample": "YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType",
+   "state": "executed"
+  },
+  {
+   "group": "ExportAndPackaging",
+   "feature": "ConsoleViaPublishers",
+   "domains": [
+    "Build"
+   ],
+   "registry": 60,
+   "execution": 14,
+   "sample": "YamaEngine.Build.AssetBundleManifest.FromJson",
+   "state": "executed"
+  },
+  {
+   "group": "ExportAndPackaging",
+   "feature": "ProjectManager",
+   "domains": [
+    "Projects",
+    "Build"
+   ],
+   "registry": 62,
+   "execution": 14,
+   "sample": "YamaEngine.Build.AssetBundleManifest.FromJson",
+   "state": "executed"
+  },
+  {
+   "group": "ExportAndPackaging",
+   "feature": "AccessibilityKit",
+   "domains": [
+    "Editor",
+    "UI"
+   ],
+   "registry": 54,
+   "execution": 53,
+   "sample": "YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "AssetAndContentTools",
+   "feature": "ImportPipeline",
+   "domains": [
+    "Assets"
+   ],
+   "registry": 16,
+   "execution": 8,
+   "sample": "YamaEngine.Assets.Importers.AlembicImporterAdapter.Import",
+   "state": "executed"
+  },
+  {
+   "group": "AssetAndContentTools",
+   "feature": "TSCNSceneFormat",
+   "domains": [
+    "DataSystem",
+    "Assets"
+   ],
+   "registry": 29,
+   "execution": 11,
+   "sample": "YamaEngine.DataSystem.BinaryFormatWriter.ctor; YamaEngine.Assets.Importers.AlembicImporterAdapter.Import",
+   "state": "executed"
+  },
+  {
+   "group": "AssetAndContentTools",
+   "feature": "NodeIdsForRefactoring",
+   "domains": [
+    "DataSystem",
+    "Editor"
+   ],
+   "registry": 41,
+   "execution": 21,
+   "sample": "YamaEngine.DataSystem.BinaryFormatWriter.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
+   "state": "executed"
+  },
+  {
+   "group": "AssetAndContentTools",
+   "feature": "ModelingAndBooleanOps",
+   "domains": [
+    "Modeling"
+   ],
+   "registry": 18,
+   "execution": 3,
+   "sample": "YamaEngine.Modeling.BoolMathUtil.Epsilon",
+   "state": "executed"
+  },
+  {
+   "group": "AssetAndContentTools",
+   "feature": "ParticlesAndVFX",
+   "domains": [
+    "Particles"
+   ],
+   "registry": 47,
+   "execution": 15,
+   "sample": "YamaEngine.Particles.DataChannelElement.Stride",
+   "state": "executed"
+  },
+  {
+   "group": "AssetAndContentTools",
+   "feature": "MemoryPoolsAndBudgets",
+   "domains": [
+    "Memory",
+    "Diagnostics"
+   ],
+   "registry": 32,
+   "execution": 8,
+   "sample": "YamaEngine.Memory.MemoryPool.ctor; YamaEngine.Diagnostics.AdvancedProfileSummary.ctor",
+   "state": "executed"
+  }
+ ],
+ "gaps": [
+  "ProjectTemplates"
+ ]
+}

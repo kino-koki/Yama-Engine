@@ -7,30 +7,32 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 11 |
-| 类型声明 | 96 |
-| 公开/受保护成员 | 587 |
-| 源码行数 | 6799 |
+| C# 文件 | 13 |
+| 类型声明 | 100 |
+| 公开/受保护成员 | 641 |
+| 源码行数 | 10678 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 25 |
-| 平均成员/类型 | 6.11 |
+| 平均成员/类型 | 6.41 |
 
 ---
 
 ## 结构画像
 
-本组共 96 个类型声明，类型形态分布：`class` 67、`enum` 9、`interface` 7、`record` 7、`struct` 6。
-公开/受保护成员 587 个，平均每个类型 6.11 个。
-命名空间分布：`YamaEngine.Runtime` 81、`YamaEngine.Runtime.Scripting` 8、`YamaEngine.Runtime.Physics` 4、`YamaEngine.Runtime.GeneratedCatalog` 3。
+本组共 100 个类型声明，类型形态分布：`class` 70、`enum` 9、`struct` 7、`interface` 7、`record` 7。
+公开/受保护成员 641 个，平均每个类型 6.41 个。
+命名空间分布：`YamaEngine.Runtime` 85、`YamaEngine.Runtime.Scripting` 8、`YamaEngine.Runtime.Physics` 4、`YamaEngine.Runtime.GeneratedCatalog` 3。
 
 ## 文件清单（按行数降序）
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
+| `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 2258 | 3 | 36 |
+| `YamaEngine/Runtime/SubsystemExecutionDeep.cs` | 1596 | 1 | 15 |
 | `YamaEngine/Runtime/StreamingManager.cs` | 1077 | 13 | 102 |
 | `YamaEngine/Runtime/Scripting/ScriptEngine.cs` | 980 | 8 | 53 |
-| `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 944 | 37 | 143 |
-| `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 753 | 1 | 13 |
+| `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 963 | 37 | 143 |
+| `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 759 | 1 | 16 |
 | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | 7 | 57 |
 | `YamaEngine/Runtime/GpuCommandRecorder.cs` | 677 | 7 | 66 |
 | `YamaEngine/Runtime/JobScheduler.cs` | 670 | 7 | 46 |
@@ -41,22 +43,22 @@
 
 ## 行数最高的十个文件
 
+- `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` — 2258 行
+- `YamaEngine/Runtime/SubsystemExecutionDeep.cs` — 1596 行
 - `YamaEngine/Runtime/StreamingManager.cs` — 1077 行
 - `YamaEngine/Runtime/Scripting/ScriptEngine.cs` — 980 行
-- `YamaEngine/Runtime/RuntimeFeatureSuite.cs` — 944 行
-- `YamaEngine/Runtime/SubsystemExecutionPlan.cs` — 753 行
+- `YamaEngine/Runtime/RuntimeFeatureSuite.cs` — 963 行
+- `YamaEngine/Runtime/SubsystemExecutionPlan.cs` — 759 行
 - `YamaEngine/Runtime/AsyncComputeManager.cs` — 697 行
 - `YamaEngine/Runtime/GpuCommandRecorder.cs` — 677 行
 - `YamaEngine/Runtime/JobScheduler.cs` — 670 行
 - `YamaEngine/Runtime/Physics/PhysicsBridge.cs` — 635 行
-- `YamaEngine/Runtime/RuntimeGameLoop.cs` — 182 行
-- `YamaEngine/Runtime/RuntimeSceneLoader.cs` — 112 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Collections.Generic` | 50 |
+| `System.Collections.Generic` | 54 |
 | `YamaEngine.ECS` | 49 |
 | `YamaEngine.Assets` | 46 |
 | `YamaEngine.Rendering` | 46 |
@@ -88,6 +90,7 @@
 
 | 符号 | 出现次数 |
 | --- | ---: |
+| `EngineApplication` | 6 |
 | `EntityComponentSystem` | 4 |
 
 ## 类型清单（按源文件顺序）
@@ -191,4 +194,8 @@
 | `MemoryBudget` | `class` | 0 | `YamaEngine/Runtime/StreamingManager.cs` | 649 |
 | `BudgetEntry` | `class` | 20 | `YamaEngine/Runtime/StreamingManager.cs` | 652 |
 | `StreamingManager` | `class` | 15 | `YamaEngine/Runtime/StreamingManager.cs` | 843 |
-| `SubsystemExecutionPlan` | `class` | 13 | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 11 |
+| `SubsystemExecutionDeep` | `class` | 15 | `YamaEngine/Runtime/SubsystemExecutionDeep.cs` | 10 |
+| `SubsystemExecutionPlan` | `class` | 16 | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 11 |
+| `ExecutionScheduleOptions` | `class` | 3 | `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 10 |
+| `ExecutionLedgerRow` | `struct` | 9 | `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 18 |
+| `SubsystemExecutionScheduler` | `class` | 24 | `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 37 |

@@ -19,7 +19,7 @@
 | --- | --- | ---: |
 | `YamaEngine.Rendering` | `YamaEngine.RHI` | 998 |
 | `YamaEngine.Rendering` | `YamaEngine.Shaders` | 701 |
-| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 201 |
+| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 205 |
 | `YamaEngine.Bricks.AI` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Animation` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Audio` | `YamaEngine.Bricks` | 200 |
@@ -187,6 +187,7 @@
 | `YamaEngine.MicroCluster` | `YamaEngine.Rendering` | 10 |
 | `YamaEngine.Tests` | `YamaEngine.Editor.CodeOss` | 10 |
 | `YamaEngine.Tests` | `YamaEngine.Modeling` | 10 |
+| `YamaEngine.Tests` | `YamaEngine.Runtime` | 10 |
 | `YamaEditor` | `YamaEngine.Core` | 9 |
 | `YamaEditor.Controls` | `YamaEngine.RHI` | 9 |
 | `YamaEditor.Pages` | `Windows.UI` | 9 |
@@ -209,7 +210,6 @@
 | `YamaEngine.Tests` | `YamaEngine.Gameplay` | 8 |
 | `YamaEngine.Tests` | `YamaEngine.Input` | 8 |
 | `YamaEngine.Tests` | `YamaEngine.Network` | 8 |
-| `YamaEngine.Tests` | `YamaEngine.Runtime` | 8 |
 | `YamaEditor.Pages` | `YamaEngine.Core` | 7 |
 | `YamaEngine.Assets.Importers` | `YamaEngine.Audio` | 7 |
 | `YamaEngine.Cel2D` | `YamaEngine.RHI` | 7 |
@@ -219,6 +219,7 @@
 | `YamaEngine.NPC.AiNpc` | `YamaEngine.Animation` | 7 |
 | `YamaEngine.Prefabs` | `YamaEngine.Assets` | 7 |
 | `YamaEngine.Rendering.Water.Real` | `YamaEngine.Core` | 7 |
+| `YamaEngine.Tests` | `YamaEngine.Diagnostics` | 7 |
 | `YamaEditor.Pages` | `Windows.Foundation` | 6 |
 | `YamaEngine.Assets` | `YamaEngine.Prefabs` | 6 |
 | `YamaEngine.Editor` | `YamaEngine.Audio` | 6 |
@@ -240,7 +241,6 @@
 | `YamaEngine.Rendering` | `YamaEngine.ShaderGraph` | 5 |
 | `YamaEngine.Runtime` | `YamaEngine.Input` | 5 |
 | `YamaEngine.Tests` | `YamaEngine.CodeEditing` | 5 |
-| `YamaEngine.Tests` | `YamaEngine.Diagnostics` | 5 |
 | `YamaEngine.Tests` | `YamaEngine.Editor` | 5 |
 | `YamaEngine.Tests` | `YamaEngine.Scripting.Abi` | 5 |
 | `YamaEngine.Audio.MetaSounds` | `YamaEngine.Audio` | 4 |

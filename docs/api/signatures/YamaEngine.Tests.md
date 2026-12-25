@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Tests`
 
-> 3369 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 3423 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 3369 |
-| 不同成员名 | 3212 |
-| 涉及类型 | 241 |
+| 签名条数 | 3423 |
+| 不同成员名 | 3266 |
+| 涉及类型 | 245 |
 
 ---
 
@@ -1142,6 +1142,47 @@
 | `TestDecisionMakerRegisterUnregister` | `AIControllerDepthTests` | `static void TestDecisionMakerRegisterUnregister()` | `YamaEngine.Tests/AIControllerDepthTests.cs` | 335 |
 | `TestDecisionMakerUpdate` | `AIControllerDepthTests` | `static void TestDecisionMakerUpdate()` | `YamaEngine.Tests/AIControllerDepthTests.cs` | 403 |
 | `TestDeepCopyIndependence` | `DataAssetDepthTests` | `static void TestDeepCopyIndependence()` | `YamaEngine.Tests/DataAssetDepthTests.cs` | 111 |
+| `TestDeepKindCounts` | `SubsystemExecutionDeepTests` | `static void TestDeepKindCounts()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 20 |
+| `TestDeepRunAllAndDiagnostics` | `SubsystemExecutionDeepTests` | `static void TestDeepRunAllAndDiagnostics()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 424 |
+| `TestDeepRun_000_010` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_000_010()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 39 |
+| `TestDeepRun_010_020` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_010_020()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 49 |
+| `TestDeepRun_020_030` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_020_030()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 59 |
+| `TestDeepRun_030_040` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_030_040()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 69 |
+| `TestDeepRun_040_050` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_040_050()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 79 |
+| `TestDeepRun_050_060` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_050_060()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 89 |
+| `TestDeepRun_060_070` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_060_070()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 99 |
+| `TestDeepRun_070_080` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_070_080()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 109 |
+| `TestDeepRun_080_090` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_080_090()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 119 |
+| `TestDeepRun_090_100` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_090_100()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 129 |
+| `TestDeepRun_100_110` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_100_110()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 139 |
+| `TestDeepRun_110_120` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_110_120()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 149 |
+| `TestDeepRun_120_130` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_120_130()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 159 |
+| `TestDeepRun_130_140` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_130_140()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 169 |
+| `TestDeepRun_140_150` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_140_150()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 179 |
+| `TestDeepRun_150_160` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_150_160()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 189 |
+| `TestDeepRun_160_170` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_160_170()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 199 |
+| `TestDeepRun_170_180` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_170_180()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 209 |
+| `TestDeepRun_180_190` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_180_190()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 219 |
+| `TestDeepRun_190_200` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_190_200()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 229 |
+| `TestDeepRun_200_210` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_200_210()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 239 |
+| `TestDeepRun_210_220` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_210_220()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 249 |
+| `TestDeepRun_220_230` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_220_230()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 259 |
+| `TestDeepRun_230_240` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_230_240()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 269 |
+| `TestDeepRun_240_250` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_240_250()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 279 |
+| `TestDeepRun_250_260` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_250_260()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 289 |
+| `TestDeepRun_260_270` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_260_270()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 299 |
+| `TestDeepRun_270_280` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_270_280()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 309 |
+| `TestDeepRun_280_290` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_280_290()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 319 |
+| `TestDeepRun_290_300` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_290_300()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 329 |
+| `TestDeepRun_300_310` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_300_310()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 339 |
+| `TestDeepRun_310_320` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_310_320()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 349 |
+| `TestDeepRun_320_330` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_320_330()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 359 |
+| `TestDeepRun_330_340` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_330_340()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 369 |
+| `TestDeepRun_340_350` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_340_350()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 379 |
+| `TestDeepRun_350_360` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_350_360()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 389 |
+| `TestDeepRun_360_369` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_360_369()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 399 |
+| `TestDeepSecondRunDoesNotThrow` | `SubsystemExecutionDeepTests` | `static void TestDeepSecondRunDoesNotThrow()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 409 |
+| `TestDeepShape` | `SubsystemExecutionDeepTests` | `static void TestDeepShape()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 11 |
 | `TestDefaultClipModeDisabled` | `CanvasItemClipTests` | `static void TestDefaultClipModeDisabled()` | `YamaEngine.Tests/CanvasItemClipTests.cs` | 43 |
 | `TestDefaultDeferredGraphHasFourPasses` | `DeferredRenderTests` | `static void TestDefaultDeferredGraphHasFourPasses()` | `YamaEngine.Tests/DeferredRenderTests.cs` | 187 |
 | `TestDefaultDeferredGraphResources` | `DeferredRenderTests` | `static void TestDefaultDeferredGraphResources()` | `YamaEngine.Tests/DeferredRenderTests.cs` | 197 |
@@ -1275,7 +1316,7 @@
 | `TestExecutionPlanRun_080_100` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_080_100()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 91 |
 | `TestExecutionPlanRun_100_120` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_100_120()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 102 |
 | `TestExecutionPlanRun_120_140` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_120_140()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 113 |
-| `TestExecutionPlanRun_140_151` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_140_151()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 124 |
+| `TestExecutionPlanRun_140_150` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_140_150()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 124 |
 | `TestExecutionPlanShape` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanShape()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 13 |
 | `TestExecutorAbort` | `CelGOAPDepthTests` | `static void TestExecutorAbort()` | `YamaEngine.Tests/CelGOAPDepthTests.cs` | 476 |
 | `TestExecutorDefaults` | `CelGOAPDepthTests` | `static void TestExecutorDefaults()` | `YamaEngine.Tests/CelGOAPDepthTests.cs` | 387 |
@@ -1305,6 +1346,10 @@
 | `TestFamilyForPlatforms` | `LLMIntelligenceDepthTests` | `static void TestFamilyForPlatforms()` | `YamaEngine.Tests/LLMIntelligenceDepthTests.cs` | 199 |
 | `TestFbxArrayLengthPrefixTooLargeThrows` | `ImporterDepthTests` | `static void TestFbxArrayLengthPrefixTooLargeThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 69 |
 | `TestFbxRawLengthPrefixTooLargeThrows` | `ImporterDepthTests` | `static void TestFbxRawLengthPrefixTooLargeThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 96 |
+| `TestFeatureLedgerGapsAreHonest` | `CapabilityFeatureLedgerTests` | `static void TestFeatureLedgerGapsAreHonest()` | `YamaEngine.Tests/CapabilityFeatureLedgerTests.cs` | 56 |
+| `TestFeatureLedgerGroupCoverage` | `CapabilityFeatureLedgerTests` | `static void TestFeatureLedgerGroupCoverage()` | `YamaEngine.Tests/CapabilityFeatureLedgerTests.cs` | 38 |
+| `TestFeatureLedgerShape` | `CapabilityFeatureLedgerTests` | `static void TestFeatureLedgerShape()` | `YamaEngine.Tests/CapabilityFeatureLedgerTests.cs` | 11 |
+| `TestFeatureLedgerUniqueAndLegal` | `CapabilityFeatureLedgerTests` | `static void TestFeatureLedgerUniqueAndLegal()` | `YamaEngine.Tests/CapabilityFeatureLedgerTests.cs` | 23 |
 | `TestFenceFrameIndex` | `VulkanBackendTests` | `static void TestFenceFrameIndex()` | `YamaEngine.Tests/VulkanBackendTests.cs` | 285 |
 | `TestFillCountMatches` | `TileMapAutotileTests` | `static void TestFillCountMatches()` | `YamaEngine.Tests/TileMapAutotileTests.cs` | 213 |
 | `TestFillHorizontalStrip` | `TileMapAutotileTests` | `static void TestFillHorizontalStrip()` | `YamaEngine.Tests/TileMapAutotileTests.cs` | 189 |
@@ -1937,6 +1982,10 @@
 | `TestParameterFactories` | `MecanimDepthTests` | `static void TestParameterFactories()` | `YamaEngine.Tests/MecanimDepthTests.cs` | 42 |
 | `TestParentChildRect` | `UILayoutDepthTests` | `static void TestParentChildRect()` | `YamaEngine.Tests/UILayoutDepthTests.cs` | 87 |
 | `TestParentConstraintMaintainsOffset` | `ControlRigEvaluationTests` | `static void TestParentConstraintMaintainsOffset()` | `YamaEngine.Tests/ControlRigEvaluationTests.cs` | 50 |
+| `TestParityExecutionEvidence` | `CapabilityParityMatrixTests` | `static void TestParityExecutionEvidence()` | `YamaEngine.Tests/CapabilityParityMatrixTests.cs` | 40 |
+| `TestParityGapsAreHonest` | `CapabilityParityMatrixTests` | `static void TestParityGapsAreHonest()` | `YamaEngine.Tests/CapabilityParityMatrixTests.cs` | 67 |
+| `TestParityGroupsUniqueAndLegal` | `CapabilityParityMatrixTests` | `static void TestParityGroupsUniqueAndLegal()` | `YamaEngine.Tests/CapabilityParityMatrixTests.cs` | 22 |
+| `TestParityShape` | `CapabilityParityMatrixTests` | `static void TestParityShape()` | `YamaEngine.Tests/CapabilityParityMatrixTests.cs` | 11 |
 | `TestParseBuild` | `UnityPackageVersionDepthTests` | `static void TestParseBuild()` | `YamaEngine.Tests/UnityPackageVersionDepthTests.cs` | 61 |
 | `TestParseDefaultValueVariants` | `VisualBlueprintRuntimeTests` | `static void TestParseDefaultValueVariants()` | `YamaEngine.Tests/VisualBlueprintRuntimeTests.cs` | 297 |
 | `TestParseEmpty` | `UnityPackageVersionDepthTests` | `static void TestParseEmpty()` | `YamaEngine.Tests/UnityPackageVersionDepthTests.cs` | 30 |
@@ -2768,8 +2817,13 @@
 | `TestScheduleActivityByHour` | `NpcTests` | `static void TestScheduleActivityByHour()` | `YamaEngine.Tests/NpcTests.cs` | 120 |
 | `TestScheduleActivityCrossMidnight` | `NpcTests` | `static void TestScheduleActivityCrossMidnight()` | `YamaEngine.Tests/NpcTests.cs` | 129 |
 | `TestScheduleDependencyOrdering` | `JobsTests` | `static void TestScheduleDependencyOrdering()` | `YamaEngine.Tests/JobsTests.cs` | 42 |
+| `TestSchedulerDomainLedger` | `SubsystemExecutionSchedulerTests` | `static void TestSchedulerDomainLedger()` | `YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs` | 70 |
+| `TestSchedulerExecuteAtBounds` | `SubsystemExecutionSchedulerTests` | `static void TestSchedulerExecuteAtBounds()` | `YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs` | 24 |
 | `TestSchedulerNoDependencyKeepsRegistrationOrder` | `TestTag` | `static void TestSchedulerNoDependencyKeepsRegistrationOrder()` | `YamaEngine.Tests/ECSTests.cs` | 119 |
+| `TestSchedulerOneFrameSlice` | `SubsystemExecutionSchedulerTests` | `static void TestSchedulerOneFrameSlice()` | `YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs` | 32 |
 | `TestSchedulerRespectsDependencyChain` | `TestTag` | `static void TestSchedulerRespectsDependencyChain()` | `YamaEngine.Tests/ECSTests.cs` | 99 |
+| `TestSchedulerRunToCompletion` | `SubsystemExecutionSchedulerTests` | `static void TestSchedulerRunToCompletion()` | `YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs` | 47 |
+| `TestSchedulerShape` | `SubsystemExecutionSchedulerTests` | `static void TestSchedulerShape()` | `YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs` | 11 |
 | `TestSchedulerSkipsDisabledSystem` | `TestTag` | `static void TestSchedulerSkipsDisabledSystem()` | `YamaEngine.Tests/ECSTests.cs` | 133 |
 | `TestScreenSizeThresholdsMonotonicDecrease` | `LODDepthTests` | `static void TestScreenSizeThresholdsMonotonicDecrease()` | `YamaEngine.Tests/LODDepthTests.cs` | 137 |
 | `TestScreenToWorldCenter` | `CelCameraProjectionDepthTests` | `static void TestScreenToWorldCenter()` | `YamaEngine.Tests/CelCameraProjectionDepthTests.cs` | 57 |

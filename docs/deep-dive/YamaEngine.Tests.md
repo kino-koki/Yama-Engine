@@ -7,10 +7,10 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 220 |
-| 类型声明 | 245 |
-| 公开/受保护成员 | 3288 |
-| 源码行数 | 60964 |
+| C# 文件 | 224 |
+| 类型声明 | 249 |
+| 公开/受保护成员 | 3342 |
+| 源码行数 | 61632 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 76 |
 | 平均成员/类型 | 13.42 |
@@ -19,9 +19,9 @@
 
 ## 结构画像
 
-本组共 245 个类型声明，类型形态分布：`class` 242、`struct` 3。
-公开/受保护成员 3288 个，平均每个类型 13.42 个。
-命名空间分布：`YamaEngine.Tests` 245。
+本组共 249 个类型声明，类型形态分布：`class` 246、`struct` 3。
+公开/受保护成员 3342 个，平均每个类型 13.42 个。
+命名空间分布：`YamaEngine.Tests` 249。
 
 ## 文件清单（按行数降序）
 
@@ -54,6 +54,7 @@
 | `YamaEngine.Tests/AiNpcIntegrationTests.cs` | 463 | 2 | 25 |
 | `YamaEngine.Tests/NavMeshBakingRealDepthTests.cs` | 460 | 1 | 31 |
 | `YamaEngine.Tests/AnimationTests.cs` | 459 | 1 | 14 |
+| `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 435 | 1 | 41 |
 | `YamaEngine.Tests/PhysicsRealismTests.cs` | 428 | 1 | 16 |
 | `YamaEngine.Tests/TileMapDepthTests.cs` | 427 | 1 | 15 |
 | `YamaEngine.Tests/CelRendering2DDepthTests.cs` | 415 | 1 | 26 |
@@ -231,6 +232,8 @@
 | `YamaEngine.Tests/DepthOfFieldTests.cs` | 93 | 1 | 6 |
 | `YamaEngine.Tests/MaterialTests.cs` | 92 | 1 | 3 |
 | `YamaEngine.Tests/DebugViewModelTests.cs` | 91 | 1 | 4 |
+| `YamaEngine.Tests/CapabilityParityMatrixTests.cs` | 84 | 1 | 4 |
+| `YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs` | 84 | 1 | 5 |
 | `YamaEngine.Tests/AssetDatabaseTests.cs` | 83 | 1 | 2 |
 | `YamaEngine.Tests/DiagnosticsTests.cs` | 83 | 1 | 2 |
 | `YamaEngine.Tests/BuildPipelineDepthTests.cs` | 81 | 1 | 7 |
@@ -240,6 +243,7 @@
 | `YamaEngine.Tests/SculptTests.cs` | 75 | 1 | 3 |
 | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 75 | 1 | 6 |
 | `YamaEngine.Tests/XunitAdapter.cs` | 67 | 1 | 2 |
+| `YamaEngine.Tests/CapabilityFeatureLedgerTests.cs` | 65 | 1 | 4 |
 | `YamaEngine.Tests/KnownLimitations.cs` | 64 | 2 | 10 |
 | `YamaEngine.Tests/PhysicsConstraintTests.cs` | 63 | 1 | 3 |
 | `YamaEngine.Tests/ProjectSystemTests.cs` | 58 | 1 | 2 |
@@ -265,9 +269,9 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `YamaEngine.Tests.TestHelpers` | 201 |
+| `YamaEngine.Tests.TestHelpers` | 205 |
 | `System.Numerics` | 147 |
-| `System.Collections.Generic` | 111 |
+| `System.Collections.Generic` | 114 |
 | `System.Linq` | 68 |
 | `System.IO` | 62 |
 | `YamaEngine.UI` | 29 |
@@ -286,6 +290,7 @@
 | `System.Threading` | 10 |
 | `YamaEngine.Modeling` | 10 |
 | `YamaEngine.Editor.CodeOss` | 10 |
+| `YamaEngine.Runtime` | 10 |
 | `YamaEngine.Build` | 9 |
 | `YamaEngine.Scenes` | 9 |
 | `System.Threading.Tasks` | 8 |
@@ -293,14 +298,13 @@
 | `YamaEngine.DataSystem` | 8 |
 | `YamaEngine.Gameplay` | 8 |
 | `YamaEngine.Input` | 8 |
-| `YamaEngine.Runtime` | 8 |
+| `YamaEngine.Diagnostics` | 7 |
 | `System.Net` | 6 |
 | `YamaEngine.Audio` | 6 |
 | `YamaEngine.Physics` | 6 |
 | `System.Reflection` | 5 |
 | `YamaEngine.Editor` | 5 |
 | `YamaEngine.CodeEditing` | 5 |
-| `YamaEngine.Diagnostics` | 5 |
 | `YamaEngine.Scripting.Abi` | 5 |
 | `YamaEngine.Skinning` | 4 |
 | `YamaEngine.Editor.Panels` | 3 |
@@ -369,6 +373,8 @@
 | `CanvasItemClipTests` | `class` | 19 | `YamaEngine.Tests/CanvasItemClipTests.cs` | 10 |
 | `CanvasItemDrawTests` | `class` | 10 | `YamaEngine.Tests/CanvasItemDrawTests.cs` | 12 |
 | `CanvasLayerTests` | `class` | 11 | `YamaEngine.Tests/CanvasLayerTests.cs` | 12 |
+| `CapabilityFeatureLedgerTests` | `class` | 4 | `YamaEngine.Tests/CapabilityFeatureLedgerTests.cs` | 9 |
+| `CapabilityParityMatrixTests` | `class` | 4 | `YamaEngine.Tests/CapabilityParityMatrixTests.cs` | 9 |
 | `CelAnimStateMachine2DDepthTests` | `class` | 14 | `YamaEngine.Tests/CelAnimStateMachine2DDepthTests.cs` | 14 |
 | `CelBehaviorTreeV2DepthTests` | `class` | 68 | `YamaEngine.Tests/CelBehaviorTreeV2DepthTests.cs` | 13 |
 | `CelCameraProjectionDepthTests` | `class` | 14 | `YamaEngine.Tests/CelCameraProjectionDepthTests.cs` | 9 |
@@ -528,7 +534,9 @@
 | `StandardShaderDepthTests` | `class` | 10 | `YamaEngine.Tests/StandardShaderDepthTests.cs` | 19 |
 | `StreamingTests` | `class` | 22 | `YamaEngine.Tests/StreamingTests.cs` | 15 |
 | `SubsystemCapabilityProbeTests` | `class` | 6 | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 9 |
+| `SubsystemExecutionDeepTests` | `class` | 41 | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 9 |
 | `SubsystemExecutionPlanTests` | `class` | 11 | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 10 |
+| `SubsystemExecutionSchedulerTests` | `class` | 5 | `YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs` | 9 |
 | `SubsystemRegistryTests` | `class` | 16 | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 10 |
 | `SwarmIntelligenceTests` | `class` | 6 | `YamaEngine.Tests/SwarmIntelligenceTests.cs` | 14 |
 | `TacticalAnalysisTests` | `class` | 10 | `YamaEngine.Tests/TacticalAnalysisTests.cs` | 14 |

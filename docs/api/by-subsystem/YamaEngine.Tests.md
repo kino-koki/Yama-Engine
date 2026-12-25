@@ -1,24 +1,24 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 220 个 C# 文件、245 个类型声明、3288 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 224 个 C# 文件、249 个类型声明、3342 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 220 |
-| 类型声明 | 245 |
-| 公开/受保护成员 | 3288 |
+| C# 文件 | 224 |
+| 类型声明 | 249 |
+| 公开/受保护成员 | 3342 |
 | 带 XML/行注释的类型 | 85 |
-| 源码行数（含注释与空行） | 60964 |
+| 源码行数（含注释与空行） | 61632 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Tests` — 245 个类型
+- `YamaEngine.Tests` — 249 个类型
 
 ## 类型与成员
 
@@ -1337,6 +1337,46 @@
 | `static void TestCanvasLayerAddRemoveChild()` | 156 |  |
 | `static void TestCanvasLayerStackLookup()` | 173 |  |
 | `static void TestCanvasLayerStackRemove()` | 190 |  |
+
+### 源文件 `YamaEngine.Tests/CapabilityFeatureLedgerTests.cs`
+
+该文件 65 行；下列 1 个类型声明。
+文件级 using（4）：`System`, `System.Collections.Generic`, `YamaEngine.Diagnostics`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.CapabilityFeatureLedgerTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/CapabilityFeatureLedgerTests.cs:9`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：4
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestFeatureLedgerShape()` | 11 |  |
+| `static void TestFeatureLedgerUniqueAndLegal()` | 23 |  |
+| `static void TestFeatureLedgerGroupCoverage()` | 38 |  |
+| `static void TestFeatureLedgerGapsAreHonest()` | 56 |  |
+
+### 源文件 `YamaEngine.Tests/CapabilityParityMatrixTests.cs`
+
+该文件 84 行；下列 1 个类型声明。
+文件级 using（4）：`System`, `System.Collections.Generic`, `YamaEngine.Diagnostics`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.CapabilityParityMatrixTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/CapabilityParityMatrixTests.cs:9`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：4
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestParityShape()` | 11 |  |
+| `static void TestParityGroupsUniqueAndLegal()` | 22 |  |
+| `static void TestParityExecutionEvidence()` | 40 |  |
+| `static void TestParityGapsAreHonest()` | 67 |  |
 
 ### 源文件 `YamaEngine.Tests/CelAnimStateMachine2DDepthTests.cs`
 
@@ -5969,6 +6009,63 @@
 | `static void TestCapabilityProbeInvoke_020_025()` | 56 |  |
 | `static void TestCapabilityProbeInvokeAll()` | 67 |  |
 
+### 源文件 `YamaEngine.Tests/SubsystemExecutionDeepTests.cs`
+
+该文件 435 行；下列 1 个类型声明。
+文件级 using（3）：`System`, `YamaEngine.Runtime`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.SubsystemExecutionDeepTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/SubsystemExecutionDeepTests.cs:9`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：41
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestDeepShape()` | 11 |  |
+| `static void TestDeepKindCounts()` | 20 |  |
+| `static void TestDeepRun_000_010()` | 39 |  |
+| `static void TestDeepRun_010_020()` | 49 |  |
+| `static void TestDeepRun_020_030()` | 59 |  |
+| `static void TestDeepRun_030_040()` | 69 |  |
+| `static void TestDeepRun_040_050()` | 79 |  |
+| `static void TestDeepRun_050_060()` | 89 |  |
+| `static void TestDeepRun_060_070()` | 99 |  |
+| `static void TestDeepRun_070_080()` | 109 |  |
+| `static void TestDeepRun_080_090()` | 119 |  |
+| `static void TestDeepRun_090_100()` | 129 |  |
+| `static void TestDeepRun_100_110()` | 139 |  |
+| `static void TestDeepRun_110_120()` | 149 |  |
+| `static void TestDeepRun_120_130()` | 159 |  |
+| `static void TestDeepRun_130_140()` | 169 |  |
+| `static void TestDeepRun_140_150()` | 179 |  |
+| `static void TestDeepRun_150_160()` | 189 |  |
+| `static void TestDeepRun_160_170()` | 199 |  |
+| `static void TestDeepRun_170_180()` | 209 |  |
+| `static void TestDeepRun_180_190()` | 219 |  |
+| `static void TestDeepRun_190_200()` | 229 |  |
+| `static void TestDeepRun_200_210()` | 239 |  |
+| `static void TestDeepRun_210_220()` | 249 |  |
+| `static void TestDeepRun_220_230()` | 259 |  |
+| `static void TestDeepRun_230_240()` | 269 |  |
+| `static void TestDeepRun_240_250()` | 279 |  |
+| `static void TestDeepRun_250_260()` | 289 |  |
+| `static void TestDeepRun_260_270()` | 299 |  |
+| `static void TestDeepRun_270_280()` | 309 |  |
+| `static void TestDeepRun_280_290()` | 319 |  |
+| `static void TestDeepRun_290_300()` | 329 |  |
+| `static void TestDeepRun_300_310()` | 339 |  |
+| `static void TestDeepRun_310_320()` | 349 |  |
+| `static void TestDeepRun_320_330()` | 359 |  |
+| `static void TestDeepRun_330_340()` | 369 |  |
+| `static void TestDeepRun_340_350()` | 379 |  |
+| `static void TestDeepRun_350_360()` | 389 |  |
+| `static void TestDeepRun_360_369()` | 399 |  |
+| `static void TestDeepSecondRunDoesNotThrow()` | 409 |  |
+| `static void TestDeepRunAllAndDiagnostics()` | 424 |  |
+
 ### 源文件 `YamaEngine.Tests/SubsystemExecutionPlanTests.cs`
 
 该文件 147 行；下列 1 个类型声明。
@@ -5993,8 +6090,29 @@
 | `static void TestExecutionPlanRun_080_100()` | 91 |  |
 | `static void TestExecutionPlanRun_100_120()` | 102 |  |
 | `static void TestExecutionPlanRun_120_140()` | 113 |  |
-| `static void TestExecutionPlanRun_140_151()` | 124 |  |
+| `static void TestExecutionPlanRun_140_150()` | 124 |  |
 | `static void TestExecutionPlanRunAllAndDiagnostics()` | 135 |  |
+
+### 源文件 `YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs`
+
+该文件 84 行；下列 1 个类型声明。
+文件级 using（4）：`System`, `System.Collections.Generic`, `YamaEngine.Runtime`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.SubsystemExecutionSchedulerTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs:9`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：5
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestSchedulerShape()` | 11 |  |
+| `static void TestSchedulerExecuteAtBounds()` | 24 |  |
+| `static void TestSchedulerOneFrameSlice()` | 32 |  |
+| `static void TestSchedulerRunToCompletion()` | 47 |  |
+| `static void TestSchedulerDomainLedger()` | 70 |  |
 
 ### 源文件 `YamaEngine.Tests/SubsystemRegistryTests.cs`
 

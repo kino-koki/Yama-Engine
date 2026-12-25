@@ -7,21 +7,21 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 22 |
-| 类型声明 | 119 |
-| 公开/受保护成员 | 845 |
-| 源码行数 | 10486 |
+| C# 文件 | 24 |
+| 类型声明 | 123 |
+| 公开/受保护成员 | 886 |
+| 源码行数 | 10804 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 20 |
-| 平均成员/类型 | 7.1 |
+| 平均成员/类型 | 7.2 |
 
 ---
 
 ## 结构画像
 
-本组共 119 个类型声明，类型形态分布：`class` 86、`enum` 21、`struct` 9、`interface` 2、`record` 1。
-公开/受保护成员 845 个，平均每个类型 7.1 个。
-命名空间分布：`YamaEngine.Diagnostics` 119。
+本组共 123 个类型声明，类型形态分布：`class` 88、`enum` 21、`struct` 11、`interface` 2、`record` 1。
+公开/受保护成员 886 个，平均每个类型 7.2 个。
+命名空间分布：`YamaEngine.Diagnostics` 123。
 
 ## 文件清单（按行数降序）
 
@@ -39,10 +39,12 @@
 | `YamaEngine/Diagnostics/Assert.cs` | 409 | 6 | 30 |
 | `YamaEngine/Diagnostics/MemoryTracker.cs` | 281 | 5 | 26 |
 | `YamaEngine/Diagnostics/CPUProfiler.cs` | 191 | 3 | 24 |
+| `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 185 | 2 | 19 |
 | `YamaEngine/Diagnostics/AdvancedDiagnosticsInfrastructure.cs` | 164 | 8 | 30 |
 | `YamaEngine/Diagnostics/EngineDiagnostics.cs` | 154 | 5 | 10 |
 | `YamaEngine/Diagnostics/GPUProfiler.cs` | 146 | 4 | 28 |
 | `YamaEngine/Diagnostics/FrameDebugger.cs` | 142 | 3 | 20 |
+| `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 133 | 2 | 22 |
 | `YamaEngine/Diagnostics/NetworkProfiler.cs` | 110 | 4 | 15 |
 | `YamaEngine/Diagnostics/MemoryProfiler.cs` | 109 | 2 | 18 |
 | `YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs` | 105 | 1 | 5 |
@@ -67,7 +69,7 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Collections.Generic` | 98 |
+| `System.Collections.Generic` | 102 |
 | `System.Diagnostics` | 85 |
 | `System.Text` | 82 |
 | `System.Linq` | 64 |
@@ -128,6 +130,10 @@
 | `CPUFrameTiming` | `class` | 3 | `YamaEngine/Diagnostics/CPUProfiler.cs` | 15 |
 | `FPSStatistics` | `class` | 8 | `YamaEngine/Diagnostics/CPUProfiler.cs` | 23 |
 | `CPUProfiler` | `class` | 13 | `YamaEngine/Diagnostics/CPUProfiler.cs` | 36 |
+| `FeatureEvidence` | `struct` | 9 | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 10 |
+| `CapabilityFeatureLedger` | `class` | 10 | `YamaEngine/Diagnostics/CapabilityFeatureLedger.cs` | 29 |
+| `ParityEvidence` | `struct` | 11 | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 10 |
+| `CapabilityParityMatrix` | `class` | 11 | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 34 |
 | `CrashReport` | `class` | 15 | `YamaEngine/Diagnostics/CrashReporter.cs` | 19 |
 | `SystemInfo` | `class` | 10 | `YamaEngine/Diagnostics/CrashReporter.cs` | 93 |
 | `EngineStateInfo` | `class` | 7 | `YamaEngine/Diagnostics/CrashReporter.cs` | 107 |

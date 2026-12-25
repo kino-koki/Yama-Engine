@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 261 |
-| 公开/受保护成员 | 3369 |
-| 涉及源文件 | 234 |
+| 类型声明 | 265 |
+| 公开/受保护成员 | 3423 |
+| 涉及源文件 | 238 |
 
 ---
 
@@ -60,6 +60,8 @@
 | `CanvasItemClipTests` | `class` | 19 | `YamaEngine.Tests/CanvasItemClipTests.cs` | 10 |
 | `CanvasItemDrawTests` | `class` | 10 | `YamaEngine.Tests/CanvasItemDrawTests.cs` | 12 |
 | `CanvasLayerTests` | `class` | 11 | `YamaEngine.Tests/CanvasLayerTests.cs` | 12 |
+| `CapabilityFeatureLedgerTests` | `class` | 4 | `YamaEngine.Tests/CapabilityFeatureLedgerTests.cs` | 9 |
+| `CapabilityParityMatrixTests` | `class` | 4 | `YamaEngine.Tests/CapabilityParityMatrixTests.cs` | 9 |
 | `CelAnimStateMachine2DDepthTests` | `class` | 14 | `YamaEngine.Tests/CelAnimStateMachine2DDepthTests.cs` | 14 |
 | `CelBehaviorTreeV2DepthTests` | `class` | 68 | `YamaEngine.Tests/CelBehaviorTreeV2DepthTests.cs` | 13 |
 | `CelCameraProjectionDepthTests` | `class` | 14 | `YamaEngine.Tests/CelCameraProjectionDepthTests.cs` | 9 |
@@ -219,7 +221,9 @@
 | `StandardShaderDepthTests` | `class` | 10 | `YamaEngine.Tests/StandardShaderDepthTests.cs` | 19 |
 | `StreamingTests` | `class` | 22 | `YamaEngine.Tests/StreamingTests.cs` | 15 |
 | `SubsystemCapabilityProbeTests` | `class` | 6 | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 9 |
+| `SubsystemExecutionDeepTests` | `class` | 41 | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 9 |
 | `SubsystemExecutionPlanTests` | `class` | 11 | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 10 |
+| `SubsystemExecutionSchedulerTests` | `class` | 5 | `YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs` | 9 |
 | `SubsystemRegistryTests` | `class` | 16 | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 10 |
 | `SwarmIntelligenceTests` | `class` | 6 | `YamaEngine.Tests/SwarmIntelligenceTests.cs` | 14 |
 | `TacticalAnalysisTests` | `class` | 10 | `YamaEngine.Tests/TacticalAnalysisTests.cs` | 14 |

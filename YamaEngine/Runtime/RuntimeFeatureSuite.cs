@@ -937,8 +937,27 @@ namespace YamaEngine.Runtime
             for (int i = 0; i < results.Length; i++)
                 if (string.IsNullOrEmpty(results[i]))
                     throw new InvalidOperationException("执行计划第 " + i.ToString() + " 项返回空摘要");
+            var deep = SubsystemExecutionDeep.ExecuteAll();
+            if (!SubsystemExecutionDeep.Verify(out string deepReason))
+                throw new InvalidOperationException("深度执行层自校验失败: " + deepReason);
+            for (int i = 0; i < deep.Length; i++)
+                if (string.IsNullOrEmpty(deep[i]))
+                    throw new InvalidOperationException("深度执行层第 " + i.ToString() + " 项返回空摘要");
             return "capability-audit " + SubsystemExecutionPlan.Diagnostics() +
-                   " results=" + results.Length.ToString();
+                   " results=" + results.Length.ToString() +
+                   " | " + SubsystemExecutionDeep.Diagnostics() +
+                   " deep-results=" + deep.Length.ToString() +
+                   " | " + YamaEngine.Diagnostics.CapabilityParityMatrix.Diagnostics() +
+                   " | " + YamaEngine.Diagnostics.CapabilityFeatureLedger.Diagnostics() +
+                   " | " + SchedulerProbe();
+        }
+
+        /// <summary>把两层执行计划按分帧预算完整推进一次，返回调度账本诊断。</summary>
+        private static string SchedulerProbe()
+        {
+            var s = new SubsystemExecutionScheduler();
+            s.RunToCompletion();
+            return s.Diagnostics();
         }
     }
 }

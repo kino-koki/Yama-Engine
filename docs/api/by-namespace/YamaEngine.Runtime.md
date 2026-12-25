@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 81 |
-| 公开/受保护成员 | 468 |
-| 涉及源文件 | 8 |
+| 类型声明 | 85 |
+| 公开/受保护成员 | 522 |
+| 涉及源文件 | 10 |
 
 ---
 
@@ -95,4 +95,8 @@
 | `MemoryBudget` | `class` | 0 | `YamaEngine/Runtime/StreamingManager.cs` | 649 |
 | `BudgetEntry` | `class` | 20 | `YamaEngine/Runtime/StreamingManager.cs` | 652 |
 | `StreamingManager` | `class` | 15 | `YamaEngine/Runtime/StreamingManager.cs` | 843 |
-| `SubsystemExecutionPlan` | `class` | 13 | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 11 |
+| `SubsystemExecutionDeep` | `class` | 15 | `YamaEngine/Runtime/SubsystemExecutionDeep.cs` | 10 |
+| `SubsystemExecutionPlan` | `class` | 16 | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 11 |
+| `ExecutionScheduleOptions` | `class` | 3 | `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 10 |
+| `ExecutionLedgerRow` | `struct` | 9 | `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 18 |
+| `SubsystemExecutionScheduler` | `class` | 24 | `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 37 |
