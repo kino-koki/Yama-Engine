@@ -161,7 +161,7 @@ dotnet restore tools\NanRepro\NanRepro.csproj</div>
           <span class="gmeta">约 1 分钟 · 0 错误 0 警告</span>
         </div>
         <div>
-          <p>YamaEngine 是引擎核心库（C# 1122 文件 / 641079 行；全仓约 78.96 万行可计行文本）。当前全部托管项目 0 错误 0 警告通过编译，但这是 Directory.Build.props 抑制 44 类存量警告后的口径，任何未抑制的新警告都会被 -warnaserror 直接判失败。</p>
+          <p>YamaEngine 是引擎核心库（C# 1268 文件 / 997847 行；全仓约 214.19 万行可计行文本，其中大量为可复现生成的 API 参考与组件目录）。当前全部托管项目 0 错误 0 警告通过编译，但这是 Directory.Build.props 抑制 44 类存量警告后的口径，任何未抑制的新警告都会被 -warnaserror 直接判失败。</p>
           <div class="cmd">dotnet build YamaEngine\YamaEngine.csproj -c Debug
 
 <span class="out">// 预期输出（尾部）</span>
@@ -173,10 +173,10 @@ dotnet restore tools\NanRepro\NanRepro.csproj</div>
         <span class="gstep-num">04</span>
         <div>
           <h3>跑测试套件</h3>
-          <span class="gmeta">约 3 分钟 · 1559 用例</span>
+          <span class="gmeta">约 3 分钟 · 2508 用例</span>
         </div>
         <div>
-          <p>测试覆盖物理解析解、ECS、动画状态机、渲染后处理等。CI 门禁走 dotnet test（xUnit 适配层反射发现 Test* 方法，门禁口径 1559 用例）；下面是手动用的自研控制台运行器，两套口径并存。</p>
+          <p>测试覆盖物理解析解、ECS、动画状态机、渲染后处理等。CI 门禁走 dotnet test（xUnit 适配层反射发现 Test* 方法，门禁口径 2508 用例）；下面是手动用的自研控制台运行器，两套口径并存。</p>
           <div class="cmd">dotnet test YamaEngine.Tests\YamaEngine.Tests.csproj
 
 <span class="out">// 手动入口（自研控制台运行器）</span>

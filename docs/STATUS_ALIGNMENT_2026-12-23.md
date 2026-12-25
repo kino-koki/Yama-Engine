@@ -33,7 +33,7 @@
 ## 4. 构建与测试口径
 
 - `YamaEditor.sln` 只收 7 个工程；`YamaVulkanSandbox`、`YamaCel2DSandbox`、`tools/NanRepro` 三个工程不在 sln 内，需单独 `dotnet restore`。
-- CI 门禁走 `dotnet test`（xUnit 适配层反射发现 `Test*` 方法，门禁口径 1559 用例）；`dotnet run --project YamaEngine.Tests` 是自研控制台运行器，属手动入口，两套口径并存。
+- CI 门禁走 `dotnet test`（xUnit 适配层反射发现 `Test*` 方法，当时口径 1559 用例；2026-12-24 静态复核为 2508 个候选用例，`KnownLimitations` 为空）；`dotnet run --project YamaEngine.Tests` 是自研控制台运行器，属手动入口，两套口径并存。
 - `Directory.Build.props` 显式抑制 44 类警告，「0 错误 0 警告」是抑制后口径，不等于零技术债。
 - SDK 由 `global.json` 锁定为 10.0.203（`rollForward: latestFeature`）；`CONTRIBUTING.md` 中旧的 8.0+ 已更正。
 - 已补 `docs/SBOM.json`（CycloneDX 1.5）与 `docs/DEPENDENCY_LOCK.md`（声明式：26 个直接 NuGet 包 + SDK / 原生二进制 / submodule）；**仍缺**解析式 `packages.lock.json` 与传递依赖图，生成环境无 .NET SDK。
@@ -85,8 +85,8 @@
 | --- | --- | --- |
 | tracked 文件 | 1544 | 1955 |
 | 可计行文本 | 约 78.96 万行 | 约 110.77 万行 |
-| C# 文件 / 行数 | 1122 / 641079 | 1206 / 768156 |
-| Markdown 文件 / 行数 | 111 / 13852 | 449 / 289840 |
+| C# 文件 / 行数 | 1122 / 641079 | 1206 / 767771 |
+| Markdown 文件 / 行数 | 111 / 13852 | 449 / 289063 |
 
 增量来源三条，均可复核：① 分支合流带来 20 个引擎实现 + 20 个资产/文档 + 2 个已验证测试；② 补齐声明式依赖清单与状态勘误；③ `scripts/gen_api_reference.py` 从源码静态抽取生成 27.6 万行 API 参考与深度文档（`docs/api/`、`docs/deep-dive/`）。第三项是主体，但**不是手写堆量**：每条签名、源文件路径、行号、依赖边与统计值都来自 tracked C# 源码，运行一次生成脚本即可复现，且能反查核对。
 
@@ -101,8 +101,8 @@
 | 口径 | 2026-12-23 | 第一轮后 | 第二轮后 |
 | --- | --- | --- | --- |
 | tracked 文件 | 1544 | 1955 | 2100 |
-| 可计行文本 | 约 78.96 万行 | 约 110.77 万行 | 约 215.05 万行 |
-| C# 文件 / 行数 | 1122 / 641079 | 1206 / 767771 | 1268 / 1006560 |
+| 可计行文本 | 约 78.96 万行 | 约 110.77 万行 | 约 214.19 万行 |
+| C# 文件 / 行数 | 1122 / 641079 | 1206 / 767771 | 1268 / 997847 |
 | Markdown 文件 / 行数 | 111 / 13852 | 449 / 289063 | 529 / 882597 |
 | JSON 文件 / 行数 | 28 / 2238 | 29 / 2238 | 29 / 211110 |
 

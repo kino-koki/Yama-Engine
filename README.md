@@ -29,7 +29,7 @@
 
 **全部托管 C# 项目均以 0 错误 / 0 警告通过 `dotnet build`。** `Directory.Build.props` 统一维护可空性
 等存量噪声的显式抑制清单，`-warnaserror` 让任何未被抑制的警告直接失败。CI 门禁：
-`build.yml` 以 `-warnaserror` 构建三个托管项目，并以 `dotnet test`（xUnit 套件，1559 用例）作为回归门禁。
+`build.yml` 以 `-warnaserror` 构建三个托管项目，并以 `dotnet test`（xUnit 套件，2508 用例）作为回归门禁。
 
 | 项目 | 类型 | 编译错误 | 编译警告 |
 |---|---|---|---|
@@ -101,7 +101,7 @@
 
 ## 项目结构（实测）
 
-> 规模口径（2026-12-24，`git ls-files` 实测）：全仓 tracked **2100 文件、约 215.05 万行可计行文本**（其中 C# 1268 文件 / 1006560 行、Markdown 529 文件 / 882597 行、JSON 29 文件 / 211110 行，含注释与空行）。增量来自三套可复现资产：`scripts/gen_api_reference.py` 生成的 API 参考、`scripts/gen_brick_kit.py` 生成的「搭积木」组件套件与开销治理文档、以及两者的回归测试；均从源码/目录同源生成，不是手写灌水，详见下文「API 参考与深度文档」与「Brick Kit」。下方 `YamaEngine/` 的 909 文件 / 59.3 万行为 2026-11 的引擎库快照，仅作目录结构参考，不作为当前规模基准。
+> 规模口径（2026-12-24，`git ls-files` 实测）：全仓 tracked **2100 文件、约 214.19 万行可计行文本**（其中 C# 1268 文件 / 997847 行、Markdown 529 文件 / 882666 行、JSON 29 文件 / 211110 行，含注释与空行）。增量来自三套可复现资产：`scripts/gen_api_reference.py` 生成的 API 参考、`scripts/gen_brick_kit.py` 生成的「搭积木」组件套件与开销治理文档、以及两者的回归测试；均从源码/目录同源生成，不是手写灌水，详见下文「API 参考与深度文档」与「Brick Kit」。下方 `YamaEngine/` 的 909 文件 / 59.3 万行为 2026-11 的引擎库快照，仅作目录结构参考，不作为当前规模基准。
 
 ```
 YamaEngine/              引擎核心库 (C# .NET 10, 2026-11 快照 909 文件 / ~59.3 万行；编译通过)
@@ -143,7 +143,7 @@ dotnet restore tools\NanRepro\NanRepro.csproj
 dotnet build YamaEngine\YamaEngine.csproj -c Debug
 # 构建编辑器（0 错误，需 Windows App SDK / VS 环境）
 dotnet build YamaEditor\YamaEditor.csproj -c Debug
-# CI 回归门禁：xUnit 适配层反射发现 Test* 方法（门禁口径 1559 用例）
+# CI 回归门禁：xUnit 适配层反射发现 Test* 方法（门禁口径 2508 用例）
 dotnet test YamaEngine.Tests\YamaEngine.Tests.csproj
 # 手动入口：自研控制台运行器（与 CI 的 dotnet test 是两套口径）
 dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
