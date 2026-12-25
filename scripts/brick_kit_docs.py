@@ -779,7 +779,9 @@ def run(g):
     files = []
     g['emit_code']()
     g['emit_catalog_json']()
-    print('[1/8] 组件代码 + CATALOG.json')
+    import brick_kit_wiring
+    files.append(brick_kit_wiring.emit_wiring(g))
+    print('[1/8] 组件代码 + 装配入口 + CATALOG.json')
     files.append(emit_tests(g))
     print('[2/8] 回归测试')
     files += emit_catalog_docs(g)

@@ -5,6 +5,14 @@
 
 ## [Unreleased]
 
+### 主指标切换：从「行数」到「有效代码」（2026-12-25）
+
+- 新增 `scripts/effective_code_audit.py`：可复现审计器，分级 A（编译集内被其他编译文件真实引用）/ B（仅测试引用）/ C（编译但零引用）/ D（隔离未编译）/ T（门禁实际执行的测试码）。引用判定剔除注释、字符串字面量与逐字字符串内容，避免把契约断言里的类型名字符串当成调用。输出 `docs/EFFECTIVE_CODE_AUDIT.md` 与 `docs/effective_code_ledger.csv`。
+- 新增 `scripts/brick_kit_wiring.py` 并接入生成器：产出 `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs`（2400 条显式 `new` 装配分支、实体装配、域计数、登记预算与诊断）与 `YamaEngine.Tests/BrickCatalogWiringTests.cs`（全目录逐组件实例化、字段校验、序列化往返、预算核算 + 12 域装配抽样）。
+- 有效代码从 **626,967 行**（A 563,886 + T 63,081；占编译集 69.95%）提升到 **852,902 行**（A 789,627 + T 63,275；占编译集 **94.64%**、占全仓 39.74%）；C 类由 213,118 行降到 77,680 行。这不是新增 22 万行代码，而是让既有 2400 个组件真正进入编译集调用链并被门禁执行。
+- 重跑生成器：API 参考 11435 类型 / 107321 成员签名；契约 2805 断言 / 89 用例。静态守卫 PASS、codeoss 锁 OK。
+
+
 ### 收敛（2026-12-25 收尾）
 
 - 隔离 6 份零外部引用的死实现（3642 行）到 `ci/dead-duplicates/`，理由与未处理项见 `docs/DUPLICATE_CONVERGENCE.md`；`gen_api_reference.py` 排除隔离目录，API 参考口径收紧到 11429 类型 / 107258 成员签名。

@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Bricks`
 
-> 99 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 108 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 99 |
-| 不同成员名 | 86 |
-| 涉及类型 | 15 |
+| 签名条数 | 108 |
+| 不同成员名 | 93 |
+| 涉及类型 | 16 |
 
 ---
 
@@ -19,7 +19,9 @@
 | `Active` | `BrickEntity` | `bool Active` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 112 |
 | `Add` | `BrickCost` | `BrickCost Add(BrickCost o)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 26 |
 | `Add` | `BrickHotPathCounter` | `void Add(int ticks)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 353 |
+| `AllKinds` | `BrickCatalogWiring` | `static string[] AllKinds()` | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 2427 |
 | `AllocBytes` | `BrickCost` | `readonly int AllocBytes` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 23 |
+| `AttachTo` | `BrickCatalogWiring` | `static int AttachTo(BrickEntity entity, params string[] kinds)` | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 4854 |
 | `Available` | `BrickPool` | `int Available` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 267 |
 | `BeginFrame` | `BrickBatchScheduler` | `void BeginFrame(int frameTicks)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 290 |
 | `BrickComponent` | `BrickEntity` | `T Add<T>(T c) where T : BrickComponent` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 117 |
@@ -32,6 +34,7 @@
 | `BrickReader` | `BrickReader` | `BrickReader(string text)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 56 |
 | `Calls` | `BrickHotPathCounter` | `long Calls` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 350 |
 | `Clone` | `BrickComponent` | `abstract BrickComponent Clone()` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 99 |
+| `ComponentCount` | `BrickCatalogWiring` | `const int ComponentCount = 2400` | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 12 |
 | `ComponentCount` | `BrickEntity` | `int ComponentCount` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 114 |
 | `ComponentId` | `BrickComponent` | `int ComponentId` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 91 |
 | `ComponentKind` | `BrickComponent` | `abstract string ComponentKind` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 94 |
@@ -44,6 +47,7 @@
 | `CountKind` | `BrickDiagnostics` | `static int CountKind(IReadOnlyList<BrickComponent> items, string kind)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 383 |
 | `CountOf` | `BrickScene` | `int CountOf(Type t)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 222 |
 | `CpuTicks` | `BrickCost` | `readonly int CpuTicks` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 21 |
+| `Create` | `BrickCatalogWiring` | `static BrickComponent? Create(string kind)` | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 17 |
 | `Create` | `BrickScene` | `BrickEntity Create(string name)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 189 |
 | `Created` | `BrickPool` | `int Created` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 266 |
 | `Current` | `BrickCursor` | `BrickComponent Current` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 365 |
@@ -51,6 +55,9 @@
 | `Describe` | `BrickDiagnostics` | `static string Describe(BrickScene scene)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 371 |
 | `DeserializeFrom` | `BrickComponent` | `abstract void DeserializeFrom(BrickReader r)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 101 |
 | `Destroy` | `BrickScene` | `bool Destroy(int id)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 199 |
+| `Diagnostics` | `BrickCatalogWiring` | `static string Diagnostics()` | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 4874 |
+| `DomainCount` | `BrickCatalogWiring` | `const int DomainCount = 12` | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 13 |
+| `DomainCounts` | `BrickCatalogWiring` | `static Dictionary<string, int> DomainCounts()` | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 4835 |
 | `DrainInto` | `BrickChangeSet` | `int DrainInto(List<int> target)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 310 |
 | `Enabled` | `BrickComponent` | `bool Enabled` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 92 |
 | `Entries` | `BrickBudgetLedger` | `int Entries` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 327 |
@@ -86,6 +93,7 @@
 | `ReadSingle` | `BrickReader` | `float ReadSingle(string key, float d)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 74 |
 | `ReadString` | `BrickReader` | `string ReadString(string key, string d)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 80 |
 | `Record` | `BrickBudgetLedger` | `void Record(BrickCost c)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 328 |
+| `RegisteredBudget` | `BrickCatalogWiring` | `static BrickCost RegisteredBudget()` | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 4868 |
 | `RemainingTicks` | `BrickBatchScheduler` | `int RemainingTicks` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 296 |
 | `Remove` | `BrickEntity` | `bool Remove(BrickComponent c)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 133 |
 | `Rent` | `BrickPool` | `T Rent()` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 269 |
@@ -107,6 +115,7 @@
 | `TryConsume` | `BrickBatchScheduler` | `bool TryConsume(BrickCost c)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 291 |
 | `UsedTicks` | `BrickBatchScheduler` | `int UsedTicks` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 288 |
 | `Validate` | `BrickComponent` | `abstract bool Validate(out string reason)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 102 |
+| `VariantCount` | `BrickCatalogWiring` | `const int VariantCount = 10` | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 14 |
 | `Visit` | `BrickCostVisitor` | `void Visit(BrickComponent c)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 344 |
 | `Visited` | `BrickCostVisitor` | `int Visited` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 342 |
 | `With` | `BrickPrefab` | `BrickPrefab With(BrickComponent c)` | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 168 |

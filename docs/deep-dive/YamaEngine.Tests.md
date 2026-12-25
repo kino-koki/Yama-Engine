@@ -7,27 +7,27 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 216 |
-| 类型声明 | 241 |
-| 公开/受保护成员 | 3239 |
-| 源码行数 | 60359 |
+| C# 文件 | 217 |
+| 类型声明 | 242 |
+| 公开/受保护成员 | 3255 |
+| 源码行数 | 60555 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 76 |
-| 平均成员/类型 | 13.44 |
+| 平均成员/类型 | 13.45 |
 
 ---
 
 ## 结构画像
 
-本组共 241 个类型声明，类型形态分布：`class` 238、`struct` 3。
-公开/受保护成员 3239 个，平均每个类型 13.44 个。
-命名空间分布：`YamaEngine.Tests` 241。
+本组共 242 个类型声明，类型形态分布：`class` 239、`struct` 3。
+公开/受保护成员 3255 个，平均每个类型 13.45 个。
+命名空间分布：`YamaEngine.Tests` 242。
 
 ## 文件清单（按行数降序）
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3266 | 1 | 89 |
+| `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3269 | 1 | 89 |
 | `YamaEngine.Tests/BrickKitTests.cs` | 1184 | 1 | 89 |
 | `YamaEngine.Tests/SceneObjectTests.cs` | 983 | 2 | 49 |
 | `YamaEngine.Tests/RepoContractTests.cs` | 840 | 1 | 37 |
@@ -158,6 +158,7 @@
 | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 198 | 1 | 10 |
 | `YamaEngine.Tests/CelRenderLayers2DDepthTests.cs` | 196 | 1 | 12 |
 | `YamaEngine.Tests/RaycastShapeTests.cs` | 196 | 1 | 6 |
+| `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 193 | 1 | 16 |
 | `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 192 | 1 | 7 |
 | `YamaEngine.Tests/GapAuditTests.cs` | 191 | 1 | 10 |
 | `YamaEngine.Tests/HostSessionTests.cs` | 191 | 1 | 8 |
@@ -246,7 +247,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine.Tests/ApiSurfaceContractTests.cs` — 3266 行
+- `YamaEngine.Tests/ApiSurfaceContractTests.cs` — 3269 行
 - `YamaEngine.Tests/BrickKitTests.cs` — 1184 行
 - `YamaEngine.Tests/SceneObjectTests.cs` — 983 行
 - `YamaEngine.Tests/RepoContractTests.cs` — 840 行
@@ -261,9 +262,9 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `YamaEngine.Tests.TestHelpers` | 197 |
+| `YamaEngine.Tests.TestHelpers` | 198 |
 | `System.Numerics` | 147 |
-| `System.Collections.Generic` | 108 |
+| `System.Collections.Generic` | 109 |
 | `System.Linq` | 68 |
 | `System.IO` | 62 |
 | `YamaEngine.UI` | 29 |
@@ -351,6 +352,7 @@
 | `BlendSpace3DTests` | `class` | 6 | `YamaEngine.Tests/BlendSpace3DTests.cs` | 19 |
 | `BlendTree2DModeTests` | `class` | 8 | `YamaEngine.Tests/BlendTree2DModeTests.cs` | 11 |
 | `BlueprintEditorIntegrationTests` | `class` | 6 | `YamaEngine.Tests/BlueprintEditorIntegrationTests.cs` | 21 |
+| `BrickCatalogWiringTests` | `class` | 16 | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 9 |
 | `BrickKitTests` | `class` | 89 | `YamaEngine.Tests/BrickKitTests.cs` | 13 |
 | `BroadphaseRealTests` | `class` | 5 | `YamaEngine.Tests/BroadphaseRealTests.cs` | 15 |
 | `BroadphaseTests` | `class` | 6 | `YamaEngine.Tests/BroadphaseTests.cs` | 14 |

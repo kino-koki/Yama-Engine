@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 257 |
-| 公开/受保护成员 | 3320 |
-| 涉及源文件 | 230 |
+| 类型声明 | 258 |
+| 公开/受保护成员 | 3336 |
+| 涉及源文件 | 231 |
 
 ---
 
@@ -46,6 +46,7 @@
 | `BlendSpace3DTests` | `class` | 6 | `YamaEngine.Tests/BlendSpace3DTests.cs` | 19 |
 | `BlendTree2DModeTests` | `class` | 8 | `YamaEngine.Tests/BlendTree2DModeTests.cs` | 11 |
 | `BlueprintEditorIntegrationTests` | `class` | 6 | `YamaEngine.Tests/BlueprintEditorIntegrationTests.cs` | 21 |
+| `BrickCatalogWiringTests` | `class` | 16 | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 9 |
 | `BrickKitTests` | `class` | 89 | `YamaEngine.Tests/BrickKitTests.cs` | 13 |
 | `BroadphaseRealTests` | `class` | 5 | `YamaEngine.Tests/BroadphaseRealTests.cs` | 15 |
 | `BroadphaseTests` | `class` | 6 | `YamaEngine.Tests/BroadphaseTests.cs` | 14 |

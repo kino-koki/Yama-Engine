@@ -31,7 +31,7 @@
 | `YamaEngine.Bricks.UI` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Vfx` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.World` | `YamaEngine.Bricks` | 200 |
-| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 197 |
+| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 198 |
 | `YamaEngine.Scripting` | `YamaEngine.ECS` | 188 |
 | `YamaEngine.Rendering` | `YamaEngine.ECS` | 156 |
 | `YamaEngine.AI` | `YamaEngine.ECS` | 153 |
@@ -308,6 +308,7 @@
 | `YamaEngine.NPC` | `YamaEngine.Rendering` | 2 |
 | `YamaEngine.Physics.Real` | `YamaEngine.Assets` | 2 |
 | `YamaEngine.Rendering` | `YamaEngine.VFX` | 2 |
+| `YamaEngine.Tests` | `YamaEngine.Bricks` | 2 |
 | `YamaEngine.Tests` | `YamaEngine.NPC.AiNpc` | 2 |
 | `YamaEngine.Tests` | `YamaEngine.Packages` | 2 |
 | `YamaEngine.Tests` | `YamaEngine.Particles` | 2 |
@@ -355,7 +356,6 @@
 | `YamaEngine.Tests` | `YamaEngine.Animation.RuntimeGraph` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.Assets.Importers` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.Audio.Middleware` | 1 |
-| `YamaEngine.Tests` | `YamaEngine.Bricks` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.DCC` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.Input.Enhanced` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.MicroCluster` | 1 |

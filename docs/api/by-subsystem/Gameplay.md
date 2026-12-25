@@ -1,17 +1,17 @@
 # API 参考 · Gameplay
 
-> 源码目录 `Gameplay` 下 81 个 C# 文件、2797 个类型声明、41437 个公开/受保护成员签名。
+> 源码目录 `Gameplay` 下 82 个 C# 文件、2798 个类型声明、41446 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 81 |
-| 类型声明 | 2797 |
-| 公开/受保护成员 | 41437 |
-| 带 XML/行注释的类型 | 2782 |
-| 源码行数（含注释与空行） | 254709 |
+| C# 文件 | 82 |
+| 类型声明 | 2798 |
+| 公开/受保护成员 | 41446 |
+| 带 XML/行注释的类型 | 2783 |
+| 源码行数（含注释与空行） | 259594 |
 | 涉及命名空间 | 16 |
 
 ---
@@ -33,7 +33,7 @@
 - `YamaEngine.Bricks.World` — 200 个类型
 - `YamaEngine.Gameplay.Full` — 30 个类型
 - `YamaEngine.Gameplay.Effects` — 18 个类型
-- `YamaEngine.Bricks` — 16 个类型
+- `YamaEngine.Bricks` — 17 个类型
 
 ## 类型与成员
 
@@ -17113,6 +17113,32 @@
 | `void ApplyStrategy()` | 3740 | summary>把 强校验 策略应用到字段：逐字段范围与一致性校验，用于编辑器与调试构建。</summary> |
 | `int ComputeChecksum()` | 3746 | summary>字段校验和：与目录的字段顺序一一对应，可用于回归对照。</summary> |
 | `int FieldCount` | 3760 | summary>登记预算字段数，供预算台账核对。</summary> |
+
+### 源文件 `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs`
+
+该文件 4885 行；下列 1 个类型声明。
+文件级 using（3）：`System`, `System.Collections.Generic`, `YamaEngine.Bricks`
+
+#### `YamaEngine.Bricks.BrickCatalogWiring`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs:10`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：9
+- 命名空间：`YamaEngine.Bricks`
+- 源码注释摘要：summary>组件目录装配器：按语义名创建并登记预算，供场景/编辑器侧显式调用。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `const int ComponentCount = 2400` | 12 |  |
+| `const int DomainCount = 12` | 13 |  |
+| `const int VariantCount = 10` | 14 |  |
+| `static BrickComponent? Create(string kind)` | 17 | summary>按目录语义名创建组件；未知名返回 null（不抛异常、不反射）。</summary> |
+| `static string[] AllKinds()` | 2427 | summary>目录全量语义名，顺序与 CATALOG.json 一致。</summary> |
+| `static Dictionary<string, int> DomainCounts()` | 4835 | summary>统计每个域的组件数，用于装配前的容量核对。</summary> |
+| `static int AttachTo(BrickEntity entity, params string[] kinds)` | 4854 | summary>把一批语义名装配到实体；返回成功挂载数，跳过未知名。</summary> |
+| `static BrickCost RegisteredBudget()` | 4868 | summary>目录登记预算合计（登记口径，非实测性能）。</summary> |
+| `static string Diagnostics()` | 4874 | summary>装配器可核对诊断：数量、域数、登记预算。</summary> |
 
 ### 源文件 `YamaEngine/Gameplay/Bricks/BrickKitCore.cs`
 

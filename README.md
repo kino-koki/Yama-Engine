@@ -103,6 +103,13 @@
 
 > 规模口径（2026-12-24，`git ls-files` 实测）：全仓 tracked **2103 文件、约 214.13 万行可计行文本**（其中 C# 1268 文件 / 997847 行、Markdown 529 文件 / 882666 行、JSON 29 文件 / 211110 行，含注释与空行）。增量来自三套可复现资产：`scripts/gen_api_reference.py` 生成的 API 参考、`scripts/gen_brick_kit.py` 生成的「搭积木」组件套件与开销治理文档、以及两者的回归测试；均从源码/目录同源生成，不是手写灌水，详见下文「API 参考与深度文档」与「Brick Kit」。下方 `YamaEngine/` 的 909 文件 / 59.3 万行为 2026-11 的引擎库快照，仅作目录结构参考，不作为当前规模基准。
 
+> **有效代码口径（2026-12-25 起作为主指标）**：`python3 scripts/effective_code_audit.py` 实测
+> **852,902 行有效代码**（= A 活跃实现 789,627 + T 门禁实际执行的测试码 63,275），
+> 占 csproj 编译集 901,252 行的 **94.64%**、占全仓可计行文本的 39.74%。
+> 判定已剔除注释、字符串字面量与逐字字符串内容：只有「编译集内被其他编译文件真实引用类型名」
+> 和「由 XunitAdapter 发现并在 dotnet test 中执行」的代码才算数；逐文件明细见 `docs/effective_code_ledger.csv`，
+> 口径与边界见 `docs/EFFECTIVE_CODE_AUDIT.md`。此前以「可计行文本行数」作为规模目标的做法到此为止。
+
 ```
 YamaEngine/              引擎核心库 (C# .NET 10, 2026-11 快照 909 文件 / ~59.3 万行；编译通过)
   ├── Rendering/           渲染管线 (126 文件)
@@ -163,6 +170,8 @@ dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
 | 性能优化 | 零分配池 `BrickPool`、`ref struct` 游标 `BrickCursor`、无反射 `BrickWriter`/`BrickReader`、接口访问者 `IBrickVisitor`、可复用缓冲区 `FillScratch`、批处理与分帧 `BrickBatchScheduler`/`TickBudgeted` |
 | 开销优化 | `BrickCost` 登记预算、`BrickBudgetLedger` 聚合与超额判定、`BrickChangeSet` 脏标记增量、`BrickHotPathCounter` 纯字段计数、`BrickDiagnostics` 可解析报告 |
 | 10 个变体 | Compact / Fast / Pooled / Batched / Cached / Streamed / Shared / Deterministic / Incremental / Verified，每个都有真实策略行为而非空壳 |
+
+`BrickCatalogWiring.cs` 是目录的**真实装配入口**：2400 个语义名各有一条显式 `new` 分支，可 `Create` / `AttachTo` / `DomainCounts` / `RegisteredBudget` / `Diagnostics`；`BrickCatalogWiringTests.cs` 把全目录逐个实例化、校验、序列化往返并核算预算，使这套组件从「生成但零引用」变为「编译集内可调用且被门禁执行」。
 
 同源文档在 `docs/brick-kit/`：`CATALOG.json`（机器可读目录，含默认值/范围/预算/Hash）、`catalog/` 逐组件规格、
 `recipes/` 搭积木食谱、`budget/` 字段级开销账与操作预算矩阵、`regression/` 断言映射清单、

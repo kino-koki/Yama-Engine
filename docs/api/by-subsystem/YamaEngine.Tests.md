@@ -1,24 +1,24 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 216 个 C# 文件、241 个类型声明、3239 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 217 个 C# 文件、242 个类型声明、3255 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 216 |
-| 类型声明 | 241 |
-| 公开/受保护成员 | 3239 |
+| C# 文件 | 217 |
+| 类型声明 | 242 |
+| 公开/受保护成员 | 3255 |
 | 带 XML/行注释的类型 | 85 |
-| 源码行数（含注释与空行） | 60359 |
+| 源码行数（含注释与空行） | 60555 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Tests` — 241 个类型
+- `YamaEngine.Tests` — 242 个类型
 
 ## 类型与成员
 
@@ -388,7 +388,7 @@
 
 ### 源文件 `YamaEngine.Tests/ApiSurfaceContractTests.cs`
 
-该文件 3266 行；下列 1 个类型声明。
+该文件 3269 行；下列 1 个类型声明。
 文件级 using（2）：`System.Reflection`, `static YamaEngine.Tests.TestHelpers`
 
 #### `YamaEngine.Tests.ApiSurfaceContractTests`
@@ -487,9 +487,9 @@
 | `static void TestApiSurface_Rendering_0()` | 3126 |  |
 | `static void TestApiSurface_Rendering_1()` | 3166 |  |
 | `static void TestApiSurface_Rendering_2()` | 3206 |  |
-| `static void TestApiSurface_UI_0()` | 3232 |  |
-| `static void TestApiSurface_VisualScript_0()` | 3245 |  |
-| `static void TestApiSurface_World_0()` | 3254 |  |
+| `static void TestApiSurface_UI_0()` | 3235 |  |
+| `static void TestApiSurface_VisualScript_0()` | 3248 |  |
+| `static void TestApiSurface_World_0()` | 3257 |  |
 
 ### 源文件 `YamaEngine.Tests/Area2DTests.cs`
 
@@ -886,6 +886,38 @@
 | `static void TestBlueprintEditorPanelAddNode()` | 110 | summary>BlueprintEditorPanel：NewBlueprint + AddNode 添加节点到画布。</summary> |
 | `static void TestBlueprintEditorPanelUndoRedo()` | 123 | summary>BlueprintEditorPanel：AddNode → Undo → Redo（撤销/重做）。</summary> |
 | `static void TestBlueprintEditorPanelRegistered()` | 139 | summary>BlueprintEditorPanel：注册为 EditorPanel 子类且标题正确。</summary> |
+
+### 源文件 `YamaEngine.Tests/BrickCatalogWiringTests.cs`
+
+该文件 193 行；下列 1 个类型声明。
+文件级 using（4）：`System`, `System.Collections.Generic`, `YamaEngine.Bricks`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.BrickCatalogWiringTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/BrickCatalogWiringTests.cs:9`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：16
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestWiringCatalogShape()` | 12 |  |
+| `static void TestWiringEveryComponentExecutable()` | 25 |  |
+| `static void TestWiringRegisteredBudgetAndDiagnostics()` | 51 |  |
+| `static void TestWiringAttach_Transform()` | 63 |  |
+| `static void TestWiringAttach_Rendering()` | 73 |  |
+| `static void TestWiringAttach_Physics()` | 83 |  |
+| `static void TestWiringAttach_Audio()` | 93 |  |
+| `static void TestWiringAttach_AI()` | 103 |  |
+| `static void TestWiringAttach_UI()` | 113 |  |
+| `static void TestWiringAttach_Gameplay()` | 123 |  |
+| `static void TestWiringAttach_Network()` | 133 |  |
+| `static void TestWiringAttach_Animation()` | 143 |  |
+| `static void TestWiringAttach_Vfx()` | 153 |  |
+| `static void TestWiringAttach_World()` | 163 |  |
+| `static void TestWiringAttach_Diagnostics()` | 173 |  |
+| `static void TestWiringAttachBatchAndUnknown()` | 183 |  |
 
 ### 源文件 `YamaEngine.Tests/BrickKitTests.cs`
 

@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Tests`
 
-> 3320 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 3336 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 3320 |
-| 不同成员名 | 3163 |
-| 涉及类型 | 237 |
+| 签名条数 | 3336 |
+| 不同成员名 | 3179 |
+| 涉及类型 | 238 |
 
 ---
 
@@ -550,9 +550,9 @@
 | `TestApiSurface_Rendering_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3126 |
 | `TestApiSurface_Rendering_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3166 |
 | `TestApiSurface_Rendering_2` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_2()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3206 |
-| `TestApiSurface_UI_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_UI_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3232 |
-| `TestApiSurface_VisualScript_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_VisualScript_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3245 |
-| `TestApiSurface_World_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_World_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3254 |
+| `TestApiSurface_UI_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_UI_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3235 |
+| `TestApiSurface_VisualScript_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_VisualScript_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3248 |
+| `TestApiSurface_World_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_World_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3257 |
 | `TestApplyAngularImpulse` | `RigidBody2DRotationTests` | `static void TestApplyAngularImpulse()` | `YamaEngine.Tests/RigidBody2DRotationTests.cs` | 82 |
 | `TestApplyAngularImpulseThenStep` | `RigidBody2DRotationTests` | `static void TestApplyAngularImpulseThenStep()` | `YamaEngine.Tests/RigidBody2DRotationTests.cs` | 198 |
 | `TestApplyForce` | `RigidBody2DTests` | `static void TestApplyForce()` | `YamaEngine.Tests/RigidBody2DTests.cs` | 63 |
@@ -3237,6 +3237,22 @@
 | `TestWeightsSumToOneAndNonNegative` | `BlendSpace3DTests` | `static void TestWeightsSumToOneAndNonNegative()` | `YamaEngine.Tests/BlendSpace3DTests.cs` | 64 |
 | `TestWhiteBalanceModeValues` | `UnityColorGradingDepthTests` | `static void TestWhiteBalanceModeValues()` | `YamaEngine.Tests/UnityColorGradingDepthTests.cs` | 54 |
 | `TestWhiteBalanceWarm` | `UnityColorGradingDepthTests` | `static void TestWhiteBalanceWarm()` | `YamaEngine.Tests/UnityColorGradingDepthTests.cs` | 123 |
+| `TestWiringAttachBatchAndUnknown` | `BrickCatalogWiringTests` | `static void TestWiringAttachBatchAndUnknown()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 183 |
+| `TestWiringAttach_AI` | `BrickCatalogWiringTests` | `static void TestWiringAttach_AI()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 103 |
+| `TestWiringAttach_Animation` | `BrickCatalogWiringTests` | `static void TestWiringAttach_Animation()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 143 |
+| `TestWiringAttach_Audio` | `BrickCatalogWiringTests` | `static void TestWiringAttach_Audio()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 93 |
+| `TestWiringAttach_Diagnostics` | `BrickCatalogWiringTests` | `static void TestWiringAttach_Diagnostics()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 173 |
+| `TestWiringAttach_Gameplay` | `BrickCatalogWiringTests` | `static void TestWiringAttach_Gameplay()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 123 |
+| `TestWiringAttach_Network` | `BrickCatalogWiringTests` | `static void TestWiringAttach_Network()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 133 |
+| `TestWiringAttach_Physics` | `BrickCatalogWiringTests` | `static void TestWiringAttach_Physics()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 83 |
+| `TestWiringAttach_Rendering` | `BrickCatalogWiringTests` | `static void TestWiringAttach_Rendering()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 73 |
+| `TestWiringAttach_Transform` | `BrickCatalogWiringTests` | `static void TestWiringAttach_Transform()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 63 |
+| `TestWiringAttach_UI` | `BrickCatalogWiringTests` | `static void TestWiringAttach_UI()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 113 |
+| `TestWiringAttach_Vfx` | `BrickCatalogWiringTests` | `static void TestWiringAttach_Vfx()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 153 |
+| `TestWiringAttach_World` | `BrickCatalogWiringTests` | `static void TestWiringAttach_World()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 163 |
+| `TestWiringCatalogShape` | `BrickCatalogWiringTests` | `static void TestWiringCatalogShape()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 12 |
+| `TestWiringEveryComponentExecutable` | `BrickCatalogWiringTests` | `static void TestWiringEveryComponentExecutable()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 25 |
+| `TestWiringRegisteredBudgetAndDiagnostics` | `BrickCatalogWiringTests` | `static void TestWiringRegisteredBudgetAndDiagnostics()` | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 51 |
 | `TestWorldBounce` | `RigidBody2DTests` | `static void TestWorldBounce()` | `YamaEngine.Tests/RigidBody2DTests.cs` | 151 |
 | `TestWorldCompositionGetLevelsNearSorted` | `StreamingTests` | `static void TestWorldCompositionGetLevelsNearSorted()` | `YamaEngine.Tests/StreamingTests.cs` | 163 |
 | `TestWorldCompositionUpdatePriorities` | `StreamingTests` | `static void TestWorldCompositionUpdatePriorities()` | `YamaEngine.Tests/StreamingTests.cs` | 184 |

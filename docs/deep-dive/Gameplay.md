@@ -7,10 +7,10 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 81 |
-| 类型声明 | 2797 |
-| 公开/受保护成员 | 41437 |
-| 源码行数 | 254709 |
+| C# 文件 | 82 |
+| 类型声明 | 2798 |
+| 公开/受保护成员 | 41446 |
+| 源码行数 | 259594 |
 | 命名空间 | 16 |
 | 外部 using 命名空间 | 23 |
 | 平均成员/类型 | 14.81 |
@@ -19,14 +19,15 @@
 
 ## 结构画像
 
-本组共 2797 个类型声明，类型形态分布：`class` 2685、`enum` 76、`struct` 23、`interface` 13。
-公开/受保护成员 41437 个，平均每个类型 14.81 个。
-命名空间分布：`YamaEngine.Gameplay` 333、`YamaEngine.Bricks.AI` 200、`YamaEngine.Bricks.Animation` 200、`YamaEngine.Bricks.Audio` 200、`YamaEngine.Bricks.Diagnostics` 200、`YamaEngine.Bricks.Gameplay` 200、`YamaEngine.Bricks.Network` 200、`YamaEngine.Bricks.Physics` 200、`YamaEngine.Bricks.Rendering` 200、`YamaEngine.Bricks.Transform` 200、`YamaEngine.Bricks.UI` 200、`YamaEngine.Bricks.Vfx` 200、`YamaEngine.Bricks.World` 200、`YamaEngine.Gameplay.Full` 30、`YamaEngine.Gameplay.Effects` 18、`YamaEngine.Bricks` 16。
+本组共 2798 个类型声明，类型形态分布：`class` 2686、`enum` 76、`struct` 23、`interface` 13。
+公开/受保护成员 41446 个，平均每个类型 14.81 个。
+命名空间分布：`YamaEngine.Gameplay` 333、`YamaEngine.Bricks.AI` 200、`YamaEngine.Bricks.Animation` 200、`YamaEngine.Bricks.Audio` 200、`YamaEngine.Bricks.Diagnostics` 200、`YamaEngine.Bricks.Gameplay` 200、`YamaEngine.Bricks.Network` 200、`YamaEngine.Bricks.Physics` 200、`YamaEngine.Bricks.Rendering` 200、`YamaEngine.Bricks.Transform` 200、`YamaEngine.Bricks.UI` 200、`YamaEngine.Bricks.Vfx` 200、`YamaEngine.Bricks.World` 200、`YamaEngine.Gameplay.Full` 30、`YamaEngine.Gameplay.Effects` 18、`YamaEngine.Bricks` 17。
 
 ## 文件清单（按行数降序）
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
+| `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 4885 | 1 | 9 |
 | `YamaEngine/Gameplay/Bricks/TransformBricks1.cs` | 3784 | 40 | 644 |
 | `YamaEngine/Gameplay/Bricks/TransformBricks2.cs` | 3784 | 40 | 644 |
 | `YamaEngine/Gameplay/Bricks/TransformBricks3.cs` | 3784 | 40 | 644 |
@@ -111,6 +112,7 @@
 
 ## 行数最高的十个文件
 
+- `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` — 4885 行
 - `YamaEngine/Gameplay/Bricks/TransformBricks1.cs` — 3784 行
 - `YamaEngine/Gameplay/Bricks/TransformBricks2.cs` — 3784 行
 - `YamaEngine/Gameplay/Bricks/TransformBricks3.cs` — 3784 行
@@ -120,13 +122,12 @@
 - `YamaEngine/Gameplay/Bricks/GameplayBricks3.cs` — 3772 行
 - `YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs` — 3769 行
 - `YamaEngine/Gameplay/Bricks/AIBricks4.cs` — 3768 行
-- `YamaEngine/Gameplay/Bricks/AudioBricks3.cs` — 3768 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Collections.Generic` | 384 |
+| `System.Collections.Generic` | 385 |
 | `System.Linq` | 270 |
 | `System.Text` | 203 |
 | `System.Numerics` | 193 |
@@ -773,6 +774,7 @@
 | `BkAudGainDeterministic` | `class` | 16 | `YamaEngine/Gameplay/Bricks/AudioBricks5.cs` | 3473 |
 | `BkAudGainIncremental` | `class` | 16 | `YamaEngine/Gameplay/Bricks/AudioBricks5.cs` | 3566 |
 | `BkAudGainVerified` | `class` | 17 | `YamaEngine/Gameplay/Bricks/AudioBricks5.cs` | 3658 |
+| `BrickCatalogWiring` | `class` | 9 | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 10 |
 | `BrickCost` | `struct` | 7 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 19 |
 | `BrickWriter` | `class` | 6 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 37 |
 | `BrickReader` | `class` | 6 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 53 |

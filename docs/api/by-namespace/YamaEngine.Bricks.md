@@ -7,14 +7,15 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 16 |
-| 公开/受保护成员 | 99 |
-| 涉及源文件 | 1 |
+| 类型声明 | 17 |
+| 公开/受保护成员 | 108 |
+| 涉及源文件 | 2 |
 
 ---
 
 | 类型 | 类别 | 成员数 | 源文件 | 行 |
 | --- | --- | ---: | --- | ---: |
+| `BrickCatalogWiring` | `class` | 9 | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 10 |
 | `BrickCost` | `struct` | 7 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 19 |
 | `BrickWriter` | `class` | 6 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 37 |
 | `BrickReader` | `class` | 6 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 53 |

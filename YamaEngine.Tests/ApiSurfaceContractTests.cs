@@ -837,6 +837,7 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Audio.BkAudGainDeterministic"), "类型应存在: YamaEngine.Bricks.Audio.BkAudGainDeterministic (YamaEngine/Gameplay/Bricks/AudioBricks5.cs:3473)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Audio.BkAudGainIncremental"), "类型应存在: YamaEngine.Bricks.Audio.BkAudGainIncremental (YamaEngine/Gameplay/Bricks/AudioBricks5.cs:3566)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Audio.BkAudGainVerified"), "类型应存在: YamaEngine.Bricks.Audio.BkAudGainVerified (YamaEngine/Gameplay/Bricks/AudioBricks5.cs:3658)");
+        AssertTrue(TypeExists("YamaEngine.Bricks.BrickCatalogWiring"), "类型应存在: YamaEngine.Bricks.BrickCatalogWiring (YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs:10)");
         AssertTrue(TypeExists("YamaEngine.Bricks.BrickCost"), "类型应存在: YamaEngine.Bricks.BrickCost (YamaEngine/Gameplay/Bricks/BrickKitCore.cs:19)");
         AssertTrue(TypeExists("YamaEngine.Bricks.BrickWriter"), "类型应存在: YamaEngine.Bricks.BrickWriter (YamaEngine/Gameplay/Bricks/BrickKitCore.cs:37)");
         AssertTrue(TypeExists("YamaEngine.Bricks.BrickReader"), "类型应存在: YamaEngine.Bricks.BrickReader (YamaEngine/Gameplay/Bricks/BrickKitCore.cs:53)");
@@ -859,12 +860,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaCounterBatched"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaCounterBatched (YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs:285)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaCounterCached"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaCounterCached (YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs:377)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaCounterStreamed"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaCounterStreamed (YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs:469)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaCounterShared"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaCounterShared (YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs:561)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_18()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaCounterShared"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaCounterShared (YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs:561)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaCounterDeterministic"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaCounterDeterministic (YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs:653)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaCounterIncremental"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaCounterIncremental (YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs:745)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaCounterVerified"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaCounterVerified (YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs:837)");
@@ -899,12 +900,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaBudgetIncremental"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaBudgetIncremental (YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs:3544)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaBudgetVerified"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaBudgetVerified (YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs:3636)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaTraceCompact"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaTraceCompact (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:9)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaTraceFast"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaTraceFast (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:101)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_19()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaTraceFast"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaTraceFast (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:101)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaTracePooled"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaTracePooled (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:193)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaTraceBatched"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaTraceBatched (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:285)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaTraceCached"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaTraceCached (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:377)");
@@ -939,12 +940,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaLogBatched"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaLogBatched (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:3085)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaLogCached"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaLogCached (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:3177)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaLogStreamed"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaLogStreamed (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:3269)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaLogShared"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaLogShared (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:3361)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_20()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaLogShared"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaLogShared (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:3361)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaLogDeterministic"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaLogDeterministic (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:3453)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaLogIncremental"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaLogIncremental (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:3545)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaLogVerified"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaLogVerified (YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs:3637)");
@@ -979,12 +980,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaHistogramIncremental"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaHistogramIncremental (YamaEngine/Gameplay/Bricks/DiagnosticsBricks3.cs:2616)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaHistogramVerified"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaHistogramVerified (YamaEngine/Gameplay/Bricks/DiagnosticsBricks3.cs:2708)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaSnapshotCompact"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaSnapshotCompact (YamaEngine/Gameplay/Bricks/DiagnosticsBricks3.cs:2814)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaSnapshotFast"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaSnapshotFast (YamaEngine/Gameplay/Bricks/DiagnosticsBricks3.cs:2906)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_21()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaSnapshotFast"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaSnapshotFast (YamaEngine/Gameplay/Bricks/DiagnosticsBricks3.cs:2906)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaSnapshotPooled"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaSnapshotPooled (YamaEngine/Gameplay/Bricks/DiagnosticsBricks3.cs:2999)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaSnapshotBatched"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaSnapshotBatched (YamaEngine/Gameplay/Bricks/DiagnosticsBricks3.cs:3091)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaSnapshotCached"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaSnapshotCached (YamaEngine/Gameplay/Bricks/DiagnosticsBricks3.cs:3183)");
@@ -1019,12 +1020,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaAllocationBatched"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaAllocationBatched (YamaEngine/Gameplay/Bricks/DiagnosticsBricks4.cs:2153)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaAllocationCached"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaAllocationCached (YamaEngine/Gameplay/Bricks/DiagnosticsBricks4.cs:2244)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaAllocationStreamed"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaAllocationStreamed (YamaEngine/Gameplay/Bricks/DiagnosticsBricks4.cs:2336)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaAllocationShared"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaAllocationShared (YamaEngine/Gameplay/Bricks/DiagnosticsBricks4.cs:2427)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_22()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaAllocationShared"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaAllocationShared (YamaEngine/Gameplay/Bricks/DiagnosticsBricks4.cs:2427)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaAllocationDeterministic"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaAllocationDeterministic (YamaEngine/Gameplay/Bricks/DiagnosticsBricks4.cs:2519)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaAllocationIncremental"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaAllocationIncremental (YamaEngine/Gameplay/Bricks/DiagnosticsBricks4.cs:2611)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaAllocationVerified"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaAllocationVerified (YamaEngine/Gameplay/Bricks/DiagnosticsBricks4.cs:2704)");
@@ -1059,12 +1060,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaSampleIncremental"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaSampleIncremental (YamaEngine/Gameplay/Bricks/DiagnosticsBricks5.cs:1682)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaSampleVerified"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaSampleVerified (YamaEngine/Gameplay/Bricks/DiagnosticsBricks5.cs:1774)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaReportCompact"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaReportCompact (YamaEngine/Gameplay/Bricks/DiagnosticsBricks5.cs:1879)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaReportFast"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaReportFast (YamaEngine/Gameplay/Bricks/DiagnosticsBricks5.cs:1971)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_23()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaReportFast"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaReportFast (YamaEngine/Gameplay/Bricks/DiagnosticsBricks5.cs:1971)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaReportPooled"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaReportPooled (YamaEngine/Gameplay/Bricks/DiagnosticsBricks5.cs:2063)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaReportBatched"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaReportBatched (YamaEngine/Gameplay/Bricks/DiagnosticsBricks5.cs:2155)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Diagnostics.BkDiaReportCached"), "类型应存在: YamaEngine.Bricks.Diagnostics.BkDiaReportCached (YamaEngine/Gameplay/Bricks/DiagnosticsBricks5.cs:2247)");
@@ -1099,12 +1100,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamStaminaBatched"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamStaminaBatched (YamaEngine/Gameplay/Bricks/GameplayBricks1.cs:1226)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamStaminaCached"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamStaminaCached (YamaEngine/Gameplay/Bricks/GameplayBricks1.cs:1318)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamStaminaStreamed"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamStaminaStreamed (YamaEngine/Gameplay/Bricks/GameplayBricks1.cs:1410)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamStaminaShared"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamStaminaShared (YamaEngine/Gameplay/Bricks/GameplayBricks1.cs:1502)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_24()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamStaminaShared"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamStaminaShared (YamaEngine/Gameplay/Bricks/GameplayBricks1.cs:1502)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamStaminaDeterministic"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamStaminaDeterministic (YamaEngine/Gameplay/Bricks/GameplayBricks1.cs:1595)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamStaminaIncremental"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamStaminaIncremental (YamaEngine/Gameplay/Bricks/GameplayBricks1.cs:1687)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamStaminaVerified"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamStaminaVerified (YamaEngine/Gameplay/Bricks/GameplayBricks1.cs:1780)");
@@ -1139,12 +1140,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamScoreIncremental"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamScoreIncremental (YamaEngine/Gameplay/Bricks/GameplayBricks2.cs:750)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamScoreVerified"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamScoreVerified (YamaEngine/Gameplay/Bricks/GameplayBricks2.cs:843)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamSpawnCompact"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamSpawnCompact (YamaEngine/Gameplay/Bricks/GameplayBricks2.cs:949)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamSpawnFast"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamSpawnFast (YamaEngine/Gameplay/Bricks/GameplayBricks2.cs:1042)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_25()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamSpawnFast"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamSpawnFast (YamaEngine/Gameplay/Bricks/GameplayBricks2.cs:1042)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamSpawnPooled"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamSpawnPooled (YamaEngine/Gameplay/Bricks/GameplayBricks2.cs:1134)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamSpawnBatched"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamSpawnBatched (YamaEngine/Gameplay/Bricks/GameplayBricks2.cs:1227)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamSpawnCached"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamSpawnCached (YamaEngine/Gameplay/Bricks/GameplayBricks2.cs:1319)");
@@ -1179,12 +1180,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamTriggerBatched"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamTriggerBatched (YamaEngine/Gameplay/Bricks/GameplayBricks3.cs:285)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamTriggerCached"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamTriggerCached (YamaEngine/Gameplay/Bricks/GameplayBricks3.cs:378)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamTriggerStreamed"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamTriggerStreamed (YamaEngine/Gameplay/Bricks/GameplayBricks3.cs:471)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamTriggerShared"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamTriggerShared (YamaEngine/Gameplay/Bricks/GameplayBricks3.cs:564)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_26()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamTriggerShared"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamTriggerShared (YamaEngine/Gameplay/Bricks/GameplayBricks3.cs:564)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamTriggerDeterministic"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamTriggerDeterministic (YamaEngine/Gameplay/Bricks/GameplayBricks3.cs:656)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamTriggerIncremental"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamTriggerIncremental (YamaEngine/Gameplay/Bricks/GameplayBricks3.cs:748)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamTriggerVerified"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamTriggerVerified (YamaEngine/Gameplay/Bricks/GameplayBricks3.cs:840)");
@@ -1219,12 +1220,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamAbilityIncremental"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamAbilityIncremental (YamaEngine/Gameplay/Bricks/GameplayBricks3.cs:3573)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamAbilityVerified"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamAbilityVerified (YamaEngine/Gameplay/Bricks/GameplayBricks3.cs:3666)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamCooldownCompact"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamCooldownCompact (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:9)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamCooldownFast"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamCooldownFast (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:102)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_27()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamCooldownFast"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamCooldownFast (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:102)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamCooldownPooled"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamCooldownPooled (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:195)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamCooldownBatched"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamCooldownBatched (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:288)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamCooldownCached"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamCooldownCached (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:380)");
@@ -1259,12 +1260,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamDialogueBatched"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamDialogueBatched (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:3106)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamDialogueCached"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamDialogueCached (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:3198)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamDialogueStreamed"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamDialogueStreamed (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:3291)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamDialogueShared"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamDialogueShared (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:3384)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_28()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamDialogueShared"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamDialogueShared (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:3384)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamDialogueDeterministic"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamDialogueDeterministic (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:3476)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamDialogueIncremental"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamDialogueIncremental (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:3569)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamDialogueVerified"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamDialogueVerified (YamaEngine/Gameplay/Bricks/GameplayBricks4.cs:3661)");
@@ -1299,12 +1300,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamStateIncremental"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamStateIncremental (YamaEngine/Gameplay/Bricks/GameplayBricks5.cs:2625)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamStateVerified"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamStateVerified (YamaEngine/Gameplay/Bricks/GameplayBricks5.cs:2717)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamEventCompact"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamEventCompact (YamaEngine/Gameplay/Bricks/GameplayBricks5.cs:2824)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamEventFast"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamEventFast (YamaEngine/Gameplay/Bricks/GameplayBricks5.cs:2916)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_29()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamEventFast"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamEventFast (YamaEngine/Gameplay/Bricks/GameplayBricks5.cs:2916)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamEventPooled"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamEventPooled (YamaEngine/Gameplay/Bricks/GameplayBricks5.cs:3008)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamEventBatched"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamEventBatched (YamaEngine/Gameplay/Bricks/GameplayBricks5.cs:3101)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Gameplay.BkGamEventCached"), "类型应存在: YamaEngine.Bricks.Gameplay.BkGamEventCached (YamaEngine/Gameplay/Bricks/GameplayBricks5.cs:3193)");
@@ -1339,12 +1340,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLagCompBatched"), "类型应存在: YamaEngine.Bricks.Network.BkNetLagCompBatched (YamaEngine/Gameplay/Bricks/NetworkBricks1.cs:2162)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLagCompCached"), "类型应存在: YamaEngine.Bricks.Network.BkNetLagCompCached (YamaEngine/Gameplay/Bricks/NetworkBricks1.cs:2254)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLagCompStreamed"), "类型应存在: YamaEngine.Bricks.Network.BkNetLagCompStreamed (YamaEngine/Gameplay/Bricks/NetworkBricks1.cs:2347)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLagCompShared"), "类型应存在: YamaEngine.Bricks.Network.BkNetLagCompShared (YamaEngine/Gameplay/Bricks/NetworkBricks1.cs:2440)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_30()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLagCompShared"), "类型应存在: YamaEngine.Bricks.Network.BkNetLagCompShared (YamaEngine/Gameplay/Bricks/NetworkBricks1.cs:2440)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLagCompDeterministic"), "类型应存在: YamaEngine.Bricks.Network.BkNetLagCompDeterministic (YamaEngine/Gameplay/Bricks/NetworkBricks1.cs:2532)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLagCompIncremental"), "类型应存在: YamaEngine.Bricks.Network.BkNetLagCompIncremental (YamaEngine/Gameplay/Bricks/NetworkBricks1.cs:2625)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLagCompVerified"), "类型应存在: YamaEngine.Bricks.Network.BkNetLagCompVerified (YamaEngine/Gameplay/Bricks/NetworkBricks1.cs:2717)");
@@ -1379,12 +1380,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetAuthorityIncremental"), "类型应存在: YamaEngine.Bricks.Network.BkNetAuthorityIncremental (YamaEngine/Gameplay/Bricks/NetworkBricks2.cs:1689)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetAuthorityVerified"), "类型应存在: YamaEngine.Bricks.Network.BkNetAuthorityVerified (YamaEngine/Gameplay/Bricks/NetworkBricks2.cs:1782)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSessionCompact"), "类型应存在: YamaEngine.Bricks.Network.BkNetSessionCompact (YamaEngine/Gameplay/Bricks/NetworkBricks2.cs:1889)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSessionFast"), "类型应存在: YamaEngine.Bricks.Network.BkNetSessionFast (YamaEngine/Gameplay/Bricks/NetworkBricks2.cs:1981)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_31()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSessionFast"), "类型应存在: YamaEngine.Bricks.Network.BkNetSessionFast (YamaEngine/Gameplay/Bricks/NetworkBricks2.cs:1981)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSessionPooled"), "类型应存在: YamaEngine.Bricks.Network.BkNetSessionPooled (YamaEngine/Gameplay/Bricks/NetworkBricks2.cs:2074)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSessionBatched"), "类型应存在: YamaEngine.Bricks.Network.BkNetSessionBatched (YamaEngine/Gameplay/Bricks/NetworkBricks2.cs:2166)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSessionCached"), "类型应存在: YamaEngine.Bricks.Network.BkNetSessionCached (YamaEngine/Gameplay/Bricks/NetworkBricks2.cs:2259)");
@@ -1419,12 +1420,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLatencyBatched"), "类型应存在: YamaEngine.Bricks.Network.BkNetLatencyBatched (YamaEngine/Gameplay/Bricks/NetworkBricks3.cs:1227)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLatencyCached"), "类型应存在: YamaEngine.Bricks.Network.BkNetLatencyCached (YamaEngine/Gameplay/Bricks/NetworkBricks3.cs:1320)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLatencyStreamed"), "类型应存在: YamaEngine.Bricks.Network.BkNetLatencyStreamed (YamaEngine/Gameplay/Bricks/NetworkBricks3.cs:1413)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLatencyShared"), "类型应存在: YamaEngine.Bricks.Network.BkNetLatencyShared (YamaEngine/Gameplay/Bricks/NetworkBricks3.cs:1506)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_32()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLatencyShared"), "类型应存在: YamaEngine.Bricks.Network.BkNetLatencyShared (YamaEngine/Gameplay/Bricks/NetworkBricks3.cs:1506)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLatencyDeterministic"), "类型应存在: YamaEngine.Bricks.Network.BkNetLatencyDeterministic (YamaEngine/Gameplay/Bricks/NetworkBricks3.cs:1598)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLatencyIncremental"), "类型应存在: YamaEngine.Bricks.Network.BkNetLatencyIncremental (YamaEngine/Gameplay/Bricks/NetworkBricks3.cs:1691)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetLatencyVerified"), "类型应存在: YamaEngine.Bricks.Network.BkNetLatencyVerified (YamaEngine/Gameplay/Bricks/NetworkBricks3.cs:1783)");
@@ -1459,12 +1460,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetHeartbeatIncremental"), "类型应存在: YamaEngine.Bricks.Network.BkNetHeartbeatIncremental (YamaEngine/Gameplay/Bricks/NetworkBricks4.cs:750)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetHeartbeatVerified"), "类型应存在: YamaEngine.Bricks.Network.BkNetHeartbeatVerified (YamaEngine/Gameplay/Bricks/NetworkBricks4.cs:842)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetHandshakeCompact"), "类型应存在: YamaEngine.Bricks.Network.BkNetHandshakeCompact (YamaEngine/Gameplay/Bricks/NetworkBricks4.cs:948)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetHandshakeFast"), "类型应存在: YamaEngine.Bricks.Network.BkNetHandshakeFast (YamaEngine/Gameplay/Bricks/NetworkBricks4.cs:1041)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_33()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetHandshakeFast"), "类型应存在: YamaEngine.Bricks.Network.BkNetHandshakeFast (YamaEngine/Gameplay/Bricks/NetworkBricks4.cs:1041)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetHandshakePooled"), "类型应存在: YamaEngine.Bricks.Network.BkNetHandshakePooled (YamaEngine/Gameplay/Bricks/NetworkBricks4.cs:1134)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetHandshakeBatched"), "类型应存在: YamaEngine.Bricks.Network.BkNetHandshakeBatched (YamaEngine/Gameplay/Bricks/NetworkBricks4.cs:1226)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetHandshakeCached"), "类型应存在: YamaEngine.Bricks.Network.BkNetHandshakeCached (YamaEngine/Gameplay/Bricks/NetworkBricks4.cs:1319)");
@@ -1499,12 +1500,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSerializerBatched"), "类型应存在: YamaEngine.Bricks.Network.BkNetSerializerBatched (YamaEngine/Gameplay/Bricks/NetworkBricks5.cs:287)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSerializerCached"), "类型应存在: YamaEngine.Bricks.Network.BkNetSerializerCached (YamaEngine/Gameplay/Bricks/NetworkBricks5.cs:380)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSerializerStreamed"), "类型应存在: YamaEngine.Bricks.Network.BkNetSerializerStreamed (YamaEngine/Gameplay/Bricks/NetworkBricks5.cs:472)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSerializerShared"), "类型应存在: YamaEngine.Bricks.Network.BkNetSerializerShared (YamaEngine/Gameplay/Bricks/NetworkBricks5.cs:564)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_34()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSerializerShared"), "类型应存在: YamaEngine.Bricks.Network.BkNetSerializerShared (YamaEngine/Gameplay/Bricks/NetworkBricks5.cs:564)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSerializerDeterministic"), "类型应存在: YamaEngine.Bricks.Network.BkNetSerializerDeterministic (YamaEngine/Gameplay/Bricks/NetworkBricks5.cs:656)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSerializerIncremental"), "类型应存在: YamaEngine.Bricks.Network.BkNetSerializerIncremental (YamaEngine/Gameplay/Bricks/NetworkBricks5.cs:748)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetSerializerVerified"), "类型应存在: YamaEngine.Bricks.Network.BkNetSerializerVerified (YamaEngine/Gameplay/Bricks/NetworkBricks5.cs:840)");
@@ -1539,12 +1540,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetClockIncremental"), "类型应存在: YamaEngine.Bricks.Network.BkNetClockIncremental (YamaEngine/Gameplay/Bricks/NetworkBricks5.cs:3568)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Network.BkNetClockVerified"), "类型应存在: YamaEngine.Bricks.Network.BkNetClockVerified (YamaEngine/Gameplay/Bricks/NetworkBricks5.cs:3660)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyRigidBodyCompact"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyRigidBodyCompact (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:9)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyRigidBodyFast"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyRigidBodyFast (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:102)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_35()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyRigidBodyFast"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyRigidBodyFast (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:102)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyRigidBodyPooled"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyRigidBodyPooled (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:195)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyRigidBodyBatched"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyRigidBodyBatched (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:287)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyRigidBodyCached"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyRigidBodyCached (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:380)");
@@ -1579,12 +1580,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySpringBatched"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySpringBatched (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:3107)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySpringCached"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySpringCached (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:3200)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySpringStreamed"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySpringStreamed (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:3292)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySpringShared"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySpringShared (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:3385)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_36()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySpringShared"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySpringShared (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:3385)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySpringDeterministic"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySpringDeterministic (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:3477)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySpringIncremental"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySpringIncremental (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:3570)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySpringVerified"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySpringVerified (YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs:3663)");
@@ -1619,12 +1620,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyRestitutionIncremental"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyRestitutionIncremental (YamaEngine/Gameplay/Bricks/PhysicsBricks2.cs:2630)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyRestitutionVerified"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyRestitutionVerified (YamaEngine/Gameplay/Bricks/PhysicsBricks2.cs:2723)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyMassCompact"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyMassCompact (YamaEngine/Gameplay/Bricks/PhysicsBricks2.cs:2829)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyMassFast"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyMassFast (YamaEngine/Gameplay/Bricks/PhysicsBricks2.cs:2921)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_37()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyMassFast"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyMassFast (YamaEngine/Gameplay/Bricks/PhysicsBricks2.cs:2921)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyMassPooled"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyMassPooled (YamaEngine/Gameplay/Bricks/PhysicsBricks2.cs:3013)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyMassBatched"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyMassBatched (YamaEngine/Gameplay/Bricks/PhysicsBricks2.cs:3105)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyMassCached"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyMassCached (YamaEngine/Gameplay/Bricks/PhysicsBricks2.cs:3197)");
@@ -1659,12 +1660,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyTriggerBatched"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyTriggerBatched (YamaEngine/Gameplay/Bricks/PhysicsBricks3.cs:2166)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyTriggerCached"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyTriggerCached (YamaEngine/Gameplay/Bricks/PhysicsBricks3.cs:2259)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyTriggerStreamed"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyTriggerStreamed (YamaEngine/Gameplay/Bricks/PhysicsBricks3.cs:2352)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyTriggerShared"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyTriggerShared (YamaEngine/Gameplay/Bricks/PhysicsBricks3.cs:2444)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_38()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyTriggerShared"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyTriggerShared (YamaEngine/Gameplay/Bricks/PhysicsBricks3.cs:2444)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyTriggerDeterministic"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyTriggerDeterministic (YamaEngine/Gameplay/Bricks/PhysicsBricks3.cs:2536)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyTriggerIncremental"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyTriggerIncremental (YamaEngine/Gameplay/Bricks/PhysicsBricks3.cs:2628)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyTriggerVerified"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyTriggerVerified (YamaEngine/Gameplay/Bricks/PhysicsBricks3.cs:2721)");
@@ -1699,12 +1700,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySoftBodyIncremental"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySoftBodyIncremental (YamaEngine/Gameplay/Bricks/PhysicsBricks4.cs:1691)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySoftBodyVerified"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySoftBodyVerified (YamaEngine/Gameplay/Bricks/PhysicsBricks4.cs:1784)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyClothCompact"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyClothCompact (YamaEngine/Gameplay/Bricks/PhysicsBricks4.cs:1890)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyClothFast"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyClothFast (YamaEngine/Gameplay/Bricks/PhysicsBricks4.cs:1983)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_39()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyClothFast"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyClothFast (YamaEngine/Gameplay/Bricks/PhysicsBricks4.cs:1983)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyClothPooled"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyClothPooled (YamaEngine/Gameplay/Bricks/PhysicsBricks4.cs:2076)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyClothBatched"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyClothBatched (YamaEngine/Gameplay/Bricks/PhysicsBricks4.cs:2169)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhyClothCached"), "类型应存在: YamaEngine.Bricks.Physics.BkPhyClothCached (YamaEngine/Gameplay/Bricks/PhysicsBricks4.cs:2261)");
@@ -1739,12 +1740,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySolverBatched"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySolverBatched (YamaEngine/Gameplay/Bricks/PhysicsBricks5.cs:1226)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySolverCached"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySolverCached (YamaEngine/Gameplay/Bricks/PhysicsBricks5.cs:1319)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySolverStreamed"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySolverStreamed (YamaEngine/Gameplay/Bricks/PhysicsBricks5.cs:1411)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySolverShared"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySolverShared (YamaEngine/Gameplay/Bricks/PhysicsBricks5.cs:1504)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_40()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySolverShared"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySolverShared (YamaEngine/Gameplay/Bricks/PhysicsBricks5.cs:1504)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySolverDeterministic"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySolverDeterministic (YamaEngine/Gameplay/Bricks/PhysicsBricks5.cs:1597)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySolverIncremental"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySolverIncremental (YamaEngine/Gameplay/Bricks/PhysicsBricks5.cs:1690)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Physics.BkPhySolverVerified"), "类型应存在: YamaEngine.Bricks.Physics.BkPhySolverVerified (YamaEngine/Gameplay/Bricks/PhysicsBricks5.cs:1783)");
@@ -1779,12 +1780,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenMeshIncremental"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenMeshIncremental (YamaEngine/Gameplay/Bricks/RenderingBricks1.cs:748)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenMeshVerified"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenMeshVerified (YamaEngine/Gameplay/Bricks/RenderingBricks1.cs:841)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenMaterialCompact"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenMaterialCompact (YamaEngine/Gameplay/Bricks/RenderingBricks1.cs:947)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenMaterialFast"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenMaterialFast (YamaEngine/Gameplay/Bricks/RenderingBricks1.cs:1039)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_41()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenMaterialFast"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenMaterialFast (YamaEngine/Gameplay/Bricks/RenderingBricks1.cs:1039)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenMaterialPooled"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenMaterialPooled (YamaEngine/Gameplay/Bricks/RenderingBricks1.cs:1132)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenMaterialBatched"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenMaterialBatched (YamaEngine/Gameplay/Bricks/RenderingBricks1.cs:1224)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenMaterialCached"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenMaterialCached (YamaEngine/Gameplay/Bricks/RenderingBricks1.cs:1317)");
@@ -1819,12 +1820,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenCullingBatched"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenCullingBatched (YamaEngine/Gameplay/Bricks/RenderingBricks2.cs:287)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenCullingCached"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenCullingCached (YamaEngine/Gameplay/Bricks/RenderingBricks2.cs:380)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenCullingStreamed"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenCullingStreamed (YamaEngine/Gameplay/Bricks/RenderingBricks2.cs:473)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenCullingShared"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenCullingShared (YamaEngine/Gameplay/Bricks/RenderingBricks2.cs:565)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_42()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenCullingShared"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenCullingShared (YamaEngine/Gameplay/Bricks/RenderingBricks2.cs:565)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenCullingDeterministic"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenCullingDeterministic (YamaEngine/Gameplay/Bricks/RenderingBricks2.cs:657)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenCullingIncremental"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenCullingIncremental (YamaEngine/Gameplay/Bricks/RenderingBricks2.cs:750)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenCullingVerified"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenCullingVerified (YamaEngine/Gameplay/Bricks/RenderingBricks2.cs:843)");
@@ -1859,12 +1860,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenReflectionIncremental"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenReflectionIncremental (YamaEngine/Gameplay/Bricks/RenderingBricks2.cs:3566)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenReflectionVerified"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenReflectionVerified (YamaEngine/Gameplay/Bricks/RenderingBricks2.cs:3659)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenFogVolumeCompact"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenFogVolumeCompact (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:9)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenFogVolumeFast"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenFogVolumeFast (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:102)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_43()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenFogVolumeFast"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenFogVolumeFast (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:102)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenFogVolumePooled"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenFogVolumePooled (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:194)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenFogVolumeBatched"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenFogVolumeBatched (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:286)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenFogVolumeCached"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenFogVolumeCached (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:378)");
@@ -1899,12 +1900,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenSplatBatched"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenSplatBatched (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:3100)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenSplatCached"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenSplatCached (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:3192)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenSplatStreamed"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenSplatStreamed (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:3285)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenSplatShared"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenSplatShared (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:3378)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_44()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenSplatShared"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenSplatShared (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:3378)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenSplatDeterministic"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenSplatDeterministic (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:3470)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenSplatIncremental"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenSplatIncremental (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:3563)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenSplatVerified"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenSplatVerified (YamaEngine/Gameplay/Bricks/RenderingBricks3.cs:3655)");
@@ -1939,12 +1940,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenTessellationIncremental"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenTessellationIncremental (YamaEngine/Gameplay/Bricks/RenderingBricks4.cs:2628)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenTessellationVerified"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenTessellationVerified (YamaEngine/Gameplay/Bricks/RenderingBricks4.cs:2720)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenBillboardCompact"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenBillboardCompact (YamaEngine/Gameplay/Bricks/RenderingBricks4.cs:2827)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenBillboardFast"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenBillboardFast (YamaEngine/Gameplay/Bricks/RenderingBricks4.cs:2920)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_45()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenBillboardFast"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenBillboardFast (YamaEngine/Gameplay/Bricks/RenderingBricks4.cs:2920)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenBillboardPooled"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenBillboardPooled (YamaEngine/Gameplay/Bricks/RenderingBricks4.cs:3013)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenBillboardBatched"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenBillboardBatched (YamaEngine/Gameplay/Bricks/RenderingBricks4.cs:3106)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenBillboardCached"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenBillboardCached (YamaEngine/Gameplay/Bricks/RenderingBricks4.cs:3199)");
@@ -1979,12 +1980,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenTransparencyBatched"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenTransparencyBatched (YamaEngine/Gameplay/Bricks/RenderingBricks5.cs:2160)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenTransparencyCached"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenTransparencyCached (YamaEngine/Gameplay/Bricks/RenderingBricks5.cs:2252)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenTransparencyStreamed"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenTransparencyStreamed (YamaEngine/Gameplay/Bricks/RenderingBricks5.cs:2344)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenTransparencyShared"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenTransparencyShared (YamaEngine/Gameplay/Bricks/RenderingBricks5.cs:2437)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_46()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenTransparencyShared"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenTransparencyShared (YamaEngine/Gameplay/Bricks/RenderingBricks5.cs:2437)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenTransparencyDeterministic"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenTransparencyDeterministic (YamaEngine/Gameplay/Bricks/RenderingBricks5.cs:2529)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenTransparencyIncremental"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenTransparencyIncremental (YamaEngine/Gameplay/Bricks/RenderingBricks5.cs:2622)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Rendering.BkRenTransparencyVerified"), "类型应存在: YamaEngine.Bricks.Rendering.BkRenTransparencyVerified (YamaEngine/Gameplay/Bricks/RenderingBricks5.cs:2714)");
@@ -2019,12 +2020,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraRotationIncremental"), "类型应存在: YamaEngine.Bricks.Transform.BkTraRotationIncremental (YamaEngine/Gameplay/Bricks/TransformBricks1.cs:1697)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraRotationVerified"), "类型应存在: YamaEngine.Bricks.Transform.BkTraRotationVerified (YamaEngine/Gameplay/Bricks/TransformBricks1.cs:1790)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraScaleCompact"), "类型应存在: YamaEngine.Bricks.Transform.BkTraScaleCompact (YamaEngine/Gameplay/Bricks/TransformBricks1.cs:1897)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraScaleFast"), "类型应存在: YamaEngine.Bricks.Transform.BkTraScaleFast (YamaEngine/Gameplay/Bricks/TransformBricks1.cs:1990)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_47()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraScaleFast"), "类型应存在: YamaEngine.Bricks.Transform.BkTraScaleFast (YamaEngine/Gameplay/Bricks/TransformBricks1.cs:1990)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraScalePooled"), "类型应存在: YamaEngine.Bricks.Transform.BkTraScalePooled (YamaEngine/Gameplay/Bricks/TransformBricks1.cs:2083)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraScaleBatched"), "类型应存在: YamaEngine.Bricks.Transform.BkTraScaleBatched (YamaEngine/Gameplay/Bricks/TransformBricks1.cs:2176)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraScaleCached"), "类型应存在: YamaEngine.Bricks.Transform.BkTraScaleCached (YamaEngine/Gameplay/Bricks/TransformBricks1.cs:2269)");
@@ -2059,12 +2060,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraOffsetBatched"), "类型应存在: YamaEngine.Bricks.Transform.BkTraOffsetBatched (YamaEngine/Gameplay/Bricks/TransformBricks2.cs:1232)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraOffsetCached"), "类型应存在: YamaEngine.Bricks.Transform.BkTraOffsetCached (YamaEngine/Gameplay/Bricks/TransformBricks2.cs:1325)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraOffsetStreamed"), "类型应存在: YamaEngine.Bricks.Transform.BkTraOffsetStreamed (YamaEngine/Gameplay/Bricks/TransformBricks2.cs:1418)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraOffsetShared"), "类型应存在: YamaEngine.Bricks.Transform.BkTraOffsetShared (YamaEngine/Gameplay/Bricks/TransformBricks2.cs:1511)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_48()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraOffsetShared"), "类型应存在: YamaEngine.Bricks.Transform.BkTraOffsetShared (YamaEngine/Gameplay/Bricks/TransformBricks2.cs:1511)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraOffsetDeterministic"), "类型应存在: YamaEngine.Bricks.Transform.BkTraOffsetDeterministic (YamaEngine/Gameplay/Bricks/TransformBricks2.cs:1604)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraOffsetIncremental"), "类型应存在: YamaEngine.Bricks.Transform.BkTraOffsetIncremental (YamaEngine/Gameplay/Bricks/TransformBricks2.cs:1697)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraOffsetVerified"), "类型应存在: YamaEngine.Bricks.Transform.BkTraOffsetVerified (YamaEngine/Gameplay/Bricks/TransformBricks2.cs:1790)");
@@ -2099,12 +2100,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraDepthIncremental"), "类型应存在: YamaEngine.Bricks.Transform.BkTraDepthIncremental (YamaEngine/Gameplay/Bricks/TransformBricks3.cs:753)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraDepthVerified"), "类型应存在: YamaEngine.Bricks.Transform.BkTraDepthVerified (YamaEngine/Gameplay/Bricks/TransformBricks3.cs:846)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraLayerCompact"), "类型应存在: YamaEngine.Bricks.Transform.BkTraLayerCompact (YamaEngine/Gameplay/Bricks/TransformBricks3.cs:953)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraLayerFast"), "类型应存在: YamaEngine.Bricks.Transform.BkTraLayerFast (YamaEngine/Gameplay/Bricks/TransformBricks3.cs:1046)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_49()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraLayerFast"), "类型应存在: YamaEngine.Bricks.Transform.BkTraLayerFast (YamaEngine/Gameplay/Bricks/TransformBricks3.cs:1046)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraLayerPooled"), "类型应存在: YamaEngine.Bricks.Transform.BkTraLayerPooled (YamaEngine/Gameplay/Bricks/TransformBricks3.cs:1139)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraLayerBatched"), "类型应存在: YamaEngine.Bricks.Transform.BkTraLayerBatched (YamaEngine/Gameplay/Bricks/TransformBricks3.cs:1232)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraLayerCached"), "类型应存在: YamaEngine.Bricks.Transform.BkTraLayerCached (YamaEngine/Gameplay/Bricks/TransformBricks3.cs:1325)");
@@ -2139,12 +2140,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraBoundsBatched"), "类型应存在: YamaEngine.Bricks.Transform.BkTraBoundsBatched (YamaEngine/Gameplay/Bricks/TransformBricks4.cs:288)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraBoundsCached"), "类型应存在: YamaEngine.Bricks.Transform.BkTraBoundsCached (YamaEngine/Gameplay/Bricks/TransformBricks4.cs:381)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraBoundsStreamed"), "类型应存在: YamaEngine.Bricks.Transform.BkTraBoundsStreamed (YamaEngine/Gameplay/Bricks/TransformBricks4.cs:474)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraBoundsShared"), "类型应存在: YamaEngine.Bricks.Transform.BkTraBoundsShared (YamaEngine/Gameplay/Bricks/TransformBricks4.cs:567)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_50()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraBoundsShared"), "类型应存在: YamaEngine.Bricks.Transform.BkTraBoundsShared (YamaEngine/Gameplay/Bricks/TransformBricks4.cs:567)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraBoundsDeterministic"), "类型应存在: YamaEngine.Bricks.Transform.BkTraBoundsDeterministic (YamaEngine/Gameplay/Bricks/TransformBricks4.cs:660)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraBoundsIncremental"), "类型应存在: YamaEngine.Bricks.Transform.BkTraBoundsIncremental (YamaEngine/Gameplay/Bricks/TransformBricks4.cs:753)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraBoundsVerified"), "类型应存在: YamaEngine.Bricks.Transform.BkTraBoundsVerified (YamaEngine/Gameplay/Bricks/TransformBricks4.cs:846)");
@@ -2179,12 +2180,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraTiltIncremental"), "类型应存在: YamaEngine.Bricks.Transform.BkTraTiltIncremental (YamaEngine/Gameplay/Bricks/TransformBricks4.cs:3585)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraTiltVerified"), "类型应存在: YamaEngine.Bricks.Transform.BkTraTiltVerified (YamaEngine/Gameplay/Bricks/TransformBricks4.cs:3678)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraTwistCompact"), "类型应存在: YamaEngine.Bricks.Transform.BkTraTwistCompact (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:9)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraTwistFast"), "类型应存在: YamaEngine.Bricks.Transform.BkTraTwistFast (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:102)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_51()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraTwistFast"), "类型应存在: YamaEngine.Bricks.Transform.BkTraTwistFast (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:102)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraTwistPooled"), "类型应存在: YamaEngine.Bricks.Transform.BkTraTwistPooled (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:195)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraTwistBatched"), "类型应存在: YamaEngine.Bricks.Transform.BkTraTwistBatched (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:288)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraTwistCached"), "类型应存在: YamaEngine.Bricks.Transform.BkTraTwistCached (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:381)");
@@ -2219,12 +2220,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraFollowBatched"), "类型应存在: YamaEngine.Bricks.Transform.BkTraFollowBatched (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:3120)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraFollowCached"), "类型应存在: YamaEngine.Bricks.Transform.BkTraFollowCached (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:3213)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraFollowStreamed"), "类型应存在: YamaEngine.Bricks.Transform.BkTraFollowStreamed (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:3306)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraFollowShared"), "类型应存在: YamaEngine.Bricks.Transform.BkTraFollowShared (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:3399)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_52()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraFollowShared"), "类型应存在: YamaEngine.Bricks.Transform.BkTraFollowShared (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:3399)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraFollowDeterministic"), "类型应存在: YamaEngine.Bricks.Transform.BkTraFollowDeterministic (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:3492)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraFollowIncremental"), "类型应存在: YamaEngine.Bricks.Transform.BkTraFollowIncremental (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:3585)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Transform.BkTraFollowVerified"), "类型应存在: YamaEngine.Bricks.Transform.BkTraFollowVerified (YamaEngine/Gameplay/Bricks/TransformBricks5.cs:3678)");
@@ -2259,12 +2260,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxButtonIncremental"), "类型应存在: YamaEngine.Bricks.UI.BkUIxButtonIncremental (YamaEngine/Gameplay/Bricks/UIBricks1.cs:2630)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxButtonVerified"), "类型应存在: YamaEngine.Bricks.UI.BkUIxButtonVerified (YamaEngine/Gameplay/Bricks/UIBricks1.cs:2722)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxSliderCompact"), "类型应存在: YamaEngine.Bricks.UI.BkUIxSliderCompact (YamaEngine/Gameplay/Bricks/UIBricks1.cs:2829)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxSliderFast"), "类型应存在: YamaEngine.Bricks.UI.BkUIxSliderFast (YamaEngine/Gameplay/Bricks/UIBricks1.cs:2922)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_53()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxSliderFast"), "类型应存在: YamaEngine.Bricks.UI.BkUIxSliderFast (YamaEngine/Gameplay/Bricks/UIBricks1.cs:2922)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxSliderPooled"), "类型应存在: YamaEngine.Bricks.UI.BkUIxSliderPooled (YamaEngine/Gameplay/Bricks/UIBricks1.cs:3014)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxSliderBatched"), "类型应存在: YamaEngine.Bricks.UI.BkUIxSliderBatched (YamaEngine/Gameplay/Bricks/UIBricks1.cs:3106)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxSliderCached"), "类型应存在: YamaEngine.Bricks.UI.BkUIxSliderCached (YamaEngine/Gameplay/Bricks/UIBricks1.cs:3198)");
@@ -2299,12 +2300,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxAnchorBatched"), "类型应存在: YamaEngine.Bricks.UI.BkUIxAnchorBatched (YamaEngine/Gameplay/Bricks/UIBricks2.cs:2166)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxAnchorCached"), "类型应存在: YamaEngine.Bricks.UI.BkUIxAnchorCached (YamaEngine/Gameplay/Bricks/UIBricks2.cs:2258)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxAnchorStreamed"), "类型应存在: YamaEngine.Bricks.UI.BkUIxAnchorStreamed (YamaEngine/Gameplay/Bricks/UIBricks2.cs:2350)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxAnchorShared"), "类型应存在: YamaEngine.Bricks.UI.BkUIxAnchorShared (YamaEngine/Gameplay/Bricks/UIBricks2.cs:2443)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_54()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxAnchorShared"), "类型应存在: YamaEngine.Bricks.UI.BkUIxAnchorShared (YamaEngine/Gameplay/Bricks/UIBricks2.cs:2443)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxAnchorDeterministic"), "类型应存在: YamaEngine.Bricks.UI.BkUIxAnchorDeterministic (YamaEngine/Gameplay/Bricks/UIBricks2.cs:2535)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxAnchorIncremental"), "类型应存在: YamaEngine.Bricks.UI.BkUIxAnchorIncremental (YamaEngine/Gameplay/Bricks/UIBricks2.cs:2628)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxAnchorVerified"), "类型应存在: YamaEngine.Bricks.UI.BkUIxAnchorVerified (YamaEngine/Gameplay/Bricks/UIBricks2.cs:2720)");
@@ -2339,12 +2340,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxTooltipIncremental"), "类型应存在: YamaEngine.Bricks.UI.BkUIxTooltipIncremental (YamaEngine/Gameplay/Bricks/UIBricks3.cs:1691)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxTooltipVerified"), "类型应存在: YamaEngine.Bricks.UI.BkUIxTooltipVerified (YamaEngine/Gameplay/Bricks/UIBricks3.cs:1783)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxInputFieldCompact"), "类型应存在: YamaEngine.Bricks.UI.BkUIxInputFieldCompact (YamaEngine/Gameplay/Bricks/UIBricks3.cs:1889)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxInputFieldFast"), "类型应存在: YamaEngine.Bricks.UI.BkUIxInputFieldFast (YamaEngine/Gameplay/Bricks/UIBricks3.cs:1982)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_55()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxInputFieldFast"), "类型应存在: YamaEngine.Bricks.UI.BkUIxInputFieldFast (YamaEngine/Gameplay/Bricks/UIBricks3.cs:1982)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxInputFieldPooled"), "类型应存在: YamaEngine.Bricks.UI.BkUIxInputFieldPooled (YamaEngine/Gameplay/Bricks/UIBricks3.cs:2075)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxInputFieldBatched"), "类型应存在: YamaEngine.Bricks.UI.BkUIxInputFieldBatched (YamaEngine/Gameplay/Bricks/UIBricks3.cs:2168)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxInputFieldCached"), "类型应存在: YamaEngine.Bricks.UI.BkUIxInputFieldCached (YamaEngine/Gameplay/Bricks/UIBricks3.cs:2261)");
@@ -2379,12 +2380,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxDropdownBatched"), "类型应存在: YamaEngine.Bricks.UI.BkUIxDropdownBatched (YamaEngine/Gameplay/Bricks/UIBricks4.cs:1227)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxDropdownCached"), "类型应存在: YamaEngine.Bricks.UI.BkUIxDropdownCached (YamaEngine/Gameplay/Bricks/UIBricks4.cs:1320)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxDropdownStreamed"), "类型应存在: YamaEngine.Bricks.UI.BkUIxDropdownStreamed (YamaEngine/Gameplay/Bricks/UIBricks4.cs:1412)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxDropdownShared"), "类型应存在: YamaEngine.Bricks.UI.BkUIxDropdownShared (YamaEngine/Gameplay/Bricks/UIBricks4.cs:1504)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_56()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxDropdownShared"), "类型应存在: YamaEngine.Bricks.UI.BkUIxDropdownShared (YamaEngine/Gameplay/Bricks/UIBricks4.cs:1504)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxDropdownDeterministic"), "类型应存在: YamaEngine.Bricks.UI.BkUIxDropdownDeterministic (YamaEngine/Gameplay/Bricks/UIBricks4.cs:1597)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxDropdownIncremental"), "类型应存在: YamaEngine.Bricks.UI.BkUIxDropdownIncremental (YamaEngine/Gameplay/Bricks/UIBricks4.cs:1690)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxDropdownVerified"), "类型应存在: YamaEngine.Bricks.UI.BkUIxDropdownVerified (YamaEngine/Gameplay/Bricks/UIBricks4.cs:1783)");
@@ -2419,12 +2420,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxTransitionIncremental"), "类型应存在: YamaEngine.Bricks.UI.BkUIxTransitionIncremental (YamaEngine/Gameplay/Bricks/UIBricks5.cs:749)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxTransitionVerified"), "类型应存在: YamaEngine.Bricks.UI.BkUIxTransitionVerified (YamaEngine/Gameplay/Bricks/UIBricks5.cs:841)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxModalCompact"), "类型应存在: YamaEngine.Bricks.UI.BkUIxModalCompact (YamaEngine/Gameplay/Bricks/UIBricks5.cs:948)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxModalFast"), "类型应存在: YamaEngine.Bricks.UI.BkUIxModalFast (YamaEngine/Gameplay/Bricks/UIBricks5.cs:1040)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_57()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxModalFast"), "类型应存在: YamaEngine.Bricks.UI.BkUIxModalFast (YamaEngine/Gameplay/Bricks/UIBricks5.cs:1040)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxModalPooled"), "类型应存在: YamaEngine.Bricks.UI.BkUIxModalPooled (YamaEngine/Gameplay/Bricks/UIBricks5.cs:1132)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxModalBatched"), "类型应存在: YamaEngine.Bricks.UI.BkUIxModalBatched (YamaEngine/Gameplay/Bricks/UIBricks5.cs:1225)");
         AssertTrue(TypeExists("YamaEngine.Bricks.UI.BkUIxModalCached"), "类型应存在: YamaEngine.Bricks.UI.BkUIxModalCached (YamaEngine/Gameplay/Bricks/UIBricks5.cs:1318)");
@@ -2459,12 +2460,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxEmitterBatched"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxEmitterBatched (YamaEngine/Gameplay/Bricks/VfxBricks1.cs:287)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxEmitterCached"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxEmitterCached (YamaEngine/Gameplay/Bricks/VfxBricks1.cs:379)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxEmitterStreamed"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxEmitterStreamed (YamaEngine/Gameplay/Bricks/VfxBricks1.cs:471)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxEmitterShared"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxEmitterShared (YamaEngine/Gameplay/Bricks/VfxBricks1.cs:563)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_58()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxEmitterShared"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxEmitterShared (YamaEngine/Gameplay/Bricks/VfxBricks1.cs:563)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxEmitterDeterministic"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxEmitterDeterministic (YamaEngine/Gameplay/Bricks/VfxBricks1.cs:655)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxEmitterIncremental"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxEmitterIncremental (YamaEngine/Gameplay/Bricks/VfxBricks1.cs:747)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxEmitterVerified"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxEmitterVerified (YamaEngine/Gameplay/Bricks/VfxBricks1.cs:840)");
@@ -2499,12 +2500,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxAttractorIncremental"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxAttractorIncremental (YamaEngine/Gameplay/Bricks/VfxBricks1.cs:3567)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxAttractorVerified"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxAttractorVerified (YamaEngine/Gameplay/Bricks/VfxBricks1.cs:3660)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxNoiseCompact"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxNoiseCompact (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:9)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxNoiseFast"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxNoiseFast (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:101)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_59()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxNoiseFast"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxNoiseFast (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:101)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxNoisePooled"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxNoisePooled (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:193)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxNoiseBatched"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxNoiseBatched (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:285)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxNoiseCached"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxNoiseCached (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:378)");
@@ -2539,12 +2540,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxRibbonBatched"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxRibbonBatched (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:3102)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxRibbonCached"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxRibbonCached (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:3194)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxRibbonStreamed"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxRibbonStreamed (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:3287)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxRibbonShared"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxRibbonShared (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:3380)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_60()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxRibbonShared"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxRibbonShared (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:3380)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxRibbonDeterministic"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxRibbonDeterministic (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:3473)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxRibbonIncremental"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxRibbonIncremental (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:3565)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxRibbonVerified"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxRibbonVerified (YamaEngine/Gameplay/Bricks/VfxBricks2.cs:3657)");
@@ -2579,12 +2580,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxShockwaveIncremental"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxShockwaveIncremental (YamaEngine/Gameplay/Bricks/VfxBricks3.cs:2624)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxShockwaveVerified"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxShockwaveVerified (YamaEngine/Gameplay/Bricks/VfxBricks3.cs:2716)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDebrisCompact"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDebrisCompact (YamaEngine/Gameplay/Bricks/VfxBricks3.cs:2823)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDebrisFast"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDebrisFast (YamaEngine/Gameplay/Bricks/VfxBricks3.cs:2916)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_61()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDebrisFast"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDebrisFast (YamaEngine/Gameplay/Bricks/VfxBricks3.cs:2916)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDebrisPooled"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDebrisPooled (YamaEngine/Gameplay/Bricks/VfxBricks3.cs:3009)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDebrisBatched"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDebrisBatched (YamaEngine/Gameplay/Bricks/VfxBricks3.cs:3101)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDebrisCached"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDebrisCached (YamaEngine/Gameplay/Bricks/VfxBricks3.cs:3194)");
@@ -2619,12 +2620,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxSparkBatched"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxSparkBatched (YamaEngine/Gameplay/Bricks/VfxBricks4.cs:2167)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxSparkCached"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxSparkCached (YamaEngine/Gameplay/Bricks/VfxBricks4.cs:2259)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxSparkStreamed"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxSparkStreamed (YamaEngine/Gameplay/Bricks/VfxBricks4.cs:2352)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxSparkShared"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxSparkShared (YamaEngine/Gameplay/Bricks/VfxBricks4.cs:2444)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_62()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxSparkShared"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxSparkShared (YamaEngine/Gameplay/Bricks/VfxBricks4.cs:2444)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxSparkDeterministic"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxSparkDeterministic (YamaEngine/Gameplay/Bricks/VfxBricks4.cs:2537)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxSparkIncremental"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxSparkIncremental (YamaEngine/Gameplay/Bricks/VfxBricks4.cs:2630)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxSparkVerified"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxSparkVerified (YamaEngine/Gameplay/Bricks/VfxBricks4.cs:2722)");
@@ -2659,12 +2660,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxLightIncremental"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxLightIncremental (YamaEngine/Gameplay/Bricks/VfxBricks5.cs:1690)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxLightVerified"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxLightVerified (YamaEngine/Gameplay/Bricks/VfxBricks5.cs:1782)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDecalCompact"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDecalCompact (YamaEngine/Gameplay/Bricks/VfxBricks5.cs:1889)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDecalFast"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDecalFast (YamaEngine/Gameplay/Bricks/VfxBricks5.cs:1982)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_63()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDecalFast"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDecalFast (YamaEngine/Gameplay/Bricks/VfxBricks5.cs:1982)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDecalPooled"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDecalPooled (YamaEngine/Gameplay/Bricks/VfxBricks5.cs:2074)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDecalBatched"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDecalBatched (YamaEngine/Gameplay/Bricks/VfxBricks5.cs:2167)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Vfx.BkVfxDecalCached"), "类型应存在: YamaEngine.Bricks.Vfx.BkVfxDecalCached (YamaEngine/Gameplay/Bricks/VfxBricks5.cs:2259)");
@@ -2699,12 +2700,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTileBatched"), "类型应存在: YamaEngine.Bricks.World.BkWorTileBatched (YamaEngine/Gameplay/Bricks/WorldBricks1.cs:1223)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTileCached"), "类型应存在: YamaEngine.Bricks.World.BkWorTileCached (YamaEngine/Gameplay/Bricks/WorldBricks1.cs:1316)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTileStreamed"), "类型应存在: YamaEngine.Bricks.World.BkWorTileStreamed (YamaEngine/Gameplay/Bricks/WorldBricks1.cs:1409)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTileShared"), "类型应存在: YamaEngine.Bricks.World.BkWorTileShared (YamaEngine/Gameplay/Bricks/WorldBricks1.cs:1501)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_64()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTileShared"), "类型应存在: YamaEngine.Bricks.World.BkWorTileShared (YamaEngine/Gameplay/Bricks/WorldBricks1.cs:1501)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTileDeterministic"), "类型应存在: YamaEngine.Bricks.World.BkWorTileDeterministic (YamaEngine/Gameplay/Bricks/WorldBricks1.cs:1594)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTileIncremental"), "类型应存在: YamaEngine.Bricks.World.BkWorTileIncremental (YamaEngine/Gameplay/Bricks/WorldBricks1.cs:1687)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTileVerified"), "类型应存在: YamaEngine.Bricks.World.BkWorTileVerified (YamaEngine/Gameplay/Bricks/WorldBricks1.cs:1780)");
@@ -2739,12 +2740,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTimeOfDayIncremental"), "类型应存在: YamaEngine.Bricks.World.BkWorTimeOfDayIncremental (YamaEngine/Gameplay/Bricks/WorldBricks2.cs:748)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTimeOfDayVerified"), "类型应存在: YamaEngine.Bricks.World.BkWorTimeOfDayVerified (YamaEngine/Gameplay/Bricks/WorldBricks2.cs:840)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTerrainCompact"), "类型应存在: YamaEngine.Bricks.World.BkWorTerrainCompact (YamaEngine/Gameplay/Bricks/WorldBricks2.cs:947)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTerrainFast"), "类型应存在: YamaEngine.Bricks.World.BkWorTerrainFast (YamaEngine/Gameplay/Bricks/WorldBricks2.cs:1039)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_65()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTerrainFast"), "类型应存在: YamaEngine.Bricks.World.BkWorTerrainFast (YamaEngine/Gameplay/Bricks/WorldBricks2.cs:1039)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTerrainPooled"), "类型应存在: YamaEngine.Bricks.World.BkWorTerrainPooled (YamaEngine/Gameplay/Bricks/WorldBricks2.cs:1131)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTerrainBatched"), "类型应存在: YamaEngine.Bricks.World.BkWorTerrainBatched (YamaEngine/Gameplay/Bricks/WorldBricks2.cs:1224)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorTerrainCached"), "类型应存在: YamaEngine.Bricks.World.BkWorTerrainCached (YamaEngine/Gameplay/Bricks/WorldBricks2.cs:1316)");
@@ -2779,12 +2780,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSkyBatched"), "类型应存在: YamaEngine.Bricks.World.BkWorSkyBatched (YamaEngine/Gameplay/Bricks/WorldBricks3.cs:286)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSkyCached"), "类型应存在: YamaEngine.Bricks.World.BkWorSkyCached (YamaEngine/Gameplay/Bricks/WorldBricks3.cs:379)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSkyStreamed"), "类型应存在: YamaEngine.Bricks.World.BkWorSkyStreamed (YamaEngine/Gameplay/Bricks/WorldBricks3.cs:472)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSkyShared"), "类型应存在: YamaEngine.Bricks.World.BkWorSkyShared (YamaEngine/Gameplay/Bricks/WorldBricks3.cs:565)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_66()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSkyShared"), "类型应存在: YamaEngine.Bricks.World.BkWorSkyShared (YamaEngine/Gameplay/Bricks/WorldBricks3.cs:565)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSkyDeterministic"), "类型应存在: YamaEngine.Bricks.World.BkWorSkyDeterministic (YamaEngine/Gameplay/Bricks/WorldBricks3.cs:658)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSkyIncremental"), "类型应存在: YamaEngine.Bricks.World.BkWorSkyIncremental (YamaEngine/Gameplay/Bricks/WorldBricks3.cs:751)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSkyVerified"), "类型应存在: YamaEngine.Bricks.World.BkWorSkyVerified (YamaEngine/Gameplay/Bricks/WorldBricks3.cs:844)");
@@ -2819,12 +2820,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorStreamingIncremental"), "类型应存在: YamaEngine.Bricks.World.BkWorStreamingIncremental (YamaEngine/Gameplay/Bricks/WorldBricks3.cs:3562)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorStreamingVerified"), "类型应存在: YamaEngine.Bricks.World.BkWorStreamingVerified (YamaEngine/Gameplay/Bricks/WorldBricks3.cs:3655)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorLightProbeCompact"), "类型应存在: YamaEngine.Bricks.World.BkWorLightProbeCompact (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:9)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorLightProbeFast"), "类型应存在: YamaEngine.Bricks.World.BkWorLightProbeFast (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:101)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_67()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorLightProbeFast"), "类型应存在: YamaEngine.Bricks.World.BkWorLightProbeFast (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:101)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorLightProbePooled"), "类型应存在: YamaEngine.Bricks.World.BkWorLightProbePooled (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:193)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorLightProbeBatched"), "类型应存在: YamaEngine.Bricks.World.BkWorLightProbeBatched (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:286)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorLightProbeCached"), "类型应存在: YamaEngine.Bricks.World.BkWorLightProbeCached (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:378)");
@@ -2859,12 +2860,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorResourceBatched"), "类型应存在: YamaEngine.Bricks.World.BkWorResourceBatched (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:3105)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorResourceCached"), "类型应存在: YamaEngine.Bricks.World.BkWorResourceCached (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:3198)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorResourceStreamed"), "类型应存在: YamaEngine.Bricks.World.BkWorResourceStreamed (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:3291)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorResourceShared"), "类型应存在: YamaEngine.Bricks.World.BkWorResourceShared (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:3383)");
     }
 
     // 子系统 Gameplay：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_68()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorResourceShared"), "类型应存在: YamaEngine.Bricks.World.BkWorResourceShared (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:3383)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorResourceDeterministic"), "类型应存在: YamaEngine.Bricks.World.BkWorResourceDeterministic (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:3475)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorResourceIncremental"), "类型应存在: YamaEngine.Bricks.World.BkWorResourceIncremental (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:3567)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorResourceVerified"), "类型应存在: YamaEngine.Bricks.World.BkWorResourceVerified (YamaEngine/Gameplay/Bricks/WorldBricks4.cs:3660)");
@@ -2899,12 +2900,12 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorBoundaryIncremental"), "类型应存在: YamaEngine.Bricks.World.BkWorBoundaryIncremental (YamaEngine/Gameplay/Bricks/WorldBricks5.cs:2622)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorBoundaryVerified"), "类型应存在: YamaEngine.Bricks.World.BkWorBoundaryVerified (YamaEngine/Gameplay/Bricks/WorldBricks5.cs:2714)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSeedCompact"), "类型应存在: YamaEngine.Bricks.World.BkWorSeedCompact (YamaEngine/Gameplay/Bricks/WorldBricks5.cs:2820)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSeedFast"), "类型应存在: YamaEngine.Bricks.World.BkWorSeedFast (YamaEngine/Gameplay/Bricks/WorldBricks5.cs:2912)");
     }
 
-    // 子系统 Gameplay：11 个契约条目，源文件见各组声明位置。
+    // 子系统 Gameplay：12 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Gameplay_69()
     {
+        AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSeedFast"), "类型应存在: YamaEngine.Bricks.World.BkWorSeedFast (YamaEngine/Gameplay/Bricks/WorldBricks5.cs:2912)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSeedPooled"), "类型应存在: YamaEngine.Bricks.World.BkWorSeedPooled (YamaEngine/Gameplay/Bricks/WorldBricks5.cs:3004)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSeedBatched"), "类型应存在: YamaEngine.Bricks.World.BkWorSeedBatched (YamaEngine/Gameplay/Bricks/WorldBricks5.cs:3097)");
         AssertTrue(TypeExists("YamaEngine.Bricks.World.BkWorSeedCached"), "类型应存在: YamaEngine.Bricks.World.BkWorSeedCached (YamaEngine/Gameplay/Bricks/WorldBricks5.cs:3190)");
