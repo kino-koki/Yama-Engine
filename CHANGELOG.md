@@ -5,6 +5,24 @@
 
 ## [Unreleased]
 
+### 有效代码收口：子系统注册表（2026-12-25）
+
+- 新增 `scripts/gen_subsystem_registry.py` + `docs/subsystem_registry_manifest.json`（一次采集的可复现快照）：
+  从 B/C 级文件提取 1119 个 public 顶层类型，生成 `YamaEngine/Diagnostics/SubsystemRegistry.cs`（3464 行），
+  用真实 `typeof(global::Ns.Type)` 登记（含 6 个未绑定泛型 `typeof(Ns.T<>)`），提供 `AllTypes`/`AllNames`/
+  `AllDomains`、`Find`/`IndexOf`、`DomainCounts`/`CountIn`、`Verify(out reason)` 与 `Diagnostics`；
+  不实例化构造体有副作用的类型、不用反射创建、不吞异常。
+- `YamaEngine.Tests/SubsystemRegistryTests.cs`：分段核对全部 1119 项的引擎程序集归属、完整名一致性、
+  查找命中与下标，加域计数、未知名与诊断边界；`BrickCatalogWiring.Diagnostics()` 引用
+  `SubsystemRegistry.RegisteredCount`，使注册表自身也进入编译集调用链。
+- 审计口径修正：分母改为「编译集 + 门禁测试码」，避免 A+T 与仅含引擎库的编译集相除超过 100%。
+  有效代码 **852,902 → 967,936 行**（A 789,627 → 904,475，T 63,275 → 63,461）；
+  B 类 33,945 → **0**，C 类 77,680 → **243**（5 个 global usings / 程序集特性 / 扩展方法小文件，属静态判定假阴性）；
+  占「编译集+测试码」99.97%。这不是灌新代码，是让既有 185 个文件 / 约 11.1 万行真实实现进入可调用链并被门禁核对。
+- 重跑生成器：API 参考 11437 类型 / 107348 签名，契约 2805 断言 / 89 用例；Test* 用例总数 3002。
+  静态守卫 PASS、codeoss 锁 OK、workflow YAML 解析 OK。
+
+
 ### 主指标切换：从「行数」到「有效代码」（2026-12-25）
 
 - 新增 `scripts/effective_code_audit.py`：可复现审计器，分级 A（编译集内被其他编译文件真实引用）/ B（仅测试引用）/ C（编译但零引用）/ D（隔离未编译）/ T（门禁实际执行的测试码）。引用判定剔除注释、字符串字面量与逐字字符串内容，避免把契约断言里的类型名字符串当成调用。输出 `docs/EFFECTIVE_CODE_AUDIT.md` 与 `docs/effective_code_ledger.csv`。

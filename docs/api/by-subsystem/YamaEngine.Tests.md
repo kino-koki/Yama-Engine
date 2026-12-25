@@ -1,24 +1,24 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 217 个 C# 文件、242 个类型声明、3255 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 218 个 C# 文件、243 个类型声明、3271 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 217 |
-| 类型声明 | 242 |
-| 公开/受保护成员 | 3255 |
+| C# 文件 | 218 |
+| 类型声明 | 243 |
+| 公开/受保护成员 | 3271 |
 | 带 XML/行注释的类型 | 85 |
-| 源码行数（含注释与空行） | 60555 |
+| 源码行数（含注释与空行） | 60742 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Tests` — 242 个类型
+- `YamaEngine.Tests` — 243 个类型
 
 ## 类型与成员
 
@@ -388,7 +388,7 @@
 
 ### 源文件 `YamaEngine.Tests/ApiSurfaceContractTests.cs`
 
-该文件 3269 行；下列 1 个类型声明。
+该文件 3270 行；下列 1 个类型声明。
 文件级 using（2）：`System.Reflection`, `static YamaEngine.Tests.TestHelpers`
 
 #### `YamaEngine.Tests.ApiSurfaceContractTests`
@@ -477,19 +477,19 @@
 | `static void TestApiSurface_Gameplay_67()` | 2826 |  |
 | `static void TestApiSurface_Gameplay_68()` | 2866 |  |
 | `static void TestApiSurface_Gameplay_69()` | 2906 |  |
-| `static void TestApiSurface_NPC_0()` | 2922 |  |
-| `static void TestApiSurface_NPC_1()` | 2962 |  |
-| `static void TestApiSurface_NPC_2()` | 3002 |  |
-| `static void TestApiSurface_NPC_3()` | 3042 |  |
-| `static void TestApiSurface_Network_0()` | 3058 |  |
-| `static void TestApiSurface_Physics_0()` | 3074 |  |
-| `static void TestApiSurface_Physics_1()` | 3114 |  |
-| `static void TestApiSurface_Rendering_0()` | 3126 |  |
-| `static void TestApiSurface_Rendering_1()` | 3166 |  |
-| `static void TestApiSurface_Rendering_2()` | 3206 |  |
-| `static void TestApiSurface_UI_0()` | 3235 |  |
-| `static void TestApiSurface_VisualScript_0()` | 3248 |  |
-| `static void TestApiSurface_World_0()` | 3257 |  |
+| `static void TestApiSurface_NPC_0()` | 2923 |  |
+| `static void TestApiSurface_NPC_1()` | 2963 |  |
+| `static void TestApiSurface_NPC_2()` | 3003 |  |
+| `static void TestApiSurface_NPC_3()` | 3043 |  |
+| `static void TestApiSurface_Network_0()` | 3059 |  |
+| `static void TestApiSurface_Physics_0()` | 3075 |  |
+| `static void TestApiSurface_Physics_1()` | 3115 |  |
+| `static void TestApiSurface_Rendering_0()` | 3127 |  |
+| `static void TestApiSurface_Rendering_1()` | 3167 |  |
+| `static void TestApiSurface_Rendering_2()` | 3207 |  |
+| `static void TestApiSurface_UI_0()` | 3236 |  |
+| `static void TestApiSurface_VisualScript_0()` | 3249 |  |
+| `static void TestApiSurface_World_0()` | 3258 |  |
 
 ### 源文件 `YamaEngine.Tests/Area2DTests.cs`
 
@@ -5946,6 +5946,38 @@
 | `static void TestSelectLodDistanceBranches()` | 323 |  |
 | `static void TestSelectLodBoundaryPrecision()` | 345 |  |
 | `static void TestShouldLoadByDistance()` | 364 |  |
+
+### 源文件 `YamaEngine.Tests/SubsystemRegistryTests.cs`
+
+该文件 186 行；下列 1 个类型声明。
+文件级 using（4）：`System`, `System.Collections.Generic`, `YamaEngine.Diagnostics`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.SubsystemRegistryTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/SubsystemRegistryTests.cs:10`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：16
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestSubsystemRegistryShape()` | 13 |  |
+| `static void TestSubsystemRegistryTypes_0000_0200()` | 23 |  |
+| `static void TestSubsystemRegistryTypes_0200_0400()` | 40 |  |
+| `static void TestSubsystemRegistryTypes_0400_0600()` | 57 |  |
+| `static void TestSubsystemRegistryTypes_0600_0800()` | 74 |  |
+| `static void TestSubsystemRegistryTypes_0800_1000()` | 91 |  |
+| `static void TestSubsystemRegistryTypes_1000_1119()` | 108 |  |
+| `static void TestSubsystemRegistryFindUnknown()` | 125 |  |
+| `static void TestSubsystemRegistryDomainCounts()` | 135 |  |
+| `static void TestSubsystemRegistryDomain_AI()` | 148 |  |
+| `static void TestSubsystemRegistryDomain_Animation()` | 153 |  |
+| `static void TestSubsystemRegistryDomain_Assets()` | 158 |  |
+| `static void TestSubsystemRegistryDomain_Audio()` | 163 |  |
+| `static void TestSubsystemRegistryDomain_Build()` | 168 |  |
+| `static void TestSubsystemRegistryDomain_Cel2D()` | 173 |  |
+| `static void TestSubsystemRegistryDiagnostics()` | 178 |  |
 
 ### 源文件 `YamaEngine.Tests/SwarmIntelligenceTests.cs`
 

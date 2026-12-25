@@ -17,7 +17,7 @@ python3 scripts/path_guard.py
 | 产物 | 内容 |
 | --- | --- |
 | `YamaEngine/Gameplay/Bricks/*.cs` | 核心框架 + 全部组件实现（位于 csproj 已覆盖目录） |
-| `YamaEngine.Tests/BrickKitTests.cs`、`BrickCatalogWiringTests.cs` | 确定性回归测试（后者逐个执行全 2400 组件） |
+| `YamaEngine.Tests/BrickKitTests.cs` | 确定性回归测试 |
 | `docs/brick-kit/CATALOG.json` | 机器可读目录（字段、默认值、范围、预算、Hash） |
 | `docs/brick-kit/catalog/` | 逐组件规格与字段核对清单 |
 | `docs/brick-kit/recipes/` | 搭积木场景食谱 |
@@ -42,9 +42,3 @@ python3 scripts/path_guard.py
 - 组件目录是语义化组合生成（12 域 × 20 概念 × 10 变体），不是把同一段代码复制 N 次：
   每个组件的字段集合、校验规则、序列化键、策略行为与预算都由 `(域, 概念, 变体)` 确定性推导。
 - 行数增长代表 API 面、开发范式与治理台账被索引和固化，不代表引擎能力或画质提升。
-
-## 有效代码核对
-
-`python3 scripts/effective_code_audit.py` 会把生成产物按「是否被其他编译文件真实引用」分级。
-装配入口落地后，2400 个组件从 C（编译但零引用）升为 A（活跃实现）；`docs/effective_code_ledger.csv`
-可按文件核对引用者数量。装配器本身与全目录回归测试同样是有效代码，不是文档台账。

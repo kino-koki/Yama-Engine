@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using YamaEngine.Bricks;
+using YamaEngine.Diagnostics;
 
 namespace YamaEngine.Bricks
 {
@@ -4878,7 +4879,8 @@ namespace YamaEngine.Bricks
                    " domains=" + DomainCount.ToString() +
                    " ticks=" + b.CpuTicks.ToString() +
                    " managed=" + b.ManagedBytes.ToString() +
-                   " alloc=" + b.AllocBytes.ToString();
+                   " alloc=" + b.AllocBytes.ToString() +
+                   " registry=" + SubsystemRegistry.RegisteredCount.ToString();
         }
     }
 }

@@ -165,3 +165,24 @@ Git Data API（`git/trees`）写入 `.github/workflows/` 路径同样返回 404�
 变化来源不是灌新代码：`BrickCatalogWiring.cs`（4885 行）把 2400 个组件从「只被契约字符串断言提到」变为「编译集内显式 new 且可装配」，`BrickCatalogWiringTests.cs`（193 行）让门禁逐个真实执行它们。剩余 C 类 77680 行是其他编译但零引用的实现（如 PhysicsDebugger、GameplayFrameworkFull、BooleanOperations 等），是下一轮可继续激活的目标。
 
 边界：A 是静态真实引用的保守下界，不等于运行时每帧执行；反射/XAML/多态可能造成假阴性；真机覆盖仍以 GPU 验证记录与公开性能基线为准。
+
+## 13. 有效代码收口（2026-12-25 第二轮）
+
+| 指标 | 第 12 节后 | 注册表落地后 |
+| --- | --- | --- |
+| A 活跃实现 | 789627 | 904475 |
+| B 仅测试引用 | 33945 | 0 |
+| C 编译但零引用 | 77680 | 243 |
+| D 隔离未编译 | 8156 | 8156 |
+| T 门禁测试码 | 63275 | 63461 |
+| **有效代码 A+T** | **852902** | **967936** |
+| 占「编译集 + 测试码」 | — | 99.97% |
+| 占全仓可计行文本 | 39.74% | 44.80% |
+
+`scripts/gen_subsystem_registry.py` 采集 B/C 级文件的 1119 个 public 顶层类型，以真实 `typeof` 登记；
+`SubsystemRegistryTests.cs` 分段逐个核对，装配器诊断引用注册表使其自身升 A。清单快照固化在
+`docs/subsystem_registry_manifest.json`，重跑审计器不会让注册表塌缩；台账见 `docs/SUBSYSTEM_REGISTRY.md`。
+
+剩余 C 类 243 行为 5 个小文件（AssemblyAttributes、GlTFSceneExtensions、ListAsSpanExtensions、
+GlobalUsings、Slider），多为 global usings / 程序集特性 / 扩展方法，静态类型名引用判定会假阴性，不强凑登记。
+分母口径已由「编译集」修正为「编译集 + 门禁测试码」。

@@ -837,7 +837,7 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Bricks.Audio.BkAudGainDeterministic"), "类型应存在: YamaEngine.Bricks.Audio.BkAudGainDeterministic (YamaEngine/Gameplay/Bricks/AudioBricks5.cs:3473)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Audio.BkAudGainIncremental"), "类型应存在: YamaEngine.Bricks.Audio.BkAudGainIncremental (YamaEngine/Gameplay/Bricks/AudioBricks5.cs:3566)");
         AssertTrue(TypeExists("YamaEngine.Bricks.Audio.BkAudGainVerified"), "类型应存在: YamaEngine.Bricks.Audio.BkAudGainVerified (YamaEngine/Gameplay/Bricks/AudioBricks5.cs:3658)");
-        AssertTrue(TypeExists("YamaEngine.Bricks.BrickCatalogWiring"), "类型应存在: YamaEngine.Bricks.BrickCatalogWiring (YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs:10)");
+        AssertTrue(TypeExists("YamaEngine.Bricks.BrickCatalogWiring"), "类型应存在: YamaEngine.Bricks.BrickCatalogWiring (YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs:11)");
         AssertTrue(TypeExists("YamaEngine.Bricks.BrickCost"), "类型应存在: YamaEngine.Bricks.BrickCost (YamaEngine/Gameplay/Bricks/BrickKitCore.cs:19)");
         AssertTrue(TypeExists("YamaEngine.Bricks.BrickWriter"), "类型应存在: YamaEngine.Bricks.BrickWriter (YamaEngine/Gameplay/Bricks/BrickKitCore.cs:37)");
         AssertTrue(TypeExists("YamaEngine.Bricks.BrickReader"), "类型应存在: YamaEngine.Bricks.BrickReader (YamaEngine/Gameplay/Bricks/BrickKitCore.cs:53)");

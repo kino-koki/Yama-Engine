@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Diagnostics`
 
-> 836 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 847 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 836 |
-| 不同成员名 | 603 |
-| 涉及类型 | 95 |
+| 签名条数 | 847 |
+| 不同成员名 | 614 |
+| 涉及类型 | 96 |
 
 ---
 
@@ -31,6 +31,9 @@
 | `AdvancedLogEntry` | `AdvancedLogEntry` | `AdvancedLogEntry(DateTime timestampUtc, string level, string category, string message)` | `YamaEngine/Diagnostics/AdvancedDiagnosticsInfrastructure.cs` | 71 |
 | `AdvancedProfileSummary` | `AdvancedProfileSummary` | `AdvancedProfileSummary(int count, double averageMs, double minMs, double maxMs, double p50Ms, double p95Ms)` | `YamaEngine/Diagnostics/AdvancedDiagnosticsInfrastructure.cs` | 19 |
 | `Age` | `LeakSuspect` | `float Age` | `YamaEngine/EngineSubsystemScaffold.cs` | 317 |
+| `AllDomains` | `SubsystemRegistry` | `static IReadOnlyList<string> AllDomains()` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3389 |
+| `AllNames` | `SubsystemRegistry` | `static IReadOnlyList<string> AllNames()` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3387 |
+| `AllTypes` | `SubsystemRegistry` | `static IReadOnlyList<Type> AllTypes()` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3385 |
 | `AllocationCount` | `MemoryProfiler` | `int AllocationCount` | `YamaEngine/Diagnostics/MemoryProfiler.cs` | 34 |
 | `AllocationCount` | `MemoryStats` | `int AllocationCount` | `YamaEngine/Diagnostics/MemoryTracker.cs` | 41 |
 | `AllocationCount` | `ProfilerReportData` | `int AllocationCount` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 410 |
@@ -149,6 +152,7 @@
 | `Count` | `AdvancedProfileSummary` | `readonly int Count` | `YamaEngine/Diagnostics/AdvancedDiagnosticsInfrastructure.cs` | 12 |
 | `Count` | `FrameTimeChartData` | `int Count` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 78 |
 | `Count` | `MemoryAllocRecord` | `readonly int Count` | `YamaEngine/Diagnostics/MemoryTracker.cs` | 23 |
+| `CountIn` | `SubsystemRegistry` | `static int CountIn(string domain)` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3422 |
 | `Counters` | `GPUProfiler` | `Dictionary<GPUCounter, long> Counters` | `YamaEngine/Diagnostics/GPUProfiler.cs` | 64 |
 | `CpuMs` | `FrameStatsPanel` | `float CpuMs` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 703 |
 | `CpuProfilingEnabled` | `Profiler` | `bool CpuProfilingEnabled` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 754 |
@@ -187,6 +191,7 @@
 | `DetectBottlenecks` | `ProfilerReportSystem` | `List<BottleneckDetection> DetectBottlenecks(ProfilerReport report)` | `YamaEngine/Diagnostics/ProfilerReportSystem.cs` | 268 |
 | `DetectLeaks` | `MemoryProfiler` | `List<LeakSuspect> DetectLeaks()` | `YamaEngine/Diagnostics/MemoryProfiler.cs` | 91 |
 | `DetectedBottleneck` | `GPUProfiler` | `GPUBottleneckType DetectedBottleneck` | `YamaEngine/Diagnostics/GPUProfiler.cs` | 58 |
+| `Diagnostics` | `SubsystemRegistry` | `static string Diagnostics()` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3456 |
 | `Disable` | `RecoverySystem` | `void Disable()` | `YamaEngine/Diagnostics/CrashReporter.cs` | 242 |
 | `Disconnect` | `RemoteProfilerClient` | `void Disconnect()` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 572 |
 | `Dispose` | `CrashHandler` | `void Dispose()` | `YamaEngine/Diagnostics/CrashReporter.cs` | 526 |
@@ -197,6 +202,8 @@
 | `Dispose` | `RemoteProfilerClient` | `void Dispose()` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 769 |
 | `Dispose` | `RemoteProfilerServer` | `void Dispose()` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 494 |
 | `DoesNotThrow` | `Assert` | `static void DoesNotThrow(Action action, string message = "",` | `YamaEngine/Diagnostics/Assert.cs` | 271 |
+| `DomainCount` | `SubsystemRegistry` | `const int DomainCount = 39` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 13 |
+| `DomainCounts` | `SubsystemRegistry` | `static Dictionary<string, int> DomainCounts()` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3410 |
 | `DrawCallChange` | `ReportComparison` | `int DrawCallChange` | `YamaEngine/Diagnostics/ProfilerReportSystem.cs` | 118 |
 | `DrawCalls` | `FrameStatsPanel` | `int DrawCalls` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 705 |
 | `DrawCalls` | `GPUOverlayData` | `int DrawCalls` | `YamaEngine/Diagnostics/GPUProfiler.cs` | 26 |
@@ -267,6 +274,7 @@
 | `Fatal` | `Log` | `static void Fatal(string message, LogCategory category = LogCategory.Default,` | `YamaEngine/Diagnostics/Logger.cs` | 368 |
 | `Fatal` | `Logger` | `static void Fatal(string message, LogCategory category = LogCategory.Default)` | `YamaEngine/Diagnostics/Logger.cs` | 422 |
 | `FileLogSink` | `FileLogSink` | `FileLogSink(string directory, string fileName = "YamaEngine.log")` | `YamaEngine/Diagnostics/Logger.cs` | 152 |
+| `Find` | `SubsystemRegistry` | `static Type? Find(string fullName)` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3392 |
 | `Flush` | `BufferedLogSink` | `void Flush()` | `YamaEngine/Diagnostics/Logger.cs` | 248 |
 | `Flush` | `CallbackLogSink` | `void Flush()` | `YamaEngine/Diagnostics/Logger.cs` | 214 |
 | `Flush` | `ConsoleLogSink` | `void Flush()` | `YamaEngine/Diagnostics/Logger.cs` | 141 |
@@ -382,6 +390,7 @@
 | `HotSpots` | `ProfilerReportData` | `List<CPUHotSpot> HotSpots` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 397 |
 | `HudEnabled` | `Profiler` | `bool HudEnabled` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 760 |
 | `IO` | `Colors` | `const uint IO = 0xFFFF8800;          // 橙色` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 99 |
+| `IndexOf` | `SubsystemRegistry` | `static int IndexOf(Type t)` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3401 |
 | `Info` | `AdvancedStructuredLogger` | `void Info(string category, string message)` | `YamaEngine/Diagnostics/AdvancedDiagnosticsInfrastructure.cs` | 98 |
 | `Info` | `Log` | `static void Info(string message, LogCategory category = LogCategory.Default,` | `YamaEngine/Diagnostics/Logger.cs` | 356 |
 | `Info` | `Logger` | `static void Info(string message, LogCategory category = LogCategory.Default)` | `YamaEngine/Diagnostics/Logger.cs` | 416 |
@@ -606,6 +615,7 @@
 | `RecoverySystem` | `RecoverySystem` | `RecoverySystem(string recoveryDirectory, int autoSaveIntervalMs = 30000)` | `YamaEngine/Diagnostics/CrashReporter.cs` | 232 |
 | `Register` | `CrashHandler` | `void Register()` | `YamaEngine/Diagnostics/CrashReporter.cs` | 321 |
 | `RegisterMarker` | `ProfilerSession` | `ProfilerMarker RegisterMarker(ProfilerMarker marker)` | `YamaEngine/Diagnostics/ProfilerCore.cs` | 382 |
+| `RegisteredCount` | `SubsystemRegistry` | `const int RegisteredCount = 1119` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 12 |
 | `RegressionPercent` | `RegressionCheckResult` | `double RegressionPercent` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 430 |
 | `RemoteEndPoint` | `RemoteClientInfo` | `EndPoint? RemoteEndPoint` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 168 |
 | `RemoteEndpoint` | `CrashReporterConfig` | `string? RemoteEndpoint` | `YamaEngine/Diagnostics/CrashReporterConfig.cs` | 40 |
@@ -807,6 +817,7 @@
 | `Value` | `OverlayMetricData` | `double Value` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 119 |
 | `Value` | `ProfilerEvent` | `double Value` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 245 |
 | `Values` | `FrameTimeChartData` | `float[] Values` | `YamaEngine/Diagnostics/ProfilerOverlaySystem.cs` | 74 |
+| `Verify` | `SubsystemRegistry` | `static bool Verify(out string reason)` | `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3432 |
 | `Version` | `RemoteProfilerProtocol` | `const int Version = 1` | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 97 |
 | `Vertices` | `FrameStatsPanel` | `long Vertices` | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 707 |
 | `Vertices` | `GPUOverlayData` | `long Vertices` | `YamaEngine/Diagnostics/GPUProfiler.cs` | 28 |

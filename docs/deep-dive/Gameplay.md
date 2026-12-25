@@ -10,9 +10,9 @@
 | C# 文件 | 82 |
 | 类型声明 | 2798 |
 | 公开/受保护成员 | 41446 |
-| 源码行数 | 259594 |
+| 源码行数 | 259596 |
 | 命名空间 | 16 |
-| 外部 using 命名空间 | 23 |
+| 外部 using 命名空间 | 24 |
 | 平均成员/类型 | 14.81 |
 
 ---
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 4885 | 1 | 9 |
+| `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 4887 | 1 | 9 |
 | `YamaEngine/Gameplay/Bricks/TransformBricks1.cs` | 3784 | 40 | 644 |
 | `YamaEngine/Gameplay/Bricks/TransformBricks2.cs` | 3784 | 40 | 644 |
 | `YamaEngine/Gameplay/Bricks/TransformBricks3.cs` | 3784 | 40 | 644 |
@@ -112,7 +112,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` — 4885 行
+- `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` — 4887 行
 - `YamaEngine/Gameplay/Bricks/TransformBricks1.cs` — 3784 行
 - `YamaEngine/Gameplay/Bricks/TransformBricks2.cs` — 3784 行
 - `YamaEngine/Gameplay/Bricks/TransformBricks3.cs` — 3784 行
@@ -150,6 +150,7 @@
 | `YamaEngine.Assets` | 11 |
 | `YamaEngine.GameFramework` | 11 |
 | `System.Collections.Concurrent` | 8 |
+| `YamaEngine.Diagnostics` | 1 |
 
 ## 关键符号引用计数
 
@@ -774,7 +775,7 @@
 | `BkAudGainDeterministic` | `class` | 16 | `YamaEngine/Gameplay/Bricks/AudioBricks5.cs` | 3473 |
 | `BkAudGainIncremental` | `class` | 16 | `YamaEngine/Gameplay/Bricks/AudioBricks5.cs` | 3566 |
 | `BkAudGainVerified` | `class` | 17 | `YamaEngine/Gameplay/Bricks/AudioBricks5.cs` | 3658 |
-| `BrickCatalogWiring` | `class` | 9 | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 10 |
+| `BrickCatalogWiring` | `class` | 9 | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 11 |
 | `BrickCost` | `struct` | 7 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 19 |
 | `BrickWriter` | `class` | 6 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 37 |
 | `BrickReader` | `class` | 6 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 53 |

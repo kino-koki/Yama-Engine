@@ -15,7 +15,7 @@
 
 | 类型 | 类别 | 成员数 | 源文件 | 行 |
 | --- | --- | ---: | --- | ---: |
-| `BrickCatalogWiring` | `class` | 9 | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 10 |
+| `BrickCatalogWiring` | `class` | 9 | `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs` | 11 |
 | `BrickCost` | `struct` | 7 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 19 |
 | `BrickWriter` | `class` | 6 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 37 |
 | `BrickReader` | `class` | 6 | `YamaEngine/Gameplay/Bricks/BrickKitCore.cs` | 53 |

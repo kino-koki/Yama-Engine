@@ -1,24 +1,24 @@
 # API 参考 · Diagnostics
 
-> 源码目录 `Diagnostics` 下 20 个 C# 文件、117 个类型声明、829 个公开/受保护成员签名。
+> 源码目录 `Diagnostics` 下 21 个 C# 文件、118 个类型声明、840 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 20 |
-| 类型声明 | 117 |
-| 公开/受保护成员 | 829 |
-| 带 XML/行注释的类型 | 83 |
-| 源码行数（含注释与空行） | 6941 |
+| C# 文件 | 21 |
+| 类型声明 | 118 |
+| 公开/受保护成员 | 840 |
+| 带 XML/行注释的类型 | 84 |
+| 源码行数（含注释与空行） | 10405 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Diagnostics` — 117 个类型
+- `YamaEngine.Diagnostics` — 118 个类型
 
 ## 类型与成员
 
@@ -2248,4 +2248,32 @@
 | `void SaveJSONReport(string path)` | 981 | summary>保存 JSON 报告。</summary> |
 | `List<RegressionCheckResult> CheckRegression(ProfilerReportData baseline)` | 985 | summary>回归检测。</summary> |
 | `void ResetAll()` | 989 | summary>重置所有子系统。</summary> |
+
+### 源文件 `YamaEngine/Diagnostics/SubsystemRegistry.cs`
+
+该文件 3464 行；下列 1 个类型声明。
+文件级 using（2）：`System`, `System.Collections.Generic`
+
+#### `YamaEngine.Diagnostics.SubsystemRegistry`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine/Diagnostics/SubsystemRegistry.cs:10`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：11
+- 命名空间：`YamaEngine.Diagnostics`
+- 源码注释摘要：summary>子系统类型注册表：编译集内真实实现的统一可核对入口。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `const int RegisteredCount = 1119` | 12 |  |
+| `const int DomainCount = 39` | 13 |  |
+| `static IReadOnlyList<Type> AllTypes()` | 3385 | summary>已登记的全部 CLR 类型（顺序与清单一致）。</summary> |
+| `static IReadOnlyList<string> AllNames()` | 3387 | summary>与 AllTypes 平行的完整类型名。</summary> |
+| `static IReadOnlyList<string> AllDomains()` | 3389 | summary>与 AllTypes 平行的子系统域名。</summary> |
+| `static Type? Find(string fullName)` | 3392 | summary>线性查找完整类型名，未命中返回 null（不用字典、无额外分配）。</summary> |
+| `static int IndexOf(Type t)` | 3401 | summary>返回类型在登记表中的下标，未登记返回 -1。</summary> |
+| `static Dictionary<string, int> DomainCounts()` | 3410 | summary>按子系统域聚合登记数量。</summary> |
+| `static int CountIn(string domain)` | 3422 | summary>单域登记数。</summary> |
+| `static bool Verify(out string reason)` | 3432 | summary>自校验：数量、空项、名称一致性、程序集归属、重复项。</summary> |
+| `static string Diagnostics()` | 3456 | summary>可核对诊断：登记数、域数、程序集名。</summary> |
 

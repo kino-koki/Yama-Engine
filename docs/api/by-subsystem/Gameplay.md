@@ -11,7 +11,7 @@
 | 类型声明 | 2798 |
 | 公开/受保护成员 | 41446 |
 | 带 XML/行注释的类型 | 2783 |
-| 源码行数（含注释与空行） | 259594 |
+| 源码行数（含注释与空行） | 259596 |
 | 涉及命名空间 | 16 |
 
 ---
@@ -17116,13 +17116,13 @@
 
 ### 源文件 `YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs`
 
-该文件 4885 行；下列 1 个类型声明。
-文件级 using（3）：`System`, `System.Collections.Generic`, `YamaEngine.Bricks`
+该文件 4887 行；下列 1 个类型声明。
+文件级 using（4）：`System`, `System.Collections.Generic`, `YamaEngine.Bricks`, `YamaEngine.Diagnostics`
 
 #### `YamaEngine.Bricks.BrickCatalogWiring`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs:10`
+- 声明位置：`YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs:11`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Bricks`
@@ -17130,15 +17130,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const int ComponentCount = 2400` | 12 |  |
-| `const int DomainCount = 12` | 13 |  |
-| `const int VariantCount = 10` | 14 |  |
-| `static BrickComponent? Create(string kind)` | 17 | summary>按目录语义名创建组件；未知名返回 null（不抛异常、不反射）。</summary> |
-| `static string[] AllKinds()` | 2427 | summary>目录全量语义名，顺序与 CATALOG.json 一致。</summary> |
-| `static Dictionary<string, int> DomainCounts()` | 4835 | summary>统计每个域的组件数，用于装配前的容量核对。</summary> |
-| `static int AttachTo(BrickEntity entity, params string[] kinds)` | 4854 | summary>把一批语义名装配到实体；返回成功挂载数，跳过未知名。</summary> |
-| `static BrickCost RegisteredBudget()` | 4868 | summary>目录登记预算合计（登记口径，非实测性能）。</summary> |
-| `static string Diagnostics()` | 4874 | summary>装配器可核对诊断：数量、域数、登记预算。</summary> |
+| `const int ComponentCount = 2400` | 13 |  |
+| `const int DomainCount = 12` | 14 |  |
+| `const int VariantCount = 10` | 15 |  |
+| `static BrickComponent? Create(string kind)` | 18 | summary>按目录语义名创建组件；未知名返回 null（不抛异常、不反射）。</summary> |
+| `static string[] AllKinds()` | 2428 | summary>目录全量语义名，顺序与 CATALOG.json 一致。</summary> |
+| `static Dictionary<string, int> DomainCounts()` | 4836 | summary>统计每个域的组件数，用于装配前的容量核对。</summary> |
+| `static int AttachTo(BrickEntity entity, params string[] kinds)` | 4855 | summary>把一批语义名装配到实体；返回成功挂载数，跳过未知名。</summary> |
+| `static BrickCost RegisteredBudget()` | 4869 | summary>目录登记预算合计（登记口径，非实测性能）。</summary> |
+| `static string Diagnostics()` | 4875 | summary>装配器可核对诊断：数量、域数、登记预算。</summary> |
 
 ### 源文件 `YamaEngine/Gameplay/Bricks/BrickKitCore.cs`
 

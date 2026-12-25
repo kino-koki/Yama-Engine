@@ -7,12 +7,12 @@
 
 | 指标 | 值 |
 | --- | --- |
-| tracked C# 文件 | 1257 |
-| 类型声明 | 11435 |
-| 公开 / 受保护成员签名 | 107321 |
+| tracked C# 文件 | 1259 |
+| 类型声明 | 11437 |
+| 公开 / 受保护成员签名 | 107348 |
 | 命名空间 | 114 |
 | 源码子系统分组 | 64 |
-| 命名空间依赖边（去重） | 345 |
+| 命名空间依赖边（去重） | 346 |
 
 ---
 
@@ -40,11 +40,11 @@
 | [Core](by-subsystem/Core.md) | 24 | 185 | 1391 | 11402 |
 | [DCC](by-subsystem/DCC.md) | 7 | 61 | 388 | 5832 |
 | [DataSystem](by-subsystem/DataSystem.md) | 9 | 66 | 595 | 5916 |
-| [Diagnostics](by-subsystem/Diagnostics.md) | 20 | 117 | 829 | 6941 |
+| [Diagnostics](by-subsystem/Diagnostics.md) | 21 | 118 | 840 | 10405 |
 | [ECS](by-subsystem/ECS.md) | 19 | 130 | 967 | 10531 |
 | [Editor](by-subsystem/Editor.md) | 55 | 299 | 2368 | 30106 |
 | [GameFramework](by-subsystem/GameFramework.md) | 19 | 77 | 726 | 7022 |
-| [Gameplay](by-subsystem/Gameplay.md) | 82 | 2798 | 41446 | 259594 |
+| [Gameplay](by-subsystem/Gameplay.md) | 82 | 2798 | 41446 | 259596 |
 | [IO](by-subsystem/IO.md) | 1 | 8 | 46 | 521 |
 | [Input](by-subsystem/Input.md) | 14 | 178 | 1448 | 13127 |
 | [Jobs](by-subsystem/Jobs.md) | 1 | 11 | 39 | 551 |
@@ -87,7 +87,7 @@
 | [YamaCel2DSandbox](by-subsystem/YamaCel2DSandbox.md) | 4 | 4 | 4 | 537 |
 | [YamaEditor](by-subsystem/YamaEditor.md) | 20 | 49 | 328 | 6056 |
 | [YamaEngine(root)](by-subsystem/YamaEngine_root_.md) | 3 | 29 | 182 | 2502 |
-| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 217 | 242 | 3255 | 60555 |
+| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 218 | 243 | 3271 | 60742 |
 | [YamaRuntime](by-subsystem/YamaRuntime.md) | 1 | 1 | 1 | 69 |
 | [YamaVulkanSandbox](by-subsystem/YamaVulkanSandbox.md) | 4 | 4 | 32 | 4555 |
 | [tools](by-subsystem/tools.md) | 3 | 4 | 4 | 231 |
@@ -143,7 +143,7 @@
 | `YamaEngine.Core` | 185 | 1373 |
 | `YamaEngine.DCC` | 61 | 388 |
 | `YamaEngine.DataSystem` | 66 | 595 |
-| `YamaEngine.Diagnostics` | 119 | 836 |
+| `YamaEngine.Diagnostics` | 120 | 847 |
 | `YamaEngine.ECS` | 130 | 967 |
 | `YamaEngine.Editor` | 102 | 933 |
 | `YamaEngine.Editor.CodeOss` | 28 | 241 |
@@ -201,7 +201,7 @@
 | `YamaEngine.Shaders` | 25 | 212 |
 | `YamaEngine.Skinning` | 7 | 44 |
 | `YamaEngine.Testing` | 41 | 149 |
-| `YamaEngine.Tests` | 258 | 3336 |
+| `YamaEngine.Tests` | 259 | 3352 |
 | `YamaEngine.UI` | 230 | 1753 |
 | `YamaEngine.VFX` | 178 | 1510 |
 | `YamaEngine.VisualScript` | 100 | 831 |

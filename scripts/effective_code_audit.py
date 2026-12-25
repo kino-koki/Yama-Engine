@@ -15,6 +15,7 @@
   T  门禁测试码  : YamaEngine.Tests/ 下受 XunitAdapter 发现并在 dotnet test 中执行的源码。
 
 「有效代码」= A + T：既在真实编译调用链里，又被 CI 实际编译与执行的部分。
+占比分母为「编译集 + 门禁测试码」，避免 A+T 与仅含引擎库的编译集直接相除超过 100%。
 B/C/D/DOC 都不计入，避免把可复用资产、死代码、文档台账当成有效代码。
 
 用法（仓库根目录）：
@@ -142,6 +143,7 @@ def main():
 
     effective = stat['A'][1] + stat['T'][1]
     compiled_lines = sum(line_count(ROOT / f) for f in compiled)
+    engine_plus_tests = compiled_lines + stat['T'][1]
 
     # 逐文件台账
     out = ROOT / 'docs' / 'effective_code_ledger.csv'
@@ -176,7 +178,8 @@ def main():
           f'| 其它源码（HLSL/C++/Python/Rust，辅助） | {len(aux)} | {aux_lines} |',
           f'| 文档/台账/配置文本 | — | {doc_lines} |',
           f'| 全仓可计行文本 | — | {total_lines} |', '',
-          f'- 有效代码占编译集：{100.0 * effective / compiled_lines:.2f}%',
+          f'- A 占 csproj 编译集：{100.0 * stat["A"][1] / compiled_lines:.2f}%',
+          f'- 有效代码占「编译集 + 门禁测试码」({engine_plus_tests} 行)：{100.0 * effective / engine_plus_tests:.2f}%',
           f'- 有效代码占全仓可计行文本：{100.0 * effective / total_lines:.2f}%', '',
           '## 口径边界', '',
           '- 「A」表示存在静态真实引用，不等于该路径在运行时每帧都被执行；',
@@ -189,7 +192,8 @@ def main():
     (ROOT / 'docs' / 'EFFECTIVE_CODE_AUDIT.md').write_text('\n'.join(L), encoding='utf-8')
     print(f'A={stat["A"][1]} B={stat["B"][1]} C={stat["C"][1]} D={stat["D"][1]} T={stat["T"][1]}')
     print(f'有效代码 = {effective} 行 / 编译集 {compiled_lines} / 全仓 {total_lines}')
-    print(f'占编译集 {100.0*effective/compiled_lines:.2f}%  占全仓 {100.0*effective/total_lines:.2f}%')
+    print(f'A占编译集 {100.0*stat["A"][1]/compiled_lines:.2f}%  '
+          f'有效占编译集+测试 {100.0*effective/engine_plus_tests:.2f}%  占全仓 {100.0*effective/total_lines:.2f}%')
 
 
 if __name__ == '__main__':

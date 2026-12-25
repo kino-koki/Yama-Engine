@@ -7,27 +7,27 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 217 |
-| 类型声明 | 242 |
-| 公开/受保护成员 | 3255 |
-| 源码行数 | 60555 |
+| C# 文件 | 218 |
+| 类型声明 | 243 |
+| 公开/受保护成员 | 3271 |
+| 源码行数 | 60742 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 76 |
-| 平均成员/类型 | 13.45 |
+| 平均成员/类型 | 13.46 |
 
 ---
 
 ## 结构画像
 
-本组共 242 个类型声明，类型形态分布：`class` 239、`struct` 3。
-公开/受保护成员 3255 个，平均每个类型 13.45 个。
-命名空间分布：`YamaEngine.Tests` 242。
+本组共 243 个类型声明，类型形态分布：`class` 240、`struct` 3。
+公开/受保护成员 3271 个，平均每个类型 13.46 个。
+命名空间分布：`YamaEngine.Tests` 243。
 
 ## 文件清单（按行数降序）
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3269 | 1 | 89 |
+| `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3270 | 1 | 89 |
 | `YamaEngine.Tests/BrickKitTests.cs` | 1184 | 1 | 89 |
 | `YamaEngine.Tests/SceneObjectTests.cs` | 983 | 2 | 49 |
 | `YamaEngine.Tests/RepoContractTests.cs` | 840 | 1 | 37 |
@@ -165,6 +165,7 @@
 | `YamaEngine.Tests/TerrainDepthTests.cs` | 190 | 1 | 15 |
 | `YamaEngine.Tests/NetworkTransportIntegrationTests.cs` | 189 | 1 | 3 |
 | `YamaEngine.Tests/AudioMixerDepthTests.cs` | 186 | 1 | 10 |
+| `YamaEngine.Tests/SubsystemRegistryTests.cs` | 186 | 1 | 16 |
 | `YamaEngine.Tests/Parallax2DTests.cs` | 185 | 1 | 11 |
 | `YamaEngine.Tests/CanvasItemDrawTests.cs` | 184 | 1 | 10 |
 | `YamaEngine.Tests/Node2DTests.cs` | 184 | 1 | 11 |
@@ -247,7 +248,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine.Tests/ApiSurfaceContractTests.cs` — 3269 行
+- `YamaEngine.Tests/ApiSurfaceContractTests.cs` — 3270 行
 - `YamaEngine.Tests/BrickKitTests.cs` — 1184 行
 - `YamaEngine.Tests/SceneObjectTests.cs` — 983 行
 - `YamaEngine.Tests/RepoContractTests.cs` — 840 行
@@ -262,9 +263,9 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `YamaEngine.Tests.TestHelpers` | 198 |
+| `YamaEngine.Tests.TestHelpers` | 199 |
 | `System.Numerics` | 147 |
-| `System.Collections.Generic` | 109 |
+| `System.Collections.Generic` | 110 |
 | `System.Linq` | 68 |
 | `System.IO` | 62 |
 | `YamaEngine.UI` | 29 |
@@ -299,9 +300,9 @@
 | `YamaEngine.CodeEditing` | 5 |
 | `YamaEngine.Scripting.Abi` | 5 |
 | `YamaEngine.Skinning` | 4 |
+| `YamaEngine.Diagnostics` | 4 |
 | `YamaEngine.Editor.Panels` | 3 |
 | `YamaEngine.Vulkan` | 3 |
-| `YamaEngine.Diagnostics` | 3 |
 
 ## 关键符号引用计数
 
@@ -524,6 +525,7 @@
 | `Sprite2DCameraTests` | `class` | 13 | `YamaEngine.Tests/Sprite2DCameraTests.cs` | 13 |
 | `StandardShaderDepthTests` | `class` | 10 | `YamaEngine.Tests/StandardShaderDepthTests.cs` | 19 |
 | `StreamingTests` | `class` | 22 | `YamaEngine.Tests/StreamingTests.cs` | 15 |
+| `SubsystemRegistryTests` | `class` | 16 | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 10 |
 | `SwarmIntelligenceTests` | `class` | 6 | `YamaEngine.Tests/SwarmIntelligenceTests.cs` | 14 |
 | `TacticalAnalysisTests` | `class` | 10 | `YamaEngine.Tests/TacticalAnalysisTests.cs` | 14 |
 | `TerrainDepthTests` | `class` | 15 | `YamaEngine.Tests/TerrainDepthTests.cs` | 18 |

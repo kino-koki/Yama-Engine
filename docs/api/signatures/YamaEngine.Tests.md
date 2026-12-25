@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Tests`
 
-> 3336 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 3352 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 3336 |
-| 不同成员名 | 3179 |
-| 涉及类型 | 238 |
+| 签名条数 | 3352 |
+| 不同成员名 | 3195 |
+| 涉及类型 | 239 |
 
 ---
 
@@ -540,19 +540,19 @@
 | `TestApiSurface_Gameplay_7` | `ApiSurfaceContractTests` | `static void TestApiSurface_Gameplay_7()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 426 |
 | `TestApiSurface_Gameplay_8` | `ApiSurfaceContractTests` | `static void TestApiSurface_Gameplay_8()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 466 |
 | `TestApiSurface_Gameplay_9` | `ApiSurfaceContractTests` | `static void TestApiSurface_Gameplay_9()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 506 |
-| `TestApiSurface_NPC_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 2922 |
-| `TestApiSurface_NPC_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 2962 |
-| `TestApiSurface_NPC_2` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_2()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3002 |
-| `TestApiSurface_NPC_3` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_3()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3042 |
-| `TestApiSurface_Network_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Network_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3058 |
-| `TestApiSurface_Physics_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Physics_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3074 |
-| `TestApiSurface_Physics_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_Physics_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3114 |
-| `TestApiSurface_Rendering_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3126 |
-| `TestApiSurface_Rendering_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3166 |
-| `TestApiSurface_Rendering_2` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_2()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3206 |
-| `TestApiSurface_UI_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_UI_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3235 |
-| `TestApiSurface_VisualScript_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_VisualScript_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3248 |
-| `TestApiSurface_World_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_World_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3257 |
+| `TestApiSurface_NPC_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 2923 |
+| `TestApiSurface_NPC_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 2963 |
+| `TestApiSurface_NPC_2` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_2()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3003 |
+| `TestApiSurface_NPC_3` | `ApiSurfaceContractTests` | `static void TestApiSurface_NPC_3()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3043 |
+| `TestApiSurface_Network_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Network_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3059 |
+| `TestApiSurface_Physics_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Physics_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3075 |
+| `TestApiSurface_Physics_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_Physics_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3115 |
+| `TestApiSurface_Rendering_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3127 |
+| `TestApiSurface_Rendering_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3167 |
+| `TestApiSurface_Rendering_2` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_2()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3207 |
+| `TestApiSurface_UI_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_UI_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3236 |
+| `TestApiSurface_VisualScript_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_VisualScript_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3249 |
+| `TestApiSurface_World_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_World_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3258 |
 | `TestApplyAngularImpulse` | `RigidBody2DRotationTests` | `static void TestApplyAngularImpulse()` | `YamaEngine.Tests/RigidBody2DRotationTests.cs` | 82 |
 | `TestApplyAngularImpulseThenStep` | `RigidBody2DRotationTests` | `static void TestApplyAngularImpulseThenStep()` | `YamaEngine.Tests/RigidBody2DRotationTests.cs` | 198 |
 | `TestApplyForce` | `RigidBody2DTests` | `static void TestApplyForce()` | `YamaEngine.Tests/RigidBody2DTests.cs` | 63 |
@@ -2974,6 +2974,22 @@
 | `TestStringRoundTrip` | `BinarySerializerDepthTests` | `static void TestStringRoundTrip()` | `YamaEngine.Tests/BinarySerializerDepthTests.cs` | 71 |
 | `TestStructuredLoggerRedactsAndRoutesEntries` | `RuntimeInfrastructureTests` | `static void TestStructuredLoggerRedactsAndRoutesEntries()` | `YamaEngine.Tests/RuntimeInfrastructureTests.cs` | 91 |
 | `TestStyleCascadeResolvesVariablesStatesAndSpecificity` | `RuntimeInfrastructureTests` | `static void TestStyleCascadeResolvesVariablesStatesAndSpecificity()` | `YamaEngine.Tests/RuntimeInfrastructureTests.cs` | 32 |
+| `TestSubsystemRegistryDiagnostics` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryDiagnostics()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 178 |
+| `TestSubsystemRegistryDomainCounts` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryDomainCounts()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 135 |
+| `TestSubsystemRegistryDomain_AI` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryDomain_AI()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 148 |
+| `TestSubsystemRegistryDomain_Animation` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryDomain_Animation()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 153 |
+| `TestSubsystemRegistryDomain_Assets` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryDomain_Assets()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 158 |
+| `TestSubsystemRegistryDomain_Audio` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryDomain_Audio()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 163 |
+| `TestSubsystemRegistryDomain_Build` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryDomain_Build()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 168 |
+| `TestSubsystemRegistryDomain_Cel2D` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryDomain_Cel2D()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 173 |
+| `TestSubsystemRegistryFindUnknown` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryFindUnknown()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 125 |
+| `TestSubsystemRegistryShape` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryShape()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 13 |
+| `TestSubsystemRegistryTypes_0000_0200` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryTypes_0000_0200()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 23 |
+| `TestSubsystemRegistryTypes_0200_0400` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryTypes_0200_0400()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 40 |
+| `TestSubsystemRegistryTypes_0400_0600` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryTypes_0400_0600()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 57 |
+| `TestSubsystemRegistryTypes_0600_0800` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryTypes_0600_0800()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 74 |
+| `TestSubsystemRegistryTypes_0800_1000` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryTypes_0800_1000()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 91 |
+| `TestSubsystemRegistryTypes_1000_1119` | `SubsystemRegistryTests` | `static void TestSubsystemRegistryTypes_1000_1119()` | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 108 |
 | `TestSwapchainImageCountSelection` | `VulkanBackendTests` | `static void TestSwapchainImageCountSelection()` | `YamaEngine.Tests/VulkanBackendTests.cs` | 294 |
 | `TestSweepAndPruneDetectsOverlapAndPredictive` | `BroadphaseRealTests` | `static void TestSweepAndPruneDetectsOverlapAndPredictive()` | `YamaEngine.Tests/BroadphaseRealTests.cs` | 117 |
 | `TestSwimFilter` | `NavMeshQueryRealDepthTests` | `static void TestSwimFilter()` | `YamaEngine.Tests/NavMeshQueryRealDepthTests.cs` | 193 |

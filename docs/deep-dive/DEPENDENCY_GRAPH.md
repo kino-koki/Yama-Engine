@@ -7,8 +7,8 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 依赖边 | 345 |
-| 涉及源命名空间 | 79 |
+| 依赖边 | 346 |
+| 涉及源命名空间 | 80 |
 | 涉及目标命名空间 | 79 |
 
 ---
@@ -31,7 +31,7 @@
 | `YamaEngine.Bricks.UI` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Vfx` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.World` | `YamaEngine.Bricks` | 200 |
-| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 198 |
+| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 199 |
 | `YamaEngine.Scripting` | `YamaEngine.ECS` | 188 |
 | `YamaEngine.Rendering` | `YamaEngine.ECS` | 156 |
 | `YamaEngine.AI` | `YamaEngine.ECS` | 153 |
@@ -258,6 +258,7 @@
 | `YamaEngine.Runtime.Physics` | `YamaEngine.Physics` | 4 |
 | `YamaEngine.Shaders` | `YamaEngine.RHI` | 4 |
 | `YamaEngine.Skinning` | `YamaEngine.Modeling` | 4 |
+| `YamaEngine.Tests` | `YamaEngine.Diagnostics` | 4 |
 | `YamaEngine.Tests` | `YamaEngine.Skinning` | 4 |
 | `PhysDiag` | `YamaEngine.Physics.Real` | 3 |
 | `YamaEditor.Controls` | `Windows.System` | 3 |
@@ -271,7 +272,6 @@
 | `YamaEngine.Rendering` | `YamaEngine.Assets.Importers` | 3 |
 | `YamaEngine.Rendering` | `YamaEngine.DCC` | 3 |
 | `YamaEngine.Skinning` | `YamaEngine.Assets` | 3 |
-| `YamaEngine.Tests` | `YamaEngine.Diagnostics` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.Editor.Panels` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.Materials` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.NPC.Runtime` | 3 |
@@ -336,6 +336,7 @@
 | `YamaEditor` | `YamaEngine.ECS` | 1 |
 | `YamaEditor` | `YamaEngine.Projects` | 1 |
 | `YamaEditor.Controls` | `YamaEngine.Shaders` | 1 |
+| `YamaEngine.Bricks` | `YamaEngine.Diagnostics` | 1 |
 | `YamaEngine.CodeEditing` | `YamaEngine.RHI` | 1 |
 | `YamaEngine.Editor` | `YamaEngine.Config` | 1 |
 | `YamaEngine.Editor.Panels` | `YamaEngine.Audio` | 1 |
