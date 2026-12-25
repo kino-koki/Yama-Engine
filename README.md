@@ -105,7 +105,7 @@
 
 > **有效代码口径（2026-12-25 起作为主指标）**：`python3 scripts/effective_code_audit.py` 实测
 > **967,812 行有效代码**（= A 活跃实现 904,351 + T 门禁实际执行的测试码 63,461），
-> 占「csproj 编译集 + 门禁测试码」968,155 行的 **99.96%**、占全仓可计行文本的 44.80%。
+> 占「csproj 编译集 + 门禁测试码」968,155 行的 **99.96%**、占全仓可计行文本的 44.77%。
 > 判定已剔除注释、字符串字面量与逐字字符串内容：只有「编译集内被其他编译文件真实引用类型名」
 > 和「由 XunitAdapter 发现并在 dotnet test 中执行」的代码才算数；逐文件明细见 `docs/effective_code_ledger.csv`，
 > 口径与边界见 `docs/EFFECTIVE_CODE_AUDIT.md`。`scripts/gen_subsystem_registry.py` 用 1111 个真实

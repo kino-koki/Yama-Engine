@@ -177,7 +177,7 @@ Git Data API（`git/trees`）写入 `.github/workflows/` 路径同样返回 404�
 | T 门禁测试码 | 63275 | 63461 |
 | **有效代码 A+T** | **852902** | **967812** |
 | 占「编译集 + 测试码」 | — | 99.96% |
-| 占全仓可计行文本 | 39.74% | 44.80% |
+| 占全仓可计行文本 | 39.74% | 44.77% |
 
 `scripts/gen_subsystem_registry.py` 采集 B/C 级文件的 1111 个 public 顶层类型，以真实 `typeof` 登记；
 `SubsystemRegistryTests.cs` 分段逐个核对，装配器诊断引用注册表使其自身升 A。清单快照固化在
