@@ -1,24 +1,24 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 219 个 C# 文件、244 个类型声明、3277 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 220 个 C# 文件、245 个类型声明、3288 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 219 |
-| 类型声明 | 244 |
-| 公开/受保护成员 | 3277 |
+| C# 文件 | 220 |
+| 类型声明 | 245 |
+| 公开/受保护成员 | 3288 |
 | 带 XML/行注释的类型 | 85 |
-| 源码行数（含注释与空行） | 60817 |
+| 源码行数（含注释与空行） | 60964 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Tests` — 244 个类型
+- `YamaEngine.Tests` — 245 个类型
 
 ## 类型与成员
 
@@ -5968,6 +5968,33 @@
 | `static void TestCapabilityProbeInvoke_010_020()` | 45 |  |
 | `static void TestCapabilityProbeInvoke_020_025()` | 56 |  |
 | `static void TestCapabilityProbeInvokeAll()` | 67 |  |
+
+### 源文件 `YamaEngine.Tests/SubsystemExecutionPlanTests.cs`
+
+该文件 147 行；下列 1 个类型声明。
+文件级 using（4）：`System`, `System.Collections.Generic`, `YamaEngine.Runtime`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.SubsystemExecutionPlanTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/SubsystemExecutionPlanTests.cs:10`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：11
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestExecutionPlanShape()` | 13 |  |
+| `static void TestExecutionPlanKindCounts()` | 25 |  |
+| `static void TestExecutionPlanRun_000_020()` | 47 |  |
+| `static void TestExecutionPlanRun_020_040()` | 58 |  |
+| `static void TestExecutionPlanRun_040_060()` | 69 |  |
+| `static void TestExecutionPlanRun_060_080()` | 80 |  |
+| `static void TestExecutionPlanRun_080_100()` | 91 |  |
+| `static void TestExecutionPlanRun_100_120()` | 102 |  |
+| `static void TestExecutionPlanRun_120_140()` | 113 |  |
+| `static void TestExecutionPlanRun_140_151()` | 124 |  |
+| `static void TestExecutionPlanRunAllAndDiagnostics()` | 135 |  |
 
 ### 源文件 `YamaEngine.Tests/SubsystemRegistryTests.cs`
 

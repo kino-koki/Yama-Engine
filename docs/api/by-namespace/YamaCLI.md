@@ -15,4 +15,4 @@
 
 | 类型 | 类别 | 成员数 | 源文件 | 行 |
 | --- | --- | ---: | --- | ---: |
-| `Program` | `class` | 1 | `YamaCLI/Program.cs` | 11 |
+| `Program` | `class` | 1 | `YamaCLI/Program.cs` | 12 |

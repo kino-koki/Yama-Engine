@@ -1,0 +1,2426 @@
+{
+ "generator": "scripts/gen_subsystem_runtime.py",
+ "note": "稳定采集：注册表清单文件 + Bricks 组件目录；field 方式弱于 method，已单列",
+ "entries": [
+  {
+   "file": "YamaEngine/AI/GoalOrientedActionPlanningSystem.cs",
+   "lines": 894,
+   "domain": "AI",
+   "kind": "ctor",
+   "type": "YamaEngine.AI.GOAPAction_MoveTo",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/AI/MassCrowdSystem.cs",
+   "lines": 1797,
+   "domain": "AI",
+   "kind": "ctor",
+   "type": "YamaEngine.AI.MassCrowdSystem",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Animation/AnimBlendNode.cs",
+   "lines": 618,
+   "domain": "Animation",
+   "kind": "ctor",
+   "type": "YamaEngine.Animation.AnimBlendSpaceNode",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Animation/MovieRenderQueueSystem.cs",
+   "lines": 1758,
+   "domain": "Animation",
+   "kind": "field",
+   "type": "YamaEngine.Animation.MovieFrameRange",
+   "member": "FrameCount",
+   "ftype": "int",
+   "via": "default"
+  },
+  {
+   "file": "YamaEngine/Animation/PoseAssetSystem.cs",
+   "lines": 204,
+   "domain": "Animation",
+   "kind": "ctor",
+   "type": "YamaEngine.Animation.PoseEntry",
+   "member": "ctor",
+   "args": [
+    "string",
+    "int"
+   ]
+  },
+  {
+   "file": "YamaEngine/Audio/Audio3DSpatialSystem.cs",
+   "lines": 514,
+   "domain": "Audio",
+   "kind": "method",
+   "type": "YamaEngine.Audio.Middleware.MWAudioOcclusion",
+   "member": "SmoothOcclusion",
+   "args": [
+    "float",
+    "float",
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Audio/AudioBankSystem.cs",
+   "lines": 656,
+   "domain": "Audio",
+   "kind": "ctor",
+   "type": "YamaEngine.Audio.AudioMemoryPool",
+   "member": "ctor",
+   "args": [
+    "int"
+   ]
+  },
+  {
+   "file": "YamaEngine/Audio/AudioBusSystem.cs",
+   "lines": 879,
+   "domain": "Audio",
+   "kind": "ctor",
+   "type": "YamaEngine.Audio.Middleware.MWAudioMixer",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Audio/AudioDSP.cs",
+   "lines": 206,
+   "domain": "Audio",
+   "kind": "method",
+   "type": "YamaEngine.Audio.AudioDSP",
+   "member": "GenerateSineWave",
+   "args": [
+    "float",
+    "float",
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Audio/AudioDemo.cs",
+   "lines": 94,
+   "domain": "Audio",
+   "kind": "method",
+   "type": "YamaEngine.Audio.AudioDemo",
+   "member": "CreateTestTone",
+   "args": [
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Audio/AudioSyncSystem.cs",
+   "lines": 765,
+   "domain": "Audio",
+   "kind": "field",
+   "type": "YamaEngine.Audio.MIDISync",
+   "member": "PPQN",
+   "ftype": "int",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/Audio/FMODAudioSystem.cs",
+   "lines": 589,
+   "domain": "Audio",
+   "kind": "field",
+   "type": "YamaEngine.Audio.FMODNative",
+   "member": "FMOD_DEFAULT",
+   "ftype": "uint",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/Audio/MetaSounds/MetaSoundPresets.cs",
+   "lines": 118,
+   "domain": "Audio",
+   "kind": "method",
+   "type": "YamaEngine.Audio.MetaSounds.MetaSoundPresets",
+   "member": "SubBass",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Build/AssetBundleSystem.cs",
+   "lines": 1046,
+   "domain": "Build",
+   "kind": "method",
+   "type": "YamaEngine.Build.AssetBundleManifest",
+   "member": "FromJson",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/Build/BuildCacheSystem.cs",
+   "lines": 435,
+   "domain": "Build",
+   "kind": "method",
+   "type": "YamaEngine.Build.BuildCacheSystem",
+   "member": "GenerateCacheKey",
+   "args": [
+    "string",
+    "string",
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/Cel2D/Cel9Slice.cs",
+   "lines": 166,
+   "domain": "Cel2D",
+   "kind": "ctor",
+   "type": "YamaEngine.Cel2D.Cel9SliceBorder",
+   "member": "ctor",
+   "args": [
+    "float",
+    "float",
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Cel2D/CelGame2D.cs",
+   "lines": 224,
+   "domain": "Cel2D",
+   "kind": "method",
+   "type": "YamaEngine.Cel2D.CelGame2D",
+   "member": "CreateDefaultScene",
+   "args": [
+    "int",
+    "int"
+   ]
+  },
+  {
+   "file": "YamaEngine/Cel2D/CelSkeletalAnimation.cs",
+   "lines": 358,
+   "domain": "Cel2D",
+   "kind": "method",
+   "type": "YamaEngine.Cel2D.CelSkeletalAnimator2D",
+   "member": "LerpAngle",
+   "args": [
+    "float",
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Core/CheatManager.cs",
+   "lines": 243,
+   "domain": "Core",
+   "kind": "method",
+   "type": "YamaEngine.Core.CheatManager",
+   "member": "Execute",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/Core/GameFeaturesSystem.cs",
+   "lines": 1343,
+   "domain": "Core",
+   "kind": "method",
+   "type": "YamaEngine.Core.PluginManifest",
+   "member": "FromJson",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/DCC/DccConnectorCatalog.cs",
+   "lines": 50,
+   "domain": "DCC",
+   "kind": "method",
+   "type": "YamaEngine.DCC.DccConnectorCatalog",
+   "member": "CreateDefault",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/DataSystem/EngineSerializerReal.cs",
+   "lines": 1202,
+   "domain": "DataSystem",
+   "kind": "ctor",
+   "type": "YamaEngine.DataSystem.BinaryFormatWriter",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/DataSystem/LocalizationStringSystem.cs",
+   "lines": 404,
+   "domain": "DataSystem",
+   "kind": "method",
+   "type": "YamaEngine.DataSystem.FTextFromTable",
+   "member": "Create",
+   "args": [
+    "string",
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/DataSystem/SmartEnumSystem.cs",
+   "lines": 355,
+   "domain": "DataSystem",
+   "kind": "method",
+   "type": "YamaEngine.DataSystem.SmartEnumRegistry",
+   "member": "GetValues",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/Diagnostics/AdvancedDiagnosticsInfrastructure.cs",
+   "lines": 164,
+   "domain": "Diagnostics",
+   "kind": "ctor",
+   "type": "YamaEngine.Diagnostics.AdvancedProfileSummary",
+   "member": "ctor",
+   "args": [
+    "int",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ]
+  },
+  {
+   "file": "YamaEngine/Diagnostics/FrameDebugger.cs",
+   "lines": 142,
+   "domain": "Diagnostics",
+   "kind": "method",
+   "type": "YamaEngine.Diagnostics.FrameDebugger",
+   "member": "GetCapturedFrames",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Diagnostics/LogConsoleSystem.cs",
+   "lines": 40,
+   "domain": "Diagnostics",
+   "kind": "prop",
+   "type": "YamaEngine.Diagnostics.LogConsoleSystem",
+   "member": "IsEnabled"
+  },
+  {
+   "file": "YamaEngine/Diagnostics/PerformanceMonitor.cs",
+   "lines": 80,
+   "domain": "Diagnostics",
+   "kind": "method",
+   "type": "YamaEngine.Diagnostics.PerformanceMonitor",
+   "member": "GetFrameReport",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Diagnostics/ProfilerRemoteViewer.cs",
+   "lines": 775,
+   "domain": "Diagnostics",
+   "kind": "field",
+   "type": "YamaEngine.Diagnostics.RemoteProfilerProtocol",
+   "member": "Version",
+   "ftype": "int",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/ECS/ComponentSystemGroup.cs",
+   "lines": 433,
+   "domain": "ECS",
+   "kind": "method",
+   "type": "YamaEngine.ECS.DefaultSystemGroupSetup",
+   "member": "CreateDefault",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/ECS/EntitySparseSet.cs",
+   "lines": 602,
+   "domain": "ECS",
+   "kind": "ctor",
+   "type": "YamaEngine.ECS.EntitySparseSet",
+   "member": "ctor",
+   "args": [
+    "int"
+   ]
+  },
+  {
+   "file": "YamaEngine/Editor/CodeOss/YamaCodeOssBridge.cs",
+   "lines": 90,
+   "domain": "Editor",
+   "kind": "ctor",
+   "type": "YamaEngine.Editor.CodeOss.YamaCodeOssBridge",
+   "member": "ctor",
+   "args": [
+    "string",
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/Editor/GizmoSystem.cs",
+   "lines": 1334,
+   "domain": "Editor",
+   "kind": "ctor",
+   "type": "YamaEngine.Editor.TransformGizmo",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/GameFramework/DeferredCallQueue.cs",
+   "lines": 94,
+   "domain": "GameFramework",
+   "kind": "prop",
+   "type": "YamaEngine.GameFramework.DeferredCallQueue",
+   "member": "PendingCount"
+  },
+  {
+   "file": "YamaEngine/GameFramework/TimerNode.cs",
+   "lines": 124,
+   "domain": "GameFramework",
+   "kind": "ctor",
+   "type": "YamaEngine.GameFramework.TimerNode",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AIBricks1.cs",
+   "lines": 3760,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.AI.BkAIxBehaviorCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AIBricks2.cs",
+   "lines": 3762,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.AI.BkAIxGoalCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AIBricks3.cs",
+   "lines": 3763,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.AI.BkAIxSequenceCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AIBricks4.cs",
+   "lines": 3768,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.AI.BkAIxThreatCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AIBricks5.cs",
+   "lines": 3764,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.AI.BkAIxScheduleCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AnimationBricks1.cs",
+   "lines": 3747,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Animation.BkAniClipCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AnimationBricks2.cs",
+   "lines": 3743,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Animation.BkAniLayerCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AnimationBricks3.cs",
+   "lines": 3744,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Animation.BkAniCurveCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AnimationBricks4.cs",
+   "lines": 3746,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Animation.BkAniRootMotionCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AnimationBricks5.cs",
+   "lines": 3742,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Animation.BkAniWeightCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AudioBricks1.cs",
+   "lines": 3757,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Audio.BkAudSourceCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AudioBricks2.cs",
+   "lines": 3759,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Audio.BkAudFilterCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AudioBricks3.cs",
+   "lines": 3768,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Audio.BkAudLimiterCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AudioBricks4.cs",
+   "lines": 3762,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Audio.BkAudAttenuationCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/AudioBricks5.cs",
+   "lines": 3763,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Audio.BkAudGroupCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs",
+   "lines": 4888,
+   "domain": "Gameplay",
+   "kind": "method",
+   "type": "YamaEngine.Bricks.BrickCatalogWiring",
+   "member": "RegisteredBudget",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs",
+   "lines": 3741,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Diagnostics.BkDiaCounterCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs",
+   "lines": 3742,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Diagnostics.BkDiaTraceCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/DiagnosticsBricks3.cs",
+   "lines": 3747,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Diagnostics.BkDiaHeatmapCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/DiagnosticsBricks4.cs",
+   "lines": 3743,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Diagnostics.BkDiaWatchdogCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/DiagnosticsBricks5.cs",
+   "lines": 3745,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Diagnostics.BkDiaStackCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/GameplayBricks1.cs",
+   "lines": 3764,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Gameplay.BkGamHealthCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/GameplayBricks2.cs",
+   "lines": 3772,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Gameplay.BkGamScoreCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/GameplayBricks3.cs",
+   "lines": 3772,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Gameplay.BkGamTriggerCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/GameplayBricks4.cs",
+   "lines": 3767,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Gameplay.BkGamCooldownCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/GameplayBricks5.cs",
+   "lines": 3760,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Gameplay.BkGamCameraCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/NetworkBricks1.cs",
+   "lines": 3756,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Network.BkNetReplicateCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/NetworkBricks2.cs",
+   "lines": 3765,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Network.BkNetInterpolationCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/NetworkBricks3.cs",
+   "lines": 3763,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Network.BkNetBandwidthCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/NetworkBricks4.cs",
+   "lines": 3766,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Network.BkNetHeartbeatCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/NetworkBricks5.cs",
+   "lines": 3765,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Network.BkNetSerializerCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs",
+   "lines": 3769,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Physics.BkPhyRigidBodyCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/PhysicsBricks2.cs",
+   "lines": 3766,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Physics.BkPhyDamperCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/PhysicsBricks3.cs",
+   "lines": 3764,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Physics.BkPhyInertiaCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/PhysicsBricks4.cs",
+   "lines": 3767,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Physics.BkPhyBuoyancyCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/PhysicsBricks5.cs",
+   "lines": 3765,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Physics.BkPhyContactCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/RenderingBricks1.cs",
+   "lines": 3762,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Rendering.BkRenMeshCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/RenderingBricks2.cs",
+   "lines": 3765,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Rendering.BkRenCullingCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/RenderingBricks3.cs",
+   "lines": 3761,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Rendering.BkRenFogVolumeCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/RenderingBricks4.cs",
+   "lines": 3768,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Rendering.BkRenLodCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/RenderingBricks5.cs",
+   "lines": 3759,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Rendering.BkRenTrailCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/TransformBricks1.cs",
+   "lines": 3784,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Transform.BkTraPositionCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/TransformBricks2.cs",
+   "lines": 3784,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Transform.BkTraAnchorCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/TransformBricks3.cs",
+   "lines": 3784,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Transform.BkTraDepthCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/TransformBricks4.cs",
+   "lines": 3784,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Transform.BkTraBoundsCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/TransformBricks5.cs",
+   "lines": 3784,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Transform.BkTraTwistCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/UIBricks1.cs",
+   "lines": 3768,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.UI.BkUIxPanelCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/UIBricks2.cs",
+   "lines": 3765,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.UI.BkUIxCanvasCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/UIBricks3.cs",
+   "lines": 3767,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.UI.BkUIxScrollCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/UIBricks4.cs",
+   "lines": 3765,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.UI.BkUIxToggleCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/UIBricks5.cs",
+   "lines": 3768,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.UI.BkUIxTransitionCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/VfxBricks1.cs",
+   "lines": 3766,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Vfx.BkVfxEmitterCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/VfxBricks2.cs",
+   "lines": 3763,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Vfx.BkVfxNoiseCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/VfxBricks3.cs",
+   "lines": 3764,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Vfx.BkVfxTrailCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/VfxBricks4.cs",
+   "lines": 3767,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Vfx.BkVfxSplashCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/VfxBricks5.cs",
+   "lines": 3764,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.Vfx.BkVfxDistortionCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/WorldBricks1.cs",
+   "lines": 3760,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.World.BkWorChunkCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/WorldBricks2.cs",
+   "lines": 3758,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.World.BkWorTimeOfDayCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/WorldBricks3.cs",
+   "lines": 3760,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.World.BkWorSkyCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/WorldBricks4.cs",
+   "lines": 3766,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.World.BkWorLightProbeCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/Bricks/WorldBricks5.cs",
+   "lines": 3758,
+   "domain": "Gameplay",
+   "kind": "component",
+   "type": "YamaEngine.Bricks.World.BkWorSettlementCompact",
+   "member": "Lifecycle"
+  },
+  {
+   "file": "YamaEngine/Gameplay/GameplayFrameworkFull.cs",
+   "lines": 2519,
+   "domain": "Gameplay",
+   "kind": "method",
+   "type": "YamaEngine.Gameplay.Full.GameplayBridge",
+   "member": "CreateBridgedWorld",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Gameplay/GameplayTargetingSystem.cs",
+   "lines": 1591,
+   "domain": "Gameplay",
+   "kind": "method",
+   "type": "YamaEngine.Gameplay.TargetingPresetFactory",
+   "member": "CreateSelf",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Gameplay/NPCDialogSystem.cs",
+   "lines": 1298,
+   "domain": "Gameplay",
+   "kind": "method",
+   "type": "YamaEngine.Gameplay.ConditionFactory",
+   "member": "Create",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/Input/InputActionAssetSerialization.cs",
+   "lines": 614,
+   "domain": "Input",
+   "kind": "method",
+   "type": "YamaEngine.Input.Enhanced.InputActionAssetSerialization",
+   "member": "DeserializeFromJson",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/Localization/PluralRulesSystem.cs",
+   "lines": 639,
+   "domain": "Localization",
+   "kind": "ctor",
+   "type": "YamaEngine.Localization.PluralRuleSet",
+   "member": "ctor",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/Memory/ObjectPool.cs",
+   "lines": 433,
+   "domain": "Memory",
+   "kind": "ctor",
+   "type": "YamaEngine.Memory.MemoryPool",
+   "member": "ctor",
+   "args": [
+    "int",
+    "int"
+   ]
+  },
+  {
+   "file": "YamaEngine/MicroCluster/MicroClusterComputeShaders.cs",
+   "lines": 1611,
+   "domain": "MicroCluster",
+   "kind": "method",
+   "type": "YamaEngine.MicroCluster.MicroClusterComputeShaders",
+   "member": "GetClusterCullCSSource",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Modeling/BooleanOperations.cs",
+   "lines": 1507,
+   "domain": "Modeling",
+   "kind": "field",
+   "type": "YamaEngine.Modeling.BoolMathUtil",
+   "member": "Epsilon",
+   "ftype": "float",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/NPC/NpcBrainWiring.cs",
+   "lines": 114,
+   "domain": "NPC",
+   "kind": "field",
+   "type": "YamaEngine.NPC.NpcBrainKeys",
+   "member": "Brain",
+   "ftype": "string",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/NPC/PhysicsEmotionCrowdBridge.cs",
+   "lines": 131,
+   "domain": "NPC",
+   "kind": "field",
+   "type": "YamaEngine.NPC.ExplosionEvent",
+   "member": "Radius",
+   "ftype": "float",
+   "via": "default"
+  },
+  {
+   "file": "YamaEngine/NPC/Runtime/NpcRuntimeScale.cs",
+   "lines": 167,
+   "domain": "NPC",
+   "kind": "ctor",
+   "type": "YamaEngine.NPC.Runtime.NpcRtRingLog",
+   "member": "ctor",
+   "args": [
+    "int"
+   ]
+  },
+  {
+   "file": "YamaEngine/NPC/Runtime/SimulationCoordinator.cs",
+   "lines": 302,
+   "domain": "NPC",
+   "kind": "method",
+   "type": "YamaEngine.NPC.Runtime.SimulationCoordinator",
+   "member": "VerifyDeterminism",
+   "args": [
+    "string",
+    "float",
+    "int"
+   ]
+  },
+  {
+   "file": "YamaEngine/Particles/FlowVFXDataChannel.cs",
+   "lines": 970,
+   "domain": "Particles",
+   "kind": "field",
+   "type": "YamaEngine.Particles.DataChannelElement",
+   "member": "Stride",
+   "ftype": "int",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/Particles/FlowVFXSimulationReal.cs",
+   "lines": 526,
+   "domain": "Particles",
+   "kind": "ctor",
+   "type": "YamaEngine.Particles.FlowVFXSimulationReal",
+   "member": "ctor",
+   "args": [
+    "int"
+   ]
+  },
+  {
+   "file": "YamaEngine/Particles/GPUParticleCompute.cs",
+   "lines": 1957,
+   "domain": "Particles",
+   "kind": "method",
+   "type": "YamaEngine.Particles.GPUCurveSampler",
+   "member": "GenerateSamplerHLSL",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Physics/CharacterController.cs",
+   "lines": 453,
+   "domain": "Physics",
+   "kind": "field",
+   "type": "YamaEngine.Physics.CharacterStateSnapshot",
+   "member": "Jumped",
+   "ftype": "bool",
+   "via": "default"
+  },
+  {
+   "file": "YamaEngine/Physics/CharacterControllerReal.cs",
+   "lines": 784,
+   "domain": "Physics",
+   "kind": "ctor",
+   "type": "YamaEngine.Physics.CharacterMoveResult",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Physics/EnhancedFluidSystem.cs",
+   "lines": 811,
+   "domain": "Physics",
+   "kind": "ctor",
+   "type": "YamaEngine.Physics.RippleField",
+   "member": "ctor",
+   "args": [
+    "int",
+    "int",
+    "float",
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Physics/FluidParticleSystem.cs",
+   "lines": 683,
+   "domain": "Physics",
+   "kind": "method",
+   "type": "YamaEngine.Physics.SPHKernel",
+   "member": "Poly6",
+   "args": [
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Physics/Innovations/SmartEdgeFilterSettings.cs",
+   "lines": 57,
+   "domain": "Physics",
+   "kind": "field",
+   "type": "YamaEngine.Physics.SmartEdgeFilterSettings",
+   "member": "DefaultThresholdRadians",
+   "ftype": "float",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/Physics/MagnetismSystem.cs",
+   "lines": 946,
+   "domain": "Physics",
+   "kind": "ctor",
+   "type": "YamaEngine.Physics.MagneticBody",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Physics/Reality/RealityScenarios.cs",
+   "lines": 152,
+   "domain": "Physics",
+   "kind": "method",
+   "type": "YamaEngine.Physics.Reality.RealityScenarioLibrary",
+   "member": "WoodFireSpread",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Platform/AndroidAdapter.cs",
+   "lines": 788,
+   "domain": "Platform",
+   "kind": "method",
+   "type": "YamaEngine.Platform.AndroidDeviceInfo",
+   "member": "IdentifyGPUType",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/Platform/PlatformAbstractionLayer.cs",
+   "lines": 912,
+   "domain": "Platform",
+   "kind": "prop",
+   "type": "YamaEngine.Platform.PlatformFactory",
+   "member": "IsCreated"
+  },
+  {
+   "file": "YamaEngine/RHI/RHIDeviceExtensions.cs",
+   "lines": 856,
+   "domain": "RHI",
+   "kind": "field",
+   "type": "YamaEngine.RHI.RHIDeviceExtensionsVersion",
+   "member": "Version",
+   "ftype": "string",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/RHI/RHIResourceTracker.cs",
+   "lines": 557,
+   "domain": "RHI",
+   "kind": "field",
+   "type": "YamaEngine.RHI.RHIResourceTrackerVersion",
+   "member": "Version",
+   "ftype": "string",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/Reality/EquationOfState.cs",
+   "lines": 61,
+   "domain": "Reality",
+   "kind": "method",
+   "type": "YamaEngine.Reality.EquationOfState",
+   "member": "CohesionFactor",
+   "args": [
+    "float",
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Reality/NativeKernel.cs",
+   "lines": 235,
+   "domain": "Reality",
+   "kind": "prop",
+   "type": "YamaEngine.Reality.NativeKernel",
+   "member": "IsAvailable"
+  },
+  {
+   "file": "YamaEngine/Reality/RealityPhysicsWorld.cs",
+   "lines": 119,
+   "domain": "Reality",
+   "kind": "ctor",
+   "type": "YamaEngine.Reality.RealityPhysicsWorld",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Reality/YrCombustionScenario.cs",
+   "lines": 152,
+   "domain": "Reality",
+   "kind": "ctor",
+   "type": "YamaEngine.Reality.YrScenarioFrame",
+   "member": "ctor",
+   "args": [
+    "int",
+    "float",
+    "float",
+    "int",
+    "double"
+   ]
+  },
+  {
+   "file": "YamaEngine/Reality/YrDistributedCombustion.cs",
+   "lines": 289,
+   "domain": "Reality",
+   "kind": "field",
+   "type": "YamaEngine.Reality.YrDistributedCombustion",
+   "member": "Fuel",
+   "ftype": "int",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/Reality/YrPhysicsPipeline.cs",
+   "lines": 458,
+   "domain": "Reality",
+   "kind": "field",
+   "type": "YamaEngine.Reality.YrFrameStats",
+   "member": "Tick",
+   "ftype": "long",
+   "via": "default"
+  },
+  {
+   "file": "YamaEngine/Rendering/AdvancedShadowPipeline.cs",
+   "lines": 1274,
+   "domain": "Rendering",
+   "kind": "method",
+   "type": "YamaEngine.Rendering.SoftShadowAlgorithms",
+   "member": "VSM",
+   "args": [
+    "float",
+    "float",
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Rendering/DeferredAdvancedPipeline.cs",
+   "lines": 169,
+   "domain": "Rendering",
+   "kind": "field",
+   "type": "YamaEngine.Rendering.DeferredAdvancedPipeline",
+   "member": "StageCount",
+   "ftype": "int",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/Rendering/DeferredRenderPipeline.cs",
+   "lines": 280,
+   "domain": "Rendering",
+   "kind": "method",
+   "type": "YamaEngine.Rendering.DeferredRenderPipeline",
+   "member": "GenerateSSAOKernel",
+   "args": [
+    "int"
+   ]
+  },
+  {
+   "file": "YamaEngine/Rendering/DemoSceneGenerator.cs",
+   "lines": 552,
+   "domain": "Rendering",
+   "kind": "method",
+   "type": "YamaEngine.Rendering.DemoSceneGenerator",
+   "member": "GenerateDemoScene",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Rendering/EyeRenderer.cs",
+   "lines": 1308,
+   "domain": "Rendering",
+   "kind": "method",
+   "type": "YamaEngine.Rendering.EyeComponent",
+   "member": "CreateDefault",
+   "args": [
+    "bool"
+   ]
+  },
+  {
+   "file": "YamaEngine/Rendering/HairRenderingSystem.cs",
+   "lines": 837,
+   "domain": "Rendering",
+   "kind": "method",
+   "type": "YamaEngine.Rendering.HairColorCalculator",
+   "member": "ComputeMelaninColor",
+   "args": [
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs",
+   "lines": 1104,
+   "domain": "Rendering",
+   "kind": "method",
+   "type": "YamaEngine.Rendering.NaniteQEM",
+   "member": "FromPlane",
+   "args": [
+    "float",
+    "float",
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Rendering/PlanarReflectionSystem.cs",
+   "lines": 1221,
+   "domain": "Rendering",
+   "kind": "method",
+   "type": "YamaEngine.Rendering.PlanarReflectionComponent",
+   "member": "CreateFloor",
+   "args": [
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Rendering/ProceduralSkySystem.cs",
+   "lines": 1216,
+   "domain": "Rendering",
+   "kind": "field",
+   "type": "YamaEngine.Rendering.SkyCapture",
+   "member": "LowRes",
+   "ftype": "int",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs",
+   "lines": 960,
+   "domain": "Rendering",
+   "kind": "method",
+   "type": "YamaEngine.Rendering.SSGISampleGenerator",
+   "member": "GenerateMultiBounceSamples",
+   "args": [
+    "int",
+    "int"
+   ]
+  },
+  {
+   "file": "YamaEngine/Rendering/SkinRenderingSystem.cs",
+   "lines": 365,
+   "domain": "Rendering",
+   "kind": "method",
+   "type": "YamaEngine.Rendering.WrappedDiffuseSSS",
+   "member": "WrappedCosine",
+   "args": [
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Rendering/SubsurfaceScattering.cs",
+   "lines": 830,
+   "domain": "Rendering",
+   "kind": "method",
+   "type": "YamaEngine.Rendering.BurleySSSMapping",
+   "member": "EvaluateDiffusionProfile",
+   "args": [
+    "float",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Rendering/Water/Real/EfficientWaterRenderer.cs",
+   "lines": 530,
+   "domain": "Rendering",
+   "kind": "ctor",
+   "type": "YamaEngine.Rendering.Water.Real.WaterGeometry",
+   "member": "ctor",
+   "args": [
+    "int",
+    "float"
+   ]
+  },
+  {
+   "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
+   "lines": 697,
+   "domain": "Runtime",
+   "kind": "ctor",
+   "type": "YamaEngine.Runtime.AsyncComputeManager",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Runtime/GeneratedCatalog/RuntimeGeneratedCatalogCore.cs",
+   "lines": 72,
+   "domain": "Runtime",
+   "kind": "method",
+   "type": "YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap",
+   "member": "CreateDefault",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Scripting/ScriptTemplates.cs",
+   "lines": 353,
+   "domain": "Scripting",
+   "kind": "method",
+   "type": "YamaEngine.Scripting.ScriptTemplates",
+   "member": "GetTemplate",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/UI/CanvasLayer.cs",
+   "lines": 225,
+   "domain": "UI",
+   "kind": "ctor",
+   "type": "YamaEngine.UI.CanvasLayerReal",
+   "member": "ctor",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/UI/ResourceSaver.cs",
+   "lines": 106,
+   "domain": "UI",
+   "kind": "method",
+   "type": "YamaEngine.UI.TextResourceSerializer",
+   "member": "Deserialize",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/VisualScript/StateMachineGraphSystem.cs",
+   "lines": 1036,
+   "domain": "VisualScript",
+   "kind": "method",
+   "type": "YamaEngine.VisualScript.StateGraphNode",
+   "member": "FromJson",
+   "args": [
+    "string"
+   ]
+  },
+  {
+   "file": "YamaEngine/Vulkan/VulkanBarrierOptimizer.cs",
+   "lines": 817,
+   "domain": "Vulkan",
+   "kind": "ctor",
+   "type": "YamaEngine.Vulkan.VulkanBarrierOptimizer",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Vulkan/VulkanCommandPoolManager.cs",
+   "lines": 792,
+   "domain": "Vulkan",
+   "kind": "field",
+   "type": "YamaEngine.Vulkan.CommandPoolVersion",
+   "member": "Version",
+   "ftype": "string",
+   "via": "static"
+  },
+  {
+   "file": "YamaEngine/Vulkan/VulkanPipelineCache.cs",
+   "lines": 1427,
+   "domain": "Vulkan",
+   "kind": "ctor",
+   "type": "YamaEngine.Vulkan.GraphicsPipelineStateBuilder",
+   "member": "ctor",
+   "args": []
+  },
+  {
+   "file": "YamaEngine/Vulkan/VulkanSyncManager.cs",
+   "lines": 1131,
+   "domain": "Vulkan",
+   "kind": "method",
+   "type": "YamaEngine.Vulkan.SyncManagerTestStub",
+   "member": "TestFenceFrameIndex",
+   "args": [
+    "int",
+    "int",
+    "int"
+   ]
+  }
+ ],
+ "skipped": {
+  "无可安全执行入口": 90
+ },
+ "rows": [
+  {
+   "文件": "YamaEngine/AI/EnhancedPerceptionSystem.cs",
+   "行数": 809
+  },
+  {
+   "文件": "YamaEngine/AI/GoalOrientedActionPlanningSystem.cs",
+   "行数": 894
+  },
+  {
+   "文件": "YamaEngine/AI/LLMConfigFactory.cs",
+   "行数": 69
+  },
+  {
+   "文件": "YamaEngine/AI/MassCrowdSystem.cs",
+   "行数": 1797
+  },
+  {
+   "文件": "YamaEngine/AI/PathSmoother.cs",
+   "行数": 706
+  },
+  {
+   "文件": "YamaEngine/Animation/AnimBlendNode.cs",
+   "行数": 618
+  },
+  {
+   "文件": "YamaEngine/Animation/AnimationRetargetingReal.cs",
+   "行数": 755
+  },
+  {
+   "文件": "YamaEngine/Animation/BlendSpace3DSystem.cs",
+   "行数": 410
+  },
+  {
+   "文件": "YamaEngine/Animation/MovieRenderQueueSystem.cs",
+   "行数": 1758
+  },
+  {
+   "文件": "YamaEngine/Animation/PoseAssetSystem.cs",
+   "行数": 204
+  },
+  {
+   "文件": "YamaEngine/Assets/Importers/AlembicImporter.cs",
+   "行数": 970
+  },
+  {
+   "文件": "YamaEngine/Assets/Importers/AnimationImporter.cs",
+   "行数": 1256
+  },
+  {
+   "文件": "YamaEngine/Assets/Importers/PLYImporter.cs",
+   "行数": 949
+  },
+  {
+   "文件": "YamaEngine/Assets/Importers/STLImporter.cs",
+   "行数": 619
+  },
+  {
+   "文件": "YamaEngine/Audio/Audio3DSpatialSystem.cs",
+   "行数": 514
+  },
+  {
+   "文件": "YamaEngine/Audio/AudioBankSystem.cs",
+   "行数": 656
+  },
+  {
+   "文件": "YamaEngine/Audio/AudioBusSystem.cs",
+   "行数": 879
+  },
+  {
+   "文件": "YamaEngine/Audio/AudioDSP.cs",
+   "行数": 206
+  },
+  {
+   "文件": "YamaEngine/Audio/AudioDemo.cs",
+   "行数": 94
+  },
+  {
+   "文件": "YamaEngine/Audio/AudioMixer.cs",
+   "行数": 153
+  },
+  {
+   "文件": "YamaEngine/Audio/AudioSoundSystem.cs",
+   "行数": 550
+  },
+  {
+   "文件": "YamaEngine/Audio/AudioSyncSystem.cs",
+   "行数": 765
+  },
+  {
+   "文件": "YamaEngine/Audio/FMODAudioSystem.cs",
+   "行数": 589
+  },
+  {
+   "文件": "YamaEngine/Audio/MetaSounds/MetaSoundPresets.cs",
+   "行数": 118
+  },
+  {
+   "文件": "YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs",
+   "行数": 413
+  },
+  {
+   "文件": "YamaEngine/Build/AdvancedBuildValidationAndCodeHealth.cs",
+   "行数": 104
+  },
+  {
+   "文件": "YamaEngine/Build/AssetBundleSystem.cs",
+   "行数": 1046
+  },
+  {
+   "文件": "YamaEngine/Build/BuildCacheSystem.cs",
+   "行数": 435
+  },
+  {
+   "文件": "YamaEngine/Build/BuildConfiguration.cs",
+   "行数": 85
+  },
+  {
+   "文件": "YamaEngine/Build/BuildProfilerSystem.cs",
+   "行数": 510
+  },
+  {
+   "文件": "YamaEngine/Build/DeploySystem.cs",
+   "行数": 908
+  },
+  {
+   "文件": "YamaEngine/Build/HotUpdateSystem.cs",
+   "行数": 642
+  },
+  {
+   "文件": "YamaEngine/Build/PackageSystem.cs",
+   "行数": 886
+  },
+  {
+   "文件": "YamaEngine/Cel2D/Cel9Slice.cs",
+   "行数": 166
+  },
+  {
+   "文件": "YamaEngine/Cel2D/CelAnimationStateMachine2D.cs",
+   "行数": 154
+  },
+  {
+   "文件": "YamaEngine/Cel2D/CelGame2D.cs",
+   "行数": 224
+  },
+  {
+   "文件": "YamaEngine/Cel2D/CelSkeletalAnimation.cs",
+   "行数": 358
+  },
+  {
+   "文件": "YamaEngine/Character/CharacterDNA.cs",
+   "行数": 561
+  },
+  {
+   "文件": "YamaEngine/CodeEditing/CodeEditorViewModel.cs",
+   "行数": 431
+  },
+  {
+   "文件": "YamaEngine/CodeEditing/YamaDebugViewModel.cs",
+   "行数": 158
+  },
+  {
+   "文件": "YamaEngine/Core/CheatManager.cs",
+   "行数": 243
+  },
+  {
+   "文件": "YamaEngine/Core/GameFeaturesSystem.cs",
+   "行数": 1343
+  },
+  {
+   "文件": "YamaEngine/Core/PngCodec.cs",
+   "行数": 115
+  },
+  {
+   "文件": "YamaEngine/Core/ThreadPoolManager.cs",
+   "行数": 244
+  },
+  {
+   "文件": "YamaEngine/DCC/DccConnectorCatalog.cs",
+   "行数": 50
+  },
+  {
+   "文件": "YamaEngine/DataSystem/EngineSerializerReal.cs",
+   "行数": 1202
+  },
+  {
+   "文件": "YamaEngine/DataSystem/LocalizationStringSystem.cs",
+   "行数": 404
+  },
+  {
+   "文件": "YamaEngine/DataSystem/SmartEnumSystem.cs",
+   "行数": 355
+  },
+  {
+   "文件": "YamaEngine/Diagnostics/AdvancedDiagnosticsInfrastructure.cs",
+   "行数": 164
+  },
+  {
+   "文件": "YamaEngine/Diagnostics/EngineDiagnostics.cs",
+   "行数": 154
+  },
+  {
+   "文件": "YamaEngine/Diagnostics/FrameDebugger.cs",
+   "行数": 142
+  },
+  {
+   "文件": "YamaEngine/Diagnostics/LogConsoleSystem.cs",
+   "行数": 40
+  },
+  {
+   "文件": "YamaEngine/Diagnostics/PerformanceMonitor.cs",
+   "行数": 80
+  },
+  {
+   "文件": "YamaEngine/Diagnostics/ProfilerRemoteViewer.cs",
+   "行数": 775
+  },
+  {
+   "文件": "YamaEngine/ECS/ArchetypeGraph.cs",
+   "行数": 480
+  },
+  {
+   "文件": "YamaEngine/ECS/ComponentChunkIterator.cs",
+   "行数": 792
+  },
+  {
+   "文件": "YamaEngine/ECS/ComponentSystemGroup.cs",
+   "行数": 433
+  },
+  {
+   "文件": "YamaEngine/ECS/EntitySparseSet.cs",
+   "行数": 602
+  },
+  {
+   "文件": "YamaEngine/ECS/SystemScheduler.cs",
+   "行数": 660
+  },
+  {
+   "文件": "YamaEngine/Editor/CodeOss/YamaCodeOssBridge.cs",
+   "行数": 90
+  },
+  {
+   "文件": "YamaEngine/Editor/EditorSceneController.cs",
+   "行数": 488
+  },
+  {
+   "文件": "YamaEngine/Editor/GizmoSystem.cs",
+   "行数": 1334
+  },
+  {
+   "文件": "YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs",
+   "行数": 445
+  },
+  {
+   "文件": "YamaEngine/Editor/Panels/ECSHierarchyPanel.cs",
+   "行数": 653
+  },
+  {
+   "文件": "YamaEngine/Editor/Panels/EcsAssetDropHandler.cs",
+   "行数": 225
+  },
+  {
+   "文件": "YamaEngine/Editor/Panels/EcsInspectorPanel.cs",
+   "行数": 888
+  },
+  {
+   "文件": "YamaEngine/Editor/Panels/ParticleEditorPanel.cs",
+   "行数": 366
+  },
+  {
+   "文件": "YamaEngine/Editor/Panels/TimelineEditorPanel.cs",
+   "行数": 267
+  },
+  {
+   "文件": "YamaEngine/Editor/Panels/UIEditorPanel.cs",
+   "行数": 505
+  },
+  {
+   "文件": "YamaEngine/EngineApplication.cs",
+   "行数": 1831
+  },
+  {
+   "文件": "YamaEngine/GameFramework/DeferredCallQueue.cs",
+   "行数": 94
+  },
+  {
+   "文件": "YamaEngine/GameFramework/GameObjectPool.cs",
+   "行数": 108
+  },
+  {
+   "文件": "YamaEngine/GameFramework/PackedScene.cs",
+   "行数": 60
+  },
+  {
+   "文件": "YamaEngine/GameFramework/TimerNode.cs",
+   "行数": 124
+  },
+  {
+   "文件": "YamaEngine/Gameplay/AchievementSystem.cs",
+   "行数": 268
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AIBricks1.cs",
+   "行数": 3760
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AIBricks2.cs",
+   "行数": 3762
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AIBricks3.cs",
+   "行数": 3763
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AIBricks4.cs",
+   "行数": 3768
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AIBricks5.cs",
+   "行数": 3764
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AnimationBricks1.cs",
+   "行数": 3747
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AnimationBricks2.cs",
+   "行数": 3743
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AnimationBricks3.cs",
+   "行数": 3744
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AnimationBricks4.cs",
+   "行数": 3746
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AnimationBricks5.cs",
+   "行数": 3742
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AudioBricks1.cs",
+   "行数": 3757
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AudioBricks2.cs",
+   "行数": 3759
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AudioBricks3.cs",
+   "行数": 3768
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AudioBricks4.cs",
+   "行数": 3762
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/AudioBricks5.cs",
+   "行数": 3763
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs",
+   "行数": 4888
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs",
+   "行数": 3741
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs",
+   "行数": 3742
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/DiagnosticsBricks3.cs",
+   "行数": 3747
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/DiagnosticsBricks4.cs",
+   "行数": 3743
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/DiagnosticsBricks5.cs",
+   "行数": 3745
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/GameplayBricks1.cs",
+   "行数": 3764
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/GameplayBricks2.cs",
+   "行数": 3772
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/GameplayBricks3.cs",
+   "行数": 3772
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/GameplayBricks4.cs",
+   "行数": 3767
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/GameplayBricks5.cs",
+   "行数": 3760
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/NetworkBricks1.cs",
+   "行数": 3756
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/NetworkBricks2.cs",
+   "行数": 3765
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/NetworkBricks3.cs",
+   "行数": 3763
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/NetworkBricks4.cs",
+   "行数": 3766
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/NetworkBricks5.cs",
+   "行数": 3765
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs",
+   "行数": 3769
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/PhysicsBricks2.cs",
+   "行数": 3766
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/PhysicsBricks3.cs",
+   "行数": 3764
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/PhysicsBricks4.cs",
+   "行数": 3767
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/PhysicsBricks5.cs",
+   "行数": 3765
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/RenderingBricks1.cs",
+   "行数": 3762
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/RenderingBricks2.cs",
+   "行数": 3765
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/RenderingBricks3.cs",
+   "行数": 3761
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/RenderingBricks4.cs",
+   "行数": 3768
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/RenderingBricks5.cs",
+   "行数": 3759
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/TransformBricks1.cs",
+   "行数": 3784
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/TransformBricks2.cs",
+   "行数": 3784
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/TransformBricks3.cs",
+   "行数": 3784
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/TransformBricks4.cs",
+   "行数": 3784
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/TransformBricks5.cs",
+   "行数": 3784
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/UIBricks1.cs",
+   "行数": 3768
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/UIBricks2.cs",
+   "行数": 3765
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/UIBricks3.cs",
+   "行数": 3767
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/UIBricks4.cs",
+   "行数": 3765
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/UIBricks5.cs",
+   "行数": 3768
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/VfxBricks1.cs",
+   "行数": 3766
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/VfxBricks2.cs",
+   "行数": 3763
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/VfxBricks3.cs",
+   "行数": 3764
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/VfxBricks4.cs",
+   "行数": 3767
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/VfxBricks5.cs",
+   "行数": 3764
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/WorldBricks1.cs",
+   "行数": 3760
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/WorldBricks2.cs",
+   "行数": 3758
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/WorldBricks3.cs",
+   "行数": 3760
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/WorldBricks4.cs",
+   "行数": 3766
+  },
+  {
+   "文件": "YamaEngine/Gameplay/Bricks/WorldBricks5.cs",
+   "行数": 3758
+  },
+  {
+   "文件": "YamaEngine/Gameplay/DialogueSystem.cs",
+   "行数": 1198
+  },
+  {
+   "文件": "YamaEngine/Gameplay/GameplayFrameworkFull.cs",
+   "行数": 2519
+  },
+  {
+   "文件": "YamaEngine/Gameplay/GameplayTargetingSystem.cs",
+   "行数": 1591
+  },
+  {
+   "文件": "YamaEngine/Gameplay/NPCDialogSystem.cs",
+   "行数": 1298
+  },
+  {
+   "文件": "YamaEngine/Input/InputActionAssetSerialization.cs",
+   "行数": 614
+  },
+  {
+   "文件": "YamaEngine/Localization/LocalizationAssetSystem.cs",
+   "行数": 679
+  },
+  {
+   "文件": "YamaEngine/Localization/LocalizationBuildPipeline.cs",
+   "行数": 540
+  },
+  {
+   "文件": "YamaEngine/Localization/PluralRulesSystem.cs",
+   "行数": 639
+  },
+  {
+   "文件": "YamaEngine/Memory/ObjectPool.cs",
+   "行数": 433
+  },
+  {
+   "文件": "YamaEngine/MicroCluster/MicroClusterComputeShaders.cs",
+   "行数": 1611
+  },
+  {
+   "文件": "YamaEngine/Modeling/BooleanOperations.cs",
+   "行数": 1507
+  },
+  {
+   "文件": "YamaEngine/Modeling/UVUnwrapper.cs",
+   "行数": 536
+  },
+  {
+   "文件": "YamaEngine/NPC/NpcBrainWiring.cs",
+   "行数": 114
+  },
+  {
+   "文件": "YamaEngine/NPC/NpcDecisionSystem.cs",
+   "行数": 192
+  },
+  {
+   "文件": "YamaEngine/NPC/PhysicsEmotionCrowdBridge.cs",
+   "行数": 131
+  },
+  {
+   "文件": "YamaEngine/NPC/Runtime/NpcRuntimeAdapter.cs",
+   "行数": 142
+  },
+  {
+   "文件": "YamaEngine/NPC/Runtime/NpcRuntimeNavigation.cs",
+   "行数": 176
+  },
+  {
+   "文件": "YamaEngine/NPC/Runtime/NpcRuntimeScale.cs",
+   "行数": 167
+  },
+  {
+   "文件": "YamaEngine/NPC/Runtime/SimulationCoordinator.cs",
+   "行数": 302
+  },
+  {
+   "文件": "YamaEngine/Network/NetworkInterpolator.cs",
+   "行数": 994
+  },
+  {
+   "文件": "YamaEngine/Network/NetworkRPCReal.cs",
+   "行数": 944
+  },
+  {
+   "文件": "YamaEngine/Network/NetworkSessionManager.cs",
+   "行数": 278
+  },
+  {
+   "文件": "YamaEngine/Particles/FlowVFXDataChannel.cs",
+   "行数": 970
+  },
+  {
+   "文件": "YamaEngine/Particles/FlowVFXSimulationReal.cs",
+   "行数": 526
+  },
+  {
+   "文件": "YamaEngine/Particles/FlowVFXSystem.cs",
+   "行数": 2019
+  },
+  {
+   "文件": "YamaEngine/Particles/GPUParticleCompute.cs",
+   "行数": 1957
+  },
+  {
+   "文件": "YamaEngine/Physics/CCDSystem.cs",
+   "行数": 322
+  },
+  {
+   "文件": "YamaEngine/Physics/CharacterController.cs",
+   "行数": 453
+  },
+  {
+   "文件": "YamaEngine/Physics/CharacterControllerReal.cs",
+   "行数": 784
+  },
+  {
+   "文件": "YamaEngine/Physics/ClothSimulationSystem.cs",
+   "行数": 488
+  },
+  {
+   "文件": "YamaEngine/Physics/EnhancedFluidSystem.cs",
+   "行数": 811
+  },
+  {
+   "文件": "YamaEngine/Physics/FluidParticleSystem.cs",
+   "行数": 683
+  },
+  {
+   "文件": "YamaEngine/Physics/Innovations/SmartEdgeFilterSettings.cs",
+   "行数": 57
+  },
+  {
+   "文件": "YamaEngine/Physics/MagnetismSystem.cs",
+   "行数": 946
+  },
+  {
+   "文件": "YamaEngine/Physics/PhysicsDebugger.cs",
+   "行数": 2572
+  },
+  {
+   "文件": "YamaEngine/Physics/PhysicsEngineEnhanced.cs",
+   "行数": 607
+  },
+  {
+   "文件": "YamaEngine/Physics/Real/PhysicsComponent.cs",
+   "行数": 275
+  },
+  {
+   "文件": "YamaEngine/Physics/Reality/RealityScenarios.cs",
+   "行数": 152
+  },
+  {
+   "文件": "YamaEngine/Physics/RopeSimulationSystem.cs",
+   "行数": 623
+  },
+  {
+   "文件": "YamaEngine/Physics/UnityJointSystem.cs",
+   "行数": 446
+  },
+  {
+   "文件": "YamaEngine/Platform/AndroidAdapter.cs",
+   "行数": 788
+  },
+  {
+   "文件": "YamaEngine/Platform/PlatformAbstractionLayer.cs",
+   "行数": 912
+  },
+  {
+   "文件": "YamaEngine/PluginSystem/ContentPatchSystem.cs",
+   "行数": 806
+  },
+  {
+   "文件": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
+   "行数": 1073
+  },
+  {
+   "文件": "YamaEngine/Projects/ProjectSystem.cs",
+   "行数": 126
+  },
+  {
+   "文件": "YamaEngine/RHI/RHIDeviceExtensions.cs",
+   "行数": 856
+  },
+  {
+   "文件": "YamaEngine/RHI/RHIResourceTracker.cs",
+   "行数": 557
+  },
+  {
+   "文件": "YamaEngine/Reality/ContactFriction.cs",
+   "行数": 54
+  },
+  {
+   "文件": "YamaEngine/Reality/EquationOfState.cs",
+   "行数": 61
+  },
+  {
+   "文件": "YamaEngine/Reality/NativeKernel.cs",
+   "行数": 235
+  },
+  {
+   "文件": "YamaEngine/Reality/RealityPhysicsWorld.cs",
+   "行数": 119
+  },
+  {
+   "文件": "YamaEngine/Reality/YrCombustionScenario.cs",
+   "行数": 152
+  },
+  {
+   "文件": "YamaEngine/Reality/YrDistributedCombustion.cs",
+   "行数": 289
+  },
+  {
+   "文件": "YamaEngine/Reality/YrFluidRigid.cs",
+   "行数": 74
+  },
+  {
+   "文件": "YamaEngine/Reality/YrPhysicsPipeline.cs",
+   "行数": 458
+  },
+  {
+   "文件": "YamaEngine/Reality/YrShapeMatch.cs",
+   "行数": 125
+  },
+  {
+   "文件": "YamaEngine/Reality/YrVolumeConstraint.cs",
+   "行数": 106
+  },
+  {
+   "文件": "YamaEngine/Rendering/AdvancedShadowPipeline.cs",
+   "行数": 1274
+  },
+  {
+   "文件": "YamaEngine/Rendering/DeferredAdvancedPipeline.cs",
+   "行数": 169
+  },
+  {
+   "文件": "YamaEngine/Rendering/DeferredGpuRenderer.cs",
+   "行数": 438
+  },
+  {
+   "文件": "YamaEngine/Rendering/DeferredRenderPipeline.cs",
+   "行数": 280
+  },
+  {
+   "文件": "YamaEngine/Rendering/DemoSceneGenerator.cs",
+   "行数": 552
+  },
+  {
+   "文件": "YamaEngine/Rendering/DepthOfFieldProcessor.cs",
+   "行数": 264
+  },
+  {
+   "文件": "YamaEngine/Rendering/DynamicResolutionScaler.cs",
+   "行数": 229
+  },
+  {
+   "文件": "YamaEngine/Rendering/EyeRenderer.cs",
+   "行数": 1308
+  },
+  {
+   "文件": "YamaEngine/Rendering/EyeRenderingSystem.cs",
+   "行数": 317
+  },
+  {
+   "文件": "YamaEngine/Rendering/HairRenderingSystem.cs",
+   "行数": 837
+  },
+  {
+   "文件": "YamaEngine/Rendering/LightweightLightingSystem.cs",
+   "行数": 934
+  },
+  {
+   "文件": "YamaEngine/Rendering/MeshImportPipeline.cs",
+   "行数": 1247
+  },
+  {
+   "文件": "YamaEngine/Rendering/MeshShaderRenderer.cs",
+   "行数": 1156
+  },
+  {
+   "文件": "YamaEngine/Rendering/MotionBlurSystem.cs",
+   "行数": 222
+  },
+  {
+   "文件": "YamaEngine/Rendering/MultiResolutionRenderer.cs",
+   "行数": 301
+  },
+  {
+   "文件": "YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs",
+   "行数": 1104
+  },
+  {
+   "文件": "YamaEngine/Rendering/PlanarReflectionSystem.cs",
+   "行数": 1221
+  },
+  {
+   "文件": "YamaEngine/Rendering/ProceduralSkySystem.cs",
+   "行数": 1216
+  },
+  {
+   "文件": "YamaEngine/Rendering/RenderGapAudit.cs",
+   "行数": 192
+  },
+  {
+   "文件": "YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs",
+   "行数": 960
+  },
+  {
+   "文件": "YamaEngine/Rendering/ScreenSpaceReflections.cs",
+   "行数": 1061
+  },
+  {
+   "文件": "YamaEngine/Rendering/SkinRenderingSystem.cs",
+   "行数": 365
+  },
+  {
+   "文件": "YamaEngine/Rendering/SparseShadowAtlas.cs",
+   "行数": 1180
+  },
+  {
+   "文件": "YamaEngine/Rendering/SubsurfaceScattering.cs",
+   "行数": 830
+  },
+  {
+   "文件": "YamaEngine/Rendering/ToneMappingStack.cs",
+   "行数": 255
+  },
+  {
+   "文件": "YamaEngine/Rendering/VolumetricCloudRenderer.cs",
+   "行数": 319
+  },
+  {
+   "文件": "YamaEngine/Rendering/VolumetricClouds.cs",
+   "行数": 113
+  },
+  {
+   "文件": "YamaEngine/Rendering/Water/Real/EfficientWaterRenderer.cs",
+   "行数": 530
+  },
+  {
+   "文件": "YamaEngine/Rendering/WaterInteractionSystem.cs",
+   "行数": 1059
+  },
+  {
+   "文件": "YamaEngine/Runtime/AsyncComputeManager.cs",
+   "行数": 697
+  },
+  {
+   "文件": "YamaEngine/Runtime/GeneratedCatalog/RuntimeGeneratedCatalogCore.cs",
+   "行数": 72
+  },
+  {
+   "文件": "YamaEngine/Scripting/ScriptTemplates.cs",
+   "行数": 353
+  },
+  {
+   "文件": "YamaEngine/Skinning/CpuSkinning.cs",
+   "行数": 43
+  },
+  {
+   "文件": "YamaEngine/Testing/AdvancedAutomationAndBenchmarking.cs",
+   "行数": 123
+  },
+  {
+   "文件": "YamaEngine/UI/CPUParticles2D.cs",
+   "行数": 272
+  },
+  {
+   "文件": "YamaEngine/UI/CanvasLayer.cs",
+   "行数": 225
+  },
+  {
+   "文件": "YamaEngine/UI/EcsUIBridge.cs",
+   "行数": 287
+  },
+  {
+   "文件": "YamaEngine/UI/Parallax2D.cs",
+   "行数": 137
+  },
+  {
+   "文件": "YamaEngine/UI/ResourceSaver.cs",
+   "行数": 106
+  },
+  {
+   "文件": "YamaEngine/UI/RigidBody2D.cs",
+   "行数": 393
+  },
+  {
+   "文件": "YamaEngine/UI/TextBox.cs",
+   "行数": 121
+  },
+  {
+   "文件": "YamaEngine/UI/TileMapAutotile.cs",
+   "行数": 220
+  },
+  {
+   "文件": "YamaEngine/UI/WidgetSystem.cs",
+   "行数": 682
+  },
+  {
+   "文件": "YamaEngine/VisualScript/StateMachineGraphSystem.cs",
+   "行数": 1036
+  },
+  {
+   "文件": "YamaEngine/Vulkan/VulkanBarrierOptimizer.cs",
+   "行数": 817
+  },
+  {
+   "文件": "YamaEngine/Vulkan/VulkanCommandPoolManager.cs",
+   "行数": 792
+  },
+  {
+   "文件": "YamaEngine/Vulkan/VulkanPipelineCache.cs",
+   "行数": 1427
+  },
+  {
+   "文件": "YamaEngine/Vulkan/VulkanSyncManager.cs",
+   "行数": 1131
+  }
+ ]
+}

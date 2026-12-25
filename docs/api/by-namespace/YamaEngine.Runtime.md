@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 79 |
-| 公开/受保护成员 | 454 |
-| 涉及源文件 | 7 |
+| 类型声明 | 81 |
+| 公开/受保护成员 | 468 |
+| 涉及源文件 | 8 |
 
 ---
 
@@ -72,6 +72,7 @@
 | `RuntimeSaveObject` | `class` | 9 | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 812 |
 | `RuntimeSaveSnapshot` | `class` | 8 | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 825 |
 | `RuntimeSaveGameStore` | `class` | 2 | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 879 |
+| `RuntimeCapabilityAudit` | `class` | 1 | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 930 |
 | `RuntimeGameLoop` | `class` | 7 | `YamaEngine/Runtime/RuntimeGameLoop.cs` | 7 |
 | `RuntimeLoopOptions` | `class` | 5 | `YamaEngine/Runtime/RuntimeGameLoop.cs` | 121 |
 | `RuntimeTickResult` | `class` | 7 | `YamaEngine/Runtime/RuntimeGameLoop.cs` | 130 |
@@ -94,3 +95,4 @@
 | `MemoryBudget` | `class` | 0 | `YamaEngine/Runtime/StreamingManager.cs` | 649 |
 | `BudgetEntry` | `class` | 20 | `YamaEngine/Runtime/StreamingManager.cs` | 652 |
 | `StreamingManager` | `class` | 15 | `YamaEngine/Runtime/StreamingManager.cs` | 843 |
+| `SubsystemExecutionPlan` | `class` | 13 | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 11 |

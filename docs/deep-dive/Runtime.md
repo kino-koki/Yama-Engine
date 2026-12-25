@@ -7,21 +7,21 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 10 |
-| 类型声明 | 94 |
-| 公开/受保护成员 | 573 |
-| 源码行数 | 6026 |
+| C# 文件 | 11 |
+| 类型声明 | 96 |
+| 公开/受保护成员 | 587 |
+| 源码行数 | 6799 |
 | 命名空间 | 4 |
-| 外部 using 命名空间 | 24 |
-| 平均成员/类型 | 6.1 |
+| 外部 using 命名空间 | 25 |
+| 平均成员/类型 | 6.11 |
 
 ---
 
 ## 结构画像
 
-本组共 94 个类型声明，类型形态分布：`class` 65、`enum` 9、`interface` 7、`record` 7、`struct` 6。
-公开/受保护成员 573 个，平均每个类型 6.1 个。
-命名空间分布：`YamaEngine.Runtime` 79、`YamaEngine.Runtime.Scripting` 8、`YamaEngine.Runtime.Physics` 4、`YamaEngine.Runtime.GeneratedCatalog` 3。
+本组共 96 个类型声明，类型形态分布：`class` 67、`enum` 9、`interface` 7、`record` 7、`struct` 6。
+公开/受保护成员 587 个，平均每个类型 6.11 个。
+命名空间分布：`YamaEngine.Runtime` 81、`YamaEngine.Runtime.Scripting` 8、`YamaEngine.Runtime.Physics` 4、`YamaEngine.Runtime.GeneratedCatalog` 3。
 
 ## 文件清单（按行数降序）
 
@@ -29,7 +29,8 @@
 | --- | ---: | ---: | ---: |
 | `YamaEngine/Runtime/StreamingManager.cs` | 1077 | 13 | 102 |
 | `YamaEngine/Runtime/Scripting/ScriptEngine.cs` | 980 | 8 | 53 |
-| `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 924 | 36 | 142 |
+| `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 944 | 37 | 143 |
+| `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 753 | 1 | 13 |
 | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | 7 | 57 |
 | `YamaEngine/Runtime/GpuCommandRecorder.cs` | 677 | 7 | 66 |
 | `YamaEngine/Runtime/JobScheduler.cs` | 670 | 7 | 46 |
@@ -42,27 +43,27 @@
 
 - `YamaEngine/Runtime/StreamingManager.cs` — 1077 行
 - `YamaEngine/Runtime/Scripting/ScriptEngine.cs` — 980 行
-- `YamaEngine/Runtime/RuntimeFeatureSuite.cs` — 924 行
+- `YamaEngine/Runtime/RuntimeFeatureSuite.cs` — 944 行
+- `YamaEngine/Runtime/SubsystemExecutionPlan.cs` — 753 行
 - `YamaEngine/Runtime/AsyncComputeManager.cs` — 697 行
 - `YamaEngine/Runtime/GpuCommandRecorder.cs` — 677 行
 - `YamaEngine/Runtime/JobScheduler.cs` — 670 行
 - `YamaEngine/Runtime/Physics/PhysicsBridge.cs` — 635 行
 - `YamaEngine/Runtime/RuntimeGameLoop.cs` — 182 行
 - `YamaEngine/Runtime/RuntimeSceneLoader.cs` — 112 行
-- `YamaEngine/Runtime/GeneratedCatalog/RuntimeGeneratedCatalogCore.cs` — 72 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Collections.Generic` | 49 |
-| `YamaEngine.ECS` | 48 |
-| `YamaEngine.Assets` | 45 |
-| `YamaEngine.Rendering` | 45 |
-| `System.Numerics` | 40 |
-| `System.Text.Json` | 40 |
-| `System.IO.Compression` | 36 |
-| `System.Text` | 36 |
+| `System.Collections.Generic` | 50 |
+| `YamaEngine.ECS` | 49 |
+| `YamaEngine.Assets` | 46 |
+| `YamaEngine.Rendering` | 46 |
+| `System.Numerics` | 41 |
+| `System.Text.Json` | 41 |
+| `System.IO.Compression` | 37 |
+| `System.Text` | 37 |
 | `System.Diagnostics` | 34 |
 | `System.Runtime.CompilerServices` | 34 |
 | `System.Threading` | 34 |
@@ -79,6 +80,7 @@
 | `YamaEngine.Physics` | 4 |
 | `YamaEngine.Build` | 4 |
 | `YamaEngine.Scenes` | 4 |
+| `YamaEngine.Bricks` | 1 |
 
 ## 关键符号引用计数
 
@@ -158,6 +160,7 @@
 | `RuntimeSaveObject` | `class` | 9 | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 812 |
 | `RuntimeSaveSnapshot` | `class` | 8 | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 825 |
 | `RuntimeSaveGameStore` | `class` | 2 | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 879 |
+| `RuntimeCapabilityAudit` | `class` | 1 | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 930 |
 | `RuntimeGameLoop` | `class` | 7 | `YamaEngine/Runtime/RuntimeGameLoop.cs` | 7 |
 | `RuntimeLoopOptions` | `class` | 5 | `YamaEngine/Runtime/RuntimeGameLoop.cs` | 121 |
 | `RuntimeTickResult` | `class` | 7 | `YamaEngine/Runtime/RuntimeGameLoop.cs` | 130 |
@@ -188,3 +191,4 @@
 | `MemoryBudget` | `class` | 0 | `YamaEngine/Runtime/StreamingManager.cs` | 649 |
 | `BudgetEntry` | `class` | 20 | `YamaEngine/Runtime/StreamingManager.cs` | 652 |
 | `StreamingManager` | `class` | 15 | `YamaEngine/Runtime/StreamingManager.cs` | 843 |
+| `SubsystemExecutionPlan` | `class` | 13 | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 11 |

@@ -11,7 +11,7 @@
 | 类型声明 | 1 |
 | 公开/受保护成员 | 1 |
 | 带 XML/行注释的类型 | 1 |
-| 源码行数（含注释与空行） | 240 |
+| 源码行数（含注释与空行） | 242 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -24,13 +24,13 @@
 
 ### 源文件 `YamaCLI/Program.cs`
 
-该文件 240 行；下列 1 个类型声明。
-文件级 using（3）：`YamaEngine.Assets`, `YamaEngine.Core`, `YamaEngine.Projects`
+该文件 242 行；下列 1 个类型声明。
+文件级 using（4）：`YamaEngine.Assets`, `YamaEngine.Core`, `YamaEngine.Projects`, `YamaEngine.Runtime`
 
 #### `YamaCLI.Program`
 
 - 类别：`internal static class`
-- 声明位置：`YamaCLI/Program.cs:11`
+- 声明位置：`YamaCLI/Program.cs:12`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaCLI`
@@ -38,5 +38,5 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static int Main(string[] args)` | 16 |  |
+| `static int Main(string[] args)` | 17 |  |
 

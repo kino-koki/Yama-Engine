@@ -10,6 +10,9 @@
   A  活跃实现    : 在 csproj 编译集内，且至少一个**其他编译文件**在剔除
                     注释、字符串字面量、逐字字符串后引用了本文件声明的类型名。
   A1 强链实现    : A 的引用者里有「登记表面」之外的编译文件（业务/框架真实调用链）。
+  A1a 原生调用链 : A1 且引用者来自业务/框架/运行时代码（非登记面、非执行驱动面）。
+  A1b 执行驱动链 : A1 且引用者只来自执行驱动面（SubsystemExecutionPlan.cs 等），
+                    即由能力自检/运行时引导真实执行，但尚未进入业务调用链。
   A2 登记面实现  : A 的引用者只来自登记表面文件（SubsystemRegistry.cs /
                     BrickCatalogWiring.cs），即只被 typeof/装配器登记，未进入业务调用链。
   B  仅测试引用  : 在编译集内，没有 A 类引用，但被 YamaEngine.Tests/ 引用。
@@ -117,7 +120,10 @@ def main():
     # 登记表面：只做 typeof 登记 / 按名装配的文件。仅被它们引用不算「业务调用链」。
     registry_surface = {'YamaEngine/Diagnostics/SubsystemRegistry.cs',
                         'YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs'}
-    grade, strong = {}, {}
+    # 执行驱动面：真实调用/实例化，但仍不是业务调用链；单列披露避免虚高。
+    execution_surface = {'YamaEngine/Runtime/SubsystemExecutionPlan.cs',
+                         'YamaEngine/Runtime/RuntimeFeatureSuite.cs'}
+    grade, strong, tier = {}, {}, {}
     for f in compiled:
         refs = set()
         for n in decl[f]:
@@ -126,27 +132,41 @@ def main():
         er = refs & compiled
         if er:
             grade[f] = 'A'
-            strong[f] = 'A1' if er - registry_surface else 'A2'
+            if not (er - registry_surface):
+                strong[f] = 'A2'
+                tier[f] = 'A2'
+            elif not (er - registry_surface - execution_surface):
+                strong[f] = 'A1'
+                tier[f] = 'A1b'
+            else:
+                strong[f] = 'A1'
+                tier[f] = 'A1a'
         elif refs & test_files:
             grade[f] = 'B'
             strong[f] = 'B'
+            tier[f] = 'B'
         else:
             grade[f] = 'C'
             strong[f] = 'C'
+            tier[f] = 'C'
     for f in quarantine:
         grade[f] = 'D'
         strong[f] = 'D'
+        tier[f] = 'D'
 
     stat = collections.defaultdict(lambda: [0, 0])
     sstat = collections.defaultdict(lambda: [0, 0])
+    tstat = collections.defaultdict(lambda: [0, 0])
     for f, g in grade.items():
         ln = line_count(ROOT / f)
         stat[g][0] += 1; stat[g][1] += ln
         sstat[strong[f]][0] += 1; sstat[strong[f]][1] += ln
+        tstat[tier[f]][0] += 1; tstat[tier[f]][1] += ln
     for f in test_files:
         ln = line_count(ROOT / f)
         stat['T'][0] += 1; stat['T'][1] += ln
         sstat['T'][0] += 1; sstat['T'][1] += ln
+        tstat['T'][0] += 1; tstat['T'][1] += ln
 
     # 非 C# 的其它源码（HLSL / C++ / Python / Rust）单列为「辅助源码」，不计入有效代码
     aux = [f for f in tracked
@@ -165,16 +185,16 @@ def main():
     out = ROOT / 'docs' / 'effective_code_ledger.csv'
     with out.open('w', encoding='utf-8', newline='') as fh:
         w = csv.writer(fh)
-        w.writerow(['文件', '分级', '强分级', '行数', '声明类型数', '编译集内引用者数',
-                    '登记表面引用者数', '测试引用者数'])
+        w.writerow(['文件', '分级', '强分级', '层级', '行数', '声明类型数', '编译集内引用者数',
+                    '登记表面引用者数', '执行驱动引用者数', '测试引用者数'])
         for f in sorted(grade):
             refs = set()
             for n in decl[f]:
                 refs |= mentions[n]
             refs.discard(f)
-            w.writerow([f, grade[f], strong[f], line_count(ROOT / f), len(decl[f]),
+            w.writerow([f, grade[f], strong[f], tier[f], line_count(ROOT / f), len(decl[f]),
                         len(refs & compiled), len(refs & registry_surface),
-                        len(refs & test_files)])
+                        len(refs & execution_surface), len(refs & test_files)])
 
     L = ['# 有效代码审计（可复现口径）', '',
          f'> 由 `scripts/effective_code_audit.py` 生成于 {datetime.date.today().isoformat()}；',
@@ -183,7 +203,9 @@ def main():
          '## 分级定义', '',
          '| 级 | 含义 | 计入有效代码 |', '| --- | --- | --- |',
          '| A | 编译集内，且被**其他编译文件**真实引用类型名（= A1 + A2） | 广口径 |',
-         '| A1 | A 且引用者来自业务/框架调用链（非登记表面） | **主指标** |',
+         '| A1 | A 且引用者来自业务/框架调用链（非登记表面，= A1a + A1b） | **主指标** |',
+         '| A1a | A1 且引用来自原生业务/框架/运行时代码 | 主指标 |',
+         '| A1b | A1 且引用只来自执行驱动面（能力自检/运行时引导真实执行） | 主指标，单列披露 |',
          '| A2 | A 但引用者只来自登记表面（typeof / 按名装配） | 广口径 |',
          '| B | 编译集内，仅被测试文件引用 | 否 |',
          '| C | 编译集内，零真实引用（含只被字符串契约断言提到的生成组件） | 否 |',
@@ -191,8 +213,9 @@ def main():
          '| T | `YamaEngine.Tests/` 下由 XunitAdapter 发现、dotnet test 实际执行的测试码 | 是 |', '',
          '## 实测结果', '',
          '| 口径 | 文件 | 行数 |', '| --- | ---: | ---: |']
-    for g in ('A1', 'A2', 'B', 'C', 'D', 'T'):
-        L.append(f'| {g} | {sstat[g][0]} | {sstat[g][1]} |')
+    for g in ('A1a', 'A1b', 'A1', 'A2', 'B', 'C', 'D', 'T'):
+        key = tstat if g in ('A1a', 'A1b') else sstat
+        L.append(f'| {g} | {key[g][0]} | {key[g][1]} |')
     L += [f'| A = A1 + A2 | {stat["A"][0]} | {stat["A"][1]} |',
           f'| **强有效代码 = A1 + T（主指标）** | **{sstat["A1"][0] + sstat["T"][0]}** | **{strong_effective}** |',
           f'| 有效代码（广口径）= A + T | {stat["A"][0] + stat["T"][0]} | {effective} |',
@@ -206,6 +229,9 @@ def main():
           f'- 广口径有效代码占比：{100.0 * effective / engine_plus_tests:.2f}%',
           f'- 强有效代码占全仓可计行文本：{100.0 * strong_effective / total_lines:.2f}%', '',
           '## 口径边界', '',
+          '- **A1b 的诚实说明**：`SubsystemExecutionPlan.cs` 与 `RuntimeFeatureSuite.cs` 通过真实调用/',
+          '  实例化/字段消费执行子系统能力，并由 dotnet test 与 YamaCLI headless smoke 实际跑一遍；',
+          '  这比 typeof 登记面（A2）强，但仍是「能力自检 / 运行时引导」而非业务管线调用，单列披露。',
           '- **A2 的诚实说明**：`SubsystemRegistry.cs` 用 `typeof` 登记类型、`BrickCatalogWiring.cs` 按名装配，',
           '  它们让实现文件获得真实编译引用，但这只是「登记面」，不等于业务管线在调用这些算法。',
           '  因此主指标取 A1 + T，A2 单列供核对，避免把登记当成能力。',
@@ -217,8 +243,8 @@ def main():
           '- 本审计是静态近似：反射、XAML 绑定、多态分派、DllImport 可能造成假阴性；',
           '  它给出保守下界，不宣称精确覆盖。', '']
     (ROOT / 'docs' / 'EFFECTIVE_CODE_AUDIT.md').write_text('\n'.join(L), encoding='utf-8')
-    print(f'A1={sstat["A1"][1]} A2={sstat["A2"][1]} B={sstat["B"][1]} '
-          f'C={sstat["C"][1]} D={sstat["D"][1]} T={sstat["T"][1]}')
+    print(f'A1a={tstat["A1a"][1]} A1b={tstat["A1b"][1]} A2={sstat["A2"][1]} '
+          f'B={sstat["B"][1]} C={sstat["C"][1]} D={sstat["D"][1]} T={sstat["T"][1]}')
     print(f'强有效代码(A1+T) = {strong_effective} 行 / 广口径(A+T) = {effective} 行')
     print(f'占编译集+测试 {100.0*strong_effective/engine_plus_tests:.2f}%（强） / '
           f'{100.0*effective/engine_plus_tests:.2f}%（广）  占全仓 {100.0*strong_effective/total_lines:.2f}%（强）')

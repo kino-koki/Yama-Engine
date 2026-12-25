@@ -7,7 +7,7 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 依赖边 | 346 |
+| 依赖边 | 348 |
 | 涉及源命名空间 | 80 |
 | 涉及目标命名空间 | 79 |
 
@@ -19,6 +19,7 @@
 | --- | --- | ---: |
 | `YamaEngine.Rendering` | `YamaEngine.RHI` | 998 |
 | `YamaEngine.Rendering` | `YamaEngine.Shaders` | 701 |
+| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 201 |
 | `YamaEngine.Bricks.AI` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Animation` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Audio` | `YamaEngine.Bricks` | 200 |
@@ -31,7 +32,6 @@
 | `YamaEngine.Bricks.UI` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Vfx` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.World` | `YamaEngine.Bricks` | 200 |
-| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 200 |
 | `YamaEngine.Scripting` | `YamaEngine.ECS` | 188 |
 | `YamaEngine.Rendering` | `YamaEngine.ECS` | 156 |
 | `YamaEngine.AI` | `YamaEngine.ECS` | 153 |
@@ -65,13 +65,13 @@
 | `YamaEngine.World` | `YamaEngine.Rendering` | 49 |
 | `YamaEngine.Core` | `YamaEngine.Rendering` | 48 |
 | `YamaEngine.Editor` | `YamaEngine.RHI` | 48 |
+| `YamaEngine.Runtime` | `YamaEngine.Assets` | 46 |
+| `YamaEngine.Runtime` | `YamaEngine.Rendering` | 46 |
 | `YamaEngine.Core` | `YamaEngine.Assets` | 45 |
 | `YamaEngine.Core` | `YamaEngine.Particles` | 45 |
 | `YamaEngine.Core` | `YamaEngine.Physics` | 45 |
 | `YamaEngine.Core` | `YamaEngine.World` | 45 |
 | `YamaEngine.Rendering` | `YamaEngine.Modeling` | 45 |
-| `YamaEngine.Runtime` | `YamaEngine.Assets` | 45 |
-| `YamaEngine.Runtime` | `YamaEngine.Rendering` | 45 |
 | `YamaEngine.World` | `YamaEngine.RHI` | 45 |
 | `YamaEngine.Assets` | `YamaEngine.RHI` | 44 |
 | `YamaEngine.Core` | `YamaEngine.RHI` | 44 |
@@ -88,8 +88,8 @@
 | `YamaEngine.Editor` | `YamaEngine.Input` | 38 |
 | `YamaEngine.VFX` | `YamaEngine.Rendering` | 38 |
 | `YamaEngine.Editor` | `YamaEngine.Rendering` | 37 |
+| `YamaEngine.Runtime` | `YamaEngine.ECS` | 37 |
 | `YamaEngine.NPC` | `YamaEngine.AI` | 36 |
-| `YamaEngine.Runtime` | `YamaEngine.ECS` | 36 |
 | `YamaEngine.Audio` | `YamaEngine.Physics` | 35 |
 | `YamaEngine.Physics` | `YamaEngine.RHI` | 35 |
 | `YamaEngine.Testing` | `YamaEngine.MicroCluster` | 34 |
@@ -209,6 +209,7 @@
 | `YamaEngine.Tests` | `YamaEngine.Gameplay` | 8 |
 | `YamaEngine.Tests` | `YamaEngine.Input` | 8 |
 | `YamaEngine.Tests` | `YamaEngine.Network` | 8 |
+| `YamaEngine.Tests` | `YamaEngine.Runtime` | 8 |
 | `YamaEditor.Pages` | `YamaEngine.Core` | 7 |
 | `YamaEngine.Assets.Importers` | `YamaEngine.Audio` | 7 |
 | `YamaEngine.Cel2D` | `YamaEngine.RHI` | 7 |
@@ -218,7 +219,6 @@
 | `YamaEngine.NPC.AiNpc` | `YamaEngine.Animation` | 7 |
 | `YamaEngine.Prefabs` | `YamaEngine.Assets` | 7 |
 | `YamaEngine.Rendering.Water.Real` | `YamaEngine.Core` | 7 |
-| `YamaEngine.Tests` | `YamaEngine.Runtime` | 7 |
 | `YamaEditor.Pages` | `Windows.Foundation` | 6 |
 | `YamaEngine.Assets` | `YamaEngine.Prefabs` | 6 |
 | `YamaEngine.Editor` | `YamaEngine.Audio` | 6 |
@@ -326,6 +326,7 @@
 | `YamaCLI` | `YamaEngine.Assets` | 1 |
 | `YamaCLI` | `YamaEngine.Core` | 1 |
 | `YamaCLI` | `YamaEngine.Projects` | 1 |
+| `YamaCLI` | `YamaEngine.Runtime` | 1 |
 | `YamaCel2DSandbox` | `YamaEngine.Cel2D` | 1 |
 | `YamaCel2DSandbox` | `YamaEngine.RHI` | 1 |
 | `YamaEditor` | `Windows.System` | 1 |
@@ -349,6 +350,7 @@
 | `YamaEngine.NPC.AiNpc` | `YamaEngine.Animation.FootIK` | 1 |
 | `YamaEngine.Physics` | `YamaEngine.Assets` | 1 |
 | `YamaEngine.Physics.Real.Tests` | `YamaEngine.Physics.Real` | 1 |
+| `YamaEngine.Runtime` | `YamaEngine.Bricks` | 1 |
 | `YamaEngine.Scripting.Abi` | `YamaEngine.CodeEditing` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.Animation.BlendSpaces` | 1 |
 | `YamaEngine.Tests` | `YamaEngine.Animation.ControlRig` | 1 |

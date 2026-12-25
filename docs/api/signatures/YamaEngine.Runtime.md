@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Runtime`
 
-> 454 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 468 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 454 |
-| 不同成员名 | 336 |
-| 涉及类型 | 56 |
+| 签名条数 | 468 |
+| 不同成员名 | 348 |
+| 涉及类型 | 58 |
 
 ---
 
@@ -79,6 +79,7 @@
 | `Count` | `CommandBufferPool` | `int Count` | `YamaEngine/Runtime/GpuCommandRecorder.cs` | 218 |
 | `Count` | `LruCache` | `int Count` | `YamaEngine/Runtime/StreamingManager.cs` | 95 |
 | `Count` | `PassRange` | `readonly int Count` | `YamaEngine/Runtime/GpuCommandRecorder.cs` | 294 |
+| `Count` | `SubsystemExecutionPlan` | `const int Count = 151` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 13 |
 | `Count` | `WorkStealingDeque` | `int Count` | `YamaEngine/Runtime/JobScheduler.cs` | 196 |
 | `Create` | `RuntimeComponentDescriptor` | `IComponent Create()` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 371 |
 | `CreateBarrier` | `CommandEntry` | `static CommandEntry CreateBarrier(Guid resource, string barrierType)` | `YamaEngine/Runtime/GpuCommandRecorder.cs` | 194 |
@@ -100,6 +101,7 @@
 | `DeltaTimeSeconds` | `RuntimeTickResult` | `float DeltaTimeSeconds` | `YamaEngine/Runtime/RuntimeGameLoop.cs` | 133 |
 | `Dependencies` | `JobScheduler` | `JobHandle[] Dependencies` | `YamaEngine/Runtime/JobScheduler.cs` | 355 |
 | `Descriptors` | `RuntimeComponentRegistry` | `IEnumerable<RuntimeComponentDescriptor> Descriptors` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 391 |
+| `Diagnostics` | `SubsystemExecutionPlan` | `static string Diagnostics()` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 741 |
 | `Dispatch` | `CommandBuffer` | `void Dispatch(int threadGroupsX, int threadGroupsY, int threadGroupsZ)` | `YamaEngine/Runtime/GpuCommandRecorder.cs` | 69 |
 | `DisplayName` | `RuntimeComponentDescriptor` | `string DisplayName` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 366 |
 | `Dispose` | `AsyncComputeManager` | `void Dispose()` | `YamaEngine/Runtime/AsyncComputeManager.cs` | 685 |
@@ -111,6 +113,9 @@
 | `Dispose` | `RuntimeLifecycleHost` | `void Dispose()` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 216 |
 | `Dispose` | `RuntimeLifecycleSystemBase` | `virtual void Dispose()` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 120 |
 | `Dispose` | `StreamingManager` | `void Dispose()` | `YamaEngine/Runtime/StreamingManager.cs` | 1068 |
+| `DomainCount` | `SubsystemExecutionPlan` | `const int DomainCount = 30` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 14 |
+| `DomainCounts` | `SubsystemExecutionPlan` | `static Dictionary<string, int> DomainCounts()` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 710 |
+| `Domains` | `SubsystemExecutionPlan` | `static IReadOnlyList<string> Domains()` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 490 |
 | `Draw` | `CommandBuffer` | `void Draw(int vertexCount, int instanceCount = 1, int firstVertex = 0, int firstInstance = 0)` | `YamaEngine/Runtime/GpuCommandRecorder.cs` | 53 |
 | `DrawIndexed` | `CommandBuffer` | `void DrawIndexed(` | `YamaEngine/Runtime/GpuCommandRecorder.cs` | 60 |
 | `DropExcessAccumulatedTime` | `RuntimeLoopOptions` | `bool DropExcessAccumulatedTime` | `YamaEngine/Runtime/RuntimeGameLoop.cs` | 126 |
@@ -131,10 +136,14 @@
 | `Execute` | `JobScheduler` | `void Execute()` | `YamaEngine/Runtime/JobScheduler.cs` | 643 |
 | `Execute` | `JobScheduler` | `void Execute()` | `YamaEngine/Runtime/JobScheduler.cs` | 658 |
 | `Execute` | `ParallelForJob` | `void Execute()` | `YamaEngine/Runtime/JobScheduler.cs` | 174 |
+| `Execute` | `SubsystemExecutionPlan` | `static string? Execute(int index)` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 517 |
+| `ExecuteAll` | `SubsystemExecutionPlan` | `static string[] ExecuteAll()` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 678 |
 | `ExecuteBatches` | `TaskGraphScheduler` | `void ExecuteBatches(AsyncComputeQueue queue)` | `YamaEngine/Runtime/AsyncComputeManager.cs` | 461 |
 | `ExecuteBundle` | `CommandBuffer` | `void ExecuteBundle(CommandBuffer bundle)` | `YamaEngine/Runtime/GpuCommandRecorder.cs` | 104 |
+| `ExecuteDomain` | `SubsystemExecutionPlan` | `static string[] ExecuteDomain(string domain)` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 687 |
 | `ExecuteJobWrapper` | `JobScheduler` | `ExecuteJobWrapper(IJob inner, JobHandle handle)` | `YamaEngine/Runtime/JobScheduler.cs` | 653 |
 | `ExecutionTimeMs` | `ComputeTask` | `double ExecutionTimeMs` | `YamaEngine/Runtime/AsyncComputeManager.cs` | 85 |
+| `Executions` | `SubsystemExecutionPlan` | `static int Executions` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 18 |
 | `Expired` | `RuntimeLifetimeComponent` | `bool Expired` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 507 |
 | `ExportedAtUtc` | `RuntimeDemoManifest` | `DateTime ExportedAtUtc` | `YamaEngine/Runtime/RuntimeSceneLoader.cs` | 110 |
 | `Factory` | `RuntimeComponentDescriptor` | `Func<IComponent> Factory` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 368 |
@@ -211,6 +220,8 @@
 | `JobHandle` | `JobHandle` | `static readonly JobHandle Invalid = new JobHandle(-1, null, null)` | `YamaEngine/Runtime/JobScheduler.cs` | 111 |
 | `JobScheduler` | `JobScheduler` | `JobScheduler(int? workerCount = null)` | `YamaEngine/Runtime/JobScheduler.cs` | 381 |
 | `Key` | `LruCache` | `TKey Key` | `YamaEngine/Runtime/StreamingManager.cs` | 111 |
+| `KindCounts` | `SubsystemExecutionPlan` | `static Dictionary<string, int> KindCounts()` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 698 |
+| `Kinds` | `SubsystemExecutionPlan` | `static IReadOnlyList<string> Kinds()` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 488 |
 | `LambdaJob` | `JobScheduler` | `LambdaJob(Action action)` | `YamaEngine/Runtime/JobScheduler.cs` | 642 |
 | `LastAccessFrame` | `BudgetEntry` | `long LastAccessFrame` | `YamaEngine/Runtime/StreamingManager.cs` | 831 |
 | `LastAccessFrame` | `PageData` | `long LastAccessFrame` | `YamaEngine/Runtime/StreamingManager.cs` | 300 |
@@ -251,6 +262,7 @@
 | `Name` | `RuntimeRotatorComponent` | `string Name` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 462 |
 | `Name` | `RuntimeSaveObject` | `string Name` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 815 |
 | `Name` | `RuntimeTagComponent` | `string Name` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 451 |
+| `Names` | `SubsystemExecutionPlan` | `static IReadOnlyList<string> Names()` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 486 |
 | `ObjectCount` | `RuntimeDemoManifest` | `int ObjectCount` | `YamaEngine/Runtime/RuntimeSceneLoader.cs` | 108 |
 | `Objects` | `RuntimeSaveSnapshot` | `List<RuntimeSaveObject> Objects` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 832 |
 | `Objects` | `RuntimeWorld` | `IReadOnlyList<SceneObject> Objects` | `YamaEngine/Runtime/RuntimeSceneLoader.cs` | 98 |
@@ -314,6 +326,7 @@
 | `ResourceType` | `StreamRequest` | `StreamResourceType ResourceType` | `YamaEngine/Runtime/StreamingManager.cs` | 27 |
 | `RestoreWorld` | `RuntimeSaveSnapshot` | `RuntimeWorld RestoreWorld()` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 856 |
 | `Rotation` | `RuntimeSaveObject` | `Quaternion Rotation` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 817 |
+| `RunOnce` | `RuntimeCapabilityAudit` | `static string RunOnce()` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 932 |
 | `RuntimeBehaviorContext` | `RuntimeBehaviorContext` | `RuntimeBehaviorContext(SceneObject owner, float deltaTime)` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 794 |
 | `RuntimeBridgeSystem` | `RuntimeBridgeSystem` | `RuntimeBridgeSystem(RuntimeGameObjectEntityBridge bridge, int order = -100) : base("GameObject/Entity Bridge", order)` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 348 |
 | `RuntimeClock` | `RuntimeClock` | `RuntimeClock(RuntimeClockOptions? options = null)` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 52 |
@@ -446,6 +459,7 @@
 | `UserData` | `ComputeTask` | `object? UserData` | `YamaEngine/Runtime/AsyncComputeManager.cs` | 79 |
 | `UserData` | `StreamRequest` | `object? UserData` | `YamaEngine/Runtime/StreamingManager.cs` | 45 |
 | `Value` | `LruCache` | `TValue Value` | `YamaEngine/Runtime/StreamingManager.cs` | 112 |
+| `Verify` | `SubsystemExecutionPlan` | `static bool Verify(out string reason)` | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 722 |
 | `Version` | `RuntimeSaveSnapshot` | `int Version` | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 827 |
 | `VertexCount` | `LodLevel` | `int VertexCount` | `YamaEngine/Runtime/StreamingManager.cs` | 450 |
 | `VirtualTexturingStreamer` | `PageData` | `VirtualTexturingStreamer(int pageSize = 128)` | `YamaEngine/Runtime/StreamingManager.cs` | 324 |

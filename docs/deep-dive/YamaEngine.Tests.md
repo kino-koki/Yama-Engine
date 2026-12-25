@@ -7,21 +7,21 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 219 |
-| 类型声明 | 244 |
-| 公开/受保护成员 | 3277 |
-| 源码行数 | 60817 |
+| C# 文件 | 220 |
+| 类型声明 | 245 |
+| 公开/受保护成员 | 3288 |
+| 源码行数 | 60964 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 76 |
-| 平均成员/类型 | 13.43 |
+| 平均成员/类型 | 13.42 |
 
 ---
 
 ## 结构画像
 
-本组共 244 个类型声明，类型形态分布：`class` 241、`struct` 3。
-公开/受保护成员 3277 个，平均每个类型 13.43 个。
-命名空间分布：`YamaEngine.Tests` 244。
+本组共 245 个类型声明，类型形态分布：`class` 242、`struct` 3。
+公开/受保护成员 3288 个，平均每个类型 13.42 个。
+命名空间分布：`YamaEngine.Tests` 245。
 
 ## 文件清单（按行数降序）
 
@@ -200,6 +200,7 @@
 | `YamaEngine.Tests/CodeOssBridgeFifteenthTests.cs` | 150 | 1 | 6 |
 | `YamaEngine.Tests/BlueprintEditorIntegrationTests.cs` | 148 | 1 | 6 |
 | `YamaEngine.Tests/DataSystemDepthTests.cs` | 147 | 1 | 7 |
+| `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 147 | 1 | 11 |
 | `YamaEngine.Tests/CollisionDetectionTests.cs` | 146 | 1 | 6 |
 | `YamaEngine.Tests/CelCameraProjectionDepthTests.cs` | 143 | 1 | 14 |
 | `YamaEngine.Tests/SpatialReasoningTests.cs` | 143 | 1 | 11 |
@@ -264,9 +265,9 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `YamaEngine.Tests.TestHelpers` | 200 |
+| `YamaEngine.Tests.TestHelpers` | 201 |
 | `System.Numerics` | 147 |
-| `System.Collections.Generic` | 110 |
+| `System.Collections.Generic` | 111 |
 | `System.Linq` | 68 |
 | `System.IO` | 62 |
 | `YamaEngine.UI` | 29 |
@@ -292,7 +293,7 @@
 | `YamaEngine.DataSystem` | 8 |
 | `YamaEngine.Gameplay` | 8 |
 | `YamaEngine.Input` | 8 |
-| `YamaEngine.Runtime` | 7 |
+| `YamaEngine.Runtime` | 8 |
 | `System.Net` | 6 |
 | `YamaEngine.Audio` | 6 |
 | `YamaEngine.Physics` | 6 |
@@ -527,6 +528,7 @@
 | `StandardShaderDepthTests` | `class` | 10 | `YamaEngine.Tests/StandardShaderDepthTests.cs` | 19 |
 | `StreamingTests` | `class` | 22 | `YamaEngine.Tests/StreamingTests.cs` | 15 |
 | `SubsystemCapabilityProbeTests` | `class` | 6 | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 9 |
+| `SubsystemExecutionPlanTests` | `class` | 11 | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 10 |
 | `SubsystemRegistryTests` | `class` | 16 | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 10 |
 | `SwarmIntelligenceTests` | `class` | 6 | `YamaEngine.Tests/SwarmIntelligenceTests.cs` | 14 |
 | `TacticalAnalysisTests` | `class` | 10 | `YamaEngine.Tests/TacticalAnalysisTests.cs` | 14 |

@@ -1,24 +1,24 @@
 # API 参考 · Runtime
 
-> 源码目录 `Runtime` 下 10 个 C# 文件、94 个类型声明、573 个公开/受保护成员签名。
+> 源码目录 `Runtime` 下 11 个 C# 文件、96 个类型声明、587 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 10 |
-| 类型声明 | 94 |
-| 公开/受保护成员 | 573 |
-| 带 XML/行注释的类型 | 47 |
-| 源码行数（含注释与空行） | 6026 |
+| C# 文件 | 11 |
+| 类型声明 | 96 |
+| 公开/受保护成员 | 587 |
+| 带 XML/行注释的类型 | 49 |
+| 源码行数（含注释与空行） | 6799 |
 | 涉及命名空间 | 4 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Runtime` — 79 个类型
+- `YamaEngine.Runtime` — 81 个类型
 - `YamaEngine.Runtime.Scripting` — 8 个类型
 - `YamaEngine.Runtime.Physics` — 4 个类型
 - `YamaEngine.Runtime.GeneratedCatalog` — 3 个类型
@@ -605,7 +605,7 @@
 
 ### 源文件 `YamaEngine/Runtime/RuntimeFeatureSuite.cs`
 
-该文件 924 行；下列 36 个类型声明。
+该文件 944 行；下列 37 个类型声明。
 文件级 using（7）：`System.IO.Compression`, `System.Numerics`, `System.Text`, `System.Text.Json`, `YamaEngine.Assets`, `YamaEngine.ECS`, `YamaEngine.Rendering`
 
 #### `YamaEngine.Runtime.IComponent`
@@ -1110,6 +1110,19 @@
 | --- | ---: | --- |
 | `byte[] Write(RuntimeSaveSnapshot snapshot)` | 887 |  |
 | `RuntimeSaveSnapshot Read(byte[] bytes)` | 906 |  |
+
+#### `YamaEngine.Runtime.RuntimeCapabilityAudit`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine/Runtime/RuntimeFeatureSuite.cs:930`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：1
+- 命名空间：`YamaEngine.Runtime`
+- 源码注释摘要：summary> / 运行时能力自检：一次性执行子系统执行计划的全部条目，返回可核对的诊断。 / 由 YamaCLI 的 headless smoke 调用，使能力入口进入真实的无头引导链而非仅测试链。
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static string RunOnce()` | 932 |  |
 
 ### 源文件 `YamaEngine/Runtime/RuntimeGameLoop.cs`
 
@@ -1650,4 +1663,34 @@
 | `void UpdateFrame(Dictionary<Guid, float>? meshDistances = null)` | 948 | summary> |
 | `string GetStats()` | 1053 | summary> |
 | `void Dispose()` | 1068 |  |
+
+### 源文件 `YamaEngine/Runtime/SubsystemExecutionPlan.cs`
+
+该文件 753 行；下列 1 个类型声明。
+文件级 using（3）：`System`, `System.Collections.Generic`, `YamaEngine.Bricks`
+
+#### `YamaEngine.Runtime.SubsystemExecutionPlan`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine/Runtime/SubsystemExecutionPlan.cs:11`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：13
+- 命名空间：`YamaEngine.Runtime`
+- 源码注释摘要：summary>子系统执行计划：按域组织的可验证能力执行入口。</summary>
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `const int Count = 151` | 13 |  |
+| `const int DomainCount = 30` | 14 |  |
+| `static int Executions` | 18 | summary>累计真实执行条目次数（确定性，不含墙钟）。</summary> |
+| `static IReadOnlyList<string> Names()` | 486 | summary>与 Execute 下标一致的完整成员名。</summary> |
+| `static IReadOnlyList<string> Kinds()` | 488 | summary>执行方式：method / component / ctor / field。</summary> |
+| `static IReadOnlyList<string> Domains()` | 490 | summary>子系统域。</summary> |
+| `static string? Execute(int index)` | 517 | summary>按下标真实执行一个条目；越界返回 null，异常原样抛出。</summary> |
+| `static string[] ExecuteAll()` | 678 | summary>顺序执行全部条目；任一异常原样抛出。</summary> |
+| `static string[] ExecuteDomain(string domain)` | 687 | summary>只执行指定子系统域的条目。</summary> |
+| `static Dictionary<string, int> KindCounts()` | 698 | summary>按执行方式聚合条目数。</summary> |
+| `static Dictionary<string, int> DomainCounts()` | 710 | summary>按子系统域聚合条目数。</summary> |
+| `static bool Verify(out string reason)` | 722 | summary>自校验：数组长度、名称唯一、方式/域合法、条目数。</summary> |
+| `static string Diagnostics()` | 741 | summary>可核对诊断：条目数、域数、各方式计数、累计执行次数。</summary> |
 

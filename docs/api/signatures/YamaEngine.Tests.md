@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Tests`
 
-> 3358 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 3369 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 3358 |
-| 不同成员名 | 3201 |
-| 涉及类型 | 240 |
+| 签名条数 | 3369 |
+| 不同成员名 | 3212 |
+| 涉及类型 | 241 |
 
 ---
 
@@ -1266,6 +1266,17 @@
 | `TestEventQueueDispatch` | `ShurikenParticleDepthTests` | `static void TestEventQueueDispatch()` | `YamaEngine.Tests/ShurikenParticleDepthTests.cs` | 540 |
 | `TestEventRouterCapturesTargetsBubblesAndStopsPropagation` | `RuntimeInfrastructureTests` | `static void TestEventRouterCapturesTargetsBubblesAndStopsPropagation()` | `YamaEngine.Tests/RuntimeInfrastructureTests.cs` | 47 |
 | `TestExecuteGraphTopologicalComputation` | `VisualBlueprintRuntimeTests` | `static void TestExecuteGraphTopologicalComputation()` | `YamaEngine.Tests/VisualBlueprintRuntimeTests.cs` | 265 |
+| `TestExecutionPlanKindCounts` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanKindCounts()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 25 |
+| `TestExecutionPlanRunAllAndDiagnostics` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRunAllAndDiagnostics()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 135 |
+| `TestExecutionPlanRun_000_020` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_000_020()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 47 |
+| `TestExecutionPlanRun_020_040` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_020_040()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 58 |
+| `TestExecutionPlanRun_040_060` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_040_060()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 69 |
+| `TestExecutionPlanRun_060_080` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_060_080()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 80 |
+| `TestExecutionPlanRun_080_100` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_080_100()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 91 |
+| `TestExecutionPlanRun_100_120` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_100_120()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 102 |
+| `TestExecutionPlanRun_120_140` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_120_140()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 113 |
+| `TestExecutionPlanRun_140_151` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanRun_140_151()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 124 |
+| `TestExecutionPlanShape` | `SubsystemExecutionPlanTests` | `static void TestExecutionPlanShape()` | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 13 |
 | `TestExecutorAbort` | `CelGOAPDepthTests` | `static void TestExecutorAbort()` | `YamaEngine.Tests/CelGOAPDepthTests.cs` | 476 |
 | `TestExecutorDefaults` | `CelGOAPDepthTests` | `static void TestExecutorDefaults()` | `YamaEngine.Tests/CelGOAPDepthTests.cs` | 387 |
 | `TestExecutorFailsWhenNoPlan` | `CelGOAPDepthTests` | `static void TestExecutorFailsWhenNoPlan()` | `YamaEngine.Tests/CelGOAPDepthTests.cs` | 427 |

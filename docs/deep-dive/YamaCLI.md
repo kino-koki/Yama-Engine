@@ -10,9 +10,9 @@
 | C# 文件 | 1 |
 | 类型声明 | 1 |
 | 公开/受保护成员 | 1 |
-| 源码行数 | 240 |
+| 源码行数 | 242 |
 | 命名空间 | 1 |
-| 外部 using 命名空间 | 3 |
+| 外部 using 命名空间 | 4 |
 | 平均成员/类型 | 1.0 |
 
 ---
@@ -27,11 +27,11 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaCLI/Program.cs` | 240 | 1 | 1 |
+| `YamaCLI/Program.cs` | 242 | 1 | 1 |
 
 ## 行数最高的十个文件
 
-- `YamaCLI/Program.cs` — 240 行
+- `YamaCLI/Program.cs` — 242 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
 
@@ -40,6 +40,7 @@
 | `YamaEngine.Assets` | 1 |
 | `YamaEngine.Core` | 1 |
 | `YamaEngine.Projects` | 1 |
+| `YamaEngine.Runtime` | 1 |
 
 ## 关键符号引用计数
 
@@ -54,4 +55,4 @@
 
 | 类型 | 类别 | 成员数 | 源文件 | 行 |
 | --- | --- | ---: | --- | ---: |
-| `Program` | `class` | 1 | `YamaCLI/Program.cs` | 11 |
+| `Program` | `class` | 1 | `YamaCLI/Program.cs` | 12 |

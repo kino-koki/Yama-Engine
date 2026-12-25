@@ -7,12 +7,12 @@
 
 | 指标 | 值 |
 | --- | --- |
-| tracked C# 文件 | 1261 |
-| 类型声明 | 11439 |
-| 公开 / 受保护成员签名 | 107359 |
+| tracked C# 文件 | 1263 |
+| 类型声明 | 11442 |
+| 公开 / 受保护成员签名 | 107384 |
 | 命名空间 | 114 |
 | 源码子系统分组 | 64 |
-| 命名空间依赖边（去重） | 346 |
+| 命名空间依赖边（去重） | 348 |
 
 ---
 
@@ -70,7 +70,7 @@
 | [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11050 |
 | [Reality](by-subsystem/Reality.md) | 45 | 80 | 688 | 7967 |
 | [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9312 | 99158 |
-| [Runtime](by-subsystem/Runtime.md) | 10 | 94 | 573 | 6026 |
+| [Runtime](by-subsystem/Runtime.md) | 11 | 96 | 587 | 6799 |
 | [Scenes](by-subsystem/Scenes.md) | 3 | 16 | 121 | 2245 |
 | [Scripting](by-subsystem/Scripting.md) | 23 | 224 | 1002 | 11028 |
 | [Sequencer](by-subsystem/Sequencer.md) | 6 | 93 | 764 | 6692 |
@@ -83,11 +83,11 @@
 | [VisualScript](by-subsystem/VisualScript.md) | 9 | 100 | 831 | 12580 |
 | [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2150 | 20802 |
 | [World](by-subsystem/World.md) | 8 | 142 | 1098 | 10793 |
-| [YamaCLI](by-subsystem/YamaCLI.md) | 1 | 1 | 1 | 240 |
+| [YamaCLI](by-subsystem/YamaCLI.md) | 1 | 1 | 1 | 242 |
 | [YamaCel2DSandbox](by-subsystem/YamaCel2DSandbox.md) | 4 | 4 | 4 | 537 |
 | [YamaEditor](by-subsystem/YamaEditor.md) | 20 | 49 | 328 | 6056 |
 | [YamaEngine(root)](by-subsystem/YamaEngine_root_.md) | 3 | 29 | 182 | 2502 |
-| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 219 | 244 | 3277 | 60817 |
+| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 220 | 245 | 3288 | 60964 |
 | [YamaRuntime](by-subsystem/YamaRuntime.md) | 1 | 1 | 1 | 69 |
 | [YamaVulkanSandbox](by-subsystem/YamaVulkanSandbox.md) | 4 | 4 | 32 | 4555 |
 | [tools](by-subsystem/tools.md) | 3 | 4 | 4 | 231 |
@@ -189,7 +189,7 @@
 | `YamaEngine.Rendering` | 1149 | 9202 |
 | `YamaEngine.Rendering.Water.Real` | 10 | 89 |
 | `YamaEngine.Rendering.Water.Real.Tests` | 1 | 8 |
-| `YamaEngine.Runtime` | 79 | 454 |
+| `YamaEngine.Runtime` | 81 | 468 |
 | `YamaEngine.Runtime.GeneratedCatalog` | 3 | 15 |
 | `YamaEngine.Runtime.Physics` | 4 | 51 |
 | `YamaEngine.Runtime.Scripting` | 8 | 53 |
@@ -201,7 +201,7 @@
 | `YamaEngine.Shaders` | 25 | 212 |
 | `YamaEngine.Skinning` | 7 | 44 |
 | `YamaEngine.Testing` | 41 | 149 |
-| `YamaEngine.Tests` | 260 | 3358 |
+| `YamaEngine.Tests` | 261 | 3369 |
 | `YamaEngine.UI` | 230 | 1753 |
 | `YamaEngine.VFX` | 178 | 1510 |
 | `YamaEngine.VisualScript` | 100 | 831 |

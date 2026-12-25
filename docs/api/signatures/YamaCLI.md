@@ -15,4 +15,4 @@
 
 | 成员名 | 所属类型 | 签名 | 源文件 | 行 |
 | --- | --- | --- | --- | ---: |
-| `Main` | `Program` | `static int Main(string[] args)` | `YamaCLI/Program.cs` | 16 |
+| `Main` | `Program` | `static int Main(string[] args)` | `YamaCLI/Program.cs` | 17 |

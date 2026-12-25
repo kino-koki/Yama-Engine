@@ -1,6 +1,7 @@
 using YamaEngine.Assets;
 using YamaEngine.Core;
 using YamaEngine.Projects;
+using YamaEngine.Runtime;
 
 namespace YamaCLI;
 
@@ -184,6 +185,7 @@ internal static class Program
             systems.OnLogMessage += m => Console.WriteLine($"  [log] {m}");
             for (int i = 0; i < frames; i++)
                 systems.Tick(0.016f);
+            Console.WriteLine("  " + RuntimeCapabilityAudit.RunOnce());
         }
         catch (Exception ex)
         {

@@ -921,4 +921,24 @@ namespace YamaEngine.Runtime
                 ?? throw new InvalidDataException("Runtime save snapshot could not be decoded.");
         }
     }
+
+    /// <summary>
+    /// 运行时能力自检：一次性执行子系统执行计划的全部条目，返回可核对的诊断。
+    /// 由 YamaCLI 的 headless smoke 调用，使能力入口进入真实的无头引导链而非仅测试链。
+    /// 异常原样抛出，不吞异常、不降阈值。
+    /// </summary>
+    public static class RuntimeCapabilityAudit
+    {
+        public static string RunOnce()
+        {
+            var results = SubsystemExecutionPlan.ExecuteAll();
+            if (!SubsystemExecutionPlan.Verify(out string reason))
+                throw new InvalidOperationException("执行计划自校验失败: " + reason);
+            for (int i = 0; i < results.Length; i++)
+                if (string.IsNullOrEmpty(results[i]))
+                    throw new InvalidOperationException("执行计划第 " + i.ToString() + " 项返回空摘要");
+            return "capability-audit " + SubsystemExecutionPlan.Diagnostics() +
+                   " results=" + results.Length.ToString();
+        }
+    }
 }
