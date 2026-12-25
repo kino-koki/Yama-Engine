@@ -12,10 +12,10 @@ public static class SubsystemRegistryTests
 
     public static void TestSubsystemRegistryShape()
     {
-        AssertEqual(1119, SubsystemRegistry.RegisteredCount, "登记总数");
-        AssertEqual(1119, SubsystemRegistry.AllTypes().Count, "类型数组长度");
-        AssertEqual(1119, SubsystemRegistry.AllNames().Count, "名称数组长度");
-        AssertEqual(1119, SubsystemRegistry.AllDomains().Count, "域名数组长度");
+        AssertEqual(1111, SubsystemRegistry.RegisteredCount, "登记总数");
+        AssertEqual(1111, SubsystemRegistry.AllTypes().Count, "类型数组长度");
+        AssertEqual(1111, SubsystemRegistry.AllNames().Count, "名称数组长度");
+        AssertEqual(1111, SubsystemRegistry.AllDomains().Count, "域名数组长度");
         AssertEqual(39, SubsystemRegistry.DomainCount, "域数");
         AssertTrue(SubsystemRegistry.Verify(out string reason), "自校验应通过: " + reason);
     }
@@ -105,13 +105,13 @@ public static class SubsystemRegistryTests
         }
     }
 
-    public static void TestSubsystemRegistryTypes_1000_1119()
+    public static void TestSubsystemRegistryTypes_1000_1111()
     {
         var types = SubsystemRegistry.AllTypes();
         var names = SubsystemRegistry.AllNames();
         var doms = SubsystemRegistry.AllDomains();
         var asm = typeof(SubsystemRegistry).Assembly;
-        for (int i = 1000; i < 1119; i++)
+        for (int i = 1000; i < 1111; i++)
         {
             AssertTrue(types[i] != null, "类型不应为空: " + i.ToString());
             AssertTrue(types[i].Assembly == asm, "应属于引擎程序集: " + names[i]);
@@ -142,7 +142,7 @@ public static class SubsystemRegistryTests
             AssertEqual(kv.Value, SubsystemRegistry.CountIn(kv.Key), "域计数应一致: " + kv.Key);
             total += kv.Value;
         }
-        AssertEqual(1119, total, "各域计数合计应等于登记总数");
+        AssertEqual(1111, total, "各域计数合计应等于登记总数");
     }
 
     public static void TestSubsystemRegistryDomain_AI()
@@ -178,7 +178,7 @@ public static class SubsystemRegistryTests
     public static void TestSubsystemRegistryDiagnostics()
     {
         var text = SubsystemRegistry.Diagnostics();
-        AssertTrue(text.Contains("registered=1119"), "诊断应含登记数");
+        AssertTrue(text.Contains("registered=1111"), "诊断应含登记数");
         AssertTrue(text.Contains("assembly="), "诊断应含程序集");
         AssertTrue(text.Contains("YamaEngine"), "程序集名应为 YamaEngine");
     }

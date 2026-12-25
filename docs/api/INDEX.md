@@ -40,7 +40,7 @@
 | [Core](by-subsystem/Core.md) | 24 | 185 | 1391 | 11402 |
 | [DCC](by-subsystem/DCC.md) | 7 | 61 | 388 | 5832 |
 | [DataSystem](by-subsystem/DataSystem.md) | 9 | 66 | 595 | 5916 |
-| [Diagnostics](by-subsystem/Diagnostics.md) | 21 | 118 | 840 | 10405 |
+| [Diagnostics](by-subsystem/Diagnostics.md) | 21 | 118 | 840 | 10381 |
 | [ECS](by-subsystem/ECS.md) | 19 | 130 | 967 | 10531 |
 | [Editor](by-subsystem/Editor.md) | 55 | 299 | 2368 | 30106 |
 | [GameFramework](by-subsystem/GameFramework.md) | 19 | 77 | 726 | 7022 |

@@ -174,12 +174,12 @@ YamaEngine/Cel2D/CelSkeletalAnimation.cs,A,358,12,1,1
 YamaEngine/Cel2D/CelSpriteAtlas.cs,A,151,2,1,2
 YamaEngine/Cel2D/CelSpriteRenderer.cs,A,299,4,1,0
 YamaEngine/Cel2D/CelSpriteSorter2D.cs,A,124,3,1,1
-YamaEngine/Character/BodyRigSystem.cs,A,24,1,1,0
+YamaEngine/Character/BodyRigSystem.cs,C,24,1,0,0
 YamaEngine/Character/CharacterDNA.cs,A,561,5,1,0
-YamaEngine/Character/ClothingSystem.cs,A,28,1,1,0
+YamaEngine/Character/ClothingSystem.cs,C,28,1,0,0
 YamaEngine/Character/DigitalHumanCreator.cs,A,1966,40,18,0
-YamaEngine/Character/FacialRigSystem.cs,A,24,1,1,0
-YamaEngine/Character/HairGroomingSystem.cs,A,24,1,1,0
+YamaEngine/Character/FacialRigSystem.cs,C,24,1,0,0
+YamaEngine/Character/HairGroomingSystem.cs,C,24,1,0,0
 YamaEngine/CodeEditing/CodeDebugger.cs,A,558,10,6,5
 YamaEngine/CodeEditing/CodeEditingSystem.cs,A,548,18,9,1
 YamaEngine/CodeEditing/CodeEditorCore.cs,A,675,10,485,21
@@ -248,7 +248,7 @@ YamaEngine/Diagnostics/ProfilerOverlaySystem.cs,A,532,6,1,0
 YamaEngine/Diagnostics/ProfilerRemoteViewer.cs,A,775,7,1,0
 YamaEngine/Diagnostics/ProfilerReportSystem.cs,A,652,6,1,0
 YamaEngine/Diagnostics/ProfilingSystem.cs,A,1000,19,7,0
-YamaEngine/Diagnostics/SubsystemRegistry.cs,A,3464,1,1,1
+YamaEngine/Diagnostics/SubsystemRegistry.cs,A,3440,1,1,1
 YamaEngine/ECS/ArchetypeECSReal.cs,A,798,6,9,0
 YamaEngine/ECS/ArchetypeGraph.cs,A,480,5,1,0
 YamaEngine/ECS/ArchetypeQuerySystem.cs,A,747,8,1,0

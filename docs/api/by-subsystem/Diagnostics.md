@@ -11,7 +11,7 @@
 | 类型声明 | 118 |
 | 公开/受保护成员 | 840 |
 | 带 XML/行注释的类型 | 84 |
-| 源码行数（含注释与空行） | 10405 |
+| 源码行数（含注释与空行） | 10381 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -2251,7 +2251,7 @@
 
 ### 源文件 `YamaEngine/Diagnostics/SubsystemRegistry.cs`
 
-该文件 3464 行；下列 1 个类型声明。
+该文件 3440 行；下列 1 个类型声明。
 文件级 using（2）：`System`, `System.Collections.Generic`
 
 #### `YamaEngine.Diagnostics.SubsystemRegistry`
@@ -2265,15 +2265,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const int RegisteredCount = 1119` | 12 |  |
+| `const int RegisteredCount = 1111` | 12 |  |
 | `const int DomainCount = 39` | 13 |  |
-| `static IReadOnlyList<Type> AllTypes()` | 3385 | summary>已登记的全部 CLR 类型（顺序与清单一致）。</summary> |
-| `static IReadOnlyList<string> AllNames()` | 3387 | summary>与 AllTypes 平行的完整类型名。</summary> |
-| `static IReadOnlyList<string> AllDomains()` | 3389 | summary>与 AllTypes 平行的子系统域名。</summary> |
-| `static Type? Find(string fullName)` | 3392 | summary>线性查找完整类型名，未命中返回 null（不用字典、无额外分配）。</summary> |
-| `static int IndexOf(Type t)` | 3401 | summary>返回类型在登记表中的下标，未登记返回 -1。</summary> |
-| `static Dictionary<string, int> DomainCounts()` | 3410 | summary>按子系统域聚合登记数量。</summary> |
-| `static int CountIn(string domain)` | 3422 | summary>单域登记数。</summary> |
-| `static bool Verify(out string reason)` | 3432 | summary>自校验：数量、空项、名称一致性、程序集归属、重复项。</summary> |
-| `static string Diagnostics()` | 3456 | summary>可核对诊断：登记数、域数、程序集名。</summary> |
+| `static IReadOnlyList<Type> AllTypes()` | 3361 | summary>已登记的全部 CLR 类型（顺序与清单一致）。</summary> |
+| `static IReadOnlyList<string> AllNames()` | 3363 | summary>与 AllTypes 平行的完整类型名。</summary> |
+| `static IReadOnlyList<string> AllDomains()` | 3365 | summary>与 AllTypes 平行的子系统域名。</summary> |
+| `static Type? Find(string fullName)` | 3368 | summary>线性查找完整类型名，未命中返回 null（不用字典、无额外分配）。</summary> |
+| `static int IndexOf(Type t)` | 3377 | summary>返回类型在登记表中的下标，未登记返回 -1。</summary> |
+| `static Dictionary<string, int> DomainCounts()` | 3386 | summary>按子系统域聚合登记数量。</summary> |
+| `static int CountIn(string domain)` | 3398 | summary>单域登记数。</summary> |
+| `static bool Verify(out string reason)` | 3408 | summary>自校验：数量、空项、名称一致性、程序集归属、重复项。</summary> |
+| `static string Diagnostics()` | 3432 | summary>可核对诊断：登记数、域数、程序集名。</summary> |
 

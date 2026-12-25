@@ -10,7 +10,7 @@
 | C# 文件 | 21 |
 | 类型声明 | 118 |
 | 公开/受保护成员 | 840 |
-| 源码行数 | 10405 |
+| 源码行数 | 10381 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 20 |
 | 平均成员/类型 | 7.12 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3464 | 1 | 11 |
+| `YamaEngine/Diagnostics/SubsystemRegistry.cs` | 3440 | 1 | 11 |
 | `YamaEngine/Diagnostics/ProfilingSystem.cs` | 1000 | 19 | 168 |
 | `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` | 775 | 7 | 64 |
 | `YamaEngine/Diagnostics/ProfilerReportSystem.cs` | 652 | 6 | 45 |
@@ -51,7 +51,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Diagnostics/SubsystemRegistry.cs` — 3464 行
+- `YamaEngine/Diagnostics/SubsystemRegistry.cs` — 3440 行
 - `YamaEngine/Diagnostics/ProfilingSystem.cs` — 1000 行
 - `YamaEngine/Diagnostics/ProfilerRemoteViewer.cs` — 775 行
 - `YamaEngine/Diagnostics/ProfilerReportSystem.cs` — 652 行

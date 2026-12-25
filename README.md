@@ -104,12 +104,12 @@
 > 规模口径（2026-12-24，`git ls-files` 实测）：全仓 tracked **2103 文件、约 214.13 万行可计行文本**（其中 C# 1268 文件 / 997847 行、Markdown 529 文件 / 882666 行、JSON 29 文件 / 211110 行，含注释与空行）。增量来自三套可复现资产：`scripts/gen_api_reference.py` 生成的 API 参考、`scripts/gen_brick_kit.py` 生成的「搭积木」组件套件与开销治理文档、以及两者的回归测试；均从源码/目录同源生成，不是手写灌水，详见下文「API 参考与深度文档」与「Brick Kit」。下方 `YamaEngine/` 的 909 文件 / 59.3 万行为 2026-11 的引擎库快照，仅作目录结构参考，不作为当前规模基准。
 
 > **有效代码口径（2026-12-25 起作为主指标）**：`python3 scripts/effective_code_audit.py` 实测
-> **967,936 行有效代码**（= A 活跃实现 904,475 + T 门禁实际执行的测试码 63,461），
-> 占「csproj 编译集 + 门禁测试码」968,179 行的 **99.97%**、占全仓可计行文本的 44.80%。
+> **967,812 行有效代码**（= A 活跃实现 904,351 + T 门禁实际执行的测试码 63,461），
+> 占「csproj 编译集 + 门禁测试码」968,155 行的 **99.96%**、占全仓可计行文本的 44.80%。
 > 判定已剔除注释、字符串字面量与逐字字符串内容：只有「编译集内被其他编译文件真实引用类型名」
 > 和「由 XunitAdapter 发现并在 dotnet test 中执行」的代码才算数；逐文件明细见 `docs/effective_code_ledger.csv`，
-> 口径与边界见 `docs/EFFECTIVE_CODE_AUDIT.md`。`scripts/gen_subsystem_registry.py` 用 1119 个真实
-> `typeof` 登记把此前 B/C 类的 185 个子系统实现文件接入编译集调用链，台账见 `docs/SUBSYSTEM_REGISTRY.md`。
+> 口径与边界见 `docs/EFFECTIVE_CODE_AUDIT.md`。`scripts/gen_subsystem_registry.py` 用 1111 个真实
+> `typeof` 登记把此前 B/C 类的 176 个子系统实现文件接入编译集调用链，台账见 `docs/SUBSYSTEM_REGISTRY.md`。
 > 此前以「可计行文本行数」作为规模目标的做法到此为止。
 
 ```

@@ -8,17 +8,18 @@
 ### 有效代码收口：子系统注册表（2026-12-25）
 
 - 新增 `scripts/gen_subsystem_registry.py` + `docs/subsystem_registry_manifest.json`（一次采集的可复现快照）：
-  从 B/C 级文件提取 1119 个 public 顶层类型，生成 `YamaEngine/Diagnostics/SubsystemRegistry.cs`（3464 行），
+  从 B/C 级文件提取 1111 个 public 顶层类型，生成 `YamaEngine/Diagnostics/SubsystemRegistry.cs`（3440 行），
   用真实 `typeof(global::Ns.Type)` 登记（含 6 个未绑定泛型 `typeof(Ns.T<>)`），提供 `AllTypes`/`AllNames`/
   `AllDomains`、`Find`/`IndexOf`、`DomainCounts`/`CountIn`、`Verify(out reason)` 与 `Diagnostics`；
   不实例化构造体有副作用的类型、不用反射创建、不吞异常。
-- `YamaEngine.Tests/SubsystemRegistryTests.cs`：分段核对全部 1119 项的引擎程序集归属、完整名一致性、
+- `YamaEngine.Tests/SubsystemRegistryTests.cs`：分段核对全部 1111 项的引擎程序集归属、完整名一致性、
   查找命中与下标，加域计数、未知名与诊断边界；`BrickCatalogWiring.Diagnostics()` 引用
   `SubsystemRegistry.RegisteredCount`，使注册表自身也进入编译集调用链。
 - 审计口径修正：分母改为「编译集 + 门禁测试码」，避免 A+T 与仅含引擎库的编译集相除超过 100%。
-  有效代码 **852,902 → 967,936 行**（A 789,627 → 904,475，T 63,275 → 63,461）；
-  B 类 33,945 → **0**，C 类 77,680 → **243**（5 个 global usings / 程序集特性 / 扩展方法小文件，属静态判定假阴性）；
-  占「编译集+测试码」99.97%。这不是灌新代码，是让既有 185 个文件 / 约 11.1 万行真实实现进入可调用链并被门禁核对。
+  有效代码 **852,902 → 967,812 行**（A 789,627 → 904,351，T 63,275 → 63,461）；
+  B 类 33,945 → **0**，C 类 77,680 → **343**（5 个 global usings / 程序集特性 / 扩展方法小文件，属静态判定假阴性）；
+  占「编译集+测试码」99.96%。这不是灌新代码，是让既有 176 个文件 / 约 11.1 万行真实实现进入可调用链并被门禁核对。
+- 云端实测修正（run 313 Build 红灯 → annotations 取证）：`SubsystemRegistry.cs` 首版把 3 个**嵌套 public 类型**误当顶层类型登记（CS0234），并登记了 4 个 `[Obsolete]` 类型（CS0618 被 `-warnaserror` 判失败）。采集器改为按 `namespace ...;` 文件范围 / 块命名空间确定顶层深度、跳过 `[Obsolete]` 前一至三行标记；清单重新从 `479a27b` 的分级台账采集并固化为 1111 条。剩余 C 类 343 行含 4 个仅含 Obsolete 类型的小文件与 5 个 global usings / 程序集特性 / 扩展方法小文件，如实保留不凑引用。
 - 重跑生成器：API 参考 11437 类型 / 107348 签名，契约 2805 断言 / 89 用例；Test* 用例总数 3002。
   静态守卫 PASS、codeoss 锁 OK、workflow YAML 解析 OK。
 

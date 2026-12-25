@@ -68,8 +68,8 @@ def domain_of(f):
     return parts[1] if len(parts) > 2 else 'Root'
 
 
-def collect():
-    rows = list(csv.DictReader(LEDGER.open(encoding='utf-8')))
+def collect(ledger=LEDGER):
+    rows = list(csv.DictReader(ledger.open(encoding='utf-8')))
     entries, skipped = [], []
     for r in rows:
         if r['分级'] not in ('B', 'C'):
@@ -77,12 +77,19 @@ def collect():
         f = r['文件']
         ls = clean((ROOT / f).read_text(encoding='utf-8-sig', errors='replace').splitlines())
         ns, depth, found = '', 0, []
-        for l in ls:
+        top = 0  # 文件范围 namespace 时顶层类型在 depth 0；块 namespace 时在 depth 1
+        for i, l in enumerate(ls):
             m = RE_NS.search(l)
             if m:
                 ns = m.group(1)
-            t = RE_TYPE.match(l) if depth <= 1 else None
+                top = 0 if l.rstrip().endswith(';') else 1
+                continue
+            t = RE_TYPE.match(l) if depth == top else None
             if t:
+                # [Obsolete] 类型不登记：typeof 会触发 CS0618，且它们是有替代实现的遗留面
+                prev = '\n'.join(ls[max(0, i - 3):i])
+                if '[Obsolete' in prev:
+                    continue
                 mods = t.group(1) or ''
                 # ref struct / 未绑定泛型需特判；ref struct 跳过避免 typeof 边界争议
                 if 'ref' in mods and t.group(2) == 'struct':
@@ -380,19 +387,26 @@ def emit_doc(entries, skipped, rows):
 
 
 def main():
+    import sys
+    ledger = LEDGER
+    if '--collect-from' in sys.argv:
+        ledger = pathlib.Path(sys.argv[sys.argv.index('--collect-from') + 1])
+    if '--refresh' in sys.argv and MANIFEST.exists():
+        MANIFEST.unlink()
+        print('强制重新采集清单，输入台账', ledger)
     if MANIFEST.exists():
         data = json.loads(MANIFEST.read_text(encoding='utf-8'))
         entries, skipped = data['entries'], data['skipped']
         print('读取清单快照', MANIFEST)
     else:
-        entries, skipped, _ = collect()
+        entries, skipped, _ = collect(ledger)
         MANIFEST.write_text(json.dumps({
             'generator': 'scripts/gen_subsystem_registry.py',
             'note': '一次采集的快照：来自 effective_code_ledger.csv 的 B/C public 顶层类型',
             'entries': entries, 'skipped': skipped,
         }, ensure_ascii=False, indent=1), encoding='utf-8')
         print('采集并固化清单', len(entries), '类型')
-    rows = list(csv.DictReader(LEDGER.open(encoding='utf-8')))
+    rows = list(csv.DictReader(ledger.open(encoding='utf-8')))
     a = emit_registry(entries)
     b = emit_tests(entries)
     c = emit_doc(entries, skipped, rows)

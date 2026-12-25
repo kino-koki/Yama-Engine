@@ -2587,15 +2587,6 @@
   },
   {
    "ns": "YamaEngine.Character",
-   "name": "BodyRigSystem",
-   "full": "YamaEngine.Character.BodyRigSystem",
-   "arity": 0,
-   "kind": "class",
-   "file": "YamaEngine/Character/BodyRigSystem.cs",
-   "domain": "Character"
-  },
-  {
-   "ns": "YamaEngine.Character",
    "name": "DnaMorphMapping",
    "full": "YamaEngine.Character.DnaMorphMapping",
    "arity": 0,
@@ -2637,33 +2628,6 @@
    "arity": 0,
    "kind": "class",
    "file": "YamaEngine/Character/CharacterDNA.cs",
-   "domain": "Character"
-  },
-  {
-   "ns": "YamaEngine.Character",
-   "name": "ClothingSystemLegacy",
-   "full": "YamaEngine.Character.ClothingSystemLegacy",
-   "arity": 0,
-   "kind": "class",
-   "file": "YamaEngine/Character/ClothingSystem.cs",
-   "domain": "Character"
-  },
-  {
-   "ns": "YamaEngine.Character",
-   "name": "FacialRigSystem",
-   "full": "YamaEngine.Character.FacialRigSystem",
-   "arity": 0,
-   "kind": "class",
-   "file": "YamaEngine/Character/FacialRigSystem.cs",
-   "domain": "Character"
-  },
-  {
-   "ns": "YamaEngine.Character",
-   "name": "HairGroomingSystemLegacy",
-   "full": "YamaEngine.Character.HairGroomingSystemLegacy",
-   "arity": 0,
-   "kind": "class",
-   "file": "YamaEngine/Character/HairGroomingSystem.cs",
    "domain": "Character"
   },
   {
@@ -2870,15 +2834,6 @@
    "full": "YamaEngine.Core.ThreadPoolManager",
    "arity": 0,
    "kind": "class",
-   "file": "YamaEngine/Core/ThreadPoolManager.cs",
-   "domain": "Core"
-  },
-  {
-   "ns": "YamaEngine.Core",
-   "name": "ThreadPoolStats",
-   "full": "YamaEngine.Core.ThreadPoolStats",
-   "arity": 0,
-   "kind": "struct",
    "file": "YamaEngine/Core/ThreadPoolManager.cs",
    "domain": "Core"
   },
@@ -5214,15 +5169,6 @@
    "domain": "NPC"
   },
   {
-   "ns": "YamaEngine.NPC.Runtime",
-   "name": "ChaosReport",
-   "full": "YamaEngine.NPC.Runtime.ChaosReport",
-   "arity": 0,
-   "kind": "class",
-   "file": "YamaEngine/NPC/Runtime/SimulationCoordinator.cs",
-   "domain": "NPC"
-  },
-  {
    "ns": "YamaEngine.Network",
    "name": "InterpolationMethod",
    "full": "YamaEngine.Network.InterpolationMethod",
@@ -6450,15 +6396,6 @@
    "ns": "YamaEngine.Physics.Reality",
    "name": "RealityStressWalk",
    "full": "YamaEngine.Physics.Reality.RealityStressWalk",
-   "arity": 0,
-   "kind": "class",
-   "file": "YamaEngine/Physics/Reality/RealityScenarios.cs",
-   "domain": "Physics"
-  },
-  {
-   "ns": "YamaEngine.Physics.Reality",
-   "name": "WalkReport",
-   "full": "YamaEngine.Physics.Reality.WalkReport",
    "arity": 0,
    "kind": "class",
    "file": "YamaEngine/Physics/Reality/RealityScenarios.cs",
@@ -9922,15 +9859,6 @@
   },
   {
    "ns": "YamaEngine.Vulkan",
-   "name": "PipelineCacheTestStub",
-   "full": "YamaEngine.Vulkan.PipelineCacheTestStub",
-   "arity": 0,
-   "kind": "class",
-   "file": "YamaEngine/Vulkan/VulkanPipelineCache.cs",
-   "domain": "Vulkan"
-  },
-  {
-   "ns": "YamaEngine.Vulkan",
    "name": "FenceCreateFlagsExt",
    "full": "YamaEngine.Vulkan.FenceCreateFlagsExt",
    "arity": 0,
@@ -10076,6 +10004,10 @@
  ],
  "skipped": [
   "YamaEngine/AssemblyAttributes.cs",
+  "YamaEngine/Character/BodyRigSystem.cs",
+  "YamaEngine/Character/ClothingSystem.cs",
+  "YamaEngine/Character/FacialRigSystem.cs",
+  "YamaEngine/Character/HairGroomingSystem.cs",
   "YamaEngine/DCC/GlTFSceneExtensions.cs",
   "YamaEngine/Physics/ListAsSpanExtensions.cs",
   "YamaEngine/RHI/GlobalUsings.cs",

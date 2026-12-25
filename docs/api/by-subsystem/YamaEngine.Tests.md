@@ -5968,7 +5968,7 @@
 | `static void TestSubsystemRegistryTypes_0400_0600()` | 57 |  |
 | `static void TestSubsystemRegistryTypes_0600_0800()` | 74 |  |
 | `static void TestSubsystemRegistryTypes_0800_1000()` | 91 |  |
-| `static void TestSubsystemRegistryTypes_1000_1119()` | 108 |  |
+| `static void TestSubsystemRegistryTypes_1000_1111()` | 108 |  |
 | `static void TestSubsystemRegistryFindUnknown()` | 125 |  |
 | `static void TestSubsystemRegistryDomainCounts()` | 135 |  |
 | `static void TestSubsystemRegistryDomain_AI()` | 148 |  |

@@ -170,19 +170,24 @@ Git Data API（`git/trees`）写入 `.github/workflows/` 路径同样返回 404�
 
 | 指标 | 第 12 节后 | 注册表落地后 |
 | --- | --- | --- |
-| A 活跃实现 | 789627 | 904475 |
+| A 活跃实现 | 789627 | 904351 |
 | B 仅测试引用 | 33945 | 0 |
-| C 编译但零引用 | 77680 | 243 |
+| C 编译但零引用 | 77680 | 343 |
 | D 隔离未编译 | 8156 | 8156 |
 | T 门禁测试码 | 63275 | 63461 |
-| **有效代码 A+T** | **852902** | **967936** |
-| 占「编译集 + 测试码」 | — | 99.97% |
+| **有效代码 A+T** | **852902** | **967812** |
+| 占「编译集 + 测试码」 | — | 99.96% |
 | 占全仓可计行文本 | 39.74% | 44.80% |
 
-`scripts/gen_subsystem_registry.py` 采集 B/C 级文件的 1119 个 public 顶层类型，以真实 `typeof` 登记；
+`scripts/gen_subsystem_registry.py` 采集 B/C 级文件的 1111 个 public 顶层类型，以真实 `typeof` 登记；
 `SubsystemRegistryTests.cs` 分段逐个核对，装配器诊断引用注册表使其自身升 A。清单快照固化在
 `docs/subsystem_registry_manifest.json`，重跑审计器不会让注册表塌缩；台账见 `docs/SUBSYSTEM_REGISTRY.md`。
 
-剩余 C 类 243 行为 5 个小文件（AssemblyAttributes、GlTFSceneExtensions、ListAsSpanExtensions、
-GlobalUsings、Slider），多为 global usings / 程序集特性 / 扩展方法，静态类型名引用判定会假阴性，不强凑登记。
+剩余 C 类 343 行为 9 个小文件：5 个 global usings / 程序集特性 / 扩展方法文件
+（AssemblyAttributes、GlTFSceneExtensions、ListAsSpanExtensions、GlobalUsings、Slider，静态类型名
+引用判定会假阴性），加上 4 个仅含 `[Obsolete]` 类型的小文件（BodyRigSystem 等，按口径不登记）。不强凑引用。
 分母口径已由「编译集」修正为「编译集 + 门禁测试码」。
+
+### 13.1 采集口径修正（run 313 红灯后）
+
+check-run annotations 给出了确切编译错误：3 个嵌套 public 类型（`WalkReport`/`ChaosReport`/`ThreadPoolStats`）被误判为顶层，触发 CS0234；4 个 `[Obsolete]` 类型（`BodyRigSystem` 等）触发 CS0618 并被 `-warnaserror` 判失败。修正后清单从 1119 条收敛为 1111 条，采集输入可从 `479a27b` 的 `docs/effective_code_ledger.csv` 复现（`--collect-from`）。最终口径以第 13 节修正后的数字为准。

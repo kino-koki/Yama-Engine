@@ -7,9 +7,9 @@
 ## 采集口径
 
 - 来源：`docs/effective_code_ledger.csv` 中 B/C 两级文件的 **public 顶层类型**（剔除注释、字符串与逐字字符串内容）。
-- 登记类型：**1119** 个，来自 **185** 个文件 / **111382** 行源码。
+- 登记类型：**1111** 个，来自 **181** 个文件 / **111282** 行源码。
 - 子系统域：**39** 个。
-- 无 public 顶层类型、无法登记的文件：**5** 个（多为 global usings / 程序集特性 / 扩展方法小文件），如实列出。
+- 无 public 顶层类型、无法登记的文件：**9** 个（多为 global usings / 程序集特性 / 扩展方法小文件），如实列出。
 - `ref struct` 与未绑定泛型分别跳过 / 用 `typeof(Ns.T<>)` 登记；构造体含副作用的类型**不实例化**，只登记 `Type` 对象。
 
 ## 注册表提供了什么
@@ -31,22 +31,22 @@
 | 域 | 登记类型 |
 | --- | ---: |
 | Rendering | 216 |
-| Physics | 89 |
+| Physics | 88 |
 | Gameplay | 86 |
 | Audio | 83 |
 | AI | 71 |
 | Build | 60 |
-| Vulkan | 52 |
+| Vulkan | 51 |
 | Particles | 47 |
 | Animation | 37 |
 | Editor | 28 |
-| NPC | 26 |
 | UI | 26 |
 | Diagnostics | 25 |
+| NPC | 25 |
 | ECS | 23 |
 | RHI | 22 |
-| Core | 21 |
 | Cel2D | 20 |
+| Core | 20 |
 | Localization | 19 |
 | PluginSystem | 19 |
 | Modeling | 18 |
@@ -54,6 +54,10 @@
 ## 未登记文件
 
 - `YamaEngine/AssemblyAttributes.cs`
+- `YamaEngine/Character/BodyRigSystem.cs`
+- `YamaEngine/Character/ClothingSystem.cs`
+- `YamaEngine/Character/FacialRigSystem.cs`
+- `YamaEngine/Character/HairGroomingSystem.cs`
 - `YamaEngine/DCC/GlTFSceneExtensions.cs`
 - `YamaEngine/Physics/ListAsSpanExtensions.cs`
 - `YamaEngine/RHI/GlobalUsings.cs`
