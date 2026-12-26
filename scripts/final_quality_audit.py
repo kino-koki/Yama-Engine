@@ -304,6 +304,24 @@ def main():
     for i in range(0, pop_g, step):
         units.append({'unit': f'group:{i}:{groups[i]["group"]}',
                       'checks': check_group(groups[i], regc, execc, tier, matrix_text)})
+    # 重复组台账一致性（2026-12-26）：防止台账被手工编辑或与
+    # scripts/duplicate_group_audit.py 的判定口径漂移。
+    dl = ROOT / 'docs' / 'duplicate_group_ledger.csv'
+    dm = ROOT / 'docs' / 'DUPLICATE_GROUP_AUDIT.md'
+    dl_rows = list(csv.DictReader(dl.open(encoding='utf-8-sig'))) if dl.exists() else []
+    dm_text = dm.read_text(encoding='utf-8') if dm.exists() else ''
+    allowed = ('活跃链', '执行驱动链', '仅登记面引用', '共同死亡簇', '仅测试引用',
+               '未编译', '待复核', '可静态证明死实现')
+    units.append({'unit': 'dupgroup:ledger', 'checks': {
+        '台账存在且非空': len(dl_rows) > 0,
+        '必需列齐全': all(k in dl_rows[0] for k in
+                      ('文件', '判定', '唯一声明名数', '歧义名数', 'A1a引用者')) if dl_rows else False,
+        '判定值合法': all(any(r['判定'].startswith(a) for a in allowed) for r in dl_rows),
+        '文件无重复': len({r['文件'] for r in dl_rows}) == len(dl_rows),
+        '文档份数一致': bool(re.search(r'判定文件 \*\*' + str(len(dl_rows)) + r'\*\* 份', dm_text)),
+        '隔离复核全成立': dm_text.count('隔离成立') >= 7,
+    }})
+
     sample_files = staged[::step]
     idem = idempotency_check(sample_files)
     for f in sample_files:
@@ -351,7 +369,8 @@ def main():
         '| 执行条目 | 清单字段完整 / 表达式可在源码反查 / 生成 case 行一致 / 名称唯一 / 分段测试覆盖 / 域与文件路径一致 / 类型可解析 / 构造签名可编译 |',
         '| 功能点 | 字段完整 / 登记与执行数与清单重算一致 / state 自洽 / 样例类型可解析 / .cs 台账行一致 |',
         '| 功能面组 | 数字与重算一致 / state 自洽 / .cs 台账行一致 |',
-        '| 文件 | 非空 / 无占位反模式 / 生成器幂等或文档数字与审计一致 |', '',
+        '| 文件 | 非空 / 无占位反模式 / 生成器幂等或文档数字与审计一致 |',
+        '| 重复组台账 | 列齐全 / 判定合法 / 文件唯一 / 文档份数一致 / 隔离复核成立 |', '',
         '可解析类型集合 = 注册表 clr_name/full ∪ `docs/api/by-namespace/*.md` 的类型表；',
         '样例与执行条目类型必须能反查到真实类型定义，不以字符串前缀拼凑通过。', '',
         '## 未达标单元（如实列出）', '',
