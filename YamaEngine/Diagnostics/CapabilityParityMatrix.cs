@@ -35,18 +35,18 @@ namespace YamaEngine.Diagnostics
     {
         public const int GroupCount = 18;
         public const int ExecutedGroupCount = 18;
-        public const int TotalExecutionEntries = 802;
+        public const int TotalExecutionEntries = 658;
         public const int TotalRegistryEntries = 1639;
 
         private static readonly ParityEvidence[] _items = new ParityEvidence[]
         {
-            new ParityEvidence("NodeSceneSystem", "Gameplay,GameFramework,Runtime,Core", 120, 95, 55112, 233636, 359, "executed"),
+            new ParityEvidence("NodeSceneSystem", "Gameplay,GameFramework,Runtime,Core", 120, 95, 54920, 233444, 359, "executed"),
             new ParityEvidence("ScriptingLanguages", "Scripting,VisualScript,CodeEditing", 12, 18, 23681, 1978, 0, "executed"),
             new ParityEvidence("NativeExtension", "PluginSystem,DCC,Projects", 25, 7, 10008, 1879, 126, "executed"),
             new ParityEvidence("Dedicated2D", "Cel2D,UI", 46, 50, 15022, 3345, 0, "executed"),
-            new ParityEvidence("3DRendering", "Rendering,RHI,Vulkan,MicroCluster", 292, 121, 107501, 22558, 2403, "executed"),
-            new ParityEvidence("RendererVariants", "Rendering,Vulkan,Platform", 282, 120, 98047, 22845, 2403, "executed"),
-            new ParityEvidence("ShaderAuthoring", "Rendering,Scripting", 217, 115, 84550, 17331, 2403, "executed"),
+            new ParityEvidence("3DRendering", "Rendering,RHI,Vulkan,MicroCluster", 292, 73, 107501, 21891, 3070, "executed"),
+            new ParityEvidence("RendererVariants", "Rendering,Vulkan,Platform", 282, 72, 98047, 22178, 3070, "executed"),
+            new ParityEvidence("ShaderAuthoring", "Rendering,Scripting", 217, 67, 84550, 16664, 3070, "executed"),
             new ParityEvidence("AnimationEditor", "Animation,Skinning,Character", 43, 20, 26970, 4306, 43, "executed"),
             new ParityEvidence("Physics3D2D", "Physics,Reality", 100, 74, 63036, 10570, 322, "executed"),
             new ParityEvidence("NavigationPathfinding", "AI,NPC", 96, 43, 40923, 4793, 706, "executed"),

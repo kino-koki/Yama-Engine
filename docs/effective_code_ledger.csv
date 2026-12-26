@@ -661,8 +661,8 @@ YamaEngine/RHI/GlobalUsings.cs,C,C,C,3,0,0,0,0,0
 YamaEngine/RHI/RHIBarrierTracker.cs,A,A1,A1a,1617,14,5,0,0,1
 YamaEngine/RHI/RHICopyEngine.cs,A,A1,A1a,1266,12,3,0,0,1
 YamaEngine/RHI/RHICore.cs,A,A1,A1a,1123,71,129,0,0,2
-YamaEngine/RHI/RHIDescriptorAllocator.cs,A,A1,A1a,457,10,52,0,1,0
-YamaEngine/RHI/RHIDevice.cs,A,A1,A1a,795,14,145,0,1,2
+YamaEngine/RHI/RHIDescriptorAllocator.cs,A,A1,A1a,457,10,51,0,0,0
+YamaEngine/RHI/RHIDevice.cs,A,A1,A1a,795,14,144,0,0,2
 YamaEngine/RHI/RHIDeviceExtensions.cs,A,A1,A1b,856,14,2,1,1,0
 YamaEngine/RHI/RHIDeviceImmediateExtensions.cs,A,A1,A1a,265,2,1,0,0,0
 YamaEngine/RHI/RHIMissingTypes.cs,A,A1,A1a,543,31,40,0,0,0
@@ -729,7 +729,7 @@ YamaEngine/Rendering/BloomEffect.cs,A,A1,A1a,681,6,8,0,0,0
 YamaEngine/Rendering/BloomSystem.cs,A,A1,A1a,230,6,1,0,0,0
 YamaEngine/Rendering/BuiltinShaders.cs,A,A1,A1a,783,5,6,0,0,0
 YamaEngine/Rendering/BuiltinShadersGLSL.cs,A,A1,A1a,420,5,5,0,0,0
-YamaEngine/Rendering/CascadeShadowMapRenderer.cs,A,A1,A1a,1855,24,45,0,1,3
+YamaEngine/Rendering/CascadeShadowMapRenderer.cs,A,A1,A1a,1855,24,44,0,0,3
 YamaEngine/Rendering/ChromaticAberrationVignette.cs,A,A1,A1a,766,13,3,0,0,2
 YamaEngine/Rendering/ClusterForwardRenderer.cs,A,A1,A1a,1209,19,2,0,0,0
 YamaEngine/Rendering/ClusteredLighting.cs,A,A1,A1a,398,6,18,0,0,6
@@ -739,13 +739,13 @@ YamaEngine/Rendering/CrowdRenderingSystem.cs,A,A1,A1a,1256,15,3,0,0,3
 YamaEngine/Rendering/DecalRenderer.cs,A,A1,A1a,880,11,3,0,0,0
 YamaEngine/Rendering/DecalSystem.cs,A,A1,A1a,829,13,2,0,0,1
 YamaEngine/Rendering/DeferredAdvancedPipeline.cs,A,A1,A1b,169,1,2,1,1,1
-YamaEngine/Rendering/DeferredGpuRenderer.cs,A,A1,A1b,438,3,2,1,1,1
+YamaEngine/Rendering/DeferredGpuRenderer.cs,A,A2,A2,438,3,1,1,0,1
 YamaEngine/Rendering/DeferredRenderPipeline.cs,A,A1,A1b,280,4,2,1,1,1
 YamaEngine/Rendering/DeferredShadersGLSL.cs,A,A1,A1a,351,1,1,0,0,1
 YamaEngine/Rendering/DemoSceneGenerator.cs,A,A1,A1a,552,2,3,1,1,0
 YamaEngine/Rendering/DepthOfFieldEffect.cs,A,A1,A1a,726,7,4,0,0,1
 YamaEngine/Rendering/DepthOfFieldProcessor.cs,A,A1,A1b,264,4,2,1,1,0
-YamaEngine/Rendering/DynamicResolutionScaler.cs,A,A1,A1b,229,5,2,1,1,0
+YamaEngine/Rendering/DynamicResolutionScaler.cs,A,A2,A2,229,5,1,1,0,0
 YamaEngine/Rendering/EditorGridRenderer.cs,A,A1,A1a,628,4,1,0,0,0
 YamaEngine/Rendering/EditorPostProcess.cs,A,A1,A1a,258,1,1,0,0,0
 YamaEngine/Rendering/EfficientGIApproximation.cs,A,A1,A1a,877,8,3,0,0,0
@@ -851,9 +851,9 @@ YamaEngine/Runtime/RuntimeGameLoop.cs,A,A1,A1a,182,5,1,0,0,2
 YamaEngine/Runtime/RuntimeSceneLoader.cs,A,A1,A1a,112,4,3,0,1,1
 YamaEngine/Runtime/Scripting/ScriptEngine.cs,A,A1,A1a,980,9,8,0,0,0
 YamaEngine/Runtime/StreamingManager.cs,A,A1,A1a,1077,15,10,0,0,1
-YamaEngine/Runtime/SubsystemExecutionDeep.cs,A,A1,A1a,1800,1,2,0,1,1
+YamaEngine/Runtime/SubsystemExecutionDeep.cs,A,A1,A1a,1608,1,2,0,1,1
 YamaEngine/Runtime/SubsystemExecutionPlan.cs,A,A1,A1a,759,1,2,0,1,1
-YamaEngine/Runtime/SubsystemExecutionScheduler.cs,A,A1,A1b,2462,3,1,0,1,1
+YamaEngine/Runtime/SubsystemExecutionScheduler.cs,A,A1,A1b,2270,3,1,0,1,1
 YamaEngine/Scenes/JsonToYamlConverter.cs,A,A1,A1a,709,2,1,0,0,0
 YamaEngine/Scenes/SceneManager.cs,A,A1,A1a,382,2,9,0,0,1
 YamaEngine/Scenes/SceneSerializer.cs,A,A1,A1a,1154,13,477,0,1,4

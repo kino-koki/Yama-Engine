@@ -37,21 +37,21 @@
 | `Dedicated2D` | `2DPhysics` | `Physics`, `Cel2D` | 108 | 67 | YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Cel2D.Cel9SliceBorder.ctor | `executed` |
 | `Dedicated2D` | `ScenePaint` | `Cel2D`, `Editor` | 48 | 21 | YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
 | `Dedicated2D` | `9SliceAndControls` | `Cel2D`, `UI` | 46 | 50 | YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
-| `3DRendering` | `3DNodes` | `Rendering`, `Gameplay` | 302 | 191 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle | `executed` |
-| `RendererVariants` | `ForwardPlusRenderer` | `Rendering`, `Vulkan` | 267 | 118 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Vulkan.VulkanBarrierOptimizer.ctor | `executed` |
-| `RendererVariants` | `MobileRenderer` | `Rendering`, `Platform` | 231 | 116 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType | `executed` |
-| `RendererVariants` | `CompatibilityRenderer` | `Rendering`, `RHI` | 238 | 116 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version | `executed` |
+| `3DRendering` | `3DNodes` | `Rendering`, `Gameplay` | 302 | 143 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle | `executed` |
+| `RendererVariants` | `ForwardPlusRenderer` | `Rendering`, `Vulkan` | 267 | 70 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Vulkan.VulkanBarrierOptimizer.ctor | `executed` |
+| `RendererVariants` | `MobileRenderer` | `Rendering`, `Platform` | 231 | 68 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType | `executed` |
+| `RendererVariants` | `CompatibilityRenderer` | `Rendering`, `RHI` | 238 | 68 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version | `executed` |
 | `3DRendering` | `RenderingDeviceAbstraction` | `RHI`, `Vulkan` | 73 | 6 | YamaEngine.RHI.RHIDeviceExtensionsVersion.Version; YamaEngine.Vulkan.VulkanBarrierOptimizer.ctor | `executed` |
-| `3DRendering` | `VolumetricFogAndGI` | `Rendering` | 216 | 114 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
-| `3DRendering` | `SSAOAndSSR` | `Rendering` | 216 | 114 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
-| `3DRendering` | `GlowAndHDR` | `Rendering` | 216 | 114 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
-| `3DRendering` | `RectAreaLights` | `Rendering` | 216 | 114 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
+| `3DRendering` | `VolumetricFogAndGI` | `Rendering` | 216 | 66 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
+| `3DRendering` | `SSAOAndSSR` | `Rendering` | 216 | 66 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
+| `3DRendering` | `GlowAndHDR` | `Rendering` | 216 | 66 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
+| `3DRendering` | `RectAreaLights` | `Rendering` | 216 | 66 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
 | `3DRendering` | `HardwareRayTracingFoundation` | `Vulkan`, `RHI` | 73 | 6 | YamaEngine.Vulkan.VulkanBarrierOptimizer.ctor; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version | `executed` |
-| `3DRendering` | `MeshAndClusterGeometry` | `MicroCluster`, `Rendering` | 219 | 115 | YamaEngine.MicroCluster.MicroClusterComputeShaders.GetClusterCullCSSource; YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
-| `ShaderAuthoring` | `ShaderLanguage` | `Rendering`, `Scripting` | 217 | 115 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Scripting.ScriptTemplates.GetTemplate | `executed` |
-| `ShaderAuthoring` | `2D3DComputeShaders` | `Rendering`, `RHI` | 238 | 116 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version | `executed` |
-| `ShaderAuthoring` | `VisualShaderPreview` | `Rendering`, `Editor` | 244 | 127 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
-| `ShaderAuthoring` | `ShaderBakeForLoadTime` | `Build`, `Rendering` | 276 | 128 | YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
+| `3DRendering` | `MeshAndClusterGeometry` | `MicroCluster`, `Rendering` | 219 | 67 | YamaEngine.MicroCluster.MicroClusterComputeShaders.GetClusterCullCSSource; YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
+| `ShaderAuthoring` | `ShaderLanguage` | `Rendering`, `Scripting` | 217 | 67 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Scripting.ScriptTemplates.GetTemplate | `executed` |
+| `ShaderAuthoring` | `2D3DComputeShaders` | `Rendering`, `RHI` | 238 | 68 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version | `executed` |
+| `ShaderAuthoring` | `VisualShaderPreview` | `Rendering`, `Editor` | 244 | 79 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `ShaderAuthoring` | `ShaderBakeForLoadTime` | `Build`, `Rendering` | 276 | 80 | YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
 | `AnimationEditor` | `AnimateAnyProperty` | `Animation` | 37 | 14 | YamaEngine.Animation.AnimBlendSpaceNode.ctor | `executed` |
 | `AnimationEditor` | `SkeletalAnimation` | `Animation`, `Skinning` | 38 | 14 | YamaEngine.Animation.AnimBlendSpaceNode.ctor | `executed` |
 | `AnimationEditor` | `AnimationTreeStateMachine` | `Animation`, `Character` | 42 | 20 | YamaEngine.Animation.AnimBlendSpaceNode.ctor; YamaEngine.Character.CharacterDNAExtensions.ComputeDifference | `executed` |

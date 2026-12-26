@@ -29,13 +29,13 @@
 
 | 功能面组 | Yama 域 | 登记 | 真实执行 | A1a | A1b | A2 | 状态 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `NodeSceneSystem` | `Gameplay`, `GameFramework`, `Runtime`, `Core` | 120 | 95 | 55112 | 233636 | 359 | `executed` |
+| `NodeSceneSystem` | `Gameplay`, `GameFramework`, `Runtime`, `Core` | 120 | 95 | 54920 | 233444 | 359 | `executed` |
 | `ScriptingLanguages` | `Scripting`, `VisualScript`, `CodeEditing` | 12 | 18 | 23681 | 1978 | 0 | `executed` |
 | `NativeExtension` | `PluginSystem`, `DCC`, `Projects` | 25 | 7 | 10008 | 1879 | 126 | `executed` |
 | `Dedicated2D` | `Cel2D`, `UI` | 46 | 50 | 15022 | 3345 | 0 | `executed` |
-| `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 121 | 107501 | 22558 | 2403 | `executed` |
-| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 120 | 98047 | 22845 | 2403 | `executed` |
-| `ShaderAuthoring` | `Rendering`, `Scripting` | 217 | 115 | 84550 | 17331 | 2403 | `executed` |
+| `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 73 | 107501 | 21891 | 3070 | `executed` |
+| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 72 | 98047 | 22178 | 3070 | `executed` |
+| `ShaderAuthoring` | `Rendering`, `Scripting` | 217 | 67 | 84550 | 16664 | 3070 | `executed` |
 | `AnimationEditor` | `Animation`, `Skinning`, `Character` | 43 | 20 | 26970 | 4306 | 43 | `executed` |
 | `Physics3D2D` | `Physics`, `Reality` | 100 | 74 | 63036 | 10570 | 322 | `executed` |
 | `NavigationPathfinding` | `AI`, `NPC` | 96 | 43 | 40923 | 4793 | 706 | `executed` |

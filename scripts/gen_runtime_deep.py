@@ -99,6 +99,7 @@ def type_table():
     ctor_sigs = collections.defaultdict(set)   # full -> {(必填, 总数, 是否 public)}
     has_ctor_decl = set()
     required_members = set()                  # 含 `required` 成员的类型：new T() 会触发 CS9035
+    not_instantiable = set()                 # abstract class / interface / static class
     for q in (ROOT / 'YamaEngine').rglob('*.cs'):
         try:
             cl = G.clean(q.read_text(encoding='utf-8-sig', errors='replace').splitlines())
@@ -116,6 +117,9 @@ def type_table():
             if t:
                 cur = (ns + '.' if ns else '') + t.group(3)
                 td, kind = depth, t.group(2)
+                mods = l[:l.find(t.group(2))] if t.group(2) in l else ''
+                if kind == 'interface' or 'abstract' in mods or 'static' in mods:
+                    not_instantiable.add(cur)
             if cur and depth == td + 1:
                 # `public required string MethodName;` 等：new T() 必须初始化，触发 CS9035
                 if re.match(r'^\s*(?:public\s+required\b|required\s+public\b|public\s+[\w<>?\[\],. ]+\s+required\b)', l):
@@ -140,7 +144,7 @@ def type_table():
             depth += l.count('{') - l.count('}')
     safe_ctor = set()
     for full, k in known.items():
-        if k not in ('class', 'struct', 'record'):
+        if k not in ('class', 'struct', 'record') or full in not_instantiable:
             continue
         sigs = ctor_sigs.get(full)
         if not sigs and full not in has_ctor_decl:
@@ -151,7 +155,7 @@ def type_table():
             safe_ctor.add(full)
         if full in required_members:
             safe_ctor.discard(full)
-    _TYPE_TABLE = (known, safe_ctor, ctor_sigs, required_members)
+    _TYPE_TABLE = (known, safe_ctor, ctor_sigs, required_members, not_instantiable)
     return _TYPE_TABLE
 
 
@@ -275,7 +279,7 @@ def scan(f):
       2. `Type(int id) { ... }` / `Type(Skeleton s) : base(s) { }` 这类显式构造未被识别，
          生成器误以为存在隐式无参构造。
     """
-    known, safe_ctor, ctor_sigs, required_members = type_table()
+    known, safe_ctor, ctor_sigs, required_members, not_instantiable = type_table()
     cl = G.clean((ROOT / f).read_text(encoding='utf-8-sig', errors='replace').splitlines())
     ns, depth, top = '', 0, 0
     cur, td, kind = None, -1, None
@@ -408,12 +412,16 @@ def collect():
     return entries, skipped, rest
 
 
-def constructor_expr_valid(expr, ctor_sigs, required_members=None):
-    """校验表达式里所有 `new global::T(...)`：签名可见性/实参数合法，且类型无 required 成员。"""
-    if required_members is None:
-        required_members = type_table()[3]
+def constructor_expr_valid(expr, ctor_sigs, required_members=None, not_instantiable=None):
+    """校验表达式里所有 `new global::T(...)`：签名可见性/实参数合法，且类型可实例化、无 required 成员。"""
+    if required_members is None or not_instantiable is None:
+        tt = type_table()
+        required_members = required_members if required_members is not None else tt[3]
+        not_instantiable = not_instantiable if not_instantiable is not None else tt[4]
     for m in re.finditer(r'new global::([A-Za-z_][\w.]*)\(', expr):
         full = m.group(1)
+        if full in not_instantiable:
+            return False, full + ' 是 abstract/interface/static，不可实例化'
         if full in required_members:
             return False, full + ' 含 required 成员，new 表达式需对象初始化器'
         sigs = ctor_sigs.get(full)
@@ -748,9 +756,9 @@ def main():
             'entries': entries, 'skipped': dict(skipped), 'rest': rest,
         }, ensure_ascii=False, indent=1), encoding='utf-8')
         print('采集并固化清单')
-    _, _, sigs, req = type_table()
+    _, _, sigs, req, noninst = type_table()
     for e in entries:
-        ok, why = constructor_expr_valid(e['expr'], sigs, req)
+        ok, why = constructor_expr_valid(e['expr'], sigs, req, noninst)
         if not ok:
             raise RuntimeError('生成了不可编译的构造表达式: ' + e['name'] + ' / ' + why)
     print('覆盖', len({e['file'] for e in entries}), '文件 /',

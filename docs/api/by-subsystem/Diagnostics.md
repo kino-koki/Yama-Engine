@@ -563,7 +563,7 @@
 | --- | ---: | --- |
 | `const int GroupCount = 18` | 36 |  |
 | `const int ExecutedGroupCount = 18` | 37 |  |
-| `const int TotalExecutionEntries = 802` | 38 |  |
+| `const int TotalExecutionEntries = 658` | 38 |  |
 | `const int TotalRegistryEntries = 1639` | 39 |  |
 | `static IReadOnlyList<ParityEvidence> Items()` | 63 |  |
 | `static bool TryGet(string group, out ParityEvidence evidence)` | 66 | summary>按组名取证据；未找到返回 false。</summary> |

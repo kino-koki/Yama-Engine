@@ -257,7 +257,7 @@
     "Gameplay"
    ],
    "registry": 302,
-   "execution": 191,
+   "execution": 143,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle",
    "state": "executed"
   },
@@ -269,7 +269,7 @@
     "Vulkan"
    ],
    "registry": 267,
-   "execution": 118,
+   "execution": 70,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Vulkan.VulkanBarrierOptimizer.ctor",
    "state": "executed"
   },
@@ -281,7 +281,7 @@
     "Platform"
    ],
    "registry": 231,
-   "execution": 116,
+   "execution": 68,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType",
    "state": "executed"
   },
@@ -293,7 +293,7 @@
     "RHI"
    ],
    "registry": 238,
-   "execution": 116,
+   "execution": 68,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version",
    "state": "executed"
   },
@@ -316,7 +316,7 @@
     "Rendering"
    ],
    "registry": 216,
-   "execution": 114,
+   "execution": 66,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },
@@ -327,7 +327,7 @@
     "Rendering"
    ],
    "registry": 216,
-   "execution": 114,
+   "execution": 66,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },
@@ -338,7 +338,7 @@
     "Rendering"
    ],
    "registry": 216,
-   "execution": 114,
+   "execution": 66,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },
@@ -349,7 +349,7 @@
     "Rendering"
    ],
    "registry": 216,
-   "execution": 114,
+   "execution": 66,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },
@@ -373,7 +373,7 @@
     "Rendering"
    ],
    "registry": 219,
-   "execution": 115,
+   "execution": 67,
    "sample": "YamaEngine.MicroCluster.MicroClusterComputeShaders.GetClusterCullCSSource; YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },
@@ -385,7 +385,7 @@
     "Scripting"
    ],
    "registry": 217,
-   "execution": 115,
+   "execution": 67,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Scripting.ScriptTemplates.GetTemplate",
    "state": "executed"
   },
@@ -397,7 +397,7 @@
     "RHI"
    ],
    "registry": 238,
-   "execution": 116,
+   "execution": 68,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version",
    "state": "executed"
   },
@@ -409,7 +409,7 @@
     "Editor"
    ],
    "registry": 244,
-   "execution": 127,
+   "execution": 79,
    "sample": "YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -421,7 +421,7 @@
     "Rendering"
    ],
    "registry": 276,
-   "execution": 128,
+   "execution": 80,
    "sample": "YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Rendering.SoftShadowAlgorithms.VSM",
    "state": "executed"
   },

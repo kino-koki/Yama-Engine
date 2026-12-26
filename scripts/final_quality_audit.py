@@ -258,7 +258,7 @@ def main():
     plan, deep, reg, feats, groups, regc, execc, tier = load_all()
     reg_types = resolvable_types(reg)
     global _CTOR_SIGS
-    _, _, _CTOR_SIGS, _ = D.type_table()
+    _, _, _CTOR_SIGS, _, _ = D.type_table()
     expr_cache = cached_scan()
     plan_cases = case_lines('YamaEngine/Runtime/SubsystemExecutionPlan.cs')
     deep_cases = case_lines('YamaEngine/Runtime/SubsystemExecutionDeep.cs')
