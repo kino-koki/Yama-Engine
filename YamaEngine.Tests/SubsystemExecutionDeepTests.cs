@@ -1,5 +1,5 @@
 // 由 scripts/gen_runtime_deep.py 生成；深度执行层门禁回归。
-// 分段真实执行全部条目并核对结果；异常原样由 dotnet test 判红。
+// 分段真实执行全部条目并核对结果；ERR: 诊断以 ::error:: 上报注解并判红。
 using System;
 using YamaEngine.Runtime;
 using static YamaEngine.Tests.TestHelpers;
@@ -42,7 +42,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 0; i < 10; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -52,7 +55,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 10; i < 20; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -62,7 +68,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 20; i < 30; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -72,7 +81,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 30; i < 40; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -82,7 +94,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 40; i < 50; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -92,7 +107,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 50; i < 60; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -102,7 +120,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 60; i < 70; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -112,7 +133,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 70; i < 80; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -122,7 +146,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 80; i < 90; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -132,7 +159,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 90; i < 100; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -142,7 +172,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 100; i < 110; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -152,7 +185,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 110; i < 120; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -162,7 +198,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 120; i < 130; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -172,7 +211,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 130; i < 140; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -182,7 +224,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 140; i < 150; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -192,7 +237,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 150; i < 160; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -202,7 +250,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 160; i < 170; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -212,7 +263,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 170; i < 180; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -222,7 +276,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 180; i < 190; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -232,7 +289,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 190; i < 200; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -242,7 +302,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 200; i < 210; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -252,7 +315,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 210; i < 220; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -262,7 +328,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 220; i < 230; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -272,7 +341,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 230; i < 240; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -282,7 +354,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 240; i < 250; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -292,7 +367,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 250; i < 260; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -302,7 +380,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 260; i < 270; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -312,7 +393,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 270; i < 280; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -322,7 +406,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 280; i < 290; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -332,7 +419,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 290; i < 300; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -342,7 +432,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 300; i < 310; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -352,7 +445,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 310; i < 320; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -362,7 +458,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 320; i < 330; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -372,7 +471,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 330; i < 340; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -382,7 +484,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 340; i < 350; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -392,7 +497,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 350; i < 360; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -402,7 +510,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 360; i < 370; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -412,7 +523,10 @@ public static class SubsystemExecutionDeepTests
         for (int i = 370; i < 371; i++)
         {
             var r = SubsystemExecutionDeep.Execute(i);
-            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);
+            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
+                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
+            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
+                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
         }
     }
 
@@ -429,6 +543,16 @@ public static class SubsystemExecutionDeepTests
             AssertTrue(first[i].Length > 0, "首次第 " + i.ToString() + " 项");
             AssertTrue(second[i].Length > 0, "二次第 " + i.ToString() + " 项");
         }
+    }
+
+    public static void TestDeepNoDiagnostics()
+    {
+        // 真实执行面必须与登记面区分：任何 ERR: 诊断都算深度不足，不得计入强有效代码。
+        var all = SubsystemExecutionDeep.ExecuteAll();
+        int errs = 0;
+        for (int i = 0; i < all.Length; i++)
+            if (all[i].StartsWith("ERR:", StringComparison.Ordinal)) errs++;
+        AssertEqual(0, errs, "诊断条目数（应为 0）");
     }
 
     public static void TestDeepRunAllAndDiagnostics()

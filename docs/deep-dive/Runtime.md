@@ -10,7 +10,7 @@
 | C# 文件 | 13 |
 | 类型声明 | 100 |
 | 公开/受保护成员 | 641 |
-| 源码行数 | 10694 |
+| 源码行数 | 10705 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 25 |
 | 平均成员/类型 | 6.41 |
@@ -28,7 +28,7 @@
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
 | `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 2266 | 3 | 36 |
-| `YamaEngine/Runtime/SubsystemExecutionDeep.cs` | 1604 | 1 | 15 |
+| `YamaEngine/Runtime/SubsystemExecutionDeep.cs` | 1615 | 1 | 15 |
 | `YamaEngine/Runtime/StreamingManager.cs` | 1077 | 13 | 102 |
 | `YamaEngine/Runtime/Scripting/ScriptEngine.cs` | 980 | 8 | 53 |
 | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 963 | 37 | 143 |
@@ -44,7 +44,7 @@
 ## 行数最高的十个文件
 
 - `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` — 2266 行
-- `YamaEngine/Runtime/SubsystemExecutionDeep.cs` — 1604 行
+- `YamaEngine/Runtime/SubsystemExecutionDeep.cs` — 1615 行
 - `YamaEngine/Runtime/StreamingManager.cs` — 1077 行
 - `YamaEngine/Runtime/Scripting/ScriptEngine.cs` — 980 行
 - `YamaEngine/Runtime/RuntimeFeatureSuite.cs` — 963 行
@@ -194,7 +194,7 @@
 | `MemoryBudget` | `class` | 0 | `YamaEngine/Runtime/StreamingManager.cs` | 649 |
 | `BudgetEntry` | `class` | 20 | `YamaEngine/Runtime/StreamingManager.cs` | 652 |
 | `StreamingManager` | `class` | 15 | `YamaEngine/Runtime/StreamingManager.cs` | 843 |
-| `SubsystemExecutionDeep` | `class` | 15 | `YamaEngine/Runtime/SubsystemExecutionDeep.cs` | 10 |
+| `SubsystemExecutionDeep` | `class` | 15 | `YamaEngine/Runtime/SubsystemExecutionDeep.cs` | 11 |
 | `SubsystemExecutionPlan` | `class` | 16 | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 11 |
 | `ExecutionScheduleOptions` | `class` | 3 | `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 10 |
 | `ExecutionLedgerRow` | `struct` | 9 | `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 18 |

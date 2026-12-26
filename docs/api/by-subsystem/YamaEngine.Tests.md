@@ -1,6 +1,6 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 224 个 C# 文件、249 个类型声明、3343 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 224 个 C# 文件、249 个类型声明、3344 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -9,9 +9,9 @@
 | --- | --- |
 | C# 文件 | 224 |
 | 类型声明 | 249 |
-| 公开/受保护成员 | 3343 |
+| 公开/受保护成员 | 3344 |
 | 带 XML/行注释的类型 | 85 |
-| 源码行数（含注释与空行） | 61642 |
+| 源码行数（含注释与空行） | 61766 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -6011,7 +6011,7 @@
 
 ### 源文件 `YamaEngine.Tests/SubsystemExecutionDeepTests.cs`
 
-该文件 445 行；下列 1 个类型声明。
+该文件 569 行；下列 1 个类型声明。
 文件级 using（3）：`System`, `YamaEngine.Runtime`, `static YamaEngine.Tests.TestHelpers`
 
 #### `YamaEngine.Tests.SubsystemExecutionDeepTests`
@@ -6019,7 +6019,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/SubsystemExecutionDeepTests.cs:9`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：42
+- 公开/受保护成员：43
 - 命名空间：`YamaEngine.Tests`
 
 | 成员签名 | 行 | 摘要 |
@@ -6027,45 +6027,46 @@
 | `static void TestDeepShape()` | 11 |  |
 | `static void TestDeepKindCounts()` | 20 |  |
 | `static void TestDeepRun_000_010()` | 39 |  |
-| `static void TestDeepRun_010_020()` | 49 |  |
-| `static void TestDeepRun_020_030()` | 59 |  |
-| `static void TestDeepRun_030_040()` | 69 |  |
-| `static void TestDeepRun_040_050()` | 79 |  |
-| `static void TestDeepRun_050_060()` | 89 |  |
-| `static void TestDeepRun_060_070()` | 99 |  |
-| `static void TestDeepRun_070_080()` | 109 |  |
-| `static void TestDeepRun_080_090()` | 119 |  |
-| `static void TestDeepRun_090_100()` | 129 |  |
-| `static void TestDeepRun_100_110()` | 139 |  |
-| `static void TestDeepRun_110_120()` | 149 |  |
-| `static void TestDeepRun_120_130()` | 159 |  |
-| `static void TestDeepRun_130_140()` | 169 |  |
-| `static void TestDeepRun_140_150()` | 179 |  |
-| `static void TestDeepRun_150_160()` | 189 |  |
-| `static void TestDeepRun_160_170()` | 199 |  |
-| `static void TestDeepRun_170_180()` | 209 |  |
-| `static void TestDeepRun_180_190()` | 219 |  |
-| `static void TestDeepRun_190_200()` | 229 |  |
-| `static void TestDeepRun_200_210()` | 239 |  |
-| `static void TestDeepRun_210_220()` | 249 |  |
-| `static void TestDeepRun_220_230()` | 259 |  |
-| `static void TestDeepRun_230_240()` | 269 |  |
-| `static void TestDeepRun_240_250()` | 279 |  |
-| `static void TestDeepRun_250_260()` | 289 |  |
-| `static void TestDeepRun_260_270()` | 299 |  |
-| `static void TestDeepRun_270_280()` | 309 |  |
-| `static void TestDeepRun_280_290()` | 319 |  |
-| `static void TestDeepRun_290_300()` | 329 |  |
-| `static void TestDeepRun_300_310()` | 339 |  |
-| `static void TestDeepRun_310_320()` | 349 |  |
-| `static void TestDeepRun_320_330()` | 359 |  |
-| `static void TestDeepRun_330_340()` | 369 |  |
-| `static void TestDeepRun_340_350()` | 379 |  |
-| `static void TestDeepRun_350_360()` | 389 |  |
-| `static void TestDeepRun_360_370()` | 399 |  |
-| `static void TestDeepRun_370_371()` | 409 |  |
-| `static void TestDeepSecondRunDoesNotThrow()` | 419 |  |
-| `static void TestDeepRunAllAndDiagnostics()` | 434 |  |
+| `static void TestDeepRun_010_020()` | 52 |  |
+| `static void TestDeepRun_020_030()` | 65 |  |
+| `static void TestDeepRun_030_040()` | 78 |  |
+| `static void TestDeepRun_040_050()` | 91 |  |
+| `static void TestDeepRun_050_060()` | 104 |  |
+| `static void TestDeepRun_060_070()` | 117 |  |
+| `static void TestDeepRun_070_080()` | 130 |  |
+| `static void TestDeepRun_080_090()` | 143 |  |
+| `static void TestDeepRun_090_100()` | 156 |  |
+| `static void TestDeepRun_100_110()` | 169 |  |
+| `static void TestDeepRun_110_120()` | 182 |  |
+| `static void TestDeepRun_120_130()` | 195 |  |
+| `static void TestDeepRun_130_140()` | 208 |  |
+| `static void TestDeepRun_140_150()` | 221 |  |
+| `static void TestDeepRun_150_160()` | 234 |  |
+| `static void TestDeepRun_160_170()` | 247 |  |
+| `static void TestDeepRun_170_180()` | 260 |  |
+| `static void TestDeepRun_180_190()` | 273 |  |
+| `static void TestDeepRun_190_200()` | 286 |  |
+| `static void TestDeepRun_200_210()` | 299 |  |
+| `static void TestDeepRun_210_220()` | 312 |  |
+| `static void TestDeepRun_220_230()` | 325 |  |
+| `static void TestDeepRun_230_240()` | 338 |  |
+| `static void TestDeepRun_240_250()` | 351 |  |
+| `static void TestDeepRun_250_260()` | 364 |  |
+| `static void TestDeepRun_260_270()` | 377 |  |
+| `static void TestDeepRun_270_280()` | 390 |  |
+| `static void TestDeepRun_280_290()` | 403 |  |
+| `static void TestDeepRun_290_300()` | 416 |  |
+| `static void TestDeepRun_300_310()` | 429 |  |
+| `static void TestDeepRun_310_320()` | 442 |  |
+| `static void TestDeepRun_320_330()` | 455 |  |
+| `static void TestDeepRun_330_340()` | 468 |  |
+| `static void TestDeepRun_340_350()` | 481 |  |
+| `static void TestDeepRun_350_360()` | 494 |  |
+| `static void TestDeepRun_360_370()` | 507 |  |
+| `static void TestDeepRun_370_371()` | 520 |  |
+| `static void TestDeepSecondRunDoesNotThrow()` | 533 |  |
+| `static void TestDeepNoDiagnostics()` | 548 |  |
+| `static void TestDeepRunAllAndDiagnostics()` | 558 |  |
 
 ### 源文件 `YamaEngine.Tests/SubsystemExecutionPlanTests.cs`
 

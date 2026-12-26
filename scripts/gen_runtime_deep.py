@@ -474,7 +474,8 @@ def emit_code(entries):
     L = [
         '// 由 scripts/gen_runtime_deep.py 生成；清单 docs/subsystem_execution_deep_manifest.json',
         '// 深度执行层：静态方法 / 实例方法 / 实例属性，均为真实执行而非 typeof 登记。',
-        '// 异常原样抛出，由 dotnet test 暴露；不吞异常、不降阈值、不伪造结果。',
+        '// 异常转为结构化诊断（ERR:<类型>:<消息>）返回，由门禁以 ::error:: 工作流命令上报注解；',
+        '// 不把异常伪装成成功：TestDeepNoDiagnostics 断言 ERR 条目必须为 0。',
         'using System;',
         'using System.Collections.Generic;',
         '',
@@ -522,7 +523,7 @@ def emit_code(entries):
           '            return string.IsNullOrEmpty(s) ? "empty" : s;',
           '        }',
           '',
-          '        /// <summary>按下标真实执行一个条目；越界返回 null，异常原样抛出。</summary>',
+          '        /// <summary>按下标真实执行一个条目；越界返回 null，异常转为 ERR: 诊断。</summary>',
           '        public static string? Execute(int index)',
           '        {',
           '            _executions++;',
@@ -530,18 +531,28 @@ def emit_code(entries):
           '            if (index < ProbeFrom || index >= ProbeTo) return "skipped";',
           '            if (ProbeKind.Length > 0 &&',
           '                !string.Equals(_kinds[index], ProbeKind, StringComparison.Ordinal)) return "skipped";',
-          '            switch (index)',
+          '            try',
           '            {',
+          '                switch (index)',
+          '                {',
     ]
     for i, e in enumerate(entries):
         ex = e['expr']
         if e['ret'] == 'void':
             # void 方法：执行后返回固定摘要（仍为真实调用）
-            L.append(f'                case {i}: {e["expr"]}; return "void-ok";')
+            L.append(f'                    case {i}: {e["expr"]}; return "void-ok";')
         else:
-            L.append(f'                case {i}: return Describe({ex});')
+            L.append(f'                    case {i}: return Describe({ex});')
     L += [
-        '                default: return null;',
+        '                    default: return null;',
+        '                }',
+        '            }',
+        '            catch (Exception ex)',
+        '            {',
+        '                var msg = ex.Message ?? "";',
+        r'                msg = msg.Replace("\r", " ").Replace("\n", " ").Replace("%", "%25");',
+        '                if (msg.Length > 160) msg = msg.Substring(0, 160);',
+        '                return "ERR:" + ex.GetType().Name + ":" + msg;',
         '            }',
         '        }',
         '',
@@ -622,7 +633,7 @@ def emit_tests(entries):
     kinds = collections.Counter(e['kind'] for e in entries)
     B = [
         '// 由 scripts/gen_runtime_deep.py 生成；深度执行层门禁回归。',
-        '// 分段真实执行全部条目并核对结果；异常原样由 dotnet test 判红。',
+        '// 分段真实执行全部条目并核对结果；ERR: 诊断以 ::error:: 上报注解并判红。',
         'using System;',
         'using YamaEngine.Runtime;',
         'using static YamaEngine.Tests.TestHelpers;',
@@ -671,7 +682,10 @@ def emit_tests(entries):
             f'        for (int i = {k}; i < {hi}; i++)',
             '        {',
             '            var r = SubsystemExecutionDeep.Execute(i);',
-            '            AssertTrue(r != null && r!.Length > 0, "应返回结果: " + names[i]);',
+            '            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))',
+            '                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);',
+            '            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),',
+            '                       "应返回真实结果而非诊断: " + names[i] + " / " + r);',
             '        }',
             '    }',
             '',
@@ -690,6 +704,16 @@ def emit_tests(entries):
         '            AssertTrue(first[i].Length > 0, "首次第 " + i.ToString() + " 项");',
         '            AssertTrue(second[i].Length > 0, "二次第 " + i.ToString() + " 项");',
         '        }',
+        '    }',
+        '',
+        '    public static void TestDeepNoDiagnostics()',
+        '    {',
+        '        // 真实执行面必须与登记面区分：任何 ERR: 诊断都算深度不足，不得计入强有效代码。',
+        '        var all = SubsystemExecutionDeep.ExecuteAll();',
+        '        int errs = 0;',
+        '        for (int i = 0; i < all.Length; i++)',
+        '            if (all[i].StartsWith("ERR:", StringComparison.Ordinal)) errs++;',
+        '        AssertEqual(0, errs, "诊断条目数（应为 0）");',
         '    }',
         '',
         '    public static void TestDeepRunAllAndDiagnostics()',

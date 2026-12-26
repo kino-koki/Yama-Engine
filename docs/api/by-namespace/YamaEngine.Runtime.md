@@ -95,7 +95,7 @@
 | `MemoryBudget` | `class` | 0 | `YamaEngine/Runtime/StreamingManager.cs` | 649 |
 | `BudgetEntry` | `class` | 20 | `YamaEngine/Runtime/StreamingManager.cs` | 652 |
 | `StreamingManager` | `class` | 15 | `YamaEngine/Runtime/StreamingManager.cs` | 843 |
-| `SubsystemExecutionDeep` | `class` | 15 | `YamaEngine/Runtime/SubsystemExecutionDeep.cs` | 10 |
+| `SubsystemExecutionDeep` | `class` | 15 | `YamaEngine/Runtime/SubsystemExecutionDeep.cs` | 11 |
 | `SubsystemExecutionPlan` | `class` | 16 | `YamaEngine/Runtime/SubsystemExecutionPlan.cs` | 11 |
 | `ExecutionScheduleOptions` | `class` | 3 | `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 10 |
 | `ExecutionLedgerRow` | `struct` | 9 | `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 18 |

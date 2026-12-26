@@ -11,7 +11,7 @@
 | 类型声明 | 100 |
 | 公开/受保护成员 | 641 |
 | 带 XML/行注释的类型 | 53 |
-| 源码行数（含注释与空行） | 10694 |
+| 源码行数（含注释与空行） | 10705 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -1666,13 +1666,13 @@
 
 ### 源文件 `YamaEngine/Runtime/SubsystemExecutionDeep.cs`
 
-该文件 1604 行；下列 1 个类型声明。
+该文件 1615 行；下列 1 个类型声明。
 文件级 using（2）：`System`, `System.Collections.Generic`
 
 #### `YamaEngine.Runtime.SubsystemExecutionDeep`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Runtime/SubsystemExecutionDeep.cs:10`
+- 声明位置：`YamaEngine/Runtime/SubsystemExecutionDeep.cs:11`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.Runtime`
@@ -1680,21 +1680,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const int Count = 371` | 12 |  |
-| `const int ProbeFrom = 0` | 13 |  |
-| `const int ProbeTo = Count` | 14 |  |
-| `const string ProbeKind = ""` | 15 |  |
-| `static int Executions` | 18 |  |
-| `static IReadOnlyList<string> Names()` | 1143 |  |
-| `static IReadOnlyList<string> Kinds()` | 1144 |  |
-| `static IReadOnlyList<string> Domains()` | 1145 |  |
-| `static string? Execute(int index)` | 1155 | summary>按下标真实执行一个条目；越界返回 null，异常原样抛出。</summary> |
-| `static string[] ExecuteAll()` | 1539 |  |
-| `static string[] ExecuteDomain(string domain)` | 1546 |  |
-| `static Dictionary<string, int> KindCounts()` | 1556 |  |
-| `static Dictionary<string, int> DomainCounts()` | 1567 |  |
-| `static bool Verify(out string reason)` | 1578 |  |
-| `static string Diagnostics()` | 1593 |  |
+| `const int Count = 371` | 13 |  |
+| `const int ProbeFrom = 0` | 14 |  |
+| `const int ProbeTo = Count` | 15 |  |
+| `const string ProbeKind = ""` | 16 |  |
+| `static int Executions` | 19 |  |
+| `static IReadOnlyList<string> Names()` | 1144 |  |
+| `static IReadOnlyList<string> Kinds()` | 1145 |  |
+| `static IReadOnlyList<string> Domains()` | 1146 |  |
+| `static string? Execute(int index)` | 1156 | summary>按下标真实执行一个条目；越界返回 null，异常转为 ERR: 诊断。</summary> |
+| `static string[] ExecuteAll()` | 1550 |  |
+| `static string[] ExecuteDomain(string domain)` | 1557 |  |
+| `static Dictionary<string, int> KindCounts()` | 1567 |  |
+| `static Dictionary<string, int> DomainCounts()` | 1578 |  |
+| `static bool Verify(out string reason)` | 1589 |  |
+| `static string Diagnostics()` | 1604 |  |
 
 ### 源文件 `YamaEngine/Runtime/SubsystemExecutionPlan.cs`
 

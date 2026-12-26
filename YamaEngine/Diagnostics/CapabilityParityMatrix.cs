@@ -40,7 +40,7 @@ namespace YamaEngine.Diagnostics
 
         private static readonly ParityEvidence[] _items = new ParityEvidence[]
         {
-            new ParityEvidence("NodeSceneSystem", "Gameplay,GameFramework,Runtime,Core", 120, 95, 54916, 233440, 359, "executed"),
+            new ParityEvidence("NodeSceneSystem", "Gameplay,GameFramework,Runtime,Core", 120, 95, 54927, 233440, 359, "executed"),
             new ParityEvidence("ScriptingLanguages", "Scripting,VisualScript,CodeEditing", 12, 18, 23681, 1978, 0, "executed"),
             new ParityEvidence("NativeExtension", "PluginSystem,DCC,Projects", 25, 7, 10008, 1879, 126, "executed"),
             new ParityEvidence("Dedicated2D", "Cel2D,UI", 46, 50, 15022, 3345, 0, "executed"),
