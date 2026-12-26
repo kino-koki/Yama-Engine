@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -48,19 +48,39 @@ namespace YamaEngine.Tests
             var type = Type.GetType(typeName)!;
             var method = type.GetMethod(methodName, BindingFlags.Public | BindingFlags.Static)!;
             var ps = method.GetParameters();
-            if (ps.Length == 1 && ps[0].ParameterType == typeof(string))
+            try
             {
-                var tempRoot = Path.Combine(Path.GetTempPath(), "YamaEngineTests", Guid.NewGuid().ToString("N"));
-                Directory.CreateDirectory(tempRoot);
-                try { method.Invoke(null, new object[] { tempRoot }); }
-                finally
+                if (ps.Length == 1 && ps[0].ParameterType == typeof(string))
                 {
-                    try { Directory.Delete(tempRoot, true); } catch { /* best effort */ }
+                    var tempRoot = Path.Combine(Path.GetTempPath(), "YamaEngineTests", Guid.NewGuid().ToString("N"));
+                    Directory.CreateDirectory(tempRoot);
+                    try { method.Invoke(null, new object[] { tempRoot }); }
+                    finally
+                    {
+                        try { Directory.Delete(tempRoot, true); } catch { /* best effort */ }
+                    }
+                }
+                else
+                {
+                    method.Invoke(null, null);
                 }
             }
-            else
+            catch (Exception ex)
             {
-                method.Invoke(null, null);
+                var inner = ex is System.Reflection.TargetInvocationException tie && tie.InnerException != null
+                    ? tie.InnerException : ex;
+                var msg = (inner.Message ?? "").Replace("%", "%25").Replace("\r", "%0D").Replace("\n", "%0A");
+                if (msg.Length > 600) msg = msg.Substring(0, 600);
+                try
+                {
+                    // xUnit 2 重定向 Console.Out/Error 到测试输出捕获器；工作流命令必须
+                    // 绕过 Console.SetOut 直接写原始 stdout fd 1，才会到达 step stdout。
+                    var sw = new StreamWriter(Console.OpenStandardOutput());
+                    sw.Write("::error::DEEPFAIL " + typeName + "." + methodName + " -> " + inner.GetType().Name + ": " + msg + "\n");
+                    sw.Flush();
+                }
+                catch { /* 诊断失败绝不改变测试结论 */ }
+                throw;
             }
         }
     }
