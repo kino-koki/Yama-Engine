@@ -42,7 +42,7 @@ namespace YamaEngine.GameFramework
         public new Guid Id { get; } = Guid.NewGuid();
 
         /// <summary>显示名称。</summary>
-        public string Name { get; set; } = "Actor";
+        public new string Name { get; set; } = "Actor";
 
         /// <summary>标签集合 (类似 Unity Tag / UE Tag)。</summary>
         public HashSet<string> ActorTags { get; set; } = new HashSet<string>();
@@ -50,21 +50,21 @@ namespace YamaEngine.GameFramework
         // ── 变换 ──────────────────────────────────────────────────────────
 
         /// <summary>世界位置。</summary>
-        public Vector3 Position
+        public new Vector3 Position
         {
             get => _position;
             set { _position = value; OnTransformChanged(); }
         }
 
         /// <summary>世界旋转 (四元数)。</summary>
-        public Quaternion Rotation
+        public new Quaternion Rotation
         {
             get => _rotation;
             set { _rotation = value; OnTransformChanged(); }
         }
 
         /// <summary>世界缩放。</summary>
-        public Vector3 Scale
+        public new Vector3 Scale
         {
             get => _scale;
             set { _scale = value; OnTransformChanged(); }
@@ -86,13 +86,13 @@ namespace YamaEngine.GameFramework
         public bool HasBegunPlay => LifecyclePhase >= ActorLifecyclePhase.BeginPlayed;
 
         /// <summary>是否启用 Tick。</summary>
-        public bool TickEnabled { get; set; } = true;
+        public new bool TickEnabled { get; set; } = true;
 
         /// <summary>Tick 组 (用于控制更新顺序)。</summary>
         public int TickGroup { get; set; }
 
         /// <summary>所属世界引用。</summary>
-        public GameplayWorld World { get; internal set; }
+        public new GameplayWorld World { get; internal set; }
 
         // ── 父级关系 ──────────────────────────────────────────────────────
 
@@ -116,7 +116,7 @@ namespace YamaEngine.GameFramework
         private readonly List<ActorComponent> _tickCache = new List<ActorComponent>();
 
         /// <summary>只读组件列表。</summary>
-        public IReadOnlyList<ActorComponent> Components => _components;
+        public new IReadOnlyList<ActorComponent> Components => _components;
 
         // ── 事件 ──────────────────────────────────────────────────────────
 
@@ -129,7 +129,7 @@ namespace YamaEngine.GameFramework
         // ── 变换 ──────────────────────────────────────────────────────────
 
         /// <summary>计算世界矩阵 (SRT)。</summary>
-        public Matrix4x4 GetWorldMatrix()
+        public new Matrix4x4 GetWorldMatrix()
         {
             return Matrix4x4.CreateScale(_scale) *
                    Matrix4x4.CreateFromQuaternion(_rotation) *
@@ -221,7 +221,7 @@ namespace YamaEngine.GameFramework
         // ── 组件管理 ──────────────────────────────────────────────────────
 
         /// <summary>添加组件 (类似 Unity AddComponent&lt;T&gt;)。</summary>
-        public T AddComponent<T>() where T : ActorComponent, new()
+        public new T AddComponent<T>() where T : ActorComponent, new()
         {
             var component = new T();
             return (T)AttachComponent(component);
@@ -247,7 +247,7 @@ namespace YamaEngine.GameFramework
         }
 
         /// <summary>获取首个指定类型的组件。</summary>
-        public T GetComponent<T>() where T : ActorComponent
+        public new T GetComponent<T>() where T : ActorComponent
         {
             foreach (var c in _components)
                 if (c is T typed) return typed;

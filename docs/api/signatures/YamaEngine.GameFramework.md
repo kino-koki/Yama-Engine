@@ -21,7 +21,7 @@
 | `ActionBindings` | `PlayerInputComponent` | `Dictionary<string, Action<float>> ActionBindings` | `YamaEngine/GameFramework/GameModeSystem.cs` | 454 |
 | `ActiveScene` | `SceneManagerReal` | `SceneReal? ActiveScene` | `YamaEngine/GameFramework/SceneManagementReal.cs` | 281 |
 | `Actor` | `ActorComponent` | `T GetOwner<T>() where T : Actor` | `YamaEngine/GameFramework/ActorComponent.cs` | 36 |
-| `ActorComponent` | `Actor` | `T GetComponent<T>() where T : ActorComponent` | `YamaEngine/GameFramework/Actor.cs` | 250 |
+| `ActorComponent` | `Actor` | `new T GetComponent<T>() where T : ActorComponent` | `YamaEngine/GameFramework/Actor.cs` | 250 |
 | `ActorComponent` | `Actor` | `T[] GetComponents<T>() where T : ActorComponent` | `YamaEngine/GameFramework/Actor.cs` | 258 |
 | `ActorComponent` | `Actor` | `bool RemoveComponent<T>() where T : ActorComponent` | `YamaEngine/GameFramework/Actor.cs` | 282 |
 | `ActorTags` | `Actor` | `HashSet<string> ActorTags` | `YamaEngine/GameFramework/Actor.cs` | 48 |
@@ -125,7 +125,7 @@
 | `ComponentReal` | `GameObjectReal` | `bool HasComponent<T>() where T : ComponentReal` | `YamaEngine/GameFramework/GameObjectReal.cs` | 917 |
 | `ComponentReal` | `SceneReal` | `List<GameObjectReal> FindObjectsOfType<T>() where T : ComponentReal` | `YamaEngine/GameFramework/SceneManagementReal.cs` | 176 |
 | `ComponentReal` | `SceneReal` | `List<T> FindComponentsOfType<T>() where T : ComponentReal` | `YamaEngine/GameFramework/SceneManagementReal.cs` | 188 |
-| `Components` | `Actor` | `IReadOnlyList<ActorComponent> Components` | `YamaEngine/GameFramework/Actor.cs` | 119 |
+| `Components` | `Actor` | `new IReadOnlyList<ActorComponent> Components` | `YamaEngine/GameFramework/Actor.cs` | 119 |
 | `Components` | `GameObjectReal` | `IReadOnlyList<ComponentReal> Components` | `YamaEngine/GameFramework/GameObjectReal.cs` | 662 |
 | `Connect` | `NodeSignal` | `int Connect(Action<object?> handler, bool oneShot = false)` | `YamaEngine/GameFramework/NodeSignal.cs` | 48 |
 | `ConnectedPlayers` | `GameMode` | `List<PlayerController> ConnectedPlayers` | `YamaEngine/GameFramework/GameMode.cs` | 283 |
@@ -248,7 +248,7 @@
 | `GetUp` | `Actor` | `Vector3 GetUp()` | `YamaEngine/GameFramework/Actor.cs` | 146 |
 | `GetViewTarget` | `PlayerController` | `Actor GetViewTarget()` | `YamaEngine/GameFramework/Controller.cs` | 216 |
 | `GetWorldLocation` | `ActorComponent` | `Vector3 GetWorldLocation()` | `YamaEngine/GameFramework/ActorComponent.cs` | 135 |
-| `GetWorldMatrix` | `Actor` | `Matrix4x4 GetWorldMatrix()` | `YamaEngine/GameFramework/Actor.cs` | 132 |
+| `GetWorldMatrix` | `Actor` | `new Matrix4x4 GetWorldMatrix()` | `YamaEngine/GameFramework/Actor.cs` | 132 |
 | `GetWorldRotation` | `ActorComponent` | `Quaternion GetWorldRotation()` | `YamaEngine/GameFramework/ActorComponent.cs` | 138 |
 | `GetWorldScale` | `ActorComponent` | `Vector3 GetWorldScale()` | `YamaEngine/GameFramework/ActorComponent.cs` | 141 |
 | `GravityScale` | `CharacterMovementComponent` | `float GravityScale` | `YamaEngine/GameFramework/Pawn.cs` | 396 |
@@ -372,7 +372,7 @@
 | `Move` | `Pawn` | `void Move(float deltaTime)` | `YamaEngine/GameFramework/Pawn.cs` | 175 |
 | `MoveToActor` | `AIController` | `void MoveToActor(Actor target, float acceptanceRadius = 1f)` | `YamaEngine/GameFramework/Controller.cs` | 289 |
 | `MoveToLocation` | `AIController` | `void MoveToLocation(Vector3 location, float acceptanceRadius = 1f)` | `YamaEngine/GameFramework/Controller.cs` | 278 |
-| `Name` | `Actor` | `string Name` | `YamaEngine/GameFramework/Actor.cs` | 45 |
+| `Name` | `Actor` | `new string Name` | `YamaEngine/GameFramework/Actor.cs` | 45 |
 | `Name` | `ActorComponent` | `string Name` | `YamaEngine/GameFramework/ActorComponent.cs` | 28 |
 | `Name` | `AnimationResource` | `string Name` | `YamaEngine/GameFramework/AnimationPlayerReal.cs` | 166 |
 | `Name` | `GameObjectReal` | `string Name` | `YamaEngine/GameFramework/GameObjectReal.cs` | 625 |
@@ -502,7 +502,7 @@
 | `PlayerStarts` | `GameMode` | `readonly List<PlayerStart> PlayerStarts = new List<PlayerStart>()` | `YamaEngine/GameFramework/GameMode.cs` | 254 |
 | `PlayerStateRef` | `PlayerController` | `PlayerStateData PlayerStateRef` | `YamaEngine/GameFramework/Controller.cs` | 88 |
 | `PlayerTag` | `PlayerStart` | `string PlayerTag` | `YamaEngine/GameFramework/PlayerStart.cs` | 24 |
-| `Position` | `Actor` | `Vector3 Position` | `YamaEngine/GameFramework/Actor.cs` | 53 |
+| `Position` | `Actor` | `new Vector3 Position` | `YamaEngine/GameFramework/Actor.cs` | 53 |
 | `Position` | `TransformReal` | `Vector3 Position` | `YamaEngine/GameFramework/GameObjectReal.cs` | 165 |
 | `Possess` | `Controller` | `virtual void Possess(Pawn pawn)` | `YamaEngine/GameFramework/Controller.cs` | 32 |
 | `PossessedPawn` | `Controller` | `Pawn PossessedPawn` | `YamaEngine/GameFramework/Controller.cs` | 24 |
@@ -558,14 +558,14 @@
 | `RootGameObjects` | `SceneReal` | `IReadOnlyList<GameObjectReal> RootGameObjects` | `YamaEngine/GameFramework/SceneManagementReal.cs` | 83 |
 | `Rotate` | `TransformReal` | `void Rotate(Vector3 eulers, Space relativeTo = Space.Local)` | `YamaEngine/GameFramework/GameObjectReal.cs` | 348 |
 | `RotateAround` | `TransformReal` | `void RotateAround(Vector3 axis, float angleDegrees)` | `YamaEngine/GameFramework/GameObjectReal.cs` | 366 |
-| `Rotation` | `Actor` | `Quaternion Rotation` | `YamaEngine/GameFramework/Actor.cs` | 60 |
+| `Rotation` | `Actor` | `new Quaternion Rotation` | `YamaEngine/GameFramework/Actor.cs` | 60 |
 | `RotationTracks` | `AnimationResource` | `List<RotationAnimationTrack> RotationTracks` | `YamaEngine/GameFramework/AnimationPlayerReal.cs` | 172 |
 | `RuleCheckInterval` | `GameMode` | `float RuleCheckInterval` | `YamaEngine/GameFramework/GameMode.cs` | 236 |
 | `RunSpeed` | `Pawn` | `float RunSpeed` | `YamaEngine/GameFramework/Pawn.cs` | 77 |
 | `Sample` | `RotationAnimationTrack` | `Quaternion Sample(float time)` | `YamaEngine/GameFramework/AnimationPlayerReal.cs` | 143 |
 | `Sample` | `VectorAnimationTrack` | `Vector3 Sample(float time)` | `YamaEngine/GameFramework/AnimationPlayerReal.cs` | 115 |
 | `SampleFloat` | `AnimationTrack` | `float SampleFloat(float time)` | `YamaEngine/GameFramework/AnimationPlayerReal.cs` | 63 |
-| `Scale` | `Actor` | `Vector3 Scale` | `YamaEngine/GameFramework/Actor.cs` | 67 |
+| `Scale` | `Actor` | `new Vector3 Scale` | `YamaEngine/GameFramework/Actor.cs` | 67 |
 | `Scene` | `GameObjectReal` | `SceneReal Scene` | `YamaEngine/GameFramework/GameObjectReal.cs` | 665 |
 | `Scene` | `StreamingCell` | `SceneReal? Scene` | `YamaEngine/GameFramework/SceneManagementReal.cs` | 762 |
 | `SceneActivated` | `SceneReal` | `event Action<SceneReal>? SceneActivated` | `YamaEngine/GameFramework/SceneManagementReal.cs` | 104 |
@@ -647,7 +647,7 @@
 | `TeamCount` | `GameMode` | `int TeamCount` | `YamaEngine/GameFramework/GameMode.cs` | 271 |
 | `TeamWinnerIndex` | `GameMode` | `int TeamWinnerIndex` | `YamaEngine/GameFramework/GameMode.cs` | 286 |
 | `Then` | `TweenNode` | `TweenNode Then()` | `YamaEngine/GameFramework/TweenNode.cs` | 86 |
-| `TickEnabled` | `Actor` | `bool TickEnabled` | `YamaEngine/GameFramework/Actor.cs` | 89 |
+| `TickEnabled` | `Actor` | `new bool TickEnabled` | `YamaEngine/GameFramework/Actor.cs` | 89 |
 | `TickEnabled` | `ActorComponent` | `bool TickEnabled` | `YamaEngine/GameFramework/ActorComponent.cs` | 57 |
 | `TickGroup` | `Actor` | `int TickGroup` | `YamaEngine/GameFramework/Actor.cs` | 92 |
 | `Time` | `FloatKeyframe` | `float Time` | `YamaEngine/GameFramework/AnimationPlayerReal.cs` | 34 |
@@ -733,7 +733,7 @@
 | `Waves` | `WaveManager` | `List<WaveConfig> Waves` | `YamaEngine/GameFramework/GameMode.cs` | 72 |
 | `WeaponName` | `KillFeedEntry` | `string WeaponName` | `YamaEngine/GameFramework/GameModeSystem.cs` | 189 |
 | `WinCondition` | `GameMode` | `Func<bool>? WinCondition` | `YamaEngine/GameFramework/GameMode.cs` | 227 |
-| `World` | `Actor` | `GameplayWorld World` | `YamaEngine/GameFramework/Actor.cs` | 95 |
+| `World` | `Actor` | `new GameplayWorld World` | `YamaEngine/GameFramework/Actor.cs` | 95 |
 | `WorldGravity` | `Pawn` | `float WorldGravity` | `YamaEngine/GameFramework/Pawn.cs` | 92 |
 | `WorldPosition` | `SceneComponent` | `Vector3 WorldPosition` | `YamaEngine/EngineSubsystemScaffold.cs` | 176 |
 | `WorldRotation` | `SceneComponent` | `Quaternion WorldRotation` | `YamaEngine/EngineSubsystemScaffold.cs` | 177 |
@@ -742,7 +742,7 @@
 | `WorldToLocalMatrix` | `TransformReal` | `Matrix4x4 WorldToLocalMatrix` | `YamaEngine/GameFramework/GameObjectReal.cs` | 240 |
 | `Z` | `Vector3Int` | `int X, Y, Z` | `YamaEngine/GameFramework/SceneManagementReal.cs` | 786 |
 | `arg` | `DeferredCallQueue` | `static void CallDeferred<T>(Action<T> action, T arg)` | `YamaEngine/GameFramework/DeferredCallQueue.cs` | 44 |
-| `new` | `Actor` | `T AddComponent<T>() where T : ActorComponent, new()` | `YamaEngine/GameFramework/Actor.cs` | 224 |
+| `new` | `Actor` | `new T AddComponent<T>() where T : ActorComponent, new()` | `YamaEngine/GameFramework/Actor.cs` | 224 |
 | `new` | `GameObjectReal` | `T AddComponent<T>() where T : ComponentReal, new()` | `YamaEngine/GameFramework/GameObjectReal.cs` | 823 |
 | `new` | `TweenNode` | `List<ParallelAction> ParallelActions = new()` | `YamaEngine/GameFramework/TweenNode.cs` | 230 |
 | `operator` | `Vector3Int` | `static bool operator ==(Vector3Int a, Vector3Int b)` | `YamaEngine/GameFramework/SceneManagementReal.cs` | 791 |

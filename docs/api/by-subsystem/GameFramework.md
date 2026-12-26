@@ -48,25 +48,25 @@
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
 | `new Guid Id` | 42 | summary>全局唯一标识。</summary> |
-| `string Name` | 45 | summary>显示名称。</summary> |
+| `new string Name` | 45 | summary>显示名称。</summary> |
 | `HashSet<string> ActorTags` | 48 | summary>标签集合 (类似 Unity Tag / UE Tag)。</summary> |
-| `Vector3 Position` | 53 | summary>世界位置。</summary> |
-| `Quaternion Rotation` | 60 | summary>世界旋转 (四元数)。</summary> |
-| `Vector3 Scale` | 67 | summary>世界缩放。</summary> |
+| `new Vector3 Position` | 53 | summary>世界位置。</summary> |
+| `new Quaternion Rotation` | 60 | summary>世界旋转 (四元数)。</summary> |
+| `new Vector3 Scale` | 67 | summary>世界缩放。</summary> |
 | `SceneComponent RootComponent` | 78 | summary>根组件 (SceneComponent 层级根)。</summary> |
 | `ActorLifecyclePhase LifecyclePhase` | 83 | summary>当前生命周期阶段。</summary> |
 | `bool HasBegunPlay` | 86 | summary>是否已开始运行 (BeginPlay 已调用)。</summary> |
-| `bool TickEnabled` | 89 | summary>是否启用 Tick。</summary> |
+| `new bool TickEnabled` | 89 | summary>是否启用 Tick。</summary> |
 | `int TickGroup` | 92 | summary>Tick 组 (用于控制更新顺序)。</summary> |
-| `GameplayWorld World` | 95 | summary>所属世界引用。</summary> |
+| `new GameplayWorld World` | 95 | summary>所属世界引用。</summary> |
 | `Actor AttachParent` | 100 | summary>父 Actor。</summary> |
 | `readonly List<Actor> AttachedChildren = new List<Actor>()` | 103 | summary>子 Actor 列表。</summary> |
 | `bool IsReplicated` | 108 | summary>是否启用网络复制。</summary> |
 | `Dictionary<string, string> ReplicatedProperties` | 111 | summary>需要复制的属性字典 (属性名 -> 当前值字符串)。</summary> |
-| `IReadOnlyList<ActorComponent> Components` | 119 | summary>只读组件列表。</summary> |
+| `new IReadOnlyList<ActorComponent> Components` | 119 | summary>只读组件列表。</summary> |
 | `event Action<Actor> OnTransformChangedEvent` | 124 | summary>变换变化事件 (位置/旋转/缩放改变时触发)。</summary> |
 | `event Action<Actor> OnDestroying` | 127 | summary>销毁前事件。</summary> |
-| `Matrix4x4 GetWorldMatrix()` | 132 | summary>计算世界矩阵 (SRT)。</summary> |
+| `new Matrix4x4 GetWorldMatrix()` | 132 | summary>计算世界矩阵 (SRT)。</summary> |
 | `Vector3 GetForward()` | 140 | summary>获取前向向量。</summary> |
 | `Vector3 GetRight()` | 143 | summary>获取右向向量。</summary> |
 | `Vector3 GetUp()` | 146 | summary>获取上向向量。</summary> |
@@ -81,9 +81,9 @@
 | `void DetachFromActor()` | 206 | summary>从父 Actor 分离。</summary> |
 | `virtual void OnAttached(Actor parent, string socketName)` | 216 | summary>挂载时回调。</summary> |
 | `virtual void OnDetached(Actor previousParent)` | 219 | summary>分离时回调。</summary> |
-| `T AddComponent<T>() where T : ActorComponent, new()` | 224 | summary>添加组件 (类似 Unity AddComponent&lt;T&gt;)。</summary> |
+| `new T AddComponent<T>() where T : ActorComponent, new()` | 224 | summary>添加组件 (类似 Unity AddComponent&lt;T&gt;)。</summary> |
 | `ActorComponent AttachComponent(ActorComponent component)` | 231 | summary>附加已创建的组件。</summary> |
-| `T GetComponent<T>() where T : ActorComponent` | 250 | summary>获取首个指定类型的组件。</summary> |
+| `new T GetComponent<T>() where T : ActorComponent` | 250 | summary>获取首个指定类型的组件。</summary> |
 | `T[] GetComponents<T>() where T : ActorComponent` | 258 | summary>获取所有指定类型的组件。</summary> |
 | `bool RemoveComponent(ActorComponent component)` | 267 | summary>移除组件。</summary> |
 | `bool RemoveComponent<T>() where T : ActorComponent` | 282 | summary>按类型移除组件。</summary> |
