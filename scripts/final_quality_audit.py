@@ -319,7 +319,15 @@ def main():
         'failed_checks': dict(failed_checks),
         'bad_units_detail': [{'unit': u['unit'], 'failed': [k for k, v in u['checks'].items() if not v]} for u in bad],
     }
-    OUT_JSON.write_text(json.dumps({'summary': summary, 'units': units}, ensure_ascii=False, indent=1), encoding='utf-8')
+    # 抽样模式不得覆盖 docs 下的全量验收证据（2026-12-26 修复）：
+    # 历史上抽样运行会把 docs/final_quality_audit.json 与 FINAL_QUALITY_AUDIT.md
+    # 降级成 1/10 快照，进而让 effective_code_audit.py 统计的文档行数抖动、
+    # 全量证据链丢失。抽样输出改落 artifacts/（非 tracked），docs 只由 --full 生成。
+    out_json = OUT_JSON if full else (ROOT / 'artifacts' / 'final_quality_audit_sample.json')
+    out_md = OUT_MD if full else (ROOT / 'artifacts' / 'final_quality_audit_sample.md')
+    if not full:
+        out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(json.dumps({'summary': summary, 'units': units}, ensure_ascii=False, indent=1), encoding='utf-8')
     L = [
         '# 最终质量验收（' + ('全量复核' if full else '1/10 抽样') + '）', '',
         '> 由 `scripts/final_quality_audit.py` 生成；逐单元明细 `docs/final_quality_audit.json`。',
@@ -345,8 +353,11 @@ def main():
             L.append(f'- `{b["unit"]}`：{", ".join(b["failed"])}')
     else:
         L.append('- 无。')
-    L += ['', '## 再生', '', '```bash', 'python3 scripts/final_quality_audit.py', '```', '']
-    OUT_MD.write_text('\n'.join(L), encoding='utf-8')
+    L += ['', '## 再生', '', '```bash',
+          'python3 scripts/final_quality_audit.py --full   # 唯一写入 docs 证据的模式',
+          'python3 scripts/final_quality_audit.py          # 抽样只写 artifacts/，不覆盖证据',
+          '```', '']
+    out_md.write_text('\n'.join(L), encoding='utf-8')
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 

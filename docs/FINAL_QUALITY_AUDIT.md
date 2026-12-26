@@ -1,12 +1,12 @@
-# 最终质量验收（1/10 抽样）
+# 最终质量验收（全量复核）
 
 > 由 `scripts/final_quality_audit.py` 生成；逐单元明细 `docs/final_quality_audit.json`。
-> 抽样：每 10 取 1（确定性间隔），覆盖执行条目、功能点、功能面组与本轮暂存文件。
+> 全量逐条复核，覆盖执行条目、功能点、功能面组与本轮暂存文件。
 
 ## 判定
 
-- 总体：执行条目 500 / 功能点 82 / 功能面组 18 / 暂存文件 34
-- 样本 **65** 单元、433 项检查；不达标 **0** 单元（**0.00%**）
+- 总体：执行条目 500 / 功能点 82 / 功能面组 18 / 暂存文件 6
+- 样本 **606** 单元、4182 项检查；不达标 **0** 单元（**0.00%**）
 - 阈值 10% → **未触发全部精细复核**
 - 失败项分布：无
 
@@ -29,5 +29,6 @@
 ## 再生
 
 ```bash
-python3 scripts/final_quality_audit.py
+python3 scripts/final_quality_audit.py --full   # 唯一写入 docs 证据的模式
+python3 scripts/final_quality_audit.py          # 抽样只写 artifacts/，不覆盖证据
 ```
