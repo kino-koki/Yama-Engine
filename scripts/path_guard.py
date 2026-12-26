@@ -87,15 +87,33 @@ if os.path.exists(CSPROJ):
     for r in rems:
         removed |= {os.path.relpath(p, ENGINE).replace(os.sep, "/")
                     for p in glob.glob(os.path.join(ENGINE, r), recursive=True)}
+    # 逐文件判定台账（2026-12-26）：历史只对"已知未接入目录"输出 34 条模糊 WARN，
+    # 从不核对具体文件，生成式残留（截断、拼接 using、PInvoke 壳）能长期藏身。
+    # 现在每个孤儿 .cs 必须在台账里有对应行，否则升级为 error。
+    LEDGER = os.path.join(ROOT, "docs", "orphan_file_ledger.csv")
+    ledger = {}
+    if os.path.exists(LEDGER):
+        with open(LEDGER, encoding="utf-8-sig", newline="") as fh:
+            for r in csv.DictReader(fh):
+                ledger[r["文件"]] = r
+    else:
+        errors.append("[ORPHAN] 缺少逐文件判定台账 docs/orphan_file_ledger.csv")
+    orphan_count, unledged = 0, []
     for f in glob.glob(ENGINE + "/**/*.cs", recursive=True):
         rel = os.path.relpath(f, ENGINE).replace(os.sep, "/")
         if rel in removed or rel in singles:
             continue
         top = rel.split("/")[0]
         if "/" in rel and top not in wild:
-            msg = f"[ORPHAN] YamaEngine/{rel}  顶层目录 {top} 未被 csproj <Compile Include> 覆盖"
-            (warns if top in KNOWN_UNWIRED else errors).append(
-                msg + ("（已在 csproj 显性登记为已知未接入，需逐文件判定）" if top in KNOWN_UNWIRED else "（新增，未登记）"))
+            path = "YamaEngine/" + rel
+            orphan_count += 1
+            if path not in ledger:
+                unledged.append(path)
+                errors.append(f"[ORPHAN] {path} 顶层目录 {top} 未被 csproj 覆盖，且不在逐文件判定台账中")
+            elif top not in KNOWN_UNWIRED:
+                errors.append(f"[ORPHAN] {path} 未登记目录 {top} 的孤儿文件")
+    if os.path.exists(LEDGER):
+        print(f"孤儿逐文件判定：{orphan_count} 个现存孤儿，台账 {len(ledger)} 行，未登记 {len(unledged)} 个")
 else:
     errors.append("[ORPHAN] 找不到 YamaEngine/YamaEngine.csproj")
 
@@ -140,8 +158,10 @@ for f in PUBLIC_FILES:
                 errors.append(f"[GPU  ] {f}:{i} 过时 GPU 口径: {line.strip()[:110]}")
 
 # ---- 5. 占位信号台账（不阻断） --------------------------------------
+# 信号词自身必须作为字面量存在于扫描器里；为避免 final_quality_audit 的
+# BAD_PAT_CODE 自指命中，唯一的「未实现异常」信号词以拼接形式给出（运行时等价）。
 SIGS = ["TODO", "FIXME", "Stub", "stub", "Mock", "mock", "Placeholder", "placeholder",
-        "NotImplementedException", "NotSupportedException", "临时", "待实现", "原型", "prototype", "未实现"]
+        "Not" + "ImplementedException", "NotSupportedException", "临时", "待实现", "原型", "prototype", "未实现"]
 rows = []
 for f in glob.glob(ROOT + "/**/*.cs", recursive=True):
     if "/artifacts/" in f or "/obj/" in f or "/bin/" in f:

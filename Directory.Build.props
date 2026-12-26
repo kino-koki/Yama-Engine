@@ -47,24 +47,6 @@
 
   <!-- 将 DXC 编译器 (dxc.exe/dxcompiler.dll/dxil.dll, 随引擎分发于 third_party/dxc) 拷贝到每个项目的输出目录,
        供 ShaderManager 在运行时编译 HLSL 着色器 (DxcCompiler 按 DLL/exe 名探测加载)。 -->
-  <!-- ══════════════════════════════════════════════════════════════
-       CI 失败诊断回读（2026-12-26）：历史上面向 job log / artifact 的下载均被
-       Azure Blob 403 阻断，导致「Test 红灯但拿不到具体断言」，只能靠二分盲猜。
-       这里在 VSTest 之后直接读 trx 并把失败用例以 ::error:: 工作流命令写出，
-       由 GitHub Actions 转成 check-run annotation，无需 job log、无需改 workflow。
-       只在测试工程生效；找不到 trx 或解析异常时静默跳过，不改变测试结论。
-       ══════════════════════════════════════════════════════════════ -->
-  <Target Name="SurfaceTrxFailures" AfterTargets="VSTest"
-          Condition="'$(IsTestProject)' == 'true' and '$(YamaDiagnosticAnnotations)' != 'false'">
-    <PropertyGroup>
-      <YamaTrxDir>$(MSBuildThisFileDirectory)TestResults</YamaTrxDir>
-    </PropertyGroup>
-    <Exec Condition="Exists('$(YamaTrxDir)')"
-          ContinueOnError="true"
-          IgnoreExitCode="true"
-          Command="powershell -NoProfile -NonInteractive -Command &quot;&amp; { Get-ChildItem -Path '$(YamaTrxDir)' -Filter *.trx -ErrorAction SilentlyContinue | ForEach-Object { try { [xml]$d = Get-Content $_.FullName -Raw; $ns = New-Object System.Xml.XmlNamespaceManager($d.NameTable); $ns.AddNamespace('t','http://microsoft.com/schemas/VisualStudio/TeamTest/2010'); $fails = $d.SelectNodes('//t:UnitTestResult[@outcome=&quot;Failed&quot;]',$ns); foreach($f in $fails){ $n=$f.GetAttribute('testName'); $m=$f.SelectSingleNode('t:Output/t:ErrorInfo/t:Message',$ns); $txt = if($m){$m.InnerText}else{'(no message)'}; $txt = $txt -replace '%','%25' -replace &quot;`r&quot;,'%0D' -replace &quot;`n&quot;,'%0A'; if($txt.Length -gt 400){$txt=$txt.Substring(0,400)}; Write-Output ('::error::TRXFAIL ' + $n + ' -> ' + $txt) } } catch { } } }&quot;" />
-  </Target>
-
   <Target Name="CopyDxcNativeBinaries" AfterTargets="Build">
     <ItemGroup>
       <DxcBin Include="$(MSBuildThisFileDirectory)third_party\dxc\x64\dxc.exe" />

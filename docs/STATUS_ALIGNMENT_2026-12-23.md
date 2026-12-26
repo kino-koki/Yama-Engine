@@ -236,7 +236,7 @@ A2 的实现获得真实编译引用，但引用只来自 typeof / 按名装配�
   18 组均有执行证据。Godot 5.0 官方无具体时间表（最新稳定 4.8 / 4.9-dev1 开发中），
   矩阵以 4.x 功能面为可核对基准，**不宣称打平**；静态证据不等于运行时画质、性能或生产可用性。
 - 本轮改动全部在工作区，未提交、未推送；云端 CI 与 release 正文未改动。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 961723 行 / 广口径(A+T) = 973732 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 859397 行 / 广口径(A+T) = 872749 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ## 16. 多条目执行 / 分帧调度 / 功能点级台账（2026-12-25 / 本地扩展，未提交）
 
@@ -375,3 +375,30 @@ Win32 窗口 + 主循环，`dotnet test` 进程永不退出——**静态筛选�
 两层 521 → **500 条**、强有效代码 962,241 → **961,723**、广口径 **973,732**、A2 **12,009**。
 `TestDeepNoDiagnostics` 继续断言 0 条 ERR，不把"调用即抛异常"算作有效代码。
 完整证据 `docs/CI_BISECT_DEEP_DIAGNOSTICS_2026-12-26.md`。
+
+## 22. 大范围生成遗留缺陷深度收口（2026-12-26，不扩广度）
+
+第 19–21 节把深度层扩到 350 条 CI 绿灯执行后，本轮不再扩面，只修生成式遗留缺陷：
+
+| 项 | 修正前 | 修正后 |
+| --- | ---: | ---: |
+| 强有效代码 A1+T | 962,241 | **859,397**（88.23%） |
+| 广口径 A+T | 973,732 | **872,749**（89.60%） |
+| A1a | 580,228 | **479,245** |
+| A2 / B / C | 12,009 / 0 / 343 | **13,352 / 15,164 / 86,162** |
+
+根因是 `effective_code_audit.py` 的同名类型归属假阳性：批量生成在多个文件各自声明
+`Rect` / `CacheEntry` / `RaycastHit` / `WAVEFORMATEX` / `BitReader` 等同名类型，旧口径把
+别处对这些名字的引用算成本文件业务调用链。抽查 `RenderGraphV2.cs`(35 个唯一声明名)、
+`NetworkReplication.cs`(26)、`PhysicsSerialization.cs`(26) 唯一名外部提及均为 0。
+修法：只有全仓唯一声明的类型名可作归属证据，台账新增「同名歧义类型数」列。
+**约 10.2 万行未接线实现此前被误算成有效代码**，现为 148 文件 / 114,678 行可核对存量。
+
+另：全仓 1286 个 .cs 扫描出唯一真实截断损坏产物 `ScriptHotReloadSystem.cs`（751 行、
+首行 `using Systemusing System;`、尾部 `/// <summary` 截断、括号差 32），隔离到
+`ci/truncated-generated/` 保留取证；`docs/orphan_file_ledger.csv` 逐项判定 35 个从未进
+编译集的文件，`path_guard.py` 升级为逐文件覆盖校验。`SurfaceTrxFailures` 经 run 579/580
+证伪后完整撤回。详见 `docs/GENERATED_ARTIFACT_TRIAGE.md`。
+
+边界：C 类是静态保守下界（扩展方法 / PInvoke / 反射 / Obsolete 可能假阴性），未接线存量、
+主管线 GPU 接线、0xC0000005 根因、性能基线、workflow 落地仍是独立待办，本轮未接入。

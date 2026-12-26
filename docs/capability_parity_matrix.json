@@ -12,9 +12,9 @@
    ],
    "registry": 120,
    "execution": 90,
-   "a1a": 54843,
-   "a1b": 233356,
-   "a2": 359,
+   "a1a": 44653,
+   "a1b": 232013,
+   "a2": 1702,
    "state": "executed"
   },
   {
@@ -26,7 +26,7 @@
    ],
    "registry": 12,
    "execution": 18,
-   "a1a": 23681,
+   "a1a": 20493,
    "a1b": 1978,
    "a2": 0,
    "state": "executed"
@@ -40,7 +40,7 @@
    ],
    "registry": 25,
    "execution": 7,
-   "a1a": 10008,
+   "a1a": 7770,
    "a1b": 1879,
    "a2": 126,
    "state": "executed"
@@ -53,7 +53,7 @@
    ],
    "registry": 46,
    "execution": 50,
-   "a1a": 15022,
+   "a1a": 14392,
    "a1b": 3345,
    "a2": 0,
    "state": "executed"
@@ -68,7 +68,7 @@
    ],
    "registry": 292,
    "execution": 72,
-   "a1a": 107501,
+   "a1a": 97078,
    "a1b": 21891,
    "a2": 3070,
    "state": "executed"
@@ -82,7 +82,7 @@
    ],
    "registry": 282,
    "execution": 71,
-   "a1a": 98047,
+   "a1a": 86793,
    "a1b": 22178,
    "a2": 3070,
    "state": "executed"
@@ -95,7 +95,7 @@
    ],
    "registry": 217,
    "execution": 66,
-   "a1a": 84550,
+   "a1a": 73943,
    "a1b": 16664,
    "a2": 3070,
    "state": "executed"
@@ -109,7 +109,7 @@
    ],
    "registry": 43,
    "execution": 20,
-   "a1a": 26970,
+   "a1a": 23753,
    "a1b": 4306,
    "a2": 43,
    "state": "executed"
@@ -122,7 +122,7 @@
    ],
    "registry": 100,
    "execution": 71,
-   "a1a": 63036,
+   "a1a": 48602,
    "a1b": 10124,
    "a2": 768,
    "state": "executed"
@@ -135,7 +135,7 @@
    ],
    "registry": 96,
    "execution": 40,
-   "a1a": 40923,
+   "a1a": 38605,
    "a1b": 4793,
    "a2": 706,
    "state": "executed"
@@ -147,7 +147,7 @@
    ],
    "registry": 83,
    "execution": 27,
-   "a1a": 27491,
+   "a1a": 21585,
    "a1b": 4819,
    "a2": 0,
    "state": "executed"
@@ -172,7 +172,7 @@
    ],
    "registry": 32,
    "execution": 8,
-   "a1a": 6769,
+   "a1a": 6360,
    "a1b": 1574,
    "a2": 3545,
    "state": "executed"
@@ -184,7 +184,7 @@
    ],
    "registry": 13,
    "execution": 18,
-   "a1a": 24653,
+   "a1a": 20487,
    "a1b": 2216,
    "a2": 0,
    "state": "executed"
@@ -198,7 +198,7 @@
    ],
    "registry": 45,
    "execution": 16,
-   "a1a": 41357,
+   "a1a": 33873,
    "a1b": 4183,
    "a2": 3392,
    "state": "executed"
@@ -211,7 +211,7 @@
    ],
    "registry": 37,
    "execution": 4,
-   "a1a": 13636,
+   "a1a": 12805,
    "a1b": 3113,
    "a2": 0,
    "state": "executed"
@@ -225,7 +225,7 @@
    ],
    "registry": 83,
    "execution": 19,
-   "a1a": 37149,
+   "a1a": 32537,
    "a1b": 8843,
    "a2": 0,
    "state": "executed"
@@ -240,7 +240,7 @@
    ],
    "registry": 94,
    "execution": 29,
-   "a1a": 50645,
+   "a1a": 39080,
    "a1b": 11313,
    "a2": 0,
    "state": "executed"

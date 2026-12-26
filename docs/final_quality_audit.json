@@ -4,12 +4,12 @@
    "exec": 500,
    "features": 82,
    "groups": 18,
-   "files": 6
+   "files": 24
   },
-  "sample_size": 606,
+  "sample_size": 624,
   "sample_ratio": "全量 (--full)",
   "mode": "full",
-  "checks_total": 4182,
+  "checks_total": 4236,
   "bad_units": 0,
   "bad_rate": 0.0,
   "threshold": 0.1,
@@ -7183,6 +7183,14 @@
    }
   },
   {
+   "unit": "file:CHANGELOG.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "文档数字与审计一致": true
+   }
+  },
+  {
    "unit": "file:Directory.Build.props",
    "checks": {
     "非空": true,
@@ -7196,6 +7204,38 @@
     "非空": true,
     "无占位反模式": true,
     "文档数字与审计一致": true
+   }
+  },
+  {
+   "unit": "file:YamaEngine/Diagnostics/CapabilityParityMatrix.cs",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:ci/truncated-generated/ScriptHotReloadSystem.cs",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/CAPABILITY_PARITY_MATRIX.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/CI_BISECT_DEEP_DIAGNOSTICS_2026-12-26.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
    }
   },
   {
@@ -7215,6 +7255,70 @@
    }
   },
   {
+   "unit": "file:docs/STATUS_ALIGNMENT_2026-12-23.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "文档数字与审计一致": true
+   }
+  },
+  {
+   "unit": "file:docs/api/INDEX.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/api/by-namespace/YamaEngine.Plugins.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/api/by-subsystem/Plugins.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/api/signatures/YamaEngine.Plugins.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/capability_parity_matrix.json",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/Plugins.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/effective_code_ledger.csv",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
    "unit": "file:docs/final_quality_audit.json",
    "checks": {
     "非空": true,
@@ -7223,7 +7327,47 @@
    }
   },
   {
+   "unit": "file:scripts/effective_code_audit.py",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
    "unit": "file:scripts/final_quality_audit.py",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:scripts/gen_api_reference.py",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "生成器幂等": true
+   }
+  },
+  {
+   "unit": "file:scripts/path_guard.py",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/GENERATED_ARTIFACT_TRIAGE.md",
+   "checks": {
+    "非空": true,
+    "无占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/orphan_file_ledger.csv",
    "checks": {
     "非空": true,
     "无占位反模式": true,

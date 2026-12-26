@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 53 |
-| 公开/受保护成员 | 277 |
-| 涉及源文件 | 3 |
+| 类型声明 | 34 |
+| 公开/受保护成员 | 260 |
+| 涉及源文件 | 2 |
 
 ---
 
@@ -49,22 +49,3 @@
 | `PluginServiceLocator` | `class` | 9 | `YamaEngine/Plugins/PluginSystem.cs` | 492 |
 | `PluginDependencyResolver` | `class` | 4 | `YamaEngine/Plugins/PluginSystem.cs` | 602 |
 | `PluginManager` | `class` | 18 | `YamaEngine/Plugins/PluginSystem.cs` | 741 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 287 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 318 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 350 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 390 |
-| `StateMigrationConfig` | `class` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 401 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 433 |
-| `StateMigrationConfig` | `class` | 1 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 444 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 477 |
-| `StateMigrationConfig` | `class` | 1 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 488 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 523 |
-| `StateMigrationConfig` | `class` | 2 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 534 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 570 |
-| `StateMigrationConfig` | `class` | 3 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 581 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 620 |
-| `StateMigrationConfig` | `class` | 3 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 631 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 672 |
-| `StateMigrationConfig` | `class` | 3 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 683 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 725 |
-| `StateMigrationConfig` | `class` | 4 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 736 |

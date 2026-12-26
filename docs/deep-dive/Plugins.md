@@ -7,21 +7,21 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 3 |
-| 类型声明 | 53 |
-| 公开/受保护成员 | 277 |
-| 源码行数 | 3260 |
+| C# 文件 | 2 |
+| 类型声明 | 34 |
+| 公开/受保护成员 | 260 |
+| 源码行数 | 2509 |
 | 命名空间 | 1 |
-| 外部 using 命名空间 | 10 |
-| 平均成员/类型 | 5.23 |
+| 外部 using 命名空间 | 8 |
+| 平均成员/类型 | 7.65 |
 
 ---
 
 ## 结构画像
 
-本组共 53 个类型声明，类型形态分布：`class` 38、`enum` 15。
-公开/受保护成员 277 个，平均每个类型 5.23 个。
-命名空间分布：`YamaEngine.Plugins` 53。
+本组共 34 个类型声明，类型形态分布：`class` 30、`enum` 4。
+公开/受保护成员 260 个，平均每个类型 7.65 个。
+命名空间分布：`YamaEngine.Plugins` 34。
 
 ## 文件清单（按行数降序）
 
@@ -29,28 +29,24 @@
 | --- | ---: | ---: | ---: |
 | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 1320 | 21 | 146 |
 | `YamaEngine/Plugins/PluginSystem.cs` | 1189 | 13 | 114 |
-| `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 751 | 19 | 17 |
 
 ## 行数最高的十个文件
 
 - `YamaEngine/Plugins/ModFrameworkSystem.cs` — 1320 行
 - `YamaEngine/Plugins/PluginSystem.cs` — 1189 行
-- `YamaEngine/Plugins/ScriptHotReloadSystem.cs` — 751 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Collections.Generic` | 490 |
-| `System.IO` | 490 |
-| `System.Linq` | 490 |
-| `System.Reflection` | 490 |
-| `System.Runtime.Loader` | 490 |
-| `System.Text.Json` | 490 |
-| `System.Threading` | 490 |
-| `System.Diagnostics` | 456 |
-| `System.Text` | 456 |
+| `System.Collections.Generic` | 34 |
+| `System.IO` | 34 |
+| `System.Linq` | 34 |
+| `System.Reflection` | 34 |
+| `System.Runtime.Loader` | 34 |
+| `System.Text.Json` | 34 |
 | `System.Text.Json.Serialization` | 34 |
+| `System.Threading` | 34 |
 
 ## 关键符号引用计数
 
@@ -99,22 +95,3 @@
 | `PluginServiceLocator` | `class` | 9 | `YamaEngine/Plugins/PluginSystem.cs` | 492 |
 | `PluginDependencyResolver` | `class` | 4 | `YamaEngine/Plugins/PluginSystem.cs` | 602 |
 | `PluginManager` | `class` | 18 | `YamaEngine/Plugins/PluginSystem.cs` | 741 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 287 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 318 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 350 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 390 |
-| `StateMigrationConfig` | `class` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 401 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 433 |
-| `StateMigrationConfig` | `class` | 1 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 444 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 477 |
-| `StateMigrationConfig` | `class` | 1 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 488 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 523 |
-| `StateMigrationConfig` | `class` | 2 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 534 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 570 |
-| `StateMigrationConfig` | `class` | 3 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 581 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 620 |
-| `StateMigrationConfig` | `class` | 3 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 631 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 672 |
-| `StateMigrationConfig` | `class` | 3 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 683 |
-| `StateMigrationStrategy` | `enum` | 0 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 725 |
-| `StateMigrationConfig` | `class` | 4 | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 736 |

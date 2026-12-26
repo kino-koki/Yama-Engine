@@ -59,3 +59,24 @@ main/master/develop，故用 `pull_request` 事件触发探针。
 ## 清理
 
 探针分支 `probe/prefix-*`、`probe/seg-*`、`probe/i-*` 与对应 PR 在定位完成后关闭并删除。
+
+## 追加：trx 注解回读尝试与证伪（2026-12-26）
+
+为摆脱"红灯只有一条 `Process completed with exit code 1` 注解"的盲区，尝试在
+`Directory.Build.props` 加 `AfterTargets="VSTest"` 的 `SurfaceTrxFailures` target：
+读 `--logger trx` 产出的 trx，把失败用例以 `::error::TRXFAIL <name> -> <message>`
+工作流命令输出，期望转成 check-run annotation。两种实现都实测证伪：
+
+| 实现 | 探针 run | 结果 |
+| --- | --- | --- |
+| 内联 PowerShell 命令（含 XmlNamespaceManager / 工作流命令转义） | 579 | 注解仍只有 2 条（Node20 警告 + exit code 1） |
+| 独立 `ci/surface_trx_failures.ps1` + `StandardOutputImportance="High"` | 580 | 同上，无 TRXFAIL |
+
+结论：MSBuild `<Exec>` 的输出经 `dotnet test` 的 MSBuild 层捕获后不再以行首工作流命令形式
+到达 step stdout；此环境同时缺 job log（403）、artifact（403）与 workflow 写权限
+（token 无 `workflow` scope），**CI 内部诊断量不可回读**这一限制未解除。
+失败定位继续采用已验证的 `ProbeFrom/ProbeTo` + PR 并发 CI 二分，不做猜测式修复。
+探针分支 `diag/trx-probe` 与 PR #174 已关闭删除。
+
+`final_quality_audit.py` 的抽样覆盖全量证据缺陷（同批发现）已真实修复：抽样只写
+`artifacts/`，`docs/final_quality_audit.json` 与 `FINAL_QUALITY_AUDIT.md` 只由 `--full` 生成。

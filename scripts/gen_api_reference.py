@@ -43,6 +43,19 @@ def strip_verbatim_strings(lines):
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs'
 
+# 清理上一轮遗留的生成产物（2026-12-26）：排除规则收紧后，旧 by-subsystem /
+# deep-dive 页不会自动消失，会把已隔离源码继续算进 API 参考面（实测
+# ci/truncated-generated/ 的 751 行截断文件残留出 19 个类型条目）。
+# 只删带本生成器头标记的 .md，手写文档不受影响；随后由本轮重新生成。
+GEN_MARK = '> 生成口径：本文件由 `scripts/gen_api_reference.py'
+for _d in ('api/by-subsystem', 'api/by-namespace', 'api/signatures', 'deep-dive'):
+    for _p in (OUT / _d).glob('*.md'):
+        try:
+            if GEN_MARK in _p.read_text(encoding='utf-8', errors='replace')[:2000]:
+                _p.unlink()
+        except OSError:
+            pass
+
 RE_NS = re.compile(r'(?:^|;\s*)namespace\s+([\w.]+)')
 RE_USING = re.compile(r'^\s*(?:global\s+)?using\s+(?:(static)\s+)?([\w.]+)(?:\s*=\s*([\w.]+))?\s*;')
 RE_TYPE = re.compile(r'^\s*(?:\[[^\]]*\]\s*)?(?:(public|internal)\s+)?((?:static|sealed|abstract|partial|readonly|ref|unsafe)\s+)*(class|struct|interface|enum|record)\s+(\w+)([^{;]*)')
@@ -54,9 +67,12 @@ KEY_SYMBOLS = ('EngineApplication', 'SceneRendererReal', 'ReSTIRPipeline', 'SVGF
 
 def extract():
     files = subprocess.check_output(['git', 'ls-files', '*.cs'], cwd=ROOT, text=True).splitlines()
-    # 隔离源码（未通过 CI 验证的深度测试、静态收敛的死实现）不参与 API 参考：
-    # 它们不在 csproj 编译集中，纳入会让索引口径大于实际可编译面。
-    files = [f for f in files if not f.startswith(('ci/quarantine-tests/', 'ci/dead-duplicates/'))]
+    # 隔离源码（未通过 CI 验证的深度测试、静态收敛的死实现、截断损坏的生成产物）
+    # 不参与 API 参考：它们不在 csproj 编译集中，纳入会让索引口径大于实际可编译面，
+    # 且 2026-12-26 曾把 ci/truncated-generated/ 的 751 行截断文件误生成 19 个类型条目。
+    files = [f for f in files if not f.startswith(('ci/quarantine-tests/',
+                                                   'ci/dead-duplicates/',
+                                                   'ci/truncated-generated/'))]
     types = []
     refs = {}
     for rel in files:

@@ -237,6 +237,11 @@ GENERATOR_OUTPUTS = {
         'YamaEngine.Tests/SubsystemExecutionPlanTests.cs',
         'docs/SUBSYSTEM_EXECUTION_PLAN.md',
         'docs/subsystem_execution_manifest.json'],
+    # 2026-12-26 补登记：此前任何新改动的 scripts/gen_*.py 若未在此表，
+    # check_file 的「生成器幂等」会以默认值 False 误判为不达标。
+    'scripts/gen_api_reference.py': [
+        'docs/api/INDEX.md',
+        'docs/deep-dive/DEPENDENCY_GRAPH.md'],
 }
 
 
@@ -275,7 +280,10 @@ def main():
         f = line[3:].strip()
         if ' -> ' in f:
             f = f.split(' -> ')[-1]
-        if f and not f.startswith('.github/workflows/') and f not in staged:
+        # 已删除但尚未 commit 的文件不参与「文件可读」单元检查：
+        # 它们在 git status 里是删除记录，由版本控制体现，不是待验收内容。
+        if f and not f.startswith('.github/workflows/') and f not in staged \
+                and (ROOT / f).exists():
             staged.append(f)
 
     units = []

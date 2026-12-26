@@ -5,6 +5,28 @@
 
 ## [Unreleased]
 
+### 大范围生成遗留缺陷：深度收口（第 22 节，不扩广度）
+
+- **同名类型归属假阳性（最重）**：`effective_code_audit.py` 旧口径把「某声明类型名出现在其他编译文件」
+  直接算作本文件被引用；批量生成留下的同名类型（Rect / CacheEntry / RaycastHit / WAVEFORMATEX /
+  BitReader / NetworkReplicationSystem 等）让别处的真实引用被计成本文件业务调用链。
+  改为只有「全仓唯一声明」的类型名可作归属证据，台账新增「同名歧义类型数」列。
+  强有效代码 962,241 → **859,397**（88.23%），广口径 **872,749**（89.60%），
+  A1a 580,228 → 479,245、C 343 → **86,162**、B 0 → **15,164**；
+  约 **10.2 万行**未接线实现此前被误算成有效代码。
+- **生成式残留逐项判定**：全仓 1286 个 .cs 扫描括号净差与尾部截断，唯一真实损坏产物
+  `YamaEngine/Plugins/ScriptHotReloadSystem.cs`（751 行、`using Systemusing System;` 拼接、
+  尾部 `/// <summary` 截断、括号差 32）隔离到 `ci/truncated-generated/`，保留取证不补写；
+  另 3 个 diff=3 为字符串插值假阳性。
+- **孤儿台账**：`docs/orphan_file_ledger.csv` 逐文件判定 35 个「生成了但从未进编译集」的 .cs；
+  `path_guard.py` 从模糊 WARN 升级为逐文件覆盖校验（现存 10 个 ORPHAN 缺失即 error）。
+- **撤回无效机制**：`SurfaceTrxFailures`（内联 PowerShell run 579 / 独立 ps1 run 580）实测
+  无法产出 TRXFAIL 注解，完整撤回 target 与脚本，证据写入
+  `docs/CI_BISECT_DEEP_DIAGNOSTICS_2026-12-26.md`；保留 `final_quality_audit.py` 抽样不覆盖
+  docs 全量证据的真修复。
+- 完整证据链 `docs/GENERATED_ARTIFACT_TRIAGE.md`。本轮不新增功能、不新增功能点、
+  不把未接线实现接入主管线、不修改任何参与编译的引擎 .cs 源码。
+
 ### 深度执行诊断二分与 21 条运行时排除（第 21 节）
 
 - `75a8589` 起 `Execute` 把异常转为 `ERR:` 结构化诊断，新增 `TestDeepNoDiagnostics` 断言 0 条 ERR；
@@ -41,7 +63,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 961723 行 / 广口径(A+T) = 973732 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 859397 行 / 广口径(A+T) = 872749 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

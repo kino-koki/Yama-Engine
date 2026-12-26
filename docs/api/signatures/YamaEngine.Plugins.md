@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Plugins`
 
-> 277 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 260 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 277 |
-| 不同成员名 | 179 |
-| 涉及类型 | 31 |
+| 签名条数 | 260 |
+| 不同成员名 | 174 |
+| 涉及类型 | 30 |
 
 ---
 
@@ -45,11 +45,6 @@
 | `Conflicts` | `PluginManager` | `IReadOnlyList<PluginConflictInfo> Conflicts` | `YamaEngine/Plugins/PluginSystem.cs` | 758 |
 | `Conflicts` | `PluginManifest` | `List<string> Conflicts` | `YamaEngine/Plugins/PluginSystem.cs` | 340 |
 | `ContentLoader` | `ModManager` | `ModContentLoader ContentLoader` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 1000 |
-| `CustomMigrator` | `StateMigrationConfig` | `Func<object, object, object> CustomMigrator` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 540 |
-| `CustomMigrator` | `StateMigrationConfig` | `Func<object, object, object> CustomMigrator` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 587 |
-| `CustomMigrator` | `StateMigrationConfig` | `Func<object, object, object> CustomMigrator` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 637 |
-| `CustomMigrator` | `StateMigrationConfig` | `Func<object, object, object> CustomMigrator` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 689 |
-| `CustomMigrator` | `StateMigrationConfig` | `Func<object, object, object> CustomMigrator` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 742 |
 | `Data` | `GameEventArgs` | `Dictionary<string, object> Data` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 347 |
 | `DefaultValue` | `ModConfigEntry` | `object DefaultValue` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 112 |
 | `DenyType` | `ModSandbox` | `void DenyType(string typeName)` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 571 |
@@ -86,9 +81,6 @@
 | `Equals` | `SemanticVersion` | `override bool Equals(object obj)` | `YamaEngine/Plugins/PluginSystem.cs` | 132 |
 | `EventName` | `GameEventArgs` | `string EventName` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 346 |
 | `EventType` | `GameEventArgs` | `GameEventType EventType` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 345 |
-| `ExcludeProperties` | `StateMigrationConfig` | `HashSet<string> ExcludeProperties` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 640 |
-| `ExcludeProperties` | `StateMigrationConfig` | `HashSet<string> ExcludeProperties` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 692 |
-| `ExcludeProperties` | `StateMigrationConfig` | `HashSet<string> ExcludeProperties` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 745 |
 | `FileSize` | `ModAsset` | `long FileSize` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 138 |
 | `FromFile` | `ModManifest` | `static ModManifest FromFile(string filePath)` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 90 |
 | `FromFile` | `PluginManifest` | `static PluginManifest FromFile(string filePath)` | `YamaEngine/Plugins/PluginSystem.cs` | 354 |
@@ -234,15 +226,7 @@
 | `Settings` | `PluginModuleManifest` | `Dictionary<string, object> Settings` | `YamaEngine/Plugins/PluginSystem.cs` | 368 |
 | `ShowHUDMessage` | `ModToGameAPI` | `void ShowHUDMessage(string message, float duration = 3f)` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 534 |
 | `State` | `Plugin` | `PluginState State` | `YamaEngine/Plugins/PluginSystem.cs` | 438 |
-| `Strategy` | `StateMigrationConfig` | `StateMigrationStrategy Strategy` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 447 |
-| `Strategy` | `StateMigrationConfig` | `StateMigrationStrategy Strategy` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 491 |
-| `Strategy` | `StateMigrationConfig` | `StateMigrationStrategy Strategy` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 537 |
-| `Strategy` | `StateMigrationConfig` | `StateMigrationStrategy Strategy` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 584 |
-| `Strategy` | `StateMigrationConfig` | `StateMigrationStrategy Strategy` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 634 |
-| `Strategy` | `StateMigrationConfig` | `StateMigrationStrategy Strategy` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 686 |
-| `Strategy` | `StateMigrationConfig` | `StateMigrationStrategy Strategy` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 739 |
 | `Suggestion` | `PluginConflictInfo` | `string Suggestion` | `YamaEngine/Plugins/PluginSystem.cs` | 405 |
-| `System` | `StateMigrationConfig` | `HashSetusing System` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 590 |
 | `Tags` | `ModBrowserEntry` | `List<string> Tags` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 831 |
 | `Tags` | `ModManifest` | `List<string> Tags` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 79 |
 | `TickAll` | `ModManager` | `void TickAll(float deltaTime)` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 1276 |
@@ -264,7 +248,6 @@
 | `UnregisterHook` | `GameToModAPI` | `void UnregisterHook(GameEventType eventType, GameEventCallback callback)` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 402 |
 | `UnregisterHook` | `GameToModAPI` | `void UnregisterHook(string eventName, GameEventCallback callback)` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 412 |
 | `UnregisterModAssets` | `ModContentLoader` | `void UnregisterModAssets(string modId)` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 780 |
-| `UseJsonIntermediate` | `StateMigrationConfig` | `bool UseJsonIntermediate` | `YamaEngine/Plugins/ScriptHotReloadSystem.cs` | 748 |
 | `Version` | `Mod` | `SemanticVersion Version` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 948 |
 | `Version` | `ModBrowserEntry` | `string Version` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 825 |
 | `Version` | `ModManifest` | `string Version` | `YamaEngine/Plugins/ModFrameworkSystem.cs` | 67 |

@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| tracked C# 文件 | 1271 |
-| 类型声明 | 11454 |
-| 公开 / 受保护成员签名 | 107532 |
+| tracked C# 文件 | 1270 |
+| 类型声明 | 11435 |
+| 公开 / 受保护成员签名 | 107515 |
 | 命名空间 | 114 |
 | 源码子系统分组 | 64 |
 | 命名空间依赖边（去重） | 348 |
@@ -63,7 +63,7 @@
 | [Platform](by-subsystem/Platform.md) | 7 | 47 | 839 | 5699 |
 | [Platforms](by-subsystem/Platforms.md) | 1 | 16 | 194 | 994 |
 | [PluginSystem](by-subsystem/PluginSystem.md) | 8 | 115 | 904 | 8070 |
-| [Plugins](by-subsystem/Plugins.md) | 3 | 53 | 277 | 3260 |
+| [Plugins](by-subsystem/Plugins.md) | 2 | 34 | 260 | 2509 |
 | [Prefabs](by-subsystem/Prefabs.md) | 1 | 7 | 44 | 563 |
 | [Processing](by-subsystem/Processing.md) | 3 | 50 | 247 | 4605 |
 | [Projects](by-subsystem/Projects.md) | 1 | 2 | 11 | 126 |
@@ -179,7 +179,7 @@
 | `YamaEngine.Platform` | 47 | 839 |
 | `YamaEngine.Platforms` | 16 | 194 |
 | `YamaEngine.PluginSystem` | 115 | 904 |
-| `YamaEngine.Plugins` | 53 | 277 |
+| `YamaEngine.Plugins` | 34 | 260 |
 | `YamaEngine.Prefabs` | 7 | 44 |
 | `YamaEngine.Processing` | 50 | 247 |
 | `YamaEngine.Projects` | 2 | 11 |

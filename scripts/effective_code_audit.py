@@ -45,7 +45,12 @@ RE_TEST_METHOD = re.compile(r'public\s+static\s+void\s+(Test\w+)\s*\(')
 
 
 def line_count(p):
-    return sum(1 for _ in p.open('rb'))
+    try:
+        return sum(1 for _ in p.open('rb'))
+    except OSError:
+        # 本轮已从工作区删除、但尚未 commit 的 tracked 文件：行数为 0。
+        # 2026-12-26 清理陈旧 API 生成页时，git ls-files 仍列出它们，旧实现直接崩溃。
+        return 0
 
 
 def strip_verbatim(lines):
@@ -117,6 +122,23 @@ def main():
             if n in names:
                 mentions[n].add(f)
 
+    # ── 同名类型归属修正（2026-12-26，大范围批量生成的统计缺陷）──────────
+    # 逐文件批量生成留下了大量同名类型（Rect / CacheEntry / RaycastHit /
+    # WAVEFORMATEX / PendingBuffer 等在多个文件各自声明）。旧口径把"某个名字
+    # 出现在其他编译文件"直接归属给本文件，于是别处对同名类型的真实引用被
+    # 计成本文件的业务调用链，把 UVUnwrapTools.cs(1163) / EntityQueryCache.cs(554) /
+    # PhysXIntegration.cs(497) / MiniaudioBackend.cs(187) 等零引用实现虚报成 A1a。
+    # 修正：只有"全仓唯一声明"的类型名才能作为本文件的引用归属证据；多文件
+    # 同名声明的类型名从归属判定中剔除（静态无法消歧，保守下界）。
+    name_decl = collections.defaultdict(set)
+    for f, ns in decl.items():
+        for n in ns:
+            name_decl[n].add(f)
+    unique_decl = {f: {n for n in ns if len(name_decl[n]) == 1}
+                   for f, ns in decl.items()}
+    # decl 是 defaultdict：无声明类型的编译文件（如纯 using / 扩展容器）不在其中
+    ambiguous = {f: ns - unique_decl[f] for f, ns in decl.items()}
+
     # 登记表面：只做 typeof 登记 / 按名装配的文件。仅被它们引用不算「业务调用链」。
     registry_surface = {'YamaEngine/Diagnostics/SubsystemRegistry.cs',
                         'YamaEngine/Gameplay/Bricks/BrickCatalogWiring.cs'}
@@ -127,7 +149,7 @@ def main():
     grade, strong, tier = {}, {}, {}
     for f in compiled:
         refs = set()
-        for n in decl[f]:
+        for n in unique_decl.get(f, set()):
             refs |= mentions[n]
         refs.discard(f)
         er = refs & compiled
@@ -187,15 +209,16 @@ def main():
     with out.open('w', encoding='utf-8', newline='') as fh:
         w = csv.writer(fh)
         w.writerow(['文件', '分级', '强分级', '层级', '行数', '声明类型数', '编译集内引用者数',
-                    '登记表面引用者数', '执行驱动引用者数', '测试引用者数'])
+                    '登记表面引用者数', '执行驱动引用者数', '测试引用者数', '同名歧义类型数'])
         for f in sorted(grade):
             refs = set()
-            for n in decl[f]:
+            for n in unique_decl.get(f, set()):
                 refs |= mentions[n]
             refs.discard(f)
             w.writerow([f, grade[f], strong[f], tier[f], line_count(ROOT / f), len(decl[f]),
                         len(refs & compiled), len(refs & registry_surface),
-                        len(refs & execution_surface), len(refs & test_files)])
+                        len(refs & execution_surface), len(refs & test_files),
+                        len(ambiguous.get(f, set()))])
 
     L = ['# 有效代码审计（可复现口径）', '',
          f'> 由 `scripts/effective_code_audit.py` 生成于 {datetime.date.today().isoformat()}；',

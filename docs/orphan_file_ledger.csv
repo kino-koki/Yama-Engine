@@ -1,0 +1,36 @@
+﻿文件,行数,未编译原因,声明类型数,唯一声明名数,唯一名外部提及数,性质,处置
+YamaEngine/Audio/MetaSounds/MetaSoundTests.cs,178,显式 Compile Remove 排除,1,1,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Build/BuildPipeline.cs,639,显式 Compile Remove 排除,5,2,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Cinematics/CinematicCameraController.cs,1305,顶层目录未纳入 Compile Include,17,13,0,普通实现,保留为参考/待接入，不计入有效代码
+YamaEngine/Cinematics/SequencerSystem.cs,1810,顶层目录未纳入 Compile Include,29,17,0,普通实现,保留为参考/待接入，不计入有效代码
+YamaEngine/DCC/BlenderPythonPlugin.cs,1044,显式 Compile Remove 排除,1,1,0,内嵌Python生成器,保留为参考/待接入，不计入有效代码
+YamaEngine/DCC/MayaPythonPlugin.cs,769,显式 Compile Remove 排除,1,1,0,内嵌Python生成器,保留为参考/待接入，不计入有效代码
+YamaEngine/IO/VirtualFileSystem.cs,521,顶层目录未纳入 Compile Include,8,4,0,扩展方法,保留为参考/待接入，不计入有效代码
+YamaEngine/Jobs/JobSystem.cs,551,顶层目录未纳入 Compile Include,11,5,0,扩展方法,保留为参考/待接入，不计入有效代码
+YamaEngine/NativeInterop/NativeAudio.cs,20,顶层目录未纳入 Compile Include,1,1,0,PInvoke,保留为参考/待接入，不计入有效代码
+YamaEngine/NativeInterop/NativeMath.cs,17,顶层目录未纳入 Compile Include,1,1,0,PInvoke,保留为参考/待接入，不计入有效代码
+YamaEngine/NativeInterop/NativePhysics.cs,19,顶层目录未纳入 Compile Include,1,1,0,PInvoke,保留为参考/待接入，不计入有效代码
+YamaEngine/NativeInterop/RustInterop.cs,64,顶层目录未纳入 Compile Include,1,1,0,PInvoke,保留为参考/待接入，不计入有效代码
+YamaEngine/Physics/Advanced/Tests.cs,623,显式 Compile Remove 排除,1,1,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Physics/Real/Tests.cs,642,显式 Compile Remove 排除,1,1,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Plugins/ModFrameworkSystem.cs,1320,顶层目录未纳入 Compile Include,21,17,0,反射,保留为参考/待接入，不计入有效代码
+YamaEngine/Plugins/PluginSystem.cs,1189,顶层目录未纳入 Compile Include,13,6,0,反射,保留为参考/待接入，不计入有效代码
+ci/truncated-generated/ScriptHotReloadSystem.cs,751,截断损坏的生成产物，已隔离出 YamaEngine/,19,19,0,"反射,截断损坏",隔离保留取证；不补写、不接入编译集、不计入任何有效代码口径
+YamaEngine/Rendering/SparseShadowAtlases.cs,1819,显式 Compile Remove 排除,21,20,0,普通实现,保留为参考/待接入，不计入有效代码
+YamaEngine/Rendering/Water/Real/Tests.cs,545,显式 Compile Remove 排除,1,1,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Scripting/ScriptHotReload.cs,876,显式 Compile Remove 排除,8,5,0,反射,保留为参考/待接入，不计入有效代码
+YamaEngine/Scripting/VisualScriptingSystem.cs,2662,显式 Compile Remove 排除,54,28,0,反射,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/AnimationTests.cs,124,显式 Compile Remove 排除,1,0,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/AssetTests.cs,135,显式 Compile Remove 排除,1,1,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/BuildTests.cs,110,显式 Compile Remove 排除,1,0,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/DiagnosticsTests.cs,78,显式 Compile Remove 排除,1,0,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/EcsTests.cs,62,显式 Compile Remove 排除,1,1,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/EditorTests.cs,86,显式 Compile Remove 排除,1,0,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/GameplayTests.cs,141,显式 Compile Remove 排除,3,0,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/MaterialTests.cs,86,显式 Compile Remove 排除,1,0,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/MathTests.cs,70,显式 Compile Remove 排除,1,1,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/ModelingTests.cs,114,显式 Compile Remove 排除,1,1,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/PhysicsTests.cs,43,显式 Compile Remove 排除,1,1,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/RenderTests.cs,221,显式 Compile Remove 排除,1,0,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/RuntimeTests.cs,148,显式 Compile Remove 排除,1,0,0,测试/自跑,保留为参考/待接入，不计入有效代码
+YamaEngine/Testing/SceneTests.cs,116,显式 Compile Remove 排除,1,0,0,测试/自跑,保留为参考/待接入，不计入有效代码

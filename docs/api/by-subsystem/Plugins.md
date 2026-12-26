@@ -1,24 +1,24 @@
 # API 参考 · Plugins
 
-> 源码目录 `Plugins` 下 3 个 C# 文件、53 个类型声明、277 个公开/受保护成员签名。
+> 源码目录 `Plugins` 下 2 个 C# 文件、34 个类型声明、260 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 3 |
-| 类型声明 | 53 |
-| 公开/受保护成员 | 277 |
-| 带 XML/行注释的类型 | 52 |
-| 源码行数（含注释与空行） | 3260 |
+| C# 文件 | 2 |
+| 类型声明 | 34 |
+| 公开/受保护成员 | 260 |
+| 带 XML/行注释的类型 | 33 |
+| 源码行数（含注释与空行） | 2509 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Plugins` — 53 个类型
+- `YamaEngine.Plugins` — 34 个类型
 
 ## 类型与成员
 
@@ -686,218 +686,4 @@
 | `void TickAll(float deltaTime)` | 1142 | summary>Tick 所有 Active 插件。</summary> |
 | `void UnloadAll()` | 1160 | summary>卸载所有插件。</summary> |
 | `Plugin GetPlugin(string name)` | 1178 | summary>获取插件。</summary> |
-
-### 源文件 `YamaEngine/Plugins/ScriptHotReloadSystem.cs`
-
-该文件 751 行；下列 19 个类型声明。
-文件级 using（10）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.IO`, `System.Linq`, `System.Reflection`, `System.Runtime.Loader`, `System.Text`, `System.Text.Json`, `System.Threading`
-
-#### `YamaEngine.Plugins.StateMigrationStrategy`
-
-- 类别：`public enum`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:287`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>热重载状态迁移策略枚举。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationStrategy`
-
-- 类别：`public enum`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:318`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>热重载状态迁移策略枚举。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationStrategy`
-
-- 类别：`public enum`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:350`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>热重载状态迁移策略枚举。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationStrategy`
-
-- 类别：`public enum`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:390`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>热重载状态迁移策略枚举。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationConfig`
-
-- 类别：`public class`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:401`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>状态迁移配置。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationStrategy`
-
-- 类别：`public enum`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:433`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>热重载状态迁移策略枚举。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationConfig`
-
-- 类别：`public class`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:444`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>状态迁移配置。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `StateMigrationStrategy Strategy` | 447 | summary>迁移策略。</summary> |
-
-#### `YamaEngine.Plugins.StateMigrationStrategy`
-
-- 类别：`public enum`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:477`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>热重载状态迁移策略枚举。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationConfig`
-
-- 类别：`public class`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:488`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：1
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>状态迁移配置。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `StateMigrationStrategy Strategy` | 491 | summary>迁移策略。</summary> |
-
-#### `YamaEngine.Plugins.StateMigrationStrategy`
-
-- 类别：`public enum`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:523`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>热重载状态迁移策略枚举。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationConfig`
-
-- 类别：`public class`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:534`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：2
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>状态迁移配置。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `StateMigrationStrategy Strategy` | 537 | summary>迁移策略。</summary> |
-| `Func<object, object, object> CustomMigrator` | 540 | summary>自定义迁移回调 (CustomMigration 策略时使用)。</summary> |
-
-#### `YamaEngine.Plugins.StateMigrationStrategy`
-
-- 类别：`public enum`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:570`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>热重载状态迁移策略枚举。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationConfig`
-
-- 类别：`public class`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:581`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：3
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>状态迁移配置。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `StateMigrationStrategy Strategy` | 584 | summary>迁移策略。</summary> |
-| `Func<object, object, object> CustomMigrator` | 587 | summary>自定义迁移回调 (CustomMigration 策略时使用)。</summary> |
-| `HashSetusing System` | 590 | summary>要排除迁移的属性名列表。</summary> |
-
-#### `YamaEngine.Plugins.StateMigrationStrategy`
-
-- 类别：`public enum`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:620`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>热重载状态迁移策略枚举。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationConfig`
-
-- 类别：`public class`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:631`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：3
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>状态迁移配置。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `StateMigrationStrategy Strategy` | 634 | summary>迁移策略。</summary> |
-| `Func<object, object, object> CustomMigrator` | 637 | summary>自定义迁移回调 (CustomMigration 策略时使用)。</summary> |
-| `HashSet<string> ExcludeProperties` | 640 | summary>要排除迁移的属性名列表。</summary> |
-
-#### `YamaEngine.Plugins.StateMigrationStrategy`
-
-- 类别：`public enum`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:672`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>热重载状态迁移策略枚举。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationConfig`
-
-- 类别：`public class`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:683`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：3
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>状态迁移配置。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `StateMigrationStrategy Strategy` | 686 | summary>迁移策略。</summary> |
-| `Func<object, object, object> CustomMigrator` | 689 | summary>自定义迁移回调 (CustomMigration 策略时使用)。</summary> |
-| `HashSet<string> ExcludeProperties` | 692 | summary>要排除迁移的属性名列表。</summary> |
-
-#### `YamaEngine.Plugins.StateMigrationStrategy`
-
-- 类别：`public enum`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:725`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：0
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>热重载状态迁移策略枚举。</summary>
-
-#### `YamaEngine.Plugins.StateMigrationConfig`
-
-- 类别：`public class`
-- 声明位置：`YamaEngine/Plugins/ScriptHotReloadSystem.cs:736`
-- 继承/泛型尾缀：（无）
-- 公开/受保护成员：4
-- 命名空间：`YamaEngine.Plugins`
-- 源码注释摘要：summary>状态迁移配置。</summary>
-
-| 成员签名 | 行 | 摘要 |
-| --- | ---: | --- |
-| `StateMigrationStrategy Strategy` | 739 | summary>迁移策略。</summary> |
-| `Func<object, object, object> CustomMigrator` | 742 | summary>自定义迁移回调 (CustomMigration 策略时使用)。</summary> |
-| `HashSet<string> ExcludeProperties` | 745 | summary>要排除迁移的属性名列表。</summary> |
-| `bool UseJsonIntermediate` | 748 | summary>是否使用 JSON 序列化中间层 (PreserveState 策略)。</summary> |
 
