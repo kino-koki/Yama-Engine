@@ -11,7 +11,7 @@
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
 | 带 XML/行注释的类型 | 192 |
-| 源码行数（含注释与空行） | 26869 |
+| 源码行数（含注释与空行） | 26874 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -24,7 +24,7 @@
 
 ### 源文件 `YamaEngine/Network/NetworkCoreSystem.cs`
 
-该文件 1886 行；下列 19 个类型声明。
+该文件 1889 行；下列 19 个类型声明。
 文件级 using（8）：`System`, `System.Collections.Concurrent`, `System.Collections.Generic`, `System.Net`, `System.Numerics`, `System.Runtime.InteropServices`, `System.Text`, `System.Threading`
 
 #### `YamaEngine.Network.ConnectionState`
@@ -143,22 +143,22 @@
 | `Dictionary<string, object> UserData` | 269 | summary>用户自定义数据 (可存储玩家ID、令牌等)。</summary> |
 | `string PlayerName` | 272 | summary>关联的远端玩家名称。</summary> |
 | `HashSet<string> Tags` | 275 | summary>连接标签 (用于筛选/分组)。</summary> |
-| `NetworkConnection(IPEndPoint remoteEndPoint)` | 286 | summary>创建一个新的网络连接。</summary> |
-| `NetworkConnection()` | 293 | summary>创建本地回环连接 (Host 模式)。</summary> |
-| `void SetState(ConnectionState newState)` | 302 | summary>更新连接状态。</summary> |
-| `void RecordHeartbeat(float rttMs)` | 310 | summary>记录一次心跳 RTT。</summary> |
-| `void UpdatePacketLoss(int lostPackets, int totalPackets)` | 328 | summary>更新丢包率。</summary> |
-| `void RecordSent(int bytes)` | 337 | summary>记录发送数据。</summary> |
-| `void RecordReceived(int bytes)` | 344 | summary>记录接收数据。</summary> |
-| `void EnableEncryption(EncryptionMode mode)` | 351 | summary>启用加密。</summary> |
-| `int GetNextHeartbeatSequence()` | 358 | summary>获取下一次心跳序号。</summary> |
-| `bool IsTimedOut(float timeoutSeconds)` | 361 | summary>检查连接是否已超时。</summary> |
-| `event Action<NetworkConnection, ConnectionState, ConnectionState>? OnStateChanged` | 367 | summary>连接状态变更事件。</summary> |
+| `NetworkConnection(IPEndPoint remoteEndPoint)` | 285 | summary>创建一个新的网络连接。</summary> |
+| `NetworkConnection()` | 292 | summary>创建本地回环连接 (Host 模式)。</summary> |
+| `void SetState(ConnectionState newState)` | 301 | summary>更新连接状态。</summary> |
+| `void RecordHeartbeat(float rttMs)` | 309 | summary>记录一次心跳 RTT。</summary> |
+| `void UpdatePacketLoss(int lostPackets, int totalPackets)` | 327 | summary>更新丢包率。</summary> |
+| `void RecordSent(int bytes)` | 336 | summary>记录发送数据。</summary> |
+| `void RecordReceived(int bytes)` | 343 | summary>记录接收数据。</summary> |
+| `void EnableEncryption(EncryptionMode mode)` | 350 | summary>启用加密。</summary> |
+| `int GetNextHeartbeatSequence()` | 357 | summary>获取下一次心跳序号。</summary> |
+| `bool IsTimedOut(float timeoutSeconds)` | 360 | summary>检查连接是否已超时。</summary> |
+| `event Action<NetworkConnection, ConnectionState, ConnectionState>? OnStateChanged` | 366 | summary>连接状态变更事件。</summary> |
 
 #### `YamaEngine.Network.ITransportLayer`
 
 - 类别：`public interface`
-- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:375`
+- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:374`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Network`
@@ -167,7 +167,7 @@
 #### `YamaEngine.Network.TransportReceivedPacket`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:412`
+- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:411`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Network`
@@ -175,15 +175,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `IPEndPoint From` | 415 | summary>发送方地址。</summary> |
-| `byte[] Data` | 417 | summary>数据缓冲区。</summary> |
-| `int Length` | 419 | summary>数据长度。</summary> |
-| `DateTime Timestamp` | 421 | summary>接收时间。</summary> |
+| `IPEndPoint From` | 414 | summary>发送方地址。</summary> |
+| `byte[] Data` | 416 | summary>数据缓冲区。</summary> |
+| `int Length` | 418 | summary>数据长度。</summary> |
+| `DateTime Timestamp` | 420 | summary>接收时间。</summary> |
 
 #### `YamaEngine.Network.UDPTransport`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:432`
+- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:431`
 - 继承/泛型尾缀：`: ITransportLayer`
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Network`
@@ -191,22 +191,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `TransportProtocol Protocol` | 434 |  |
-| `bool IsRunning` | 435 |  |
-| `int MaxPacketSize` | 436 |  |
-| `int LocalPort` | 437 |  |
-| `bool Start(int port)` | 442 |  |
-| `void Stop()` | 460 |  |
-| `bool Send(IPEndPoint endPoint, byte[] data, int length)` | 471 |  |
-| `void Broadcast(byte[] data, int length)` | 486 |  |
-| `List<TransportReceivedPacket> Receive()` | 499 |  |
-| `bool Connect(IPEndPoint remoteEndPoint)` | 528 |  |
-| `void Disconnect(IPEndPoint remoteEndPoint)` | 543 |  |
+| `TransportProtocol Protocol` | 433 |  |
+| `bool IsRunning` | 434 |  |
+| `int MaxPacketSize` | 435 |  |
+| `int LocalPort` | 436 |  |
+| `bool Start(int port)` | 441 |  |
+| `void Stop()` | 459 |  |
+| `bool Send(IPEndPoint endPoint, byte[] data, int length)` | 470 |  |
+| `void Broadcast(byte[] data, int length)` | 485 |  |
+| `List<TransportReceivedPacket> Receive()` | 498 |  |
+| `bool Connect(IPEndPoint remoteEndPoint)` | 527 |  |
+| `void Disconnect(IPEndPoint remoteEndPoint)` | 542 |  |
 
 #### `YamaEngine.Network.TCPTransport`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:562`
+- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:561`
 - 继承/泛型尾缀：`: ITransportLayer`
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Network`
@@ -214,22 +214,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `TransportProtocol Protocol` | 564 |  |
-| `bool IsRunning` | 565 |  |
-| `int MaxPacketSize` | 566 |  |
-| `int LocalPort` | 567 |  |
-| `bool Start(int port)` | 576 |  |
-| `void Stop()` | 594 |  |
-| `bool Send(IPEndPoint endPoint, byte[] data, int length)` | 610 |  |
-| `void Broadcast(byte[] data, int length)` | 635 |  |
-| `List<TransportReceivedPacket> Receive()` | 660 |  |
-| `bool Connect(IPEndPoint remoteEndPoint)` | 732 |  |
-| `void Disconnect(IPEndPoint remoteEndPoint)` | 750 |  |
+| `TransportProtocol Protocol` | 563 |  |
+| `bool IsRunning` | 564 |  |
+| `int MaxPacketSize` | 565 |  |
+| `int LocalPort` | 566 |  |
+| `bool Start(int port)` | 575 |  |
+| `void Stop()` | 593 |  |
+| `bool Send(IPEndPoint endPoint, byte[] data, int length)` | 609 |  |
+| `void Broadcast(byte[] data, int length)` | 634 |  |
+| `List<TransportReceivedPacket> Receive()` | 659 |  |
+| `bool Connect(IPEndPoint remoteEndPoint)` | 731 |  |
+| `void Disconnect(IPEndPoint remoteEndPoint)` | 749 |  |
 
 #### `YamaEngine.Network.WebSocketTransport`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:790`
+- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:789`
 - 继承/泛型尾缀：`: ITransportLayer`
 - 公开/受保护成员：14
 - 命名空间：`YamaEngine.Network`
@@ -237,49 +237,49 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `TransportProtocol Protocol` | 792 |  |
-| `bool IsRunning` | 793 |  |
-| `int MaxPacketSize` | 794 |  |
-| `int LocalPort` | 795 |  |
-| `bool HandshakeComplete` | 816 |  |
-| `bool IsServerSide = true` | 817 |  |
-| `byte[]? MaskKey` | 818 |  |
-| `bool Start(int port)` | 821 |  |
-| `void Stop()` | 828 |  |
-| `bool Send(IPEndPoint endPoint, byte[] data, int length)` | 839 |  |
-| `void Broadcast(byte[] data, int length)` | 852 |  |
-| `List<TransportReceivedPacket> Receive()` | 865 |  |
-| `bool Connect(IPEndPoint remoteEndPoint)` | 915 |  |
-| `void Disconnect(IPEndPoint remoteEndPoint)` | 943 |  |
+| `TransportProtocol Protocol` | 791 |  |
+| `bool IsRunning` | 792 |  |
+| `int MaxPacketSize` | 793 |  |
+| `int LocalPort` | 794 |  |
+| `bool HandshakeComplete` | 815 |  |
+| `bool IsServerSide = true` | 816 |  |
+| `byte[]? MaskKey` | 817 |  |
+| `bool Start(int port)` | 820 |  |
+| `void Stop()` | 827 |  |
+| `bool Send(IPEndPoint endPoint, byte[] data, int length)` | 838 |  |
+| `void Broadcast(byte[] data, int length)` | 851 |  |
+| `List<TransportReceivedPacket> Receive()` | 864 |  |
+| `bool Connect(IPEndPoint remoteEndPoint)` | 914 |  |
+| `void Disconnect(IPEndPoint remoteEndPoint)` | 942 |  |
 
 #### `YamaEngine.Network.SteamTransport`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1130`
+- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1131`
 - 继承/泛型尾缀：`: ITransportLayer`
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Network`
-- 源码注释摘要：summary> / Steam 网络传输层占位实现。预留接口, 实际对接需要 Steamworks SDK。 / /summary>
+- 源码注释摘要：summary> / Steam 网络传输层预留接口：当前未对接 Steamworks SDK， / Send/Connect 明确返回 false，Receive 恒为空（不谎报成功）。
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `TransportProtocol Protocol` | 1132 |  |
-| `bool IsRunning` | 1133 |  |
-| `int MaxPacketSize` | 1134 |  |
-| `int LocalPort` | 1135 |  |
-| `bool Start(int port)` | 1140 |  |
-| `void Stop()` | 1141 |  |
-| `bool Send(IPEndPoint endPoint, byte[] data, int length)` | 1143 |  |
-| `void Broadcast(byte[] data, int length)` | 1153 |  |
-| `List<TransportReceivedPacket> Receive()` | 1161 |  |
-| `bool Connect(IPEndPoint remoteEndPoint)` | 1167 |  |
-| `void Disconnect(IPEndPoint remoteEndPoint)` | 1168 |  |
-| `void RegisterSteamId(IPEndPoint endPoint, ulong steamId)` | 1171 | summary>注册远端地址到 SteamID 的映射。</summary> |
+| `TransportProtocol Protocol` | 1133 |  |
+| `bool IsRunning` | 1134 |  |
+| `int MaxPacketSize` | 1135 |  |
+| `int LocalPort` | 1136 |  |
+| `bool Start(int port)` | 1141 |  |
+| `void Stop()` | 1142 |  |
+| `bool Send(IPEndPoint endPoint, byte[] data, int length)` | 1144 |  |
+| `void Broadcast(byte[] data, int length)` | 1156 |  |
+| `List<TransportReceivedPacket> Receive()` | 1164 |  |
+| `bool Connect(IPEndPoint remoteEndPoint)` | 1170 |  |
+| `void Disconnect(IPEndPoint remoteEndPoint)` | 1171 |  |
+| `void RegisterSteamId(IPEndPoint endPoint, ulong steamId)` | 1174 | summary>注册远端地址到 SteamID 的映射。</summary> |
 
 #### `YamaEngine.Network.NetworkMessage`
 
 - 类别：`public abstract class`
-- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1184`
+- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1187`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Network`
@@ -287,19 +287,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int MessageId` | 1189 | summary>消息唯一 ID。</summary> |
-| `abstract ushort MessageType` | 1192 | summary>消息类型标识 (用于反序列化路由)。</summary> |
-| `MessagePriority Priority` | 1195 | summary>消息优先级。</summary> |
-| `MessageChannel Channel` | 1198 | summary>消息通道类型。</summary> |
-| `abstract int Size` | 1201 | summary>消息大小 (字节)。</summary> |
-| `abstract void Serialize(NetworkWriter writer)` | 1204 | summary>序列化消息到写入器。</summary> |
-| `abstract void Deserialize(NetworkReader reader)` | 1207 | summary>从读取器反序列化消息。</summary> |
-| `virtual string GetDescription()` | 1210 | summary>获取消息描述 (用于调试)。</summary> |
+| `int MessageId` | 1192 | summary>消息唯一 ID。</summary> |
+| `abstract ushort MessageType` | 1195 | summary>消息类型标识 (用于反序列化路由)。</summary> |
+| `MessagePriority Priority` | 1198 | summary>消息优先级。</summary> |
+| `MessageChannel Channel` | 1201 | summary>消息通道类型。</summary> |
+| `abstract int Size` | 1204 | summary>消息大小 (字节)。</summary> |
+| `abstract void Serialize(NetworkWriter writer)` | 1207 | summary>序列化消息到写入器。</summary> |
+| `abstract void Deserialize(NetworkReader reader)` | 1210 | summary>从读取器反序列化消息。</summary> |
+| `virtual string GetDescription()` | 1213 | summary>获取消息描述 (用于调试)。</summary> |
 
 #### `YamaEngine.Network.NetMessageQueue`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1220`
+- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1223`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Network`
@@ -307,16 +307,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int TotalCount` | 1232 | summary>队列中消息总数。</summary> |
-| `void Enqueue(NetworkMessage message, int connectionId)` | 1242 | summary>入队一条消息。</summary> |
-| `bool TryDequeue(out NetworkMessage message, out int connectionId)` | 1265 | summary> |
-| `void Clear()` | 1278 | summary>清空所有队列。</summary> |
-| `void ClearForConnection(int connectionId)` | 1287 | summary>按连接 ID 清空指定连接的所有消息。</summary> |
+| `int TotalCount` | 1235 | summary>队列中消息总数。</summary> |
+| `void Enqueue(NetworkMessage message, int connectionId)` | 1245 | summary>入队一条消息。</summary> |
+| `bool TryDequeue(out NetworkMessage message, out int connectionId)` | 1268 | summary> |
+| `void Clear()` | 1281 | summary>清空所有队列。</summary> |
+| `void ClearForConnection(int connectionId)` | 1290 | summary>按连接 ID 清空指定连接的所有消息。</summary> |
 
 #### `YamaEngine.Network.NetworkDriver`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1317`
+- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1320`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：14
 - 命名空间：`YamaEngine.Network`
@@ -324,25 +324,25 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ITransportLayer? Transport` | 1327 | summary>底层传输层。</summary> |
-| `bool IsRunning` | 1330 | summary>是否正在运行。</summary> |
-| `NetworkConfig Config` | 1333 | summary>驱动配置。</summary> |
-| `event Action<TransportReceivedPacket>? OnPacketReceived` | 1336 | summary>接收到的原始数据包事件。</summary> |
-| `NetworkDriver(NetworkConfig config)` | 1338 |  |
-| `bool Initialize()` | 1344 | summary>初始化传输层。</summary> |
-| `bool Start()` | 1357 | summary>启动驱动 (服务器模式, 监听端口)。</summary> |
-| `void Stop()` | 1365 | summary>停止驱动。</summary> |
-| `bool Send(IPEndPoint endPoint, byte[] data, int length)` | 1372 | summary>发送数据到指定端点。</summary> |
-| `void Broadcast(byte[] data, int length)` | 1387 | summary>广播数据到所有连接。</summary> |
-| `void PollReceive()` | 1393 | summary>轮询接收数据包。</summary> |
-| `List<TransportReceivedPacket> GetReceivedPackets()` | 1408 | summary>获取并清空已接收的数据包。</summary> |
-| `bool Connect(IPEndPoint remoteEndPoint)` | 1419 | summary>客户端连接到远端。</summary> |
-| `void Disconnect(IPEndPoint remoteEndPoint)` | 1425 | summary>断开指定连接。</summary> |
+| `ITransportLayer? Transport` | 1330 | summary>底层传输层。</summary> |
+| `bool IsRunning` | 1333 | summary>是否正在运行。</summary> |
+| `NetworkConfig Config` | 1336 | summary>驱动配置。</summary> |
+| `event Action<TransportReceivedPacket>? OnPacketReceived` | 1339 | summary>接收到的原始数据包事件。</summary> |
+| `NetworkDriver(NetworkConfig config)` | 1341 |  |
+| `bool Initialize()` | 1347 | summary>初始化传输层。</summary> |
+| `bool Start()` | 1360 | summary>启动驱动 (服务器模式, 监听端口)。</summary> |
+| `void Stop()` | 1368 | summary>停止驱动。</summary> |
+| `bool Send(IPEndPoint endPoint, byte[] data, int length)` | 1375 | summary>发送数据到指定端点。</summary> |
+| `void Broadcast(byte[] data, int length)` | 1390 | summary>广播数据到所有连接。</summary> |
+| `void PollReceive()` | 1396 | summary>轮询接收数据包。</summary> |
+| `List<TransportReceivedPacket> GetReceivedPackets()` | 1411 | summary>获取并清空已接收的数据包。</summary> |
+| `bool Connect(IPEndPoint remoteEndPoint)` | 1422 | summary>客户端连接到远端。</summary> |
+| `void Disconnect(IPEndPoint remoteEndPoint)` | 1428 | summary>断开指定连接。</summary> |
 
 #### `YamaEngine.Network.NumericTransform`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1443`
+- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1446`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Network`
@@ -350,15 +350,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 1445 |  |
-| `Quaternion Rotation` | 1446 |  |
-| `Vector3 Scale` | 1447 |  |
-| `NumericTransform(Vector3 pos, Quaternion rot, Vector3 scale)` | 1449 |  |
+| `Vector3 Position` | 1448 |  |
+| `Quaternion Rotation` | 1449 |  |
+| `Vector3 Scale` | 1450 |  |
+| `NumericTransform(Vector3 pos, Quaternion rot, Vector3 scale)` | 1452 |  |
 
 #### `YamaEngine.Network.NetworkManager`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1465`
+- 声明位置：`YamaEngine/Network/NetworkCoreSystem.cs:1468`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：37
 - 命名空间：`YamaEngine.Network`
@@ -366,43 +366,43 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static NetworkManager Instance` | 1471 | summary>网络管理器单例。</summary> |
-| `NetworkDriver Driver` | 1476 | summary>网络驱动。</summary> |
-| `NetworkConfig Config` | 1479 | summary>网络配置。</summary> |
-| `NetworkRole Role` | 1482 | summary>当前网络角色。</summary> |
-| `bool IsRunning` | 1485 | summary>是否在运行。</summary> |
-| `event Action<NetworkConnection>? OnClientConnected` | 1506 | summary>新连接建立事件。</summary> |
-| `event Action<NetworkConnection>? OnClientDisconnected` | 1508 | summary>连接断开事件。</summary> |
-| `event Action<NetworkConnection>? OnClientTimeout` | 1510 | summary>连接超时事件。</summary> |
-| `event Action? OnServerStarted` | 1512 | summary>服务器已启动事件。</summary> |
-| `event Action? OnServerStopped` | 1514 | summary>服务器已停止事件。</summary> |
-| `event Action? OnConnectedToServer` | 1516 | summary>已连接到服务器事件 (客户端模式)。</summary> |
-| `event Action? OnDisconnectedFromServer` | 1518 | summary>从服务器断开事件 (客户端模式)。</summary> |
-| `event Action<NetworkConnection, byte[], int>? OnMessageReceived` | 1520 | summary>收到消息事件。</summary> |
-| `bool StartServer(int? port = null)` | 1527 | summary>以服务器模式启动。</summary> |
-| `bool ConnectToServer(string host, int port)` | 1544 | summary>以客户端模式连接到服务器。</summary> |
-| `bool ConnectToServer(IPAddress address, int port)` | 1565 | summary>连接到服务器。</summary> |
-| `bool StartHost(int? port = null)` | 1571 | summary>以主机模式启动 (既是服务器又是客户端)。</summary> |
-| `void StopServer()` | 1585 | summary>停止网络服务 (服务器/主机)。</summary> |
-| `void DisconnectFromServer()` | 1602 | summary>断开与服务器的连接 (客户端模式)。</summary> |
-| `void Shutdown()` | 1614 | summary>停止所有网络活动。</summary> |
-| `void DisconnectClient(int connectionId, string reason = "Disconnected")` | 1641 | summary>断开指定客户端连接。</summary> |
-| `void KickClient(int connectionId, string reason = "Kicked")` | 1664 | summary>踢出指定连接。</summary> |
-| `void BanIP(string ipAddress)` | 1670 | summary>封禁 IP 地址。</summary> |
-| `void UnbanIP(string ipAddress)` | 1687 | summary>解除 IP 封禁。</summary> |
-| `bool IsIPBanned(string ipAddress)` | 1690 | summary>检查 IP 是否被封禁。</summary> |
-| `List<NetworkConnection> GetConnections()` | 1693 | summary>获取当前连接列表。</summary> |
-| `int ConnectionCount` | 1702 | summary>获取连接数。</summary> |
-| `NetworkConnection? GetConnection(int connectionId)` | 1711 | summary>根据连接 ID 查找连接。</summary> |
-| `NetworkConnection? GetConnectionByEndpoint(IPEndPoint endPoint)` | 1720 | summary>根据端点查找连接。</summary> |
-| `NetworkConnection? ServerConnection` | 1729 | summary>获取服务器连接 (客户端模式)。</summary> |
-| `NetworkConnection? LocalConnection` | 1732 | summary>获取本地连接 (Host 模式)。</summary> |
-| `IReadOnlyCollection<string> BannedIPs` | 1735 | summary>获取封禁列表。</summary> |
-| `bool SendTo(int connectionId, byte[] data, int length)` | 1740 | summary>发送消息到指定连接。</summary> |
-| `void BroadcastToAll(byte[] data, int length)` | 1753 | summary>广播消息到所有客户端 (服务器/Host 模式)。</summary> |
-| `void BroadcastToAllExcept(int excludeConnectionId, byte[] data, int length)` | 1765 | summary>发送到所有客户端 (排除指定连接)。</summary> |
-| `void Update(float deltaTime)` | 1782 | summary>每帧更新 (由引擎主循环调用)。</summary> |
-| `override string ToString()` | 1884 | summary>获取当前模式描述字符串。</summary> |
+| `static NetworkManager Instance` | 1474 | summary>网络管理器单例。</summary> |
+| `NetworkDriver Driver` | 1479 | summary>网络驱动。</summary> |
+| `NetworkConfig Config` | 1482 | summary>网络配置。</summary> |
+| `NetworkRole Role` | 1485 | summary>当前网络角色。</summary> |
+| `bool IsRunning` | 1488 | summary>是否在运行。</summary> |
+| `event Action<NetworkConnection>? OnClientConnected` | 1509 | summary>新连接建立事件。</summary> |
+| `event Action<NetworkConnection>? OnClientDisconnected` | 1511 | summary>连接断开事件。</summary> |
+| `event Action<NetworkConnection>? OnClientTimeout` | 1513 | summary>连接超时事件。</summary> |
+| `event Action? OnServerStarted` | 1515 | summary>服务器已启动事件。</summary> |
+| `event Action? OnServerStopped` | 1517 | summary>服务器已停止事件。</summary> |
+| `event Action? OnConnectedToServer` | 1519 | summary>已连接到服务器事件 (客户端模式)。</summary> |
+| `event Action? OnDisconnectedFromServer` | 1521 | summary>从服务器断开事件 (客户端模式)。</summary> |
+| `event Action<NetworkConnection, byte[], int>? OnMessageReceived` | 1523 | summary>收到消息事件。</summary> |
+| `bool StartServer(int? port = null)` | 1530 | summary>以服务器模式启动。</summary> |
+| `bool ConnectToServer(string host, int port)` | 1547 | summary>以客户端模式连接到服务器。</summary> |
+| `bool ConnectToServer(IPAddress address, int port)` | 1568 | summary>连接到服务器。</summary> |
+| `bool StartHost(int? port = null)` | 1574 | summary>以主机模式启动 (既是服务器又是客户端)。</summary> |
+| `void StopServer()` | 1588 | summary>停止网络服务 (服务器/主机)。</summary> |
+| `void DisconnectFromServer()` | 1605 | summary>断开与服务器的连接 (客户端模式)。</summary> |
+| `void Shutdown()` | 1617 | summary>停止所有网络活动。</summary> |
+| `void DisconnectClient(int connectionId, string reason = "Disconnected")` | 1644 | summary>断开指定客户端连接。</summary> |
+| `void KickClient(int connectionId, string reason = "Kicked")` | 1667 | summary>踢出指定连接。</summary> |
+| `void BanIP(string ipAddress)` | 1673 | summary>封禁 IP 地址。</summary> |
+| `void UnbanIP(string ipAddress)` | 1690 | summary>解除 IP 封禁。</summary> |
+| `bool IsIPBanned(string ipAddress)` | 1693 | summary>检查 IP 是否被封禁。</summary> |
+| `List<NetworkConnection> GetConnections()` | 1696 | summary>获取当前连接列表。</summary> |
+| `int ConnectionCount` | 1705 | summary>获取连接数。</summary> |
+| `NetworkConnection? GetConnection(int connectionId)` | 1714 | summary>根据连接 ID 查找连接。</summary> |
+| `NetworkConnection? GetConnectionByEndpoint(IPEndPoint endPoint)` | 1723 | summary>根据端点查找连接。</summary> |
+| `NetworkConnection? ServerConnection` | 1732 | summary>获取服务器连接 (客户端模式)。</summary> |
+| `NetworkConnection? LocalConnection` | 1735 | summary>获取本地连接 (Host 模式)。</summary> |
+| `IReadOnlyCollection<string> BannedIPs` | 1738 | summary>获取封禁列表。</summary> |
+| `bool SendTo(int connectionId, byte[] data, int length)` | 1743 | summary>发送消息到指定连接。</summary> |
+| `void BroadcastToAll(byte[] data, int length)` | 1756 | summary>广播消息到所有客户端 (服务器/Host 模式)。</summary> |
+| `void BroadcastToAllExcept(int excludeConnectionId, byte[] data, int length)` | 1768 | summary>发送到所有客户端 (排除指定连接)。</summary> |
+| `void Update(float deltaTime)` | 1785 | summary>每帧更新 (由引擎主循环调用)。</summary> |
+| `override string ToString()` | 1887 | summary>获取当前模式描述字符串。</summary> |
 
 ### 源文件 `YamaEngine/Network/NetworkDebugSystem.cs`
 
@@ -3519,7 +3519,7 @@
 
 ### 源文件 `YamaEngine/Network/NetworkTransportReal.cs`
 
-该文件 1582 行；下列 5 个类型声明。
+该文件 1584 行；下列 5 个类型声明。
 文件级 using（10）：`System`, `System.Collections.Concurrent`, `System.Collections.Generic`, `System.Diagnostics`, `System.IO`, `System.Net`, `System.Net.Sockets`, `System.Runtime.CompilerServices`, `System.Threading`, `System.Threading.Tasks`
 
 #### `YamaEngine.Network.TransportChannel`
@@ -3610,19 +3610,19 @@
 | `async Task StartClientAsync(string host, int port)` | 1115 | summary> |
 | `void DisconnectClient()` | 1140 | summary>断开客户端连接。</summary> |
 | `async Task ReconnectAsync(string host, int port)` | 1150 | summary>重连客户端。</summary> |
-| `void Send(IPEndPoint target, byte[] data)` | 1226 | summary>向指定客户端发送消息 (长度前缀帧)。</summary> |
-| `void Broadcast(byte[] data)` | 1244 | summary>广播消息到所有连接的客户端 (服务器模式)。</summary> |
-| `void Update(double dt)` | 1279 | summary>每帧更新: 心跳检测。</summary> |
-| `void Receive(Action<IPEndPoint, byte[]> callback)` | 1364 |  |
-| `void OnConnect(Action<IPEndPoint> callback)` | 1365 |  |
-| `void OnDisconnect(Action<IPEndPoint> callback)` | 1366 |  |
-| `void Shutdown()` | 1371 | summary>停止服务器/客户端。</summary> |
-| `void Dispose()` | 1392 |  |
+| `void Send(IPEndPoint target, byte[] data)` | 1230 | summary>向指定客户端发送消息 (长度前缀帧)。</summary> |
+| `void Broadcast(byte[] data)` | 1248 | summary>广播消息到所有连接的客户端 (服务器模式)。</summary> |
+| `void Update(double dt)` | 1283 | summary>每帧更新: 心跳检测。</summary> |
+| `void Receive(Action<IPEndPoint, byte[]> callback)` | 1368 |  |
+| `void OnConnect(Action<IPEndPoint> callback)` | 1369 |  |
+| `void OnDisconnect(Action<IPEndPoint> callback)` | 1370 |  |
+| `void Shutdown()` | 1375 | summary>停止服务器/客户端。</summary> |
+| `void Dispose()` | 1396 |  |
 
 #### `YamaEngine.Network.PacketLossSimulator`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Network/NetworkTransportReal.cs:1406`
+- 声明位置：`YamaEngine/Network/NetworkTransportReal.cs:1410`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Network`
@@ -3630,19 +3630,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `double LossRate` | 1409 | summary>丢包率 (0~1)。</summary> |
-| `double LatencyMs` | 1412 | summary>基础延迟 (毫秒)。</summary> |
-| `double JitterMs` | 1415 | summary>抖动 (毫秒), 随机延迟变化范围。</summary> |
-| `double ReorderProbability` | 1418 | summary>乱序概率 (0~1)。</summary> |
-| `bool ShouldDrop()` | 1428 | summary> |
-| `double GetDelayMs()` | 1437 | summary> |
-| `bool ShouldReorder()` | 1447 | summary> |
-| `void Reset()` | 1453 | summary>重置模拟器状态。</summary> |
+| `double LossRate` | 1413 | summary>丢包率 (0~1)。</summary> |
+| `double LatencyMs` | 1416 | summary>基础延迟 (毫秒)。</summary> |
+| `double JitterMs` | 1419 | summary>抖动 (毫秒), 随机延迟变化范围。</summary> |
+| `double ReorderProbability` | 1422 | summary>乱序概率 (0~1)。</summary> |
+| `bool ShouldDrop()` | 1431 | summary> |
+| `double GetDelayMs()` | 1440 | summary> |
+| `bool ShouldReorder()` | 1450 | summary> |
+| `void Reset()` | 1456 | summary>重置模拟器状态。</summary> |
 
 #### `YamaEngine.Network.BandwidthThrottler`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Network/NetworkTransportReal.cs:1472`
+- 声明位置：`YamaEngine/Network/NetworkTransportReal.cs:1474`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Network`
@@ -3650,14 +3650,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `double MaxBytesPerSecond` | 1475 | summary>最大带宽 (字节/秒)。</summary> |
-| `double MaxBurstBytes` | 1478 | summary>最大突发量 (字节), 即桶容量。</summary> |
-| `BandwidthThrottler(double maxBytesPerSecond, double maxBurstBytes)` | 1487 | summary>创建带宽限流器。</summary> |
-| `bool TryConsume(int bytes)` | 1499 | summary> |
-| `double GetWaitTimeSeconds(int bytes)` | 1517 | summary> |
-| `void Consume(int bytes)` | 1529 | summary>消耗指定字节数 (阻塞直到有足够令牌)。</summary> |
-| `void Reset()` | 1554 | summary>重置令牌桶 (填满)。</summary> |
-| `double AvailableTokens` | 1564 | summary>当前可用令牌数 (字节)。</summary> |
+| `double MaxBytesPerSecond` | 1477 | summary>最大带宽 (字节/秒)。</summary> |
+| `double MaxBurstBytes` | 1480 | summary>最大突发量 (字节), 即桶容量。</summary> |
+| `BandwidthThrottler(double maxBytesPerSecond, double maxBurstBytes)` | 1489 | summary>创建带宽限流器。</summary> |
+| `bool TryConsume(int bytes)` | 1501 | summary> |
+| `double GetWaitTimeSeconds(int bytes)` | 1519 | summary> |
+| `void Consume(int bytes)` | 1531 | summary>消耗指定字节数 (阻塞直到有足够令牌)。</summary> |
+| `void Reset()` | 1556 | summary>重置令牌桶 (填满)。</summary> |
+| `double AvailableTokens` | 1566 | summary>当前可用令牌数 (字节)。</summary> |
 
 ### 源文件 `YamaEngine/Network/NetworkWriterReal.cs`
 

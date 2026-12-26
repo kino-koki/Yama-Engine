@@ -372,7 +372,6 @@ namespace YamaEngine.RHI.Vulkan
         private bool _supportsMeshShaders;
         private bool _supportsRayTracing;
         private bool _supportsConditionalRendering;
-        private bool _supportsBufferDeviceAddress;
 
         // ── 状态 ──
         private readonly bool _enableDebug;
@@ -744,8 +743,6 @@ namespace YamaEngine.RHI.Vulkan
                         _supportsRayTracing = true;
                     if (extName == "VK_EXT_conditional_rendering")
                         _supportsConditionalRendering = true;
-                    if (extName == "VK_KHR_buffer_device_address" || _deviceProps.ApiVersion >= ((1u << 22) | (2u << 12)))
-                        _supportsBufferDeviceAddress = true;
                 }
             }
         }

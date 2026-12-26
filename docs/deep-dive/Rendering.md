@@ -10,7 +10,7 @@
 | C# 文件 | 127 |
 | 类型声明 | 1165 |
 | 公开/受保护成员 | 9312 |
-| 源码行数 | 99158 |
+| 源码行数 | 99146 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 29 |
 | 平均成员/类型 | 7.99 |
@@ -30,7 +30,7 @@
 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 3080 | 40 | 249 |
 | `YamaEngine/Rendering/RenderGraphV2.cs` | 2477 | 34 | 259 |
 | `YamaEngine/Rendering/ColorGradingSystem.cs` | 2465 | 29 | 194 |
-| `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2147 | 16 | 190 |
+| `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2145 | 16 | 190 |
 | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 2125 | 24 | 181 |
 | `YamaEngine/Rendering/RenderPrimitives.cs` | 2096 | 15 | 151 |
 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1855 | 24 | 195 |
@@ -41,7 +41,7 @@
 | `YamaEngine/Rendering/ShadowSystem.cs` | 1507 | 22 | 169 |
 | `YamaEngine/Rendering/HairRenderer.cs` | 1494 | 11 | 115 |
 | `YamaEngine/Rendering/WaterRenderer.cs` | 1476 | 20 | 210 |
-| `YamaEngine/Rendering/PostProcessStack.cs` | 1471 | 7 | 58 |
+| `YamaEngine/Rendering/PostProcessStack.cs` | 1469 | 7 | 58 |
 | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 1395 | 21 | 166 |
 | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 1351 | 14 | 91 |
 | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 1327 | 10 | 107 |
@@ -54,10 +54,10 @@
 | `YamaEngine/Rendering/RayTracedShadows.cs` | 1224 | 19 | 153 |
 | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 1221 | 10 | 108 |
 | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 1216 | 16 | 146 |
-| `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1209 | 19 | 169 |
+| `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1208 | 19 | 169 |
 | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 1180 | 15 | 95 |
 | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 1156 | 2 | 100 |
-| `YamaEngine/Rendering/VegetationSystem.cs` | 1142 | 16 | 155 |
+| `YamaEngine/Rendering/VegetationSystem.cs` | 1141 | 16 | 155 |
 | `YamaEngine/Rendering/ReSTIRDirectIllumination.cs` | 1116 | 8 | 68 |
 | `YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs` | 1104 | 13 | 107 |
 | `YamaEngine/Rendering/VulkanRenderDevice.cs` | 1065 | 1 | 16 |
@@ -72,11 +72,11 @@
 | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 922 | 12 | 123 |
 | `YamaEngine/Rendering/VariableRateShading.cs` | 910 | 9 | 77 |
 | `YamaEngine/Rendering/ForwardRenderer.cs` | 898 | 7 | 76 |
-| `YamaEngine/Rendering/AdvancedPBRShading.cs` | 896 | 12 | 76 |
+| `YamaEngine/Rendering/AdvancedPBRShading.cs` | 895 | 12 | 76 |
 | `YamaEngine/Rendering/WorldIntegrationHelper.cs` | 889 | 4 | 26 |
-| `YamaEngine/Rendering/DecalRenderer.cs` | 880 | 11 | 93 |
+| `YamaEngine/Rendering/DecalRenderer.cs` | 879 | 11 | 93 |
 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 877 | 8 | 57 |
-| `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 863 | 8 | 84 |
+| `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 861 | 8 | 84 |
 | `YamaEngine/Rendering/LensFlareSystem.cs` | 852 | 11 | 95 |
 | `YamaEngine/Rendering/PathTracer.cs` | 851 | 10 | 105 |
 | `YamaEngine/Rendering/RenderGraph.cs` | 846 | 13 | 76 |
@@ -88,7 +88,7 @@
 | `YamaEngine/Rendering/NeuralSuperResolution.cs` | 763 | 4 | 27 |
 | `YamaEngine/Rendering/PostProcessingStack.cs` | 762 | 8 | 105 |
 | `YamaEngine/Rendering/DepthOfFieldEffect.cs` | 726 | 7 | 39 |
-| `YamaEngine/Rendering/SVGFDenoiser.cs` | 722 | 7 | 48 |
+| `YamaEngine/Rendering/SVGFDenoiser.cs` | 721 | 7 | 48 |
 | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 702 | 10 | 100 |
 | `YamaEngine/Rendering/BloomEffect.cs` | 681 | 6 | 46 |
 | `YamaEngine/Rendering/AdaptiveQualitySystem.cs` | 672 | 5 | 48 |
@@ -101,7 +101,7 @@
 | `YamaEngine/Rendering/Water/Real/Tests.cs` | 545 | 1 | 8 |
 | `YamaEngine/Rendering/PostProcessSystem.cs` | 530 | 1 | 32 |
 | `YamaEngine/Rendering/Water/Real/EfficientWaterRenderer.cs` | 530 | 6 | 44 |
-| `YamaEngine/Rendering/AtmosphericScattering.cs` | 525 | 8 | 84 |
+| `YamaEngine/Rendering/AtmosphericScattering.cs` | 524 | 8 | 84 |
 | `YamaEngine/Rendering/LightResolveProcessor.cs` | 514 | 12 | 95 |
 | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 508 | 9 | 101 |
 | `YamaEngine/Rendering/TextureManager.cs` | 506 | 3 | 29 |
@@ -160,7 +160,7 @@
 - `YamaEngine/Rendering/FoliageRenderingSystem.cs` — 3080 行
 - `YamaEngine/Rendering/RenderGraphV2.cs` — 2477 行
 - `YamaEngine/Rendering/ColorGradingSystem.cs` — 2465 行
-- `YamaEngine/Rendering/AtmosphereRenderer.cs` — 2147 行
+- `YamaEngine/Rendering/AtmosphereRenderer.cs` — 2145 行
 - `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` — 2125 行
 - `YamaEngine/Rendering/RenderPrimitives.cs` — 2096 行
 - `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` — 1855 行
@@ -240,9 +240,9 @@
 | `CharlieSheen` | `class` | 1 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 573 |
 | `ClothShading` | `class` | 1 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 602 |
 | `EyeShading` | `class` | 2 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 651 |
-| `MaterialLayering` | `class` | 0 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 729 |
-| `MaterialLayer` | `struct` | 5 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 732 |
-| `AdvancedPBRCB` | `struct` | 25 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 868 |
+| `MaterialLayering` | `class` | 0 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 728 |
+| `MaterialLayer` | `struct` | 5 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 731 |
+| `AdvancedPBRCB` | `struct` | 25 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 867 |
 | `AdvancedShadowQuality` | `enum` | 0 | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 40 |
 | `ShadowLODMode` | `enum` | 0 | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 43 |
 | `PointLightShadowMode` | `enum` | 0 | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 54 |
@@ -271,26 +271,26 @@
 | `AtmospherePhysics` | `class` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 163 |
 | `CloudNoiseGenerator` | `class` | 16 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 418 |
 | `VolumetricCloudRenderer` | `class` | 10 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 697 |
-| `CloudShadowRenderer` | `class` | 4 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 986 |
-| `GodRayRenderer` | `class` | 5 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1046 |
-| `OceanRenderer` | `class` | 17 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1171 |
-| `GerstnerWaveParams` | `struct` | 5 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1646 |
-| `CloudMarchCB` | `struct` | 11 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1662 |
-| `GodRayCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1690 |
-| `AtmosphereRenderer` | `class` | 15 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1713 |
-| `SkyPrecomputeCB` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2013 |
-| `SkyRenderCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2043 |
-| `RootParam` | `class` | 3 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2063 |
-| `Complex` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2113 |
+| `CloudShadowRenderer` | `class` | 4 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 985 |
+| `GodRayRenderer` | `class` | 5 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1045 |
+| `OceanRenderer` | `class` | 17 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1170 |
+| `GerstnerWaveParams` | `struct` | 5 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1644 |
+| `CloudMarchCB` | `struct` | 11 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1660 |
+| `GodRayCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1688 |
+| `AtmosphereRenderer` | `class` | 15 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1711 |
+| `SkyPrecomputeCB` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2011 |
+| `SkyRenderCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2041 |
+| `RootParam` | `class` | 3 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2061 |
+| `Complex` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2111 |
 | `AtmosphereShadersGLSL` | `class` | 2 | `YamaEngine/Rendering/AtmosphereShadersGLSL.cs` | 17 |
 | `AtmosphericModel` | `enum` | 0 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 24 |
 | `AtmosphericConfig` | `class` | 37 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 41 |
 | `RayleighScattering` | `class` | 4 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 132 |
 | `MieScattering` | `class` | 4 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 178 |
 | `AtmosphericOptics` | `class` | 3 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 219 |
-| `TransmittanceLUTGenerator` | `class` | 1 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 293 |
-| `AtmosphericCB` | `struct` | 26 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 339 |
-| `AtmosphericScattering` | `class` | 9 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 375 |
+| `TransmittanceLUTGenerator` | `class` | 1 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 292 |
+| `AtmosphericCB` | `struct` | 26 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 338 |
+| `AtmosphericScattering` | `class` | 9 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 374 |
 | `BloomSettings` | `struct` | 12 | `YamaEngine/Rendering/BloomEffect.cs` | 28 |
 | `BloomDownSampleCB` | `struct` | 4 | `YamaEngine/Rendering/BloomEffect.cs` | 123 |
 | `BloomUpSampleCB` | `struct` | 4 | `YamaEngine/Rendering/BloomEffect.cs` | 132 |
@@ -362,13 +362,13 @@
 | `ClusterCompactResult` | `class` | 4 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 498 |
 | `ZPrePassRenderer` | `class` | 5 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 511 |
 | `OpaqueForwardPass` | `class` | 4 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 583 |
-| `OITRenderer` | `class` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 681 |
-| `CSMManager` | `class` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 744 |
-| `PBRMaterial` | `class` | 10 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 917 |
-| `RenderMeshInstance` | `class` | 12 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 932 |
-| `RenderObjectCB` | `struct` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 950 |
-| `ClusterForwardStats` | `struct` | 13 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 962 |
-| `ClusterForwardRenderer` | `class` | 9 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 980 |
+| `OITRenderer` | `class` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 680 |
+| `CSMManager` | `class` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 743 |
+| `PBRMaterial` | `class` | 10 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 916 |
+| `RenderMeshInstance` | `class` | 12 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 931 |
+| `RenderObjectCB` | `struct` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 949 |
+| `ClusterForwardStats` | `struct` | 13 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 961 |
+| `ClusterForwardRenderer` | `class` | 9 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 979 |
 | `LightType` | `enum` | 0 | `YamaEngine/Rendering/ClusteredLighting.cs` | 25 |
 | `GPULight` | `struct` | 11 | `YamaEngine/Rendering/ClusteredLighting.cs` | 40 |
 | `ClusteredLightingSettings` | `class` | 9 | `YamaEngine/Rendering/ClusteredLighting.cs` | 56 |
@@ -439,8 +439,8 @@
 | `DecalAtlas` | `class` | 11 | `YamaEngine/Rendering/DecalRenderer.cs` | 279 |
 | `DecalPool` | `class` | 10 | `YamaEngine/Rendering/DecalRenderer.cs` | 382 |
 | `DecalRenderer` | `class` | 14 | `YamaEngine/Rendering/DecalRenderer.cs` | 562 |
-| `RHIDeviceExt` | `interface` | 0 | `YamaEngine/Rendering/DecalRenderer.cs` | 865 |
-| `RHIStructuredBuffer` | `class` | 4 | `YamaEngine/Rendering/DecalRenderer.cs` | 873 |
+| `RHIDeviceExt` | `interface` | 0 | `YamaEngine/Rendering/DecalRenderer.cs` | 864 |
+| `RHIStructuredBuffer` | `class` | 4 | `YamaEngine/Rendering/DecalRenderer.cs` | 872 |
 | `DecalDepthBiasMode` | `enum` | 0 | `YamaEngine/Rendering/DecalSystem.cs` | 40 |
 | `DecalMaterial` | `class` | 6 | `YamaEngine/Rendering/DecalSystem.cs` | 55 |
 | `DecalComponent` | `struct` | 16 | `YamaEngine/Rendering/DecalSystem.cs` | 75 |
@@ -1059,8 +1059,8 @@
 | `AtrousWaveletFilter` | `class` | 3 | `YamaEngine/Rendering/SVGFDenoiser.cs` | 93 |
 | `TemporalAccumulation` | `class` | 3 | `YamaEngine/Rendering/SVGFDenoiser.cs` | 264 |
 | `VarianceGuidedFiltering` | `class` | 2 | `YamaEngine/Rendering/SVGFDenoiser.cs` | 494 |
-| `SVGFPipeline` | `class` | 3 | `YamaEngine/Rendering/SVGFDenoiser.cs` | 613 |
-| `SVGFCB` | `struct` | 15 | `YamaEngine/Rendering/SVGFDenoiser.cs` | 704 |
+| `SVGFPipeline` | `class` | 3 | `YamaEngine/Rendering/SVGFDenoiser.cs` | 612 |
+| `SVGFCB` | `struct` | 15 | `YamaEngine/Rendering/SVGFDenoiser.cs` | 703 |
 | `SceneViewInfo` | `class` | 4 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 36 |
 | `ViewFrustum` | `struct` | 5 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 51 |
 | `SceneCullResult` | `class` | 2 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 68 |
@@ -1227,8 +1227,8 @@
 | `YCoCgColorSpace` | `class` | 5 | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 114 |
 | `TSRUpsampleFilters` | `class` | 5 | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 162 |
 | `TSRMotionVectorCalculator` | `class` | 7 | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 262 |
-| `TemporalSuperResolutionEnhanced` | `class` | 0 | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 387 |
-| `TSREnhancedConstants` | `struct` | 45 | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 417 |
+| `TemporalSuperResolutionEnhanced` | `class` | 0 | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 385 |
+| `TSREnhancedConstants` | `struct` | 45 | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 415 |
 | `TerrainRenderer` | `class` | 27 | `YamaEngine/Rendering/TerrainRenderer.cs` | 11 |
 | `TerrainVertex` | `struct` | 3 | `YamaEngine/Rendering/TerrainRenderer.cs` | 234 |
 | `TerrainConstants` | `struct` | 8 | `YamaEngine/Rendering/TerrainRenderer.cs` | 241 |
@@ -1262,10 +1262,10 @@
 | `VegetationDensityMap` | `class` | 10 | `YamaEngine/Rendering/VegetationSystem.cs` | 272 |
 | `WindAnimationSystem` | `class` | 8 | `YamaEngine/Rendering/VegetationSystem.cs` | 345 |
 | `VegetationDistributionGenerator` | `class` | 11 | `YamaEngine/Rendering/VegetationSystem.cs` | 417 |
-| `VegetationLODManager` | `class` | 12 | `YamaEngine/Rendering/VegetationSystem.cs` | 576 |
-| `VegetationImposterGenerator` | `class` | 11 | `YamaEngine/Rendering/VegetationSystem.cs` | 775 |
-| `MicroClusterVegetationBridge` | `class` | 9 | `YamaEngine/Rendering/VegetationSystem.cs` | 927 |
-| `VegetationSystem` | `class` | 19 | `YamaEngine/Rendering/VegetationSystem.cs` | 992 |
+| `VegetationLODManager` | `class` | 12 | `YamaEngine/Rendering/VegetationSystem.cs` | 575 |
+| `VegetationImposterGenerator` | `class` | 11 | `YamaEngine/Rendering/VegetationSystem.cs` | 774 |
+| `MicroClusterVegetationBridge` | `class` | 9 | `YamaEngine/Rendering/VegetationSystem.cs` | 926 |
+| `VegetationSystem` | `class` | 19 | `YamaEngine/Rendering/VegetationSystem.cs` | 991 |
 | `struct` | `record` | 0 | `YamaEngine/Rendering/VirtualGeometry.cs` | 6 |
 | `VirtualGeometryAsset` | `class` | 2 | `YamaEngine/Rendering/VirtualGeometry.cs` | 8 |
 | `VirtualGeometryCluster` | `class` | 9 | `YamaEngine/Rendering/VirtualGeometry.cs` | 14 |

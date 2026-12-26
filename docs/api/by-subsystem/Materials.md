@@ -11,7 +11,7 @@
 | 类型声明 | 98 |
 | 公开/受保护成员 | 697 |
 | 带 XML/行注释的类型 | 90 |
-| 源码行数（含注释与空行） | 8773 |
+| 源码行数（含注释与空行） | 8772 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -1214,7 +1214,7 @@
 
 ### 源文件 `YamaEngine/Materials/ShaderGraphCompiler.cs`
 
-该文件 1992 行；下列 10 个类型声明。
+该文件 1991 行；下列 10 个类型声明。
 文件级 using（8）：`System`, `System.Collections.Generic`, `System.IO`, `System.Linq`, `System.Numerics`, `System.Security.Cryptography`, `System.Text`, `YamaEngine.RHI`
 
 #### `YamaEngine.Materials.ShaderTargetLanguage`
@@ -1411,9 +1411,9 @@
 | `string TexturePath` | 807 |  |
 | `PinDataType SampleType` | 808 |  |
 | `bool IsCubeMap` | 809 |  |
-| `(RHIShaderBytecode VS, RHIShaderBytecode PS)? CompileToBytecode(` | 1936 | summary>编译材质图并通过 RHI 设备生成着色器字节码。</summary> |
-| `Dictionary<ShaderVariantKey, (RHIShaderBytecode VS, RHIShaderBytecode PS)> CompileAllVariants(` | 1953 | summary>批量编译所有有效变体 (Permutation)。</summary> |
-| `ShaderCompileResult CompileIncremental(MaterialGraph graph, ShaderCompileOptions options)` | 1986 | summary>增量编译 (缓存优先)。</summary> |
+| `(RHIShaderBytecode VS, RHIShaderBytecode PS)? CompileToBytecode(` | 1935 | summary>编译材质图并通过 RHI 设备生成着色器字节码。</summary> |
+| `Dictionary<ShaderVariantKey, (RHIShaderBytecode VS, RHIShaderBytecode PS)> CompileAllVariants(` | 1952 | summary>批量编译所有有效变体 (Permutation)。</summary> |
+| `ShaderCompileResult CompileIncremental(MaterialGraph graph, ShaderCompileOptions options)` | 1985 | summary>增量编译 (缓存优先)。</summary> |
 
 ### 源文件 `YamaEngine/Materials/ShaderGraphSystem.cs`
 

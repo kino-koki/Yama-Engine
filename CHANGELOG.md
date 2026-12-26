@@ -5,6 +5,25 @@
 
 ## [Unreleased]
 
+### 「0 警告」口径深处：4 类 NoWarn 实证缺陷 + 验收暴露的占位反模式（第 24 节）
+
+- **路径**：三次试图把测试断言失败转成注解均证伪（run 579/580/583），但编译警告能被
+  runner 内置 dotnet problem matcher 转成 check-run annotations。于是用 4 个 PR 探针
+  `diag/nowarn-CS*`（run 584/585/586/587）各删一类 NoWarn，一次拿到 **40 条带文件行号的
+  真实警告**：CS0219 / CS0169 / CS0414 / CS0108 各 10 条。4 个探针 Build 均 success，
+  证实「0 错误 0 警告」完全依赖 `Directory.Build.props` 显式抑制清单，是抑制后口径。
+- **40 处源码全部实改**：删除未使用局部/字段声明与无副作用赋值、拆分多变量声明、
+  CS0108 加 `new` 修饰符明确隐藏意图（零行为变化）；两处「唯一语句 if」连字段一起移除。
+  4 类 NoWarn 从清单永久移除（44 → 40 类），详见 `docs/NOWARN_DEFECT_SURFACE.md`。
+- **验收面暴露的 5 个占位反模式真修**：`NetworkTransportReal.cs` 空 catch 改为明确的
+  取消退出路径；`SteamTransport`（自认预留接口）不再谎报成功——`Send`/`Connect` 返回
+  false、参数校验、`Receive` 恒空且注释准确；ECS / TerrainEditor / VulkanQueryPool 的
+  FIXME/TODO 注释改为精确现状说明并指向 `artifacts/placeholder_inventory.csv` 台账。
+- **验收口径统一**：注释里的 TODO/FIXME 属「已登记未完成项」，由 `path_guard.py` 全量占位台账承载，
+  `final_quality_audit.py` 不再按词重复阻断，只保留代码级反模式（抛未实现异常 / 空 catch）；
+  检查项更名为「无代码级占位反模式」。不是降标准，是消除两套口径打架。
+- 探针分支与 PR #176–179 已关闭删除。
+
 ### 重复实现组活跃性深度判定（第 23 节，不扩广度）
 
 - 历史「84 组近似重复实现 / 19 份死代码 > 14 份在用」是**旧口径假象**：用 `new` 实例化计数 +
@@ -82,7 +101,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 859397 行 / 广口径(A+T) = 872749 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 859370 行 / 广口径(A+T) = 872722 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

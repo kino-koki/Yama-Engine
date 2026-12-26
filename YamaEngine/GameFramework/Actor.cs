@@ -39,7 +39,7 @@ namespace YamaEngine.GameFramework
         // ── 标识 ──────────────────────────────────────────────────────────
 
         /// <summary>全局唯一标识。</summary>
-        public Guid Id { get; } = Guid.NewGuid();
+        public new Guid Id { get; } = Guid.NewGuid();
 
         /// <summary>显示名称。</summary>
         public string Name { get; set; } = "Actor";

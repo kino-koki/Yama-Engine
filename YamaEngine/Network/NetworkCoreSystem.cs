@@ -278,7 +278,6 @@ namespace YamaEngine.Network
 
         private float _rttSmoothFactor = 0.1f;
         private int _heartbeatSequence;
-        private int _packetsLost;
 
         private static int _nextConnectionId;
 
@@ -1125,7 +1124,9 @@ namespace YamaEngine.Network
     }
 
     /// <summary>
-    /// Steam 网络传输层占位实现。预留接口, 实际对接需要 Steamworks SDK。
+    /// Steam 网络传输层预留接口：当前未对接 Steamworks SDK，
+    /// Send/Connect 明确返回 false，Receive 恒为空（不谎报成功）。
+    /// 未接入清单见 docs/NOWARN_DEFECT_SURFACE.md 与 artifacts/placeholder_inventory.csv。
     /// </summary>
     public sealed class SteamTransport : ITransportLayer
     {
@@ -1142,12 +1143,14 @@ namespace YamaEngine.Network
 
         public bool Send(IPEndPoint endPoint, byte[] data, int length)
         {
-            // TODO: 对接 SteamNetworkingSockets
-            if (_steamIdMap.TryGetValue(endPoint, out var steamId))
-            {
-                // SteamAPI.NetworkingSockets().SendMessageToUser(steamId, data, length, ...);
-            }
-            return true;
+            // 当前状态：仅维护 IPEndPoint -> SteamID 映射，未对接
+            // SteamNetworkingSockets，因此不具备实际发送能力。
+            // 映射缺失或参数非法都返回 false，绝不向上层谎报已发送。
+            if (data is null || length < 0 || length > data.Length || length > MaxPacketSize)
+                return false;
+            // _steamIdMap 仅用于 Broadcast 枚举与 Disconnect；SDK 接入后在此
+            // 以 TryGetValue 取 SteamID 并调用 SendMessageToUser 返回结果。
+            return false;
         }
 
         public void Broadcast(byte[] data, int length)
@@ -1160,11 +1163,11 @@ namespace YamaEngine.Network
 
         public List<TransportReceivedPacket> Receive()
         {
-            // TODO: 对接 SteamNetworkingSockets 接收回调
+            // 当前状态：无 SteamNetworkingSockets 接收回调，恒为空集合。
             return new List<TransportReceivedPacket>();
         }
 
-        public bool Connect(IPEndPoint remoteEndPoint) { return true; }
+        public bool Connect(IPEndPoint remoteEndPoint) { return false; }
         public void Disconnect(IPEndPoint remoteEndPoint) { _steamIdMap.Remove(remoteEndPoint); }
 
         /// <summary>注册远端地址到 SteamID 的映射。</summary>

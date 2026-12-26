@@ -11,7 +11,7 @@
 | 类型声明 | 250 |
 | 公开/受保护成员 | 2150 |
 | 带 XML/行注释的类型 | 138 |
-| 源码行数（含注释与空行） | 20802 |
+| 源码行数（含注释与空行） | 20798 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -1449,7 +1449,7 @@
 
 ### 源文件 `YamaEngine/Vulkan/VulkanDevice.cs`
 
-该文件 1740 行；下列 3 个类型声明。
+该文件 1737 行；下列 3 个类型声明。
 文件级 using（9）：`Silk.NET.Vulkan`, `Silk.NET.Vulkan = Vulkan`, `Silk.NET.Vulkan.Buffer = Buffer`, `Silk.NET.Vulkan.Extensions.EXT`, `Silk.NET.Vulkan.Semaphore = Semaphore`, `System`, `System.Collections.Generic`, `System.Runtime.InteropServices`, `System.Text`
 
 #### `YamaEngine.RHI.Vulkan.VulkanNative`
@@ -1494,48 +1494,48 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `VulkanDevice(bool enableDebug, bool enableGpuBasedValidation)` | 395 | summary>兼容重载：启用调试的设备构造（GPU 验证参数当前合并到调试层）。</summary> |
-| `VulkanDevice(bool enableDebug)` | 404 | summary> |
-| `byte[] GetPipelineCacheData()` | 1050 | summary> |
-| `override unsafe string AdapterName` | 1123 | summary>GPU 适配器名称</summary> |
-| `override ulong DedicatedVideoMemory` | 1133 | summary>专用显存大小（字节）</summary> |
-| `override ulong DedicatedSystemMemory` | 1148 | summary>专用系统内存（Vulkan 中近似为 DEVICE_LOCAL 总量）</summary> |
-| `override ulong SharedSystemMemory` | 1151 | summary>共享系统内存（HOST_VISIBLE 总量）</summary> |
-| `override RHIShaderModel MaxShaderModel` | 1166 | summary>最大 Shader 模型版本</summary> |
-| `override bool SupportsMeshShaders` | 1170 | summary>是否支持 Mesh Shader</summary> |
-| `override bool SupportsRayTracing` | 1173 | summary>是否支持光线追踪</summary> |
-| `override bool SupportsVariableRateShading` | 1176 | summary>是否支持可变速率着色 (VRS)</summary> |
-| `override bool SupportsSamplerFeedback` | 1179 | summary>是否支持采样器反馈</summary> |
-| `override string MaxFeatureLevel` | 1182 | summary>最大特性级别（Vulkan 中使用 API 版本字符串）</summary> |
-| `override RHICommandQueue GetCommandQueue(RHIQueueType type)` | 1199 | summary> |
-| `override RHIBuffer CreateBuffer(in RHIBufferDesc desc, string name = "")` | 1217 | summary> |
-| `override RHITexture CreateTexture(in RHITextureDesc desc, string name = "")` | 1227 | summary> |
-| `override RHIBuffer CreateCommittedBuffer(in RHIBufferDesc desc, byte[] initialData, string name = "")` | 1237 | summary> |
-| `override RHIBuffer CreateUploadBuffer(ulong sizeInBytes, string name = "")` | 1257 | summary> |
-| `override void UploadToBuffer<T>(RHIBuffer dest, ReadOnlySpan<T> data, ulong destOffset = 0)` | 1285 | summary> |
-| `override void UploadToTexture(RHITexture dest, ReadOnlySpan<byte> data,` | 1329 | summary> |
-| `override RHIDescriptorHeap CreateDescriptorHeap(RHIDescriptorHeapType type,` | 1390 | summary> |
-| `override RHIDescriptorHandle CreateCBV(RHIBuffer buffer, ulong offset, uint sizeInBytes)` | 1401 | summary>创建常量缓冲区视图 (CBV)</summary> |
-| `override RHIDescriptorHandle CreateSRV(RHIBuffer buffer, RHIFormat format,` | 1412 | summary>创建着色器资源视图 (SRV) — 缓冲区</summary> |
-| `override RHIDescriptorHandle CreateUAV(RHIBuffer buffer, RHIFormat format,` | 1426 | summary>创建无序访问视图 (UAV) — 缓冲区</summary> |
-| `override RHIDescriptorHandle CreateRTV(RHITexture texture, uint mipSlice = 0, uint arraySlice = 0)` | 1441 | summary>创建渲染目标视图 (RTV)</summary> |
-| `override RHIDescriptorHandle CreateDSV(RHITexture texture, uint mipSlice = 0, uint arraySlice = 0)` | 1447 | summary>创建深度模板视图 (DSV)</summary> |
-| `override RHIDescriptorHandle CreateSRV(RHITexture texture, uint mostDetailedMip = 0, uint mipLevels = 0)` | 1455 | summary>创建 SRV — 纹理（便捷重载：指定 mip 范围）</summary> |
-| `override RHIDescriptorHandle CreateUAV(RHITexture texture, uint mipSlice = 0)` | 1468 | summary>创建 UAV — 纹理（便捷重载：指定 mip 切片）</summary> |
-| `override RHIDescriptorHandle CreateSRV(RHITexture texture, RHISRVDesc desc)` | 1480 | summary>创建 SRV — 纹理（描述符结构重载）</summary> |
-| `override RHIDescriptorHandle CreateUAV(RHITexture texture, RHIUAVDesc desc)` | 1486 | summary>创建 UAV — 纹理（描述符结构重载）</summary> |
-| `override RHIDescriptorHandle CreateSampler(RHISamplerDesc desc)` | 1495 | summary> |
-| `override RHIRootSignature CreateRootSignature(in RHIRootSignatureDesc desc, string name = "")` | 1507 | summary> |
-| `override RHIPipelineState CreateGraphicsPipelineState(in RHIGraphicsPipelineDesc desc, string name = "")` | 1522 | summary> |
-| `override RHIPipelineState CreateComputePipelineState(in RHIComputePipelineDesc desc, string name = "")` | 1548 | summary> |
-| `override RHIPipelineState CreateMeshPipelineState(in RHIMeshPipelineDesc desc, string name = "")` | 1567 | summary> |
-| `override RHICommandList CreateCommandList(RHIQueueType type, string name = "")` | 1593 | summary> |
-| `override RHIFence CreateFence(ulong initialValue, string name = "")` | 1605 | summary> |
-| `override RHISwapChain CreateSwapChain(IntPtr hwnd, int width, int height,` | 1619 | summary> |
-| `override RHIShaderBytecode CompileShader(string hlslSource, string entryPoint,` | 1647 | summary> |
-| `override RHIShaderBytecode CompileShaderFromFile(string filePath, string entryPoint,` | 1661 | summary> |
-| `void WaitIdle()` | 1680 | summary> |
-| `override void Dispose()` | 1693 | summary> |
+| `VulkanDevice(bool enableDebug, bool enableGpuBasedValidation)` | 394 | summary>兼容重载：启用调试的设备构造（GPU 验证参数当前合并到调试层）。</summary> |
+| `VulkanDevice(bool enableDebug)` | 403 | summary> |
+| `byte[] GetPipelineCacheData()` | 1047 | summary> |
+| `override unsafe string AdapterName` | 1120 | summary>GPU 适配器名称</summary> |
+| `override ulong DedicatedVideoMemory` | 1130 | summary>专用显存大小（字节）</summary> |
+| `override ulong DedicatedSystemMemory` | 1145 | summary>专用系统内存（Vulkan 中近似为 DEVICE_LOCAL 总量）</summary> |
+| `override ulong SharedSystemMemory` | 1148 | summary>共享系统内存（HOST_VISIBLE 总量）</summary> |
+| `override RHIShaderModel MaxShaderModel` | 1163 | summary>最大 Shader 模型版本</summary> |
+| `override bool SupportsMeshShaders` | 1167 | summary>是否支持 Mesh Shader</summary> |
+| `override bool SupportsRayTracing` | 1170 | summary>是否支持光线追踪</summary> |
+| `override bool SupportsVariableRateShading` | 1173 | summary>是否支持可变速率着色 (VRS)</summary> |
+| `override bool SupportsSamplerFeedback` | 1176 | summary>是否支持采样器反馈</summary> |
+| `override string MaxFeatureLevel` | 1179 | summary>最大特性级别（Vulkan 中使用 API 版本字符串）</summary> |
+| `override RHICommandQueue GetCommandQueue(RHIQueueType type)` | 1196 | summary> |
+| `override RHIBuffer CreateBuffer(in RHIBufferDesc desc, string name = "")` | 1214 | summary> |
+| `override RHITexture CreateTexture(in RHITextureDesc desc, string name = "")` | 1224 | summary> |
+| `override RHIBuffer CreateCommittedBuffer(in RHIBufferDesc desc, byte[] initialData, string name = "")` | 1234 | summary> |
+| `override RHIBuffer CreateUploadBuffer(ulong sizeInBytes, string name = "")` | 1254 | summary> |
+| `override void UploadToBuffer<T>(RHIBuffer dest, ReadOnlySpan<T> data, ulong destOffset = 0)` | 1282 | summary> |
+| `override void UploadToTexture(RHITexture dest, ReadOnlySpan<byte> data,` | 1326 | summary> |
+| `override RHIDescriptorHeap CreateDescriptorHeap(RHIDescriptorHeapType type,` | 1387 | summary> |
+| `override RHIDescriptorHandle CreateCBV(RHIBuffer buffer, ulong offset, uint sizeInBytes)` | 1398 | summary>创建常量缓冲区视图 (CBV)</summary> |
+| `override RHIDescriptorHandle CreateSRV(RHIBuffer buffer, RHIFormat format,` | 1409 | summary>创建着色器资源视图 (SRV) — 缓冲区</summary> |
+| `override RHIDescriptorHandle CreateUAV(RHIBuffer buffer, RHIFormat format,` | 1423 | summary>创建无序访问视图 (UAV) — 缓冲区</summary> |
+| `override RHIDescriptorHandle CreateRTV(RHITexture texture, uint mipSlice = 0, uint arraySlice = 0)` | 1438 | summary>创建渲染目标视图 (RTV)</summary> |
+| `override RHIDescriptorHandle CreateDSV(RHITexture texture, uint mipSlice = 0, uint arraySlice = 0)` | 1444 | summary>创建深度模板视图 (DSV)</summary> |
+| `override RHIDescriptorHandle CreateSRV(RHITexture texture, uint mostDetailedMip = 0, uint mipLevels = 0)` | 1452 | summary>创建 SRV — 纹理（便捷重载：指定 mip 范围）</summary> |
+| `override RHIDescriptorHandle CreateUAV(RHITexture texture, uint mipSlice = 0)` | 1465 | summary>创建 UAV — 纹理（便捷重载：指定 mip 切片）</summary> |
+| `override RHIDescriptorHandle CreateSRV(RHITexture texture, RHISRVDesc desc)` | 1477 | summary>创建 SRV — 纹理（描述符结构重载）</summary> |
+| `override RHIDescriptorHandle CreateUAV(RHITexture texture, RHIUAVDesc desc)` | 1483 | summary>创建 UAV — 纹理（描述符结构重载）</summary> |
+| `override RHIDescriptorHandle CreateSampler(RHISamplerDesc desc)` | 1492 | summary> |
+| `override RHIRootSignature CreateRootSignature(in RHIRootSignatureDesc desc, string name = "")` | 1504 | summary> |
+| `override RHIPipelineState CreateGraphicsPipelineState(in RHIGraphicsPipelineDesc desc, string name = "")` | 1519 | summary> |
+| `override RHIPipelineState CreateComputePipelineState(in RHIComputePipelineDesc desc, string name = "")` | 1545 | summary> |
+| `override RHIPipelineState CreateMeshPipelineState(in RHIMeshPipelineDesc desc, string name = "")` | 1564 | summary> |
+| `override RHICommandList CreateCommandList(RHIQueueType type, string name = "")` | 1590 | summary> |
+| `override RHIFence CreateFence(ulong initialValue, string name = "")` | 1602 | summary> |
+| `override RHISwapChain CreateSwapChain(IntPtr hwnd, int width, int height,` | 1616 | summary> |
+| `override RHIShaderBytecode CompileShader(string hlslSource, string entryPoint,` | 1644 | summary> |
+| `override RHIShaderBytecode CompileShaderFromFile(string filePath, string entryPoint,` | 1658 | summary> |
+| `void WaitIdle()` | 1677 | summary> |
+| `override void Dispose()` | 1690 | summary> |
 
 ### 源文件 `YamaEngine/Vulkan/VulkanInterop.cs`
 
@@ -3410,7 +3410,7 @@
 
 ### 源文件 `YamaEngine/Vulkan/VulkanQueryPool.cs`
 
-该文件 1097 行；下列 19 个类型声明。
+该文件 1096 行；下列 19 个类型声明。
 文件级 using（10）：`Silk.NET.Vulkan`, `Silk.NET.Vulkan = Vulkan`, `Silk.NET.Vulkan.Buffer = Buffer`, `Silk.NET.Vulkan.Semaphore = Semaphore`, `System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`, `System.Threading`
 
 #### `YamaEngine.Vulkan.QueryTypeExt`
@@ -3567,22 +3567,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int PendingCount` | 280 |  |
-| `int CompletedCount` | 285 |  |
-| `TimestampQueryManager(Vk vk, Device device, CommandBuffer cmd,` | 290 |  |
-| `uint WriteTimestamp(PipelineStageFlags stage, string label)` | 315 | summary>写一个时间戳。返回 query index，等结果时用。</summary> |
-| `GpuTimeRange BeginRange(string label, PipelineStageFlags stage = PipelineStageFlags.TopOfPipeBit)` | 336 | summary>开始一个时间范围。</summary> |
-| `void EndRange(ref GpuTimeRange range, PipelineStageFlags stage = PipelineStageFlags.BottomOfPipeBit)` | 346 | summary>结束一个时间范围。</summary> |
-| `GpuTimestamp[] FetchPendingResults()` | 358 | summary>获取上一帧的所有时间戳结果。</summary> |
-| `GpuTimeRange[] ComputeRanges()` | 397 | summary>计算所有完成的 range 的耗时。</summary> |
-| `void OnFrameBegin(long frameIndex)` | 425 | summary>每帧开始调用，重置本帧 query pool。</summary> |
-| `void ReleaseCompleted()` | 431 | summary>释放所有完成的 query index。</summary> |
-| `void Dispose()` | 440 |  |
+| `int PendingCount` | 279 |  |
+| `int CompletedCount` | 284 |  |
+| `TimestampQueryManager(Vk vk, Device device, CommandBuffer cmd,` | 289 |  |
+| `uint WriteTimestamp(PipelineStageFlags stage, string label)` | 314 | summary>写一个时间戳。返回 query index，等结果时用。</summary> |
+| `GpuTimeRange BeginRange(string label, PipelineStageFlags stage = PipelineStageFlags.TopOfPipeBit)` | 335 | summary>开始一个时间范围。</summary> |
+| `void EndRange(ref GpuTimeRange range, PipelineStageFlags stage = PipelineStageFlags.BottomOfPipeBit)` | 345 | summary>结束一个时间范围。</summary> |
+| `GpuTimestamp[] FetchPendingResults()` | 357 | summary>获取上一帧的所有时间戳结果。</summary> |
+| `GpuTimeRange[] ComputeRanges()` | 396 | summary>计算所有完成的 range 的耗时。</summary> |
+| `void OnFrameBegin(long frameIndex)` | 424 | summary>每帧开始调用，重置本帧 query pool。</summary> |
+| `void ReleaseCompleted()` | 430 | summary>释放所有完成的 query index。</summary> |
+| `void Dispose()` | 439 |  |
 
 #### `YamaEngine.Vulkan.OcclusionQueryManager`
 
 - 类别：`public unsafe class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:454`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:453`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Vulkan`
@@ -3590,18 +3590,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int UsedCount` | 466 | summary>当前已分配的在用查询数。</summary> |
-| `OcclusionQueryManager(Vk vk, Device device, CommandBuffer cmd,` | 468 |  |
-| `uint BeginQuery(string label)` | 488 | summary>开始 occlusion 查询。</summary> |
-| `void EndQuery(uint idx)` | 498 | summary>结束 occlusion 查询。</summary> |
-| `OcclusionResult[] FetchResults()` | 504 | summary>获取所有结果。</summary> |
-| `void CmdBeginConditionalRender(uint idx, bool invert = false)` | 539 | summary>条件渲染 (基于已完成的 occlusion 查询)。</summary> |
-| `void Dispose()` | 554 |  |
+| `int UsedCount` | 465 | summary>当前已分配的在用查询数。</summary> |
+| `OcclusionQueryManager(Vk vk, Device device, CommandBuffer cmd,` | 467 |  |
+| `uint BeginQuery(string label)` | 487 | summary>开始 occlusion 查询。</summary> |
+| `void EndQuery(uint idx)` | 497 | summary>结束 occlusion 查询。</summary> |
+| `OcclusionResult[] FetchResults()` | 503 | summary>获取所有结果。</summary> |
+| `void CmdBeginConditionalRender(uint idx, bool invert = false)` | 538 | summary>条件渲染 (基于已完成的 occlusion 查询)。</summary> |
+| `void Dispose()` | 553 |  |
 
 #### `YamaEngine.Vulkan.PipelineStatsQueryManager`
 
 - 类别：`public unsafe class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:564`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:563`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Vulkan`
@@ -3609,17 +3609,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int UsedCount` | 576 | summary>当前已分配的在用查询数。</summary> |
-| `PipelineStatsQueryManager(Vk vk, Device device, CommandBuffer cmd,` | 578 |  |
-| `uint BeginStats(string label)` | 603 | summary>开始统计查询。</summary> |
-| `void EndStats(uint idx)` | 612 | summary>结束统计查询。</summary> |
-| `PipelineStatsResult[] FetchResults()` | 618 | summary>获取结果。</summary> |
-| `void Dispose()` | 683 |  |
+| `int UsedCount` | 575 | summary>当前已分配的在用查询数。</summary> |
+| `PipelineStatsQueryManager(Vk vk, Device device, CommandBuffer cmd,` | 577 |  |
+| `uint BeginStats(string label)` | 602 | summary>开始统计查询。</summary> |
+| `void EndStats(uint idx)` | 611 | summary>结束统计查询。</summary> |
+| `PipelineStatsResult[] FetchResults()` | 617 | summary>获取结果。</summary> |
+| `void Dispose()` | 682 |  |
 
 #### `YamaEngine.Vulkan.VulkanQueryPoolManager`
 
 - 类别：`public unsafe class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:693`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:692`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Vulkan`
@@ -3627,22 +3627,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float TimestampPeriod` | 710 |  |
-| `VulkanQueryPoolManager(Vk vk, Device device, PhysicalDevice physicalDevice,` | 712 |  |
-| `void BeginFrame(CommandBuffer cmd, long frameIndex)` | 732 | summary>每帧开始调用，绑定到某个 command buffer。</summary> |
-| `TimestampQueryManager Timestamp` | 741 |  |
-| `OcclusionQueryManager Occlusion` | 742 |  |
-| `PipelineStatsQueryManager PipelineStats` | 743 |  |
-| `void EndFrame()` | 746 | summary>每帧结束调用，获取上一帧的结果。</summary> |
-| `GpuTimestamp[] GetFrameTimestamps(long frameIndex)` | 766 | summary>获取某帧的所有 timestamp。</summary> |
-| `GpuTimestamp[][] GetRecentTimestamps(int count)` | 775 | summary>获取最近 N 帧的 timestamp。</summary> |
-| `QueryPoolStats GetStats()` | 789 | summary>获取统计。</summary> |
-| `void Dispose()` | 801 |  |
+| `float TimestampPeriod` | 709 |  |
+| `VulkanQueryPoolManager(Vk vk, Device device, PhysicalDevice physicalDevice,` | 711 |  |
+| `void BeginFrame(CommandBuffer cmd, long frameIndex)` | 731 | summary>每帧开始调用，绑定到某个 command buffer。</summary> |
+| `TimestampQueryManager Timestamp` | 740 |  |
+| `OcclusionQueryManager Occlusion` | 741 |  |
+| `PipelineStatsQueryManager PipelineStats` | 742 |  |
+| `void EndFrame()` | 745 | summary>每帧结束调用，获取上一帧的结果。</summary> |
+| `GpuTimestamp[] GetFrameTimestamps(long frameIndex)` | 765 | summary>获取某帧的所有 timestamp。</summary> |
+| `GpuTimestamp[][] GetRecentTimestamps(int count)` | 774 | summary>获取最近 N 帧的 timestamp。</summary> |
+| `QueryPoolStats GetStats()` | 788 | summary>获取统计。</summary> |
+| `void Dispose()` | 800 |  |
 
 #### `YamaEngine.Vulkan.GpuProfiler`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:816`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:815`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Vulkan`
@@ -3650,19 +3650,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `GpuProfiler(VulkanQueryPoolManager poolMgr)` | 824 |  |
-| `void BeginRange(string name, PipelineStageFlags stage = PipelineStageFlags.TopOfPipeBit)` | 830 | summary>开始一段 GPU 计时。</summary> |
-| `void EndRange(string name, PipelineStageFlags stage = PipelineStageFlags.BottomOfPipeBit)` | 837 | summary>结束一段 GPU 计时。</summary> |
-| `GpuTimeRange[] GetCompletedRanges()` | 849 | summary>获取所有已完成的 range。</summary> |
-| `void RecordFrame()` | 855 | summary>记录一帧的数据到历史。</summary> |
-| `(double avg, double max, double min, int count) GetRangeStats(string name)` | 874 | summary>获取某段历史的平均/最大/最小。</summary> |
-| `string[] GetAllRangeNames()` | 892 | summary>获取所有 range 名字。</summary> |
-| `string ExportReport()` | 903 | summary>导出报告。</summary> |
+| `GpuProfiler(VulkanQueryPoolManager poolMgr)` | 823 |  |
+| `void BeginRange(string name, PipelineStageFlags stage = PipelineStageFlags.TopOfPipeBit)` | 829 | summary>开始一段 GPU 计时。</summary> |
+| `void EndRange(string name, PipelineStageFlags stage = PipelineStageFlags.BottomOfPipeBit)` | 836 | summary>结束一段 GPU 计时。</summary> |
+| `GpuTimeRange[] GetCompletedRanges()` | 848 | summary>获取所有已完成的 range。</summary> |
+| `void RecordFrame()` | 854 | summary>记录一帧的数据到历史。</summary> |
+| `(double avg, double max, double min, int count) GetRangeStats(string name)` | 873 | summary>获取某段历史的平均/最大/最小。</summary> |
+| `string[] GetAllRangeNames()` | 891 | summary>获取所有 range 名字。</summary> |
+| `string ExportReport()` | 902 | summary>导出报告。</summary> |
 
 #### `YamaEngine.Vulkan.FrameTimeTracker`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:921`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:920`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Vulkan`
@@ -3670,65 +3670,65 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `FrameTimeTracker(VulkanQueryPoolManager poolMgr)` | 928 |  |
-| `void BeginFrame(string label = "Frame")` | 933 |  |
-| `void EndFrame(string label = "Frame")` | 938 |  |
-| `void RecordFrame(double frameMs)` | 943 |  |
-| `(double avg, double max, double min, double p99) GetStats()` | 952 |  |
+| `FrameTimeTracker(VulkanQueryPoolManager poolMgr)` | 927 |  |
+| `void BeginFrame(string label = "Frame")` | 932 |  |
+| `void EndFrame(string label = "Frame")` | 937 |  |
+| `void RecordFrame(double frameMs)` | 942 |  |
+| `(double avg, double max, double min, double p99) GetStats()` | 951 |  |
 
 #### `YamaEngine.Vulkan.QueryPoolMonitor`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:976`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:975`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `event Action<QueryPoolStats> OnStatsUpdated` | 985 |  |
-| `QueryPoolMonitor(VulkanQueryPoolManager mgr, TimeSpan? interval = null)` | 987 |  |
-| `QueryPoolStats[] GetHistory()` | 1007 |  |
-| `void Dispose()` | 1012 |  |
+| `event Action<QueryPoolStats> OnStatsUpdated` | 984 |  |
+| `QueryPoolMonitor(VulkanQueryPoolManager mgr, TimeSpan? interval = null)` | 986 |  |
+| `QueryPoolStats[] GetHistory()` | 1006 |  |
+| `void Dispose()` | 1011 |  |
 
 #### `YamaEngine.Vulkan.QueryPoolStatsExporter`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1023`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1022`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static string ToJson(in QueryPoolStats s)` | 1025 |  |
+| `static string ToJson(in QueryPoolStats s)` | 1024 |  |
 
 #### `YamaEngine.Vulkan.QueryPoolVersion`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1042`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1041`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string Version = "1.0.0"` | 1044 |  |
-| `const string Description = "YamaEngine Vulkan Query Pool Manager (timestamp/occlusion/pipeline stats)"` | 1045 |  |
+| `const string Version = "1.0.0"` | 1043 |  |
+| `const string Description = "YamaEngine Vulkan Query Pool Manager (timestamp/occlusion/pipeline stats)"` | 1044 |  |
 
 #### `YamaEngine.Vulkan.QueryPoolTestStub`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1052`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1051`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static double TestTimestampToMs(ulong ticks, float period)` | 1054 |  |
-| `static bool TestStatsFlags(PipelineStatisticFlagsExt flags, PipelineStatisticFlagsExt check)` | 1057 |  |
-| `static int TestCountBits(uint v)` | 1060 |  |
+| `static double TestTimestampToMs(ulong ticks, float period)` | 1053 |  |
+| `static bool TestStatsFlags(PipelineStatisticFlagsExt flags, PipelineStatisticFlagsExt check)` | 1056 |  |
+| `static int TestCountBits(uint v)` | 1059 |  |
 
 ### 源文件 `YamaEngine/Vulkan/VulkanResources.cs`
 

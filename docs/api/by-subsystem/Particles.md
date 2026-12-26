@@ -11,7 +11,7 @@
 | 类型声明 | 266 |
 | 公开/受保护成员 | 1824 |
 | 带 XML/行注释的类型 | 235 |
-| 源码行数（含注释与空行） | 15671 |
+| 源码行数（含注释与空行） | 15670 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -3707,7 +3707,7 @@
 
 ### 源文件 `YamaEngine/Particles/GPUParticleSystem.cs`
 
-该文件 1232 行；下列 13 个类型声明。
+该文件 1231 行；下列 13 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `YamaEngine.RHI`
 
 #### `YamaEngine.Particles.GPUParticleRenderType`
@@ -3958,19 +3958,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool IsInitialized` | 560 | summary>系统是否已初始化。</summary> |
-| `int MaxParticles` | 562 | summary>最大粒子容量。</summary> |
-| `IReadOnlyList<GPUForceFieldData> ForceFields` | 564 | summary>力场列表（可运行时增删）。</summary> |
-| `IReadOnlyList<GPUColliderData> Colliders` | 566 | summary>碰撞体列表。</summary> |
-| `GPUParticleSystem(RHIDevice device)` | 568 |  |
-| `void Initialize(int maxParticles)` | 582 | summary> |
-| `void AddEmitter(GPUEmitterDesc desc)` | 990 | summary>添加一个发射器描述。</summary> |
-| `void AddForceField(GPUForceFieldData ff)` | 993 | summary>添加力场并上传到 GPU。</summary> |
-| `void AddCollider(GPUColliderData col)` | 1001 | summary>添加碰撞体并上传到 GPU。</summary> |
-| `void SetDepthTexture(RHITexture depth)` | 1009 | summary>绑定场景深度图（用于深度缓冲碰撞）。</summary> |
-| `void Update(float dt, Vector3 cameraPos, Matrix4x4 view, Matrix4x4 proj)` | 1026 | summary> |
-| `void Render(RHICommandList cmd, RHIDescriptorHandle rtv, RHIDescriptorHandle? dsv, RHIViewport viewport)` | 1140 | summary> |
-| `void Dispose()` | 1185 |  |
+| `bool IsInitialized` | 559 | summary>系统是否已初始化。</summary> |
+| `int MaxParticles` | 561 | summary>最大粒子容量。</summary> |
+| `IReadOnlyList<GPUForceFieldData> ForceFields` | 563 | summary>力场列表（可运行时增删）。</summary> |
+| `IReadOnlyList<GPUColliderData> Colliders` | 565 | summary>碰撞体列表。</summary> |
+| `GPUParticleSystem(RHIDevice device)` | 567 |  |
+| `void Initialize(int maxParticles)` | 581 | summary> |
+| `void AddEmitter(GPUEmitterDesc desc)` | 989 | summary>添加一个发射器描述。</summary> |
+| `void AddForceField(GPUForceFieldData ff)` | 992 | summary>添加力场并上传到 GPU。</summary> |
+| `void AddCollider(GPUColliderData col)` | 1000 | summary>添加碰撞体并上传到 GPU。</summary> |
+| `void SetDepthTexture(RHITexture depth)` | 1008 | summary>绑定场景深度图（用于深度缓冲碰撞）。</summary> |
+| `void Update(float dt, Vector3 cameraPos, Matrix4x4 view, Matrix4x4 proj)` | 1025 | summary> |
+| `void Render(RHICommandList cmd, RHIDescriptorHandle rtv, RHIDescriptorHandle? dsv, RHIViewport viewport)` | 1139 | summary> |
+| `void Dispose()` | 1184 |  |
 
 ### 源文件 `YamaEngine/Particles/ParticleBeamSystem.cs`
 

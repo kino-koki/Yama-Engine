@@ -26,7 +26,7 @@
 | `Add` | `Add` | `Add(float offset = 0.0f)` | `YamaEngine/Input/InputActionMapReal.cs` | 741 |
 | `Add` | `ProcessorChain` | `void Add(IInputProcessorReal processor)` | `YamaEngine/Input/InputActionMapReal.cs` | 778 |
 | `AddAction` | `InputActionMapReal` | `void AddAction(InputActionReal action)` | `YamaEngine/Input/InputActionMapReal.cs` | 58 |
-| `AddBinding` | `InputActionReal` | `void AddBinding(string path, float scale = 1.0f)` | `YamaEngine/Input/InputSystemReal.cs` | 1420 |
+| `AddBinding` | `InputActionReal` | `void AddBinding(string path, float scale = 1.0f)` | `YamaEngine/Input/InputSystemReal.cs` | 1417 |
 | `AddBinding` | `InputMappingContext` | `InputMappingContext AddBinding(string actionName, KeyBinding binding)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 277 |
 | `AddDelta` | `MouseDevice` | `void AddDelta(float dx, float dy)` | `YamaEngine/Input/InputSystemReal.cs` | 469 |
 | `AddModifier` | `PlayerInputComponent` | `void AddModifier(string actionName, InputModifier modifier)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1067 |
@@ -219,7 +219,7 @@
 | `Hold` | `InputTrigger` | `static InputTrigger Hold(float holdTime = 0.2f)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 534 |
 | `HoldDuration` | `HoldInteraction` | `float HoldDuration` | `YamaEngine/Input/InputActionMapReal.cs` | 373 |
 | `HoldTime` | `InputAction` | `float HoldTime` | `YamaEngine/Input/InputSystem.cs` | 56 |
-| `HoldTime` | `InputActionReal` | `float HoldTime` | `YamaEngine/Input/InputSystemReal.cs` | 1327 |
+| `HoldTime` | `InputActionReal` | `float HoldTime` | `YamaEngine/Input/InputSystemReal.cs` | 1326 |
 | `HoldTimer` | `InputTrigger` | `float HoldTimer` | `YamaEngine/Input/EnhancedInputSystem.cs` | 560 |
 | `HotplugDetector` | `EnhancedInputSystem` | `InputDeviceHotplugDetector HotplugDetector` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1645 |
 | `IconName` | `ControlScheme` | `string IconName` | `YamaEngine/Input/InputRebindingReal.cs` | 55 |
@@ -264,9 +264,9 @@
 | `IsKeyUp` | `KeyboardDevice` | `bool IsKeyUp(int keyCode)` | `YamaEngine/Input/InputSystemReal.cs` | 283 |
 | `IsMouseCaptured` | `InputSystem` | `bool IsMouseCaptured` | `YamaEngine/Input/InputSystem.cs` | 213 |
 | `IsPressed` | `InputAction` | `bool IsPressed` | `YamaEngine/Input/InputSystem.cs` | 53 |
-| `IsPressed` | `InputActionReal` | `bool IsPressed` | `YamaEngine/Input/InputSystemReal.cs` | 1315 |
+| `IsPressed` | `InputActionReal` | `bool IsPressed` | `YamaEngine/Input/InputSystemReal.cs` | 1314 |
 | `IsReleased` | `InputAction` | `bool IsReleased` | `YamaEngine/Input/InputSystem.cs` | 55 |
-| `IsReleased` | `InputActionReal` | `bool IsReleased` | `YamaEngine/Input/InputSystemReal.cs` | 1318 |
+| `IsReleased` | `InputActionReal` | `bool IsReleased` | `YamaEngine/Input/InputSystemReal.cs` | 1317 |
 | `IsRumbling` | `RumbleCurve` | `bool IsRumbling` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1477 |
 | `IsSatisfiedBy` | `ControlScheme` | `bool IsSatisfiedBy(IEnumerable<InputDeviceTypeReal> availableDevices)` | `YamaEngine/Input/InputRebindingReal.cs` | 64 |
 | `IsSensorEnabled` | `SensorDevice` | `bool IsSensorEnabled(SensorType type)` | `YamaEngine/Input/InputSystemReal.cs` | 1237 |
@@ -336,7 +336,7 @@
 | `OnBindingReset` | `InputRebindingReal` | `event Action<string>? OnBindingReset` | `YamaEngine/Input/InputRebindingReal.cs` | 235 |
 | `OnButtonStateChanged` | `GamepadDevice` | `event Action<GamepadButton, ButtonState>? OnButtonStateChanged` | `YamaEngine/Input/InputSystemReal.cs` | 655 |
 | `OnButtonStateChanged` | `MouseDevice` | `event Action<MouseButtonReal, ButtonState>? OnButtonStateChanged` | `YamaEngine/Input/InputSystemReal.cs` | 434 |
-| `OnCanceled` | `InputActionReal` | `event Action<InputActionReal>? OnCanceled` | `YamaEngine/Input/InputSystemReal.cs` | 1312 |
+| `OnCanceled` | `InputActionReal` | `event Action<InputActionReal>? OnCanceled` | `YamaEngine/Input/InputSystemReal.cs` | 1311 |
 | `OnDeviceConnected` | `EnhancedInputSystem` | `event Action<InputDeviceType, string, string>? OnDeviceConnected` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1679 |
 | `OnDeviceConnected` | `InputDeviceHotplugDetector` | `event Action<InputDeviceType, string, string>? OnDeviceConnected` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1320 |
 | `OnDeviceDisconnected` | `EnhancedInputSystem` | `event Action<InputDeviceType, string, string>? OnDeviceDisconnected` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1681 |
@@ -355,7 +355,7 @@
 | `OnLongPressEnded` | `TouchGestureRecognizer` | `event Action? OnLongPressEnded` | `YamaEngine/Input/EnhancedInputSystem.cs` | 792 |
 | `OnMouseMoved` | `InputSystem` | `event Action<Vector2> OnMouseMoved` | `YamaEngine/Input/InputSystem.cs` | 222 |
 | `OnMoved` | `MouseDevice` | `event Action<float, float>? OnMoved` | `YamaEngine/Input/InputSystemReal.cs` | 436 |
-| `OnPerformed` | `InputActionReal` | `event Action<InputActionReal>? OnPerformed` | `YamaEngine/Input/InputSystemReal.cs` | 1311 |
+| `OnPerformed` | `InputActionReal` | `event Action<InputActionReal>? OnPerformed` | `YamaEngine/Input/InputSystemReal.cs` | 1310 |
 | `OnPinch` | `TouchGestureRecognizer` | `event Action<float, Vector2>? OnPinch` | `YamaEngine/Input/EnhancedInputSystem.cs` | 794 |
 | `OnPlayerRegistered` | `EnhancedInputSystem` | `event Action<int>? OnPlayerRegistered` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1675 |
 | `OnPlayerUnregistered` | `EnhancedInputSystem` | `event Action<int>? OnPlayerUnregistered` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1677 |
@@ -364,7 +364,7 @@
 | `OnRotate` | `TouchGestureRecognizer` | `event Action<float, Vector2>? OnRotate` | `YamaEngine/Input/EnhancedInputSystem.cs` | 796 |
 | `OnScroll` | `MouseDevice` | `event Action<float, float>? OnScroll` | `YamaEngine/Input/InputSystemReal.cs` | 438 |
 | `OnSensorUpdated` | `SensorDevice` | `event Action<SensorType, SensorData>? OnSensorUpdated` | `YamaEngine/Input/InputSystemReal.cs` | 1085 |
-| `OnStarted` | `InputActionReal` | `event Action<InputActionReal>? OnStarted` | `YamaEngine/Input/InputSystemReal.cs` | 1310 |
+| `OnStarted` | `InputActionReal` | `event Action<InputActionReal>? OnStarted` | `YamaEngine/Input/InputSystemReal.cs` | 1309 |
 | `OnStateChanged` | `InputRebindingReal` | `event Action<RebindState, string>? OnStateChanged` | `YamaEngine/Input/InputRebindingReal.cs` | 229 |
 | `OnSwipe` | `TouchGestureRecognizer` | `event Action<TouchGestureType, Vector2, float>? OnSwipe` | `YamaEngine/Input/EnhancedInputSystem.cs` | 784 |
 | `OnTap` | `TouchGestureRecognizer` | `event Action<Vector2>? OnTap` | `YamaEngine/Input/EnhancedInputSystem.cs` | 786 |
@@ -411,7 +411,7 @@
 | `Process` | `StickDeadzone` | `Vector2 Process(Vector2 value)` | `YamaEngine/Input/InputActionMapReal.cs` | 636 |
 | `Process` | `TapInteraction` | `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | `YamaEngine/Input/InputActionMapReal.cs` | 556 |
 | `ProcessDPad` | `GamepadAxisProcessor` | `Vector2 ProcessDPad(Vector2 rawValue)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1604 |
-| `ProcessInput` | `InputActionReal` | `void ProcessInput(float inputValue, Vector2 vectorValue, bool boolValue, float deltaTime)` | `YamaEngine/Input/InputSystemReal.cs` | 1330 |
+| `ProcessInput` | `InputActionReal` | `void ProcessInput(float inputValue, Vector2 vectorValue, bool boolValue, float deltaTime)` | `YamaEngine/Input/InputSystemReal.cs` | 1329 |
 | `ProcessInputEvent` | `InputActionMapReal` | `void ProcessInputEvent(in InputEvent evt)` | `YamaEngine/Input/InputActionMapReal.cs` | 127 |
 | `ProcessStick` | `GamepadAxisProcessor` | `Vector2 ProcessStick(Vector2 rawValue)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1571 |
 | `ProcessTrigger` | `GamepadAxisProcessor` | `float ProcessTrigger(float rawValue)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1592 |
@@ -429,9 +429,9 @@
 | `PushGlobalContextToAll` | `EnhancedInputSystem` | `void PushGlobalContextToAll(string contextName)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1766 |
 | `QueryConnectedDevices` | `InputDeviceHotplugDetector` | `Func<List<(InputDeviceType type, string deviceId, string name)>>? QueryConnectedDevices` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1340 |
 | `RawValue` | `KeyBinding` | `float RawValue` | `YamaEngine/Input/EnhancedInputSystem.cs` | 130 |
-| `ReadValue` | `InputActionReal` | `float ReadValue()` | `YamaEngine/Input/InputSystemReal.cs` | 1365 |
-| `ReadValueBool` | `InputActionReal` | `bool ReadValueBool()` | `YamaEngine/Input/InputSystemReal.cs` | 1377 |
-| `ReadValueVector2` | `InputActionReal` | `Vector2 ReadValueVector2()` | `YamaEngine/Input/InputSystemReal.cs` | 1371 |
+| `ReadValue` | `InputActionReal` | `float ReadValue()` | `YamaEngine/Input/InputSystemReal.cs` | 1362 |
+| `ReadValueBool` | `InputActionReal` | `bool ReadValueBool()` | `YamaEngine/Input/InputSystemReal.cs` | 1374 |
+| `ReadValueVector2` | `InputActionReal` | `Vector2 ReadValueVector2()` | `YamaEngine/Input/InputSystemReal.cs` | 1368 |
 | `RebindTimeout` | `InputRebindingReal` | `float RebindTimeout` | `YamaEngine/Input/InputRebindingReal.cs` | 222 |
 | `Redo` | `InputActionNames` | `const string Redo       = "Redo"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 64 |
 | `RegisterAction` | `InputContext` | `InputAction RegisterAction(string name, string category = "Default", string description = "")` | `YamaEngine/Input/InputSystem.cs` | 126 |
@@ -450,7 +450,7 @@
 | `Reset` | `EnhancedInputSystem` | `void Reset()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1932 |
 | `Reset` | `EnvelopeFollower` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 881 |
 | `Reset` | `HoldInteraction` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 400 |
-| `Reset` | `InputActionReal` | `void Reset()` | `YamaEngine/Input/InputSystemReal.cs` | 1408 |
+| `Reset` | `InputActionReal` | `void Reset()` | `YamaEngine/Input/InputSystemReal.cs` | 1405 |
 | `Reset` | `InputModifier` | `void Reset()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 485 |
 | `Reset` | `InputTrigger` | `void Reset()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 706 |
 | `Reset` | `MultiTapInteraction` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 462 |
@@ -573,8 +573,8 @@
 | `WasActionJustReleased` | `PlayerInputComponent` | `bool WasActionJustReleased(string actionName)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1280 |
 | `WasPressed` | `InputAction` | `bool WasPressed` | `YamaEngine/Input/InputSystem.cs` | 54 |
 | `WasPressed` | `InputTrigger` | `bool WasPressed` | `YamaEngine/Input/EnhancedInputSystem.cs` | 568 |
-| `WasPressedThisFrame` | `InputActionReal` | `bool WasPressedThisFrame` | `YamaEngine/Input/InputSystemReal.cs` | 1321 |
-| `WasReleasedThisFrame` | `InputActionReal` | `bool WasReleasedThisFrame` | `YamaEngine/Input/InputSystemReal.cs` | 1324 |
+| `WasPressedThisFrame` | `InputActionReal` | `bool WasPressedThisFrame` | `YamaEngine/Input/InputSystemReal.cs` | 1320 |
+| `WasReleasedThisFrame` | `InputActionReal` | `bool WasReleasedThisFrame` | `YamaEngine/Input/InputSystemReal.cs` | 1323 |
 | `WeaponNext` | `InputActionNames` | `const string WeaponNext = "WeaponNext"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 57 |
 | `WeaponPrev` | `InputActionNames` | `const string WeaponPrev = "WeaponPrev"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 58 |
 | `Weight` | `KeyBinding` | `float Weight` | `YamaEngine/Input/EnhancedInputSystem.cs` | 114 |

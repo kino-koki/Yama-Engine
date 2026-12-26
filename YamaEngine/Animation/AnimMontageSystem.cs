@@ -363,7 +363,6 @@ namespace YamaEngine.Animation
 
         // ── 内部 ──
         private float _blendElapsed;
-        private float _sectionTime;
         private readonly Dictionary<string, float> _slotWeights = new(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>完成回调。</summary>
@@ -402,7 +401,6 @@ namespace YamaEngine.Animation
             _blendElapsed = 0f;
             CurrentTime = 0f;
             CurrentSectionIndex = 0;
-            _sectionTime = 0f;
         }
 
         /// <summary>开始淡出。</summary>
@@ -509,7 +507,6 @@ namespace YamaEngine.Animation
         {
             if (sectionIndex < 0 || sectionIndex >= Montage.Sections.Count) return;
             CurrentSectionIndex = sectionIndex;
-            _sectionTime = 0f;
 
             // 计算该段在蒙太奇中的起始时间
             float sectionStartTime = 0f;

@@ -31,15 +31,15 @@
       CS8600;CS8601;CS8602;CS8603;CS8604;CS8605;CS8618;CS8619;CS8620;CS8621;CS8622;
       CS8625;CS8629;CS8634;CS8669;CS8670;CS8714;CS8765;CS8767;CS8500;CS8073;CS8321;
       <!-- 占位成员（字段 / 事件）：引擎预留 API 面，待子系统接入时启用 -->
-      CS0169;CS0649;CS0067;CS0414;CS0417;
+      CS0649;CS0067;CS0417;
       <!-- 继承与命名：基类 API 稳定性，不改动签名 -->
-      CS0108;CS0109;CS0114;CS1717;
+      CS0109;CS0114;CS1717;
       <!-- 其他已确认非缺陷噪声 -->
       CS0465;CS0628;CS0675;CS0472;CS0420;
       <!-- Silk.NET Vulkan 绑定模式：native 指针 / ref-in 转换为底层互操作惯用法 -->
       CS9191;CS9192;CS9193;
       <!-- 未使用局部变量：调试/占位赋值，非缺陷 -->
-      CS0219;
+      
       <!-- SYSLIB0014：FTP 部署使用 FtpWebRequest（WebRequest 子类），HttpClient 不支持 FTP 协议，.NET 无替代 API，属合法遗留用法 -->
       SYSLIB0014
     </NoWarn>

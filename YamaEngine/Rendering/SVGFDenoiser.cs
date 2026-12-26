@@ -549,7 +549,6 @@ namespace YamaEngine.Rendering
                     float sumWeight = 0.0f;
 
                     float sigmaZ = _config.DisocclusionDepthThreshold * 2.0f;
-                    float sigmaN = 0.1f;
                     float phiColor = 0.25f * (1.0f - normVar) + 0.02f; // 颜色相似性阈值
 
                     for (int dy = -radius; dy <= radius; dy++)

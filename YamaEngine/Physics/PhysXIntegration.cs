@@ -166,7 +166,6 @@ namespace YamaEngine.Physics
         private IntPtr _physics;
         private IntPtr _scene;
         private IntPtr _cooking;
-        private IntPtr _pvd; // 调试用
 
         // 资源追踪
         private readonly List<IntPtr> _bodies = new();

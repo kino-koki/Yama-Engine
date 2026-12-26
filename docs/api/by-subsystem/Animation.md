@@ -11,7 +11,7 @@
 | 类型声明 | 374 |
 | 公开/受保护成员 | 2682 |
 | 带 XML/行注释的类型 | 333 |
-| 源码行数（含注释与空行） | 28389 |
+| 源码行数（含注释与空行） | 28386 |
 | 涉及命名空间 | 7 |
 
 ---
@@ -903,7 +903,7 @@
 
 ### 源文件 `YamaEngine/Animation/AnimMontageSystem.cs`
 
-该文件 638 行；下列 8 个类型声明。
+该文件 635 行；下列 8 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `YamaEngine.Skinning`
 
 #### `YamaEngine.Animation.MontageSection`
@@ -1051,20 +1051,20 @@
 | `bool IsBlendingOut` | 356 | summary>是否正在淡出。</summary> |
 | `bool IsFinished` | 359 | summary>是否已完成。</summary> |
 | `MontageSyncGroup? SyncGroup` | 362 | summary>可选同步组。</summary> |
-| `Action<MontageInstance>? OnFinished` | 370 | summary>完成回调。</summary> |
-| `Action<MontageInstance>? OnInterrupted` | 373 | summary>中断回调。</summary> |
-| `Action<MontageInstance, string>? OnSectionEnd` | 376 | summary>段结束回调。</summary> |
-| `Action<MontageInstance, BranchPoint>? OnBranchPoint` | 379 | summary>分支点触发回调。</summary> |
-| `MontageInstance(AnimMontage montage, Skeleton skeleton)` | 382 | summary>构造函数。</summary> |
-| `void StartBlendIn(float? blendTime = null)` | 398 | summary>开始淡入。</summary> |
-| `void StartBlendOut(float? blendTime = null)` | 409 | summary>开始淡出。</summary> |
-| `void Update(float deltaTime)` | 421 | summary>每帧更新。</summary> |
-| `void JumpToSection(string sectionName)` | 501 | summary>跳转到指定段。</summary> |
-| `void JumpToSection(int sectionIndex)` | 508 | summary>跳转到指定段索引。</summary> |
-| `void SetNormalizedTime(float normalizedTime)` | 522 | summary>设置标准化时间。</summary> |
-| `AnimPoseOutput? SampleCurrentPose()` | 580 | summary>采样当前帧的蒙太奇姿态。</summary> |
-| `bool UsesSlot(string slotName)` | 623 | summary>检查是否使用指定插槽。</summary> |
-| `float GetSlotWeight(string slotName)` | 633 | summary>获取指定插槽的混合权重。</summary> |
+| `Action<MontageInstance>? OnFinished` | 369 | summary>完成回调。</summary> |
+| `Action<MontageInstance>? OnInterrupted` | 372 | summary>中断回调。</summary> |
+| `Action<MontageInstance, string>? OnSectionEnd` | 375 | summary>段结束回调。</summary> |
+| `Action<MontageInstance, BranchPoint>? OnBranchPoint` | 378 | summary>分支点触发回调。</summary> |
+| `MontageInstance(AnimMontage montage, Skeleton skeleton)` | 381 | summary>构造函数。</summary> |
+| `void StartBlendIn(float? blendTime = null)` | 397 | summary>开始淡入。</summary> |
+| `void StartBlendOut(float? blendTime = null)` | 407 | summary>开始淡出。</summary> |
+| `void Update(float deltaTime)` | 419 | summary>每帧更新。</summary> |
+| `void JumpToSection(string sectionName)` | 499 | summary>跳转到指定段。</summary> |
+| `void JumpToSection(int sectionIndex)` | 506 | summary>跳转到指定段索引。</summary> |
+| `void SetNormalizedTime(float normalizedTime)` | 519 | summary>设置标准化时间。</summary> |
+| `AnimPoseOutput? SampleCurrentPose()` | 577 | summary>采样当前帧的蒙太奇姿态。</summary> |
+| `bool UsesSlot(string slotName)` | 620 | summary>检查是否使用指定插槽。</summary> |
+| `float GetSlotWeight(string slotName)` | 630 | summary>获取指定插槽的混合权重。</summary> |
 
 ### 源文件 `YamaEngine/Animation/AnimNodeScriptSystem.cs`
 

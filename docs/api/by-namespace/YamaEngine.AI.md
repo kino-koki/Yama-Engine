@@ -246,7 +246,7 @@
 | `SlotAssignmentStrategy` | `enum` | 0 | `YamaEngine/AI/FormationSystem.cs` | 325 |
 | `SlotAssigner` | `class` | 1 | `YamaEngine/AI/FormationSystem.cs` | 338 |
 | `FormationSystem` | `class` | 22 | `YamaEngine/AI/FormationSystem.cs` | 473 |
-| `FormationDebugData` | `class` | 3 | `YamaEngine/AI/FormationSystem.cs` | 693 |
+| `FormationDebugData` | `class` | 3 | `YamaEngine/AI/FormationSystem.cs` | 692 |
 | `WorldState` | `class` | 17 | `YamaEngine/AI/GOAPPlanner.cs` | 34 |
 | `GOAPActionV2` | `class` | 16 | `YamaEngine/AI/GOAPPlanner.cs` | 127 |
 | `GOAPGoalV2` | `class` | 10 | `YamaEngine/AI/GOAPPlanner.cs` | 182 |

@@ -1403,7 +1403,6 @@ namespace YamaEngine.Materials
             sb.AppendLine();
 
             // 像素输入结构
-            int texCoordOffset = 1;
             sb.AppendLine("struct PixelInput");
             sb.AppendLine("{");
             sb.AppendLine("    float4 Position : SV_POSITION;");

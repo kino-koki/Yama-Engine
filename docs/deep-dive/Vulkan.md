@@ -10,7 +10,7 @@
 | C# 文件 | 17 |
 | 类型声明 | 250 |
 | 公开/受保护成员 | 2150 |
-| 源码行数 | 20802 |
+| 源码行数 | 20798 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 8.6 |
@@ -29,13 +29,13 @@
 | --- | ---: | ---: | ---: |
 | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 2412 | 10 | 255 |
 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1969 | 29 | 140 |
-| `YamaEngine/Vulkan/VulkanDevice.cs` | 1740 | 3 | 51 |
+| `YamaEngine/Vulkan/VulkanDevice.cs` | 1737 | 3 | 51 |
 | `YamaEngine/Vulkan/VulkanInterop.cs` | 1710 | 55 | 685 |
 | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1709 | 5 | 98 |
 | `YamaEngine/Vulkan/VulkanPipelineCache.cs` | 1427 | 18 | 107 |
 | `YamaEngine/Vulkan/VulkanShaderManager.cs` | 1193 | 22 | 124 |
 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 1131 | 18 | 128 |
-| `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1097 | 19 | 104 |
+| `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1096 | 19 | 104 |
 | `YamaEngine/Vulkan/VulkanResources.cs` | 1092 | 8 | 69 |
 | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 824 | 6 | 33 |
 | `YamaEngine/Vulkan/VulkanBarrierOptimizer.cs` | 817 | 13 | 86 |
@@ -49,13 +49,13 @@
 
 - `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` — 2412 行
 - `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` — 1969 行
-- `YamaEngine/Vulkan/VulkanDevice.cs` — 1740 行
+- `YamaEngine/Vulkan/VulkanDevice.cs` — 1737 行
 - `YamaEngine/Vulkan/VulkanInterop.cs` — 1710 行
 - `YamaEngine/Vulkan/VulkanCommandList.cs` — 1709 行
 - `YamaEngine/Vulkan/VulkanPipelineCache.cs` — 1427 行
 - `YamaEngine/Vulkan/VulkanShaderManager.cs` — 1193 行
 - `YamaEngine/Vulkan/VulkanSyncManager.cs` — 1131 行
-- `YamaEngine/Vulkan/VulkanQueryPool.cs` — 1097 行
+- `YamaEngine/Vulkan/VulkanQueryPool.cs` — 1096 行
 - `YamaEngine/Vulkan/VulkanResources.cs` — 1092 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
@@ -267,15 +267,15 @@
 | `QueryPoolStats` | `struct` | 7 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 141 |
 | `QueryPool` | `class` | 11 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 163 |
 | `TimestampQueryManager` | `class` | 11 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 266 |
-| `OcclusionQueryManager` | `class` | 7 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 454 |
-| `PipelineStatsQueryManager` | `class` | 6 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 564 |
-| `VulkanQueryPoolManager` | `class` | 11 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 693 |
-| `GpuProfiler` | `class` | 8 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 816 |
-| `FrameTimeTracker` | `class` | 5 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 921 |
-| `QueryPoolMonitor` | `class` | 4 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 976 |
-| `QueryPoolStatsExporter` | `class` | 1 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1023 |
-| `QueryPoolVersion` | `class` | 2 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1042 |
-| `QueryPoolTestStub` | `class` | 3 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1052 |
+| `OcclusionQueryManager` | `class` | 7 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 453 |
+| `PipelineStatsQueryManager` | `class` | 6 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 563 |
+| `VulkanQueryPoolManager` | `class` | 11 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 692 |
+| `GpuProfiler` | `class` | 8 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 815 |
+| `FrameTimeTracker` | `class` | 5 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 920 |
+| `QueryPoolMonitor` | `class` | 4 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 975 |
+| `QueryPoolStatsExporter` | `class` | 1 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1022 |
+| `QueryPoolVersion` | `class` | 2 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1041 |
+| `QueryPoolTestStub` | `class` | 3 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1051 |
 | `VkFormatMapper` | `class` | 16 | `YamaEngine/Vulkan/VulkanResources.cs` | 17 |
 | `VkHelper` | `class` | 5 | `YamaEngine/Vulkan/VulkanResources.cs` | 363 |
 | `VkAllocation` | `struct` | 6 | `YamaEngine/Vulkan/VulkanResources.cs` | 409 |

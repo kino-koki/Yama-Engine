@@ -24,7 +24,7 @@
 | `AnimGraphEditorPanel` | `AnimGraphEditorPanel` | `AnimGraphEditorPanel(Skeleton? skeleton = null)` | `YamaEngine/Editor/Panels/AnimGraphEditorPanel.cs` | 47 |
 | `AudioMs` | `FrameTimeBreakdown` | `float AudioMs` | `YamaEngine/Editor/Panels/StatsPanel.cs` | 30 |
 | `AudioSettingsPanel` | `AudioSettingsPanel` | `AudioSettingsPanel() : base("音频设置", "AudioSettings")` | `YamaEngine/Editor/Panels/AudioSettingsPanel.cs` | 31 |
-| `BindTerrain` | `TerrainEditorPanel` | `void BindTerrain(TerrainComponent component)` | `YamaEngine/Editor/Panels/TerrainEditorPanel.cs` | 88 |
+| `BindTerrain` | `TerrainEditorPanel` | `void BindTerrain(TerrainComponent component)` | `YamaEngine/Editor/Panels/TerrainEditorPanel.cs` | 87 |
 | `BlueprintEditorPanel` | `BlueprintEditorPanel` | `BlueprintEditorPanel() : base("蓝图编辑器", "BlueprintEditor")` | `YamaEngine/Editor/Panels/BlueprintEditorPanel.cs` | 43 |
 | `BuildPreview` | `AnimGraphEditorPanel` | `void BuildPreview()` | `YamaEngine/Editor/Panels/AnimGraphEditorPanel.cs` | 87 |
 | `Camera` | `EcsEntitySnapshot` | `CameraComponent? Camera` | `YamaEngine/Editor/Panels/EcsCommands.cs` | 49 |
@@ -154,7 +154,7 @@
 | `OnDraw` | `ModelingPanel` | `override void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/ModelingPanel.cs` | 80 |
 | `OnDraw` | `OutlinerPanel` | `override unsafe void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/OutlinerPanel.cs` | 46 |
 | `OnDraw` | `StatsPanel` | `override void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/StatsPanel.cs` | 123 |
-| `OnDraw` | `TerrainEditorPanel` | `override void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/TerrainEditorPanel.cs` | 97 |
+| `OnDraw` | `TerrainEditorPanel` | `override void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/TerrainEditorPanel.cs` | 96 |
 | `OnDraw` | `ToolbarPanel` | `override void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/ToolbarPanel.cs` | 60 |
 | `OnEntityCreated` | `EcsAssetDropHandler` | `event Action<int>? OnEntityCreated` | `YamaEngine/Editor/Panels/EcsAssetDropHandler.cs` | 36 |
 | `OnEntityCreated` | `EcsHierarchyPanel` | `event Action<int>? OnEntityCreated` | `YamaEngine/Editor/Panels/ECSHierarchyPanel.cs` | 52 |
@@ -222,7 +222,7 @@
 | `StateCount` | `AnimGraphEditorPanel` | `int StateCount` | `YamaEngine/Editor/Panels/AnimGraphEditorPanel.cs` | 117 |
 | `StatsPanel` | `StatsPanel` | `StatsPanel() : base("统计", "Stats")` | `YamaEngine/Editor/Panels/StatsPanel.cs` | 98 |
 | `Tag` | `EcsEntitySnapshot` | `TagComponent? Tag` | `YamaEngine/Editor/Panels/EcsCommands.cs` | 52 |
-| `TerrainEditorPanel` | `TerrainEditorPanel` | `TerrainEditorPanel() : base("地形编辑器", "TerrainEditor")` | `YamaEngine/Editor/Panels/TerrainEditorPanel.cs` | 81 |
+| `TerrainEditorPanel` | `TerrainEditorPanel` | `TerrainEditorPanel() : base("地形编辑器", "TerrainEditor")` | `YamaEngine/Editor/Panels/TerrainEditorPanel.cs` | 80 |
 | `TextureBytes` | `MemoryStats` | `long TextureBytes` | `YamaEngine/Editor/Panels/StatsPanel.cs` | 41 |
 | `TickPreview` | `AnimGraphEditorPanel` | `void TickPreview(float deltaTime)` | `YamaEngine/Editor/Panels/AnimGraphEditorPanel.cs` | 106 |
 | `TimelineEditorPanel` | `TimelineEditorPanel` | `TimelineEditorPanel(EntityComponentSystem ecs,` | `YamaEngine/Editor/Panels/TimelineEditorPanel.cs` | 65 |

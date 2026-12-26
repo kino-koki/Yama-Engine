@@ -11,7 +11,7 @@
 | 类型声明 | 136 |
 | 公开/受保护成员 | 909 |
 | 带 XML/行注释的类型 | 126 |
-| 源码行数（含注释与空行） | 13663 |
+| 源码行数（含注释与空行） | 13662 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -1091,7 +1091,7 @@
 
 ### 源文件 `YamaEngine/Build/BuildPipelineReal.cs`
 
-该文件 3275 行；下列 20 个类型声明。
+该文件 3274 行；下列 20 个类型声明。
 文件级 using（12）：`System`, `System.Collections.Concurrent`, `System.Collections.Generic`, `System.Diagnostics`, `System.IO`, `System.Linq`, `System.Security.Cryptography`, `System.Text`, `System.Text.Json`, `System.Threading`, `System.Threading.Tasks`, `YamaEngine.Assets`
 
 #### `YamaEngine.Build.BuildTarget`
@@ -1346,19 +1346,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `AssetCookerReal(BuildConfig config, IBuildProgress? progress = null)` | 538 |  |
-| `TextureCompressionFormat SelectTextureFormat(AssetDescriptor asset)` | 545 | summary>选择纹理压缩格式</summary> |
-| `byte[] CookTexture(byte[] sourceData, int width, int height, int channels,` | 572 | summary> |
-| `byte[] CookMesh(float[] vertices, int[] indices, float[]? normals,` | 1041 | summary> |
-| `float[] ComputeNormals(float[] vertices, int[] indices)` | 1101 | summary> |
-| `float[] ComputeTangents(float[] vertices, int[] indices, float[] normals, float[]? uvs)` | 1160 | summary> |
-| `byte[] CookAudio(byte[] pcmData, int sampleRate, int channels, int bitsPerSample,` | 1494 | summary> |
-| `byte[] CookShader(string hlslSource, string entryPoint,` | 1814 | summary> |
+| `AssetCookerReal(BuildConfig config, IBuildProgress? progress = null)` | 537 |  |
+| `TextureCompressionFormat SelectTextureFormat(AssetDescriptor asset)` | 544 | summary>选择纹理压缩格式</summary> |
+| `byte[] CookTexture(byte[] sourceData, int width, int height, int channels,` | 571 | summary> |
+| `byte[] CookMesh(float[] vertices, int[] indices, float[]? normals,` | 1040 | summary> |
+| `float[] ComputeNormals(float[] vertices, int[] indices)` | 1100 | summary> |
+| `float[] ComputeTangents(float[] vertices, int[] indices, float[] normals, float[]? uvs)` | 1159 | summary> |
+| `byte[] CookAudio(byte[] pcmData, int sampleRate, int channels, int bitsPerSample,` | 1493 | summary> |
+| `byte[] CookShader(string hlslSource, string entryPoint,` | 1813 | summary> |
 
 #### `YamaEngine.Build.BuildPipelineReal`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Build/BuildPipelineReal.cs:1926`
+- 声明位置：`YamaEngine/Build/BuildPipelineReal.cs:1925`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Build`
@@ -1366,17 +1366,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `BuildStatus Status` | 1936 | summary>当前构建状态</summary> |
-| `BuildResult Build(BuildConfig config, IBuildProgress? progress = null)` | 1948 | summary> |
-| `bool Success` | 2071 |  |
-| `double ElapsedMs` | 2072 |  |
-| `object? Data` | 2073 |  |
-| `List<string> Errors` | 2074 |  |
-| `static byte[] CompressLZ4(byte[] source)` | 2974 | summary> |
-| `static byte[] CompressLZMA(byte[] source)` | 3092 | summary> |
-| `static byte[] CompressZlib(byte[] source)` | 3164 | summary> |
-| `static ulong ComputeFNV1a(string text)` | 3210 | summary>FNV-1a哈希</summary> |
-| `void Cancel()` | 3262 | summary>取消构建</summary> |
+| `BuildStatus Status` | 1935 | summary>当前构建状态</summary> |
+| `BuildResult Build(BuildConfig config, IBuildProgress? progress = null)` | 1947 | summary> |
+| `bool Success` | 2070 |  |
+| `double ElapsedMs` | 2071 |  |
+| `object? Data` | 2072 |  |
+| `List<string> Errors` | 2073 |  |
+| `static byte[] CompressLZ4(byte[] source)` | 2973 | summary> |
+| `static byte[] CompressLZMA(byte[] source)` | 3091 | summary> |
+| `static byte[] CompressZlib(byte[] source)` | 3163 | summary> |
+| `static ulong ComputeFNV1a(string text)` | 3209 | summary>FNV-1a哈希</summary> |
+| `void Cancel()` | 3261 | summary>取消构建</summary> |
 
 ### 源文件 `YamaEngine/Build/BuildProfilerSystem.cs`
 

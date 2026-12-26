@@ -11,7 +11,7 @@
 | 类型声明 | 696 |
 | 公开/受保护成员 | 6323 |
 | 带 XML/行注释的类型 | 618 |
-| 源码行数（含注释与空行） | 67255 |
+| 源码行数（含注释与空行） | 67254 |
 | 涉及命名空间 | 6 |
 
 ---
@@ -6175,7 +6175,7 @@
 
 ### 源文件 `YamaEngine/Physics/PhysXIntegration.cs`
 
-该文件 497 行；下列 8 个类型声明。
+该文件 496 行；下列 8 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`
 
 #### `YamaEngine.Physics.PhysXNative`
@@ -6267,60 +6267,60 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Gravity` | 184 |  |
-| `float FixedTimestep` | 185 |  |
-| `int VelocityIterations` | 186 |  |
-| `int PositionIterations` | 187 |  |
-| `int MaxSubSteps` | 188 |  |
-| `bool EnableCCD` | 189 |  |
-| `bool IsPaused` | 190 |  |
-| `int BodyCount` | 193 |  |
-| `int StaticBodyCount` | 194 |  |
-| `bool IsInitialized` | 195 |  |
-| `event Action<int, int>? OnCollisionEnter` | 197 |  |
-| `event Action<int, int>? OnCollisionStay` | 198 |  |
-| `event Action<int, int>? OnCollisionExit` | 199 |  |
-| `event Action<int, int>? OnTriggerEnter` | 200 |  |
-| `event Action<int, int>? OnTriggerExit` | 201 |  |
-| `void Initialize()` | 204 |  |
-| `IntPtr CreateMaterial(float staticFriction, float dynamicFriction, float restitution)` | 240 |  |
-| `IntPtr GetDefaultMaterial()` | 247 |  |
-| `IntPtr CreateDynamicBody(Vector3 position, Quaternion rotation, float mass, IntPtr shape, bool isKinematic = false)` | 250 |  |
-| `IntPtr CreateStaticBody(Vector3 position, Quaternion rotation, IntPtr shape)` | 265 |  |
-| `IntPtr CreateSphereShape(float radius, IntPtr? material = null)` | 280 |  |
-| `IntPtr CreateBoxShape(Vector3 halfExtents, IntPtr? material = null)` | 289 |  |
-| `IntPtr CreateCapsuleShape(float radius, float halfHeight, IntPtr? material = null)` | 298 |  |
-| `IntPtr CreateTriggerShape(IntPtr geometry, IntPtr? material = null)` | 307 |  |
-| `void BindEntity(int entityId, IntPtr actor)` | 316 |  |
-| `IntPtr GetActorForEntity(int entityId)` | 322 |  |
-| `int GetEntityForActor(IntPtr actor)` | 323 |  |
-| `void RemoveEntityBinding(int entityId)` | 325 |  |
-| `void Step(float deltaTime)` | 335 |  |
-| `bool Raycast(Vector3 origin, Vector3 direction, float maxDistance, out RaycastHit hit)` | 382 |  |
-| `void SetActorPosition(IntPtr actor, Vector3 position)` | 391 |  |
-| `void SetActorRotation(IntPtr actor, Quaternion rotation)` | 397 |  |
-| `Vector3 GetActorPosition(IntPtr actor)` | 404 |  |
-| `void SetLinearVelocity(IntPtr actor, Vector3 velocity)` | 411 |  |
-| `void GetLinearVelocity(IntPtr actor, out Vector3 velocity)` | 412 |  |
-| `void SetAngularVelocity(IntPtr actor, Vector3 velocity)` | 413 |  |
-| `void AddForce(IntPtr actor, Vector3 force, PhysXForceMode mode = PhysXForceMode.Force)` | 414 |  |
-| `void AddTorque(IntPtr actor, Vector3 torque, PhysXForceMode mode = PhysXForceMode.Force)` | 415 |  |
-| `void SetMass(IntPtr actor, float mass)` | 416 |  |
-| `float GetMass(IntPtr actor)` | 417 |  |
-| `void SetLinearDamping(IntPtr actor, float damping)` | 418 |  |
-| `void SetAngularDamping(IntPtr actor, float damping)` | 419 |  |
-| `bool IsSleeping(IntPtr actor)` | 420 |  |
-| `void WakeUp(IntPtr actor)` | 421 |  |
-| `void PutToSleep(IntPtr actor)` | 422 |  |
-| `void DestroyActor(IntPtr actor)` | 425 |  |
-| `void DestroyShape(IntPtr shape)` | 434 |  |
-| `void Clear()` | 442 |  |
-| `void Dispose()` | 452 |  |
+| `Vector3 Gravity` | 183 |  |
+| `float FixedTimestep` | 184 |  |
+| `int VelocityIterations` | 185 |  |
+| `int PositionIterations` | 186 |  |
+| `int MaxSubSteps` | 187 |  |
+| `bool EnableCCD` | 188 |  |
+| `bool IsPaused` | 189 |  |
+| `int BodyCount` | 192 |  |
+| `int StaticBodyCount` | 193 |  |
+| `bool IsInitialized` | 194 |  |
+| `event Action<int, int>? OnCollisionEnter` | 196 |  |
+| `event Action<int, int>? OnCollisionStay` | 197 |  |
+| `event Action<int, int>? OnCollisionExit` | 198 |  |
+| `event Action<int, int>? OnTriggerEnter` | 199 |  |
+| `event Action<int, int>? OnTriggerExit` | 200 |  |
+| `void Initialize()` | 203 |  |
+| `IntPtr CreateMaterial(float staticFriction, float dynamicFriction, float restitution)` | 239 |  |
+| `IntPtr GetDefaultMaterial()` | 246 |  |
+| `IntPtr CreateDynamicBody(Vector3 position, Quaternion rotation, float mass, IntPtr shape, bool isKinematic = false)` | 249 |  |
+| `IntPtr CreateStaticBody(Vector3 position, Quaternion rotation, IntPtr shape)` | 264 |  |
+| `IntPtr CreateSphereShape(float radius, IntPtr? material = null)` | 279 |  |
+| `IntPtr CreateBoxShape(Vector3 halfExtents, IntPtr? material = null)` | 288 |  |
+| `IntPtr CreateCapsuleShape(float radius, float halfHeight, IntPtr? material = null)` | 297 |  |
+| `IntPtr CreateTriggerShape(IntPtr geometry, IntPtr? material = null)` | 306 |  |
+| `void BindEntity(int entityId, IntPtr actor)` | 315 |  |
+| `IntPtr GetActorForEntity(int entityId)` | 321 |  |
+| `int GetEntityForActor(IntPtr actor)` | 322 |  |
+| `void RemoveEntityBinding(int entityId)` | 324 |  |
+| `void Step(float deltaTime)` | 334 |  |
+| `bool Raycast(Vector3 origin, Vector3 direction, float maxDistance, out RaycastHit hit)` | 381 |  |
+| `void SetActorPosition(IntPtr actor, Vector3 position)` | 390 |  |
+| `void SetActorRotation(IntPtr actor, Quaternion rotation)` | 396 |  |
+| `Vector3 GetActorPosition(IntPtr actor)` | 403 |  |
+| `void SetLinearVelocity(IntPtr actor, Vector3 velocity)` | 410 |  |
+| `void GetLinearVelocity(IntPtr actor, out Vector3 velocity)` | 411 |  |
+| `void SetAngularVelocity(IntPtr actor, Vector3 velocity)` | 412 |  |
+| `void AddForce(IntPtr actor, Vector3 force, PhysXForceMode mode = PhysXForceMode.Force)` | 413 |  |
+| `void AddTorque(IntPtr actor, Vector3 torque, PhysXForceMode mode = PhysXForceMode.Force)` | 414 |  |
+| `void SetMass(IntPtr actor, float mass)` | 415 |  |
+| `float GetMass(IntPtr actor)` | 416 |  |
+| `void SetLinearDamping(IntPtr actor, float damping)` | 417 |  |
+| `void SetAngularDamping(IntPtr actor, float damping)` | 418 |  |
+| `bool IsSleeping(IntPtr actor)` | 419 |  |
+| `void WakeUp(IntPtr actor)` | 420 |  |
+| `void PutToSleep(IntPtr actor)` | 421 |  |
+| `void DestroyActor(IntPtr actor)` | 424 |  |
+| `void DestroyShape(IntPtr shape)` | 433 |  |
+| `void Clear()` | 441 |  |
+| `void Dispose()` | 451 |  |
 
 #### `YamaEngine.Physics.PhysXPhysicsSystem`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/PhysXIntegration.cs:466`
+- 声明位置：`YamaEngine/Physics/PhysXIntegration.cs:465`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Physics`
@@ -6328,18 +6328,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static PhysXPhysicsSystem Instance` | 468 |  |
-| `PhysXWorld World` | 469 |  |
-| `bool IsRunning` | 470 |  |
-| `void Initialize()` | 472 |  |
-| `void Update(float deltaTime)` | 478 |  |
-| `void Shutdown()` | 484 |  |
-| `void SetGravity(Vector3 gravity)` | 490 |  |
-| `Vector3 GetGravity()` | 491 |  |
-| `void Pause()` | 492 |  |
-| `void Resume()` | 493 |  |
-| `int GetBodyCount()` | 494 |  |
-| `int GetStaticBodyCount()` | 495 |  |
+| `static PhysXPhysicsSystem Instance` | 467 |  |
+| `PhysXWorld World` | 468 |  |
+| `bool IsRunning` | 469 |  |
+| `void Initialize()` | 471 |  |
+| `void Update(float deltaTime)` | 477 |  |
+| `void Shutdown()` | 483 |  |
+| `void SetGravity(Vector3 gravity)` | 489 |  |
+| `Vector3 GetGravity()` | 490 |  |
+| `void Pause()` | 491 |  |
+| `void Resume()` | 492 |  |
+| `int GetBodyCount()` | 493 |  |
+| `int GetStaticBodyCount()` | 494 |  |
 
 ### 源文件 `YamaEngine/Physics/PhysicsDebugger.cs`
 

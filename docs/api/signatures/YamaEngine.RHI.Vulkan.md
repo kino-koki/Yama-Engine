@@ -33,7 +33,7 @@
 | `AcquireNextImage` | `SwapchainApi` | `Result AcquireNextImage(Device device, SwapchainKHR swapchain, ulong timeout,` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 88 |
 | `AcquireNextImage` | `VulkanSwapChain` | `uint AcquireNextImage(ulong timeout = ulong.MaxValue)` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 386 |
 | `AcquireNextImageKHR` | `VkApi` | `VkResult AcquireNextImageKHR(ulong swapchain, ulong timeout, ulong semaphore, ulong fence, uint* pImageIndex)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1689 |
-| `AdapterName` | `VulkanDevice` | `override unsafe string AdapterName` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1123 |
+| `AdapterName` | `VulkanDevice` | `override unsafe string AdapterName` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1120 |
 | `AddressModeU` | `VkComponentSwizzle` | `VkSamplerAddressMode AddressModeU` | `YamaEngine/Vulkan/VulkanInterop.cs` | 705 |
 | `AddressModeV` | `VkComponentSwizzle` | `VkSamplerAddressMode AddressModeV` | `YamaEngine/Vulkan/VulkanInterop.cs` | 706 |
 | `AddressModeW` | `VkComponentSwizzle` | `VkSamplerAddressMode AddressModeW` | `YamaEngine/Vulkan/VulkanInterop.cs` | 707 |
@@ -132,8 +132,8 @@
 | `CompareOp` | `VkComponentSwizzle` | `VkCompareOp CompareOp` | `YamaEngine/Vulkan/VulkanInterop.cs` | 830 |
 | `Compile` | `VulkanShaderCompiler` | `byte[] Compile(string source, string entryPoint, RHIShaderStage stage, string fileName = "shader.glsl")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 205 |
 | `CompileFromFile` | `VulkanShaderCompiler` | `byte[] CompileFromFile(string path, string entryPoint, RHIShaderStage stage)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 263 |
-| `CompileShader` | `VulkanDevice` | `override RHIShaderBytecode CompileShader(string hlslSource, string entryPoint,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1647 |
-| `CompileShaderFromFile` | `VulkanDevice` | `override RHIShaderBytecode CompileShaderFromFile(string filePath, string entryPoint,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1661 |
+| `CompileShader` | `VulkanDevice` | `override RHIShaderBytecode CompileShader(string hlslSource, string entryPoint,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1644 |
+| `CompileShaderFromFile` | `VulkanDevice` | `override RHIShaderBytecode CompileShaderFromFile(string filePath, string entryPoint,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1658 |
 | `CompletedValue` | `VulkanFence` | `override ulong CompletedValue` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 45 |
 | `Components` | `VkComponentSwizzle` | `VkComponentMapping Components` | `YamaEngine/Vulkan/VulkanInterop.cs` | 692 |
 | `CompositeAlpha` | `VkComponentSwizzle` | `VkCompositeAlphaFlagsKHR CompositeAlpha` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1211 |
@@ -143,51 +143,51 @@
 | `CopyTextureRegion` | `VulkanCommandList` | `override void CopyTextureRegion(RHITexture dst, uint dstSubresource, uint dstX, uint dstY, uint dstZ,` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 650 |
 | `CopyTextureRegion` | `VulkanCommandList` | `void CopyTextureRegion(RHITexture dst, int dstX, int dstY, int dstZ,` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 658 |
 | `CreateBuffer` | `VkApi` | `VkResult CreateBuffer(VkBufferCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pBuffer)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1541 |
-| `CreateBuffer` | `VulkanDevice` | `override RHIBuffer CreateBuffer(in RHIBufferDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1217 |
+| `CreateBuffer` | `VulkanDevice` | `override RHIBuffer CreateBuffer(in RHIBufferDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1214 |
 | `CreateCBV` | `VulkanDescriptorManager` | `RHIDescriptorHandle CreateCBV(VulkanBuffer buffer, RHICBVDesc? desc)` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 432 |
-| `CreateCBV` | `VulkanDevice` | `override RHIDescriptorHandle CreateCBV(RHIBuffer buffer, ulong offset, uint sizeInBytes)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1401 |
+| `CreateCBV` | `VulkanDevice` | `override RHIDescriptorHandle CreateCBV(RHIBuffer buffer, ulong offset, uint sizeInBytes)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1398 |
 | `CreateCombinedImageSampler` | `VulkanDescriptorManager` | `RHIDescriptorHandle CreateCombinedImageSampler(VulkanTexture texture, RHISamplerDesc samplerDesc)` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 710 |
-| `CreateCommandList` | `VulkanDevice` | `override RHICommandList CreateCommandList(RHIQueueType type, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1593 |
+| `CreateCommandList` | `VulkanDevice` | `override RHICommandList CreateCommandList(RHIQueueType type, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1590 |
 | `CreateCommandPool` | `VkApi` | `VkResult CreateCommandPool(VkCommandPoolCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pPool)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1605 |
-| `CreateCommittedBuffer` | `VulkanDevice` | `override RHIBuffer CreateCommittedBuffer(in RHIBufferDesc desc, byte[] initialData, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1237 |
-| `CreateComputePipelineState` | `VulkanDevice` | `override RHIPipelineState CreateComputePipelineState(in RHIComputePipelineDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1548 |
+| `CreateCommittedBuffer` | `VulkanDevice` | `override RHIBuffer CreateCommittedBuffer(in RHIBufferDesc desc, byte[] initialData, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1234 |
+| `CreateComputePipelineState` | `VulkanDevice` | `override RHIPipelineState CreateComputePipelineState(in RHIComputePipelineDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1545 |
 | `CreateComputePipelines` | `VkApi` | `VkResult CreateComputePipelines(ulong cache, uint count, VkComputePipelineCreateInfo* pCreateInfos, IntPtr pAllocator, ulong* pPipelines)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1587 |
 | `CreateDSV` | `VulkanDescriptorManager` | `RHIDescriptorHandle CreateDSV(VulkanTexture texture, int mipSlice, int arraySlice)` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 618 |
-| `CreateDSV` | `VulkanDevice` | `override RHIDescriptorHandle CreateDSV(RHITexture texture, uint mipSlice = 0, uint arraySlice = 0)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1447 |
-| `CreateDescriptorHeap` | `VulkanDevice` | `override RHIDescriptorHeap CreateDescriptorHeap(RHIDescriptorHeapType type,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1390 |
+| `CreateDSV` | `VulkanDevice` | `override RHIDescriptorHandle CreateDSV(RHITexture texture, uint mipSlice = 0, uint arraySlice = 0)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1444 |
+| `CreateDescriptorHeap` | `VulkanDevice` | `override RHIDescriptorHeap CreateDescriptorHeap(RHIDescriptorHeapType type,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1387 |
 | `CreateDescriptorPool` | `VkApi` | `VkResult CreateDescriptorPool(VkDescriptorPoolCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pPool)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1595 |
 | `CreateDescriptorSetLayout` | `VkApi` | `VkResult CreateDescriptorSetLayout(VkDescriptorSetLayoutCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pSetLayout)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1591 |
 | `CreateDevice` | `VkApi` | `VkResult CreateDevice(ulong physicalDevice, VkDeviceCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pDevice)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1533 |
 | `CreateFence` | `VkApi` | `VkResult CreateFence(VkFenceCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pFence)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1627 |
-| `CreateFence` | `VulkanDevice` | `override RHIFence CreateFence(ulong initialValue, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1605 |
-| `CreateGraphicsPipelineState` | `VulkanDevice` | `override RHIPipelineState CreateGraphicsPipelineState(in RHIGraphicsPipelineDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1522 |
+| `CreateFence` | `VulkanDevice` | `override RHIFence CreateFence(ulong initialValue, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1602 |
+| `CreateGraphicsPipelineState` | `VulkanDevice` | `override RHIPipelineState CreateGraphicsPipelineState(in RHIGraphicsPipelineDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1519 |
 | `CreateGraphicsPipelines` | `VkApi` | `VkResult CreateGraphicsPipelines(ulong cache, uint count, VkGraphicsPipelineCreateInfo* pCreateInfos, IntPtr pAllocator, ulong* pPipelines)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1585 |
 | `CreateImage` | `VkApi` | `VkResult CreateImage(VkImageCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pImage)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1547 |
 | `CreateImageView` | `VkApi` | `VkResult CreateImageView(VkImageViewCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pView)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1569 |
 | `CreateInstance` | `VulkanLoader` | `static extern VkResult CreateInstance(VkInstanceCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pInstance)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1289 |
-| `CreateMeshPipelineState` | `VulkanDevice` | `override RHIPipelineState CreateMeshPipelineState(in RHIMeshPipelineDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1567 |
+| `CreateMeshPipelineState` | `VulkanDevice` | `override RHIPipelineState CreateMeshPipelineState(in RHIMeshPipelineDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1564 |
 | `CreatePipelineLayout` | `VkApi` | `VkResult CreatePipelineLayout(VkPipelineLayoutCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pLayout)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1581 |
 | `CreateRTV` | `VulkanDescriptorManager` | `RHIDescriptorHandle CreateRTV(VulkanTexture texture, int mipSlice, int arraySlice)` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 573 |
-| `CreateRTV` | `VulkanDevice` | `override RHIDescriptorHandle CreateRTV(RHITexture texture, uint mipSlice = 0, uint arraySlice = 0)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1441 |
-| `CreateRootSignature` | `VulkanDevice` | `override RHIRootSignature CreateRootSignature(in RHIRootSignatureDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1507 |
+| `CreateRTV` | `VulkanDevice` | `override RHIDescriptorHandle CreateRTV(RHITexture texture, uint mipSlice = 0, uint arraySlice = 0)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1438 |
+| `CreateRootSignature` | `VulkanDevice` | `override RHIRootSignature CreateRootSignature(in RHIRootSignatureDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1504 |
 | `CreateSRV` | `VulkanDescriptorManager` | `RHIDescriptorHandle CreateSRV(RHIResource resource, RHISRVDesc? desc)` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 465 |
-| `CreateSRV` | `VulkanDevice` | `override RHIDescriptorHandle CreateSRV(RHIBuffer buffer, RHIFormat format,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1412 |
-| `CreateSRV` | `VulkanDevice` | `override RHIDescriptorHandle CreateSRV(RHITexture texture, uint mostDetailedMip = 0, uint mipLevels = 0)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1455 |
-| `CreateSRV` | `VulkanDevice` | `override RHIDescriptorHandle CreateSRV(RHITexture texture, RHISRVDesc desc)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1480 |
+| `CreateSRV` | `VulkanDevice` | `override RHIDescriptorHandle CreateSRV(RHIBuffer buffer, RHIFormat format,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1409 |
+| `CreateSRV` | `VulkanDevice` | `override RHIDescriptorHandle CreateSRV(RHITexture texture, uint mostDetailedMip = 0, uint mipLevels = 0)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1452 |
+| `CreateSRV` | `VulkanDevice` | `override RHIDescriptorHandle CreateSRV(RHITexture texture, RHISRVDesc desc)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1477 |
 | `CreateSampler` | `VkApi` | `VkResult CreateSampler(VkSamplerCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pSampler)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1573 |
-| `CreateSampler` | `VulkanDevice` | `override RHIDescriptorHandle CreateSampler(RHISamplerDesc desc)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1495 |
+| `CreateSampler` | `VulkanDevice` | `override RHIDescriptorHandle CreateSampler(RHISamplerDesc desc)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1492 |
 | `CreateSemaphore` | `VkApi` | `VkResult CreateSemaphore(VkSemaphoreCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pSemaphore)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1623 |
 | `CreateShaderModule` | `VkApi` | `VkResult CreateShaderModule(VkShaderModuleCreateInfo* pCreateInfo, IntPtr pAllocator, out ulong pModule)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1577 |
-| `CreateSwapChain` | `VulkanDevice` | `override RHISwapChain CreateSwapChain(IntPtr hwnd, int width, int height,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1619 |
+| `CreateSwapChain` | `VulkanDevice` | `override RHISwapChain CreateSwapChain(IntPtr hwnd, int width, int height,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1616 |
 | `CreateSwapchain` | `SwapchainApi` | `Result CreateSwapchain(Device device, SwapchainCreateInfoKHR* pCreateInfo, AllocationCallbacks* pAllocator,` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 76 |
 | `CreateSwapchainKHR` | `VkApi` | `VkResult CreateSwapchainKHR(VkSwapchainCreateInfoKHR* pCreateInfo, IntPtr pAllocator, out ulong pSwapchain)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1683 |
-| `CreateTexture` | `VulkanDevice` | `override RHITexture CreateTexture(in RHITextureDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1227 |
+| `CreateTexture` | `VulkanDevice` | `override RHITexture CreateTexture(in RHITextureDesc desc, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1224 |
 | `CreateUAV` | `VulkanDescriptorManager` | `RHIDescriptorHandle CreateUAV(RHIResource resource, RHIUAVDesc? desc)` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 519 |
-| `CreateUAV` | `VulkanDevice` | `override RHIDescriptorHandle CreateUAV(RHIBuffer buffer, RHIFormat format,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1426 |
-| `CreateUAV` | `VulkanDevice` | `override RHIDescriptorHandle CreateUAV(RHITexture texture, uint mipSlice = 0)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1468 |
-| `CreateUAV` | `VulkanDevice` | `override RHIDescriptorHandle CreateUAV(RHITexture texture, RHIUAVDesc desc)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1486 |
+| `CreateUAV` | `VulkanDevice` | `override RHIDescriptorHandle CreateUAV(RHIBuffer buffer, RHIFormat format,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1423 |
+| `CreateUAV` | `VulkanDevice` | `override RHIDescriptorHandle CreateUAV(RHITexture texture, uint mipSlice = 0)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1465 |
+| `CreateUAV` | `VulkanDevice` | `override RHIDescriptorHandle CreateUAV(RHITexture texture, RHIUAVDesc desc)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1483 |
 | `CreateUpdateTemplate` | `VulkanDescriptorManager` | `DescriptorUpdateTemplate CreateUpdateTemplate(` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 741 |
-| `CreateUploadBuffer` | `VulkanDevice` | `override RHIBuffer CreateUploadBuffer(ulong sizeInBytes, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1257 |
+| `CreateUploadBuffer` | `VulkanDevice` | `override RHIBuffer CreateUploadBuffer(ulong sizeInBytes, string name = "")` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1254 |
 | `CreateView` | `VulkanTexture` | `ImageView CreateView(uint baseMip, uint levelCount, uint baseLayer, uint layerCount)` | `YamaEngine/Vulkan/VulkanResources.cs` | 962 |
 | `CullMode` | `VkComponentSwizzle` | `VkCullModeFlags CullMode` | `YamaEngine/Vulkan/VulkanInterop.cs` | 801 |
 | `CurrentBackBufferIndex` | `VulkanSwapChain` | `override int CurrentBackBufferIndex` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 540 |
@@ -196,8 +196,8 @@
 | `CurrentState` | `VulkanTexture` | `override RHIResourceState CurrentState` | `YamaEngine/Vulkan/VulkanResources.cs` | 990 |
 | `CurrentTransform` | `VkComponentSwizzle` | `uint CurrentTransform` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1182 |
 | `DataSize` | `VkComponentSwizzle` | `ulong DataSize` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1262 |
-| `DedicatedSystemMemory` | `VulkanDevice` | `override ulong DedicatedSystemMemory` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1148 |
-| `DedicatedVideoMemory` | `VulkanDevice` | `override ulong DedicatedVideoMemory` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1133 |
+| `DedicatedSystemMemory` | `VulkanDevice` | `override ulong DedicatedSystemMemory` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1145 |
+| `DedicatedVideoMemory` | `VulkanDevice` | `override ulong DedicatedVideoMemory` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1130 |
 | `Depth` | `VkComponentSwizzle` | `float Depth` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1161 |
 | `DepthAttachmentFormat` | `VkComponentSwizzle` | `VkFormat DepthAttachmentFormat` | `YamaEngine/Vulkan/VulkanInterop.cs` | 952 |
 | `DepthBiasClamp` | `VkComponentSwizzle` | `Bool32 DepthBiasClamp` | `YamaEngine/Vulkan/VulkanInterop.cs` | 523 |
@@ -259,7 +259,7 @@
 | `Dispose` | `VulkanCommandQueue` | `override void Dispose()` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 351 |
 | `Dispose` | `VulkanDescriptorHeap` | `override void Dispose()` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 203 |
 | `Dispose` | `VulkanDescriptorManager` | `void Dispose()` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 791 |
-| `Dispose` | `VulkanDevice` | `override void Dispose()` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1693 |
+| `Dispose` | `VulkanDevice` | `override void Dispose()` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1690 |
 | `Dispose` | `VulkanFence` | `override void Dispose()` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 82 |
 | `Dispose` | `VulkanPipelineState` | `override void Dispose()` | `YamaEngine/Vulkan/VulkanPipeline.cs` | 671 |
 | `Dispose` | `VulkanRootSignature` | `override unsafe void Dispose()` | `YamaEngine/Vulkan/VulkanPipeline.cs` | 94 |
@@ -365,7 +365,7 @@
 | `GetBackBuffer` | `VulkanSwapChain` | `override RHITexture GetBackBuffer(int index)` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 546 |
 | `GetBackBufferRTV` | `VulkanSwapChain` | `override RHIDescriptorHandle GetBackBufferRTV(int index)` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 579 |
 | `GetBufferMemoryRequirements` | `VkApi` | `void GetBufferMemoryRequirements(ulong buffer, VkMemoryRequirements* pMemReq)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1545 |
-| `GetCommandQueue` | `VulkanDevice` | `override RHICommandQueue GetCommandQueue(RHIQueueType type)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1199 |
+| `GetCommandQueue` | `VulkanDevice` | `override RHICommandQueue GetCommandQueue(RHIQueueType type)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1196 |
 | `GetCurrentBackBuffer` | `VulkanSwapChain` | `override RHITexture GetCurrentBackBuffer()` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 594 |
 | `GetCurrentBackBufferRTV` | `VulkanSwapChain` | `override RHIDescriptorHandle GetCurrentBackBufferRTV()` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 602 |
 | `GetCurrentImage` | `VulkanSwapChain` | `Image GetCurrentImage()` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 454 |
@@ -399,7 +399,7 @@
 | `GetPhysicalDeviceSurfacePresentModesKHR` | `VkApi` | `VkResult GetPhysicalDeviceSurfacePresentModesKHR(ulong physicalDevice, ulong surface, uint* pCount, VkPresentModeKHR* pModes)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1697 |
 | `GetPhysicalDeviceWin32PresentationSupportKHR` | `SwapchainApi` | `Bool32 GetPhysicalDeviceWin32PresentationSupportKHR(PhysicalDevice physicalDevice, uint queueFamily)` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 103 |
 | `GetPhysicalDeviceWin32PresentationSupportKHR` | `VkApi` | `Bool32 GetPhysicalDeviceWin32PresentationSupportKHR(ulong physicalDevice, uint queueFamilyIndex)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1701 |
-| `GetPipelineCacheData` | `VulkanDevice` | `byte[] GetPipelineCacheData()` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1050 |
+| `GetPipelineCacheData` | `VulkanDevice` | `byte[] GetPipelineCacheData()` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1047 |
 | `GetRTV` | `VulkanDescriptorManager` | `ImageView GetRTV(RHIDescriptorHandle handle)` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 659 |
 | `GetRTVTexture` | `VulkanDescriptorManager` | `VulkanTexture GetRTVTexture(RHIDescriptorHandle handle)` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 671 |
 | `GetSampler` | `SamplerCache` | `Sampler GetSampler(int index)` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 244 |
@@ -480,7 +480,7 @@
 | `MaxDescriptorSetUniformBuffersDynamic` | `VkComponentSwizzle` | `uint MaxDescriptorSetUniformBuffersDynamic` | `YamaEngine/Vulkan/VulkanInterop.cs` | 400 |
 | `MaxDrawIndexedIndexValue` | `VkComponentSwizzle` | `uint MaxDrawIndexedIndexValue` | `YamaEngine/Vulkan/VulkanInterop.cs` | 435 |
 | `MaxDrawIndirectCount` | `VkComponentSwizzle` | `uint MaxDrawIndirectCount` | `YamaEngine/Vulkan/VulkanInterop.cs` | 436 |
-| `MaxFeatureLevel` | `VulkanDevice` | `override string MaxFeatureLevel` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1182 |
+| `MaxFeatureLevel` | `VulkanDevice` | `override string MaxFeatureLevel` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1179 |
 | `MaxFragmentCombinedOutputResources` | `VkComponentSwizzle` | `uint MaxFragmentCombinedOutputResources` | `YamaEngine/Vulkan/VulkanInterop.cs` | 427 |
 | `MaxFragmentDualSrcAttachments` | `VkComponentSwizzle` | `uint MaxFragmentDualSrcAttachments` | `YamaEngine/Vulkan/VulkanInterop.cs` | 426 |
 | `MaxFragmentInputComponents` | `VkComponentSwizzle` | `uint MaxFragmentInputComponents` | `YamaEngine/Vulkan/VulkanInterop.cs` | 424 |
@@ -516,7 +516,7 @@
 | `MaxSamplerAnisotropy` | `VkComponentSwizzle` | `float MaxSamplerAnisotropy` | `YamaEngine/Vulkan/VulkanInterop.cs` | 438 |
 | `MaxSamplerLodBias` | `VkComponentSwizzle` | `float MaxSamplerLodBias` | `YamaEngine/Vulkan/VulkanInterop.cs` | 437 |
 | `MaxSets` | `VkComponentSwizzle` | `uint MaxSets` | `YamaEngine/Vulkan/VulkanInterop.cs` | 989 |
-| `MaxShaderModel` | `VulkanDevice` | `override RHIShaderModel MaxShaderModel` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1166 |
+| `MaxShaderModel` | `VulkanDevice` | `override RHIShaderModel MaxShaderModel` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1163 |
 | `MaxStorageBufferRange` | `VkComponentSwizzle` | `uint MaxStorageBufferRange` | `YamaEngine/Vulkan/VulkanInterop.cs` | 384 |
 | `MaxTessellationControlPerPatchOutputComponents` | `VkComponentSwizzle` | `uint MaxTessellationControlPerPatchOutputComponents` | `YamaEngine/Vulkan/VulkanInterop.cs` | 415 |
 | `MaxTessellationControlPerVertexInputComponents` | `VkComponentSwizzle` | `uint MaxTessellationControlPerVertexInputComponents` | `YamaEngine/Vulkan/VulkanInterop.cs` | 413 |
@@ -843,7 +843,7 @@
 | `ShaderStorageImageWriteWithoutFormat` | `VkComponentSwizzle` | `Bool32 ShaderStorageImageWriteWithoutFormat` | `YamaEngine/Vulkan/VulkanInterop.cs` | 543 |
 | `ShaderTessellationAndGeometryPointSize` | `VkComponentSwizzle` | `Bool32 ShaderTessellationAndGeometryPointSize` | `YamaEngine/Vulkan/VulkanInterop.cs` | 538 |
 | `ShaderUniformBufferArrayDynamicIndexing` | `VkComponentSwizzle` | `Bool32 ShaderUniformBufferArrayDynamicIndexing` | `YamaEngine/Vulkan/VulkanInterop.cs` | 544 |
-| `SharedSystemMemory` | `VulkanDevice` | `override ulong SharedSystemMemory` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1151 |
+| `SharedSystemMemory` | `VulkanDevice` | `override ulong SharedSystemMemory` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1148 |
 | `SharingMode` | `VkComponentSwizzle` | `VkSharingMode SharingMode` | `YamaEngine/Vulkan/VulkanInterop.cs` | 601 |
 | `SharingMode` | `VkComponentSwizzle` | `VkSharingMode SharingMode` | `YamaEngine/Vulkan/VulkanInterop.cs` | 622 |
 | `Signal` | `VkSemaphore` | `void Signal(ulong value)` | `YamaEngine/Vulkan/VulkanResources.cs` | 1058 |
@@ -902,10 +902,10 @@
 | `SupportedCompositeAlpha` | `VkComponentSwizzle` | `uint SupportedCompositeAlpha` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1183 |
 | `SupportedTransforms` | `VkComponentSwizzle` | `uint SupportedTransforms` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1181 |
 | `SupportedUsageFlags` | `VkComponentSwizzle` | `uint SupportedUsageFlags` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1184 |
-| `SupportsMeshShaders` | `VulkanDevice` | `override bool SupportsMeshShaders` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1170 |
-| `SupportsRayTracing` | `VulkanDevice` | `override bool SupportsRayTracing` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1173 |
-| `SupportsSamplerFeedback` | `VulkanDevice` | `override bool SupportsSamplerFeedback` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1179 |
-| `SupportsVariableRateShading` | `VulkanDevice` | `override bool SupportsVariableRateShading` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1176 |
+| `SupportsMeshShaders` | `VulkanDevice` | `override bool SupportsMeshShaders` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1167 |
+| `SupportsRayTracing` | `VulkanDevice` | `override bool SupportsRayTracing` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1170 |
+| `SupportsSamplerFeedback` | `VulkanDevice` | `override bool SupportsSamplerFeedback` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1176 |
+| `SupportsVariableRateShading` | `VulkanDevice` | `override bool SupportsVariableRateShading` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1173 |
 | `Surface` | `VkComponentSwizzle` | `VkSurfaceKHR Surface` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1200 |
 | `SwapchainApi` | `SwapchainApi` | `SwapchainApi(VulkanDevice device)` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 46 |
 | `SwapchainCount` | `VkComponentSwizzle` | `uint SwapchainCount` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1224 |
@@ -942,7 +942,7 @@
 | `UnmapMemory` | `VkApi` | `void UnmapMemory(ulong memory)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1565 |
 | `UnnormalizedCoordinates` | `VkComponentSwizzle` | `Bool32 UnnormalizedCoordinates` | `YamaEngine/Vulkan/VulkanInterop.cs` | 716 |
 | `UpdateDescriptorSets` | `VkApi` | `void UpdateDescriptorSets(uint writeCount, VkWriteDescriptorSet* pWrites, uint copyCount, void* pCopies)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1603 |
-| `UploadToTexture` | `VulkanDevice` | `override void UploadToTexture(RHITexture dest, ReadOnlySpan<byte> data,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1329 |
+| `UploadToTexture` | `VulkanDevice` | `override void UploadToTexture(RHITexture dest, ReadOnlySpan<byte> data,` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1326 |
 | `Usage` | `VkComponentSwizzle` | `VkBufferUsageFlags Usage` | `YamaEngine/Vulkan/VulkanInterop.cs` | 600 |
 | `Usage` | `VkComponentSwizzle` | `VkImageUsageFlags Usage` | `YamaEngine/Vulkan/VulkanInterop.cs` | 621 |
 | `VariableMultisampleRate` | `VkComponentSwizzle` | `Bool32 VariableMultisampleRate` | `YamaEngine/Vulkan/VulkanInterop.cs` | 564 |
@@ -963,8 +963,8 @@
 | `VulkanCommandQueue` | `VulkanCommandQueue` | `VulkanCommandQueue(VulkanDevice device, RHIQueueType type, uint queueFamilyIndex, Queue queue)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 193 |
 | `VulkanDescriptorHeap` | `VulkanDescriptorHeap` | `VulkanDescriptorHeap(VulkanDevice device, RHIDescriptorHeapType type, int capacity, bool shaderVisible)` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 87 |
 | `VulkanDescriptorManager` | `VulkanDescriptorManager` | `VulkanDescriptorManager(VulkanDevice device, int maxResources = 1000000, int maxSamplers = 2048)` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 417 |
-| `VulkanDevice` | `VulkanDevice` | `VulkanDevice(bool enableDebug, bool enableGpuBasedValidation)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 395 |
-| `VulkanDevice` | `VulkanDevice` | `VulkanDevice(bool enableDebug)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 404 |
+| `VulkanDevice` | `VulkanDevice` | `VulkanDevice(bool enableDebug, bool enableGpuBasedValidation)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 394 |
+| `VulkanDevice` | `VulkanDevice` | `VulkanDevice(bool enableDebug)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 403 |
 | `VulkanFence` | `VulkanFence` | `VulkanFence(VulkanDevice device, ulong initialValue)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 39 |
 | `VulkanPipelineState` | `VulkanPipelineState` | `VulkanPipelineState(VulkanDevice device, RHIGraphicsPipelineDesc desc, VulkanRootSignature rootSig)` | `YamaEngine/Vulkan/VulkanPipeline.cs` | 122 |
 | `VulkanPipelineState` | `VulkanPipelineState` | `VulkanPipelineState(VulkanDevice device, RHIComputePipelineDesc desc, VulkanRootSignature rootSig)` | `YamaEngine/Vulkan/VulkanPipeline.cs` | 133 |
@@ -977,12 +977,12 @@
 | `Wait` | `VulkanCommandQueue` | `override void Wait(RHIFence fence, ulong value)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 340 |
 | `Wait` | `VulkanFence` | `override void Wait(ulong value, uint timeoutMs = uint.MaxValue)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 76 |
 | `WaitForFences` | `VkApi` | `VkResult WaitForFences(uint count, ulong* pFences, Bool32 waitAll, ulong timeout)` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1631 |
-| `WaitIdle` | `VulkanDevice` | `void WaitIdle()` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1680 |
+| `WaitIdle` | `VulkanDevice` | `void WaitIdle()` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1677 |
 | `WaitSemaphoreCount` | `VkComponentSwizzle` | `uint WaitSemaphoreCount` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1068 |
 | `WaitSemaphoreCount` | `VkComponentSwizzle` | `uint WaitSemaphoreCount` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1222 |
 | `WideLines` | `VkComponentSwizzle` | `Bool32 WideLines` | `YamaEngine/Vulkan/VulkanInterop.cs` | 526 |
 | `WriteMask` | `VkComponentSwizzle` | `uint WriteMask` | `YamaEngine/Vulkan/VulkanInterop.cs` | 832 |
-| `destOffset` | `VulkanDevice` | `override void UploadToBuffer<T>(RHIBuffer dest, ReadOnlySpan<T> data, ulong destOffset = 0)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1285 |
+| `destOffset` | `VulkanDevice` | `override void UploadToBuffer<T>(RHIBuffer dest, ReadOnlySpan<T> data, ulong destOffset = 0)` | `YamaEngine/Vulkan/VulkanDevice.cs` | 1282 |
 | `destOffsetIn32BitValues` | `VulkanCommandList` | `override unsafe void SetGraphicsRoot32BitConstants<T>(uint rootParameterIndex, uint num32BitValues, in T data, uint destOffsetIn32BitValues)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1358 |
 | `destOffsetIn32BitValues` | `VulkanCommandList` | `override unsafe void SetComputeRoot32BitConstants<T>(uint rootParameterIndex, uint num32BitValues, in T data, uint destOffsetIn32BitValues)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1395 |
 | `pBufferInfo` | `VkComponentSwizzle` | `VkDescriptorBufferInfo* pBufferInfo` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1031 |

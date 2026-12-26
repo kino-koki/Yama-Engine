@@ -10,7 +10,7 @@
 | C# 文件 | 14 |
 | 类型声明 | 136 |
 | 公开/受保护成员 | 909 |
-| 源码行数 | 13663 |
+| 源码行数 | 13662 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 28 |
 | 平均成员/类型 | 6.68 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Build/BuildPipelineReal.cs` | 3275 | 20 | 78 |
+| `YamaEngine/Build/BuildPipelineReal.cs` | 3274 | 20 | 78 |
 | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 2014 | 23 | 156 |
 | `YamaEngine/Build/AssetPackagingReal.cs` | 1236 | 4 | 54 |
 | `YamaEngine/Build/CookingSystem.cs` | 1226 | 15 | 90 |
@@ -44,7 +44,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Build/BuildPipelineReal.cs` — 3275 行
+- `YamaEngine/Build/BuildPipelineReal.cs` — 3274 行
 - `YamaEngine/Build/AdvancedBuildPipeline.cs` — 2014 行
 - `YamaEngine/Build/AssetPackagingReal.cs` — 1236 行
 - `YamaEngine/Build/CookingSystem.cs` — 1226 行
@@ -178,7 +178,7 @@
 | `BuildResult` | `class` | 9 | `YamaEngine/Build/BuildPipelineReal.cs` | 317 |
 | `DependencyResolverReal` | `class` | 6 | `YamaEngine/Build/BuildPipelineReal.cs` | 337 |
 | `AssetCookerReal` | `class` | 8 | `YamaEngine/Build/BuildPipelineReal.cs` | 531 |
-| `BuildPipelineReal` | `class` | 11 | `YamaEngine/Build/BuildPipelineReal.cs` | 1926 |
+| `BuildPipelineReal` | `class` | 11 | `YamaEngine/Build/BuildPipelineReal.cs` | 1925 |
 | `BuildTaskProfile` | `class` | 15 | `YamaEngine/Build/BuildProfilerSystem.cs` | 21 |
 | `BuildProfileData` | `class` | 16 | `YamaEngine/Build/BuildProfilerSystem.cs` | 72 |
 | `BuildBottleneckReport` | `class` | 6 | `YamaEngine/Build/BuildProfilerSystem.cs` | 132 |

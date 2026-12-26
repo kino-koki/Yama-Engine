@@ -116,7 +116,7 @@ public sealed class StreamingAudioManager
 public sealed class VoiceChatManager
 {
     private bool _isActive, _isMuted, _isDeafened;
-    private float _micVolume = 1f, _playbackVolume = 1f;
+    private float _micVolume = 1f;
     private int _sampleRate = 48000, _frameSize = 480;
     private float _noiseGateThreshold = 0.01f;
     private readonly Queue<short[]> _pendingFrames = new();

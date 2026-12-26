@@ -120,9 +120,9 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Core.SerializedType"), "类型应存在: YamaEngine.Core.SerializedType (YamaEngine/Core/SerializationSystem.cs:7)");
         AssertTrue(TypeExists("YamaEngine.Core.SerializedField"), "类型应存在: YamaEngine.Core.SerializedField (YamaEngine/Core/SerializationSystem.cs:16)");
         AssertTrue(TypeExists("YamaEngine.Core.BinarySerializer"), "类型应存在: YamaEngine.Core.BinarySerializer (YamaEngine/Core/SerializationSystem.cs:23)");
-        AssertTrue(TypeExists("YamaEngine.Core.JsonSerializerWrapper"), "类型应存在: YamaEngine.Core.JsonSerializerWrapper (YamaEngine/Core/SerializationSystem.cs:353)");
-        AssertTrue(TypeExists("YamaEngine.Core.CSVSerializer"), "类型应存在: YamaEngine.Core.CSVSerializer (YamaEngine/Core/SerializationSystem.cs:378)");
-        AssertTrue(TypeExists("YamaEngine.Core.VersionedSerializer"), "类型应存在: YamaEngine.Core.VersionedSerializer (YamaEngine/Core/SerializationSystem.cs:401)");
+        AssertTrue(TypeExists("YamaEngine.Core.JsonSerializerWrapper"), "类型应存在: YamaEngine.Core.JsonSerializerWrapper (YamaEngine/Core/SerializationSystem.cs:352)");
+        AssertTrue(TypeExists("YamaEngine.Core.CSVSerializer"), "类型应存在: YamaEngine.Core.CSVSerializer (YamaEngine/Core/SerializationSystem.cs:377)");
+        AssertTrue(TypeExists("YamaEngine.Core.VersionedSerializer"), "类型应存在: YamaEngine.Core.VersionedSerializer (YamaEngine/Core/SerializationSystem.cs:400)");
         AssertTrue(TypeExists("YamaEngine.Core.SplineType"), "类型应存在: YamaEngine.Core.SplineType (YamaEngine/Core/SplinePath.cs:3)");
         AssertTrue(TypeExists("YamaEngine.Core.SplineWrapMode"), "类型应存在: YamaEngine.Core.SplineWrapMode (YamaEngine/Core/SplinePath.cs:4)");
         AssertTrue(TypeExists("YamaEngine.Core.SplineTangentMode"), "类型应存在: YamaEngine.Core.SplineTangentMode (YamaEngine/Core/SplinePath.cs:5)");

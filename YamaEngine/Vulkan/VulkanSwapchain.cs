@@ -123,10 +123,10 @@ namespace YamaEngine.RHI.Vulkan
         internal RHISwapChainDesc Desc;
 
         // 配置缓存（从 RHISwapChainDesc 中提取）
-        internal int Width;
-        internal int Height;
-        internal int BufferCount;
-        internal RHIFormat Format;
+        internal new int Width;
+        internal new int Height;
+        internal new int BufferCount;
+        internal new RHIFormat Format;
         internal bool VSync;
 
         // 后缓冲纹理包装器缓存（避免重复创建）

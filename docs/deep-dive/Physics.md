@@ -10,7 +10,7 @@
 | C# 文件 | 88 |
 | 类型声明 | 696 |
 | 公开/受保护成员 | 6323 |
-| 源码行数 | 67255 |
+| 源码行数 | 67254 |
 | 命名空间 | 6 |
 | 外部 using 命名空间 | 18 |
 | 平均成员/类型 | 9.08 |
@@ -78,7 +78,7 @@
 | `YamaEngine/Physics/PhysicsWorld.cs` | 556 | 3 | 101 |
 | `YamaEngine/Physics/Real/CollisionDetection.cs` | 539 | 3 | 13 |
 | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 506 | 8 | 93 |
-| `YamaEngine/Physics/PhysXIntegration.cs` | 497 | 8 | 84 |
+| `YamaEngine/Physics/PhysXIntegration.cs` | 496 | 8 | 84 |
 | `YamaEngine/Physics/Constraints.cs` | 494 | 9 | 45 |
 | `YamaEngine/Physics/Advanced/DestructionSimulator.cs` | 491 | 6 | 43 |
 | `YamaEngine/Physics/ClothSimulationSystem.cs` | 488 | 4 | 42 |
@@ -475,7 +475,7 @@
 | `PhysXForceMode` | `enum` | 0 | `YamaEngine/Physics/PhysXIntegration.cs` | 149 |
 | `ContactEventType` | `enum` | 0 | `YamaEngine/Physics/PhysXIntegration.cs` | 158 |
 | `PhysXWorld` | `class` | 49 | `YamaEngine/Physics/PhysXIntegration.cs` | 162 |
-| `PhysXPhysicsSystem` | `class` | 12 | `YamaEngine/Physics/PhysXIntegration.cs` | 466 |
+| `PhysXPhysicsSystem` | `class` | 12 | `YamaEngine/Physics/PhysXIntegration.cs` | 465 |
 | `DebugPrimitiveType` | `enum` | 0 | `YamaEngine/Physics/PhysicsDebugger.cs` | 30 |
 | `DebugRenderLayer` | `enum` | 0 | `YamaEngine/Physics/PhysicsDebugger.cs` | 45 |
 | `DebugColors` | `class` | 22 | `YamaEngine/Physics/PhysicsDebugger.cs` | 72 |

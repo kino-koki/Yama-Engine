@@ -11,7 +11,7 @@
 | 类型声明 | 185 |
 | 公开/受保护成员 | 1391 |
 | 带 XML/行注释的类型 | 79 |
-| 源码行数（含注释与空行） | 11402 |
+| 源码行数（含注释与空行） | 11401 |
 | 涉及命名空间 | 3 |
 
 ---
@@ -2988,7 +2988,7 @@
 
 ### 源文件 `YamaEngine/Core/SerializationSystem.cs`
 
-该文件 452 行；下列 8 个类型声明。
+该文件 451 行；下列 8 个类型声明。
 文件级 using（3）：`System`, `System.Runtime.CompilerServices`, `System.Text`
 
 #### `YamaEngine.Core.SerializedType`
@@ -3023,87 +3023,87 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Offset` | 31 |  |
-| `int Capacity` | 32 |  |
-| `void Reset()` | 57 |  |
-| `void WriteBool(bool v)` | 61 |  |
-| `void WriteByte(byte v)` | 62 |  |
-| `void WriteSByte(sbyte v)` | 63 |  |
-| `void WriteShort(short v)` | 64 |  |
-| `void WriteUShort(ushort v)` | 65 |  |
-| `void WriteInt(int v)` | 70 |  |
-| `void WriteUInt(uint v)` | 71 |  |
-| `void WriteLong(long v)` | 76 |  |
-| `void WriteULong(ulong v)` | 77 |  |
-| `void WriteFloat(float v)` | 82 |  |
-| `void WriteDouble(double v)` | 83 |  |
-| `void WriteDecimal(decimal v)` | 84 |  |
-| `void WriteString(string? v)` | 86 |  |
-| `void WriteBytes(byte[] v)` | 96 |  |
-| `void WriteSpan(ReadOnlySpan<byte> v)` | 103 |  |
-| `void WriteVector3(System.Numerics.Vector3 v)` | 110 |  |
-| `void WriteVector4(System.Numerics.Vector4 v)` | 111 |  |
-| `void WriteQuaternion(System.Numerics.Quaternion v)` | 112 |  |
-| `void WriteMatrix4x4(System.Numerics.Matrix4x4 m)` | 113 |  |
-| `void WriteType(SerializedType t)` | 121 |  |
-| `void WriteObject(object? obj)` | 123 |  |
-| `bool ReadBool()` | 157 |  |
-| `byte ReadByte()` | 158 |  |
-| `sbyte ReadSByte()` | 159 |  |
-| `ushort ReadUShort()` | 160 |  |
-| `short ReadShort()` | 165 |  |
-| `uint ReadUInt()` | 166 |  |
-| `int ReadInt()` | 171 |  |
-| `ulong ReadULong()` | 172 |  |
-| `long ReadLong()` | 177 |  |
-| `float ReadFloat()` | 178 |  |
-| `double ReadDouble()` | 179 |  |
-| `decimal ReadDecimal()` | 180 |  |
-| `string ReadString()` | 196 |  |
-| `byte[] ReadBytes()` | 205 |  |
-| `object? ReadObject()` | 214 |  |
-| `void WriteIntArray(int[] arr)` | 246 |  |
-| `int[] ReadIntArray()` | 253 |  |
-| `void WriteFloatArray(float[] arr)` | 261 |  |
-| `float[] ReadFloatArray()` | 267 |  |
-| `void WriteStringArray(string[] arr)` | 275 |  |
-| `string[] ReadStringArray()` | 281 |  |
-| `byte[] Compress()` | 292 |  |
-| `void Decompress(byte[] compressed)` | 300 |  |
-| `void SaveToFile(string path)` | 335 |  |
-| `void LoadFromFile(string path)` | 343 |  |
+| `int Offset` | 30 |  |
+| `int Capacity` | 31 |  |
+| `void Reset()` | 56 |  |
+| `void WriteBool(bool v)` | 60 |  |
+| `void WriteByte(byte v)` | 61 |  |
+| `void WriteSByte(sbyte v)` | 62 |  |
+| `void WriteShort(short v)` | 63 |  |
+| `void WriteUShort(ushort v)` | 64 |  |
+| `void WriteInt(int v)` | 69 |  |
+| `void WriteUInt(uint v)` | 70 |  |
+| `void WriteLong(long v)` | 75 |  |
+| `void WriteULong(ulong v)` | 76 |  |
+| `void WriteFloat(float v)` | 81 |  |
+| `void WriteDouble(double v)` | 82 |  |
+| `void WriteDecimal(decimal v)` | 83 |  |
+| `void WriteString(string? v)` | 85 |  |
+| `void WriteBytes(byte[] v)` | 95 |  |
+| `void WriteSpan(ReadOnlySpan<byte> v)` | 102 |  |
+| `void WriteVector3(System.Numerics.Vector3 v)` | 109 |  |
+| `void WriteVector4(System.Numerics.Vector4 v)` | 110 |  |
+| `void WriteQuaternion(System.Numerics.Quaternion v)` | 111 |  |
+| `void WriteMatrix4x4(System.Numerics.Matrix4x4 m)` | 112 |  |
+| `void WriteType(SerializedType t)` | 120 |  |
+| `void WriteObject(object? obj)` | 122 |  |
+| `bool ReadBool()` | 156 |  |
+| `byte ReadByte()` | 157 |  |
+| `sbyte ReadSByte()` | 158 |  |
+| `ushort ReadUShort()` | 159 |  |
+| `short ReadShort()` | 164 |  |
+| `uint ReadUInt()` | 165 |  |
+| `int ReadInt()` | 170 |  |
+| `ulong ReadULong()` | 171 |  |
+| `long ReadLong()` | 176 |  |
+| `float ReadFloat()` | 177 |  |
+| `double ReadDouble()` | 178 |  |
+| `decimal ReadDecimal()` | 179 |  |
+| `string ReadString()` | 195 |  |
+| `byte[] ReadBytes()` | 204 |  |
+| `object? ReadObject()` | 213 |  |
+| `void WriteIntArray(int[] arr)` | 245 |  |
+| `int[] ReadIntArray()` | 252 |  |
+| `void WriteFloatArray(float[] arr)` | 260 |  |
+| `float[] ReadFloatArray()` | 266 |  |
+| `void WriteStringArray(string[] arr)` | 274 |  |
+| `string[] ReadStringArray()` | 280 |  |
+| `byte[] Compress()` | 291 |  |
+| `void Decompress(byte[] compressed)` | 299 |  |
+| `void SaveToFile(string path)` | 334 |  |
+| `void LoadFromFile(string path)` | 342 |  |
 
 #### `YamaEngine.Core.JsonSerializerWrapper`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Core/SerializationSystem.cs:353`
+- 声明位置：`YamaEngine/Core/SerializationSystem.cs:352`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Core`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Serialize<T>(T obj)` | 362 |  |
-| `T? Deserialize<T>(string json)` | 363 |  |
-| `byte[] SerializeBinary<T>(T obj)` | 365 |  |
-| `T? DeserializeBinary<T>(byte[] data)` | 371 |  |
+| `string Serialize<T>(T obj)` | 361 |  |
+| `T? Deserialize<T>(string json)` | 362 |  |
+| `byte[] SerializeBinary<T>(T obj)` | 364 |  |
+| `T? DeserializeBinary<T>(byte[] data)` | 370 |  |
 
 #### `YamaEngine.Core.CSVSerializer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Core/SerializationSystem.cs:378`
+- 声明位置：`YamaEngine/Core/SerializationSystem.cs:377`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.Core`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Serialize<T>(IEnumerable<T> objects) where T : class` | 380 |  |
+| `string Serialize<T>(IEnumerable<T> objects) where T : class` | 379 |  |
 
 #### `YamaEngine.Core.VersionedSerializer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Core/SerializationSystem.cs:401`
+- 声明位置：`YamaEngine/Core/SerializationSystem.cs:400`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Core`
@@ -3111,33 +3111,33 @@
 #### `YamaEngine.Core.SchemaVersion`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Core/SerializationSystem.cs:403`
+- 声明位置：`YamaEngine/Core/SerializationSystem.cs:402`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Core`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `void RegisterType<T>(int typeId)` | 410 |  |
-| `void RegisterMigration(int fromVersion, Func<BinarySerializer, object?> migration)` | 411 |  |
-| `void WriteHeader(BinarySerializer writer)` | 413 |  |
-| `(int major, int minor, int patch) ReadHeader(BinarySerializer reader)` | 421 |  |
-| `byte[] SaveWithHeader(Action<BinarySerializer> writeData)` | 428 |  |
-| `object? LoadWithVersionCheck(byte[] data, int targetVersion)` | 436 |  |
+| `void RegisterType<T>(int typeId)` | 409 |  |
+| `void RegisterMigration(int fromVersion, Func<BinarySerializer, object?> migration)` | 410 |  |
+| `void WriteHeader(BinarySerializer writer)` | 412 |  |
+| `(int major, int minor, int patch) ReadHeader(BinarySerializer reader)` | 420 |  |
+| `byte[] SaveWithHeader(Action<BinarySerializer> writeData)` | 427 |  |
+| `object? LoadWithVersionCheck(byte[] data, int targetVersion)` | 435 |  |
 
 #### `YamaEngine.Core.ReferenceEqualityComparer`
 
 - 类别：`internal sealed class`
-- 声明位置：`YamaEngine/Core/SerializationSystem.cs:447`
+- 声明位置：`YamaEngine/Core/SerializationSystem.cs:446`
 - 继承/泛型尾缀：`: IEqualityComparer<object>`
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Core`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static readonly ReferenceEqualityComparer Instance = new()` | 449 |  |
-| `new bool Equals(object? x, object? y)` | 450 |  |
-| `int GetHashCode(object obj)` | 451 |  |
+| `static readonly ReferenceEqualityComparer Instance = new()` | 448 |  |
+| `new bool Equals(object? x, object? y)` | 449 |  |
+| `int GetHashCode(object obj)` | 450 |  |
 
 ### 源文件 `YamaEngine/Core/SplinePath.cs`
 

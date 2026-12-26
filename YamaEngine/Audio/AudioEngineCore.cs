@@ -202,7 +202,6 @@ namespace YamaEngine.Audio.Middleware
     public sealed class TripleStreamBuffer : IDisposable
     {
         private readonly float[][] _buffers;
-        private int _writeIdx;
         private int _decodeIdx;
         private int _readIdx;
         private readonly int _bufferSize;

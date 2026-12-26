@@ -1207,7 +1207,7 @@
 | `Minutes` | `SMPTETimeCode` | `readonly int Minutes` | `YamaEngine/Audio/AudioSyncSystem.cs` | 657 |
 | `Mix` | `ActiveMixState` | `SoundMix Mix` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 637 |
 | `Mix` | `AudioDSP` | `static float[] Mix(float[] a, float[] b, float gainA = 1f, float gainB = 1f)` | `YamaEngine/Audio/AudioDSP.cs` | 146 |
-| `Mix` | `AudioDistortion` | `float Mix` | `YamaEngine/Audio/AudioEffectSystem.cs` | 898 |
+| `Mix` | `AudioDistortion` | `new float Mix` | `YamaEngine/Audio/AudioEffectSystem.cs` | 898 |
 | `Mix` | `AudioEffect` | `float Mix` | `YamaEngine/Audio/AudioEffectSystem.cs` | 33 |
 | `Mix` | `ImpulseResponse` | `static ImpulseResponse Mix(ImpulseResponse a, ImpulseResponse b, float mixA = 0.5f, float mixB = 0.5f)` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 147 |
 | `MixAll` | `MultiIRMixer` | `ImpulseResponse MixAll(string outputName = "MixedIR")` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 343 |

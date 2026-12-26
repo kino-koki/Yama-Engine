@@ -44,7 +44,7 @@
 | `AssetAlias` | `BundleBuildEntry` | `string? AssetAlias` | `YamaEngine/Build/AssetBundleSystem.cs` | 70 |
 | `AssetBundleLoader` | `AssetBundleLoader` | `AssetBundleLoader(string bundleRootPath)` | `YamaEngine/Build/AssetBundleSystem.cs` | 717 |
 | `AssetCacheReal` | `AssetCacheReal` | `AssetCacheReal(int maxMemoryMB = 256, string? diskCachePath = null)` | `YamaEngine/Build/AssetPackagingReal.cs` | 986 |
-| `AssetCookerReal` | `AssetCookerReal` | `AssetCookerReal(BuildConfig config, IBuildProgress? progress = null)` | `YamaEngine/Build/BuildPipelineReal.cs` | 538 |
+| `AssetCookerReal` | `AssetCookerReal` | `AssetCookerReal(BuildConfig config, IBuildProgress? progress = null)` | `YamaEngine/Build/BuildPipelineReal.cs` | 537 |
 | `AssetCount` | `BuildResultLegacy` | `int AssetCount` | `YamaEngine/Build/BuildPipeline.cs` | 62 |
 | `AssetCount` | `BuildTimeRecord` | `int AssetCount` | `YamaEngine/Build/BuildProfilerSystem.cs` | 167 |
 | `AssetCount` | `SplitPackageInfo` | `int AssetCount` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 364 |
@@ -89,7 +89,7 @@
 | `Build` | `AssetBundleBuilder` | `BundleBuildResult Build(string assetRoot, string outputDir, string? version = null)` | `YamaEngine/Build/AssetBundleSystem.cs` | 348 |
 | `Build` | `BuildPipeline` | `static BuildResultLegacy Build(BuildOptions options)` | `YamaEngine/Build/BuildPipeline.cs` | 126 |
 | `Build` | `BuildPipeline` | `BuildResultLegacy Build()` | `YamaEngine/Build/BuildPipeline.cs` | 245 |
-| `Build` | `BuildPipelineReal` | `BuildResult Build(BuildConfig config, IBuildProgress? progress = null)` | `YamaEngine/Build/BuildPipelineReal.cs` | 1948 |
+| `Build` | `BuildPipelineReal` | `BuildResult Build(BuildConfig config, IBuildProgress? progress = null)` | `YamaEngine/Build/BuildPipelineReal.cs` | 1947 |
 | `Build` | `PackageBuilder` | `PackageResult Build(PackageConfig config)` | `YamaEngine/Build/PackageSystem.cs` | 221 |
 | `Build` | `SplitPackageBuilder` | `List<SplitPackageInfo> Build(string cookOutputDir, string outputDir)` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 958 |
 | `BuildCache` | `BuildCache` | `BuildCache(string cacheDir)` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 1087 |
@@ -131,7 +131,7 @@
 | `CachedCount` | `CookingSystem` | `int CachedCount` | `YamaEngine/Build/CookingSystem.cs` | 1210 |
 | `CachedHash` | `AssetDescriptor` | `byte[]? CachedHash` | `YamaEngine/Build/BuildPipelineReal.cs` | 290 |
 | `CachedPath` | `BuildCache` | `string CachedPath` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 1203 |
-| `Cancel` | `BuildPipelineReal` | `void Cancel()` | `YamaEngine/Build/BuildPipelineReal.cs` | 3262 |
+| `Cancel` | `BuildPipelineReal` | `void Cancel()` | `YamaEngine/Build/BuildPipelineReal.cs` | 3261 |
 | `CancelCook` | `CookingSystem` | `void CancelCook()` | `YamaEngine/Build/CookingSystem.cs` | 702 |
 | `Capabilities` | `Platform` | `PlatformCapabilities Capabilities` | `YamaEngine/Build/PlatformAbstractionLayer.cs` | 284 |
 | `Category` | `BuildSizeCategory` | `string Category` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 270 |
@@ -164,11 +164,11 @@
 | `CompletedFiles` | `PatchDownloadResult` | `int CompletedFiles` | `YamaEngine/Build/HotUpdateSystem.cs` | 174 |
 | `CompressAssets` | `BuildConfiguration` | `bool CompressAssets` | `YamaEngine/Build/BuildConfiguration.cs` | 51 |
 | `CompressLZ4` | `AssetPackagerReal` | `static byte[] CompressLZ4(byte[] source)` | `YamaEngine/Build/AssetPackagingReal.cs` | 421 |
-| `CompressLZ4` | `BuildPipelineReal` | `static byte[] CompressLZ4(byte[] source)` | `YamaEngine/Build/BuildPipelineReal.cs` | 2974 |
+| `CompressLZ4` | `BuildPipelineReal` | `static byte[] CompressLZ4(byte[] source)` | `YamaEngine/Build/BuildPipelineReal.cs` | 2973 |
 | `CompressLZMA` | `AssetPackagerReal` | `static byte[] CompressLZMA(byte[] source)` | `YamaEngine/Build/AssetPackagingReal.cs` | 653 |
-| `CompressLZMA` | `BuildPipelineReal` | `static byte[] CompressLZMA(byte[] source)` | `YamaEngine/Build/BuildPipelineReal.cs` | 3092 |
+| `CompressLZMA` | `BuildPipelineReal` | `static byte[] CompressLZMA(byte[] source)` | `YamaEngine/Build/BuildPipelineReal.cs` | 3091 |
 | `CompressZlib` | `AssetPackagerReal` | `static byte[] CompressZlib(byte[] source)` | `YamaEngine/Build/AssetPackagingReal.cs` | 846 |
-| `CompressZlib` | `BuildPipelineReal` | `static byte[] CompressZlib(byte[] source)` | `YamaEngine/Build/BuildPipelineReal.cs` | 3164 |
+| `CompressZlib` | `BuildPipelineReal` | `static byte[] CompressZlib(byte[] source)` | `YamaEngine/Build/BuildPipelineReal.cs` | 3163 |
 | `CompressedSize` | `AssetEntry` | `long CompressedSize` | `YamaEngine/Build/AssetPackagingReal.cs` | 27 |
 | `Compression` | `AssetEntry` | `CompressionAlgorithm Compression` | `YamaEngine/Build/AssetPackagingReal.cs` | 30 |
 | `Compression` | `BuildConfig` | `CompressionAlgorithm Compression` | `YamaEngine/Build/BuildPipelineReal.cs` | 144 |
@@ -178,11 +178,11 @@
 | `CompressionRatio` | `CookedAssetResult` | `float CompressionRatio` | `YamaEngine/Build/CookingSystem.cs` | 234 |
 | `CompressionType` | `AssetPackageReal` | `CompressionAlgorithm CompressionType` | `YamaEngine/Build/AssetPackagingReal.cs` | 41 |
 | `ComputeFNV1a` | `AssetPackagerReal` | `static ulong ComputeFNV1a(string text)` | `YamaEngine/Build/AssetPackagingReal.cs` | 353 |
-| `ComputeFNV1a` | `BuildPipelineReal` | `static ulong ComputeFNV1a(string text)` | `YamaEngine/Build/BuildPipelineReal.cs` | 3210 |
+| `ComputeFNV1a` | `BuildPipelineReal` | `static ulong ComputeFNV1a(string text)` | `YamaEngine/Build/BuildPipelineReal.cs` | 3209 |
 | `ComputeFNV1aBytes` | `AssetPackagerReal` | `static ulong ComputeFNV1aBytes(byte[] data)` | `YamaEngine/Build/AssetPackagingReal.cs` | 370 |
 | `ComputeFileHash` | `BuildCache` | `static string ComputeFileHash(string filePath)` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 1179 |
-| `ComputeNormals` | `AssetCookerReal` | `float[] ComputeNormals(float[] vertices, int[] indices)` | `YamaEngine/Build/BuildPipelineReal.cs` | 1101 |
-| `ComputeTangents` | `AssetCookerReal` | `float[] ComputeTangents(float[] vertices, int[] indices, float[] normals, float[]? uvs)` | `YamaEngine/Build/BuildPipelineReal.cs` | 1160 |
+| `ComputeNormals` | `AssetCookerReal` | `float[] ComputeNormals(float[] vertices, int[] indices)` | `YamaEngine/Build/BuildPipelineReal.cs` | 1100 |
+| `ComputeTangents` | `AssetCookerReal` | `float[] ComputeTangents(float[] vertices, int[] indices, float[] normals, float[]? uvs)` | `YamaEngine/Build/BuildPipelineReal.cs` | 1159 |
 | `ConfigSignature` | `BuildCacheEntry` | `string ConfigSignature` | `YamaEngine/Build/BuildCacheSystem.cs` | 50 |
 | `ConfigSignature` | `CookWorkItem` | `string ConfigSignature` | `YamaEngine/Build/CookingSystem.cs` | 554 |
 | `Configuration` | `CookCommand` | `CookConfiguration? Configuration` | `YamaEngine/Build/CookingSystem.cs` | 203 |
@@ -196,12 +196,12 @@
 | `ContentHash` | `CookWorkItem` | `string ContentHash` | `YamaEngine/Build/CookingSystem.cs` | 551 |
 | `ContentHash` | `CookingSystem` | `string ContentHash` | `YamaEngine/Build/CookingSystem.cs` | 1198 |
 | `ConvertPath` | `Platform` | `string ConvertPath(string path)` | `YamaEngine/Build/PlatformAbstractionLayer.cs` | 510 |
-| `CookAudio` | `AssetCookerReal` | `byte[] CookAudio(byte[] pcmData, int sampleRate, int channels, int bitsPerSample,` | `YamaEngine/Build/BuildPipelineReal.cs` | 1494 |
-| `CookMesh` | `AssetCookerReal` | `byte[] CookMesh(float[] vertices, int[] indices, float[]? normals,` | `YamaEngine/Build/BuildPipelineReal.cs` | 1041 |
+| `CookAudio` | `AssetCookerReal` | `byte[] CookAudio(byte[] pcmData, int sampleRate, int channels, int bitsPerSample,` | `YamaEngine/Build/BuildPipelineReal.cs` | 1493 |
+| `CookMesh` | `AssetCookerReal` | `byte[] CookMesh(float[] vertices, int[] indices, float[]? normals,` | `YamaEngine/Build/BuildPipelineReal.cs` | 1040 |
 | `CookProgressDelegate` | `CookProgress` | `delegate void CookProgressDelegate(CookProgress progress)` | `YamaEngine/Build/CookingSystem.cs` | 675 |
 | `CookReport` | `AdvancedBuildResult` | `CookReport? CookReport` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 184 |
-| `CookShader` | `AssetCookerReal` | `byte[] CookShader(string hlslSource, string entryPoint,` | `YamaEngine/Build/BuildPipelineReal.cs` | 1814 |
-| `CookTexture` | `AssetCookerReal` | `byte[] CookTexture(byte[] sourceData, int width, int height, int channels,` | `YamaEngine/Build/BuildPipelineReal.cs` | 572 |
+| `CookShader` | `AssetCookerReal` | `byte[] CookShader(string hlslSource, string entryPoint,` | `YamaEngine/Build/BuildPipelineReal.cs` | 1813 |
+| `CookTexture` | `AssetCookerReal` | `byte[] CookTexture(byte[] sourceData, int width, int height, int channels,` | `YamaEngine/Build/BuildPipelineReal.cs` | 571 |
 | `CookWorker` | `CookWorker` | `CookWorker(` | `YamaEngine/Build/CookingSystem.cs` | 314 |
 | `CookedAssetCount` | `BuildResult` | `int CookedAssetCount` | `YamaEngine/Build/BuildPipelineReal.cs` | 323 |
 | `CookedAssetsDirectory` | `PackageConfig` | `string CookedAssetsDirectory` | `YamaEngine/Build/PackageSystem.cs` | 66 |
@@ -242,7 +242,7 @@
 | `CustomHeaders` | `DeployConfig` | `Dictionary<string, string>? CustomHeaders` | `YamaEngine/Build/DeploySystem.cs` | 96 |
 | `Data` | `AssetCacheReal` | `byte[] Data` | `YamaEngine/Build/AssetPackagingReal.cs` | 1228 |
 | `Data` | `AssetEntry` | `byte[] Data` | `YamaEngine/Build/AssetPackagingReal.cs` | 29 |
-| `Data` | `BuildPipelineReal` | `object? Data` | `YamaEngine/Build/BuildPipelineReal.cs` | 2073 |
+| `Data` | `BuildPipelineReal` | `object? Data` | `YamaEngine/Build/BuildPipelineReal.cs` | 2072 |
 | `Data` | `LoadedBundle` | `byte[]? Data` | `YamaEngine/Build/AssetBundleSystem.cs` | 255 |
 | `Debug` | `PackageConfig` | `bool Debug` | `YamaEngine/Build/PackageSystem.cs` | 60 |
 | `DecompressLZ4` | `AssetPackagerReal` | `static byte[] DecompressLZ4(byte[] compressed, int expectedSize)` | `YamaEngine/Build/AssetPackagingReal.cs` | 570 |
@@ -292,7 +292,7 @@
 | `DurationMs` | `CookedAssetResult` | `double DurationMs` | `YamaEngine/Build/CookingSystem.cs` | 225 |
 | `DurationMs` | `CookingSystem` | `double DurationMs` | `YamaEngine/Build/CookingSystem.cs` | 1214 |
 | `DurationMs` | `DeployFileResult` | `double DurationMs` | `YamaEngine/Build/DeploySystem.cs` | 121 |
-| `ElapsedMs` | `BuildPipelineReal` | `double ElapsedMs` | `YamaEngine/Build/BuildPipelineReal.cs` | 2072 |
+| `ElapsedMs` | `BuildPipelineReal` | `double ElapsedMs` | `YamaEngine/Build/BuildPipelineReal.cs` | 2071 |
 | `ElapsedMs` | `CookProgress` | `double ElapsedMs` | `YamaEngine/Build/CookingSystem.cs` | 660 |
 | `EnableAot` | `AdvancedBuildOptions` | `bool EnableAot` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 135 |
 | `EnableCompression` | `CookConfiguration` | `bool EnableCompression` | `YamaEngine/Build/CookingSystem.cs` | 133 |
@@ -317,7 +317,7 @@
 | `Error` | `LoadedBundle` | `string? Error` | `YamaEngine/Build/AssetBundleSystem.cs` | 264 |
 | `Errors` | `AdvancedBuildReport` | `List<string> Errors` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 248 |
 | `Errors` | `AdvancedBuildResult` | `List<string> Errors` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 200 |
-| `Errors` | `BuildPipelineReal` | `List<string> Errors` | `YamaEngine/Build/BuildPipelineReal.cs` | 2074 |
+| `Errors` | `BuildPipelineReal` | `List<string> Errors` | `YamaEngine/Build/BuildPipelineReal.cs` | 2073 |
 | `Errors` | `BuildResult` | `List<string> Errors` | `YamaEngine/Build/BuildPipelineReal.cs` | 326 |
 | `Errors` | `BuildResultLegacy` | `List<string> Errors` | `YamaEngine/Build/BuildPipeline.cs` | 59 |
 | `Errors` | `BundleBuildResult` | `List<string> Errors` | `YamaEngine/Build/AssetBundleSystem.cs` | 322 |
@@ -694,7 +694,7 @@
 | `ScriptBackend` | `BuildConfig` | `ScriptBackend ScriptBackend` | `YamaEngine/Build/BuildPipelineReal.cs` | 142 |
 | `ScriptCount` | `CompiledScriptResult` | `int ScriptCount` | `YamaEngine/Build/BuildPipelineReal.cs` | 309 |
 | `ScriptSourceDirectory` | `AdvancedBuildOptions` | `string? ScriptSourceDirectory` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 127 |
-| `SelectTextureFormat` | `AssetCookerReal` | `TextureCompressionFormat SelectTextureFormat(AssetDescriptor asset)` | `YamaEngine/Build/BuildPipelineReal.cs` | 545 |
+| `SelectTextureFormat` | `AssetCookerReal` | `TextureCompressionFormat SelectTextureFormat(AssetDescriptor asset)` | `YamaEngine/Build/BuildPipelineReal.cs` | 544 |
 | `ServerUrl` | `HotUpdateConfig` | `string ServerUrl` | `YamaEngine/Build/HotUpdateSystem.cs` | 29 |
 | `SetEnvironmentVariable` | `Platform` | `void SetEnvironmentVariable(string name, string? value)` | `YamaEngine/Build/PlatformAbstractionLayer.cs` | 569 |
 | `SetProgressCallback` | `DeployManager` | `void SetProgressCallback(DeployProgressDelegate callback)` | `YamaEngine/Build/DeploySystem.cs` | 647 |
@@ -746,7 +746,7 @@
 | `State` | `LoadedBundle` | `BundleLoadState State` | `YamaEngine/Build/AssetBundleSystem.cs` | 249 |
 | `Stats` | `AotCompiler` | `AotCompileStats Stats` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 688 |
 | `Stats` | `ShaderPermutationCompiler` | `ShaderCompileStats Stats` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 507 |
-| `Status` | `BuildPipelineReal` | `BuildStatus Status` | `YamaEngine/Build/BuildPipelineReal.cs` | 1936 |
+| `Status` | `BuildPipelineReal` | `BuildStatus Status` | `YamaEngine/Build/BuildPipelineReal.cs` | 1935 |
 | `Status` | `BuildResult` | `BuildStatus Status` | `YamaEngine/Build/BuildPipelineReal.cs` | 319 |
 | `Status` | `CookedAssetResult` | `CookAssetStatus Status` | `YamaEngine/Build/CookingSystem.cs` | 222 |
 | `Status` | `DownloadFileState` | `DownloadStatus Status` | `YamaEngine/Build/HotUpdateSystem.cs` | 159 |
@@ -755,7 +755,7 @@
 | `StripEngineCode` | `BuildConfig` | `bool StripEngineCode` | `YamaEngine/Build/BuildPipelineReal.cs` | 147 |
 | `Success` | `AdvancedBuildReport` | `bool Success` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 232 |
 | `Success` | `AdvancedBuildResult` | `bool Success` | `YamaEngine/Build/AdvancedBuildPipeline.cs` | 170 |
-| `Success` | `BuildPipelineReal` | `bool Success` | `YamaEngine/Build/BuildPipelineReal.cs` | 2071 |
+| `Success` | `BuildPipelineReal` | `bool Success` | `YamaEngine/Build/BuildPipelineReal.cs` | 2070 |
 | `Success` | `BuildResultLegacy` | `bool Success` | `YamaEngine/Build/BuildPipeline.cs` | 56 |
 | `Success` | `BuildTaskProfile` | `bool Success` | `YamaEngine/Build/BuildProfilerSystem.cs` | 60 |
 | `Success` | `BuildTimeRecord` | `bool Success` | `YamaEngine/Build/BuildProfilerSystem.cs` | 168 |

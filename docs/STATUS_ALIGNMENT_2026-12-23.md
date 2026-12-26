@@ -236,7 +236,7 @@ A2 的实现获得真实编译引用，但引用只来自 typeof / 按名装配�
   18 组均有执行证据。Godot 5.0 官方无具体时间表（最新稳定 4.8 / 4.9-dev1 开发中），
   矩阵以 4.x 功能面为可核对基准，**不宣称打平**；静态证据不等于运行时画质、性能或生产可用性。
 - 本轮改动全部在工作区，未提交、未推送；云端 CI 与 release 正文未改动。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 859397 行 / 广口径(A+T) = 872749 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 859370 行 / 广口径(A+T) = 872722 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ## 16. 多条目执行 / 分帧调度 / 功能点级台账（2026-12-25 / 本地扩展，未提交）
 
@@ -425,3 +425,26 @@ Win32 窗口 + 主循环，`dotnet test` 进程永不退出——**静态筛选�
 `docs/duplicate_group_ledger.csv` / `docs/DUPLICATE_GROUP_AUDIT.md`；
 `final_quality_audit.py` 增台账一致性单元。边界不变：活跃链是编译面引用不等于运行时执行，
 待复核项保守保留，主管线 GPU 接线 / 0xC0000005 / 性能基线 / workflow 落地仍独立待办。
+
+## 24. NoWarn 实证缺陷面与占位口径统一（2026-12-26）
+
+第 22/23 节把统计口径打回真实后，第 24 节处理「0 警告」本身的水分：
+
+| 项 | 修正前 | 修正后 |
+| --- | ---: | ---: |
+| NoWarn 类别 | 44 | **40** |
+| 云端实证并修掉的真实警告 | 0 | **40** |
+| 被验收暴露并真修的代码级占位反模式 | — | 5 个文件 |
+
+方法：4 个 PR 探针各删一类 NoWarn（run 584–587），编译警告经 dotnet problem matcher
+变成带路径行号的 annotations；CS0219/CS0169/CS0414/CS0108 各 10 条，全部实改源码、
+永久移除 4 类抑制。探针 Build 全 success，证明「0 警告」是抑制后口径。
+
+随后 `regen_all.py --full` 全量验收把这 5 个改动过的 .cs 纳入抽样面，暴露出其中
+原有的 TODO/FIXME / 空 catch：空 catch 与 `SteamTransport` 谎报成功属真 bug 已修；
+注释信号统一改为精确现状说明并指向 `path_guard.py` 的占位台账；验收器随之只查
+代码级反模式（抛未实现异常 / 空 catch），与守卫台账口径一致。
+
+证据 `docs/NOWARN_DEFECT_SURFACE.md`、`docs/CI_BISECT_DEEP_DIAGNOSTICS_2026-12-26.md`。
+边界：注解每类上限 10 条，剩余 40 类抑制仍显式登记；主管线 GPU 接线、0xC0000005、
+性能基线、workflow 落地仍是独立待办。

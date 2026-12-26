@@ -895,7 +895,7 @@ namespace YamaEngine.Audio
         public float Tone { get; set; } = 0f;
 
         /// <summary>干/湿混合。</summary>
-        public float Mix { get; set; } = 0.5f;
+        public new float Mix { get; set; } = 0.5f;
 
         /// <summary>位深度降低 (仅 BitCrusher)。</summary>
         public int BitDepth { get; set; } = 8;

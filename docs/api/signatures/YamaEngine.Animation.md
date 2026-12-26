@@ -902,7 +902,7 @@
 | `GetSegmentsForSlot` | `AnimMontage` | `List<MontageSegment> GetSegmentsForSlot(string slotName)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 226 |
 | `GetSequence` | `SequencerSystem` | `LevelSequence? GetSequence(Guid id)` | `YamaEngine/Animation/SequencerSystem.cs` | 1416 |
 | `GetSequenceByName` | `SequencerSystem` | `LevelSequence? GetSequenceByName(string name)` | `YamaEngine/Animation/SequencerSystem.cs` | 1420 |
-| `GetSlotWeight` | `MontageInstance` | `float GetSlotWeight(string slotName)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 633 |
+| `GetSlotWeight` | `MontageInstance` | `float GetSlotWeight(string slotName)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 630 |
 | `GetState` | `Animator` | `AnimationClip? GetState(string name)` | `YamaEngine/Animation/AnimationSystem.cs` | 71 |
 | `GetTimeRange` | `BoneTrack` | `(float start, float end) GetTimeRange()` | `YamaEngine/Animation/PoseEvaluationReal.cs` | 1141 |
 | `GetTotalDuration` | `AnimStateMachineReal` | `float GetTotalDuration()` | `YamaEngine/Animation/AnimStateMachineReal.cs` | 627 |
@@ -1056,8 +1056,8 @@
 | `JointTarget` | `TwoBoneIKSolver` | `Vector3 JointTarget` | `YamaEngine/Animation/IKSolverSystem.cs` | 273 |
 | `Joints` | `IKJointChain` | `List<IKJoint> Joints` | `YamaEngine/Animation/IKSolverSystem.cs` | 111 |
 | `JumpInput` | `MotionMatchingSystem` | `bool JumpInput` | `YamaEngine/Animation/MotionMatchingSystem.cs` | 884 |
-| `JumpToSection` | `MontageInstance` | `void JumpToSection(string sectionName)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 501 |
-| `JumpToSection` | `MontageInstance` | `void JumpToSection(int sectionIndex)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 508 |
+| `JumpToSection` | `MontageInstance` | `void JumpToSection(string sectionName)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 499 |
+| `JumpToSection` | `MontageInstance` | `void JumpToSection(int sectionIndex)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 506 |
 | `KDTree` | `MotionDatabase` | `FeatureKDTree KDTree` | `YamaEngine/Animation/MotionMatchingSystem.cs` | 546 |
 | `KNearestCandidates` | `MotionMatchConfig` | `int KNearestCandidates` | `YamaEngine/Animation/MotionMatchingSystem.cs` | 256 |
 | `KeyBoneNames` | `MotionMatchConfig` | `string[] KeyBoneNames` | `YamaEngine/Animation/MotionMatchingSystem.cs` | 210 |
@@ -1176,7 +1176,7 @@
 | `Mode` | `SyncGroupNode` | `SyncMode Mode` | `YamaEngine/Animation/BlendTreeReal.cs` | 1130 |
 | `Mode` | `Vector3Key` | `SequencerInterpolation Mode` | `YamaEngine/Animation/SequencerSystem.cs` | 147 |
 | `Montage` | `MontageInstance` | `AnimMontage Montage` | `YamaEngine/Animation/AnimMontageSystem.cs` | 317 |
-| `MontageInstance` | `MontageInstance` | `MontageInstance(AnimMontage montage, Skeleton skeleton)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 382 |
+| `MontageInstance` | `MontageInstance` | `MontageInstance(AnimMontage montage, Skeleton skeleton)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 381 |
 | `MontageWeight` | `AnimSlotNode` | `float MontageWeight` | `YamaEngine/Animation/AnimPoseNode.cs` | 305 |
 | `Montage_JumpToSection` | `AnimInstance` | `void Montage_JumpToSection(MontageInstance instance, string sectionName)` | `YamaEngine/Animation/AnimNodeScriptSystem.cs` | 476 |
 | `Montage_Play` | `AnimInstance` | `MontageInstance? Montage_Play(AnimMontage montage, float blendInTime = -1f, float playRate = 1f)` | `YamaEngine/Animation/AnimNodeScriptSystem.cs` | 452 |
@@ -1273,7 +1273,7 @@
 | `NotifyName` | `BranchPoint` | `string NotifyName` | `YamaEngine/Animation/AnimMontageSystem.cs` | 116 |
 | `ObjectParameter` | `AnimationEvent` | `object? ObjectParameter` | `YamaEngine/Animation/AnimationClip.cs` | 60 |
 | `OnAnimationError` | `EcsAnimationBridge` | `event Action<int, string>? OnAnimationError` | `YamaEngine/Animation/EcsAnimationBridge.cs` | 48 |
-| `OnBranchPoint` | `MontageInstance` | `Action<MontageInstance, BranchPoint>? OnBranchPoint` | `YamaEngine/Animation/AnimMontageSystem.cs` | 379 |
+| `OnBranchPoint` | `MontageInstance` | `Action<MontageInstance, BranchPoint>? OnBranchPoint` | `YamaEngine/Animation/AnimMontageSystem.cs` | 378 |
 | `OnCancel` | `BaseTween` | `Action? OnCancel` | `YamaEngine/Animation/TweenEngine.cs` | 247 |
 | `OnComplete` | `BaseTween` | `Action? OnComplete` | `YamaEngine/Animation/TweenEngine.cs` | 245 |
 | `OnEnter` | `AnimStateReal` | `Action? OnEnter` | `YamaEngine/Animation/AnimStateMachineReal.cs` | 430 |
@@ -1294,7 +1294,7 @@
 | `OnEvaluate` | `AnimStateMachineNode` | `override void OnEvaluate(AnimPoseOutput output)` | `YamaEngine/Animation/AnimStateMachineNode.cs` | 599 |
 | `OnEvent` | `SequencerEvent` | `event Action<SequencerEvent>? OnEvent` | `YamaEngine/Animation/SequencerSystem.cs` | 465 |
 | `OnExit` | `AnimStateReal` | `Action? OnExit` | `YamaEngine/Animation/AnimStateMachineReal.cs` | 431 |
-| `OnFinished` | `MontageInstance` | `Action<MontageInstance>? OnFinished` | `YamaEngine/Animation/AnimMontageSystem.cs` | 370 |
+| `OnFinished` | `MontageInstance` | `Action<MontageInstance>? OnFinished` | `YamaEngine/Animation/AnimMontageSystem.cs` | 369 |
 | `OnFinished` | `SequencerPlayer` | `event Action? OnFinished` | `YamaEngine/Animation/SequencerSystem.cs` | 924 |
 | `OnFrameRendered` | `MoviePipeline` | `event Action<MovieRenderJob, int, MovieRenderPassType, float>? OnFrameRendered` | `YamaEngine/Animation/MovieRenderQueueSystem.cs` | 1173 |
 | `OnInitialize` | `AnimApplyAdditiveNode` | `override void OnInitialize(Skeleton skeleton)` | `YamaEngine/Animation/AnimPoseNode.cs` | 392 |
@@ -1312,7 +1312,7 @@
 | `OnInitialize` | `AnimSequencePlayerNode` | `override void OnInitialize(Skeleton skeleton)` | `YamaEngine/Animation/AnimPoseNode.cs` | 67 |
 | `OnInitialize` | `AnimSlotNode` | `override void OnInitialize(Skeleton skeleton)` | `YamaEngine/Animation/AnimPoseNode.cs` | 312 |
 | `OnInitialize` | `AnimStateMachineNode` | `override void OnInitialize(Skeleton skeleton)` | `YamaEngine/Animation/AnimStateMachineNode.cs` | 534 |
-| `OnInterrupted` | `MontageInstance` | `Action<MontageInstance>? OnInterrupted` | `YamaEngine/Animation/AnimMontageSystem.cs` | 373 |
+| `OnInterrupted` | `MontageInstance` | `Action<MontageInstance>? OnInterrupted` | `YamaEngine/Animation/AnimMontageSystem.cs` | 372 |
 | `OnJobCompleted` | `MoviePipeline` | `event Action<MovieRenderJob>? OnJobCompleted` | `YamaEngine/Animation/MovieRenderQueueSystem.cs` | 1175 |
 | `OnJobFailed` | `MoviePipeline` | `event Action<MovieRenderJob, string>? OnJobFailed` | `YamaEngine/Animation/MovieRenderQueueSystem.cs` | 1177 |
 | `OnJobStateChanged` | `MovieRenderQueue` | `event Action<MovieRenderJob>? OnJobStateChanged` | `YamaEngine/Animation/MovieRenderQueueSystem.cs` | 1491 |
@@ -1334,7 +1334,7 @@
 | `OnReset` | `AnimSequencePlayerNode` | `override void OnReset()` | `YamaEngine/Animation/AnimPoseNode.cs` | 109 |
 | `OnReset` | `AnimSlotNode` | `override void OnReset()` | `YamaEngine/Animation/AnimPoseNode.cs` | 357 |
 | `OnReset` | `AnimStateMachineNode` | `override void OnReset()` | `YamaEngine/Animation/AnimStateMachineNode.cs` | 686 |
-| `OnSectionEnd` | `MontageInstance` | `Action<MontageInstance, string>? OnSectionEnd` | `YamaEngine/Animation/AnimMontageSystem.cs` | 376 |
+| `OnSectionEnd` | `MontageInstance` | `Action<MontageInstance, string>? OnSectionEnd` | `YamaEngine/Animation/AnimMontageSystem.cs` | 375 |
 | `OnStart` | `BaseTween` | `Action? OnStart` | `YamaEngine/Animation/TweenEngine.cs` | 246 |
 | `OnStateExit` | `AnimStateMachine` | `event Action<string, string>? OnStateEnter, OnStateExit` | `YamaEngine/Animation/AnimationCore.cs` | 159 |
 | `OnTimeChanged` | `SequencerPlayer` | `event Action<float>? OnTimeChanged` | `YamaEngine/Animation/SequencerSystem.cs` | 922 |
@@ -1662,7 +1662,7 @@
 | `Sample` | `MontageSegment` | `SkeletonPose Sample(Skeleton skeleton, float localTime)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 94 |
 | `SampleAndComputeSkinningMatrices` | `AnimationRenderBridge` | `static Matrix4x4[] SampleAndComputeSkinningMatrices(AnimationClip clip, Skeleton skeleton, SkinBinding skinBinding, float time)` | `YamaEngine/Animation/AnimationRenderBridge.cs` | 52 |
 | `SampleAndComputeWorldMatrices` | `AnimationRenderBridge` | `static Matrix4x4[] SampleAndComputeWorldMatrices(AnimationClip clip, Skeleton skeleton, float time)` | `YamaEngine/Animation/AnimationRenderBridge.cs` | 40 |
-| `SampleCurrentPose` | `MontageInstance` | `AnimPoseOutput? SampleCurrentPose()` | `YamaEngine/Animation/AnimMontageSystem.cs` | 580 |
+| `SampleCurrentPose` | `MontageInstance` | `AnimPoseOutput? SampleCurrentPose()` | `YamaEngine/Animation/AnimMontageSystem.cs` | 577 |
 | `SampleInterval` | `TrajectoryPoint` | `float SampleInterval` | `YamaEngine/Animation/MotionMatchingReal.cs` | 50 |
 | `SamplePose` | `AnimStateMachine` | `void SamplePose(RigPose pose, float deltaTime)` | `YamaEngine/Animation/AnimationCore.cs` | 205 |
 | `SamplePose` | `AnimationClipCore` | `void SamplePose(RigPose pose, float time, bool loop = true)` | `YamaEngine/Animation/AnimationCore.cs` | 109 |
@@ -1735,7 +1735,7 @@
 | `SetInt` | `AnimationStateMachine` | `void SetInt(string name, int value)` | `YamaEngine/Animation/AnimationStateMachine.cs` | 446 |
 | `SetInt` | `AnimatorController` | `void SetInt(string name, int value)` | `YamaEngine/Animation/AnimationStateMachine.cs` | 762 |
 | `SetJoint` | `IKJointChain` | `void SetJoint(int index, IKJoint joint)` | `YamaEngine/Animation/IKSolverSystem.cs` | 135 |
-| `SetNormalizedTime` | `MontageInstance` | `void SetNormalizedTime(float normalizedTime)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 522 |
+| `SetNormalizedTime` | `MontageInstance` | `void SetNormalizedTime(float normalizedTime)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 519 |
 | `SetParameter` | `AnimGraphContext` | `void SetParameter(string name, float value)` | `YamaEngine/Animation/AnimGraphEvaluatorReal.cs` | 94 |
 | `SetParameter` | `AnimGraphInstance` | `void SetParameter(string name, float value)` | `YamaEngine/Animation/AnimGraphEvaluatorReal.cs` | 1153 |
 | `SetParameter` | `BlendContext` | `void SetParameter(string name, float value)` | `YamaEngine/Animation/BlendTreeReal.cs` | 37 |
@@ -1848,8 +1848,8 @@
 | `StabilityCounter` | `MotionMatchState` | `int StabilityCounter` | `YamaEngine/Animation/MotionMatchingSystem.cs` | 844 |
 | `Start` | `SequenceRecorder` | `void Start()` | `YamaEngine/Animation/SequencerSystem.cs` | 1038 |
 | `Start` | `SequenceSection` | `float Start` | `YamaEngine/Animation/SequencerSystem.cs` | 335 |
-| `StartBlendIn` | `MontageInstance` | `void StartBlendIn(float? blendTime = null)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 398 |
-| `StartBlendOut` | `MontageInstance` | `void StartBlendOut(float? blendTime = null)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 409 |
+| `StartBlendIn` | `MontageInstance` | `void StartBlendIn(float? blendTime = null)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 397 |
+| `StartBlendOut` | `MontageInstance` | `void StartBlendOut(float? blendTime = null)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 407 |
 | `StartFrame` | `MovieFrameRange` | `int StartFrame` | `YamaEngine/Animation/MovieRenderQueueSystem.cs` | 136 |
 | `StartPosition` | `AnimBlendSpaceNode` | `float StartPosition` | `YamaEngine/Animation/AnimBlendNode.cs` | 44 |
 | `StartPosition` | `AnimSequencePlayerNode` | `float StartPosition` | `YamaEngine/Animation/AnimPoseNode.cs` | 41 |
@@ -2074,7 +2074,7 @@
 | `Update` | `EcsAnimationBridge` | `void Update(float deltaTime)` | `YamaEngine/Animation/EcsAnimationBridge.cs` | 75 |
 | `Update` | `InertializationData` | `void Update(float deltaTime)` | `YamaEngine/Animation/MotionMatchingSystem.cs` | 936 |
 | `Update` | `InstanceData` | `void Update(float dt, RigPose bindPose, Matrix4x4[] bindInv)` | `YamaEngine/Animation/AnimationNodeScript.cs` | 99 |
-| `Update` | `MontageInstance` | `void Update(float deltaTime)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 421 |
+| `Update` | `MontageInstance` | `void Update(float deltaTime)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 419 |
 | `Update` | `MotionMatchingSolver` | `SkeletonPose? Update(float dt, MotionMatchingFeature currentFeature,` | `YamaEngine/Animation/MotionMatchingReal.cs` | 967 |
 | `Update` | `SequenceRecorder` | `void Update(float deltaTime)` | `YamaEngine/Animation/SequencerSystem.cs` | 1053 |
 | `Update` | `SequencerPlayer` | `void Update(float deltaTime)` | `YamaEngine/Animation/SequencerSystem.cs` | 960 |
@@ -2093,7 +2093,7 @@
 | `UseSnapshot` | `PoseSnapshotGraphNode` | `bool UseSnapshot` | `YamaEngine/Animation/AnimGraphEvaluatorReal.cs` | 994 |
 | `UseUpVector` | `LookAtConstraint` | `bool UseUpVector` | `YamaEngine/Animation/AnimationRigging.cs` | 57 |
 | `UserData` | `BaseTween` | `object? UserData` | `YamaEngine/Animation/TweenEngine.cs` | 249 |
-| `UsesSlot` | `MontageInstance` | `bool UsesSlot(string slotName)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 623 |
+| `UsesSlot` | `MontageInstance` | `bool UsesSlot(string slotName)` | `YamaEngine/Animation/AnimMontageSystem.cs` | 620 |
 | `Validate` | `AnimationRig` | `bool Validate(Skeleton skeleton, out List<string> errors)` | `YamaEngine/Animation/AnimationRigging.cs` | 292 |
 | `Value` | `FloatKey` | `float Value` | `YamaEngine/Animation/SequencerSystem.cs` | 125 |
 | `Value` | `FloatKeyframe` | `float Value` | `YamaEngine/Animation/PoseEvaluationReal.cs` | 247 |

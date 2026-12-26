@@ -140,7 +140,7 @@
 | `AddAgent` | `RVOSimulator` | `int AddAgent(Vector3 position, float radius = 0.3f, float maxSpeed = 3.0f)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 213 |
 | `AddAgent` | `RVOSimulator` | `int AddAgent(RVOAgent agent)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 222 |
 | `AddAgent` | `SwarmCommander` | `void AddAgent(SwarmAgent a)` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 636 |
-| `AddAgentToFormation` | `FormationSystem` | `bool AddAgentToFormation(int formationId, int agentId, string? role = null)` | `YamaEngine/AI/FormationSystem.cs` | 521 |
+| `AddAgentToFormation` | `FormationSystem` | `bool AddAgentToFormation(int formationId, int agentId, string? role = null)` | `YamaEngine/AI/FormationSystem.cs` | 520 |
 | `AddAgentToSlot` | `Formation` | `void AddAgentToSlot(int agentId, int slotIdx)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 959 |
 | `AddArrival` | `SteeringSystem` | `ArrivalBehavior AddArrival(int agentId, Vector3 target)` | `YamaEngine/AI/SteeringSystem.cs` | 667 |
 | `AddBehavior` | `SteeringSystem` | `void AddBehavior(int agentId, ISteeringBehavior behavior)` | `YamaEngine/AI/SteeringSystem.cs` | 642 |
@@ -343,7 +343,7 @@
 | `AutoLink` | `NavMeshArea` | `bool AutoLink` | `YamaEngine/AI/NavigationMeshSystem.cs` | 119 |
 | `AutoRepath` | `PathCorridor` | `bool AutoRepath` | `YamaEngine/AI/PathSmoother.cs` | 215 |
 | `AutoReplan` | `GOAPExecutor` | `bool AutoReplan = true` | `YamaEngine/AI/GOAPPlanner.cs` | 481 |
-| `AutoUpdateLeaderRotation` | `FormationSystem` | `bool AutoUpdateLeaderRotation` | `YamaEngine/AI/FormationSystem.cs` | 483 |
+| `AutoUpdateLeaderRotation` | `FormationSystem` | `bool AutoUpdateLeaderRotation` | `YamaEngine/AI/FormationSystem.cs` | 482 |
 | `AutoUpdateNeighbors` | `SteeringSystem` | `bool AutoUpdateNeighbors` | `YamaEngine/AI/SteeringSystem.cs` | 617 |
 | `AvailableActions` | `GOAPAgent` | `List<GOAPAction> AvailableActions` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 666 |
 | `AverageHealth` | `SquadStatus` | `float AverageHealth` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 222 |
@@ -630,7 +630,7 @@
 | `Center` | `SteeringObstacle` | `Vector3 Center` | `YamaEngine/AI/SteeringSystem.cs` | 91 |
 | `CenterOnQuerier` | `EQSGenerator_Grid` | `bool CenterOnQuerier` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 280 |
 | `CenterXZ` | `ZoneShape` | `Vector2 CenterXZ` | `YamaEngine/AI/ZoneGraphSystem.cs` | 512 |
-| `ChangeFormationType` | `FormationSystem` | `void ChangeFormationType(int formationId, FormationType newType, float spacing)` | `YamaEngine/AI/FormationSystem.cs` | 643 |
+| `ChangeFormationType` | `FormationSystem` | `void ChangeFormationType(int formationId, FormationType newType, float spacing)` | `YamaEngine/AI/FormationSystem.cs` | 642 |
 | `Channel` | `EnhancedSense` | `EnhancedSenseChannel Channel` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 247 |
 | `Channel` | `EnhancedStimulus` | `EnhancedSenseChannel Channel` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 81 |
 | `ChaseRadius` | `AIAction_Chase` | `float ChaseRadius` | `YamaEngine/AI/AIControllerSystem.cs` | 231 |
@@ -844,19 +844,19 @@
 | `CoverageRatio` | `LineOfSightField` | `float CoverageRatio()` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 461 |
 | `Create` | `NavMeshPolyRef` | `static NavMeshPolyRef Create(uint salt, int tile, int poly)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 63 |
 | `CreateAgent` | `SteeringSystem` | `SteeringAgent CreateAgent(int id)` | `YamaEngine/AI/SteeringSystem.cs` | 626 |
-| `CreateBattleLine` | `FormationSystem` | `Formation CreateBattleLine(Vector3 leaderPos, float leaderRot, int count)` | `YamaEngine/AI/FormationSystem.cs` | 623 |
+| `CreateBattleLine` | `FormationSystem` | `Formation CreateBattleLine(Vector3 leaderPos, float leaderRot, int count)` | `YamaEngine/AI/FormationSystem.cs` | 622 |
 | `CreateBlackboard` | `BTBlackboardDefinition` | `Blackboard CreateBlackboard()` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 187 |
 | `CreateClient` | `LLMConfigFactory` | `static LLMClient CreateClient(LLMConfig config)` | `YamaEngine/AI/LLMConfigFactory.cs` | 64 |
-| `CreateFormation` | `FormationSystem` | `Formation CreateFormation(FormationType type, int slotCount, float spacing = 1.5f, string name = "")` | `YamaEngine/AI/FormationSystem.cs` | 491 |
-| `CreateFormationFromTemplate` | `FormationSystem` | `Formation CreateFormationFromTemplate(FormationTemplate template, string name = "")` | `YamaEngine/AI/FormationSystem.cs` | 500 |
+| `CreateFormation` | `FormationSystem` | `Formation CreateFormation(FormationType type, int slotCount, float spacing = 1.5f, string name = "")` | `YamaEngine/AI/FormationSystem.cs` | 490 |
+| `CreateFormationFromTemplate` | `FormationSystem` | `Formation CreateFormationFromTemplate(FormationTemplate template, string name = "")` | `YamaEngine/AI/FormationSystem.cs` | 499 |
 | `CreateGroup` | `CrowdSimulationSystem` | `AgentGroup CreateGroup(int groupId)` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 466 |
 | `CreateGroup` | `MassFormationManager` | `MassGroup CreateGroup(MassBehaviorType behavior, MassFormationType formation)` | `YamaEngine/AI/MassCrowdSystem.cs` | 1076 |
 | `CreateHeightfield` | `NavMeshBakerReal` | `RcHeightfield CreateHeightfield(VoxelizationConfig config, NavMeshGeometry geom)` | `YamaEngine/AI/NavMeshBakingReal.cs` | 554 |
 | `CreateInstance` | `BehaviorTree` | `BehaviorTreeInstance CreateInstance()` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1600 |
 | `CreateInstance` | `BehaviorTree` | `BehaviorTreeInstance CreateInstance(Blackboard sharedBlackboard)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1607 |
 | `CreateInstance` | `BehaviorTreeManager` | `BehaviorTreeInstance? CreateInstance(Guid treeAssetId)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1790 |
-| `CreateMarchingColumn` | `FormationSystem` | `Formation CreateMarchingColumn(Vector3 leaderPos, float leaderRot, int count)` | `YamaEngine/AI/FormationSystem.cs` | 614 |
-| `CreateSquad` | `FormationSystem` | `Formation CreateSquad(Vector3 leaderPos, float leaderRot)` | `YamaEngine/AI/FormationSystem.cs` | 600 |
+| `CreateMarchingColumn` | `FormationSystem` | `Formation CreateMarchingColumn(Vector3 leaderPos, float leaderRot, int count)` | `YamaEngine/AI/FormationSystem.cs` | 613 |
+| `CreateSquad` | `FormationSystem` | `Formation CreateSquad(Vector3 leaderPos, float leaderRot)` | `YamaEngine/AI/FormationSystem.cs` | 599 |
 | `Cross2D` | `RcMath` | `static float Cross2D(Vector2 a, Vector2 b)` | `YamaEngine/AI/NavMeshBakingReal.cs` | 83 |
 | `CrouchTime` | `CoverInteraction` | `float CrouchTime = 0.4f` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1154 |
 | `Crowd` | `AdvancedNavigationSystem` | `AdvancedCrowdManager? Crowd` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1883 |
@@ -1405,11 +1405,11 @@
 | `Formation` | `Formation` | `Formation(int id, FormationTemplate template)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 916 |
 | `Formation` | `LeaderAgent` | `Formation Formation` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1169 |
 | `Formation` | `MassGroup` | `MassFormationType Formation = MassFormationType.None` | `YamaEngine/AI/MassCrowdSystem.cs` | 1049 |
-| `FormationCount` | `FormationSystem` | `int FormationCount` | `YamaEngine/AI/FormationSystem.cs` | 481 |
+| `FormationCount` | `FormationSystem` | `int FormationCount` | `YamaEngine/AI/FormationSystem.cs` | 480 |
 | `FormationManager` | `MassCrowdSystem` | `MassFormationManager FormationManager` | `YamaEngine/AI/MassCrowdSystem.cs` | 1505 |
 | `FormationSlot` | `FormationSlot` | `FormationSlot()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 872 |
 | `FormationSlot` | `FormationSlot` | `FormationSlot(Vector3 offset, float weight = 1.0f, int index = 0)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 874 |
-| `FormationSystem` | `FormationSystem` | `FormationSystem()` | `YamaEngine/AI/FormationSystem.cs` | 485 |
+| `FormationSystem` | `FormationSystem` | `FormationSystem()` | `YamaEngine/AI/FormationSystem.cs` | 484 |
 | `FormationTemplate` | `FormationTemplate` | `FormationTemplate(string name, FormationType type)` | `YamaEngine/AI/FormationSystem.cs` | 48 |
 | `Forward` | `LeaderAgent` | `Vector3 Forward` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1170 |
 | `Forward` | `MassAgent` | `Vector3 Forward` | `YamaEngine/AI/MassCrowdSystem.cs` | 122 |
@@ -1483,13 +1483,13 @@
 | `GetAgent` | `MassEntityManager` | `MassAgent GetAgent(int agentId)` | `YamaEngine/AI/MassCrowdSystem.cs` | 373 |
 | `GetAgent` | `SteeringSystem` | `SteeringAgent? GetAgent(int id)` | `YamaEngine/AI/SteeringSystem.cs` | 640 |
 | `GetAgentCount` | `RVOSimulator` | `int GetAgentCount()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 732 |
-| `GetAgentFormation` | `FormationSystem` | `Formation? GetAgentFormation(int agentId)` | `YamaEngine/AI/FormationSystem.cs` | 539 |
+| `GetAgentFormation` | `FormationSystem` | `Formation? GetAgentFormation(int agentId)` | `YamaEngine/AI/FormationSystem.cs` | 538 |
 | `GetAgentIdByLocation` | `MassEntityManager` | `int GetAgentIdByLocation(MassAgentChunk chunk, int slot)` | `YamaEngine/AI/MassCrowdSystem.cs` | 451 |
 | `GetAgentIdByLocation` | `MassEntityManagerExtensions` | `static int GetAgentIdByLocation(this MassEntityManager mgr, MassAgentChunk chunk, int slot)` | `YamaEngine/AI/MassCrowdSystem.cs` | 1731 |
 | `GetAgentPosition` | `BTContext` | `Vector3 GetAgentPosition()` | `YamaEngine/AI/BehaviorTreeV2.cs` | 904 |
 | `GetAgentPositionFn` | `BTContext` | `Func<Vector3>? GetAgentPositionFn` | `YamaEngine/AI/BehaviorTreeV2.cs` | 895 |
 | `GetAgentTargetPosition` | `Formation` | `Vector3? GetAgentTargetPosition(int agentId)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 993 |
-| `GetAgentTargetPosition` | `FormationSystem` | `Vector3? GetAgentTargetPosition(int agentId)` | `YamaEngine/AI/FormationSystem.cs` | 543 |
+| `GetAgentTargetPosition` | `FormationSystem` | `Vector3? GetAgentTargetPosition(int agentId)` | `YamaEngine/AI/FormationSystem.cs` | 542 |
 | `GetAgents` | `AdvancedCrowdManager` | `List<CrowdAgent> GetAgents()` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1678 |
 | `GetAgents` | `CrowdManager` | `List<CrowdAgent> GetAgents()` | `YamaEngine/AI/NavigationSystem.cs` | 828 |
 | `GetAgents` | `NavCrowd` | `IReadOnlyList<NavAgent> GetAgents()` | `YamaEngine/AI/NavigationMeshSystem.cs` | 611 |
@@ -1497,7 +1497,7 @@
 | `GetAllAgents` | `CrowdSimulationSystem` | `IEnumerable<CrowdAgent> GetAllAgents()` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 414 |
 | `GetAllAgents` | `SteeringSystem` | `IEnumerable<SteeringAgent> GetAllAgents()` | `YamaEngine/AI/SteeringSystem.cs` | 654 |
 | `GetAllCurrentStates` | `ParallelStateMachine` | `Dictionary<string, string> GetAllCurrentStates()` | `YamaEngine/AI/FiniteStateMachineSystem.cs` | 499 |
-| `GetAllFormations` | `FormationSystem` | `IEnumerable<Formation> GetAllFormations()` | `YamaEngine/AI/FormationSystem.cs` | 518 |
+| `GetAllFormations` | `FormationSystem` | `IEnumerable<Formation> GetAllFormations()` | `YamaEngine/AI/FormationSystem.cs` | 517 |
 | `GetAllLastKnownPositions` | `MemoryEntry` | `Dictionary<int, Vector3> GetAllLastKnownPositions()` | `YamaEngine/AI/PerceptionSystem.cs` | 877 |
 | `GetAllScores` | `UtilityAIBrain` | `List<(string name, float score)> GetAllScores()` | `YamaEngine/AI/UtilityAISystem.cs` | 488 |
 | `GetAllTargets` | `PerceptionComponent` | `IEnumerable<PerceptionTarget> GetAllTargets()` | `YamaEngine/AI/PerceptionSystem.cs` | 531 |
@@ -1531,7 +1531,7 @@
 | `GetCurrentState` | `StateTreeInstance` | `string GetCurrentState()` | `YamaEngine/AI/StateTreeSystem.cs` | 1430 |
 | `GetCurrentStateHierarchy` | `HierarchicalStateMachine` | `List<State<T>> GetCurrentStateHierarchy()` | `YamaEngine/AI/FiniteStateMachineSystem.cs` | 625 |
 | `GetCurrentStatePath` | `HierarchicalStateMachine` | `string GetCurrentStatePath()` | `YamaEngine/AI/FiniteStateMachineSystem.cs` | 609 |
-| `GetDebugData` | `FormationSystem` | `FormationDebugData GetDebugData()` | `YamaEngine/AI/FormationSystem.cs` | 669 |
+| `GetDebugData` | `FormationSystem` | `FormationDebugData GetDebugData()` | `YamaEngine/AI/FormationSystem.cs` | 668 |
 | `GetDebugInfo` | `PlayAnimationStateTask` | `override string GetDebugInfo()` | `YamaEngine/AI/StateTreeSystem.cs` | 616 |
 | `GetDebugInfo` | `StateTreeCondition` | `virtual string GetDebugInfo()` | `YamaEngine/AI/StateTreeSystem.cs` | 746 |
 | `GetDebugInfo` | `StateTreeTask` | `virtual string GetDebugInfo()` | `YamaEngine/AI/StateTreeSystem.cs` | 221 |
@@ -1545,7 +1545,7 @@
 | `GetFloat` | `Blackboard` | `float GetFloat(string key)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 393 |
 | `GetFloat` | `WorldState` | `float GetFloat(string key, float def = 0f)` | `YamaEngine/AI/GOAPPlanner.cs` | 54 |
 | `GetFocusTarget` | `EnhancedPerceptionComponent` | `EnhancedPerceptionTarget? GetFocusTarget()` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 784 |
-| `GetFormation` | `FormationSystem` | `Formation? GetFormation(int id)` | `YamaEngine/AI/FormationSystem.cs` | 517 |
+| `GetFormation` | `FormationSystem` | `Formation? GetFormation(int id)` | `YamaEngine/AI/FormationSystem.cs` | 516 |
 | `GetForward` | `PerceptionComponent` | `Vector3 GetForward()` | `YamaEngine/AI/PerceptionSystem.cs` | 535 |
 | `GetFullLog` | `RcContext` | `string GetFullLog()` | `YamaEngine/AI/NavMeshBakingReal.cs` | 134 |
 | `GetGroup` | `MassFormationManager` | `MassGroup? GetGroup(int groupId)` | `YamaEngine/AI/MassCrowdSystem.cs` | 1085 |
@@ -2812,8 +2812,8 @@
 | `RemoveAgent` | `NavCrowd` | `void RemoveAgent(NavAgent agent)` | `YamaEngine/AI/NavigationMeshSystem.cs` | 553 |
 | `RemoveAgent` | `RVOSimulator` | `void RemoveAgent(int id)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 233 |
 | `RemoveAgent` | `SteeringSystem` | `void RemoveAgent(int id)` | `YamaEngine/AI/SteeringSystem.cs` | 634 |
-| `RemoveAgentFromFormation` | `FormationSystem` | `void RemoveAgentFromFormation(int agentId)` | `YamaEngine/AI/FormationSystem.cs` | 530 |
-| `RemoveFormation` | `FormationSystem` | `bool RemoveFormation(int id)` | `YamaEngine/AI/FormationSystem.cs` | 507 |
+| `RemoveAgentFromFormation` | `FormationSystem` | `void RemoveAgentFromFormation(int agentId)` | `YamaEngine/AI/FormationSystem.cs` | 529 |
+| `RemoveFormation` | `FormationSystem` | `bool RemoveFormation(int id)` | `YamaEngine/AI/FormationSystem.cs` | 506 |
 | `RemoveGoal` | `GOAPAgent` | `void RemoveGoal(GOAPGoal goal)` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 758 |
 | `RemoveKey` | `GOAPState` | `void RemoveKey(string key)` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 94 |
 | `RemoveLane` | `ZoneGraphData` | `bool RemoveLane(int laneId)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 737 |
@@ -3032,14 +3032,14 @@
 | `SetFloat` | `WorldState` | `void SetFloat(string key, float v)` | `YamaEngine/AI/GOAPPlanner.cs` | 55 |
 | `SetFocalPoint` | `MassCrowdSystem` | `void SetFocalPoint(Vector3 p)` | `YamaEngine/AI/MassCrowdSystem.cs` | 1557 |
 | `SetFormation` | `LeaderAgent` | `void SetFormation(FormationType type, int memberCount)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1203 |
-| `SetFormationScale` | `FormationSystem` | `void SetFormationScale(int formationId, float scale)` | `YamaEngine/AI/FormationSystem.cs` | 636 |
+| `SetFormationScale` | `FormationSystem` | `void SetFormationScale(int formationId, float scale)` | `YamaEngine/AI/FormationSystem.cs` | 635 |
 | `SetGraph` | `PathfindingSystem` | `void SetGraph(IPathGraph graph)` | `YamaEngine/AI/PathfindingSystem.cs` | 1089 |
 | `SetGraph` | `ZoneGraphSystem` | `void SetGraph(ZoneGraphData graph)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1230 |
 | `SetInitial` | `StateMachineBuilder` | `StateMachineBuilder<T> SetInitial(string stateName)` | `YamaEngine/AI/FiniteStateMachineSystem.cs` | 682 |
 | `SetInt` | `Blackboard` | `void SetInt(string key, int value)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 386 |
 | `SetInt` | `WorldState` | `void SetInt(string key, int v)` | `YamaEngine/AI/GOAPPlanner.cs` | 50 |
 | `SetItems` | `EQSResult` | `void SetItems(List<EQSQueryItem> rawItems)` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 119 |
-| `SetLeader` | `FormationSystem` | `void SetLeader(int formationId, int leaderAgentId, Vector3 leaderPos, float leaderRot)` | `YamaEngine/AI/FormationSystem.cs` | 550 |
+| `SetLeader` | `FormationSystem` | `void SetLeader(int formationId, int leaderAgentId, Vector3 leaderPos, float leaderRot)` | `YamaEngine/AI/FormationSystem.cs` | 549 |
 | `SetLeader` | `MassFormationManager` | `void SetLeader(MassGroup group, int agentId)` | `YamaEngine/AI/MassCrowdSystem.cs` | 1101 |
 | `SetLeader` | `NavCrowd` | `void SetLeader(NavAgent leader, float followDistance = 3f)` | `YamaEngine/AI/NavigationMeshSystem.cs` | 592 |
 | `SetLogAndTimings` | `NavMeshBakeResult` | `void SetLogAndTimings(RcContext ctx)` | `YamaEngine/AI/NavMeshBakingReal.cs` | 2237 |
@@ -3572,7 +3572,7 @@
 | `Update` | `EnhancedTouchSense` | `override void Update(EnhancedPerceptionComponent comp, float dt, float time)` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 412 |
 | `Update` | `FollowerAgent` | `void Update(float dt, RVOSimulator simulator)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1261 |
 | `Update` | `Formation` | `void Update(float dt)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1003 |
-| `Update` | `FormationSystem` | `void Update(float dt)` | `YamaEngine/AI/FormationSystem.cs` | 580 |
+| `Update` | `FormationSystem` | `void Update(float dt)` | `YamaEngine/AI/FormationSystem.cs` | 579 |
 | `Update` | `GOAPAgent` | `void Update(float deltaTime)` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 820 |
 | `Update` | `GOAPExecutor` | `void Update(float dt)` | `YamaEngine/AI/GOAPPlanner.cs` | 500 |
 | `Update` | `HearingSense` | `override void Update(PerceptionComponent owner, List<PerceptionStimulus> stimuli, float dt)` | `YamaEngine/AI/PerceptionSystem.cs` | 310 |
@@ -3616,9 +3616,9 @@
 | `UpdateGroups` | `MassFormationManager` | `void UpdateGroups(float dt)` | `YamaEngine/AI/MassCrowdSystem.cs` | 1170 |
 | `UpdateInterval` | `BTMoveTo` | `float UpdateInterval = 0.2f` | `YamaEngine/AI/BehaviorTreeV2.cs` | 795 |
 | `UpdateInterval` | `BehaviorTree` | `float UpdateInterval` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1598 |
-| `UpdateInterval` | `FormationSystem` | `float UpdateInterval` | `YamaEngine/AI/FormationSystem.cs` | 482 |
+| `UpdateInterval` | `FormationSystem` | `float UpdateInterval` | `YamaEngine/AI/FormationSystem.cs` | 481 |
 | `UpdateInterval` | `PerceptionSystem` | `float UpdateInterval = 0f` | `YamaEngine/AI/PerceptionSystem.cs` | 669 |
-| `UpdateLeader` | `FormationSystem` | `void UpdateLeader(int formationId, Vector3 pos, Vector3 vel)` | `YamaEngine/AI/FormationSystem.cs` | 559 |
+| `UpdateLeader` | `FormationSystem` | `void UpdateLeader(int formationId, Vector3 pos, Vector3 vel)` | `YamaEngine/AI/FormationSystem.cs` | 558 |
 | `UpdateLights` | `ZoneTrafficSystem` | `void UpdateLights(float dt)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1694 |
 | `UpdateMemory` | `PerceptionSense` | `virtual void UpdateMemory(PerceptionComponent owner, float dt)` | `YamaEngine/AI/PerceptionSystem.cs` | 224 |
 | `UpdateMemory` | `SmellSense` | `override void UpdateMemory(PerceptionComponent owner, float dt)` | `YamaEngine/AI/PerceptionSystem.cs` | 397 |
@@ -3858,9 +3858,9 @@
 | `new` | `EnhancedPerceptionComponent` | `List<EnhancedSense> Senses = new()` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 665 |
 | `new` | `EnhancedPerceptionComponent` | `List<EnhancedPerceptionTarget> Targets = new()` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 666 |
 | `new` | `FlockingBehaviorBase` | `List<SteeringAgent> Neighbors = new()` | `YamaEngine/AI/SteeringSystem.cs` | 430 |
-| `new` | `FormationDebugData` | `List<(Vector3 pos, int formationId)> FormationCenters = new()` | `YamaEngine/AI/FormationSystem.cs` | 695 |
-| `new` | `FormationDebugData` | `List<(Vector3 pos, int agentId, int formationId)> Slots = new()` | `YamaEngine/AI/FormationSystem.cs` | 696 |
-| `new` | `FormationDebugData` | `List<(Vector3 from, Vector3 to)> FormationOutlines = new()` | `YamaEngine/AI/FormationSystem.cs` | 697 |
+| `new` | `FormationDebugData` | `List<(Vector3 pos, int formationId)> FormationCenters = new()` | `YamaEngine/AI/FormationSystem.cs` | 694 |
+| `new` | `FormationDebugData` | `List<(Vector3 pos, int agentId, int formationId)> Slots = new()` | `YamaEngine/AI/FormationSystem.cs` | 695 |
+| `new` | `FormationDebugData` | `List<(Vector3 from, Vector3 to)> FormationOutlines = new()` | `YamaEngine/AI/FormationSystem.cs` | 696 |
 | `new` | `FormationTemplate` | `List<FormationSlot> Slots = new()` | `YamaEngine/AI/FormationSystem.cs` | 38 |
 | `new` | `FormationTemplate` | `Vector3 CenterOffset = new(0, 0, -1f)` | `YamaEngine/AI/FormationSystem.cs` | 46 |
 | `new` | `GOAPActionV2` | `WorldState Preconditions = new()` | `YamaEngine/AI/GOAPPlanner.cs` | 133 |

@@ -47,7 +47,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Guid Id` | 42 | summary>全局唯一标识。</summary> |
+| `new Guid Id` | 42 | summary>全局唯一标识。</summary> |
 | `string Name` | 45 | summary>显示名称。</summary> |
 | `HashSet<string> ActorTags` | 48 | summary>标签集合 (类似 Unity Tag / UE Tag)。</summary> |
 | `Vector3 Position` | 53 | summary>世界位置。</summary> |

@@ -11,7 +11,7 @@
 | 类型声明 | 389 |
 | 公开/受保护成员 | 2916 |
 | 带 XML/行注释的类型 | 329 |
-| 源码行数（含注释与空行） | 32488 |
+| 源码行数（含注释与空行） | 32487 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -2697,7 +2697,7 @@
 | `DistortionType DistType` | 889 | summary>失真类型。</summary> |
 | `float Drive` | 892 | summary>驱动 (增益倍数)。</summary> |
 | `float Tone` | 895 | summary>音调偏移 (模拟)。</summary> |
-| `float Mix` | 898 | summary>干/湿混合。</summary> |
+| `new float Mix` | 898 | summary>干/湿混合。</summary> |
 | `int BitDepth` | 901 | summary>位深度降低 (仅 BitCrusher)。</summary> |
 | `AudioDistortion()` | 903 |  |
 | `override void Process(float[] samples, int sampleRate)` | 905 |  |
@@ -2795,10 +2795,10 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 118 | summary>效果显示名称。</summary> |
-| `bool Enabled = true` | 120 | summary>是否启用（false 时直通不处理）。</summary> |
-| `float Mix = 1f` | 122 | summary>干/湿混合比例 [0,1]：0=全干（原信号），1=全湿（处理后信号）。</summary> |
-| `readonly Dictionary<string, AudioEffectParameter> Parameters = new()` | 124 | summary>效果参数表（按名存取，支持自动化）。</summary> |
+| `new string Name` | 118 | summary>效果显示名称。</summary> |
+| `new bool Enabled = true` | 120 | summary>是否启用（false 时直通不处理）。</summary> |
+| `new float Mix = 1f` | 122 | summary>干/湿混合比例 [0,1]：0=全干（原信号），1=全湿（处理后信号）。</summary> |
+| `new readonly Dictionary<string, AudioEffectParameter> Parameters = new()` | 124 | summary>效果参数表（按名存取，支持自动化）。</summary> |
 | `float CurrentTime` | 127 | summary>当前处理时间（秒），由链/系统每帧更新，用于参数自动化求值。</summary> |
 | `AudioEffect(string name)` | 129 |  |
 | `AudioEffectParameter AddParam(string name, float value, float min = 0f, float max = 1f)` | 132 | summary>添加一个参数并返回引用以便链式配置。</summary> |
@@ -3171,7 +3171,7 @@
 
 ### 源文件 `YamaEngine/Audio/AudioEngineCore.cs`
 
-该文件 925 行；下列 15 个类型声明。
+该文件 924 行；下列 15 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Threading`, `YamaEngine.Assets.Importers`
 
 #### `YamaEngine.Audio.Middleware.AudioEngineState`
@@ -3256,17 +3256,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `TripleStreamBuffer(int bufferSize)` | 212 |  |
-| `float[] AcquireDecodeBuffer(out int index)` | 222 | summary>获取下一个可解码的缓冲区</summary> |
-| `void ReleaseDecodeBuffer(int index)` | 233 | summary>标记解码完成</summary> |
-| `float[]? AcquireReadBuffer(out int index)` | 243 | summary>获取下一个可读取的缓冲区（用于播放）</summary> |
-| `int BufferSize` | 259 |  |
-| `void Dispose()` | 260 |  |
+| `TripleStreamBuffer(int bufferSize)` | 211 |  |
+| `float[] AcquireDecodeBuffer(out int index)` | 221 | summary>获取下一个可解码的缓冲区</summary> |
+| `void ReleaseDecodeBuffer(int index)` | 232 | summary>标记解码完成</summary> |
+| `float[]? AcquireReadBuffer(out int index)` | 242 | summary>获取下一个可读取的缓冲区（用于播放）</summary> |
+| `int BufferSize` | 258 |  |
+| `void Dispose()` | 259 |  |
 
 #### `YamaEngine.Audio.Middleware.RingStreamBuffer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:266`
+- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:265`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Audio.Middleware`
@@ -3274,19 +3274,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Capacity` | 275 |  |
-| `int AvailableRead` | 276 |  |
-| `int AvailableWrite` | 277 |  |
-| `RingStreamBuffer(int capacity)` | 279 |  |
-| `int Write(float[] source, int offset, int count)` | 286 | summary>写入数据到环形缓冲区</summary> |
-| `int Read(float[] dest, int offset, int count)` | 302 | summary>从环形缓冲区读取数据</summary> |
-| `void Clear()` | 318 | summary>清空缓冲区</summary> |
-| `void Dispose()` | 328 |  |
+| `int Capacity` | 274 |  |
+| `int AvailableRead` | 275 |  |
+| `int AvailableWrite` | 276 |  |
+| `RingStreamBuffer(int capacity)` | 278 |  |
+| `int Write(float[] source, int offset, int count)` | 285 | summary>写入数据到环形缓冲区</summary> |
+| `int Read(float[] dest, int offset, int count)` | 301 | summary>从环形缓冲区读取数据</summary> |
+| `void Clear()` | 317 | summary>清空缓冲区</summary> |
+| `void Dispose()` | 327 |  |
 
 #### `YamaEngine.Audio.Middleware.IAudioDecoder`
 
 - 类别：`public interface`
-- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:338`
+- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:337`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Audio.Middleware`
@@ -3295,7 +3295,7 @@
 #### `YamaEngine.Audio.Middleware.AudioDecodeInfo`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:363`
+- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:362`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Audio.Middleware`
@@ -3303,17 +3303,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int SampleRate` | 366 | summary>采样率</summary> |
-| `int Channels` | 368 | summary>声道数</summary> |
-| `int TotalFrames` | 370 | summary>总帧数</summary> |
-| `int BitRate` | 372 | summary>比特率（bps）</summary> |
-| `float Duration` | 374 | summary>时长（秒）</summary> |
-| `AudioFormat Format` | 376 | summary>原始格式</summary> |
+| `int SampleRate` | 365 | summary>采样率</summary> |
+| `int Channels` | 367 | summary>声道数</summary> |
+| `int TotalFrames` | 369 | summary>总帧数</summary> |
+| `int BitRate` | 371 | summary>比特率（bps）</summary> |
+| `float Duration` | 373 | summary>时长（秒）</summary> |
+| `AudioFormat Format` | 375 | summary>原始格式</summary> |
 
 #### `YamaEngine.Audio.Middleware.WavDecoder`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:382`
+- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:381`
 - 继承/泛型尾缀：`: IAudioDecoder`
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Audio.Middleware`
@@ -3321,18 +3321,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `AudioFormat SupportedFormat` | 384 |  |
-| `bool Open(string filePath)` | 392 |  |
-| `AudioDecodeInfo GetInfo()` | 403 |  |
-| `int Decode(float[] output, int maxFrames)` | 414 |  |
-| `bool Seek(int frame)` | 427 |  |
-| `void Close()` | 434 |  |
-| `void Dispose()` | 435 |  |
+| `AudioFormat SupportedFormat` | 383 |  |
+| `bool Open(string filePath)` | 391 |  |
+| `AudioDecodeInfo GetInfo()` | 402 |  |
+| `int Decode(float[] output, int maxFrames)` | 413 |  |
+| `bool Seek(int frame)` | 426 |  |
+| `void Close()` | 433 |  |
+| `void Dispose()` | 434 |  |
 
 #### `YamaEngine.Audio.Middleware.VorbisDecoder`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:441`
+- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:440`
 - 继承/泛型尾缀：`: IAudioDecoder`
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Audio.Middleware`
@@ -3340,18 +3340,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `AudioFormat SupportedFormat` | 443 |  |
-| `bool Open(string filePath)` | 450 |  |
-| `AudioDecodeInfo GetInfo()` | 457 |  |
-| `int Decode(float[] output, int maxFrames)` | 468 |  |
-| `bool Seek(int frame)` | 474 |  |
-| `void Close()` | 481 |  |
-| `void Dispose()` | 482 |  |
+| `AudioFormat SupportedFormat` | 442 |  |
+| `bool Open(string filePath)` | 449 |  |
+| `AudioDecodeInfo GetInfo()` | 456 |  |
+| `int Decode(float[] output, int maxFrames)` | 467 |  |
+| `bool Seek(int frame)` | 473 |  |
+| `void Close()` | 480 |  |
+| `void Dispose()` | 481 |  |
 
 #### `YamaEngine.Audio.Middleware.Mp3Decoder`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:488`
+- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:487`
 - 继承/泛型尾缀：`: IAudioDecoder`
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Audio.Middleware`
@@ -3359,18 +3359,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `AudioFormat SupportedFormat` | 490 |  |
-| `bool Open(string filePath)` | 497 |  |
-| `AudioDecodeInfo GetInfo()` | 504 |  |
-| `int Decode(float[] output, int maxFrames)` | 515 |  |
-| `bool Seek(int frame)` | 520 |  |
-| `void Close()` | 527 |  |
-| `void Dispose()` | 528 |  |
+| `AudioFormat SupportedFormat` | 489 |  |
+| `bool Open(string filePath)` | 496 |  |
+| `AudioDecodeInfo GetInfo()` | 503 |  |
+| `int Decode(float[] output, int maxFrames)` | 514 |  |
+| `bool Seek(int frame)` | 519 |  |
+| `void Close()` | 526 |  |
+| `void Dispose()` | 527 |  |
 
 #### `YamaEngine.Audio.Middleware.Audio3DSettings`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:538`
+- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:537`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Audio.Middleware`
@@ -3378,20 +3378,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float DopplerFactor` | 541 | summary>多普勒效应系数 (0=禁用, 1=真实, >1=增强)</summary> |
-| `float SpeedOfSound` | 543 | summary>声音传播速度（m/s），默认 343</summary> |
-| `float DistanceFactor` | 545 | summary>距离单位因子 (1 unit = X meters)</summary> |
-| `RolloffModel DefaultRolloffModel` | 547 | summary>默认距离衰减模型</summary> |
-| `bool EnableHRTF` | 549 | summary>是否启用 HRTF</summary> |
-| `bool EnablePropagationDelay` | 551 | summary>是否启用传播延迟模拟</summary> |
-| `float CalculateDopplerPitch(` | 556 | summary> |
-| `float CalculateDistanceAttenuation(float distance, float minDist, float maxDist)` | 578 | summary> |
-| `float CalculatePropagationDelay(float distance)` | 601 | summary> |
+| `float DopplerFactor` | 540 | summary>多普勒效应系数 (0=禁用, 1=真实, >1=增强)</summary> |
+| `float SpeedOfSound` | 542 | summary>声音传播速度（m/s），默认 343</summary> |
+| `float DistanceFactor` | 544 | summary>距离单位因子 (1 unit = X meters)</summary> |
+| `RolloffModel DefaultRolloffModel` | 546 | summary>默认距离衰减模型</summary> |
+| `bool EnableHRTF` | 548 | summary>是否启用 HRTF</summary> |
+| `bool EnablePropagationDelay` | 550 | summary>是否启用传播延迟模拟</summary> |
+| `float CalculateDopplerPitch(` | 555 | summary> |
+| `float CalculateDistanceAttenuation(float distance, float minDist, float maxDist)` | 577 | summary> |
+| `float CalculatePropagationDelay(float distance)` | 600 | summary> |
 
 #### `YamaEngine.Audio.Middleware.AudioEngineConfig`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:615`
+- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:614`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.Audio.Middleware`
@@ -3399,26 +3399,26 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float MasterVolume` | 618 | summary>主音量 (0~2)</summary> |
-| `Audio3DSettings Settings3D` | 620 | summary>3D 音频设置</summary> |
-| `int MaxVirtualVoices` | 622 | summary>虚拟声源上限</summary> |
-| `int MaxRealVoices` | 624 | summary>真实发声通道上限</summary> |
-| `int StreamingBufferSize` | 626 | summary>流式缓冲区大小（采样帧数）</summary> |
-| `StreamingBufferStrategy StreamingStrategy` | 628 | summary>流式缓冲区策略</summary> |
-| `int DecodeThreadCount` | 630 | summary>解码线程数</summary> |
-| `int SampleRate` | 632 | summary>输出采样率</summary> |
-| `int OutputChannels` | 634 | summary>输出声道数</summary> |
-| `int MixBufferSize` | 636 | summary>混音缓冲区大小（采样帧数）</summary> |
-| `int MixBufferCount` | 638 | summary>混音缓冲区数量</summary> |
-| `long MemoryPoolSize` | 640 | summary>内存池大小（字节）</summary> |
-| `int MaxConcurrentStreams` | 642 | summary>最大同时流式读取数</summary> |
-| `bool EnableVirtualization` | 644 | summary>启用虚拟化</summary> |
-| `bool EnableStats` | 646 | summary>启用性能统计</summary> |
+| `float MasterVolume` | 617 | summary>主音量 (0~2)</summary> |
+| `Audio3DSettings Settings3D` | 619 | summary>3D 音频设置</summary> |
+| `int MaxVirtualVoices` | 621 | summary>虚拟声源上限</summary> |
+| `int MaxRealVoices` | 623 | summary>真实发声通道上限</summary> |
+| `int StreamingBufferSize` | 625 | summary>流式缓冲区大小（采样帧数）</summary> |
+| `StreamingBufferStrategy StreamingStrategy` | 627 | summary>流式缓冲区策略</summary> |
+| `int DecodeThreadCount` | 629 | summary>解码线程数</summary> |
+| `int SampleRate` | 631 | summary>输出采样率</summary> |
+| `int OutputChannels` | 633 | summary>输出声道数</summary> |
+| `int MixBufferSize` | 635 | summary>混音缓冲区大小（采样帧数）</summary> |
+| `int MixBufferCount` | 637 | summary>混音缓冲区数量</summary> |
+| `long MemoryPoolSize` | 639 | summary>内存池大小（字节）</summary> |
+| `int MaxConcurrentStreams` | 641 | summary>最大同时流式读取数</summary> |
+| `bool EnableVirtualization` | 643 | summary>启用虚拟化</summary> |
+| `bool EnableStats` | 645 | summary>启用性能统计</summary> |
 
 #### `YamaEngine.Audio.Middleware.AudioEngineCore`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:657`
+- 声明位置：`YamaEngine/Audio/AudioEngineCore.cs:656`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：22
 - 命名空间：`YamaEngine.Audio.Middleware`
@@ -3426,28 +3426,28 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static AudioEngineCore Instance` | 663 | summary>全局单例</summary> |
-| `event Action<AudioEngineState, AudioEngineState>? OnStateChanged` | 684 | summary>引擎状态变化</summary> |
-| `event Action? OnDeviceListChanged` | 686 | summary>设备列表变化</summary> |
-| `event Action<string>? OnBufferUnderrun` | 688 | summary>缓冲区下溢</summary> |
-| `AudioEngineState State` | 691 |  |
-| `AudioEngineConfig Config` | 692 |  |
-| `Audio3DSettings Settings3D` | 693 |  |
-| `AudioDevice? CurrentDevice` | 694 |  |
-| `IReadOnlyList<AudioDevice> Devices` | 695 |  |
-| `float MasterVolume` | 697 |  |
-| `bool Initialize()` | 712 | summary>使用默认配置初始化引擎</summary> |
-| `bool Initialize(AudioEngineConfig config)` | 718 | summary>使用自定义配置初始化引擎</summary> |
-| `void Shutdown()` | 749 | summary>关闭引擎，释放所有资源</summary> |
-| `void Start()` | 775 | summary>启动混音循环</summary> |
-| `void Pause()` | 793 | summary>暂停引擎</summary> |
-| `void Resume()` | 802 | summary>恢复引擎</summary> |
-| `IReadOnlyList<AudioDevice> EnumerateDevices()` | 846 | summary>枚举系统音频输出设备</summary> |
-| `bool SwitchDevice(string deviceId)` | 870 | summary>切换音频输出设备</summary> |
-| `void Update(float deltaTime)` | 882 | summary>每帧从游戏主线程调用</summary> |
-| `void Set3DSettings(float dopplerFactor, float speedOfSound, float distanceFactor)` | 891 | summary>设置全局 3D 音频参数</summary> |
-| `void SetRolloffModel(RolloffModel model)` | 899 | summary>设置默认衰减模型</summary> |
-| `void Dispose()` | 915 |  |
+| `static AudioEngineCore Instance` | 662 | summary>全局单例</summary> |
+| `event Action<AudioEngineState, AudioEngineState>? OnStateChanged` | 683 | summary>引擎状态变化</summary> |
+| `event Action? OnDeviceListChanged` | 685 | summary>设备列表变化</summary> |
+| `event Action<string>? OnBufferUnderrun` | 687 | summary>缓冲区下溢</summary> |
+| `AudioEngineState State` | 690 |  |
+| `AudioEngineConfig Config` | 691 |  |
+| `Audio3DSettings Settings3D` | 692 |  |
+| `AudioDevice? CurrentDevice` | 693 |  |
+| `IReadOnlyList<AudioDevice> Devices` | 694 |  |
+| `float MasterVolume` | 696 |  |
+| `bool Initialize()` | 711 | summary>使用默认配置初始化引擎</summary> |
+| `bool Initialize(AudioEngineConfig config)` | 717 | summary>使用自定义配置初始化引擎</summary> |
+| `void Shutdown()` | 748 | summary>关闭引擎，释放所有资源</summary> |
+| `void Start()` | 774 | summary>启动混音循环</summary> |
+| `void Pause()` | 792 | summary>暂停引擎</summary> |
+| `void Resume()` | 801 | summary>恢复引擎</summary> |
+| `IReadOnlyList<AudioDevice> EnumerateDevices()` | 845 | summary>枚举系统音频输出设备</summary> |
+| `bool SwitchDevice(string deviceId)` | 869 | summary>切换音频输出设备</summary> |
+| `void Update(float deltaTime)` | 881 | summary>每帧从游戏主线程调用</summary> |
+| `void Set3DSettings(float dopplerFactor, float speedOfSound, float distanceFactor)` | 890 | summary>设置全局 3D 音频参数</summary> |
+| `void SetRolloffModel(RolloffModel model)` | 898 | summary>设置默认衰减模型</summary> |
+| `void Dispose()` | 914 |  |
 
 ### 源文件 `YamaEngine/Audio/AudioEventSystem.cs`
 

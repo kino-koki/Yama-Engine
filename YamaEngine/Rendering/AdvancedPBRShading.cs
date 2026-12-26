@@ -664,7 +664,6 @@ namespace YamaEngine.Rendering
         {
             // 虹膜折射近似: 调整光线方向模拟角膜折射
             // 简化: 在虹膜区域使用更深的NdotL
-            float iorCornea = 1.376f; // 角膜折射率
             float refractionOffset = mat.IrisDepth;
             Vector3 refractedLightDir = lightDir; // 简化（完整版应使用Snell定律）
 

@@ -767,7 +767,6 @@ namespace YamaEngine.Rendering
 
             // Coverage from weather map
             var coverage = _settings.CloudCoverage;
-            var cloudType = 0.5f; // simulated weather map
 
             // Apply coverage modulation
             var density = Math.Clamp(shape - (1f - coverage), 0f, 1f);
@@ -1188,7 +1187,6 @@ namespace YamaEngine.Rendering
         /// <summary>Displacement map SRV.</summary>
         public RHIDescriptorHandle DisplacementSRV;
 
-        private RHIRootSignature? _spectrumRootSig;
         private RHIPipelineState? _spectrumPSO;
         private RHIRootSignature? _fftRootSig;
         private RHIPipelineState? _fftPSO;

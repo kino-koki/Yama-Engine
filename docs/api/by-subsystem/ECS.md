@@ -374,10 +374,10 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `QueryDesc Desc` | 621 | summary>查询描述</summary> |
-| `IReadOnlyCollection<int> TrackedTypes` | 624 | summary>跟踪变更的组件类型</summary> |
-| `ChangeFilteredQuery(ArchetypeQuerySystem system, QueryDesc desc,` | 626 |  |
-| `QueryResult ExecuteChanged()` | 639 | summary> |
+| `QueryDesc Desc` | 620 | summary>查询描述</summary> |
+| `IReadOnlyCollection<int> TrackedTypes` | 623 | summary>跟踪变更的组件类型</summary> |
+| `ChangeFilteredQuery(ArchetypeQuerySystem system, QueryDesc desc,` | 625 |  |
+| `QueryResult ExecuteChanged()` | 638 | summary> |
 | `void Reset()` | 682 | summary>重置变更跟踪。</summary> |
 
 #### `YamaEngine.ECS.BatchQueryExecutor`

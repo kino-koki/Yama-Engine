@@ -11,7 +11,7 @@
 | 类型声明 | 178 |
 | 公开/受保护成员 | 1448 |
 | 带 XML/行注释的类型 | 171 |
-| 源码行数（含注释与空行） | 13127 |
+| 源码行数（含注释与空行） | 13124 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -2982,7 +2982,7 @@
 
 ### 源文件 `YamaEngine/Input/InputSystemReal.cs`
 
-该文件 1456 行；下列 21 个类型声明。
+该文件 1453 行；下列 21 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Text`
 
 #### `YamaEngine.Input.InputDeviceTypeReal`
@@ -3338,20 +3338,20 @@
 | `InputActionValueType ValueType` | 1294 |  |
 | `List<InputActionBinding> Bindings` | 1295 |  |
 | `InputActionPhase Phase` | 1296 |  |
-| `event Action<InputActionReal>? OnStarted` | 1310 | summary>事件回调</summary> |
-| `event Action<InputActionReal>? OnPerformed` | 1311 |  |
-| `event Action<InputActionReal>? OnCanceled` | 1312 |  |
-| `bool IsPressed` | 1315 | summary>是否按住</summary> |
-| `bool IsReleased` | 1318 | summary>是否释放</summary> |
-| `bool WasPressedThisFrame` | 1321 | summary>当前帧是否刚按下</summary> |
-| `bool WasReleasedThisFrame` | 1324 | summary>当前帧是否刚释放</summary> |
-| `float HoldTime` | 1327 | summary>按住时长</summary> |
-| `void ProcessInput(float inputValue, Vector2 vectorValue, bool boolValue, float deltaTime)` | 1330 | summary>处理输入事件</summary> |
-| `float ReadValue()` | 1365 | summary>读取浮点值</summary> |
-| `Vector2 ReadValueVector2()` | 1371 | summary>读取Vector2值</summary> |
-| `bool ReadValueBool()` | 1377 | summary>读取布尔值</summary> |
-| `void Reset()` | 1408 | summary>重置动作状态</summary> |
-| `void AddBinding(string path, float scale = 1.0f)` | 1420 | summary>添加绑定</summary> |
+| `event Action<InputActionReal>? OnStarted` | 1309 | summary>事件回调</summary> |
+| `event Action<InputActionReal>? OnPerformed` | 1310 |  |
+| `event Action<InputActionReal>? OnCanceled` | 1311 |  |
+| `bool IsPressed` | 1314 | summary>是否按住</summary> |
+| `bool IsReleased` | 1317 | summary>是否释放</summary> |
+| `bool WasPressedThisFrame` | 1320 | summary>当前帧是否刚按下</summary> |
+| `bool WasReleasedThisFrame` | 1323 | summary>当前帧是否刚释放</summary> |
+| `float HoldTime` | 1326 | summary>按住时长</summary> |
+| `void ProcessInput(float inputValue, Vector2 vectorValue, bool boolValue, float deltaTime)` | 1329 | summary>处理输入事件</summary> |
+| `float ReadValue()` | 1362 | summary>读取浮点值</summary> |
+| `Vector2 ReadValueVector2()` | 1368 | summary>读取Vector2值</summary> |
+| `bool ReadValueBool()` | 1374 | summary>读取布尔值</summary> |
+| `void Reset()` | 1405 | summary>重置动作状态</summary> |
+| `void AddBinding(string path, float scale = 1.0f)` | 1417 | summary>添加绑定</summary> |
 
 ### 源文件 `YamaEngine/Input/InputTriggerSystem.cs`
 

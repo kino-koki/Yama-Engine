@@ -269,7 +269,7 @@
 | `Health` | `PlayerStateData` | `int Health` | `YamaEngine/GameFramework/GameModeSystem.cs` | 439 |
 | `HearingRadius` | `PawnSensingComponent` | `float HearingRadius` | `YamaEngine/GameFramework/Pawn.cs` | 430 |
 | `Height` | `CapsuleColliderComponent` | `float Height` | `YamaEngine/GameFramework/PhysicsComponents.cs` | 581 |
-| `Id` | `Actor` | `Guid Id` | `YamaEngine/GameFramework/Actor.cs` | 42 |
+| `Id` | `Actor` | `new Guid Id` | `YamaEngine/GameFramework/Actor.cs` | 42 |
 | `Id` | `ActorComponent` | `Guid Id` | `YamaEngine/GameFramework/ActorComponent.cs` | 25 |
 | `Id` | `GameObjectReal` | `long Id` | `YamaEngine/GameFramework/GameObjectReal.cs` | 622 |
 | `InitGame` | `GameMode` | `virtual void InitGame()` | `YamaEngine/GameFramework/GameMode.cs` | 376 |

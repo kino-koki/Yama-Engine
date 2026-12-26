@@ -87,11 +87,11 @@
 | `Compile` | `ShaderGraphCompiler` | `ShaderCompileResult Compile(MaterialEditorGraph graph, ShaderCompileOptions options)` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 529 |
 | `Compile` | `ShaderGraphCompiler` | `ShaderCompileResult Compile(MaterialGraph graph, ShaderCompileOptions options)` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 536 |
 | `Compile` | `ShaderGraphHlslCompiler` | `ShaderGraphCompileResult Compile(ShaderGraph graph, ShaderGraphCompilerOptions options)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1402 |
-| `CompileAllVariants` | `ShaderGraphCompiler` | `Dictionary<ShaderVariantKey, (RHIShaderBytecode VS, RHIShaderBytecode PS)> CompileAllVariants(` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 1953 |
+| `CompileAllVariants` | `ShaderGraphCompiler` | `Dictionary<ShaderVariantKey, (RHIShaderBytecode VS, RHIShaderBytecode PS)> CompileAllVariants(` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 1952 |
 | `CompileCurrentMaterial` | `MaterialEditorSystem` | `RHIPipelineState? CompileCurrentMaterial(ShaderGraphCompiler compiler,` | `YamaEngine/Materials/MaterialEditor.cs` | 1391 |
 | `CompileFlags` | `MaterialCompiler` | `uint CompileFlags = 0x1 /*D3DCOMPILE_DEBUG*/ \| 0x2 /*D3DCOMPILE_SKIP_OPTIMIZATION*/` | `YamaEngine/Materials/MaterialSystemReal.cs` | 691 |
-| `CompileIncremental` | `ShaderGraphCompiler` | `ShaderCompileResult CompileIncremental(MaterialGraph graph, ShaderCompileOptions options)` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 1986 |
-| `CompileToBytecode` | `ShaderGraphCompiler` | `(RHIShaderBytecode VS, RHIShaderBytecode PS)? CompileToBytecode(` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 1936 |
+| `CompileIncremental` | `ShaderGraphCompiler` | `ShaderCompileResult CompileIncremental(MaterialGraph graph, ShaderCompileOptions options)` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 1985 |
+| `CompileToBytecode` | `ShaderGraphCompiler` | `(RHIShaderBytecode VS, RHIShaderBytecode PS)? CompileToBytecode(` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 1935 |
 | `Compiled` | `MaterialReal` | `bool Compiled` | `YamaEngine/Materials/MaterialSystemReal.cs` | 361 |
 | `CompiledAt` | `ShaderCacheEntry` | `DateTime CompiledAt` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 183 |
 | `CompleteTransition` | `MaterialLayer` | `void CompleteTransition()` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 227 |

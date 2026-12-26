@@ -1303,7 +1303,6 @@ namespace YamaEngine.Input
         private int _intValue;
 
         // 时间追踪
-        private float _holdStartTime;
         private float _currentHoldTime;
 
         /// <summary>事件回调</summary>
@@ -1348,8 +1347,6 @@ namespace YamaEngine.Input
             // 更新按住时间
             if (_boolValue)
             {
-                if (!_prevBoolValue)
-                    _holdStartTime = 0;
                 _currentHoldTime += deltaTime;
             }
             else

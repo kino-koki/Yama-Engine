@@ -912,8 +912,6 @@ namespace YamaEngine.Rendering
             }
             if (!anyEnabled) return globalDefault;
 
-            float totalWeight = 0.0f;
-            float weightedSum = 0.0f;
             foreach (var v in volumes)
             {
                 // 这里 T 实际是 (PostProcessVolume, float)，我们需要用另一种方式

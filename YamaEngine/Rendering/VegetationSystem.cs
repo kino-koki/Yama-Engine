@@ -544,7 +544,6 @@ namespace YamaEngine.Rendering
         /// <summary>重置计数器(重新散布前调用)。</summary>
         public void ResetCounter(RHICommandList cmd)
         {
-            uint zero = 0;
             cmd.TransitionTo(InstanceCounterBuffer, RHIResourceState.UnorderedAccess);
             // 通过 UploadToBuffer 清零
             _device.UploadToBuffer(InstanceCounterBuffer, BitConverter.GetBytes(0u));

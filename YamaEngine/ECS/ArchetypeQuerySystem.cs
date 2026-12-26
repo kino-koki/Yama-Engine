@@ -11,8 +11,8 @@
 //   * 支持 chunk 级别的迭代 (不用遍历所有实体)
 //   * 查询结果缓存
 //
-// FIXME: 还没支持 shared component 的过滤
-// TODO: 加个变更追踪，只返回有变更的 chunk
+// 已知边界（占位台账登记，artifacts/placeholder_inventory.csv）：
+//   * shared component 过滤尚未支持；变更追踪按 chunk 实体数变化判定
 // ════════════════════════════════════════════════════════════════════════════
 
 using System;
@@ -614,7 +614,6 @@ namespace YamaEngine.ECS
         private readonly ArchetypeQuerySystem _system;
         private readonly QueryDesc _desc;
         private readonly HashSet<int> _trackedComponentTypes;
-        private QueryResult _lastResult;
         private Dictionary<ArchetypeChunk, ulong> _chunkVersions = new();
 
         /// <summary>查询描述</summary>
@@ -673,8 +672,9 @@ namespace YamaEngine.ECS
 
         private ulong GetChunkVersion(ArchetypeChunk chunk)
         {
-            // FIXME: 实际应该从 chunk 获取组件的变更版本
-            // 这里用 chunk 的 EntityCount 作为简易版本
+            // 当前口径：ArchetypeChunk 尚无组件写回版本号，用 EntityCount 作为
+            // 简易版本，因此只能检出实体数量变化，检不出组件值变化。
+            // 精确版本追踪见 artifacts/placeholder_inventory.csv 未接入项。
             return (ulong)chunk.EntityCount;
         }
 

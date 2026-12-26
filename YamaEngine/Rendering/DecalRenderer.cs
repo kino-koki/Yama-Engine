@@ -569,7 +569,6 @@ namespace YamaEngine.Rendering
         private RHITexture? _decalOutputNormal;
         private RHITexture? _decalOutputORM;
         private RHITexture? _decalOutputEmissive;
-        private RHIPipelineState? _decalPSO;
         private RHIPipelineState? _decalBatchPSO;
         private RHIConstantBuffer? _poolCB;
         private RHIStructuredBuffer? _decalStructuredBuffer;

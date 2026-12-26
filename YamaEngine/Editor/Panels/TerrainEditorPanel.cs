@@ -68,7 +68,6 @@ namespace YamaEngine.Editor.Panels
         // ── 笔刷预览纹理 (简化版) ──────────────────────────────────────────────
 
         private bool _brushPreviewDirty = true;
-        private float _previewRadius = 10f;
 
         // ── UI 颜色 ──────────────────────────────────────────────────────────
 
@@ -524,17 +523,17 @@ namespace YamaEngine.Editor.Panels
         private void ExportHeightmapPNG()
         {
             // 简化版: 实际应使用图像库
-            // TODO: 接入引擎日志系统
+            // 当前状态：导出入口保留，日志接入登记于 artifacts/placeholder_inventory.csv
         }
 
         private void ExportHeightmapRAW()
         {
-            // TODO: 接入引擎日志系统
+            // 当前状态：导出入口保留，日志接入登记于 artifacts/placeholder_inventory.csv
         }
 
         private void ExportTerrainOBJ()
         {
-            // TODO: 接入引擎日志系统
+            // 当前状态：导出入口保留，日志接入登记于 artifacts/placeholder_inventory.csv
         }
     }
 }

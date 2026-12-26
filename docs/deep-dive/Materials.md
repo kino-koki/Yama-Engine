@@ -10,7 +10,7 @@
 | C# 文件 | 8 |
 | 类型声明 | 98 |
 | 公开/受保护成员 | 697 |
-| 源码行数 | 8773 |
+| 源码行数 | 8772 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 15 |
 | 平均成员/类型 | 7.11 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Materials/ShaderGraphCompiler.cs` | 1992 | 10 | 81 |
+| `YamaEngine/Materials/ShaderGraphCompiler.cs` | 1991 | 10 | 81 |
 | `YamaEngine/Materials/MaterialEditor.cs` | 1552 | 16 | 121 |
 | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1522 | 18 | 153 |
 | `YamaEngine/Materials/MaterialGraph.cs` | 1277 | 12 | 77 |
@@ -38,7 +38,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Materials/ShaderGraphCompiler.cs` — 1992 行
+- `YamaEngine/Materials/ShaderGraphCompiler.cs` — 1991 行
 - `YamaEngine/Materials/MaterialEditor.cs` — 1552 行
 - `YamaEngine/Materials/ShaderGraphSystem.cs` — 1522 行
 - `YamaEngine/Materials/MaterialGraph.cs` — 1277 行

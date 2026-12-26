@@ -266,7 +266,6 @@ namespace YamaEngine.Rendering
         private RHITexture? _motionVectors;
         private RHITexture? _dilatedMotionVectors;
         private Matrix4x4 _prevViewProj;
-        private bool _hasPrevViewProj;
 
         /// <summary>运动矢量纹理。</summary>
         public RHITexture? MotionVectors => _dilatedMotionVectors;
@@ -326,7 +325,6 @@ namespace YamaEngine.Rendering
             cmdList.TransitionTo(_dilatedMotionVectors, RHIResourceState.ShaderResource);
 
             _prevViewProj = viewProj;
-            _hasPrevViewProj = true;
         }
 
         /// <summary>运动矢量膨胀: 最近深度像素的运动矢量扩散到邻居。</summary>

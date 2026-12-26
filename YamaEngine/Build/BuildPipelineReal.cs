@@ -533,7 +533,6 @@ namespace YamaEngine.Build
         private readonly BuildConfig _config;
         private readonly IBuildProgress? _progress;
         private int _cookedCount;
-        private int _totalAssets;
 
         public AssetCookerReal(BuildConfig config, IBuildProgress? progress = null)
         {

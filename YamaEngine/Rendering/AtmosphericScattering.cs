@@ -262,7 +262,6 @@ namespace YamaEngine.Rendering
             Vector3 mieScatter = mieCoeff * miePhase;
 
             // 简化光学深度（假设海平面观测）
-            float viewHeight = 0;
             float viewZenith = MathF.Acos(Math.Clamp(-viewDir.Y, -1, 1));
             float rayleighOD = 0.003f / MathF.Max(MathF.Cos(viewZenith), 0.01f);
             float mieOD = 0.0001f / MathF.Max(MathF.Cos(viewZenith), 0.01f);

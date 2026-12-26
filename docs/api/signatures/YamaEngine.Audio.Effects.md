@@ -45,7 +45,7 @@
 | `DistortionEffect` | `DistortionMode` | `DistortionEffect() : base("Distortion")` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 890 |
 | `EffectName` | `Entry` | `string EffectName = ""` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 1154 |
 | `EffectType` | `Entry` | `string EffectType = ""` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 1153 |
-| `Enabled` | `AudioEffect` | `bool Enabled = true` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 120 |
+| `Enabled` | `AudioEffect` | `new bool Enabled = true` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 120 |
 | `Enabled` | `EQBand` | `bool Enabled = true` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 472 |
 | `EqualizerEffect` | `EQBand` | `EqualizerEffect() : base("Equalizer")` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 480 |
 | `Evaluate` | `AudioEffectParameter` | `float Evaluate(float t)` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 82 |
@@ -60,9 +60,9 @@
 | `MasterBus` | `AudioDspSystem` | `AudioBus MasterBus` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 1283 |
 | `MaxValue` | `AudioEffectParameter` | `float MaxValue = 1f` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 53 |
 | `MinValue` | `AudioEffectParameter` | `float MinValue = 0f` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 51 |
-| `Mix` | `AudioEffect` | `float Mix = 1f` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 122 |
+| `Mix` | `AudioEffect` | `new float Mix = 1f` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 122 |
 | `Mix` | `Entry` | `float Mix = 1f` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 1155 |
-| `Name` | `AudioEffect` | `string Name` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 118 |
+| `Name` | `AudioEffect` | `new string Name` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 118 |
 | `Name` | `AudioEffectParameter` | `string Name` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 47 |
 | `Name` | `AudioEffectPreset` | `string Name = "Preset"` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 1146 |
 | `NoiseGateEffect` | `NoiseGateEffect` | `NoiseGateEffect() : base("NoiseGate")` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 994 |
@@ -130,7 +130,7 @@
 | `Update` | `AudioDspSystem` | `void Update(float deltaTime)` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 1418 |
 | `Value` | `AudioEffectParameter` | `float Value` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 49 |
 | `new` | `AudioDspSystem` | `readonly Dictionary<string, AudioBus> Buses = new()` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 1281 |
-| `new` | `AudioEffect` | `readonly Dictionary<string, AudioEffectParameter> Parameters = new()` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 124 |
+| `new` | `AudioEffect` | `new readonly Dictionary<string, AudioEffectParameter> Parameters = new()` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 124 |
 | `new` | `AudioEffectPreset` | `readonly List<Entry> Entries = new()` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 1148 |
 | `new` | `EQBand` | `readonly List<EQBand> Bands = new()` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 476 |
 | `new` | `Entry` | `readonly Dictionary<string, float> Parameters = new()` | `YamaEngine/Audio/AudioEffectsSystem.cs` | 1156 |

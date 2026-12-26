@@ -584,7 +584,6 @@ namespace YamaEngine.Rendering
     {
         private readonly RHIDevice _device;
         private RHIPipeline? _pipeline;
-        private RHIPipeline? _pipelineSkinned;
 
         public int DrawCallCount { get; private set; }
         public int TriCount { get; private set; }

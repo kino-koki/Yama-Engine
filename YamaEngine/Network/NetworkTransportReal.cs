@@ -1189,7 +1189,11 @@ namespace YamaEngine.Network
                     _receiveCallback?.Invoke(conn.EndPoint, messageBuffer);
                 }
             }
-            catch (OperationCanceledException) { }
+            catch (OperationCanceledException)
+            {
+                // 取消令牌触发 = 主动停止读循环，属正常退出；
+                // 断开标志与回调由下方的收尾段统一处理，不在此重复投递。
+            }
             catch (Exception ex)
             {
                 // 静默吞掉真实故障会掩盖协议 bug / 网络异常，至少记录以便生产环境诊断
@@ -1418,7 +1422,6 @@ namespace YamaEngine.Network
         public double ReorderProbability { get; set; } = 0.0;
 
         private readonly Random _rng = new Random();
-        private byte[]? _reorderBuffer;
         private double _reorderDelay;
 
         /// <summary>
@@ -1452,7 +1455,6 @@ namespace YamaEngine.Network
         /// <summary>重置模拟器状态。</summary>
         public void Reset()
         {
-            _reorderBuffer = null;
             _reorderDelay = 0;
         }
     }

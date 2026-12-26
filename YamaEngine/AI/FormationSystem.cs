@@ -476,7 +476,6 @@ namespace YamaEngine.AI
         private readonly Dictionary<int, int> _agentToFormation = new(); // agentId -> formationId
         private int _nextId = 1;
         private float _updateTimer;
-        private int _updateFrameSkip = 0; // 0=每帧, N=每 N+1 帧
 
         public int FormationCount => _formations.Count;
         public float UpdateInterval { get; set; } = 0f;

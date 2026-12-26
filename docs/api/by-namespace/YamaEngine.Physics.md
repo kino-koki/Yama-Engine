@@ -304,7 +304,7 @@
 | `PhysXForceMode` | `enum` | 0 | `YamaEngine/Physics/PhysXIntegration.cs` | 149 |
 | `ContactEventType` | `enum` | 0 | `YamaEngine/Physics/PhysXIntegration.cs` | 158 |
 | `PhysXWorld` | `class` | 49 | `YamaEngine/Physics/PhysXIntegration.cs` | 162 |
-| `PhysXPhysicsSystem` | `class` | 12 | `YamaEngine/Physics/PhysXIntegration.cs` | 466 |
+| `PhysXPhysicsSystem` | `class` | 12 | `YamaEngine/Physics/PhysXIntegration.cs` | 465 |
 | `DebugPrimitiveType` | `enum` | 0 | `YamaEngine/Physics/PhysicsDebugger.cs` | 30 |
 | `DebugRenderLayer` | `enum` | 0 | `YamaEngine/Physics/PhysicsDebugger.cs` | 45 |
 | `DebugColors` | `class` | 22 | `YamaEngine/Physics/PhysicsDebugger.cs` | 72 |

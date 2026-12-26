@@ -1576,7 +1576,6 @@ namespace YamaEngine.UI
         private RHIBuffer _indexBuffer = null!;
         private RHIRootSignature _rootSig = null!;
         private RHIPipelineState _pso = null!;
-        private bool _resourcesDirty = true;
         private int _drawCallCount;
 
         /// <summary>当前帧绘制调用数 (供性能统计)。</summary>
@@ -1596,7 +1595,6 @@ namespace YamaEngine.UI
             _device = device;
             _cmdList = cmdList;
             CreatePipeline();
-            _resourcesDirty = true;
         }
 
         /// <summary>创建 UI 专用图形管线 (禁深度写, Alpha 混合)。</summary>

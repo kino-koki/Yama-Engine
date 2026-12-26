@@ -653,7 +653,6 @@ namespace YamaEngine.UI
             base.OnKeyDown(key);
 
             bool handled = true;
-            bool shift = false; // 简化：实际应从 InputSystem 查询
 
             switch (key)
             {
@@ -1280,7 +1279,6 @@ namespace YamaEngine.UI
                 HAlign.Left, VAlign.Center, false, false);
 
             // 下拉箭头
-            float arrowSize = 6;
             float arrowX = rect.Right - 14;
             float arrowY = rect.Y + rect.Height * 0.5f;
             // 简化箭头为三角

@@ -10,7 +10,7 @@
 | C# 文件 | 40 |
 | 类型声明 | 389 |
 | 公开/受保护成员 | 2916 |
-| 源码行数 | 32488 |
+| 源码行数 | 32487 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 7.5 |
@@ -39,7 +39,7 @@
 | `YamaEngine/Audio/AudioEffectSystem.cs` | 1129 | 19 | 122 |
 | `YamaEngine/Audio/AudioCoreSystem.cs` | 955 | 10 | 122 |
 | `YamaEngine/Audio/AudioMixerReal.cs` | 947 | 12 | 84 |
-| `YamaEngine/Audio/AudioEngineCore.cs` | 925 | 15 | 107 |
+| `YamaEngine/Audio/AudioEngineCore.cs` | 924 | 15 | 107 |
 | `YamaEngine/Audio/AudioEventSystem.cs` | 897 | 15 | 110 |
 | `YamaEngine/Audio/AudioBusSystem.cs` | 879 | 13 | 101 |
 | `YamaEngine/Audio/AudioDecoderReal.cs` | 814 | 5 | 30 |
@@ -286,15 +286,15 @@
 | `AudioDevice` | `class` | 12 | `YamaEngine/Audio/AudioEngineCore.cs` | 87 |
 | `DoubleStreamBuffer` | `class` | 8 | `YamaEngine/Audio/AudioEngineCore.cs` | 131 |
 | `TripleStreamBuffer` | `class` | 6 | `YamaEngine/Audio/AudioEngineCore.cs` | 202 |
-| `RingStreamBuffer` | `class` | 8 | `YamaEngine/Audio/AudioEngineCore.cs` | 266 |
-| `IAudioDecoder` | `interface` | 0 | `YamaEngine/Audio/AudioEngineCore.cs` | 338 |
-| `AudioDecodeInfo` | `class` | 6 | `YamaEngine/Audio/AudioEngineCore.cs` | 363 |
-| `WavDecoder` | `class` | 7 | `YamaEngine/Audio/AudioEngineCore.cs` | 382 |
-| `VorbisDecoder` | `class` | 7 | `YamaEngine/Audio/AudioEngineCore.cs` | 441 |
-| `Mp3Decoder` | `class` | 7 | `YamaEngine/Audio/AudioEngineCore.cs` | 488 |
-| `Audio3DSettings` | `class` | 9 | `YamaEngine/Audio/AudioEngineCore.cs` | 538 |
-| `AudioEngineConfig` | `class` | 15 | `YamaEngine/Audio/AudioEngineCore.cs` | 615 |
-| `AudioEngineCore` | `class` | 22 | `YamaEngine/Audio/AudioEngineCore.cs` | 657 |
+| `RingStreamBuffer` | `class` | 8 | `YamaEngine/Audio/AudioEngineCore.cs` | 265 |
+| `IAudioDecoder` | `interface` | 0 | `YamaEngine/Audio/AudioEngineCore.cs` | 337 |
+| `AudioDecodeInfo` | `class` | 6 | `YamaEngine/Audio/AudioEngineCore.cs` | 362 |
+| `WavDecoder` | `class` | 7 | `YamaEngine/Audio/AudioEngineCore.cs` | 381 |
+| `VorbisDecoder` | `class` | 7 | `YamaEngine/Audio/AudioEngineCore.cs` | 440 |
+| `Mp3Decoder` | `class` | 7 | `YamaEngine/Audio/AudioEngineCore.cs` | 487 |
+| `Audio3DSettings` | `class` | 9 | `YamaEngine/Audio/AudioEngineCore.cs` | 537 |
+| `AudioEngineConfig` | `class` | 15 | `YamaEngine/Audio/AudioEngineCore.cs` | 614 |
+| `AudioEngineCore` | `class` | 22 | `YamaEngine/Audio/AudioEngineCore.cs` | 656 |
 | `AudioEventPlaybackMode` | `enum` | 0 | `YamaEngine/Audio/AudioEventSystem.cs` | 20 |
 | `AudioEventPriority` | `enum` | 0 | `YamaEngine/Audio/AudioEventSystem.cs` | 37 |
 | `AudioParameterType` | `enum` | 0 | `YamaEngine/Audio/AudioEventSystem.cs` | 51 |

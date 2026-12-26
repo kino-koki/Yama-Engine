@@ -539,7 +539,6 @@ namespace YamaEngine.Particles
         private RHIPipelineState? _emitPSO;
         private RHIPipelineState? _simulatePSO;
         private RHIPipelineState? _reclaimPSO;
-        private RHIPipelineState? _sortInitPSO;
         private RHIRootSignature? _particleRootSig;
 
         // ── 图形管线（渲染）──

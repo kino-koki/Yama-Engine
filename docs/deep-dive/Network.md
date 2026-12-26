@@ -10,7 +10,7 @@
 | C# 文件 | 26 |
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
-| 源码行数 | 26869 |
+| 源码行数 | 26874 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 17 |
 | 平均成员/类型 | 9.56 |
@@ -29,8 +29,8 @@
 | --- | ---: | ---: | ---: |
 | `YamaEngine/Network/NetworkTransportLayer.cs` | 2355 | 10 | 108 |
 | `YamaEngine/Network/NetworkReplicationSystem.cs` | 1951 | 13 | 130 |
-| `YamaEngine/Network/NetworkCoreSystem.cs` | 1886 | 19 | 170 |
-| `YamaEngine/Network/NetworkTransportReal.cs` | 1582 | 5 | 80 |
+| `YamaEngine/Network/NetworkCoreSystem.cs` | 1889 | 19 | 170 |
+| `YamaEngine/Network/NetworkTransportReal.cs` | 1584 | 5 | 80 |
 | `YamaEngine/Network/NetworkFramingReal.cs` | 1510 | 13 | 84 |
 | `YamaEngine/Network/NetworkSynchronizer.cs` | 1287 | 7 | 59 |
 | `YamaEngine/Network/NetworkSerializationReal.cs` | 1271 | 6 | 104 |
@@ -58,8 +58,8 @@
 
 - `YamaEngine/Network/NetworkTransportLayer.cs` — 2355 行
 - `YamaEngine/Network/NetworkReplicationSystem.cs` — 1951 行
-- `YamaEngine/Network/NetworkCoreSystem.cs` — 1886 行
-- `YamaEngine/Network/NetworkTransportReal.cs` — 1582 行
+- `YamaEngine/Network/NetworkCoreSystem.cs` — 1889 行
+- `YamaEngine/Network/NetworkTransportReal.cs` — 1584 行
 - `YamaEngine/Network/NetworkFramingReal.cs` — 1510 行
 - `YamaEngine/Network/NetworkSynchronizer.cs` — 1287 行
 - `YamaEngine/Network/NetworkSerializationReal.cs` — 1271 行
@@ -110,17 +110,17 @@
 | `EncryptionMode` | `enum` | 0 | `YamaEngine/Network/NetworkCoreSystem.cs` | 110 |
 | `NetworkConfig` | `class` | 19 | `YamaEngine/Network/NetworkCoreSystem.cs` | 125 |
 | `NetworkConnection` | `class` | 31 | `YamaEngine/Network/NetworkCoreSystem.cs` | 205 |
-| `ITransportLayer` | `interface` | 0 | `YamaEngine/Network/NetworkCoreSystem.cs` | 375 |
-| `TransportReceivedPacket` | `struct` | 4 | `YamaEngine/Network/NetworkCoreSystem.cs` | 412 |
-| `UDPTransport` | `class` | 11 | `YamaEngine/Network/NetworkCoreSystem.cs` | 432 |
-| `TCPTransport` | `class` | 11 | `YamaEngine/Network/NetworkCoreSystem.cs` | 562 |
-| `WebSocketTransport` | `class` | 14 | `YamaEngine/Network/NetworkCoreSystem.cs` | 790 |
-| `SteamTransport` | `class` | 12 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1130 |
-| `NetworkMessage` | `class` | 8 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1184 |
-| `NetMessageQueue` | `class` | 5 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1220 |
-| `NetworkDriver` | `class` | 14 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1317 |
-| `NumericTransform` | `struct` | 4 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1443 |
-| `NetworkManager` | `class` | 37 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1465 |
+| `ITransportLayer` | `interface` | 0 | `YamaEngine/Network/NetworkCoreSystem.cs` | 374 |
+| `TransportReceivedPacket` | `struct` | 4 | `YamaEngine/Network/NetworkCoreSystem.cs` | 411 |
+| `UDPTransport` | `class` | 11 | `YamaEngine/Network/NetworkCoreSystem.cs` | 431 |
+| `TCPTransport` | `class` | 11 | `YamaEngine/Network/NetworkCoreSystem.cs` | 561 |
+| `WebSocketTransport` | `class` | 14 | `YamaEngine/Network/NetworkCoreSystem.cs` | 789 |
+| `SteamTransport` | `class` | 12 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1131 |
+| `NetworkMessage` | `class` | 8 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1187 |
+| `NetMessageQueue` | `class` | 5 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1223 |
+| `NetworkDriver` | `class` | 14 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1320 |
+| `NumericTransform` | `struct` | 4 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1446 |
+| `NetworkManager` | `class` | 37 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1468 |
 | `NetworkStats` | `class` | 25 | `YamaEngine/Network/NetworkDebugSystem.cs` | 34 |
 | `NetworkLogger` | `class` | 1 | `YamaEngine/Network/NetworkDebugSystem.cs` | 187 |
 | `LogEntry` | `class` | 19 | `YamaEngine/Network/NetworkDebugSystem.cs` | 202 |
@@ -272,8 +272,8 @@
 | `TransportChannel` | `enum` | 0 | `YamaEngine/Network/NetworkTransportReal.cs` | 34 |
 | `UDPTransportReal` | `class` | 43 | `YamaEngine/Network/NetworkTransportReal.cs` | 64 |
 | `TCPTransportReal` | `class` | 21 | `YamaEngine/Network/NetworkTransportReal.cs` | 992 |
-| `PacketLossSimulator` | `class` | 8 | `YamaEngine/Network/NetworkTransportReal.cs` | 1406 |
-| `BandwidthThrottler` | `class` | 8 | `YamaEngine/Network/NetworkTransportReal.cs` | 1472 |
+| `PacketLossSimulator` | `class` | 8 | `YamaEngine/Network/NetworkTransportReal.cs` | 1410 |
+| `BandwidthThrottler` | `class` | 8 | `YamaEngine/Network/NetworkTransportReal.cs` | 1474 |
 | `NetworkWriterReal` | `class` | 54 | `YamaEngine/Network/NetworkWriterReal.cs` | 30 |
 | `ReplicationMode` | `enum` | 0 | `YamaEngine/Network/PropertyReplicationSystem.cs` | 33 |
 | `ReplicatedAttribute` | `class` | 11 | `YamaEngine/Network/PropertyReplicationSystem.cs` | 64 |

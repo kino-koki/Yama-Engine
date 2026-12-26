@@ -10,7 +10,7 @@
 | C# 文件 | 34 |
 | 类型声明 | 595 |
 | 公开/受保护成员 | 4034 |
-| 源码行数 | 40083 |
+| 源码行数 | 40082 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 17 |
 | 平均成员/类型 | 6.78 |
@@ -57,7 +57,7 @@
 | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 716 | 16 | 86 |
 | `YamaEngine/AI/UtilityAISystem.cs` | 710 | 12 | 98 |
 | `YamaEngine/AI/PathSmoother.cs` | 706 | 6 | 39 |
-| `YamaEngine/AI/FormationSystem.cs` | 699 | 10 | 47 |
+| `YamaEngine/AI/FormationSystem.cs` | 698 | 10 | 47 |
 | `YamaEngine/AI/NavigationMeshSystem.cs` | 689 | 13 | 94 |
 | `YamaEngine/AI/BehaviorTreeBuilder.cs` | 174 | 10 | 33 |
 | `YamaEngine/AI/LLMConfigFactory.cs` | 69 | 1 | 7 |
@@ -342,7 +342,7 @@
 | `SlotAssignmentStrategy` | `enum` | 0 | `YamaEngine/AI/FormationSystem.cs` | 325 |
 | `SlotAssigner` | `class` | 1 | `YamaEngine/AI/FormationSystem.cs` | 338 |
 | `FormationSystem` | `class` | 22 | `YamaEngine/AI/FormationSystem.cs` | 473 |
-| `FormationDebugData` | `class` | 3 | `YamaEngine/AI/FormationSystem.cs` | 693 |
+| `FormationDebugData` | `class` | 3 | `YamaEngine/AI/FormationSystem.cs` | 692 |
 | `WorldState` | `class` | 17 | `YamaEngine/AI/GOAPPlanner.cs` | 34 |
 | `GOAPActionV2` | `class` | 16 | `YamaEngine/AI/GOAPPlanner.cs` | 127 |
 | `GOAPGoalV2` | `class` | 10 | `YamaEngine/AI/GOAPPlanner.cs` | 182 |

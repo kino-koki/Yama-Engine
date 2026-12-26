@@ -11,7 +11,7 @@
 | 类型声明 | 299 |
 | 公开/受保护成员 | 2368 |
 | 带 XML/行注释的类型 | 257 |
-| 源码行数（含注释与空行） | 30106 |
+| 源码行数（含注释与空行） | 30105 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -5754,7 +5754,7 @@
 
 ### 源文件 `YamaEngine/Editor/Panels/TerrainEditorPanel.cs`
 
-该文件 540 行；下列 1 个类型声明。
+该文件 539 行；下列 1 个类型声明。
 文件级 using（5）：`ImGuiNET`, `System`, `System.Collections.Generic`, `System.Numerics`, `YamaEngine.Editor.LevelEditor`
 
 #### `YamaEngine.Editor.Panels.TerrainEditorPanel`
@@ -5768,9 +5768,9 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `TerrainEditorPanel() : base("地形编辑器", "TerrainEditor")` | 81 |  |
-| `void BindTerrain(TerrainComponent component)` | 88 | summary>绑定地形数据。</summary> |
-| `override void OnDraw(EditorContext ctx)` | 97 |  |
+| `TerrainEditorPanel() : base("地形编辑器", "TerrainEditor")` | 80 |  |
+| `void BindTerrain(TerrainComponent component)` | 87 | summary>绑定地形数据。</summary> |
+| `override void OnDraw(EditorContext ctx)` | 96 |  |
 
 ### 源文件 `YamaEngine/Editor/Panels/TimelineEditorPanel.cs`
 

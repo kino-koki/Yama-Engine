@@ -26,7 +26,6 @@ public sealed class BinarySerializer
     private int _offset;
     private readonly Dictionary<object, int> _objectCache = new(ReferenceEqualityComparer.Instance);
     private int _nextObjectId;
-    private bool _compressStrings = true;
 
     public int Offset => _offset;
     public int Capacity => _buffer.Length;

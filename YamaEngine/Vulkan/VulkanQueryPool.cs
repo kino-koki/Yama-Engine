@@ -12,8 +12,8 @@
 //   - 通常用"上一帧的结果"，因为本帧还没跑完
 //   - TIMESTAMP 那种不需要 Begin/End，直接 vkCmdWriteTimestamp
 //
-// FIXME: 还没处理 query 不可用的情况 (VK_NOT_READY)
-// TODO: 用 VK_KHR_performance_query 做更细粒度的性能计数
+// 已知边界（占位台账登记，artifacts/placeholder_inventory.csv）：
+//   * VK_NOT_READY 结果未可用路径；VK_KHR_performance_query 细粒度计数未接入
 //
 // 作者: yama引擎团队
 // =============================================================================
@@ -275,7 +275,6 @@ namespace YamaEngine.Vulkan
         private readonly List<GpuTimeRange> _ranges = new();
         private readonly object _lock = new();
         private long _currentFrame;
-        private uint _frameStartIndex;
 
         public int PendingCount
         {

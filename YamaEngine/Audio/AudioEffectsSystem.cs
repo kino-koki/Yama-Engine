@@ -115,13 +115,13 @@ namespace YamaEngine.Audio.Effects
     public abstract class AudioEffect : YamaEngine.Audio.AudioEffect
     {
         /// <summary>效果显示名称。</summary>
-        public string Name;
+        public new string Name;
         /// <summary>是否启用（false 时直通不处理）。</summary>
-        public bool Enabled = true;
+        public new bool Enabled = true;
         /// <summary>干/湿混合比例 [0,1]：0=全干（原信号），1=全湿（处理后信号）。</summary>
-        public float Mix = 1f;
+        public new float Mix = 1f;
         /// <summary>效果参数表（按名存取，支持自动化）。</summary>
-        public readonly Dictionary<string, AudioEffectParameter> Parameters = new();
+        public new readonly Dictionary<string, AudioEffectParameter> Parameters = new();
 
         /// <summary>当前处理时间（秒），由链/系统每帧更新，用于参数自动化求值。</summary>
         public float CurrentTime;

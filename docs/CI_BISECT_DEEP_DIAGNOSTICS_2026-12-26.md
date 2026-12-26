@@ -80,3 +80,23 @@ main/master/develop，故用 `pull_request` 事件触发探针。
 
 `final_quality_audit.py` 的抽样覆盖全量证据缺陷（同批发现）已真实修复：抽样只写
 `artifacts/`，`docs/final_quality_audit.json` 与 `FINAL_QUALITY_AUDIT.md` 只由 `--full` 生成。
+
+## 追加 2：raw stdout fd 1 尝试与第三次证伪（2026-12-26）
+
+第三种机制：怀疑 xUnit 2 把 `Console.Out/Error` 重定向到测试输出捕获器，导致
+`::error::DEEPFAIL` 工作流命令到不了 step stdout。于是在 `XunitAdapter.RunTestCase`
+的 catch 里用 `new StreamWriter(Console.OpenStandardOutput())` **绕过 `Console.SetOut`
+直接写 fd 1**，把 `TargetInvocationException.InnerException` 的类型与消息以
+工作流命令输出（转义 `%`/CR/LF、限长 600、诊断失败不影响 throw）。
+
+| 实现 | 探针 run | 注解结果 |
+| --- | --- | --- |
+| raw stdout fd 1 + 隔离测试 `NpcRuntimeRegression.cs`（13 个 Test*） | 583 | 仍只有 2 条（Node20 警告 + exit code 1），无 DEEPFAIL |
+
+三次证伪合并结论：`dotnet test` 的 VSTest/testhost 输出不进入 Actions 的
+workflow-command 解析流；而**编译错误/警告会由 runner 内置 dotnet problem matcher
+转成 annotation**（run 313/314 的 CS0234 / CS0618 即由此取得）。因此：
+- 编译面的真实缺陷可以通过「去掉一类 NoWarn 让 Build 红」取得逐文件行号；
+- 测试断言面的具体失败信息在此环境不可回读，`QUARANTINE_VERDICTS.md` 的
+  9 个隔离深度测试继续按「不猜测式修复、不降阈值」处置。
+探针分支 `diag/fd1-probe` 与 PR #175 已关闭删除。

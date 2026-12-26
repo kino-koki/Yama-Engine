@@ -96,7 +96,7 @@
 | `CPUUtilization` | `RuntimePerformance` | `float CPUUtilization` | `YamaEngine/Core/EngineSystems.cs` | 238 |
 | `Callback` | `TimerEntry` | `Action? Callback` | `YamaEngine/Core/TimeManager.cs` | 316 |
 | `Camera` | `RenderContext` | `RenderCamera? Camera` | `YamaEngine/Core/EngineBootstrap.cs` | 742 |
-| `Capacity` | `BinarySerializer` | `int Capacity` | `YamaEngine/Core/SerializationSystem.cs` | 32 |
+| `Capacity` | `BinarySerializer` | `int Capacity` | `YamaEngine/Core/SerializationSystem.cs` | 31 |
 | `Capacity` | `NativeList` | `int Capacity` | `YamaEngine/Core/NativeContainers.cs` | 33 |
 | `Capacity` | `RingBuffer` | `int Capacity` | `YamaEngine/Core/NativeContainers.cs` | 235 |
 | `Capacity` | `SparseSet` | `int Capacity` | `YamaEngine/Core/NativeContainers.cs` | 307 |
@@ -134,7 +134,7 @@
 | `CommandList` | `RenderContext` | `RHICommandList CommandList = null!` | `YamaEngine/Core/EngineBootstrap.cs` | 739 |
 | `Comment` | `LocalizedStringEntry` | `string? Comment` | `YamaEngine/Core/LocalizationSystem.cs` | 142 |
 | `Completed` | `ThreadPoolStats` | `int Completed` | `YamaEngine/Core/ThreadPoolManager.cs` | 180 |
-| `Compress` | `BinarySerializer` | `byte[] Compress()` | `YamaEngine/Core/SerializationSystem.cs` | 292 |
+| `Compress` | `BinarySerializer` | `byte[] Compress()` | `YamaEngine/Core/SerializationSystem.cs` | 291 |
 | `Compress` | `SaveSerializer` | `static byte[] Compress(byte[] data)` | `YamaEngine/Core/SaveSystem.cs` | 300 |
 | `CompressedLength` | `SaveFileHeader` | `long CompressedLength` | `YamaEngine/Core/SaveSystem.cs` | 67 |
 | `ComputeAABB` | `GeometryUtils` | `static void ComputeAABB(Vector3[] vertices, out Vector3 min, out Vector3 max)` | `YamaEngine/Core/MathUtils.cs` | 376 |
@@ -178,7 +178,7 @@
 | `DeactivateActions` | `PluginManifest` | `List<PluginManifestAction> DeactivateActions` | `YamaEngine/Core/GameFeaturesSystem.cs` | 106 |
 | `DeactivateFeature` | `GameFeaturesSubsystem` | `bool DeactivateFeature(string featureName)` | `YamaEngine/Core/GameFeaturesSystem.cs` | 1062 |
 | `DebugName` | `AssetHandle` | `string? DebugName` | `YamaEngine/Core/AssetHandle.cs` | 22 |
-| `Decompress` | `BinarySerializer` | `void Decompress(byte[] compressed)` | `YamaEngine/Core/SerializationSystem.cs` | 300 |
+| `Decompress` | `BinarySerializer` | `void Decompress(byte[] compressed)` | `YamaEngine/Core/SerializationSystem.cs` | 299 |
 | `Decompress` | `SaveSerializer` | `static byte[] Decompress(byte[] compressed)` | `YamaEngine/Core/SaveSystem.cs` | 309 |
 | `DefaultFontFamily` | `LocaleInfo` | `string DefaultFontFamily` | `YamaEngine/Core/LocalizationSystem.cs` | 46 |
 | `Deg2Rad` | `MathUtils` | `const float Deg2Rad = MathF.PI / 180.0f` | `YamaEngine/Core/MathUtils.cs` | 127 |
@@ -309,7 +309,7 @@
 | `Equals` | `AssetHandle` | `override bool Equals(object? obj)` | `YamaEngine/Core/AssetHandle.cs` | 46 |
 | `Equals` | `EventSubscription` | `bool Equals(EventSubscription other)` | `YamaEngine/Core/EventBus.cs` | 56 |
 | `Equals` | `EventSubscription` | `override bool Equals(object? obj)` | `YamaEngine/Core/EventBus.cs` | 57 |
-| `Equals` | `ReferenceEqualityComparer` | `new bool Equals(object? x, object? y)` | `YamaEngine/Core/SerializationSystem.cs` | 450 |
+| `Equals` | `ReferenceEqualityComparer` | `new bool Equals(object? x, object? y)` | `YamaEngine/Core/SerializationSystem.cs` | 449 |
 | `Equals` | `TimerHandle` | `bool Equals(TimerHandle other)` | `YamaEngine/Core/TimeManager.cs` | 331 |
 | `Equals` | `TimerHandle` | `override bool Equals(object? obj)` | `YamaEngine/Core/TimeManager.cs` | 332 |
 | `Equals` | `Token` | `bool Equals(Token other)` | `YamaEngine/Core/NativeContainers.cs` | 424 |
@@ -460,7 +460,7 @@
 | `GetGameInstance` | `WorldSystemsBootstrap` | `GameInstance? GetGameInstance()` | `YamaEngine/Core/WorldSystemsBootstrap.cs` | 1040 |
 | `GetHashCode` | `AssetHandle` | `override int GetHashCode()` | `YamaEngine/Core/AssetHandle.cs` | 47 |
 | `GetHashCode` | `EventSubscription` | `override int GetHashCode()` | `YamaEngine/Core/EventBus.cs` | 58 |
-| `GetHashCode` | `ReferenceEqualityComparer` | `int GetHashCode(object obj)` | `YamaEngine/Core/SerializationSystem.cs` | 451 |
+| `GetHashCode` | `ReferenceEqualityComparer` | `int GetHashCode(object obj)` | `YamaEngine/Core/SerializationSystem.cs` | 450 |
 | `GetHashCode` | `TimerHandle` | `override int GetHashCode()` | `YamaEngine/Core/TimeManager.cs` | 333 |
 | `GetHashCode` | `Token` | `override int GetHashCode()` | `YamaEngine/Core/NativeContainers.cs` | 426 |
 | `GetHelp` | `CheatManager` | `static string GetHelp(string name)` | `YamaEngine/Core/CheatManager.cs` | 121 |
@@ -636,12 +636,12 @@
 | `Load` | `ReplayPlayer` | `void Load(ReplayData data)` | `YamaEngine/Core/SaveSystem.cs` | 840 |
 | `LoadAssetForFeature` | `GameFeaturesSubsystem` | `void LoadAssetForFeature(GameFeature owner, string path, string assetType, bool blocking)` | `YamaEngine/Core/GameFeaturesSystem.cs` | 1240 |
 | `LoadAsync` | `SaveSlotManager` | `async Task<WorldSnapshot?> LoadAsync(int slot)` | `YamaEngine/Core/SaveSystem.cs` | 439 |
-| `LoadFromFile` | `BinarySerializer` | `void LoadFromFile(string path)` | `YamaEngine/Core/SerializationSystem.cs` | 343 |
+| `LoadFromFile` | `BinarySerializer` | `void LoadFromFile(string path)` | `YamaEngine/Core/SerializationSystem.cs` | 342 |
 | `LoadGameAsync` | `SaveReplaySystem` | `Task<WorldSnapshot?> LoadGameAsync(int slot)` | `YamaEngine/Core/SaveSystem.cs` | 1212 |
 | `LoadTable` | `Localization` | `void LoadTable(string path, LocaleInfo locale, string format)` | `YamaEngine/Core/LocalizationSystem.cs` | 599 |
 | `LoadTable` | `LocalizationSystem` | `void LoadTable(string path, LocaleInfo locale, string format)` | `YamaEngine/Core/LocalizationSystem.cs` | 1036 |
 | `LoadUnmanagedDll` | `PluginAssemblyLoadContext` | `override IntPtr LoadUnmanagedDll(string unmanagedDllName)` | `YamaEngine/Core/GameFeaturesSystem.cs` | 388 |
-| `LoadWithVersionCheck` | `SchemaVersion` | `object? LoadWithVersionCheck(byte[] data, int targetVersion)` | `YamaEngine/Core/SerializationSystem.cs` | 436 |
+| `LoadWithVersionCheck` | `SchemaVersion` | `object? LoadWithVersionCheck(byte[] data, int targetVersion)` | `YamaEngine/Core/SerializationSystem.cs` | 435 |
 | `LoadedTableCount` | `LocalizationStats` | `int LoadedTableCount` | `YamaEngine/Core/LocalizationSystem.cs` | 990 |
 | `LocaleInfo` | `LocaleInfo` | `LocaleInfo(string tag, string englishName, string nativeName,` | `YamaEngine/Core/LocalizationSystem.cs` | 48 |
 | `LocaleTag` | `MissingStringRecord` | `readonly string LocaleTag` | `YamaEngine/Core/LocalizationSystem.cs` | 239 |
@@ -761,7 +761,7 @@
 | `NormalizeAngle` | `MathUtils` | `static float NormalizeAngle(float degrees)` | `YamaEngine/Core/MathUtils.cs` | 186 |
 | `NormalizeRadian` | `MathUtils` | `static float NormalizeRadian(float radians)` | `YamaEngine/Core/MathUtils.cs` | 195 |
 | `ObjectLayerCount` | `PhysicsConfig` | `int ObjectLayerCount = 4096` | `YamaEngine/Core/EngineBootstrap.cs` | 692 |
-| `Offset` | `BinarySerializer` | `int Offset` | `YamaEngine/Core/SerializationSystem.cs` | 31 |
+| `Offset` | `BinarySerializer` | `int Offset` | `YamaEngine/Core/SerializationSystem.cs` | 30 |
 | `OldState` | `GameFeatureStateChangedEventArgs` | `GameFeatureState OldState` | `YamaEngine/Core/GameFeaturesSystem.cs` | 678 |
 | `OnCommandExecuted` | `CheatManager` | `static event Action<string, bool, string>? OnCommandExecuted` | `YamaEngine/Core/CheatManager.cs` | 24 |
 | `OnEngineStart` | `EngineSystems` | `event Action OnEngineStart` | `YamaEngine/Core/EngineSystems.cs` | 50 |
@@ -888,26 +888,26 @@
 | `Rad2Deg` | `MathUtils` | `const float Rad2Deg = 180.0f / MathF.PI` | `YamaEngine/Core/MathUtils.cs` | 124 |
 | `Radius` | `SceneObject` | `float Radius = 0.5f` | `YamaEngine/Core/EngineCore.cs` | 153 |
 | `RayPlaneIntersection` | `MathUtils` | `static bool RayPlaneIntersection(Vector3 rayOrigin, Vector3 rayDir, Vector3 planePoint, Vector3 planeNormal, out float t)` | `YamaEngine/Core/MathUtils.cs` | 240 |
-| `ReadBool` | `BinarySerializer` | `bool ReadBool()` | `YamaEngine/Core/SerializationSystem.cs` | 157 |
-| `ReadByte` | `BinarySerializer` | `byte ReadByte()` | `YamaEngine/Core/SerializationSystem.cs` | 158 |
-| `ReadBytes` | `BinarySerializer` | `byte[] ReadBytes()` | `YamaEngine/Core/SerializationSystem.cs` | 205 |
-| `ReadDecimal` | `BinarySerializer` | `decimal ReadDecimal()` | `YamaEngine/Core/SerializationSystem.cs` | 180 |
-| `ReadDouble` | `BinarySerializer` | `double ReadDouble()` | `YamaEngine/Core/SerializationSystem.cs` | 179 |
-| `ReadFloat` | `BinarySerializer` | `float ReadFloat()` | `YamaEngine/Core/SerializationSystem.cs` | 178 |
-| `ReadFloatArray` | `BinarySerializer` | `float[] ReadFloatArray()` | `YamaEngine/Core/SerializationSystem.cs` | 267 |
-| `ReadHeader` | `SchemaVersion` | `(int major, int minor, int patch) ReadHeader(BinarySerializer reader)` | `YamaEngine/Core/SerializationSystem.cs` | 421 |
-| `ReadInt` | `BinarySerializer` | `int ReadInt()` | `YamaEngine/Core/SerializationSystem.cs` | 171 |
-| `ReadIntArray` | `BinarySerializer` | `int[] ReadIntArray()` | `YamaEngine/Core/SerializationSystem.cs` | 253 |
-| `ReadLong` | `BinarySerializer` | `long ReadLong()` | `YamaEngine/Core/SerializationSystem.cs` | 177 |
-| `ReadObject` | `BinarySerializer` | `object? ReadObject()` | `YamaEngine/Core/SerializationSystem.cs` | 214 |
-| `ReadSByte` | `BinarySerializer` | `sbyte ReadSByte()` | `YamaEngine/Core/SerializationSystem.cs` | 159 |
-| `ReadShort` | `BinarySerializer` | `short ReadShort()` | `YamaEngine/Core/SerializationSystem.cs` | 165 |
-| `ReadString` | `BinarySerializer` | `string ReadString()` | `YamaEngine/Core/SerializationSystem.cs` | 196 |
-| `ReadStringArray` | `BinarySerializer` | `string[] ReadStringArray()` | `YamaEngine/Core/SerializationSystem.cs` | 281 |
+| `ReadBool` | `BinarySerializer` | `bool ReadBool()` | `YamaEngine/Core/SerializationSystem.cs` | 156 |
+| `ReadByte` | `BinarySerializer` | `byte ReadByte()` | `YamaEngine/Core/SerializationSystem.cs` | 157 |
+| `ReadBytes` | `BinarySerializer` | `byte[] ReadBytes()` | `YamaEngine/Core/SerializationSystem.cs` | 204 |
+| `ReadDecimal` | `BinarySerializer` | `decimal ReadDecimal()` | `YamaEngine/Core/SerializationSystem.cs` | 179 |
+| `ReadDouble` | `BinarySerializer` | `double ReadDouble()` | `YamaEngine/Core/SerializationSystem.cs` | 178 |
+| `ReadFloat` | `BinarySerializer` | `float ReadFloat()` | `YamaEngine/Core/SerializationSystem.cs` | 177 |
+| `ReadFloatArray` | `BinarySerializer` | `float[] ReadFloatArray()` | `YamaEngine/Core/SerializationSystem.cs` | 266 |
+| `ReadHeader` | `SchemaVersion` | `(int major, int minor, int patch) ReadHeader(BinarySerializer reader)` | `YamaEngine/Core/SerializationSystem.cs` | 420 |
+| `ReadInt` | `BinarySerializer` | `int ReadInt()` | `YamaEngine/Core/SerializationSystem.cs` | 170 |
+| `ReadIntArray` | `BinarySerializer` | `int[] ReadIntArray()` | `YamaEngine/Core/SerializationSystem.cs` | 252 |
+| `ReadLong` | `BinarySerializer` | `long ReadLong()` | `YamaEngine/Core/SerializationSystem.cs` | 176 |
+| `ReadObject` | `BinarySerializer` | `object? ReadObject()` | `YamaEngine/Core/SerializationSystem.cs` | 213 |
+| `ReadSByte` | `BinarySerializer` | `sbyte ReadSByte()` | `YamaEngine/Core/SerializationSystem.cs` | 158 |
+| `ReadShort` | `BinarySerializer` | `short ReadShort()` | `YamaEngine/Core/SerializationSystem.cs` | 164 |
+| `ReadString` | `BinarySerializer` | `string ReadString()` | `YamaEngine/Core/SerializationSystem.cs` | 195 |
+| `ReadStringArray` | `BinarySerializer` | `string[] ReadStringArray()` | `YamaEngine/Core/SerializationSystem.cs` | 280 |
 | `ReadTransform` | `SaveSerializer` | `static void ReadTransform(BitReader reader, out Vector3 pos, out Quaternion rot,` | `YamaEngine/Core/SaveSystem.cs` | 334 |
-| `ReadUInt` | `BinarySerializer` | `uint ReadUInt()` | `YamaEngine/Core/SerializationSystem.cs` | 166 |
-| `ReadULong` | `BinarySerializer` | `ulong ReadULong()` | `YamaEngine/Core/SerializationSystem.cs` | 172 |
-| `ReadUShort` | `BinarySerializer` | `ushort ReadUShort()` | `YamaEngine/Core/SerializationSystem.cs` | 160 |
+| `ReadUInt` | `BinarySerializer` | `uint ReadUInt()` | `YamaEngine/Core/SerializationSystem.cs` | 165 |
+| `ReadULong` | `BinarySerializer` | `ulong ReadULong()` | `YamaEngine/Core/SerializationSystem.cs` | 171 |
+| `ReadUShort` | `BinarySerializer` | `ushort ReadUShort()` | `YamaEngine/Core/SerializationSystem.cs` | 159 |
 | `RealDeltaTime` | `CoreTime` | `float RealDeltaTime` | `YamaEngine/Core/EngineSystems.cs` | 210 |
 | `RealTime` | `CoreTime` | `float RealTime` | `YamaEngine/Core/EngineSystems.cs` | 208 |
 | `RealTime` | `Time` | `static double RealTime` | `YamaEngine/Core/Time.cs` | 38 |
@@ -925,7 +925,7 @@
 | `RegisterFeature` | `GameFeaturesSubsystem` | `bool RegisterFeature(PluginManifest manifest, string baseDir)` | `YamaEngine/Core/GameFeaturesSystem.cs` | 877 |
 | `RegisterFromManifest` | `GameFeaturesSubsystem` | `bool RegisterFromManifest(string manifestPath)` | `YamaEngine/Core/GameFeaturesSystem.cs` | 859 |
 | `RegisterLocale` | `Localization` | `void RegisterLocale(LocaleInfo locale)` | `YamaEngine/Core/LocalizationSystem.cs` | 535 |
-| `RegisterMigration` | `SchemaVersion` | `void RegisterMigration(int fromVersion, Func<BinarySerializer, object?> migration)` | `YamaEngine/Core/SerializationSystem.cs` | 411 |
+| `RegisterMigration` | `SchemaVersion` | `void RegisterMigration(int fromVersion, Func<BinarySerializer, object?> migration)` | `YamaEngine/Core/SerializationSystem.cs` | 410 |
 | `RegisterMigrator` | `SaveSlotManager` | `void RegisterMigrator(ISaveMigrator migrator)` | `YamaEngine/Core/SaveSystem.cs` | 387 |
 | `RegisterSimple` | `CheatManager` | `static CheatCommand RegisterSimple(string name, string description, Func<string> handler, bool hidden = false)` | `YamaEngine/Core/CheatManager.cs` | 45 |
 | `RegisterSubsystem` | `GameFeaturesSubsystem` | `void RegisterSubsystem(string name, object subsystem)` | `YamaEngine/Core/GameFeaturesSystem.cs` | 806 |
@@ -950,7 +950,7 @@
 | `RendererType` | `EngineConfig` | `RendererType RendererType = RendererType.Deferred` | `YamaEngine/Core/EngineBootstrap.cs` | 578 |
 | `ReplayExporter` | `ReplayExporter` | `ReplayExporter(string outputDirectory)` | `YamaEngine/Core/SaveSystem.cs` | 989 |
 | `Require` | `GameFeatureAction` | `string Require(string key)` | `YamaEngine/Core/GameFeaturesSystem.cs` | 437 |
-| `Reset` | `BinarySerializer` | `void Reset()` | `YamaEngine/Core/SerializationSystem.cs` | 57 |
+| `Reset` | `BinarySerializer` | `void Reset()` | `YamaEngine/Core/SerializationSystem.cs` | 56 |
 | `Reset` | `EnginePerformance` | `void Reset()` | `YamaEngine/Core/EngineCore.cs` | 69 |
 | `Reset` | `EngineTime` | `void Reset()` | `YamaEngine/Core/EngineCore.cs` | 39 |
 | `Reset` | `Enumerator` | `void Reset()` | `YamaEngine/Core/NativeContainers.cs` | 133 |
@@ -987,9 +987,9 @@
 | `SaveRgba8` | `PngCodec` | `static void SaveRgba8(string filePath, byte[] rgba, int width, int height)` | `YamaEngine/Core/PngCodec.cs` | 60 |
 | `SaveSlotManager` | `SaveSlotManager` | `SaveSlotManager(string saveDirectory)` | `YamaEngine/Core/SaveSystem.cs` | 380 |
 | `SaveSlots` | `SaveReplaySystem` | `SaveSlotManager SaveSlots` | `YamaEngine/Core/SaveSystem.cs` | 1162 |
-| `SaveToFile` | `BinarySerializer` | `void SaveToFile(string path)` | `YamaEngine/Core/SerializationSystem.cs` | 335 |
+| `SaveToFile` | `BinarySerializer` | `void SaveToFile(string path)` | `YamaEngine/Core/SerializationSystem.cs` | 334 |
 | `SaveVersion` | `SaveSlotInfo` | `int SaveVersion` | `YamaEngine/Core/SaveSystem.cs` | 96 |
-| `SaveWithHeader` | `SchemaVersion` | `byte[] SaveWithHeader(Action<BinarySerializer> writeData)` | `YamaEngine/Core/SerializationSystem.cs` | 428 |
+| `SaveWithHeader` | `SchemaVersion` | `byte[] SaveWithHeader(Action<BinarySerializer> writeData)` | `YamaEngine/Core/SerializationSystem.cs` | 427 |
 | `Scale` | `SplinePoint` | `float Scale = 1f, Rotation` | `YamaEngine/Core/SplinePath.cs` | 11 |
 | `Schedule` | `ThreadPoolManager` | `TaskHandle Schedule(Func<object?> action, string? name = null, int priority = 0)` | `YamaEngine/Core/ThreadPoolManager.cs` | 57 |
 | `ScheduleAsync` | `ThreadPoolManager` | `System.Threading.Tasks.Task<object?> ScheduleAsync(Func<object?> action, string? name = null, int priority = 0)` | `YamaEngine/Core/ThreadPoolManager.cs` | 75 |
@@ -1264,32 +1264,32 @@
 | `WorldStreaming` | `WorldModule` | `WorldStreamingSystem WorldStreaming` | `YamaEngine/Core/EngineRuntimeModules.cs` | 408 |
 | `WorldStreamingGridTime` | `EnginePerformance` | `float WorldStreamingGridTime` | `YamaEngine/Core/EngineCore.cs` | 57 |
 | `Wrap` | `Spline` | `SplineWrapMode Wrap` | `YamaEngine/Core/SplinePath.cs` | 28 |
-| `WriteBool` | `BinarySerializer` | `void WriteBool(bool v)` | `YamaEngine/Core/SerializationSystem.cs` | 61 |
-| `WriteByte` | `BinarySerializer` | `void WriteByte(byte v)` | `YamaEngine/Core/SerializationSystem.cs` | 62 |
-| `WriteBytes` | `BinarySerializer` | `void WriteBytes(byte[] v)` | `YamaEngine/Core/SerializationSystem.cs` | 96 |
-| `WriteDecimal` | `BinarySerializer` | `void WriteDecimal(decimal v)` | `YamaEngine/Core/SerializationSystem.cs` | 84 |
-| `WriteDouble` | `BinarySerializer` | `void WriteDouble(double v)` | `YamaEngine/Core/SerializationSystem.cs` | 83 |
-| `WriteFloat` | `BinarySerializer` | `void WriteFloat(float v)` | `YamaEngine/Core/SerializationSystem.cs` | 82 |
-| `WriteFloatArray` | `BinarySerializer` | `void WriteFloatArray(float[] arr)` | `YamaEngine/Core/SerializationSystem.cs` | 261 |
-| `WriteHeader` | `SchemaVersion` | `void WriteHeader(BinarySerializer writer)` | `YamaEngine/Core/SerializationSystem.cs` | 413 |
-| `WriteInt` | `BinarySerializer` | `void WriteInt(int v)` | `YamaEngine/Core/SerializationSystem.cs` | 70 |
-| `WriteIntArray` | `BinarySerializer` | `void WriteIntArray(int[] arr)` | `YamaEngine/Core/SerializationSystem.cs` | 246 |
-| `WriteLong` | `BinarySerializer` | `void WriteLong(long v)` | `YamaEngine/Core/SerializationSystem.cs` | 76 |
-| `WriteMatrix4x4` | `BinarySerializer` | `void WriteMatrix4x4(System.Numerics.Matrix4x4 m)` | `YamaEngine/Core/SerializationSystem.cs` | 113 |
-| `WriteObject` | `BinarySerializer` | `void WriteObject(object? obj)` | `YamaEngine/Core/SerializationSystem.cs` | 123 |
-| `WriteQuaternion` | `BinarySerializer` | `void WriteQuaternion(System.Numerics.Quaternion v)` | `YamaEngine/Core/SerializationSystem.cs` | 112 |
-| `WriteSByte` | `BinarySerializer` | `void WriteSByte(sbyte v)` | `YamaEngine/Core/SerializationSystem.cs` | 63 |
-| `WriteShort` | `BinarySerializer` | `void WriteShort(short v)` | `YamaEngine/Core/SerializationSystem.cs` | 64 |
-| `WriteSpan` | `BinarySerializer` | `void WriteSpan(ReadOnlySpan<byte> v)` | `YamaEngine/Core/SerializationSystem.cs` | 103 |
-| `WriteString` | `BinarySerializer` | `void WriteString(string? v)` | `YamaEngine/Core/SerializationSystem.cs` | 86 |
-| `WriteStringArray` | `BinarySerializer` | `void WriteStringArray(string[] arr)` | `YamaEngine/Core/SerializationSystem.cs` | 275 |
+| `WriteBool` | `BinarySerializer` | `void WriteBool(bool v)` | `YamaEngine/Core/SerializationSystem.cs` | 60 |
+| `WriteByte` | `BinarySerializer` | `void WriteByte(byte v)` | `YamaEngine/Core/SerializationSystem.cs` | 61 |
+| `WriteBytes` | `BinarySerializer` | `void WriteBytes(byte[] v)` | `YamaEngine/Core/SerializationSystem.cs` | 95 |
+| `WriteDecimal` | `BinarySerializer` | `void WriteDecimal(decimal v)` | `YamaEngine/Core/SerializationSystem.cs` | 83 |
+| `WriteDouble` | `BinarySerializer` | `void WriteDouble(double v)` | `YamaEngine/Core/SerializationSystem.cs` | 82 |
+| `WriteFloat` | `BinarySerializer` | `void WriteFloat(float v)` | `YamaEngine/Core/SerializationSystem.cs` | 81 |
+| `WriteFloatArray` | `BinarySerializer` | `void WriteFloatArray(float[] arr)` | `YamaEngine/Core/SerializationSystem.cs` | 260 |
+| `WriteHeader` | `SchemaVersion` | `void WriteHeader(BinarySerializer writer)` | `YamaEngine/Core/SerializationSystem.cs` | 412 |
+| `WriteInt` | `BinarySerializer` | `void WriteInt(int v)` | `YamaEngine/Core/SerializationSystem.cs` | 69 |
+| `WriteIntArray` | `BinarySerializer` | `void WriteIntArray(int[] arr)` | `YamaEngine/Core/SerializationSystem.cs` | 245 |
+| `WriteLong` | `BinarySerializer` | `void WriteLong(long v)` | `YamaEngine/Core/SerializationSystem.cs` | 75 |
+| `WriteMatrix4x4` | `BinarySerializer` | `void WriteMatrix4x4(System.Numerics.Matrix4x4 m)` | `YamaEngine/Core/SerializationSystem.cs` | 112 |
+| `WriteObject` | `BinarySerializer` | `void WriteObject(object? obj)` | `YamaEngine/Core/SerializationSystem.cs` | 122 |
+| `WriteQuaternion` | `BinarySerializer` | `void WriteQuaternion(System.Numerics.Quaternion v)` | `YamaEngine/Core/SerializationSystem.cs` | 111 |
+| `WriteSByte` | `BinarySerializer` | `void WriteSByte(sbyte v)` | `YamaEngine/Core/SerializationSystem.cs` | 62 |
+| `WriteShort` | `BinarySerializer` | `void WriteShort(short v)` | `YamaEngine/Core/SerializationSystem.cs` | 63 |
+| `WriteSpan` | `BinarySerializer` | `void WriteSpan(ReadOnlySpan<byte> v)` | `YamaEngine/Core/SerializationSystem.cs` | 102 |
+| `WriteString` | `BinarySerializer` | `void WriteString(string? v)` | `YamaEngine/Core/SerializationSystem.cs` | 85 |
+| `WriteStringArray` | `BinarySerializer` | `void WriteStringArray(string[] arr)` | `YamaEngine/Core/SerializationSystem.cs` | 274 |
 | `WriteTransform` | `SaveSerializer` | `static void WriteTransform(BitWriter writer, Vector3 pos, Quaternion rot,` | `YamaEngine/Core/SaveSystem.cs` | 324 |
-| `WriteType` | `BinarySerializer` | `void WriteType(SerializedType t)` | `YamaEngine/Core/SerializationSystem.cs` | 121 |
-| `WriteUInt` | `BinarySerializer` | `void WriteUInt(uint v)` | `YamaEngine/Core/SerializationSystem.cs` | 71 |
-| `WriteULong` | `BinarySerializer` | `void WriteULong(ulong v)` | `YamaEngine/Core/SerializationSystem.cs` | 77 |
-| `WriteUShort` | `BinarySerializer` | `void WriteUShort(ushort v)` | `YamaEngine/Core/SerializationSystem.cs` | 65 |
-| `WriteVector3` | `BinarySerializer` | `void WriteVector3(System.Numerics.Vector3 v)` | `YamaEngine/Core/SerializationSystem.cs` | 110 |
-| `WriteVector4` | `BinarySerializer` | `void WriteVector4(System.Numerics.Vector4 v)` | `YamaEngine/Core/SerializationSystem.cs` | 111 |
+| `WriteType` | `BinarySerializer` | `void WriteType(SerializedType t)` | `YamaEngine/Core/SerializationSystem.cs` | 120 |
+| `WriteUInt` | `BinarySerializer` | `void WriteUInt(uint v)` | `YamaEngine/Core/SerializationSystem.cs` | 70 |
+| `WriteULong` | `BinarySerializer` | `void WriteULong(ulong v)` | `YamaEngine/Core/SerializationSystem.cs` | 76 |
+| `WriteUShort` | `BinarySerializer` | `void WriteUShort(ushort v)` | `YamaEngine/Core/SerializationSystem.cs` | 64 |
+| `WriteVector3` | `BinarySerializer` | `void WriteVector3(System.Numerics.Vector3 v)` | `YamaEngine/Core/SerializationSystem.cs` | 109 |
+| `WriteVector4` | `BinarySerializer` | `void WriteVector4(System.Numerics.Vector4 v)` | `YamaEngine/Core/SerializationSystem.cs` | 110 |
 | `YamaRandom` | `YamaRandom` | `YamaRandom(int seed)` | `YamaEngine/Core/MathUtils.cs` | 32 |
 | `Yaw` | `ViewportCamera` | `float Yaw = -0.55f` | `YamaEngine/Core/EngineSystems.cs` | 272 |
 | `Zoom` | `ViewportCamera` | `void Zoom(float amount)` | `YamaEngine/Core/EngineSystems.cs` | 326 |
@@ -1298,14 +1298,14 @@
 | `bDefaultEnabled` | `GameFeature` | `bool bDefaultEnabled` | `YamaEngine/Core/GameFeaturesSystem.cs` | 192 |
 | `bDefaultEnabled` | `PluginManifest` | `bool bDefaultEnabled` | `YamaEngine/Core/GameFeaturesSystem.cs` | 109 |
 | `class` | `AssetHandleRegistry` | `static T? Resolve<T>(AssetHandle handle) where T : class` | `YamaEngine/Core/AssetHandle.cs` | 73 |
-| `class` | `CSVSerializer` | `string Serialize<T>(IEnumerable<T> objects) where T : class` | `YamaEngine/Core/SerializationSystem.cs` | 380 |
-| `data` | `JsonSerializerWrapper` | `T? DeserializeBinary<T>(byte[] data)` | `YamaEngine/Core/SerializationSystem.cs` | 371 |
+| `class` | `CSVSerializer` | `string Serialize<T>(IEnumerable<T> objects) where T : class` | `YamaEngine/Core/SerializationSystem.cs` | 379 |
+| `data` | `JsonSerializerWrapper` | `T? DeserializeBinary<T>(byte[] data)` | `YamaEngine/Core/SerializationSystem.cs` | 370 |
 | `filter` | `EventBus` | `static EventSubscription Subscribe<T>(Action<T> handler, EventFilter? filter = null,` | `YamaEngine/Core/EventBus.cs` | 160 |
 | `handler` | `EventBus` | `static EventSubscription SubscribeWeak<T>(object subscriber, Action<T> handler,` | `YamaEngine/Core/EventBus.cs` | 180 |
 | `index` | `NativeList` | `T this[int index]` | `YamaEngine/Core/NativeContainers.cs` | 35 |
 | `index` | `RingBuffer` | `T this[int index]` | `YamaEngine/Core/NativeContainers.cs` | 274 |
 | `index` | `SmallBuffer` | `T this[int index]` | `YamaEngine/Core/NativeContainers.cs` | 160 |
-| `json` | `JsonSerializerWrapper` | `T? Deserialize<T>(string json)` | `YamaEngine/Core/SerializationSystem.cs` | 363 |
+| `json` | `JsonSerializerWrapper` | `T? Deserialize<T>(string json)` | `YamaEngine/Core/SerializationSystem.cs` | 362 |
 | `mode` | `EventBus` | `static void Publish<T>(T evt, DispatchMode mode = DispatchMode.Immediate) where T : EngineEvent` | `YamaEngine/Core/EventBus.cs` | 125 |
 | `new` | `AssetHandle` | `static readonly AssetHandle Zero = new(Guid.Empty, string.Empty)` | `YamaEngine/Core/AssetHandle.cs` | 13 |
 | `new` | `EditorGrid` | `Vector3 ColorMinor = new(0.3f, 0.3f, 0.3f)` | `YamaEngine/Core/EngineSystems.cs` | 448 |
@@ -1348,7 +1348,7 @@
 | `new` | `LogEntry` | `readonly List<LogEntry> Logs = new()` | `YamaEngine/Core/EngineSystems.cs` | 463 |
 | `new` | `ModuleManager` | `static void Register<T>() where T : IEngineModule, new()` | `YamaEngine/Core/EngineModule.cs` | 164 |
 | `new` | `PhysicsConfig` | `Vector3 Gravity = new(0, -9.81f, 0)` | `YamaEngine/Core/EngineBootstrap.cs` | 688 |
-| `new` | `ReferenceEqualityComparer` | `static readonly ReferenceEqualityComparer Instance = new()` | `YamaEngine/Core/SerializationSystem.cs` | 449 |
+| `new` | `ReferenceEqualityComparer` | `static readonly ReferenceEqualityComparer Instance = new()` | `YamaEngine/Core/SerializationSystem.cs` | 448 |
 | `new` | `ReplayData` | `ReplayMetadata Metadata = new()` | `YamaEngine/Core/SaveSystem.cs` | 800 |
 | `new` | `ReplayData` | `List<ReplayFrame> Frames = new()` | `YamaEngine/Core/SaveSystem.cs` | 802 |
 | `new` | `ReplayFrame` | `Dictionary<int, byte[]> EntityStates = new()` | `YamaEngine/Core/SaveSystem.cs` | 648 |
@@ -1374,8 +1374,8 @@
 | `new` | `WorldSnapshot` | `List<EntitySnapshot> Entities = new()` | `YamaEngine/Core/SaveSystem.cs` | 158 |
 | `new` | `WorldSnapshot` | `List<ResourceReference> Resources = new()` | `YamaEngine/Core/SaveSystem.cs` | 160 |
 | `new` | `WorldSnapshot` | `Dictionary<string, string> GameVariables = new()` | `YamaEngine/Core/SaveSystem.cs` | 162 |
-| `obj` | `JsonSerializerWrapper` | `string Serialize<T>(T obj)` | `YamaEngine/Core/SerializationSystem.cs` | 362 |
-| `obj` | `JsonSerializerWrapper` | `byte[] SerializeBinary<T>(T obj)` | `YamaEngine/Core/SerializationSystem.cs` | 365 |
+| `obj` | `JsonSerializerWrapper` | `string Serialize<T>(T obj)` | `YamaEngine/Core/SerializationSystem.cs` | 361 |
+| `obj` | `JsonSerializerWrapper` | `byte[] SerializeBinary<T>(T obj)` | `YamaEngine/Core/SerializationSystem.cs` | 364 |
 | `operator` | `AssetHandle` | `static bool operator ==(AssetHandle left, AssetHandle right)` | `YamaEngine/Core/AssetHandle.cs` | 48 |
 | `operator` | `AssetHandle` | `static bool operator !=(AssetHandle left, AssetHandle right)` | `YamaEngine/Core/AssetHandle.cs` | 49 |
 | `operator` | `EventSubscription` | `static bool operator ==(EventSubscription a, EventSubscription b)` | `YamaEngine/Core/EventBus.cs` | 59 |
@@ -1387,4 +1387,4 @@
 | `ptr` | `SoftAssetPtr` | `static implicit operator T?(SoftAssetPtr<T> ptr)` | `YamaEngine/Core/AssetHandle.cs` | 119 |
 | `timeout` | `CoroutineSystem` | `static IEnumerator WaitForEvent<T>(float timeout = 0) where T : EngineEvent` | `YamaEngine/Core/CoroutineSystem.cs` | 399 |
 | `timeout` | `EventBus` | `static Task<T> WaitFor<T>(float timeout = 0) where T : EngineEvent` | `YamaEngine/Core/EventBus.cs` | 334 |
-| `typeId` | `SchemaVersion` | `void RegisterType<T>(int typeId)` | `YamaEngine/Core/SerializationSystem.cs` | 410 |
+| `typeId` | `SchemaVersion` | `void RegisterType<T>(int typeId)` | `YamaEngine/Core/SerializationSystem.cs` | 409 |

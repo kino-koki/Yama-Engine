@@ -170,11 +170,11 @@
 | `SerializedType` | `enum` | 0 | `YamaEngine/Core/SerializationSystem.cs` | 7 |
 | `SerializedField` | `struct` | 3 | `YamaEngine/Core/SerializationSystem.cs` | 16 |
 | `BinarySerializer` | `class` | 49 | `YamaEngine/Core/SerializationSystem.cs` | 23 |
-| `JsonSerializerWrapper` | `class` | 4 | `YamaEngine/Core/SerializationSystem.cs` | 353 |
-| `CSVSerializer` | `class` | 1 | `YamaEngine/Core/SerializationSystem.cs` | 378 |
-| `VersionedSerializer` | `class` | 0 | `YamaEngine/Core/SerializationSystem.cs` | 401 |
-| `SchemaVersion` | `struct` | 6 | `YamaEngine/Core/SerializationSystem.cs` | 403 |
-| `ReferenceEqualityComparer` | `class` | 3 | `YamaEngine/Core/SerializationSystem.cs` | 447 |
+| `JsonSerializerWrapper` | `class` | 4 | `YamaEngine/Core/SerializationSystem.cs` | 352 |
+| `CSVSerializer` | `class` | 1 | `YamaEngine/Core/SerializationSystem.cs` | 377 |
+| `VersionedSerializer` | `class` | 0 | `YamaEngine/Core/SerializationSystem.cs` | 400 |
+| `SchemaVersion` | `struct` | 6 | `YamaEngine/Core/SerializationSystem.cs` | 402 |
+| `ReferenceEqualityComparer` | `class` | 3 | `YamaEngine/Core/SerializationSystem.cs` | 446 |
 | `SplineType` | `enum` | 0 | `YamaEngine/Core/SplinePath.cs` | 3 |
 | `SplineWrapMode` | `enum` | 0 | `YamaEngine/Core/SplinePath.cs` | 4 |
 | `SplineTangentMode` | `enum` | 0 | `YamaEngine/Core/SplinePath.cs` | 5 |

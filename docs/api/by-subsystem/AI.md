@@ -11,7 +11,7 @@
 | 类型声明 | 595 |
 | 公开/受保护成员 | 4034 |
 | 带 XML/行注释的类型 | 526 |
-| 源码行数（含注释与空行） | 40083 |
+| 源码行数（含注释与空行） | 40082 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -4140,7 +4140,7 @@
 
 ### 源文件 `YamaEngine/AI/FormationSystem.cs`
 
-该文件 699 行；下列 10 个类型声明。
+该文件 698 行；下列 10 个类型声明。
 文件级 using（3）：`System`, `System.Collections.Generic`, `System.Numerics`
 
 #### `YamaEngine.AI.FormationTemplate`
@@ -4263,33 +4263,33 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int FormationCount` | 481 |  |
-| `float UpdateInterval` | 482 |  |
-| `bool AutoUpdateLeaderRotation` | 483 |  |
-| `FormationSystem()` | 485 |  |
-| `Formation CreateFormation(FormationType type, int slotCount, float spacing = 1.5f, string name = "")` | 491 |  |
-| `Formation CreateFormationFromTemplate(FormationTemplate template, string name = "")` | 500 |  |
-| `bool RemoveFormation(int id)` | 507 |  |
-| `Formation? GetFormation(int id)` | 517 |  |
-| `IEnumerable<Formation> GetAllFormations()` | 518 |  |
-| `bool AddAgentToFormation(int formationId, int agentId, string? role = null)` | 521 | summary>添加 agent 到阵型。</summary> |
-| `void RemoveAgentFromFormation(int agentId)` | 530 | summary>从阵型移除 agent。</summary> |
-| `Formation? GetAgentFormation(int agentId)` | 539 | summary>获取 agent 所在阵型。</summary> |
-| `Vector3? GetAgentTargetPosition(int agentId)` | 543 | summary>获取 agent 在阵型中的目标位置。</summary> |
-| `void SetLeader(int formationId, int leaderAgentId, Vector3 leaderPos, float leaderRot)` | 550 | summary>设置阵型 leader。</summary> |
-| `void UpdateLeader(int formationId, Vector3 pos, Vector3 vel)` | 559 | summary>更新 leader 位置(由外部移动系统调用)。</summary> |
-| `void Update(float dt)` | 580 | summary>每帧更新所有阵型。</summary> |
-| `Formation CreateSquad(Vector3 leaderPos, float leaderRot)` | 600 | summary>创建一个标准的战斗小队(4 人)。</summary> |
-| `Formation CreateMarchingColumn(Vector3 leaderPos, float leaderRot, int count)` | 614 | summary>创建行军队列(纵队)。</summary> |
-| `Formation CreateBattleLine(Vector3 leaderPos, float leaderRot, int count)` | 623 | summary>创建战斗横排。</summary> |
-| `void SetFormationScale(int formationId, float scale)` | 636 | summary>动态调整阵型大小(战斗时拉大间距)。</summary> |
-| `void ChangeFormationType(int formationId, FormationType newType, float spacing)` | 643 | summary>切换阵型类型(保留成员)。</summary> |
-| `FormationDebugData GetDebugData()` | 669 | summary>获取所有阵型的调试数据。</summary> |
+| `int FormationCount` | 480 |  |
+| `float UpdateInterval` | 481 |  |
+| `bool AutoUpdateLeaderRotation` | 482 |  |
+| `FormationSystem()` | 484 |  |
+| `Formation CreateFormation(FormationType type, int slotCount, float spacing = 1.5f, string name = "")` | 490 |  |
+| `Formation CreateFormationFromTemplate(FormationTemplate template, string name = "")` | 499 |  |
+| `bool RemoveFormation(int id)` | 506 |  |
+| `Formation? GetFormation(int id)` | 516 |  |
+| `IEnumerable<Formation> GetAllFormations()` | 517 |  |
+| `bool AddAgentToFormation(int formationId, int agentId, string? role = null)` | 520 | summary>添加 agent 到阵型。</summary> |
+| `void RemoveAgentFromFormation(int agentId)` | 529 | summary>从阵型移除 agent。</summary> |
+| `Formation? GetAgentFormation(int agentId)` | 538 | summary>获取 agent 所在阵型。</summary> |
+| `Vector3? GetAgentTargetPosition(int agentId)` | 542 | summary>获取 agent 在阵型中的目标位置。</summary> |
+| `void SetLeader(int formationId, int leaderAgentId, Vector3 leaderPos, float leaderRot)` | 549 | summary>设置阵型 leader。</summary> |
+| `void UpdateLeader(int formationId, Vector3 pos, Vector3 vel)` | 558 | summary>更新 leader 位置(由外部移动系统调用)。</summary> |
+| `void Update(float dt)` | 579 | summary>每帧更新所有阵型。</summary> |
+| `Formation CreateSquad(Vector3 leaderPos, float leaderRot)` | 599 | summary>创建一个标准的战斗小队(4 人)。</summary> |
+| `Formation CreateMarchingColumn(Vector3 leaderPos, float leaderRot, int count)` | 613 | summary>创建行军队列(纵队)。</summary> |
+| `Formation CreateBattleLine(Vector3 leaderPos, float leaderRot, int count)` | 622 | summary>创建战斗横排。</summary> |
+| `void SetFormationScale(int formationId, float scale)` | 635 | summary>动态调整阵型大小(战斗时拉大间距)。</summary> |
+| `void ChangeFormationType(int formationId, FormationType newType, float spacing)` | 642 | summary>切换阵型类型(保留成员)。</summary> |
+| `FormationDebugData GetDebugData()` | 668 | summary>获取所有阵型的调试数据。</summary> |
 
 #### `YamaEngine.AI.FormationDebugData`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/AI/FormationSystem.cs:693`
+- 声明位置：`YamaEngine/AI/FormationSystem.cs:692`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.AI`
@@ -4297,9 +4297,9 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `List<(Vector3 pos, int formationId)> FormationCenters = new()` | 695 |  |
-| `List<(Vector3 pos, int agentId, int formationId)> Slots = new()` | 696 |  |
-| `List<(Vector3 from, Vector3 to)> FormationOutlines = new()` | 697 |  |
+| `List<(Vector3 pos, int formationId)> FormationCenters = new()` | 694 |  |
+| `List<(Vector3 pos, int agentId, int formationId)> Slots = new()` | 695 |  |
+| `List<(Vector3 from, Vector3 to)> FormationOutlines = new()` | 696 |  |
 
 ### 源文件 `YamaEngine/AI/GOAPPlanner.cs`
 
