@@ -96,7 +96,7 @@ namespace YamaEngine.GameFramework
         public bool IsClient => !IsServer;
 
         /// <summary>是否已网络同步。</summary>
-        public bool IsReplicated { get; set; }
+        public new bool IsReplicated { get; set; }
 
         // ── 游戏阶段切换 ──────────────────────────────────────────────────
 

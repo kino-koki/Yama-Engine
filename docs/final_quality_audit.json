@@ -4,12 +4,12 @@
    "exec": 500,
    "features": 82,
    "groups": 18,
-   "files": 4
+   "files": 10
   },
-  "sample_size": 605,
+  "sample_size": 611,
   "sample_ratio": "全量 (--full)",
   "mode": "full",
-  "checks_total": 4182,
+  "checks_total": 4200,
   "bad_units": 0,
   "bad_rate": 0.0,
   "threshold": 0.1,
@@ -7194,7 +7194,39 @@
    }
   },
   {
+   "unit": "file:README.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "文档数字与审计一致": true
+   }
+  },
+  {
    "unit": "file:YamaEngine/GameFramework/Actor.cs",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:YamaEngine/GameFramework/GameModeSystem.cs",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:YamaEngine/GameFramework/GameState.cs",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:YamaEngine/VFX/PostProcessSystem.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7218,7 +7250,23 @@
    }
   },
   {
+   "unit": "file:docs/api/by-subsystem/VFX.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
    "unit": "file:docs/api/signatures/YamaEngine.GameFramework.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/api/signatures/YamaEngine.VFX.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,

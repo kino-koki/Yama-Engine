@@ -22,7 +22,7 @@
 | `ActiveScene` | `SceneManagerReal` | `SceneReal? ActiveScene` | `YamaEngine/GameFramework/SceneManagementReal.cs` | 281 |
 | `Actor` | `ActorComponent` | `T GetOwner<T>() where T : Actor` | `YamaEngine/GameFramework/ActorComponent.cs` | 36 |
 | `ActorComponent` | `Actor` | `new T GetComponent<T>() where T : ActorComponent` | `YamaEngine/GameFramework/Actor.cs` | 250 |
-| `ActorComponent` | `Actor` | `T[] GetComponents<T>() where T : ActorComponent` | `YamaEngine/GameFramework/Actor.cs` | 258 |
+| `ActorComponent` | `Actor` | `new T[] GetComponents<T>() where T : ActorComponent` | `YamaEngine/GameFramework/Actor.cs` | 258 |
 | `ActorComponent` | `Actor` | `bool RemoveComponent<T>() where T : ActorComponent` | `YamaEngine/GameFramework/Actor.cs` | 282 |
 | `ActorTags` | `Actor` | `HashSet<string> ActorTags` | `YamaEngine/GameFramework/Actor.cs` | 48 |
 | `AddAnimation` | `AnimationPlayerReal` | `void AddAnimation(AnimationResource animation)` | `YamaEngine/GameFramework/AnimationPlayerReal.cs` | 267 |
@@ -310,7 +310,7 @@
 | `IsPlaying` | `AnimationPlayerReal` | `bool IsPlaying` | `YamaEngine/GameFramework/AnimationPlayerReal.cs` | 240 |
 | `IsRemotePlayer` | `PlayerController` | `bool IsRemotePlayer` | `YamaEngine/GameFramework/Controller.cs` | 77 |
 | `IsReplicated` | `Actor` | `bool IsReplicated` | `YamaEngine/GameFramework/Actor.cs` | 108 |
-| `IsReplicated` | `GameState` | `bool IsReplicated` | `YamaEngine/GameFramework/GameState.cs` | 99 |
+| `IsReplicated` | `GameState` | `new bool IsReplicated` | `YamaEngine/GameFramework/GameState.cs` | 99 |
 | `IsRunning` | `Pawn` | `bool IsRunning` | `YamaEngine/GameFramework/Pawn.cs` | 98 |
 | `IsRunning` | `TimerNode` | `bool IsRunning` | `YamaEngine/GameFramework/TimerNode.cs` | 74 |
 | `IsRunning` | `TweenNode` | `bool IsRunning` | `YamaEngine/GameFramework/TweenNode.cs` | 45 |
@@ -470,7 +470,7 @@
 | `OnWaveCompleted` | `GameModeCoop` | `Action<int> OnWaveCompleted` | `YamaEngine/GameFramework/GameModeSystem.cs` | 265 |
 | `OnWaveCompleted` | `WaveManager` | `event Action<int>? OnWaveCompleted` | `YamaEngine/GameFramework/GameMode.cs` | 96 |
 | `OnWaveStarted` | `GameMode` | `virtual void OnWaveStarted(WaveConfig wave)` | `YamaEngine/GameFramework/GameMode.cs` | 655 |
-| `OnWaveStarted` | `GameModeCoop` | `Action<int> OnWaveStarted` | `YamaEngine/GameFramework/GameModeSystem.cs` | 262 |
+| `OnWaveStarted` | `GameModeCoop` | `new Action<int> OnWaveStarted` | `YamaEngine/GameFramework/GameModeSystem.cs` | 262 |
 | `OnWaveStarted` | `WaveManager` | `event Action<int, int>? OnWaveStarted` | `YamaEngine/GameFramework/GameMode.cs` | 93 |
 | `OneShot` | `TimerNode` | `bool OneShot` | `YamaEngine/GameFramework/TimerNode.cs` | 45 |
 | `Owner` | `ActorComponent` | `Actor Owner` | `YamaEngine/GameFramework/ActorComponent.cs` | 33 |

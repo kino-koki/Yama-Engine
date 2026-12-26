@@ -259,7 +259,7 @@ namespace YamaEngine.GameFramework
         public int RemainingEnemies { get; private set; }
 
         /// <summary>波次开始事件。</summary>
-        public Action<int> OnWaveStarted;
+        public new Action<int> OnWaveStarted;
 
         /// <summary>波次完成事件。</summary>
         public Action<int> OnWaveCompleted;

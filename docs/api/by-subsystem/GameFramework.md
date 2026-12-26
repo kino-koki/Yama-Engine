@@ -84,7 +84,7 @@
 | `new T AddComponent<T>() where T : ActorComponent, new()` | 224 | summary>添加组件 (类似 Unity AddComponent&lt;T&gt;)。</summary> |
 | `ActorComponent AttachComponent(ActorComponent component)` | 231 | summary>附加已创建的组件。</summary> |
 | `new T GetComponent<T>() where T : ActorComponent` | 250 | summary>获取首个指定类型的组件。</summary> |
-| `T[] GetComponents<T>() where T : ActorComponent` | 258 | summary>获取所有指定类型的组件。</summary> |
+| `new T[] GetComponents<T>() where T : ActorComponent` | 258 | summary>获取所有指定类型的组件。</summary> |
 | `bool RemoveComponent(ActorComponent component)` | 267 | summary>移除组件。</summary> |
 | `bool RemoveComponent<T>() where T : ActorComponent` | 282 | summary>按类型移除组件。</summary> |
 | `virtual void OnInitialize()` | 364 | summary>初始化时调用 (组件初始化之后)。</summary> |
@@ -686,7 +686,7 @@
 | `float WaveTransitionDelay` | 250 | summary>波次间延迟。</summary> |
 | `bool AllWavesCompleted` | 256 | summary>是否所有波次已完成。</summary> |
 | `int RemainingEnemies` | 259 | summary>当前波次剩余敌人。</summary> |
-| `Action<int> OnWaveStarted` | 262 | summary>波次开始事件。</summary> |
+| `new Action<int> OnWaveStarted` | 262 | summary>波次开始事件。</summary> |
 | `Action<int> OnWaveCompleted` | 265 | summary>波次完成事件。</summary> |
 | `Action OnAllWavesCompleted` | 268 | summary>所有波次完成事件。</summary> |
 | `GameModeCoop()` | 270 |  |
@@ -1028,7 +1028,7 @@
 | `readonly Dictionary<string, string> CustomStats = new Dictionary<string, string>()` | 88 | summary>自定义统计数据 (键值对)。</summary> |
 | `bool IsServer` | 93 | summary>是否为服务器端。</summary> |
 | `bool IsClient` | 96 | summary>是否为客户端。</summary> |
-| `bool IsReplicated` | 99 | summary>是否已网络同步。</summary> |
+| `new bool IsReplicated` | 99 | summary>是否已网络同步。</summary> |
 | `void SetGameStage(GameStage newStage)` | 104 | summary>切换到目标游戏阶段。</summary> |
 | `bool IsInStage(GameStage stage)` | 126 | summary>判断当前是否在指定阶段。</summary> |
 | `bool IsGameActive` | 129 | summary>判断游戏是否活跃 (Playing 且未超时)。</summary> |

@@ -2355,7 +2355,7 @@
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
 | `float Threshold` | 144 |  |
-| `float Intensity` | 145 |  |
+| `new float Intensity` | 145 |  |
 | `float Scatter` | 146 |  |
 | `float DirtIntensity` | 147 |  |
 | `string DirtTexture` | 148 |  |
@@ -2462,7 +2462,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Intensity` | 399 |  |
+| `new float Intensity` | 399 |  |
 | `float Smoothness` | 400 |  |
 | `float Roundness` | 401 |  |
 | `Vector4 Color` | 402 |  |
@@ -2512,7 +2512,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Intensity` | 473 |  |
+| `new float Intensity` | 473 |  |
 | `float MaxRadius` | 474 |  |
 | `bool ObjectMotionBlur` | 475 |  |
 | `bool CameraMotionBlur` | 476 |  |
@@ -2533,7 +2533,7 @@
 | --- | ---: | --- |
 | `float Radius` | 499 |  |
 | `float Bias` | 500 |  |
-| `float Intensity` | 501 |  |
+| `new float Intensity` | 501 |  |
 | `int SampleCount` | 502 |  |
 | `float Falloff` | 503 |  |
 | `float Thickness` | 504 |  |
@@ -2560,7 +2560,7 @@
 | `float MaxDistance` | 534 |  |
 | `float Thickness` | 535 |  |
 | `float RoughnessThreshold` | 536 |  |
-| `float Intensity` | 537 |  |
+| `new float Intensity` | 537 |  |
 | `bool TemporalFilter` | 538 |  |
 | `float StepSize` | 539 |  |
 | `int Quality` | 540 |  |
@@ -2614,7 +2614,7 @@
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
 | `float Threshold` | 609 |  |
-| `float Intensity` | 610 |  |
+| `new float Intensity` | 610 |  |
 | `float GhostCount` | 611 |  |
 | `float GhostSpread` | 612 |  |
 | `float ChromaticAberration` | 613 |  |
@@ -2638,7 +2638,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Intensity` | 640 |  |
+| `new float Intensity` | 640 |  |
 | `float Size` | 641 |  |
 | `float LuminanceResponse` | 642 |  |
 | `float AnimationSpeed` | 643 |  |

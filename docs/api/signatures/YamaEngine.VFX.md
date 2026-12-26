@@ -633,19 +633,19 @@
 | `InitializeParticle` | `VelocityModule` | `override void InitializeParticle(ref Particle particle, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 656 |
 | `InputScale` | `FSREffect` | `float InputScale` | `YamaEngine/VFX/PostProcessSystem.cs` | 803 |
 | `Inputs` | `StackModule` | `readonly List<ModuleInputPin> Inputs = new List<ModuleInputPin>()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 643 |
-| `Intensity` | `BloomEffect` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 145 |
+| `Intensity` | `BloomEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 145 |
 | `Intensity` | `ChromaticAberrationEffect` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 666 |
-| `Intensity` | `FilmGrainEffect` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 640 |
-| `Intensity` | `LensFlareEffect` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 610 |
+| `Intensity` | `FilmGrainEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 640 |
+| `Intensity` | `LensFlareEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 610 |
 | `Intensity` | `LightningEffect` | `float Intensity` | `YamaEngine/VFX/WeatherSystem.cs` | 367 |
-| `Intensity` | `MotionBlurEffect` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 473 |
+| `Intensity` | `MotionBlurEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 473 |
 | `Intensity` | `MotionVectorBlur` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 872 |
 | `Intensity` | `PostProcessEffect` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 84 |
 | `Intensity` | `RadialBlurEffect` | `float Intensity` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 484 |
-| `Intensity` | `SSAOEffect` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 501 |
-| `Intensity` | `SSREffect` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 537 |
+| `Intensity` | `SSAOEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 501 |
+| `Intensity` | `SSREffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 537 |
 | `Intensity` | `ScreenEffect` | `float Intensity` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 32 |
-| `Intensity` | `VignetteEffect` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 399 |
+| `Intensity` | `VignetteEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 399 |
 | `IntensityOverLife` | `LightModule` | `float IntensityOverLife = 1f` | `YamaEngine/VFX/ParticleSystem.cs` | 1070 |
 | `InterfaceName` | `StackDataInterface` | `string InterfaceName` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 459 |
 | `IntersectsSphere` | `BoundingFrustum` | `ContainmentType IntersectsSphere(Vector3 center, float radius)` | `YamaEngine/VFX/ParticleSystem.cs` | 1488 |

@@ -255,7 +255,7 @@ namespace YamaEngine.GameFramework
         }
 
         /// <summary>获取所有指定类型的组件。</summary>
-        public T[] GetComponents<T>() where T : ActorComponent
+        public new T[] GetComponents<T>() where T : ActorComponent
         {
             var results = new List<T>();
             foreach (var c in _components)

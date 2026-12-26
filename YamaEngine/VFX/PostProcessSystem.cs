@@ -142,7 +142,7 @@ namespace YamaEngine.VFX
     public class BloomEffect : PostProcessEffect
     {
         public float Threshold { get; set; } = 1f;
-        public float Intensity { get; set; } = 0.8f;
+        public new float Intensity { get; set; } = 0.8f;
         public float Scatter { get; set; } = 0.85f;
         public float DirtIntensity { get; set; } = 0f;
         public string DirtTexture { get; set; }
@@ -396,7 +396,7 @@ namespace YamaEngine.VFX
     /// <summary>暗角效果。</summary>
     public class VignetteEffect : PostProcessEffect
     {
-        public float Intensity { get; set; } = 0.4f;
+        public new float Intensity { get; set; } = 0.4f;
         public float Smoothness { get; set; } = 0.5f;
         public float Roundness { get; set; } = 1f;
         public Vector4 Color { get; set; } = new Vector4(0, 0, 0, 1);
@@ -470,7 +470,7 @@ namespace YamaEngine.VFX
     /// <summary>运动模糊效果。</summary>
     public class MotionBlurEffect : PostProcessEffect
     {
-        public float Intensity { get; set; } = 0.5f;
+        public new float Intensity { get; set; } = 0.5f;
         public float MaxRadius { get; set; } = 5f;
         public bool ObjectMotionBlur { get; set; } = true;
         public bool CameraMotionBlur { get; set; } = true;
@@ -498,7 +498,7 @@ namespace YamaEngine.VFX
     {
         public float Radius { get; set; } = 0.5f;
         public float Bias { get; set; } = 0.025f;
-        public float Intensity { get; set; } = 1.5f;
+        public new float Intensity { get; set; } = 1.5f;
         public int SampleCount { get; set; } = 16;
         public float Falloff { get; set; } = 1f;
         public float Thickness { get; set; } = 0.5f;
@@ -534,7 +534,7 @@ namespace YamaEngine.VFX
         public float MaxDistance { get; set; } = 100f;
         public float Thickness { get; set; } = 0.1f;
         public float RoughnessThreshold { get; set; } = 0.5f;
-        public float Intensity { get; set; } = 0.6f;
+        public new float Intensity { get; set; } = 0.6f;
         public bool TemporalFilter { get; set; } = true;
         public float StepSize { get; set; } = 0.5f;
         public int Quality { get; set; } = 2;
@@ -607,7 +607,7 @@ namespace YamaEngine.VFX
     public class LensFlareEffect : PostProcessEffect
     {
         public float Threshold { get; set; } = 1f;
-        public float Intensity { get; set; } = 1f;
+        public new float Intensity { get; set; } = 1f;
         public float GhostCount { get; set; } = 5;
         public float GhostSpread { get; set; } = 0.5f;
         public float ChromaticAberration { get; set; } = 0.1f;
@@ -637,7 +637,7 @@ namespace YamaEngine.VFX
     /// <summary>胶片颗粒效果。</summary>
     public class FilmGrainEffect : PostProcessEffect
     {
-        public float Intensity { get; set; } = 0.3f;
+        public new float Intensity { get; set; } = 0.3f;
         public float Size { get; set; } = 1f;
         public float LuminanceResponse { get; set; } = 0.8f;
         public float AnimationSpeed { get; set; } = 8f;
