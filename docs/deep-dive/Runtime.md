@@ -10,7 +10,7 @@
 | C# 文件 | 13 |
 | 类型声明 | 100 |
 | 公开/受保护成员 | 641 |
-| 源码行数 | 10702 |
+| 源码行数 | 10694 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 25 |
 | 平均成员/类型 | 6.41 |
@@ -27,8 +27,8 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 2270 | 3 | 36 |
-| `YamaEngine/Runtime/SubsystemExecutionDeep.cs` | 1608 | 1 | 15 |
+| `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` | 2266 | 3 | 36 |
+| `YamaEngine/Runtime/SubsystemExecutionDeep.cs` | 1604 | 1 | 15 |
 | `YamaEngine/Runtime/StreamingManager.cs` | 1077 | 13 | 102 |
 | `YamaEngine/Runtime/Scripting/ScriptEngine.cs` | 980 | 8 | 53 |
 | `YamaEngine/Runtime/RuntimeFeatureSuite.cs` | 963 | 37 | 143 |
@@ -43,8 +43,8 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` — 2270 行
-- `YamaEngine/Runtime/SubsystemExecutionDeep.cs` — 1608 行
+- `YamaEngine/Runtime/SubsystemExecutionScheduler.cs` — 2266 行
+- `YamaEngine/Runtime/SubsystemExecutionDeep.cs` — 1604 行
 - `YamaEngine/Runtime/StreamingManager.cs` — 1077 行
 - `YamaEngine/Runtime/Scripting/ScriptEngine.cs` — 980 行
 - `YamaEngine/Runtime/RuntimeFeatureSuite.cs` — 963 行
@@ -90,7 +90,7 @@
 
 | 符号 | 出现次数 |
 | --- | ---: |
-| `EngineApplication` | 12 |
+| `EngineApplication` | 9 |
 | `EntityComponentSystem` | 9 |
 
 ## 类型清单（按源文件顺序）

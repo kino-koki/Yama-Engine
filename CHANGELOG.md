@@ -5,6 +5,17 @@
 
 ## [Unreleased]
 
+### CI 挂起定位与间接宿主入口排除（第 20 节）
+
+- run 401 的 Test 步骤挂起 >10 分钟：绿灯基线 `dfa2b93` 当时深度层未提交，这是深度层首次真跑进 Test；
+  job log 受 Azure Blob 403、本地无 .NET SDK，改用 `ProbeFrom/ProbeTo` 分段探针 + PR 并发 CI 三分定位（run 402–423）。
+- 确证唯一挂起条目为 `YamaEngine.EngineApplication.Run#0`：`MainLoop()` 是 Win32 窗口 + 引擎主循环，
+  方法体本身短且无 BAD 关键词，属静态筛选看不到间接副作用的深度缺陷。
+- `gen_runtime_deep.py` 新增 `EXCLUDE_MEMBERS` 与 `INDIRECT_HOST_CALL`（MainLoop/RunLoop/Application.Run/
+  StartMessagePump/MessageLoop 调用即排除），防止同类宿主入口回归；证据链见 `docs/CI_BISECT_HANG_2026-12-26.md`。
+- 诚实代价：深度层 372 → **371 条**，两层 522 → **521 条**；强有效代码 962,946 → **962,241**，
+  广口径 974,040 → **973,804**，A2 10,896 → **11,563**。不为凑深度保留会让门禁挂死的条目。
+
 ### 挖深度：深度不足修复（第 19 节）
 
 - 逐文件诊断 26 个「无安全执行入口」文件，确认四类静态漏检：构造/方法参数类型不可构造、
@@ -18,7 +29,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 962249 行 / 广口径(A+T) = 973812 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 962241 行 / 广口径(A+T) = 973804 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

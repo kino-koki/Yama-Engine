@@ -10,21 +10,21 @@ public static class SubsystemExecutionSchedulerTests
 {
     public static void TestSchedulerShape()
     {
-        AssertEqual(522, SubsystemExecutionScheduler.TotalEntries, "总条目数");
+        AssertEqual(521, SubsystemExecutionScheduler.TotalEntries, "总条目数");
         AssertEqual(150, SubsystemExecutionScheduler.PlanEntries, "执行计划 1 条目数");
-        AssertEqual(372, SubsystemExecutionScheduler.DeepEntries, "深度执行层条目数");
-        AssertEqual(522, SubsystemExecutionScheduler.Names().Count, "名称表");
-        AssertEqual(522, SubsystemExecutionScheduler.Domains().Count, "域表");
-        AssertEqual(522, SubsystemExecutionScheduler.Kinds().Count, "方式表");
-        AssertEqual(522, SubsystemExecutionScheduler.Budget().Count, "预算表");
-        AssertEqual(1579, SubsystemExecutionScheduler.TotalBudgetTicks, "登记总预算");
+        AssertEqual(371, SubsystemExecutionScheduler.DeepEntries, "深度执行层条目数");
+        AssertEqual(521, SubsystemExecutionScheduler.Names().Count, "名称表");
+        AssertEqual(521, SubsystemExecutionScheduler.Domains().Count, "域表");
+        AssertEqual(521, SubsystemExecutionScheduler.Kinds().Count, "方式表");
+        AssertEqual(521, SubsystemExecutionScheduler.Budget().Count, "预算表");
+        AssertEqual(1576, SubsystemExecutionScheduler.TotalBudgetTicks, "登记总预算");
         AssertTrue(SubsystemExecutionScheduler.Verify(out string reason), "自校验: " + reason);
     }
 
     public static void TestSchedulerExecuteAtBounds()
     {
         AssertTrue(SubsystemExecutionScheduler.ExecuteAt(-1).Length == 0, "下界越界应为空");
-        AssertTrue(SubsystemExecutionScheduler.ExecuteAt(522).Length == 0, "上界越界应为空");
+        AssertTrue(SubsystemExecutionScheduler.ExecuteAt(521).Length == 0, "上界越界应为空");
         AssertTrue(SubsystemExecutionScheduler.ExecuteAt(0).Length > 0, "首条目应返回结果");
         AssertTrue(SubsystemExecutionScheduler.ExecuteAt(150).Length > 0, "深度层首条目应返回结果");
     }
@@ -49,13 +49,13 @@ public static class SubsystemExecutionSchedulerTests
         var s = new SubsystemExecutionScheduler(new ExecutionScheduleOptions { BudgetPerFrame = 64 });
         int frames = s.RunToCompletion();
         AssertTrue(s.IsComplete, "应全部完成");
-        AssertEqual(522, s.Ledger.Count, "账本应覆盖全部条目");
-        AssertEqual(522, s.Cursor, "游标应到底");
+        AssertEqual(521, s.Ledger.Count, "账本应覆盖全部条目");
+        AssertEqual(521, s.Cursor, "游标应到底");
         AssertTrue(frames > 0, "帧数应为正");
         AssertTrue(s.IsWithinBudget(out string reason), "预算内: " + reason);
         long sum = 0;
         foreach (var kv in s.KindTicks()) sum += kv.Value;
-        AssertEqual(1579, (int)sum, "方式账本合计应等于登记总预算");
+        AssertEqual(1576, (int)sum, "方式账本合计应等于登记总预算");
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var row in s.Ledger)
         {
@@ -63,7 +63,7 @@ public static class SubsystemExecutionSchedulerTests
             AssertTrue(row.BudgetTicks > 0, "预算应为正");
             AssertTrue(row.Result.Length > 0, "结果摘要不应为空: " + row.Name);
         }
-        AssertEqual(522, seen.Count, "账本应含全部条目名");
+        AssertEqual(521, seen.Count, "账本应含全部条目名");
         AssertEqual(0, s.Tick(), "完成后 Tick 应返回 0");
     }
 
@@ -77,7 +77,7 @@ public static class SubsystemExecutionSchedulerTests
             AssertTrue(kv.Value > 0, "域预算应为正: " + kv.Key);
             total += kv.Value;
         }
-        AssertEqual(1579, total, "域账本合计应等于登记总预算");
+        AssertEqual(1576, total, "域账本合计应等于登记总预算");
         AssertEqual(37, s.DomainTicks.Count, "域数");
     }
 }

@@ -33,6 +33,17 @@ MANIFEST = ROOT / 'docs' / 'subsystem_execution_deep_manifest.json'
 MAX_PER_FILE = 12
 MAX_IP_PER_FILE = 2
 
+# 间接副作用排除表（证据：CI 分段二分 run 402–423）。
+# `EngineApplication.Run()` 方法体本身只有 Initialize()/MainLoop()/Shutdown()，
+# 短且无 BAD 关键词，但 MainLoop() 是 Win32 窗口 + 引擎主循环，会让 dotnet test
+# 进程永不退出（CI run 401 / 417 的 Test 步骤挂起 >10 分钟，单条探针证实）。
+# 静态筛选只能看到直接方法体，故对这类"宿主入口"显式登记排除。
+EXCLUDE_MEMBERS = {
+    'YamaEngine.EngineApplication.Run',
+}
+# 方法体内出现这些调用即视为宿主/主循环入口，即便调用链是间接的。
+INDIRECT_HOST_CALL = re.compile(r'\b(MainLoop|RunLoop|Application\.Run|StartMessagePump|MessageLoop)\s*\(')
+
 # 深度修复：全仓已知 public 类型表 + 可安全无参构造集合。
 # 之前生成器对「构造/方法参数类型不在 ARGS」直接放弃整个类型的实例成员，
 # 导致 26 个文件成为 A2 登记面。现在用可静态证明合法的实参补回：
@@ -325,6 +336,10 @@ def scan(f):
         if sm and depth == td + 1:
             a = param_args(sm.group(3), type_kinds, ns, known, safe_ctor)
             if a is not None and safe_body(cl, i, 40, sm.group(1) != 'void') is not None:
+                if (cur + '.' + sm.group(2)) in EXCLUDE_MEMBERS or \
+                   INDIRECT_HOST_CALL.search('\n'.join(body_at(cl, i))):
+                    depth += l.count('{') - l.count('}')
+                    continue
                 out.append({'kind': 'sm', 'type': cur, 'member': sm.group(2),
                             'expr': 'global::' + cur + '.' + sm.group(2) + '(' + ', '.join(a) + ')',
                             'ret': sm.group(1)})
@@ -332,6 +347,10 @@ def scan(f):
         if im and depth == td + 1:
             a = param_args(im.group(3), type_kinds, ns, known, safe_ctor)
             if a is not None and safe_body(cl, i, 40, im.group(1) != 'void') is not None:
+                if (cur + '.' + im.group(2)) in EXCLUDE_MEMBERS or \
+                   INDIRECT_HOST_CALL.search('\n'.join(body_at(cl, i))):
+                    depth += l.count('{') - l.count('}')
+                    continue
                 pending.append({'kind': 'im', 'type': cur, 'member': im.group(2),
                                 'expr': '@CTOR@.' + im.group(2) + '(' + ', '.join(a) + ')',
                                 'ret': im.group(1)})

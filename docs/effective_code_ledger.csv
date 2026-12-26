@@ -851,9 +851,9 @@ YamaEngine/Runtime/RuntimeGameLoop.cs,A,A1,A1a,182,5,1,0,0,2
 YamaEngine/Runtime/RuntimeSceneLoader.cs,A,A1,A1a,112,4,3,0,1,1
 YamaEngine/Runtime/Scripting/ScriptEngine.cs,A,A1,A1a,980,9,8,0,0,0
 YamaEngine/Runtime/StreamingManager.cs,A,A1,A1a,1077,15,10,0,0,1
-YamaEngine/Runtime/SubsystemExecutionDeep.cs,A,A1,A1a,1608,1,2,0,1,1
+YamaEngine/Runtime/SubsystemExecutionDeep.cs,A,A1,A1a,1604,1,2,0,1,1
 YamaEngine/Runtime/SubsystemExecutionPlan.cs,A,A1,A1a,759,1,2,0,1,1
-YamaEngine/Runtime/SubsystemExecutionScheduler.cs,A,A1,A1b,2270,3,1,0,1,1
+YamaEngine/Runtime/SubsystemExecutionScheduler.cs,A,A1,A1b,2266,3,1,0,1,1
 YamaEngine/Scenes/JsonToYamlConverter.cs,A,A1,A1a,709,2,1,0,0,0
 YamaEngine/Scenes/SceneManager.cs,A,A1,A1a,382,2,9,0,0,1
 YamaEngine/Scenes/SceneSerializer.cs,A,A1,A1a,1154,13,477,0,1,4

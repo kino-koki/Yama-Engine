@@ -2,8 +2,8 @@
  "generator": "scripts/gen_execution_scheduler.py",
  "note": "两层真实执行清单的分帧调度；预算为登记值，不是实测性能",
  "plan_entries": 150,
- "deep_entries": 372,
- "total": 522,
+ "deep_entries": 371,
+ "total": 521,
  "kind_budget": {
   "component": 8,
   "ctor": 3,
@@ -21,7 +21,7 @@
   "prop": 4,
   "component": 60,
   "sm": 39,
-  "im": 251,
+  "im": 250,
   "ip": 82
  },
  "domain_counts": {
@@ -58,10 +58,10 @@
   "Assets": 8,
   "Character": 6,
   "CodeEditing": 16,
-  "Root": 4,
+  "Root": 3,
   "Network": 18,
   "PluginSystem": 6,
   "Testing": 1
  },
- "total_budget_ticks": 1579
+ "total_budget_ticks": 1576
 }

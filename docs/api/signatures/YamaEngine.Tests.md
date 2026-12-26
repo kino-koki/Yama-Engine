@@ -1181,7 +1181,7 @@
 | `TestDeepRun_340_350` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_340_350()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 379 |
 | `TestDeepRun_350_360` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_350_360()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 389 |
 | `TestDeepRun_360_370` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_360_370()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 399 |
-| `TestDeepRun_370_372` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_370_372()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 409 |
+| `TestDeepRun_370_371` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_370_371()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 409 |
 | `TestDeepSecondRunDoesNotThrow` | `SubsystemExecutionDeepTests` | `static void TestDeepSecondRunDoesNotThrow()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 419 |
 | `TestDeepShape` | `SubsystemExecutionDeepTests` | `static void TestDeepShape()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 11 |
 | `TestDefaultClipModeDisabled` | `CanvasItemClipTests` | `static void TestDefaultClipModeDisabled()` | `YamaEngine.Tests/CanvasItemClipTests.cs` | 43 |

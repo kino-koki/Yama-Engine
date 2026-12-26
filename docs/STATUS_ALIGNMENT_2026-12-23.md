@@ -236,7 +236,7 @@ A2 的实现获得真实编译引用，但引用只来自 typeof / 按名装配�
   18 组均有执行证据。Godot 5.0 官方无具体时间表（最新稳定 4.8 / 4.9-dev1 开发中），
   矩阵以 4.x 功能面为可核对基准，**不宣称打平**；静态证据不等于运行时画质、性能或生产可用性。
 - 本轮改动全部在工作区，未提交、未推送；云端 CI 与 release 正文未改动。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 962249 行 / 广口径(A+T) = 973812 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 962241 行 / 广口径(A+T) = 973804 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ## 16. 多条目执行 / 分帧调度 / 功能点级台账（2026-12-25 / 本地扩展，未提交）
 
@@ -340,3 +340,20 @@ MeshShaderRenderer（真 IO、反射、unsafe、Marshal）、GameObjectPool/Pack
 BlendSpace3DSystem/CpuSkinning（参数不可构造或方法含 throw）。不为凑深度绕过安全筛选。
 
 验收：抽样 **75 单元 / 456 检查 0 不达标**、全量 **744 单元 / 4686 检查 0 不达标**。
+
+## 20. CI 挂起与间接宿主入口（2026-12-26）
+
+第 19 节把深度层扩到 372 条后，run 401 的 Build 首次转绿但 Test 步骤挂起 >10 分钟。
+
+| 轮次 | run | 结论 |
+| --- | --- | --- |
+| 8 段 ×47 条 | 402–409 | 仅 `[94,141)` 挂起 |
+| 6 段 ×8 条 | 410–415 | 仅 `[118,126)` 挂起 |
+| 8 条单条 | 416–423 | 仅 119 `EngineApplication.Run#0` 挂起 |
+
+根因：短方法体 `Initialize(); MainLoop(); Shutdown();` 通过静态筛选，但 `MainLoop()` 是
+Win32 窗口 + 主循环，`dotnet test` 进程永不退出——**静态筛选看不到间接副作用**。
+修法：`gen_runtime_deep.py` 的 `EXCLUDE_MEMBERS` + `INDIRECT_HOST_CALL`，`regen_all.py` 同源再生。
+诚实代价：深度 372 → **371 条**、两层 522 → **521 条**、强有效代码 962,946 → **962,241**、
+广口径 973,804、A2 **11,563**。完整证据 `docs/CI_BISECT_HANG_2026-12-26.md`；
+探针分支/PR 已清理，挂起 run 已取消。

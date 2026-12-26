@@ -1433,26 +1433,14 @@
   {
    "kind": "im",
    "type": "YamaEngine.EngineApplication",
-   "member": "Run",
-   "expr": "new global::YamaEngine.EngineApplication().Run()",
-   "ret": "int",
-   "name": "YamaEngine.EngineApplication.Run#0",
-   "file": "YamaEngine/EngineApplication.cs",
-   "lines": 1831,
-   "domain": "Root",
-   "candidates": 4
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.EngineApplication",
    "member": "Dispose",
    "expr": "new global::YamaEngine.EngineApplication().Dispose()",
    "ret": "void",
-   "name": "YamaEngine.EngineApplication.Dispose#1",
+   "name": "YamaEngine.EngineApplication.Dispose#0",
    "file": "YamaEngine/EngineApplication.cs",
    "lines": 1831,
    "domain": "Root",
-   "candidates": 4
+   "candidates": 3
   },
   {
    "kind": "ip",
@@ -1460,11 +1448,11 @@
    "member": "AssetDatabase",
    "expr": "new global::YamaEngine.EngineApplication().AssetDatabase",
    "ret": "AssetDatabase?",
-   "name": "YamaEngine.EngineApplication.AssetDatabase#2",
+   "name": "YamaEngine.EngineApplication.AssetDatabase#1",
    "file": "YamaEngine/EngineApplication.cs",
    "lines": 1831,
    "domain": "Root",
-   "candidates": 4
+   "candidates": 3
   },
   {
    "kind": "ip",
@@ -1472,11 +1460,11 @@
    "member": "Config",
    "expr": "new global::YamaEngine.EngineApplication().Config",
    "ret": "AppConfig",
-   "name": "YamaEngine.EngineApplication.Config#3",
+   "name": "YamaEngine.EngineApplication.Config#2",
    "file": "YamaEngine/EngineApplication.cs",
    "lines": 1831,
    "domain": "Root",
-   "candidates": 4
+   "candidates": 3
   },
   {
    "kind": "im",

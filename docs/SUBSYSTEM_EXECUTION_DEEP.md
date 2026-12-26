@@ -11,9 +11,9 @@
 - `im`：`new` 具体类型（显式安全构造或隐式无参构造）后调用 public 实例方法；
 - `ip`：`new` 具体类型后读取 public 实例属性，或 `default(struct)` 的 readonly 字段。
 
-- 新增覆盖 **74** 文件 / **40286** 行，共 **372** 条真实执行；
+- 新增覆盖 **74** 文件 / **40286** 行，共 **371** 条真实执行；
   候选未覆盖文件 91 个，其中 {'无安全执行入口': 17}；每文件最多 12 条、ip 最多 2 条
-- 执行方式分布：{'sm': 39, 'im': 251, 'ip': 82}；覆盖子系统域 **26** 个
+- 执行方式分布：{'sm': 39, 'im': 250, 'ip': 82}；覆盖子系统域 **26** 个
 
 ## 安全筛选
 
@@ -356,7 +356,6 @@
 | Rendering | `YamaEngine/Rendering/VolumetricClouds.cs` | 113 | im | `YamaEngine.Rendering.CloudSimulation.RenderCloud` | `new global::YamaEngine.Rendering.CloudSimulation().RenderCloud(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, 1f, global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)` |
 | Rendering | `YamaEngine/Rendering/WaterInteractionSystem.cs` | 1059 | im | `YamaEngine.Rendering.WaterBodyInteraction.ApplyDefaults` | `new global::YamaEngine.Rendering.WaterBodyInteraction(default(global::YamaEngine.Rendering.WaterBodyType)).ApplyDefaults()` |
 | Rendering | `YamaEngine/Rendering/WaterInteractionSystem.cs` | 1059 | ip | `YamaEngine.Rendering.WaterBodyInteraction.FlowVector` | `new global::YamaEngine.Rendering.WaterBodyInteraction(default(global::YamaEngine.Rendering.WaterBodyType)).FlowVector` |
-| Root | `YamaEngine/EngineApplication.cs` | 1831 | im | `YamaEngine.EngineApplication.Run` | `new global::YamaEngine.EngineApplication().Run()` |
 | Root | `YamaEngine/EngineApplication.cs` | 1831 | im | `YamaEngine.EngineApplication.Dispose` | `new global::YamaEngine.EngineApplication().Dispose()` |
 | Root | `YamaEngine/EngineApplication.cs` | 1831 | ip | `YamaEngine.EngineApplication.AssetDatabase` | `new global::YamaEngine.EngineApplication().AssetDatabase` |
 | Root | `YamaEngine/EngineApplication.cs` | 1831 | ip | `YamaEngine.EngineApplication.Config` | `new global::YamaEngine.EngineApplication().Config` |

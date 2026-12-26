@@ -12,8 +12,8 @@
    ],
    "registry": 120,
    "execution": 95,
-   "a1a": 54920,
-   "a1b": 233444,
+   "a1a": 54916,
+   "a1b": 233440,
    "a2": 359,
    "state": "executed"
   },
@@ -322,7 +322,7 @@
   "Assets": 8,
   "Character": 6,
   "CodeEditing": 16,
-  "Root": 4,
+  "Root": 3,
   "Network": 18,
   "PluginSystem": 6,
   "Testing": 1

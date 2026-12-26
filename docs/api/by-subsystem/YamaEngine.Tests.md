@@ -6063,7 +6063,7 @@
 | `static void TestDeepRun_340_350()` | 379 |  |
 | `static void TestDeepRun_350_360()` | 389 |  |
 | `static void TestDeepRun_360_370()` | 399 |  |
-| `static void TestDeepRun_370_372()` | 409 |  |
+| `static void TestDeepRun_370_371()` | 409 |  |
 | `static void TestDeepSecondRunDoesNotThrow()` | 419 |  |
 | `static void TestDeepRunAllAndDiagnostics()` | 434 |  |
 

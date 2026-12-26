@@ -36,10 +36,10 @@ namespace YamaEngine.Runtime
     /// <summary>把两层执行计划（Plan + Deep）按分帧预算推进的调度器。</summary>
     public sealed class SubsystemExecutionScheduler
     {
-        public const int TotalEntries = 522;
+        public const int TotalEntries = 521;
         public const int PlanEntries = 150;
-        public const int DeepEntries = 372;
-        public const int TotalBudgetTicks = 1579;
+        public const int DeepEntries = 371;
+        public const int TotalBudgetTicks = 1576;
         public const int DomainCount = 37;
 
         private readonly ExecutionScheduleOptions _options;
@@ -332,10 +332,9 @@ namespace YamaEngine.Runtime
             "YamaEngine.Editor.LevelEditor.PrefabWorkflowManager.CreateVariantFromInstance#8",
             "YamaEngine.Editor.LevelEditor.PrefabInstance.IsNested#9",
             "YamaEngine.Editor.LevelEditor.PrefabInstance.IsLoadedInScene#10",
-            "YamaEngine.EngineApplication.Run#0",
-            "YamaEngine.EngineApplication.Dispose#1",
-            "YamaEngine.EngineApplication.AssetDatabase#2",
-            "YamaEngine.EngineApplication.Config#3",
+            "YamaEngine.EngineApplication.Dispose#0",
+            "YamaEngine.EngineApplication.AssetDatabase#1",
+            "YamaEngine.EngineApplication.Config#2",
             "YamaEngine.GameFramework.GameObjectPool.Get#0",
             "YamaEngine.GameFramework.GameObjectPool.Release#1",
             "YamaEngine.GameFramework.GameObjectPool.ClearAvailable#2",
@@ -857,7 +856,6 @@ namespace YamaEngine.Runtime
             "Editor",
             "Editor",
             "Editor",
-            "Root",
             "Root",
             "Root",
             "Root",
@@ -1383,7 +1381,6 @@ namespace YamaEngine.Runtime
             "ip",
             "ip",
             "im",
-            "im",
             "ip",
             "ip",
             "im",
@@ -1907,7 +1904,6 @@ namespace YamaEngine.Runtime
             3,
             1,
             1,
-            3,
             3,
             1,
             1,

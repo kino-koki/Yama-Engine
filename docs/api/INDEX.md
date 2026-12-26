@@ -70,7 +70,7 @@
 | [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11050 |
 | [Reality](by-subsystem/Reality.md) | 45 | 80 | 688 | 7967 |
 | [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9312 | 99158 |
-| [Runtime](by-subsystem/Runtime.md) | 13 | 100 | 641 | 10702 |
+| [Runtime](by-subsystem/Runtime.md) | 13 | 100 | 641 | 10694 |
 | [Scenes](by-subsystem/Scenes.md) | 3 | 16 | 121 | 2245 |
 | [Scripting](by-subsystem/Scripting.md) | 23 | 224 | 1002 | 11028 |
 | [Sequencer](by-subsystem/Sequencer.md) | 6 | 93 | 764 | 6692 |
