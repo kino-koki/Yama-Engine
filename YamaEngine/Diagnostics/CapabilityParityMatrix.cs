@@ -35,26 +35,26 @@ namespace YamaEngine.Diagnostics
     {
         public const int GroupCount = 18;
         public const int ExecutedGroupCount = 18;
-        public const int TotalExecutionEntries = 848;
+        public const int TotalExecutionEntries = 825;
         public const int TotalRegistryEntries = 1639;
 
         private static readonly ParityEvidence[] _items = new ParityEvidence[]
         {
-            new ParityEvidence("NodeSceneSystem", "Gameplay,GameFramework,Runtime,Core", 120, 98, 55296, 234064, 115, "executed"),
+            new ParityEvidence("NodeSceneSystem", "Gameplay,GameFramework,Runtime,Core", 120, 95, 55204, 233728, 359, "executed"),
             new ParityEvidence("ScriptingLanguages", "Scripting,VisualScript,CodeEditing", 12, 18, 23681, 1978, 0, "executed"),
             new ParityEvidence("NativeExtension", "PluginSystem,DCC,Projects", 25, 23, 10008, 1879, 126, "executed"),
-            new ParityEvidence("Dedicated2D", "Cel2D,UI", 46, 51, 15022, 3345, 0, "executed"),
+            new ParityEvidence("Dedicated2D", "Cel2D,UI", 46, 50, 15022, 3345, 0, "executed"),
             new ParityEvidence("3DRendering", "Rendering,RHI,Vulkan,MicroCluster", 292, 121, 107501, 22558, 2403, "executed"),
             new ParityEvidence("RendererVariants", "Rendering,Vulkan,Platform", 282, 120, 98047, 22845, 2403, "executed"),
             new ParityEvidence("ShaderAuthoring", "Rendering,Scripting", 217, 115, 84550, 17331, 2403, "executed"),
             new ParityEvidence("AnimationEditor", "Animation,Skinning,Character", 43, 20, 26970, 4306, 43, "executed"),
-            new ParityEvidence("Physics3D2D", "Physics,Reality", 100, 85, 63036, 10892, 0, "executed"),
+            new ParityEvidence("Physics3D2D", "Physics,Reality", 100, 74, 63036, 10570, 322, "executed"),
             new ParityEvidence("NavigationPathfinding", "AI,NPC", 96, 43, 40923, 4793, 706, "executed"),
             new ParityEvidence("AudioBusEffects", "Audio", 83, 32, 27491, 4819, 0, "executed"),
-            new ParityEvidence("Internationalization", "Localization", 19, 14, 4110, 1858, 0, "executed"),
+            new ParityEvidence("Internationalization", "Localization", 19, 12, 4110, 1858, 0, "executed"),
             new ParityEvidence("ProfilerDebugger", "Diagnostics,Testing", 32, 8, 6769, 1574, 3545, "executed"),
             new ParityEvidence("MultiplayerNetworking", "Network", 13, 18, 24653, 2216, 0, "executed"),
-            new ParityEvidence("CrossPlatformEditor", "Editor,Platform,Input", 45, 22, 41357, 4938, 2637, "executed"),
+            new ParityEvidence("CrossPlatformEditor", "Editor,Platform,Input", 45, 16, 41357, 4183, 3392, "executed"),
             new ParityEvidence("XRTools", "Platform,RHI", 37, 4, 13636, 3113, 0, "executed"),
             new ParityEvidence("ExportAndPackaging", "Build,Assets,Memory", 83, 23, 37149, 8843, 0, "executed"),
             new ParityEvidence("AssetAndContentTools", "Assets,Modeling,Particles,DataSystem", 94, 33, 50645, 11313, 0, "executed"),

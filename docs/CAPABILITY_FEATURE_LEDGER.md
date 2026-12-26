@@ -18,25 +18,25 @@
 | --- | --- | --- | ---: | ---: | --- | --- |
 | `NodeSceneSystem` | `NodeAndSceneTree` | `Gameplay`, `GameFramework` | 90 | 86 | YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle; YamaEngine.GameFramework.DeferredCallQueue.PendingCount | `executed` |
 | `NodeSceneSystem` | `SceneInstancing` | `Gameplay`, `Runtime` | 96 | 84 | YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle; YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault | `executed` |
-| `NodeSceneSystem` | `Signals` | `Core`, `GameFramework` | 24 | 14 | YamaEngine.Core.CheatManager.Execute; YamaEngine.GameFramework.DeferredCallQueue.PendingCount | `executed` |
-| `NodeSceneSystem` | `NodePathReference` | `Core`, `Gameplay` | 106 | 82 | YamaEngine.Core.CheatManager.Execute; YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle | `executed` |
-| `NodeSceneSystem` | `RunScriptsInEditor` | `Scripting`, `Editor` | 29 | 20 | YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
-| `NodeSceneSystem` | `LiveScriptReload` | `Scripting`, `Editor` | 29 | 20 | YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
-| `NodeSceneSystem` | `LiveSceneEditing` | `Editor`, `Runtime` | 38 | 26 | YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault | `executed` |
+| `NodeSceneSystem` | `Signals` | `Core`, `GameFramework` | 24 | 11 | YamaEngine.Core.CheatManager.Execute; YamaEngine.GameFramework.DeferredCallQueue.PendingCount | `executed` |
+| `NodeSceneSystem` | `NodePathReference` | `Core`, `Gameplay` | 106 | 79 | YamaEngine.Core.CheatManager.Execute; YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle | `executed` |
+| `NodeSceneSystem` | `RunScriptsInEditor` | `Scripting`, `Editor` | 29 | 14 | YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `NodeSceneSystem` | `LiveScriptReload` | `Scripting`, `Editor` | 29 | 14 | YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `NodeSceneSystem` | `LiveSceneEditing` | `Editor`, `Runtime` | 38 | 20 | YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault | `executed` |
 | `NodeSceneSystem` | `MultipleRunningInstances` | `Runtime`, `Network` | 23 | 25 | YamaEngine.Runtime.GeneratedCatalog.RuntimeGeneratedCatalogBootstrap.CreateDefault; YamaEngine.Network.ObjectInterpolator.AddSample | `executed` |
-| `NodeSceneSystem` | `EmbeddedGameWindow` | `Editor`, `UI` | 54 | 62 | YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
+| `NodeSceneSystem` | `EmbeddedGameWindow` | `Editor`, `UI` | 54 | 55 | YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
 | `ScriptingLanguages` | `GDScriptLikeLanguage` | `Scripting` | 1 | 1 | YamaEngine.Scripting.ScriptTemplates.GetTemplate | `executed` |
-| `ScriptingLanguages` | `CSharpDotNet` | `Scripting`, `Core` | 21 | 6 | YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Core.CheatManager.Execute | `executed` |
+| `ScriptingLanguages` | `CSharpDotNet` | `Scripting`, `Core` | 21 | 3 | YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Core.CheatManager.Execute | `executed` |
 | `ScriptingLanguages` | `VisualScripting` | `VisualScript` | 7 | 1 | YamaEngine.VisualScript.StateGraphNode.FromJson | `executed` |
-| `ScriptingLanguages` | `CodeEditingIntegration` | `CodeEditing`, `Editor` | 32 | 35 | YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.NewDocument; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `ScriptingLanguages` | `CodeEditingIntegration` | `CodeEditing`, `Editor` | 32 | 29 | YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.NewDocument; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
 | `NativeExtension` | `GDExtensionCppRustZig` | `PluginSystem`, `DCC` | 23 | 23 | YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.DCC.DccConnectorCatalog.CreateDefault | `executed` |
 | `NativeExtension` | `PluginExtensionPoints` | `PluginSystem` | 19 | 22 | YamaEngine.PluginSystem.PatchContext.SetReturnValue | `executed` |
 | `NativeExtension` | `ProjectTemplates` | `Projects` | 2 | 0 | YamaEngine.Projects.YamaProject | `registered` |
 | `Dedicated2D` | `Dedicated2DPixelCoordinates` | `Cel2D` | 20 | 8 | YamaEngine.Cel2D.Cel9SliceBorder.ctor | `executed` |
-| `Dedicated2D` | `2DNodes` | `Cel2D`, `UI` | 46 | 51 | YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
-| `Dedicated2D` | `2DPhysics` | `Physics`, `Cel2D` | 108 | 78 | YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Cel2D.Cel9SliceBorder.ctor | `executed` |
-| `Dedicated2D` | `ScenePaint` | `Cel2D`, `Editor` | 48 | 27 | YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
-| `Dedicated2D` | `9SliceAndControls` | `Cel2D`, `UI` | 46 | 51 | YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
+| `Dedicated2D` | `2DNodes` | `Cel2D`, `UI` | 46 | 50 | YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
+| `Dedicated2D` | `2DPhysics` | `Physics`, `Cel2D` | 108 | 67 | YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Cel2D.Cel9SliceBorder.ctor | `executed` |
+| `Dedicated2D` | `ScenePaint` | `Cel2D`, `Editor` | 48 | 21 | YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `Dedicated2D` | `9SliceAndControls` | `Cel2D`, `UI` | 46 | 50 | YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
 | `3DRendering` | `3DNodes` | `Rendering`, `Gameplay` | 302 | 191 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Bricks.AI.BkAIxBehaviorCompact.Lifecycle | `executed` |
 | `RendererVariants` | `ForwardPlusRenderer` | `Rendering`, `Vulkan` | 267 | 118 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Vulkan.VulkanBarrierOptimizer.ctor | `executed` |
 | `RendererVariants` | `MobileRenderer` | `Rendering`, `Platform` | 231 | 116 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType | `executed` |
@@ -50,17 +50,17 @@
 | `3DRendering` | `MeshAndClusterGeometry` | `MicroCluster`, `Rendering` | 219 | 115 | YamaEngine.MicroCluster.MicroClusterComputeShaders.GetClusterCullCSSource; YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
 | `ShaderAuthoring` | `ShaderLanguage` | `Rendering`, `Scripting` | 217 | 115 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Scripting.ScriptTemplates.GetTemplate | `executed` |
 | `ShaderAuthoring` | `2D3DComputeShaders` | `Rendering`, `RHI` | 238 | 116 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version | `executed` |
-| `ShaderAuthoring` | `VisualShaderPreview` | `Rendering`, `Editor` | 244 | 133 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `ShaderAuthoring` | `VisualShaderPreview` | `Rendering`, `Editor` | 244 | 127 | YamaEngine.Rendering.SoftShadowAlgorithms.VSM; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
 | `ShaderAuthoring` | `ShaderBakeForLoadTime` | `Build`, `Rendering` | 276 | 128 | YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Rendering.SoftShadowAlgorithms.VSM | `executed` |
 | `AnimationEditor` | `AnimateAnyProperty` | `Animation` | 37 | 14 | YamaEngine.Animation.AnimBlendSpaceNode.ctor | `executed` |
 | `AnimationEditor` | `SkeletalAnimation` | `Animation`, `Skinning` | 38 | 14 | YamaEngine.Animation.AnimBlendSpaceNode.ctor | `executed` |
 | `AnimationEditor` | `AnimationTreeStateMachine` | `Animation`, `Character` | 42 | 20 | YamaEngine.Animation.AnimBlendSpaceNode.ctor; YamaEngine.Character.CharacterDNAExtensions.ComputeDifference | `executed` |
 | `AnimationEditor` | `BlendAndRootMotion` | `Animation` | 37 | 14 | YamaEngine.Animation.AnimBlendSpaceNode.ctor | `executed` |
-| `AnimationEditor` | `3DVertexSnap` | `Editor`, `Modeling` | 46 | 26 | YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Modeling.BoolMathUtil.Epsilon | `executed` |
-| `Physics3D2D` | `Bullet3DPhysics` | `Physics`, `Reality` | 100 | 85 | YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Reality.EquationOfState.CohesionFactor | `executed` |
-| `Physics3D2D` | `RigidBodiesJointsVehicles` | `Physics` | 88 | 70 | YamaEngine.Physics.CharacterStateSnapshot.Jumped | `executed` |
-| `Physics3D2D` | `RagdollAndCharacter` | `Physics`, `Character` | 93 | 76 | YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Character.CharacterDNAExtensions.ComputeDifference | `executed` |
-| `Physics3D2D` | `ContinuousCollisionAndFluid` | `Physics`, `Reality` | 100 | 85 | YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Reality.EquationOfState.CohesionFactor | `executed` |
+| `AnimationEditor` | `3DVertexSnap` | `Editor`, `Modeling` | 46 | 20 | YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Modeling.BoolMathUtil.Epsilon | `executed` |
+| `Physics3D2D` | `Bullet3DPhysics` | `Physics`, `Reality` | 100 | 74 | YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Reality.EquationOfState.CohesionFactor | `executed` |
+| `Physics3D2D` | `RigidBodiesJointsVehicles` | `Physics` | 88 | 59 | YamaEngine.Physics.CharacterStateSnapshot.Jumped | `executed` |
+| `Physics3D2D` | `RagdollAndCharacter` | `Physics`, `Character` | 93 | 65 | YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Character.CharacterDNAExtensions.ComputeDifference | `executed` |
+| `Physics3D2D` | `ContinuousCollisionAndFluid` | `Physics`, `Reality` | 100 | 74 | YamaEngine.Physics.CharacterStateSnapshot.Jumped; YamaEngine.Reality.EquationOfState.CohesionFactor | `executed` |
 | `NavigationPathfinding` | `NavigationServerAStar` | `AI`, `NPC` | 96 | 43 | YamaEngine.AI.GOAPAction_MoveTo.ctor; YamaEngine.NPC.NpcBrainKeys.Brain | `executed` |
 | `NavigationPathfinding` | `DynamicObstaclesAndCrowd` | `AI`, `NPC` | 96 | 43 | YamaEngine.AI.GOAPAction_MoveTo.ctor; YamaEngine.NPC.NpcBrainKeys.Brain | `executed` |
 | `NavigationPathfinding` | `3DNavmeshGeneration` | `AI`, `NPC` | 96 | 43 | YamaEngine.AI.GOAPAction_MoveTo.ctor; YamaEngine.NPC.NpcBrainKeys.Brain | `executed` |
@@ -68,33 +68,33 @@
 | `AudioBusEffects` | `BusEffectChain` | `Audio` | 83 | 32 | YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion | `executed` |
 | `AudioBusEffects` | `ReverbCompressorLimiter` | `Audio` | 83 | 32 | YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion | `executed` |
 | `AudioBusEffects` | `RealtimeSpectrum` | `Audio`, `Diagnostics` | 108 | 39 | YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion; YamaEngine.Diagnostics.AdvancedProfileSummary.ctor | `executed` |
-| `Internationalization` | `CsvTranslationTables` | `Localization` | 19 | 14 | YamaEngine.Localization.PluralRuleSet.ctor | `executed` |
-| `Internationalization` | `POFilesAndStringExtraction` | `Localization` | 19 | 14 | YamaEngine.Localization.PluralRuleSet.ctor | `executed` |
-| `Internationalization` | `RTLAndLineBreaking` | `Localization`, `UI` | 45 | 57 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
-| `Internationalization` | `EmojiFontFallback` | `Localization`, `UI` | 45 | 57 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
+| `Internationalization` | `CsvTranslationTables` | `Localization` | 19 | 12 | YamaEngine.Localization.PluralRuleSet.ctor | `executed` |
+| `Internationalization` | `POFilesAndStringExtraction` | `Localization` | 19 | 12 | YamaEngine.Localization.PluralRuleSet.ctor | `executed` |
+| `Internationalization` | `RTLAndLineBreaking` | `Localization`, `UI` | 45 | 54 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
+| `Internationalization` | `EmojiFontFallback` | `Localization`, `UI` | 45 | 54 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
 | `ProfilerDebugger` | `CPUAndGPUFrameProfiler` | `Diagnostics` | 25 | 7 | YamaEngine.Diagnostics.AdvancedProfileSummary.ctor | `executed` |
 | `ProfilerDebugger` | `MemoryAndNodeMonitors` | `Diagnostics` | 25 | 7 | YamaEngine.Diagnostics.AdvancedProfileSummary.ctor | `executed` |
 | `ProfilerDebugger` | `CustomPerformanceMonitors` | `Diagnostics` | 25 | 7 | YamaEngine.Diagnostics.AdvancedProfileSummary.ctor | `executed` |
 | `ProfilerDebugger` | `TracyAndPerfettoTracing` | `Diagnostics`, `Testing` | 32 | 8 | YamaEngine.Diagnostics.AdvancedProfileSummary.ctor; YamaEngine.Testing.AdvancedAutomationRunner.Run | `executed` |
-| `ProfilerDebugger` | `VisualDebugger` | `Diagnostics`, `Editor` | 53 | 26 | YamaEngine.Diagnostics.AdvancedProfileSummary.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `ProfilerDebugger` | `VisualDebugger` | `Diagnostics`, `Editor` | 53 | 20 | YamaEngine.Diagnostics.AdvancedProfileSummary.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
 | `MultiplayerNetworking` | `MultiplayerAPIAndRPC` | `Network` | 13 | 18 | YamaEngine.Network.ObjectInterpolator.AddSample | `executed` |
 | `MultiplayerNetworking` | `StateSyncAndPrediction` | `Network` | 13 | 18 | YamaEngine.Network.ObjectInterpolator.AddSample | `executed` |
 | `MultiplayerNetworking` | `ServerAuthority` | `Network` | 13 | 18 | YamaEngine.Network.ObjectInterpolator.AddSample | `executed` |
 | `MultiplayerNetworking` | `ENetWebSocketWebRTC` | `Network` | 13 | 18 | YamaEngine.Network.ObjectInterpolator.AddSample | `executed` |
-| `CrossPlatformEditor` | `WindowsMacLinuxBSD` | `Platform`, `Editor` | 43 | 21 | YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
-| `CrossPlatformEditor` | `AndroidTabletEditing` | `Platform`, `Editor` | 43 | 21 | YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
-| `CrossPlatformEditor` | `OfflineReferenceDocs` | `Editor`, `Scripting` | 29 | 20 | YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Scripting.ScriptTemplates.GetTemplate | `executed` |
-| `CrossPlatformEditor` | `CommunityTranslations` | `Localization`, `Editor` | 47 | 33 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
-| `CrossPlatformEditor` | `EditorPluginsAndAssetStore` | `PluginSystem`, `Editor` | 47 | 41 | YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `CrossPlatformEditor` | `WindowsMacLinuxBSD` | `Platform`, `Editor` | 43 | 15 | YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `CrossPlatformEditor` | `AndroidTabletEditing` | `Platform`, `Editor` | 43 | 15 | YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `CrossPlatformEditor` | `OfflineReferenceDocs` | `Editor`, `Scripting` | 29 | 14 | YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Scripting.ScriptTemplates.GetTemplate | `executed` |
+| `CrossPlatformEditor` | `CommunityTranslations` | `Localization`, `Editor` | 47 | 25 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `CrossPlatformEditor` | `EditorPluginsAndAssetStore` | `PluginSystem`, `Editor` | 47 | 35 | YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
 | `XRTools` | `OpenXRAndWebXR` | `Platform`, `RHI` | 37 | 4 | YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version | `executed` |
 | `XRTools` | `XRExport` | `Build`, `Platform` | 75 | 16 | YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType | `executed` |
 | `ExportAndPackaging` | `DesktopMobileWebExport` | `Build`, `Platform` | 75 | 16 | YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType | `executed` |
 | `ExportAndPackaging` | `ConsoleViaPublishers` | `Build` | 60 | 14 | YamaEngine.Build.AssetBundleManifest.FromJson | `executed` |
 | `ExportAndPackaging` | `ProjectManager` | `Projects`, `Build` | 62 | 14 | YamaEngine.Build.AssetBundleManifest.FromJson | `executed` |
-| `ExportAndPackaging` | `AccessibilityKit` | `Editor`, `UI` | 54 | 62 | YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
+| `ExportAndPackaging` | `AccessibilityKit` | `Editor`, `UI` | 54 | 55 | YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
 | `AssetAndContentTools` | `ImportPipeline` | `Assets` | 16 | 8 | YamaEngine.Assets.Importers.AlembicImporterAdapter.Import | `executed` |
 | `AssetAndContentTools` | `TSCNSceneFormat` | `DataSystem`, `Assets` | 29 | 11 | YamaEngine.DataSystem.BinaryFormatWriter.ctor; YamaEngine.Assets.Importers.AlembicImporterAdapter.Import | `executed` |
-| `AssetAndContentTools` | `NodeIdsForRefactoring` | `DataSystem`, `Editor` | 41 | 22 | YamaEngine.DataSystem.BinaryFormatWriter.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `AssetAndContentTools` | `NodeIdsForRefactoring` | `DataSystem`, `Editor` | 41 | 16 | YamaEngine.DataSystem.BinaryFormatWriter.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
 | `AssetAndContentTools` | `ModelingAndBooleanOps` | `Modeling` | 18 | 7 | YamaEngine.Modeling.BoolMathUtil.Epsilon | `executed` |
 | `AssetAndContentTools` | `ParticlesAndVFX` | `Particles` | 47 | 15 | YamaEngine.Particles.DataChannelElement.Stride | `executed` |
 | `AssetAndContentTools` | `MemoryPoolsAndBudgets` | `Memory`, `Diagnostics` | 32 | 8 | YamaEngine.Memory.MemoryPool.ctor; YamaEngine.Diagnostics.AdvancedProfileSummary.ctor | `executed` |

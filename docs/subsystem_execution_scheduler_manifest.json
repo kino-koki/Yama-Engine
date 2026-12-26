@@ -2,8 +2,8 @@
  "generator": "scripts/gen_execution_scheduler.py",
  "note": "两层真实执行清单的分帧调度；预算为登记值，不是实测性能",
  "plan_entries": 150,
- "deep_entries": 466,
- "total": 616,
+ "deep_entries": 443,
+ "total": 593,
  "kind_budget": {
   "component": 8,
   "ctor": 3,
@@ -21,8 +21,8 @@
   "prop": 4,
   "component": 60,
   "sm": 39,
-  "im": 327,
-  "ip": 100
+  "im": 311,
+  "ip": 93
  },
  "domain_counts": {
   "AI": 17,
@@ -30,29 +30,29 @@
   "Audio": 32,
   "Build": 14,
   "Cel2D": 8,
-  "Core": 5,
+  "Core": 2,
   "DCC": 1,
   "DataSystem": 3,
   "Diagnostics": 7,
   "ECS": 11,
-  "Editor": 19,
+  "Editor": 13,
   "GameFramework": 9,
   "Gameplay": 77,
   "Input": 1,
-  "Localization": 14,
+  "Localization": 12,
   "Memory": 1,
   "MicroCluster": 1,
   "Modeling": 7,
   "NPC": 26,
   "Particles": 15,
-  "Physics": 70,
+  "Physics": 59,
   "Platform": 2,
   "RHI": 2,
   "Reality": 15,
   "Rendering": 114,
   "Runtime": 7,
   "Scripting": 1,
-  "UI": 43,
+  "UI": 42,
   "VisualScript": 1,
   "Vulkan": 4,
   "Assets": 8,
@@ -63,5 +63,5 @@
   "PluginSystem": 22,
   "Testing": 1
  },
- "total_budget_ticks": 1825
+ "total_budget_ticks": 1770
 }

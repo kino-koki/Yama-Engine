@@ -813,7 +813,7 @@
 | `TotalAllocatedBytes` | `MemoryStats` | `long TotalAllocatedBytes` | `YamaEngine/Diagnostics/MemoryTracker.cs` | 38 |
 | `TotalBytes` | `AudioMemoryStats` | `long TotalBytes` | `YamaEngine/Diagnostics/AudioProfiler.cs` | 153 |
 | `TotalBytes` | `MemorySnapshot` | `long TotalBytes` | `YamaEngine/Diagnostics/MemoryProfiler.cs` | 15 |
-| `TotalExecutionEntries` | `CapabilityParityMatrix` | `const int TotalExecutionEntries = 848` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 38 |
+| `TotalExecutionEntries` | `CapabilityParityMatrix` | `const int TotalExecutionEntries = 825` | `YamaEngine/Diagnostics/CapabilityParityMatrix.cs` | 38 |
 | `TotalFrameMs` | `CPUFrameTiming` | `float TotalFrameMs` | `YamaEngine/Diagnostics/CPUProfiler.cs` | 19 |
 | `TotalFrameTimeMs` | `FrameSnapshot` | `double TotalFrameTimeMs` | `YamaEngine/Diagnostics/FrameDebugger.cs` | 127 |
 | `TotalFreedBytes` | `MemoryStats` | `long TotalFreedBytes` | `YamaEngine/Diagnostics/MemoryTracker.cs` | 39 |

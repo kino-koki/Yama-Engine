@@ -11,9 +11,9 @@
 - `im`：`new` 具体类型（显式安全构造或隐式无参构造）后调用 public 实例方法；
 - `ip`：`new` 具体类型后读取 public 实例属性，或 `default(struct)` 的 readonly 字段。
 
-- 新增覆盖 **80** 文件 / **42274** 行，共 **466** 条真实执行；
-  候选未覆盖文件 91 个，其中 {'无安全执行入口': 11}；每文件最多 12 条、ip 最多 2 条
-- 执行方式分布：{'sm': 39, 'im': 327, 'ip': 100}；覆盖子系统域 **27** 个
+- 新增覆盖 **76** 文件 / **40953** 行，共 **443** 条真实执行；
+  候选未覆盖文件 91 个，其中 {'无安全执行入口': 15}；每文件最多 12 条、ip 最多 2 条
+- 执行方式分布：{'sm': 39, 'im': 311, 'ip': 93}；覆盖子系统域 **26** 个
 
 ## 安全筛选
 
@@ -132,9 +132,6 @@
 | CodeEditing | `YamaEngine/CodeEditing/YamaDebugViewModel.cs` | 158 | im | `YamaEngine.CodeEditing.YamaDebugViewModel.ApplyInspectorNodeCount` | `new global::YamaEngine.CodeEditing.YamaDebugViewModel().ApplyInspectorNodeCount(1)` |
 | CodeEditing | `YamaEngine/CodeEditing/YamaDebugViewModel.cs` | 158 | ip | `YamaEngine.CodeEditing.YamaDebugViewModel.DebugStateText` | `new global::YamaEngine.CodeEditing.YamaDebugViewModel().DebugStateText` |
 | CodeEditing | `YamaEngine/CodeEditing/YamaDebugViewModel.cs` | 158 | ip | `YamaEngine.CodeEditing.YamaDebugViewModel.IsPaused` | `new global::YamaEngine.CodeEditing.YamaDebugViewModel().IsPaused` |
-| Core | `YamaEngine/Core/ThreadPoolManager.cs` | 244 | im | `YamaEngine.Core.TaskHandle.Wait` | `new global::YamaEngine.Core.TaskHandle().Wait()` |
-| Core | `YamaEngine/Core/ThreadPoolManager.cs` | 244 | im | `YamaEngine.Core.TaskHandle.Wait` | `new global::YamaEngine.Core.TaskHandle().Wait(1)` |
-| Core | `YamaEngine/Core/ThreadPoolManager.cs` | 244 | ip | `YamaEngine.Core.TaskHandle.Name` | `new global::YamaEngine.Core.TaskHandle().Name` |
 | Diagnostics | `YamaEngine/Diagnostics/EngineDiagnostics.cs` | 154 | ip | `YamaEngine.Diagnostics.ProjectDiagnosticsOptions.Assets` | `new global::YamaEngine.Diagnostics.ProjectDiagnosticsOptions().Assets` |
 | Diagnostics | `YamaEngine/Diagnostics/EngineDiagnostics.cs` | 154 | ip | `YamaEngine.Diagnostics.ProjectDiagnosticsReport.Success` | `new global::YamaEngine.Diagnostics.ProjectDiagnosticsReport().Success` |
 | ECS | `YamaEngine/ECS/ArchetypeGraph.cs` | 480 | im | `YamaEngine.ECS.ArchetypeGraph.Dispose` | `new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).Dispose()` |
@@ -146,11 +143,6 @@
 | ECS | `YamaEngine/ECS/SystemScheduler.cs` | 660 | im | `YamaEngine.ECS.SchedulerStats.ToString` | `new global::YamaEngine.ECS.SchedulerStats().ToString()` |
 | ECS | `YamaEngine/ECS/SystemScheduler.cs` | 660 | ip | `YamaEngine.ECS.SchedulerStats.TotalSystemUpdates` | `new global::YamaEngine.ECS.SchedulerStats().TotalSystemUpdates` |
 | ECS | `YamaEngine/ECS/SystemScheduler.cs` | 660 | ip | `YamaEngine.ECS.SchedulerStats.TotalErrors` | `new global::YamaEngine.ECS.SchedulerStats().TotalErrors` |
-| Editor | `YamaEngine/Editor/EditorSceneController.cs` | 488 | im | `YamaEngine.Editor.EditorSceneController.Dispose` | `new global::YamaEngine.Editor.EditorSceneController().Dispose()` |
-| Editor | `YamaEngine/Editor/EditorSceneController.cs` | 488 | im | `YamaEngine.Editor.EditorSceneController.MarkDirty` | `new global::YamaEngine.Editor.EditorSceneController().MarkDirty()` |
-| Editor | `YamaEngine/Editor/EditorSceneController.cs` | 488 | im | `YamaEngine.Editor.EditorSceneController.ClearDirty` | `new global::YamaEngine.Editor.EditorSceneController().ClearDirty()` |
-| Editor | `YamaEngine/Editor/EditorSceneController.cs` | 488 | ip | `YamaEngine.Editor.EditorSceneController.SceneManager` | `new global::YamaEngine.Editor.EditorSceneController().SceneManager` |
-| Editor | `YamaEngine/Editor/EditorSceneController.cs` | 488 | ip | `YamaEngine.Editor.EditorSceneController.CurrentScenePath` | `new global::YamaEngine.Editor.EditorSceneController().CurrentScenePath` |
 | Editor | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 445 | im | `YamaEngine.Editor.LevelEditor.PrefabInstance.AddOverride` | `new global::YamaEngine.Editor.LevelEditor.PrefabInstance().AddOverride("{}", "{}", "{}")` |
 | Editor | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 445 | im | `YamaEngine.Editor.LevelEditor.PrefabInstance.RemoveOverride` | `new global::YamaEngine.Editor.LevelEditor.PrefabInstance().RemoveOverride("{}")` |
 | Editor | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 445 | im | `YamaEngine.Editor.LevelEditor.PrefabInstance.GetOverriddenPaths` | `new global::YamaEngine.Editor.LevelEditor.PrefabInstance().GetOverriddenPaths()` |
@@ -162,7 +154,6 @@
 | Editor | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 445 | im | `YamaEngine.Editor.LevelEditor.PrefabWorkflowManager.CreateVariantFromInstance` | `new global::YamaEngine.Editor.LevelEditor.PrefabWorkflowManager().CreateVariantFromInstance(new global::YamaEngine.Editor.LevelEditor.PrefabInstance(), "{}", "{}")` |
 | Editor | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 445 | ip | `YamaEngine.Editor.LevelEditor.PrefabInstance.IsNested` | `new global::YamaEngine.Editor.LevelEditor.PrefabInstance().IsNested` |
 | Editor | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 445 | ip | `YamaEngine.Editor.LevelEditor.PrefabInstance.IsLoadedInScene` | `new global::YamaEngine.Editor.LevelEditor.PrefabInstance().IsLoadedInScene` |
-| Editor | `YamaEngine/Editor/Panels/TimelineEditorPanel.cs` | 267 | im | `YamaEngine.Editor.Panels.TimelineEditorPanel.Reset` | `new global::YamaEngine.Editor.Panels.TimelineEditorPanel().Reset()` |
 | GameFramework | `YamaEngine/GameFramework/GameObjectPool.cs` | 108 | im | `YamaEngine.GameFramework.GameObjectPool.Get` | `new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).Get()` |
 | GameFramework | `YamaEngine/GameFramework/GameObjectPool.cs` | 108 | im | `YamaEngine.GameFramework.GameObjectPool.Release` | `new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).Release(new global::YamaEngine.GameFramework.GameObjectReal())` |
 | GameFramework | `YamaEngine/GameFramework/GameObjectPool.cs` | 108 | im | `YamaEngine.GameFramework.GameObjectPool.ClearAvailable` | `new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).ClearAvailable()` |
@@ -183,16 +174,14 @@
 | Gameplay | `YamaEngine/Gameplay/DialogueSystem.cs` | 1198 | im | `YamaEngine.Gameplay.DialogueHistory.ExportText` | `new global::YamaEngine.Gameplay.DialogueHistory().ExportText()` |
 | Gameplay | `YamaEngine/Gameplay/DialogueSystem.cs` | 1198 | im | `YamaEngine.Gameplay.DialogueSystem.RegisterGraph` | `new global::YamaEngine.Gameplay.DialogueSystem().RegisterGraph(new global::YamaEngine.Gameplay.DialogueGraph())` |
 | Gameplay | `YamaEngine/Gameplay/DialogueSystem.cs` | 1198 | im | `YamaEngine.Gameplay.DialogueSystem.SetVariable` | `new global::YamaEngine.Gameplay.DialogueSystem().SetVariable(new global::YamaEngine.Gameplay.DialogueVariable())` |
-| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizedTextAsset.SetTextPath` | `new global::YamaEngine.Localization.LocalizedTextAsset().SetTextPath("{}", "{}")` |
-| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizedTextAsset.SetTextContent` | `new global::YamaEngine.Localization.LocalizedTextAsset().SetTextContent("{}", "{}")` |
 | Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.GetAsset` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAsset("{}")` |
 | Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.GetAssetsByType` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAssetsByType(default(global::YamaEngine.Localization.LocalizationAssetType))` |
 | Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.CreateAudioAsset` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateAudioAsset("{}")` |
 | Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.CreateImageAsset` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateImageAsset("{}")` |
 | Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.CreateVideoAsset` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateVideoAsset("{}")` |
 | Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.CreateFontAsset` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateFontAsset("{}")` |
-| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | ip | `YamaEngine.Localization.LocalizedTextAsset.SupportsRichText` | `new global::YamaEngine.Localization.LocalizedTextAsset().SupportsRichText` |
-| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | ip | `YamaEngine.Localization.LocalizedTextAsset.SupportsMarkdown` | `new global::YamaEngine.Localization.LocalizedTextAsset().SupportsMarkdown` |
+| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | ip | `YamaEngine.Localization.FontConfig.FallbackFont` | `new global::YamaEngine.Localization.FontConfig().FallbackFont` |
+| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | ip | `YamaEngine.Localization.LocalizationAssetRegistry.AssetCount` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().AssetCount` |
 | Localization | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 540 | im | `YamaEngine.Localization.LocalizationBuildReport.ToString` | `new global::YamaEngine.Localization.LocalizationBuildReport().ToString()` |
 | Localization | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 540 | ip | `YamaEngine.Localization.LocalizationBuildConfig.TargetLocales` | `new global::YamaEngine.Localization.LocalizationBuildConfig().TargetLocales` |
 | Localization | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 540 | ip | `YamaEngine.Localization.LocalizationBuildPipeline.CurrentReport` | `new global::YamaEngine.Localization.LocalizationBuildPipeline().CurrentReport` |
@@ -254,9 +243,6 @@
 | Particles | `YamaEngine/Particles/FlowVFXSystem.cs` | 2019 | im | `YamaEngine.Particles.FlowVFXParameterStore.AddBinding` | `new global::YamaEngine.Particles.FlowVFXParameterStore().AddBinding("{}", default(global::YamaEngine.Particles.FlowVFXParameterType), 1u, 1u)` |
 | Particles | `YamaEngine/Particles/FlowVFXSystem.cs` | 2019 | im | `YamaEngine.Particles.FlowVFXParameterStore.InitializeGPU` | `new global::YamaEngine.Particles.FlowVFXParameterStore().InitializeGPU(new global::YamaEngine.RHI.RHIDevice())` |
 | Particles | `YamaEngine/Particles/FlowVFXSystem.cs` | 2019 | im | `YamaEngine.Particles.FlowVFXParameterStore.UploadDirty` | `new global::YamaEngine.Particles.FlowVFXParameterStore().UploadDirty(new global::YamaEngine.RHI.RHICommandList())` |
-| Physics | `YamaEngine/Physics/CCDSystem.cs` | 322 | im | `YamaEngine.Physics.CCDSystem.Reset` | `new global::YamaEngine.Physics.CCDSystem().Reset()` |
-| Physics | `YamaEngine/Physics/CCDSystem.cs` | 322 | ip | `YamaEngine.Physics.CCDSystem.HasCCDThisFrame` | `new global::YamaEngine.Physics.CCDSystem().HasCCDThisFrame` |
-| Physics | `YamaEngine/Physics/CCDSystem.cs` | 322 | ip | `YamaEngine.Physics.CCDSystem.Config` | `new global::YamaEngine.Physics.CCDSystem().Config` |
 | Physics | `YamaEngine/Physics/ClothSimulationSystem.cs` | 488 | im | `YamaEngine.Physics.ClothSimulationSystem.AddConstraint` | `new global::YamaEngine.Physics.ClothSimulationSystem().AddConstraint(1, 1, 1f, default(global::YamaEngine.Physics.ClothPBDConstraintType), 1f)` |
 | Physics | `YamaEngine/Physics/ClothSimulationSystem.cs` | 488 | im | `YamaEngine.Physics.ClothSimulationSystem.PinParticle` | `new global::YamaEngine.Physics.ClothSimulationSystem().PinParticle(1)` |
 | Physics | `YamaEngine/Physics/ClothSimulationSystem.cs` | 488 | im | `YamaEngine.Physics.ClothSimulationSystem.UnpinParticle` | `new global::YamaEngine.Physics.ClothSimulationSystem().UnpinParticle(1, 1f)` |
@@ -293,7 +279,6 @@
 | Physics | `YamaEngine/Physics/Real/PhysicsComponent.cs` | 275 | im | `YamaEngine.Physics.Real.PhysicsComponent.SetAngularVelocity` | `new global::YamaEngine.Physics.Real.PhysicsComponent().SetAngularVelocity(global::System.Numerics.Vector3.One)` |
 | Physics | `YamaEngine/Physics/Real/PhysicsComponent.cs` | 275 | im | `YamaEngine.Physics.Real.PhysicsComponent.WakeUp` | `new global::YamaEngine.Physics.Real.PhysicsComponent().WakeUp()` |
 | Physics | `YamaEngine/Physics/Real/PhysicsComponent.cs` | 275 | im | `YamaEngine.Physics.Real.PhysicsComponent.SetStatic` | `new global::YamaEngine.Physics.Real.PhysicsComponent().SetStatic()` |
-| Physics | `YamaEngine/Physics/Real/PhysicsComponent.cs` | 275 | im | `YamaEngine.Physics.Real.PhysicsComponent.RemoveCollider` | `new global::YamaEngine.Physics.Real.PhysicsComponent().RemoveCollider(new global::YamaEngine.Physics.Real.Collider())` |
 | Physics | `YamaEngine/Physics/Real/PhysicsComponent.cs` | 275 | im | `YamaEngine.Physics.Real.PhysicsComponent.Dispose` | `new global::YamaEngine.Physics.Real.PhysicsComponent().Dispose()` |
 | Physics | `YamaEngine/Physics/Real/PhysicsComponent.cs` | 275 | ip | `YamaEngine.Physics.Real.PhysicsComponent.Name` | `new global::YamaEngine.Physics.Real.PhysicsComponent().Name` |
 | Physics | `YamaEngine/Physics/Real/PhysicsComponent.cs` | 275 | ip | `YamaEngine.Physics.Real.PhysicsComponent.Material` | `new global::YamaEngine.Physics.Real.PhysicsComponent().Material` |
@@ -310,13 +295,6 @@
 | Physics | `YamaEngine/Physics/RopeSimulationSystem.cs` | 623 | im | `YamaEngine.Physics.RopeSimulationSystem.ApplyForce` | `new global::YamaEngine.Physics.RopeSimulationSystem().ApplyForce(1, global::System.Numerics.Vector3.One, 1f)` |
 | Physics | `YamaEngine/Physics/RopeSimulationSystem.cs` | 623 | im | `YamaEngine.Physics.RopeSimulationSystem.GetPositions` | `new global::YamaEngine.Physics.RopeSimulationSystem().GetPositions()` |
 | Physics | `YamaEngine/Physics/UnityJointSystem.cs` | 446 | sm | `YamaEngine.Physics.UnityFixedJoint.Create` | `global::YamaEngine.Physics.UnityFixedJoint.Create(default(global::YamaEngine.Physics.PhysicsSystemHandle), 1u, 1u)` |
-| Physics | `YamaEngine/Physics/UnityJointSystem.cs` | 446 | im | `YamaEngine.Physics.UnityHingeJoint.SetLimits` | `new global::YamaEngine.Physics.UnityHingeJoint().SetLimits(1f, 1f)` |
-| Physics | `YamaEngine/Physics/UnityJointSystem.cs` | 446 | im | `YamaEngine.Physics.UnityHingeJoint.SetMotor` | `new global::YamaEngine.Physics.UnityHingeJoint().SetMotor(default(global::YamaEngine.Physics.JointDrive))` |
-| Physics | `YamaEngine/Physics/UnityJointSystem.cs` | 446 | im | `YamaEngine.Physics.UnityConfigurableJoint.UpdateConfiguration` | `new global::YamaEngine.Physics.UnityConfigurableJoint().UpdateConfiguration()` |
-| Physics | `YamaEngine/Physics/UnityJointSystem.cs` | 446 | im | `YamaEngine.Physics.UnityConfigurableJoint.SetTargetPosition` | `new global::YamaEngine.Physics.UnityConfigurableJoint().SetTargetPosition(global::System.Numerics.Vector3.One)` |
-| Physics | `YamaEngine/Physics/UnityJointSystem.cs` | 446 | im | `YamaEngine.Physics.UnityConfigurableJoint.SetTargetVelocity` | `new global::YamaEngine.Physics.UnityConfigurableJoint().SetTargetVelocity(global::System.Numerics.Vector3.One)` |
-| Physics | `YamaEngine/Physics/UnityJointSystem.cs` | 446 | ip | `YamaEngine.Physics.UnityHingeJoint.Axis` | `new global::YamaEngine.Physics.UnityHingeJoint().Axis` |
-| Physics | `YamaEngine/Physics/UnityJointSystem.cs` | 446 | ip | `YamaEngine.Physics.UnityHingeJoint.Anchor` | `new global::YamaEngine.Physics.UnityHingeJoint().Anchor` |
 | PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.PatchContext.SetReturnValue` | `new global::YamaEngine.PluginSystem.PatchContext().SetReturnValue(null)` |
 | PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.PatchContext.SetArgument` | `new global::YamaEngine.PluginSystem.PatchContext().SetArgument(1, null)` |
 | PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.ContentPatcher.EnablePatch` | `new global::YamaEngine.PluginSystem.ContentPatcher().EnablePatch("{}")` |
@@ -457,8 +435,8 @@
 | Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | im | `YamaEngine.Runtime.AsyncComputeManager.Stop` | `new global::YamaEngine.Runtime.AsyncComputeManager().Stop()` |
 | Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | im | `YamaEngine.Runtime.AsyncComputeManager.GetStats` | `new global::YamaEngine.Runtime.AsyncComputeManager().GetStats()` |
 | Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | im | `YamaEngine.Runtime.AsyncComputeManager.Dispose` | `new global::YamaEngine.Runtime.AsyncComputeManager().Dispose()` |
-| Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | ip | `YamaEngine.Runtime.ComputeTask.ShaderName` | `new global::YamaEngine.Runtime.ComputeTask().ShaderName` |
-| Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | ip | `YamaEngine.Runtime.ComputeTask.ThreadGroupsX` | `new global::YamaEngine.Runtime.ComputeTask().ThreadGroupsX` |
+| Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | ip | `YamaEngine.Runtime.AsyncComputeManager.ComputeQueue` | `new global::YamaEngine.Runtime.AsyncComputeManager().ComputeQueue` |
+| Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | ip | `YamaEngine.Runtime.AsyncComputeManager.GraphScheduler` | `new global::YamaEngine.Runtime.AsyncComputeManager().GraphScheduler` |
 | Testing | `YamaEngine/Testing/AdvancedAutomationAndBenchmarking.cs` | 123 | im | `YamaEngine.Testing.AdvancedAutomationRunner.Run` | `new global::YamaEngine.Testing.AdvancedAutomationRunner().Run(new global::YamaEngine.Testing.AutomationRunFilter())` |
 | UI | `YamaEngine/UI/CPUParticles2D.cs` | 272 | im | `YamaEngine.UI.ColorRamp.AddStop` | `new global::YamaEngine.UI.ColorRamp().AddStop(1f, global::System.Numerics.Vector4.One)` |
 | UI | `YamaEngine/UI/CPUParticles2D.cs` | 272 | im | `YamaEngine.UI.ColorRamp.Sample` | `new global::YamaEngine.UI.ColorRamp().Sample(1f)` |
@@ -477,7 +455,6 @@
 | UI | `YamaEngine/UI/Parallax2D.cs` | 137 | ip | `YamaEngine.UI.ParallaxBackground.Layer` | `new global::YamaEngine.UI.ParallaxBackground("{}").Layer` |
 | UI | `YamaEngine/UI/Parallax2D.cs` | 137 | ip | `YamaEngine.UI.ParallaxBackground.Camera` | `new global::YamaEngine.UI.ParallaxBackground("{}").Camera` |
 | UI | `YamaEngine/UI/RigidBody2D.cs` | 393 | im | `YamaEngine.UI.RigidBodyWorld.AddBody` | `new global::YamaEngine.UI.RigidBodyWorld().AddBody(new global::YamaEngine.UI.RigidBody2D())` |
-| UI | `YamaEngine/UI/RigidBody2D.cs` | 393 | im | `YamaEngine.UI.RigidBodyWorld.AddStatic` | `new global::YamaEngine.UI.RigidBodyWorld().AddStatic(new global::YamaEngine.UI.PhysicsBody2D())` |
 | UI | `YamaEngine/UI/RigidBody2D.cs` | 393 | im | `YamaEngine.UI.RigidBodyWorld.Step` | `new global::YamaEngine.UI.RigidBodyWorld().Step(1f)` |
 | UI | `YamaEngine/UI/RigidBody2D.cs` | 393 | ip | `YamaEngine.UI.RigidBodyWorld.BodyCount` | `new global::YamaEngine.UI.RigidBodyWorld().BodyCount` |
 | UI | `YamaEngine/UI/RigidBody2D.cs` | 393 | ip | `YamaEngine.UI.RigidBodyWorld.StaticCount` | `new global::YamaEngine.UI.RigidBodyWorld().StaticCount` |

@@ -29,78 +29,16 @@ import gen_subsystem_runtime as R1
 ROOT = G.ROOT
 MANIFEST = ROOT / 'docs' / 'subsystem_execution_deep_manifest.json'
 
+# 每文件最多真实执行条目数；ip（属性消费）强度低于方法调用，单独限流。
+MAX_PER_FILE = 12
+MAX_IP_PER_FILE = 2
+
 # 深度修复：全仓已知 public 类型表 + 可安全无参构造集合。
 # 之前生成器对「构造/方法参数类型不在 ARGS」直接放弃整个类型的实例成员，
 # 导致 26 个文件成为 A2 登记面。现在用可静态证明合法的实参补回：
 #   struct / enum / record  -> default(global::Full)
 #   class 且构造体安全无参 -> new global::Full()
 # 不构造未知类型、不传 null!、不吞异常；门禁真实执行会暴露任何副作用。
-_TYPE_TABLE = None
-
-
-def type_table():
-    global _TYPE_TABLE
-    if _TYPE_TABLE is not None:
-        return _TYPE_TABLE
-    known, safe_ctor, explicit = {}, set(), collections.defaultdict(list)
-    # 构造签名：full -> {(必填参数数, 总参数数)}，用于判定 `new T()` 与 `new T(args)` 是否真能编译
-    ctor_sigs = collections.defaultdict(set)
-    reg = json.loads((ROOT / 'docs/subsystem_registry_manifest.json').read_text(encoding='utf-8'))['entries']
-    for e in reg:
-        known[e['full']] = e['kind']
-    for q in (ROOT / 'docs/api/by-namespace').glob('*.md'):
-        ns = q.stem
-        for m in re.finditer(r'^\| `(\w+)` \| `(class|struct|interface|enum|record)`',
-                             q.read_text(encoding='utf-8'), re.M):
-            known.setdefault(ns + '.' + m.group(1), m.group(2))
-    # 显式构造体扫描：记录能给出合法实参的构造（尤其无参构造）
-    for q in (ROOT / 'YamaEngine').rglob('*.cs'):
-        try:
-            cl = G.clean(q.read_text(encoding='utf-8-sig', errors='replace').splitlines())
-        except Exception:
-            continue
-        ns, depth, top = '', 0, 0
-        cur, td, kind = None, -1, None
-        for i, l in enumerate(cl):
-            m = RE_NS.search(l)
-            if m:
-                ns = m.group(1)
-                top = 0 if l.rstrip().endswith(';') else 1
-                continue
-            t = RE_TYPE.match(l) if depth == top else None
-            if t:
-                cur = (ns + '.' if ns else '') + t.group(3)
-                td, kind = depth, t.group(2)
-            if cur and depth == td + 1:
-                rc = RE_CTOR.match(l)
-                if rc and rc.group(1) == cur.split('.')[-1]:
-                    ps = rc.group(2).strip()
-                    parts = [x.strip() for x in ps.split(',')] if ps else []
-                    total = len(parts)
-                    required = sum(1 for x in parts if '=' not in x)
-                    ctor_sigs[cur].add((required, total))
-                    a = param_args(rc.group(2), {cur: kind}, ns, known, safe_ctor)
-                    if a is not None and ctor_body_safe(cl, i, 14) is not None:
-                        explicit[cur].append(a)
-            depth += l.count('{') - l.count('}')
-    # 无显式构造（或显式无参构造安全）的具体类型可 new T()
-    for full, k in known.items():
-        if k not in ('class', 'struct', 'record'):
-            continue
-        sigs = ctor_sigs.get(full)
-        if not sigs:
-            # 无显式构造 -> C# 隐式无参构造
-            safe_ctor.add(full)
-        elif any(req == 0 for req, _ in sigs):
-            # 存在全可选参数的构造 -> new T() 合法
-            safe_ctor.add(full)
-    _TYPE_TABLE = (known, safe_ctor, ctor_sigs)
-    return _TYPE_TABLE
-
-# 每文件最多真实执行条目数；ip（属性消费）强度低于方法调用，单独限流。
-MAX_PER_FILE = 12
-MAX_IP_PER_FILE = 2
-
 # 可静态构造的合法实参（覆盖基础类型与常见数学/容器类型）
 ARGS = {
     'int': '1', 'long': '1L', 'float': '1f', 'double': '1.0',
@@ -136,6 +74,78 @@ RE_IP = re.compile(r'^\s*public\s+(?:readonly\s+)?([\w<>\[\],\.\?]+)\s+(\w+)\s*=
 RE_FIELD = re.compile(r'^\s*public\s+readonly\s+([\w<>\[\],\.\?]+)\s+(\w+)\s*;\s*$')
 RE_AUTO_PROP = re.compile(r'^\s*public\s+([\w<>\[\],\.\?]+)\s+(\w+)\s*\{\s*get;\s*(?:set;\s*)?\}\s*$')
 RE_CTOR = re.compile(r'^\s*public\s+(\w+)\s*\(([^)]*)\)\s*(?::[^{;]+)?(?:\{.*)?\s*$')
+
+
+
+_TYPE_TABLE = None
+
+
+def type_table():
+    global _TYPE_TABLE
+    if _TYPE_TABLE is not None:
+        return _TYPE_TABLE
+    known = {}
+    reg = json.loads((ROOT / 'docs/subsystem_registry_manifest.json').read_text(encoding='utf-8'))['entries']
+    for e in reg:
+        known[e['full']] = e['kind']
+    for q in (ROOT / 'docs/api/by-namespace').glob('*.md'):
+        ns = q.stem
+        for m in re.finditer(r'^\| `(\w+)` \| `(class|struct|interface|enum|record)`',
+                             q.read_text(encoding='utf-8'), re.M):
+            known.setdefault(ns + '.' + m.group(1), m.group(2))
+    # 构造签名：full -> {(必填参数数, 总参数数)}。
+    # 关键：构造声明常跨行（如 `public EditorSceneController(\n EntityComponentSystem ecs, ...)`），
+    # 必须拼接后续行直到括号平衡；只靠单行正则会漏扫，进而误判 `new T()` 可编译。
+    ctor_sigs = collections.defaultdict(set)
+    has_ctor_decl = set()
+    for q in (ROOT / 'YamaEngine').rglob('*.cs'):
+        try:
+            cl = G.clean(q.read_text(encoding='utf-8-sig', errors='replace').splitlines())
+        except Exception:
+            continue
+        ns, depth, top = '', 0, 0
+        cur, td, kind = None, -1, None
+        for i, l in enumerate(cl):
+            m = RE_NS.search(l)
+            if m:
+                ns = m.group(1)
+                top = 0 if l.rstrip().endswith(';') else 1
+                continue
+            t = RE_TYPE.match(l) if depth == top else None
+            if t:
+                cur = (ns + '.' if ns else '') + t.group(3)
+                td, kind = depth, t.group(2)
+            if cur and depth == td + 1:
+                # 任意可见性：internal/private 构造同样会取消隐式无参构造
+                cm = re.match(r'^\s*(?:public|internal|protected|private)?\s*(\w+)\s*\(', l)
+                if cm and cm.group(1) == cur.split('.')[-1]:
+                    joined, level = l, l.count('(') - l.count(')')
+                    j = i + 1
+                    while level > 0 and j < len(cl) and j < i + 12:
+                        joined += ' ' + cl[j].strip()
+                        level += cl[j].count('(') - cl[j].count(')')
+                        j += 1
+                    pm = re.search(r'\b' + re.escape(cm.group(1)) + r'\s*\(([^)]*)\)', joined)
+                    if pm:
+                        parts = [x.strip() for x in pm.group(1).split(',')] if pm.group(1).strip() else []
+                        total = len(parts)
+                        required = sum(1 for x in parts if '=' not in x)
+                        ctor_sigs[cur].add((required, total))
+                        has_ctor_decl.add(cur)
+            depth += l.count('{') - l.count('}')
+    safe_ctor = set()
+    for full, k in known.items():
+        if k not in ('class', 'struct', 'record'):
+            continue
+        sigs = ctor_sigs.get(full)
+        if not sigs and full not in has_ctor_decl:
+            # 确实无构造声明 -> C# 隐式无参构造
+            safe_ctor.add(full)
+        elif sigs and any(req == 0 for req, _ in sigs):
+            # 存在全可选参数构造 -> new T() 合法
+            safe_ctor.add(full)
+    _TYPE_TABLE = (known, safe_ctor, ctor_sigs)
+    return _TYPE_TABLE
 
 
 def arg_expr(pt, known=None, safe_ctor=None):
@@ -336,8 +346,9 @@ def scan(f):
             ctor_of[full] = mi['ctor_expr']
         elif (mi['kind'] in ('class', 'struct', 'record') and
               not re.search(r'\b(static|abstract)\b', mi['mods']) and
-              not mi['has_ctor']):
-            ctor_of[full] = 'new global::' + full + '()'   # 确认无显式构造 -> 隐式无参
+              not mi['has_ctor'] and full in safe_ctor):
+            # 以全仓类型表为权威：跨行构造声明、非 public 构造都已计入 safe_ctor
+            ctor_of[full] = 'new global::' + full + '()'
         # 有显式构造但无安全/无参构造：不提供，避免 new T() 编译失败
     for e in pending:
         t = e['type']

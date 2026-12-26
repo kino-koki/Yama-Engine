@@ -9,7 +9,7 @@ namespace YamaEngine.Runtime
     /// <summary>深度执行层：把执行计划 1 未覆盖的登记面文件接入真实方法执行。</summary>
     public static class SubsystemExecutionDeep
     {
-        public const int Count = 466;
+        public const int Count = 443;
         public const int ProbeFrom = 0;
         public const int ProbeTo = Count;
         public const string ProbeKind = "";
@@ -116,9 +116,6 @@ namespace YamaEngine.Runtime
             "YamaEngine.CodeEditing.YamaDebugViewModel.ApplyInspectorNodeCount#1",
             "YamaEngine.CodeEditing.YamaDebugViewModel.DebugStateText#2",
             "YamaEngine.CodeEditing.YamaDebugViewModel.IsPaused#3",
-            "YamaEngine.Core.TaskHandle.Wait#0",
-            "YamaEngine.Core.TaskHandle.Wait#1",
-            "YamaEngine.Core.TaskHandle.Name#2",
             "YamaEngine.Diagnostics.ProjectDiagnosticsOptions.Assets#0",
             "YamaEngine.Diagnostics.ProjectDiagnosticsReport.Success#1",
             "YamaEngine.ECS.ArchetypeGraph.Dispose#0",
@@ -130,11 +127,6 @@ namespace YamaEngine.Runtime
             "YamaEngine.ECS.SchedulerStats.ToString#0",
             "YamaEngine.ECS.SchedulerStats.TotalSystemUpdates#1",
             "YamaEngine.ECS.SchedulerStats.TotalErrors#2",
-            "YamaEngine.Editor.EditorSceneController.Dispose#0",
-            "YamaEngine.Editor.EditorSceneController.MarkDirty#1",
-            "YamaEngine.Editor.EditorSceneController.ClearDirty#2",
-            "YamaEngine.Editor.EditorSceneController.SceneManager#3",
-            "YamaEngine.Editor.EditorSceneController.CurrentScenePath#4",
             "YamaEngine.Editor.LevelEditor.PrefabInstance.AddOverride#0",
             "YamaEngine.Editor.LevelEditor.PrefabInstance.RemoveOverride#1",
             "YamaEngine.Editor.LevelEditor.PrefabInstance.GetOverriddenPaths#2",
@@ -146,7 +138,6 @@ namespace YamaEngine.Runtime
             "YamaEngine.Editor.LevelEditor.PrefabWorkflowManager.CreateVariantFromInstance#8",
             "YamaEngine.Editor.LevelEditor.PrefabInstance.IsNested#9",
             "YamaEngine.Editor.LevelEditor.PrefabInstance.IsLoadedInScene#10",
-            "YamaEngine.Editor.Panels.TimelineEditorPanel.Reset#0",
             "YamaEngine.EngineApplication.Run#0",
             "YamaEngine.EngineApplication.Dispose#1",
             "YamaEngine.EngineApplication.AssetDatabase#2",
@@ -171,16 +162,14 @@ namespace YamaEngine.Runtime
             "YamaEngine.Gameplay.DialogueHistory.ExportText#9",
             "YamaEngine.Gameplay.DialogueSystem.RegisterGraph#10",
             "YamaEngine.Gameplay.DialogueSystem.SetVariable#11",
-            "YamaEngine.Localization.LocalizedTextAsset.SetTextPath#0",
-            "YamaEngine.Localization.LocalizedTextAsset.SetTextContent#1",
-            "YamaEngine.Localization.LocalizationAssetRegistry.GetAsset#2",
-            "YamaEngine.Localization.LocalizationAssetRegistry.GetAssetsByType#3",
-            "YamaEngine.Localization.LocalizationAssetRegistry.CreateAudioAsset#4",
-            "YamaEngine.Localization.LocalizationAssetRegistry.CreateImageAsset#5",
-            "YamaEngine.Localization.LocalizationAssetRegistry.CreateVideoAsset#6",
-            "YamaEngine.Localization.LocalizationAssetRegistry.CreateFontAsset#7",
-            "YamaEngine.Localization.LocalizedTextAsset.SupportsRichText#8",
-            "YamaEngine.Localization.LocalizedTextAsset.SupportsMarkdown#9",
+            "YamaEngine.Localization.LocalizationAssetRegistry.GetAsset#0",
+            "YamaEngine.Localization.LocalizationAssetRegistry.GetAssetsByType#1",
+            "YamaEngine.Localization.LocalizationAssetRegistry.CreateAudioAsset#2",
+            "YamaEngine.Localization.LocalizationAssetRegistry.CreateImageAsset#3",
+            "YamaEngine.Localization.LocalizationAssetRegistry.CreateVideoAsset#4",
+            "YamaEngine.Localization.LocalizationAssetRegistry.CreateFontAsset#5",
+            "YamaEngine.Localization.FontConfig.FallbackFont#6",
+            "YamaEngine.Localization.LocalizationAssetRegistry.AssetCount#7",
             "YamaEngine.Localization.LocalizationBuildReport.ToString#0",
             "YamaEngine.Localization.LocalizationBuildConfig.TargetLocales#1",
             "YamaEngine.Localization.LocalizationBuildPipeline.CurrentReport#2",
@@ -242,9 +231,6 @@ namespace YamaEngine.Runtime
             "YamaEngine.Particles.FlowVFXParameterStore.AddBinding#9",
             "YamaEngine.Particles.FlowVFXParameterStore.InitializeGPU#10",
             "YamaEngine.Particles.FlowVFXParameterStore.UploadDirty#11",
-            "YamaEngine.Physics.CCDSystem.Reset#0",
-            "YamaEngine.Physics.CCDSystem.HasCCDThisFrame#1",
-            "YamaEngine.Physics.CCDSystem.Config#2",
             "YamaEngine.Physics.ClothSimulationSystem.AddConstraint#0",
             "YamaEngine.Physics.ClothSimulationSystem.PinParticle#1",
             "YamaEngine.Physics.ClothSimulationSystem.UnpinParticle#2",
@@ -281,10 +267,9 @@ namespace YamaEngine.Runtime
             "YamaEngine.Physics.Real.PhysicsComponent.SetAngularVelocity#5",
             "YamaEngine.Physics.Real.PhysicsComponent.WakeUp#6",
             "YamaEngine.Physics.Real.PhysicsComponent.SetStatic#7",
-            "YamaEngine.Physics.Real.PhysicsComponent.RemoveCollider#8",
-            "YamaEngine.Physics.Real.PhysicsComponent.Dispose#9",
-            "YamaEngine.Physics.Real.PhysicsComponent.Name#10",
-            "YamaEngine.Physics.Real.PhysicsComponent.Material#11",
+            "YamaEngine.Physics.Real.PhysicsComponent.Dispose#8",
+            "YamaEngine.Physics.Real.PhysicsComponent.Name#9",
+            "YamaEngine.Physics.Real.PhysicsComponent.Material#10",
             "YamaEngine.Physics.RopeSimulationSystem.SetWind#0",
             "YamaEngine.Physics.RopeSimulationSystem.EnableBendConstraint#1",
             "YamaEngine.Physics.RopeSimulationSystem.AddNode#2",
@@ -298,13 +283,6 @@ namespace YamaEngine.Runtime
             "YamaEngine.Physics.RopeSimulationSystem.ApplyForce#10",
             "YamaEngine.Physics.RopeSimulationSystem.GetPositions#11",
             "YamaEngine.Physics.UnityFixedJoint.Create#0",
-            "YamaEngine.Physics.UnityHingeJoint.SetLimits#1",
-            "YamaEngine.Physics.UnityHingeJoint.SetMotor#2",
-            "YamaEngine.Physics.UnityConfigurableJoint.UpdateConfiguration#3",
-            "YamaEngine.Physics.UnityConfigurableJoint.SetTargetPosition#4",
-            "YamaEngine.Physics.UnityConfigurableJoint.SetTargetVelocity#5",
-            "YamaEngine.Physics.UnityHingeJoint.Axis#6",
-            "YamaEngine.Physics.UnityHingeJoint.Anchor#7",
             "YamaEngine.PluginSystem.PatchContext.SetReturnValue#0",
             "YamaEngine.PluginSystem.PatchContext.SetArgument#1",
             "YamaEngine.PluginSystem.ContentPatcher.EnablePatch#2",
@@ -441,8 +419,8 @@ namespace YamaEngine.Runtime
             "YamaEngine.Runtime.AsyncComputeManager.Stop#1",
             "YamaEngine.Runtime.AsyncComputeManager.GetStats#2",
             "YamaEngine.Runtime.AsyncComputeManager.Dispose#3",
-            "YamaEngine.Runtime.ComputeTask.ShaderName#4",
-            "YamaEngine.Runtime.ComputeTask.ThreadGroupsX#5",
+            "YamaEngine.Runtime.AsyncComputeManager.ComputeQueue#4",
+            "YamaEngine.Runtime.AsyncComputeManager.GraphScheduler#5",
             "YamaEngine.Testing.AdvancedAutomationRunner.Run#0",
             "YamaEngine.UI.ColorRamp.AddStop#0",
             "YamaEngine.UI.ColorRamp.Sample#1",
@@ -461,10 +439,9 @@ namespace YamaEngine.Runtime
             "YamaEngine.UI.ParallaxBackground.Layer#2",
             "YamaEngine.UI.ParallaxBackground.Camera#3",
             "YamaEngine.UI.RigidBodyWorld.AddBody#0",
-            "YamaEngine.UI.RigidBodyWorld.AddStatic#1",
-            "YamaEngine.UI.RigidBodyWorld.Step#2",
-            "YamaEngine.UI.RigidBodyWorld.BodyCount#3",
-            "YamaEngine.UI.RigidBodyWorld.StaticCount#4",
+            "YamaEngine.UI.RigidBodyWorld.Step#1",
+            "YamaEngine.UI.RigidBodyWorld.BodyCount#2",
+            "YamaEngine.UI.RigidBodyWorld.StaticCount#3",
             "YamaEngine.UI.TextBox.DisplayText#0",
             "YamaEngine.UI.TileMapAutotileExtensions.SetAutoTileRules#0",
             "YamaEngine.UI.TileMapAutotileExtensions.GetAutoTileRules#1",
@@ -585,9 +562,6 @@ namespace YamaEngine.Runtime
             "im",
             "ip",
             "ip",
-            "im",
-            "im",
-            "ip",
             "ip",
             "ip",
             "im",
@@ -602,11 +576,6 @@ namespace YamaEngine.Runtime
             "im",
             "im",
             "im",
-            "ip",
-            "ip",
-            "im",
-            "im",
-            "im",
             "im",
             "im",
             "im",
@@ -615,7 +584,6 @@ namespace YamaEngine.Runtime
             "im",
             "ip",
             "ip",
-            "im",
             "im",
             "im",
             "ip",
@@ -628,8 +596,6 @@ namespace YamaEngine.Runtime
             "ip",
             "ip",
             "ip",
-            "im",
-            "im",
             "im",
             "im",
             "im",
@@ -712,9 +678,6 @@ namespace YamaEngine.Runtime
             "im",
             "im",
             "im",
-            "ip",
-            "ip",
-            "im",
             "im",
             "im",
             "im",
@@ -751,7 +714,6 @@ namespace YamaEngine.Runtime
             "im",
             "im",
             "im",
-            "im",
             "ip",
             "ip",
             "im",
@@ -767,13 +729,6 @@ namespace YamaEngine.Runtime
             "im",
             "im",
             "sm",
-            "im",
-            "im",
-            "im",
-            "im",
-            "im",
-            "ip",
-            "ip",
             "im",
             "im",
             "im",
@@ -929,7 +884,6 @@ namespace YamaEngine.Runtime
             "im",
             "ip",
             "ip",
-            "im",
             "im",
             "im",
             "ip",
@@ -1054,9 +1008,6 @@ namespace YamaEngine.Runtime
             "CodeEditing",
             "CodeEditing",
             "CodeEditing",
-            "Core",
-            "Core",
-            "Core",
             "Diagnostics",
             "Diagnostics",
             "ECS",
@@ -1079,12 +1030,6 @@ namespace YamaEngine.Runtime
             "Editor",
             "Editor",
             "Editor",
-            "Editor",
-            "Editor",
-            "Editor",
-            "Editor",
-            "Editor",
-            "Editor",
             "Root",
             "Root",
             "Root",
@@ -1120,8 +1065,6 @@ namespace YamaEngine.Runtime
             "Localization",
             "Localization",
             "Localization",
-            "Localization",
-            "Localization",
             "Modeling",
             "Modeling",
             "Modeling",
@@ -1180,17 +1123,6 @@ namespace YamaEngine.Runtime
             "Particles",
             "Particles",
             "Particles",
-            "Physics",
-            "Physics",
-            "Physics",
-            "Physics",
-            "Physics",
-            "Physics",
-            "Physics",
-            "Physics",
-            "Physics",
-            "Physics",
-            "Physics",
             "Physics",
             "Physics",
             "Physics",
@@ -1422,7 +1354,6 @@ namespace YamaEngine.Runtime
             "UI",
             "UI",
             "UI",
-            "UI",
         };
 
         public static IReadOnlyList<string> Names() => _names;
@@ -1543,382 +1474,359 @@ namespace YamaEngine.Runtime
                 case 94: new global::YamaEngine.CodeEditing.YamaDebugViewModel().ApplyInspectorNodeCount(1); return "void-ok";
                 case 95: return Describe(new global::YamaEngine.CodeEditing.YamaDebugViewModel().DebugStateText);
                 case 96: return Describe(new global::YamaEngine.CodeEditing.YamaDebugViewModel().IsPaused);
-                case 97: new global::YamaEngine.Core.TaskHandle().Wait(); return "void-ok";
-                case 98: return Describe(new global::YamaEngine.Core.TaskHandle().Wait(1));
-                case 99: return Describe(new global::YamaEngine.Core.TaskHandle().Name);
-                case 100: return Describe(new global::YamaEngine.Diagnostics.ProjectDiagnosticsOptions().Assets);
-                case 101: return Describe(new global::YamaEngine.Diagnostics.ProjectDiagnosticsReport().Success);
-                case 102: new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).Dispose(); return "void-ok";
-                case 103: return Describe(new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).ToDebugString());
-                case 104: return Describe(new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).NodeCount);
-                case 105: return Describe(new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).AddEdgeCount);
-                case 106: return Describe(global::YamaEngine.ECS.ChunkIteratorExtensions.ToChunkArray(default(global::YamaEngine.ECS.ComponentChunkIterator)));
-                case 107: return Describe(global::YamaEngine.ECS.ChunkIteratorExtensions.WithIndex(default(global::YamaEngine.ECS.ComponentChunkIterator)));
-                case 108: return Describe(new global::YamaEngine.ECS.SchedulerStats().ToString());
-                case 109: return Describe(new global::YamaEngine.ECS.SchedulerStats().TotalSystemUpdates);
-                case 110: return Describe(new global::YamaEngine.ECS.SchedulerStats().TotalErrors);
-                case 111: new global::YamaEngine.Editor.EditorSceneController().Dispose(); return "void-ok";
-                case 112: new global::YamaEngine.Editor.EditorSceneController().MarkDirty(); return "void-ok";
-                case 113: new global::YamaEngine.Editor.EditorSceneController().ClearDirty(); return "void-ok";
-                case 114: return Describe(new global::YamaEngine.Editor.EditorSceneController().SceneManager);
-                case 115: return Describe(new global::YamaEngine.Editor.EditorSceneController().CurrentScenePath);
-                case 116: new global::YamaEngine.Editor.LevelEditor.PrefabInstance().AddOverride("{}", "{}", "{}"); return "void-ok";
-                case 117: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabInstance().RemoveOverride("{}"));
-                case 118: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabInstance().GetOverriddenPaths());
-                case 119: new global::YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator().RegisterInstance(new global::YamaEngine.Editor.LevelEditor.PrefabInstance()); return "void-ok";
-                case 120: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator().GetInstances("{}"));
-                case 121: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator().PropagateChanges("{}"));
-                case 122: new global::YamaEngine.Editor.LevelEditor.PrefabVariant().MarkObjectAdded("{}"); return "void-ok";
-                case 123: new global::YamaEngine.Editor.LevelEditor.PrefabVariant().MarkObjectRemoved("{}"); return "void-ok";
-                case 124: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabWorkflowManager().CreateVariantFromInstance(new global::YamaEngine.Editor.LevelEditor.PrefabInstance(), "{}", "{}"));
-                case 125: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabInstance().IsNested);
-                case 126: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabInstance().IsLoadedInScene);
-                case 127: new global::YamaEngine.Editor.Panels.TimelineEditorPanel().Reset(); return "void-ok";
-                case 128: return Describe(new global::YamaEngine.EngineApplication().Run());
-                case 129: new global::YamaEngine.EngineApplication().Dispose(); return "void-ok";
-                case 130: return Describe(new global::YamaEngine.EngineApplication().AssetDatabase);
-                case 131: return Describe(new global::YamaEngine.EngineApplication().Config);
-                case 132: return Describe(new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).Get());
-                case 133: return Describe(new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).Release(new global::YamaEngine.GameFramework.GameObjectReal()));
-                case 134: return Describe(new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).ClearAvailable());
-                case 135: return Describe(new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).AvailableCount);
-                case 136: return Describe(new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).LeasedCount);
-                case 137: return Describe(new global::YamaEngine.GameFramework.PackedScene(new global::YamaEngine.GameFramework.GameObjectReal()).Name);
-                case 138: return Describe(new global::YamaEngine.GameFramework.PackedScene(new global::YamaEngine.GameFramework.GameObjectReal()).ChildCount);
-                case 139: return Describe(new global::YamaEngine.Gameplay.AchievementDef().Hidden);
-                case 140: return Describe(new global::YamaEngine.Gameplay.DialogueCondition().Evaluate(new global::YamaEngine.Gameplay.DialogueSystem()));
-                case 141: return Describe(new global::YamaEngine.Gameplay.DialogueSpeaker().GetLocalizedDisplayName());
-                case 142: return Describe(new global::YamaEngine.Gameplay.DialogueChoice().GetLocalizedText());
-                case 143: return Describe(new global::YamaEngine.Gameplay.DialogueNode().GetLocalizedText());
-                case 144: new global::YamaEngine.Gameplay.DialogueGraph().AddNode(new global::YamaEngine.Gameplay.DialogueNode()); return "void-ok";
-                case 145: new global::YamaEngine.Gameplay.DialogueGraph().AddSpeaker(new global::YamaEngine.Gameplay.DialogueSpeaker()); return "void-ok";
-                case 146: return Describe(new global::YamaEngine.Gameplay.DialogueGraph().Validate());
-                case 147: new global::YamaEngine.Gameplay.DialogueHistory().Add(new global::YamaEngine.Gameplay.DialogueHistoryEntry()); return "void-ok";
-                case 148: new global::YamaEngine.Gameplay.DialogueHistory().Clear(); return "void-ok";
-                case 149: return Describe(new global::YamaEngine.Gameplay.DialogueHistory().ExportText());
-                case 150: new global::YamaEngine.Gameplay.DialogueSystem().RegisterGraph(new global::YamaEngine.Gameplay.DialogueGraph()); return "void-ok";
-                case 151: new global::YamaEngine.Gameplay.DialogueSystem().SetVariable(new global::YamaEngine.Gameplay.DialogueVariable()); return "void-ok";
-                case 152: new global::YamaEngine.Localization.LocalizedTextAsset().SetTextPath("{}", "{}"); return "void-ok";
-                case 153: new global::YamaEngine.Localization.LocalizedTextAsset().SetTextContent("{}", "{}"); return "void-ok";
-                case 154: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAsset("{}"));
-                case 155: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAssetsByType(default(global::YamaEngine.Localization.LocalizationAssetType)));
-                case 156: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateAudioAsset("{}"));
-                case 157: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateImageAsset("{}"));
-                case 158: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateVideoAsset("{}"));
-                case 159: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateFontAsset("{}"));
-                case 160: return Describe(new global::YamaEngine.Localization.LocalizedTextAsset().SupportsRichText);
-                case 161: return Describe(new global::YamaEngine.Localization.LocalizedTextAsset().SupportsMarkdown);
-                case 162: return Describe(new global::YamaEngine.Localization.LocalizationBuildReport().ToString());
-                case 163: return Describe(new global::YamaEngine.Localization.LocalizationBuildConfig().TargetLocales);
-                case 164: return Describe(new global::YamaEngine.Localization.LocalizationBuildPipeline().CurrentReport);
-                case 165: global::YamaEngine.Modeling.UVUnwrapper.ProjectPlanar(new global::YamaEngine.Modeling.EditableMesh(), default(global::YamaEngine.Modeling.UvProjectionAxis)); return "void-ok";
-                case 166: global::YamaEngine.Modeling.UVUnwrapper.ProjectBox(new global::YamaEngine.Modeling.EditableMesh()); return "void-ok";
-                case 167: global::YamaEngine.Modeling.UVUnwrapper.ProjectSpherical(new global::YamaEngine.Modeling.EditableMesh()); return "void-ok";
-                case 168: return Describe(global::YamaEngine.Modeling.UVUnwrapper.MarkSeamBySharpAngle(new global::YamaEngine.Modeling.EditableMesh(), 1f));
-                case 169: return Describe(new global::YamaEngine.Modeling.MeshChart().VertexSet);
-                case 170: return Describe(new global::YamaEngine.Modeling.MeshChart().VertexList);
-                case 171: new global::YamaEngine.NPC.NpcDecisionSystem().OnCreate(); return "void-ok";
-                case 172: new global::YamaEngine.NPC.NpcDecisionSystem().OnDestroy(); return "void-ok";
-                case 173: new global::YamaEngine.NPC.NpcDecisionSystem().OnUpdate(1f); return "void-ok";
-                case 174: return Describe(new global::YamaEngine.NPC.NpcDecisionSystem().RegisterNpc(new global::YamaEngine.NPC.NpcCharacter()));
-                case 175: return Describe(new global::YamaEngine.NPC.NpcDecisionSystem().NpcCount);
-                case 176: return Describe(new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).DescribePersona("{}"));
-                case 177: return Describe(new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).ReadValence("{}"));
-                case 178: return Describe(new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).ReadRelationship("{}", "{}"));
-                case 179: return Describe(new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).RecallSummary("{}", 1));
-                case 180: new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).OnReflect("{}", "{}", "{}", 1f); return "void-ok";
-                case 181: new global::YamaEngine.NPC.Runtime.NpcBrainExecutor().Bind("{}", new global::YamaEngine.NPC.NpcCharacter(), 1f); return "void-ok";
-                case 182: return Describe(new global::YamaEngine.NPC.Runtime.NpcBrainExecutor().Apply(new global::YamaEngine.NPC.Runtime.NpcRtCommand()));
-                case 183: new global::YamaEngine.NPC.Runtime.NpcBrainExecutor().Stop("{}"); return "void-ok";
-                case 184: return Describe(new global::YamaEngine.NPC.Runtime.NpcRtStraightPathSource().FindPath(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One));
-                case 185: return Describe(new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().WaypointCount("{}"));
-                case 186: return Describe(new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().ReplanCount("{}"));
-                case 187: return Describe(new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().CurrentWaypoint("{}"));
-                case 188: new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().SetDestination("{}", global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One); return "void-ok";
-                case 189: return Describe(new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Tick("{}", global::System.Numerics.Vector3.One, 1f));
-                case 190: new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Cancel("{}"); return "void-ok";
-                case 191: new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Capture(new global::YamaEngine.NPC.Runtime.NpcRtStateBag(), "{}"); return "void-ok";
-                case 192: new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Restore(new global::YamaEngine.NPC.Runtime.NpcRtStateBag(), "{}"); return "void-ok";
-                case 193: new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).AddSample(default(global::YamaEngine.Network.TimedSample)); return "void-ok";
-                case 194: return Describe(new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).GetInterpolatedValue(1L));
-                case 195: new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).Clear(); return "void-ok";
-                case 196: return Describe(new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).GetStatistics());
-                case 197: new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).Dispose(); return "void-ok";
-                case 198: return Describe(new global::YamaEngine.Network.NetworkInterpolator().GetInterpolatedValue(1u));
-                case 199: new global::YamaEngine.Network.NetworkInterpolator().Dispose(); return "void-ok";
-                case 200: return Describe(new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).ObjectId);
-                case 201: return Describe(new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).Config);
-                case 202: return Describe(new global::YamaEngine.Network.RPCMethodEntry().IsStatic);
-                case 203: return Describe(new global::YamaEngine.Network.RPCMethodEntry().HasReturnValue);
-                case 204: return Describe(new global::YamaEngine.Network.NetworkSessionManager().LeaveRoom(1));
-                case 205: new global::YamaEngine.Network.NetworkSessionManager().Heartbeat(1, 1f); return "void-ok";
-                case 206: new global::YamaEngine.Network.NetworkSessionManager().Update(1f); return "void-ok";
-                case 207: return Describe(new global::YamaEngine.Network.NetworkSessionManager().GetPlayerId(1));
-                case 208: return Describe(new global::YamaEngine.Network.NetworkSessionManager().GetConnectionId("{}"));
-                case 209: new global::YamaEngine.Network.NetworkSessionManager().Dispose(); return "void-ok";
-                case 210: return Describe(new global::YamaEngine.Network.NetworkSessionManager().OnlinePlayerCount);
-                case 211: return Describe(new global::YamaEngine.Particles.FlowVFXParameterStore().RegisterSystemParameter("{}", default(global::YamaEngine.Particles.FlowVFXParameterType)));
-                case 212: return Describe(new global::YamaEngine.Particles.FlowVFXParameterStore().RegisterEmitterParameter("{}", "{}", default(global::YamaEngine.Particles.FlowVFXParameterType)));
-                case 213: return Describe(new global::YamaEngine.Particles.FlowVFXParameterStore().RegisterModuleParameter("{}", "{}", "{}", default(global::YamaEngine.Particles.FlowVFXParameterType)));
-                case 214: return Describe(new global::YamaEngine.Particles.FlowVFXParameterStore().GetSystemParameter("{}"));
-                case 215: new global::YamaEngine.Particles.FlowVFXParameterStore().SetFloat("{}", 1f); return "void-ok";
-                case 216: new global::YamaEngine.Particles.FlowVFXParameterStore().SetVector3("{}", global::System.Numerics.Vector3.One); return "void-ok";
-                case 217: new global::YamaEngine.Particles.FlowVFXParameterStore().SetColor("{}", global::System.Numerics.Vector4.One); return "void-ok";
-                case 218: new global::YamaEngine.Particles.FlowVFXParameterStore().MarkDirty("{}"); return "void-ok";
-                case 219: new global::YamaEngine.Particles.FlowVFXParameterStore().MarkAllDirty(); return "void-ok";
-                case 220: new global::YamaEngine.Particles.FlowVFXParameterStore().AddBinding("{}", default(global::YamaEngine.Particles.FlowVFXParameterType), 1u, 1u); return "void-ok";
-                case 221: new global::YamaEngine.Particles.FlowVFXParameterStore().InitializeGPU(new global::YamaEngine.RHI.RHIDevice()); return "void-ok";
-                case 222: new global::YamaEngine.Particles.FlowVFXParameterStore().UploadDirty(new global::YamaEngine.RHI.RHICommandList()); return "void-ok";
-                case 223: new global::YamaEngine.Physics.CCDSystem().Reset(); return "void-ok";
-                case 224: return Describe(new global::YamaEngine.Physics.CCDSystem().HasCCDThisFrame);
-                case 225: return Describe(new global::YamaEngine.Physics.CCDSystem().Config);
-                case 226: new global::YamaEngine.Physics.ClothSimulationSystem().AddConstraint(1, 1, 1f, default(global::YamaEngine.Physics.ClothPBDConstraintType), 1f); return "void-ok";
-                case 227: new global::YamaEngine.Physics.ClothSimulationSystem().PinParticle(1); return "void-ok";
-                case 228: new global::YamaEngine.Physics.ClothSimulationSystem().UnpinParticle(1, 1f); return "void-ok";
-                case 229: new global::YamaEngine.Physics.ClothSimulationSystem().Step(1f); return "void-ok";
-                case 230: return Describe(new global::YamaEngine.Physics.ClothSimulationSystem().GetPositions());
-                case 231: return Describe(new global::YamaEngine.Physics.ClothSimulationSystem().GetTornConstraintCount());
-                case 232: new global::YamaEngine.Physics.ClothSimulationSystem().ApplyForce(1, global::System.Numerics.Vector3.One); return "void-ok";
-                case 233: return Describe(new global::YamaEngine.Physics.ClothSimulationSystem().BoundaryMin);
-                case 234: return Describe(new global::YamaEngine.Physics.ClothSimulationSystem().BoundaryMax);
-                case 235: return Describe(global::YamaEngine.Physics.DebugColors.ForBodyState(default(global::YamaEngine.Physics.BodyDebugState)));
-                case 236: return Describe(global::YamaEngine.Physics.DebugColors.ForCollisionSeverity(default(global::YamaEngine.Physics.CollisionSeverity)));
-                case 237: return Describe(global::YamaEngine.Physics.PhysicsDebugger.CompareSnapshots(new global::YamaEngine.Physics.DebugSnapshot(), new global::YamaEngine.Physics.DebugSnapshot()));
-                case 238: return Describe(new global::YamaEngine.Physics.DebugDrawConfig().Clone());
-                case 239: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).Dispose(); return "void-ok";
-                case 240: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).BeginFrame(); return "void-ok";
-                case 241: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).EndFrame(); return "void-ok";
-                case 242: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).UpdateTime(1.0); return "void-ok";
-                case 243: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).DrawAxes(global::System.Numerics.Vector3.One, 1f, true); return "void-ok";
-                case 244: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).ClearPersistent(); return "void-ok";
-                case 245: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).LogWarning("{}"); return "void-ok";
-                case 246: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).SetWarningLifetime(1f); return "void-ok";
-                case 247: new global::YamaEngine.Physics.EnhancedPhysicsBody(1).ApplyImpulse(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One); return "void-ok";
-                case 248: new global::YamaEngine.Physics.PhysicsEngineEnhanced().Step(1f); return "void-ok";
-                case 249: return Describe(new global::YamaEngine.Physics.PhysicsEngineEnhanced().Raycast(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, 1f));
-                case 250: return Describe(new global::YamaEngine.Physics.PhysicsEngineEnhanced().SphereCast(global::System.Numerics.Vector3.One, 1f, global::System.Numerics.Vector3.One, 1f));
-                case 251: return Describe(new global::YamaEngine.Physics.PhysicsEngineEnhanced().GenerateDebugLines());
-                case 252: return Describe(new global::YamaEngine.Physics.EnhancedPhysicsBody(1).IsStatic);
-                case 253: return Describe(new global::YamaEngine.Physics.EnhancedPhysicsBody(1).IsKinematic);
-                case 254: new global::YamaEngine.Physics.Real.PhysicsComponent().ApplyForce(global::System.Numerics.Vector3.One); return "void-ok";
-                case 255: new global::YamaEngine.Physics.Real.PhysicsComponent().ApplyForceAtPoint(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One); return "void-ok";
-                case 256: new global::YamaEngine.Physics.Real.PhysicsComponent().ApplyImpulse(global::System.Numerics.Vector3.One); return "void-ok";
-                case 257: new global::YamaEngine.Physics.Real.PhysicsComponent().ApplyImpulseAtPoint(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One); return "void-ok";
-                case 258: new global::YamaEngine.Physics.Real.PhysicsComponent().SetVelocity(global::System.Numerics.Vector3.One); return "void-ok";
-                case 259: new global::YamaEngine.Physics.Real.PhysicsComponent().SetAngularVelocity(global::System.Numerics.Vector3.One); return "void-ok";
-                case 260: new global::YamaEngine.Physics.Real.PhysicsComponent().WakeUp(); return "void-ok";
-                case 261: new global::YamaEngine.Physics.Real.PhysicsComponent().SetStatic(); return "void-ok";
-                case 262: new global::YamaEngine.Physics.Real.PhysicsComponent().RemoveCollider(new global::YamaEngine.Physics.Real.Collider()); return "void-ok";
-                case 263: new global::YamaEngine.Physics.Real.PhysicsComponent().Dispose(); return "void-ok";
-                case 264: return Describe(new global::YamaEngine.Physics.Real.PhysicsComponent().Name);
-                case 265: return Describe(new global::YamaEngine.Physics.Real.PhysicsComponent().Material);
-                case 266: new global::YamaEngine.Physics.RopeSimulationSystem().SetWind(1f, global::System.Numerics.Vector3.One); return "void-ok";
-                case 267: new global::YamaEngine.Physics.RopeSimulationSystem().EnableBendConstraint(true, 1f); return "void-ok";
-                case 268: return Describe(new global::YamaEngine.Physics.RopeSimulationSystem().AddNode(global::System.Numerics.Vector3.One, 1f, 1f));
-                case 269: new global::YamaEngine.Physics.RopeSimulationSystem().AddSegment(1, 1, 1f, 1f); return "void-ok";
-                case 270: new global::YamaEngine.Physics.RopeSimulationSystem().Step(1f); return "void-ok";
-                case 271: return Describe(new global::YamaEngine.Physics.RopeSimulationSystem().GetNodePosition(1));
-                case 272: new global::YamaEngine.Physics.RopeSimulationSystem().SetNodePosition(1, global::System.Numerics.Vector3.One); return "void-ok";
-                case 273: new global::YamaEngine.Physics.RopeSimulationSystem().PinNode(1); return "void-ok";
-                case 274: new global::YamaEngine.Physics.RopeSimulationSystem().UnpinNode(1); return "void-ok";
-                case 275: new global::YamaEngine.Physics.RopeSimulationSystem().ApplyImpulse(1, global::System.Numerics.Vector3.One); return "void-ok";
-                case 276: new global::YamaEngine.Physics.RopeSimulationSystem().ApplyForce(1, global::System.Numerics.Vector3.One, 1f); return "void-ok";
-                case 277: return Describe(new global::YamaEngine.Physics.RopeSimulationSystem().GetPositions());
-                case 278: return Describe(global::YamaEngine.Physics.UnityFixedJoint.Create(default(global::YamaEngine.Physics.PhysicsSystemHandle), 1u, 1u));
-                case 279: new global::YamaEngine.Physics.UnityHingeJoint().SetLimits(1f, 1f); return "void-ok";
-                case 280: new global::YamaEngine.Physics.UnityHingeJoint().SetMotor(default(global::YamaEngine.Physics.JointDrive)); return "void-ok";
-                case 281: new global::YamaEngine.Physics.UnityConfigurableJoint().UpdateConfiguration(); return "void-ok";
-                case 282: new global::YamaEngine.Physics.UnityConfigurableJoint().SetTargetPosition(global::System.Numerics.Vector3.One); return "void-ok";
-                case 283: new global::YamaEngine.Physics.UnityConfigurableJoint().SetTargetVelocity(global::System.Numerics.Vector3.One); return "void-ok";
-                case 284: return Describe(new global::YamaEngine.Physics.UnityHingeJoint().Axis);
-                case 285: return Describe(new global::YamaEngine.Physics.UnityHingeJoint().Anchor);
-                case 286: new global::YamaEngine.PluginSystem.PatchContext().SetReturnValue(null); return "void-ok";
-                case 287: new global::YamaEngine.PluginSystem.PatchContext().SetArgument(1, null); return "void-ok";
-                case 288: return Describe(new global::YamaEngine.PluginSystem.ContentPatcher().EnablePatch("{}"));
-                case 289: return Describe(new global::YamaEngine.PluginSystem.ContentPatcher().DisablePatch("{}"));
-                case 290: return Describe(new global::YamaEngine.PluginSystem.ContentPatcher().GetPatchesByPlugin("{}"));
-                case 291: return Describe(new global::YamaEngine.PluginSystem.ContentPatcher().GetAllPatches());
-                case 292: return Describe(new global::YamaEngine.PluginSystem.ContentPatcher().GetStats());
-                case 293: new global::YamaEngine.PluginSystem.ContentPatcher().ClearAll(); return "void-ok";
-                case 294: return Describe(new global::YamaEngine.PluginSystem.PatchContext().ReturnValue);
-                case 295: return Describe(new global::YamaEngine.PluginSystem.PatchContext().Instance);
-                case 296: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().RollbackPlugin("{}"));
-                case 297: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().GetReviews("{}"));
-                case 298: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().ReportReview("{}", "{}"));
-                case 299: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().ReplyToReview("{}", new global::YamaEngine.PluginSystem.PluginReview()));
-                case 300: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().ModerateReview("{}", default(global::YamaEngine.PluginSystem.ReviewStatus)));
-                case 301: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().CalculateRating("{}"));
-                case 302: new global::YamaEngine.PluginSystem.PluginMarket().ClearSearchCache(); return "void-ok";
-                case 303: new global::YamaEngine.PluginSystem.PluginMarket().ClearDetailCache(); return "void-ok";
-                case 304: new global::YamaEngine.PluginSystem.PluginMarket().ClearAllCache(); return "void-ok";
-                case 305: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().GetStats());
-                case 306: return Describe(new global::YamaEngine.PluginSystem.MarketPluginInfo().DownloadSize);
-                case 307: return Describe(new global::YamaEngine.PluginSystem.MarketPluginInfo().DownloadCount);
-                case 308: return Describe(global::YamaEngine.Reality.ContactFriction.InsideCone(default(global::YamaEngine.Reality.RVec3), 1f, 1f));
-                case 309: return Describe(global::YamaEngine.Reality.YrFluidRigid.SurfaceVelocity(new global::YamaEngine.Reality.RigidBody3D(), default(global::YamaEngine.Reality.RVec3)));
-                case 310: new global::YamaEngine.Reality.YrShapeMatch().Solve(new float[] { 1f }, new float[] { 1f }, new float[] { 1f }); return "void-ok";
-                case 311: return Describe(new global::YamaEngine.Reality.YrShapeMatch().Count);
-                case 312: return Describe(new global::YamaEngine.Reality.YrVolumeConstraint().Volume(1, new float[] { 1f }, new float[] { 1f }, new float[] { 1f }));
-                case 313: return Describe(new global::YamaEngine.Reality.YrVolumeConstraint().TotalVolume(new float[] { 1f }, new float[] { 1f }, new float[] { 1f }));
-                case 314: return Describe(new global::YamaEngine.Reality.YrVolumeConstraint().Gradients(1, new float[] { 1f }, new float[] { 1f }, new float[] { 1f }));
-                case 315: return Describe(new global::YamaEngine.Reality.YrVolumeConstraint().TetrahedronCount);
-                case 316: return Describe(new global::YamaEngine.Reality.YrVolumeConstraint().Compliance);
-                case 317: new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Initialize(); return "void-ok";
-                case 318: new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).SetMaterial(default(global::YamaEngine.Rendering.DeferredMaterialUBO)); return "void-ok";
-                case 319: new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHICommandList(), default(global::YamaEngine.Rendering.DeferredLightingUBO)); return "void-ok";
-                case 320: new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose(); return "void-ok";
-                case 321: return Describe(new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Plan);
-                case 322: return Describe(new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).TargetCount);
-                case 323: return Describe(new global::YamaEngine.Rendering.DOFProcessorConfig().ComputeCoCPhysical(1f, 1f, 1f, 1f));
-                case 324: return Describe(new global::YamaEngine.Rendering.DOFProcessorConfig().ComputeCoCSmoothstep(1f));
-                case 325: new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHITexture(), new global::YamaEngine.RHI.RHITexture(), global::System.Numerics.Matrix4x4.Identity); return "void-ok";
-                case 326: new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1); return "void-ok";
-                case 327: new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose(); return "void-ok";
-                case 328: return Describe(new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Config);
-                case 329: new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).Update(1f); return "void-ok";
-                case 330: new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).UpsampleToOutput(); return "void-ok";
-                case 331: return Describe(new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).GetStats());
-                case 332: new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).Dispose(); return "void-ok";
-                case 333: return Describe(new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).CurrentScale);
-                case 334: return Describe(new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).CurrentWidth);
-                case 335: return Describe(global::YamaEngine.Rendering.IrisRefraction.RefractIrisUV(global::System.Numerics.Vector2.One, 1f, 1f));
-                case 336: return Describe(global::YamaEngine.Rendering.IrisRefraction.ComputeCorneaNormal(global::System.Numerics.Vector2.One, global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One));
-                case 337: new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Initialize(); return "void-ok";
-                case 338: new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).SetPupilSize(1f); return "void-ok";
-                case 339: new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).SetLookAt(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One); return "void-ok";
-                case 340: new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Render(new global::YamaEngine.RHI.RHICommandList(), new global::YamaEngine.Rendering.CameraData(), 1); return "void-ok";
-                case 341: new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Dispose(); return "void-ok";
-                case 342: return Describe(new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Parameters);
-                case 343: return Describe(new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).SpecParams);
-                case 344: return Describe(global::YamaEngine.Rendering.LightweightLightingConfig.AutoDetect(1, 1));
-                case 345: return Describe(global::YamaEngine.Rendering.ToneMapper.ACESFilm(global::System.Numerics.Vector3.One, 1f));
-                case 346: return Describe(global::YamaEngine.Rendering.ToneMapper.Reinhard(global::System.Numerics.Vector3.One, 1f));
-                case 347: return Describe(global::YamaEngine.Rendering.ToneMapper.Linear(global::System.Numerics.Vector3.One, 1f));
-                case 348: new global::YamaEngine.Rendering.LUTColorGrading(new global::YamaEngine.Rendering.LightweightLightingConfig()).UpdateLUT(); return "void-ok";
-                case 349: return Describe(new global::YamaEngine.Rendering.LUTColorGrading(new global::YamaEngine.Rendering.LightweightLightingConfig()).SampleLUT(global::System.Numerics.Vector3.One));
-                case 350: new global::YamaEngine.Rendering.LUTColorGrading(new global::YamaEngine.Rendering.LightweightLightingConfig()).LoadPreset(default(global::YamaEngine.Rendering.ColorGradingPreset)); return "void-ok";
-                case 351: return Describe(new global::YamaEngine.Rendering.VolumetricLightBeam(new global::YamaEngine.Rendering.LightweightLightingConfig()).ComputeBeamContribution(global::System.Numerics.Vector3.One));
-                case 352: return Describe(new global::YamaEngine.Rendering.AtmosphericScatteringApprox(new global::YamaEngine.Rendering.LightweightLightingConfig()).ComputeSkyColor(global::System.Numerics.Vector3.One));
-                case 353: return Describe(new global::YamaEngine.Rendering.AtmosphericScatteringApprox(new global::YamaEngine.Rendering.LightweightLightingConfig()).ComputeFogColor(global::System.Numerics.Vector3.One, 1f, 1f));
-                case 354: return Describe(new global::YamaEngine.Rendering.LightweightBloom(new global::YamaEngine.Rendering.LightweightLightingConfig()).Composite(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One));
-                case 355: return Describe(new global::YamaEngine.Rendering.LightweightLightingPipeline().EstimateCostMS(1, 1));
-                case 356: new global::YamaEngine.Rendering.CameraMotionData().CalculateVelocities(1f); return "void-ok";
-                case 357: return Describe(new global::YamaEngine.Rendering.CameraMotionData().EstimateMaxScreenVelocity(1, 1f));
-                case 358: new global::YamaEngine.Rendering.MotionBlurSystem(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHITexture(), new global::YamaEngine.RHI.RHITexture(), new global::YamaEngine.RHI.RHITexture()); return "void-ok";
-                case 359: new global::YamaEngine.Rendering.MotionBlurSystem(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1); return "void-ok";
-                case 360: new global::YamaEngine.Rendering.MotionBlurSystem(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose(); return "void-ok";
-                case 361: return Describe(new global::YamaEngine.Rendering.CameraMotionData().AngularVelocity);
-                case 362: return Describe(new global::YamaEngine.Rendering.CameraMotionData().LinearVelocity);
-                case 363: return Describe(new global::YamaEngine.Rendering.ResolutionRegion().ContainsPoint(1f, 1f));
-                case 364: return Describe(new global::YamaEngine.Rendering.ResolutionRegion().GetWeight(1f, 1f));
-                case 365: new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).UpdateGaze(1f, 1f); return "void-ok";
-                case 366: new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).SetRenderTargetsForRegion(1); return "void-ok";
-                case 367: new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Composite(); return "void-ok";
-                case 368: new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1); return "void-ok";
-                case 369: new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose(); return "void-ok";
-                case 370: return Describe(new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Width);
-                case 371: return Describe(new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Height);
-                case 372: return Describe(new global::YamaEngine.Rendering.RenderGapReport().Summary());
-                case 373: return Describe(new global::YamaEngine.Rendering.RenderGapReport().GapCount);
-                case 374: new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).Build(new float[] { 1f }, 1, 1); return "void-ok";
-                case 375: return Describe(new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).SampleDepth(1, 1f, 1f));
-                case 376: new global::YamaEngine.Rendering.FSR2Upscaler(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).ResetHistory(); return "void-ok";
-                case 377: return Describe(new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).MipLevels);
-                case 378: return Describe(new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).RequestPage(1, 1, 1, 1, 1));
-                case 379: new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).MarkPageResident(1L); return "void-ok";
-                case 380: new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).MarkPageDirty(1L, 1); return "void-ok";
-                case 381: new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).MarkAllDirty(1); return "void-ok";
-                case 382: return Describe(new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).FindPhysicalPage(1, 1, 1, 1));
-                case 383: return Describe(new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).GetPagesNeedingRasterization());
-                case 384: return Describe(new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).GetClippedRangeUV(global::System.Numerics.Vector2.One, 1, 1));
-                case 385: new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).BeginFrame(); return "void-ok";
-                case 386: return Describe(new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).IsPageCached(1L));
-                case 387: new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).EndFrame(); return "void-ok";
-                case 388: return Describe(new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).GetHitRate());
-                case 389: new global::YamaEngine.Rendering.PageStreaming(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).EnqueueRequest(1L, 1f, 1); return "void-ok";
-                case 390: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.ACESFit(global::System.Numerics.Vector3.One));
-                case 391: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.ACESFilmic(global::System.Numerics.Vector3.One));
-                case 392: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.Reinhard(global::System.Numerics.Vector3.One));
-                case 393: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.ReinhardExtended(global::System.Numerics.Vector3.One, 1f));
-                case 394: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.Hable(global::System.Numerics.Vector3.One));
-                case 395: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.AgX(global::System.Numerics.Vector3.One));
-                case 396: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.UEFourToneMap(global::System.Numerics.Vector3.One));
-                case 397: new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHITexture()); return "void-ok";
-                case 398: return Describe(new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).ApplyToneMappingCPU(global::System.Numerics.Vector3.One));
-                case 399: new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1); return "void-ok";
-                case 400: return Describe(new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Config);
-                case 401: return Describe(new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).AverageLuminance);
-                case 402: return Describe(global::YamaEngine.Rendering.CloudDensitySampler.FBM(global::System.Numerics.Vector3.One, 1));
-                case 403: new global::YamaEngine.Rendering.VolumetricCloudConfig().ApplyPreset(default(global::YamaEngine.Rendering.CloudPreset)); return "void-ok";
-                case 404: return Describe(new global::YamaEngine.Rendering.CloudSimulation().SampleCloudDensity(global::System.Numerics.Vector3.One));
-                case 405: return Describe(new global::YamaEngine.Rendering.CloudSimulation().RenderCloud(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, 1f, global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One));
-                case 406: new global::YamaEngine.Rendering.RippleSimulation(new global::YamaEngine.RHI.RHIDevice()).AddImpulse(global::System.Numerics.Vector2.One, 1f, 1f); return "void-ok";
-                case 407: new global::YamaEngine.Rendering.RippleSimulation(new global::YamaEngine.RHI.RHIDevice()).Update(new global::YamaEngine.RHI.RHICommandList(), 1f, 1f, global::System.Numerics.Vector2.One); return "void-ok";
-                case 408: new global::YamaEngine.Rendering.RippleSimulation(new global::YamaEngine.RHI.RHIDevice()).Dispose(); return "void-ok";
-                case 409: new global::YamaEngine.Rendering.FoamSimulation(new global::YamaEngine.RHI.RHIDevice()).Update(new global::YamaEngine.RHI.RHICommandList(), default(global::YamaEngine.RHI.RHIDescriptorHandle), 1f, 1f, global::System.Numerics.Vector2.One); return "void-ok";
-                case 410: new global::YamaEngine.Rendering.FoamSimulation(new global::YamaEngine.RHI.RHIDevice()).Dispose(); return "void-ok";
-                case 411: new global::YamaEngine.Rendering.WetnessMap(new global::YamaEngine.RHI.RHIDevice()).Update(new global::YamaEngine.RHI.RHICommandList(), 1f); return "void-ok";
-                case 412: new global::YamaEngine.Rendering.WetnessMap(new global::YamaEngine.RHI.RHIDevice()).AddWetSpot(global::System.Numerics.Vector2.One, 1f); return "void-ok";
-                case 413: new global::YamaEngine.Rendering.WetnessMap(new global::YamaEngine.RHI.RHIDevice()).Dispose(); return "void-ok";
-                case 414: new global::YamaEngine.Rendering.WaterBodyInteraction(default(global::YamaEngine.Rendering.WaterBodyType)).ApplyDefaults(); return "void-ok";
-                case 415: new global::YamaEngine.Rendering.WaterInteractionSystem(new global::YamaEngine.RHI.RHIDevice(), default(global::YamaEngine.Rendering.WaterBodyType)).Initialize(); return "void-ok";
-                case 416: new global::YamaEngine.Rendering.WaterInteractionSystem(new global::YamaEngine.RHI.RHIDevice(), default(global::YamaEngine.Rendering.WaterBodyType)).ApplyBodyToSubsystems(); return "void-ok";
-                case 417: new global::YamaEngine.Rendering.WaterInteractionSystem(new global::YamaEngine.RHI.RHIDevice(), default(global::YamaEngine.Rendering.WaterBodyType)).Update(1f, new global::YamaEngine.ECS.EntityComponentSystem()); return "void-ok";
-                case 418: new global::YamaEngine.Runtime.AsyncComputeManager().Start(); return "void-ok";
-                case 419: new global::YamaEngine.Runtime.AsyncComputeManager().Stop(); return "void-ok";
-                case 420: return Describe(new global::YamaEngine.Runtime.AsyncComputeManager().GetStats());
-                case 421: new global::YamaEngine.Runtime.AsyncComputeManager().Dispose(); return "void-ok";
-                case 422: return Describe(new global::YamaEngine.Runtime.ComputeTask().ShaderName);
-                case 423: return Describe(new global::YamaEngine.Runtime.ComputeTask().ThreadGroupsX);
-                case 424: return Describe(new global::YamaEngine.Testing.AdvancedAutomationRunner().Run(new global::YamaEngine.Testing.AutomationRunFilter()));
-                case 425: new global::YamaEngine.UI.ColorRamp().AddStop(1f, global::System.Numerics.Vector4.One); return "void-ok";
-                case 426: return Describe(new global::YamaEngine.UI.ColorRamp().Sample(1f));
-                case 427: return Describe(new global::YamaEngine.UI.CPUParticles2D("{}").GetParticles());
-                case 428: new global::YamaEngine.UI.CPUParticles2D("{}").Update(1f); return "void-ok";
-                case 429: new global::YamaEngine.UI.CPUParticles2D("{}").Restart(); return "void-ok";
-                case 430: return Describe(new global::YamaEngine.UI.ColorRamp().StopCount);
-                case 431: return Describe(new global::YamaEngine.UI.CPUParticles2D("{}").OneShot);
-                case 432: new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Dispose(); return "void-ok";
-                case 433: new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Update(1f, global::System.Numerics.Vector2.One); return "void-ok";
-                case 434: new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Tick(1f); return "void-ok";
-                case 435: return Describe(new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).GetCanvas(1));
-                case 436: new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Cleanup(); return "void-ok";
-                case 437: return Describe(global::YamaEngine.UI.ParallaxBackground.PredictScreenOffset(global::System.Numerics.Vector2.One, global::System.Numerics.Vector2.One, global::System.Numerics.Vector2.One));
-                case 438: new global::YamaEngine.UI.ParallaxBackground("{}").UpdateScroll(); return "void-ok";
-                case 439: return Describe(new global::YamaEngine.UI.ParallaxBackground("{}").Layer);
-                case 440: return Describe(new global::YamaEngine.UI.ParallaxBackground("{}").Camera);
-                case 441: new global::YamaEngine.UI.RigidBodyWorld().AddBody(new global::YamaEngine.UI.RigidBody2D()); return "void-ok";
-                case 442: new global::YamaEngine.UI.RigidBodyWorld().AddStatic(new global::YamaEngine.UI.PhysicsBody2D()); return "void-ok";
-                case 443: new global::YamaEngine.UI.RigidBodyWorld().Step(1f); return "void-ok";
-                case 444: return Describe(new global::YamaEngine.UI.RigidBodyWorld().BodyCount);
-                case 445: return Describe(new global::YamaEngine.UI.RigidBodyWorld().StaticCount);
-                case 446: return Describe(new global::YamaEngine.UI.TextBox().DisplayText);
-                case 447: global::YamaEngine.UI.TileMapAutotileExtensions.SetAutoTileRules(new global::YamaEngine.UI.TileMap(), new global::YamaEngine.UI.AutoTileRules()); return "void-ok";
-                case 448: return Describe(global::YamaEngine.UI.TileMapAutotileExtensions.GetAutoTileRules(new global::YamaEngine.UI.TileMap()));
-                case 449: global::YamaEngine.UI.TileMapAutotileExtensions.ClearAutoTileRules(new global::YamaEngine.UI.TileMap()); return "void-ok";
-                case 450: new global::YamaEngine.UI.AutoTileRules().AddCandidate(1, default(global::YamaEngine.UI.TileNeighbor)); return "void-ok";
-                case 451: return Describe(new global::YamaEngine.UI.AutoTileRules().PickTileForMask(default(global::YamaEngine.UI.TileNeighbor)));
-                case 452: return Describe(new global::YamaEngine.UI.AutoTileCandidate(1, default(global::YamaEngine.UI.TileNeighbor)).TileId);
-                case 453: return Describe(new global::YamaEngine.UI.AutoTileCandidate(1, default(global::YamaEngine.UI.TileNeighbor)).TemplateMask);
-                case 454: return Describe(new global::YamaEngine.UI.WidgetTree().RemoveRoot(new global::YamaEngine.UI.WidgetBase()));
-                case 455: new global::YamaEngine.UI.WidgetTree().Clear(); return "void-ok";
-                case 456: new global::YamaEngine.UI.WidgetTree().MarkLayoutDirty(); return "void-ok";
-                case 457: return Describe(new global::YamaEngine.UI.WidgetTree().GetSortedRoots());
-                case 458: return Describe(new global::YamaEngine.UI.WidgetTree().GetTotalWidgetCount());
-                case 459: return Describe(new global::YamaEngine.UI.WidgetTree().FindWidgetByName("{}"));
-                case 460: new global::YamaEngine.UI.WidgetTree().UpdateLayout(); return "void-ok";
-                case 461: new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).Initialize(1f, 1f); return "void-ok";
-                case 462: return Describe(new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).CreateCanvas("{}"));
-                case 463: new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).RemoveCanvas(new global::YamaEngine.UI.CanvasPanel()); return "void-ok";
-                case 464: return Describe(new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).GetCanvases());
-                case 465: return Describe(new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).AddToViewport(new global::YamaEngine.UI.WidgetBase()));
+                case 97: return Describe(new global::YamaEngine.Diagnostics.ProjectDiagnosticsOptions().Assets);
+                case 98: return Describe(new global::YamaEngine.Diagnostics.ProjectDiagnosticsReport().Success);
+                case 99: new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).Dispose(); return "void-ok";
+                case 100: return Describe(new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).ToDebugString());
+                case 101: return Describe(new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).NodeCount);
+                case 102: return Describe(new global::YamaEngine.ECS.ArchetypeGraph(new global::YamaEngine.ECS.ArchetypeManager()).AddEdgeCount);
+                case 103: return Describe(global::YamaEngine.ECS.ChunkIteratorExtensions.ToChunkArray(default(global::YamaEngine.ECS.ComponentChunkIterator)));
+                case 104: return Describe(global::YamaEngine.ECS.ChunkIteratorExtensions.WithIndex(default(global::YamaEngine.ECS.ComponentChunkIterator)));
+                case 105: return Describe(new global::YamaEngine.ECS.SchedulerStats().ToString());
+                case 106: return Describe(new global::YamaEngine.ECS.SchedulerStats().TotalSystemUpdates);
+                case 107: return Describe(new global::YamaEngine.ECS.SchedulerStats().TotalErrors);
+                case 108: new global::YamaEngine.Editor.LevelEditor.PrefabInstance().AddOverride("{}", "{}", "{}"); return "void-ok";
+                case 109: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabInstance().RemoveOverride("{}"));
+                case 110: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabInstance().GetOverriddenPaths());
+                case 111: new global::YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator().RegisterInstance(new global::YamaEngine.Editor.LevelEditor.PrefabInstance()); return "void-ok";
+                case 112: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator().GetInstances("{}"));
+                case 113: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabUpdatePropagator().PropagateChanges("{}"));
+                case 114: new global::YamaEngine.Editor.LevelEditor.PrefabVariant().MarkObjectAdded("{}"); return "void-ok";
+                case 115: new global::YamaEngine.Editor.LevelEditor.PrefabVariant().MarkObjectRemoved("{}"); return "void-ok";
+                case 116: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabWorkflowManager().CreateVariantFromInstance(new global::YamaEngine.Editor.LevelEditor.PrefabInstance(), "{}", "{}"));
+                case 117: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabInstance().IsNested);
+                case 118: return Describe(new global::YamaEngine.Editor.LevelEditor.PrefabInstance().IsLoadedInScene);
+                case 119: return Describe(new global::YamaEngine.EngineApplication().Run());
+                case 120: new global::YamaEngine.EngineApplication().Dispose(); return "void-ok";
+                case 121: return Describe(new global::YamaEngine.EngineApplication().AssetDatabase);
+                case 122: return Describe(new global::YamaEngine.EngineApplication().Config);
+                case 123: return Describe(new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).Get());
+                case 124: return Describe(new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).Release(new global::YamaEngine.GameFramework.GameObjectReal()));
+                case 125: return Describe(new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).ClearAvailable());
+                case 126: return Describe(new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).AvailableCount);
+                case 127: return Describe(new global::YamaEngine.GameFramework.GameObjectPool(new global::YamaEngine.GameFramework.GameObjectReal(), 1, 1).LeasedCount);
+                case 128: return Describe(new global::YamaEngine.GameFramework.PackedScene(new global::YamaEngine.GameFramework.GameObjectReal()).Name);
+                case 129: return Describe(new global::YamaEngine.GameFramework.PackedScene(new global::YamaEngine.GameFramework.GameObjectReal()).ChildCount);
+                case 130: return Describe(new global::YamaEngine.Gameplay.AchievementDef().Hidden);
+                case 131: return Describe(new global::YamaEngine.Gameplay.DialogueCondition().Evaluate(new global::YamaEngine.Gameplay.DialogueSystem()));
+                case 132: return Describe(new global::YamaEngine.Gameplay.DialogueSpeaker().GetLocalizedDisplayName());
+                case 133: return Describe(new global::YamaEngine.Gameplay.DialogueChoice().GetLocalizedText());
+                case 134: return Describe(new global::YamaEngine.Gameplay.DialogueNode().GetLocalizedText());
+                case 135: new global::YamaEngine.Gameplay.DialogueGraph().AddNode(new global::YamaEngine.Gameplay.DialogueNode()); return "void-ok";
+                case 136: new global::YamaEngine.Gameplay.DialogueGraph().AddSpeaker(new global::YamaEngine.Gameplay.DialogueSpeaker()); return "void-ok";
+                case 137: return Describe(new global::YamaEngine.Gameplay.DialogueGraph().Validate());
+                case 138: new global::YamaEngine.Gameplay.DialogueHistory().Add(new global::YamaEngine.Gameplay.DialogueHistoryEntry()); return "void-ok";
+                case 139: new global::YamaEngine.Gameplay.DialogueHistory().Clear(); return "void-ok";
+                case 140: return Describe(new global::YamaEngine.Gameplay.DialogueHistory().ExportText());
+                case 141: new global::YamaEngine.Gameplay.DialogueSystem().RegisterGraph(new global::YamaEngine.Gameplay.DialogueGraph()); return "void-ok";
+                case 142: new global::YamaEngine.Gameplay.DialogueSystem().SetVariable(new global::YamaEngine.Gameplay.DialogueVariable()); return "void-ok";
+                case 143: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAsset("{}"));
+                case 144: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAssetsByType(default(global::YamaEngine.Localization.LocalizationAssetType)));
+                case 145: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateAudioAsset("{}"));
+                case 146: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateImageAsset("{}"));
+                case 147: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateVideoAsset("{}"));
+                case 148: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateFontAsset("{}"));
+                case 149: return Describe(new global::YamaEngine.Localization.FontConfig().FallbackFont);
+                case 150: return Describe(new global::YamaEngine.Localization.LocalizationAssetRegistry().AssetCount);
+                case 151: return Describe(new global::YamaEngine.Localization.LocalizationBuildReport().ToString());
+                case 152: return Describe(new global::YamaEngine.Localization.LocalizationBuildConfig().TargetLocales);
+                case 153: return Describe(new global::YamaEngine.Localization.LocalizationBuildPipeline().CurrentReport);
+                case 154: global::YamaEngine.Modeling.UVUnwrapper.ProjectPlanar(new global::YamaEngine.Modeling.EditableMesh(), default(global::YamaEngine.Modeling.UvProjectionAxis)); return "void-ok";
+                case 155: global::YamaEngine.Modeling.UVUnwrapper.ProjectBox(new global::YamaEngine.Modeling.EditableMesh()); return "void-ok";
+                case 156: global::YamaEngine.Modeling.UVUnwrapper.ProjectSpherical(new global::YamaEngine.Modeling.EditableMesh()); return "void-ok";
+                case 157: return Describe(global::YamaEngine.Modeling.UVUnwrapper.MarkSeamBySharpAngle(new global::YamaEngine.Modeling.EditableMesh(), 1f));
+                case 158: return Describe(new global::YamaEngine.Modeling.MeshChart().VertexSet);
+                case 159: return Describe(new global::YamaEngine.Modeling.MeshChart().VertexList);
+                case 160: new global::YamaEngine.NPC.NpcDecisionSystem().OnCreate(); return "void-ok";
+                case 161: new global::YamaEngine.NPC.NpcDecisionSystem().OnDestroy(); return "void-ok";
+                case 162: new global::YamaEngine.NPC.NpcDecisionSystem().OnUpdate(1f); return "void-ok";
+                case 163: return Describe(new global::YamaEngine.NPC.NpcDecisionSystem().RegisterNpc(new global::YamaEngine.NPC.NpcCharacter()));
+                case 164: return Describe(new global::YamaEngine.NPC.NpcDecisionSystem().NpcCount);
+                case 165: return Describe(new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).DescribePersona("{}"));
+                case 166: return Describe(new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).ReadValence("{}"));
+                case 167: return Describe(new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).ReadRelationship("{}", "{}"));
+                case 168: return Describe(new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).RecallSummary("{}", 1));
+                case 169: new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).OnReflect("{}", "{}", "{}", 1f); return "void-ok";
+                case 170: new global::YamaEngine.NPC.Runtime.NpcBrainExecutor().Bind("{}", new global::YamaEngine.NPC.NpcCharacter(), 1f); return "void-ok";
+                case 171: return Describe(new global::YamaEngine.NPC.Runtime.NpcBrainExecutor().Apply(new global::YamaEngine.NPC.Runtime.NpcRtCommand()));
+                case 172: new global::YamaEngine.NPC.Runtime.NpcBrainExecutor().Stop("{}"); return "void-ok";
+                case 173: return Describe(new global::YamaEngine.NPC.Runtime.NpcRtStraightPathSource().FindPath(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One));
+                case 174: return Describe(new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().WaypointCount("{}"));
+                case 175: return Describe(new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().ReplanCount("{}"));
+                case 176: return Describe(new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().CurrentWaypoint("{}"));
+                case 177: new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().SetDestination("{}", global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One); return "void-ok";
+                case 178: return Describe(new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Tick("{}", global::System.Numerics.Vector3.One, 1f));
+                case 179: new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Cancel("{}"); return "void-ok";
+                case 180: new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Capture(new global::YamaEngine.NPC.Runtime.NpcRtStateBag(), "{}"); return "void-ok";
+                case 181: new global::YamaEngine.NPC.Runtime.NpcRtWaypointPlanner().Restore(new global::YamaEngine.NPC.Runtime.NpcRtStateBag(), "{}"); return "void-ok";
+                case 182: new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).AddSample(default(global::YamaEngine.Network.TimedSample)); return "void-ok";
+                case 183: return Describe(new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).GetInterpolatedValue(1L));
+                case 184: new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).Clear(); return "void-ok";
+                case 185: return Describe(new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).GetStatistics());
+                case 186: new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).Dispose(); return "void-ok";
+                case 187: return Describe(new global::YamaEngine.Network.NetworkInterpolator().GetInterpolatedValue(1u));
+                case 188: new global::YamaEngine.Network.NetworkInterpolator().Dispose(); return "void-ok";
+                case 189: return Describe(new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).ObjectId);
+                case 190: return Describe(new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).Config);
+                case 191: return Describe(new global::YamaEngine.Network.RPCMethodEntry().IsStatic);
+                case 192: return Describe(new global::YamaEngine.Network.RPCMethodEntry().HasReturnValue);
+                case 193: return Describe(new global::YamaEngine.Network.NetworkSessionManager().LeaveRoom(1));
+                case 194: new global::YamaEngine.Network.NetworkSessionManager().Heartbeat(1, 1f); return "void-ok";
+                case 195: new global::YamaEngine.Network.NetworkSessionManager().Update(1f); return "void-ok";
+                case 196: return Describe(new global::YamaEngine.Network.NetworkSessionManager().GetPlayerId(1));
+                case 197: return Describe(new global::YamaEngine.Network.NetworkSessionManager().GetConnectionId("{}"));
+                case 198: new global::YamaEngine.Network.NetworkSessionManager().Dispose(); return "void-ok";
+                case 199: return Describe(new global::YamaEngine.Network.NetworkSessionManager().OnlinePlayerCount);
+                case 200: return Describe(new global::YamaEngine.Particles.FlowVFXParameterStore().RegisterSystemParameter("{}", default(global::YamaEngine.Particles.FlowVFXParameterType)));
+                case 201: return Describe(new global::YamaEngine.Particles.FlowVFXParameterStore().RegisterEmitterParameter("{}", "{}", default(global::YamaEngine.Particles.FlowVFXParameterType)));
+                case 202: return Describe(new global::YamaEngine.Particles.FlowVFXParameterStore().RegisterModuleParameter("{}", "{}", "{}", default(global::YamaEngine.Particles.FlowVFXParameterType)));
+                case 203: return Describe(new global::YamaEngine.Particles.FlowVFXParameterStore().GetSystemParameter("{}"));
+                case 204: new global::YamaEngine.Particles.FlowVFXParameterStore().SetFloat("{}", 1f); return "void-ok";
+                case 205: new global::YamaEngine.Particles.FlowVFXParameterStore().SetVector3("{}", global::System.Numerics.Vector3.One); return "void-ok";
+                case 206: new global::YamaEngine.Particles.FlowVFXParameterStore().SetColor("{}", global::System.Numerics.Vector4.One); return "void-ok";
+                case 207: new global::YamaEngine.Particles.FlowVFXParameterStore().MarkDirty("{}"); return "void-ok";
+                case 208: new global::YamaEngine.Particles.FlowVFXParameterStore().MarkAllDirty(); return "void-ok";
+                case 209: new global::YamaEngine.Particles.FlowVFXParameterStore().AddBinding("{}", default(global::YamaEngine.Particles.FlowVFXParameterType), 1u, 1u); return "void-ok";
+                case 210: new global::YamaEngine.Particles.FlowVFXParameterStore().InitializeGPU(new global::YamaEngine.RHI.RHIDevice()); return "void-ok";
+                case 211: new global::YamaEngine.Particles.FlowVFXParameterStore().UploadDirty(new global::YamaEngine.RHI.RHICommandList()); return "void-ok";
+                case 212: new global::YamaEngine.Physics.ClothSimulationSystem().AddConstraint(1, 1, 1f, default(global::YamaEngine.Physics.ClothPBDConstraintType), 1f); return "void-ok";
+                case 213: new global::YamaEngine.Physics.ClothSimulationSystem().PinParticle(1); return "void-ok";
+                case 214: new global::YamaEngine.Physics.ClothSimulationSystem().UnpinParticle(1, 1f); return "void-ok";
+                case 215: new global::YamaEngine.Physics.ClothSimulationSystem().Step(1f); return "void-ok";
+                case 216: return Describe(new global::YamaEngine.Physics.ClothSimulationSystem().GetPositions());
+                case 217: return Describe(new global::YamaEngine.Physics.ClothSimulationSystem().GetTornConstraintCount());
+                case 218: new global::YamaEngine.Physics.ClothSimulationSystem().ApplyForce(1, global::System.Numerics.Vector3.One); return "void-ok";
+                case 219: return Describe(new global::YamaEngine.Physics.ClothSimulationSystem().BoundaryMin);
+                case 220: return Describe(new global::YamaEngine.Physics.ClothSimulationSystem().BoundaryMax);
+                case 221: return Describe(global::YamaEngine.Physics.DebugColors.ForBodyState(default(global::YamaEngine.Physics.BodyDebugState)));
+                case 222: return Describe(global::YamaEngine.Physics.DebugColors.ForCollisionSeverity(default(global::YamaEngine.Physics.CollisionSeverity)));
+                case 223: return Describe(global::YamaEngine.Physics.PhysicsDebugger.CompareSnapshots(new global::YamaEngine.Physics.DebugSnapshot(), new global::YamaEngine.Physics.DebugSnapshot()));
+                case 224: return Describe(new global::YamaEngine.Physics.DebugDrawConfig().Clone());
+                case 225: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).Dispose(); return "void-ok";
+                case 226: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).BeginFrame(); return "void-ok";
+                case 227: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).EndFrame(); return "void-ok";
+                case 228: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).UpdateTime(1.0); return "void-ok";
+                case 229: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).DrawAxes(global::System.Numerics.Vector3.One, 1f, true); return "void-ok";
+                case 230: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).ClearPersistent(); return "void-ok";
+                case 231: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).LogWarning("{}"); return "void-ok";
+                case 232: new global::YamaEngine.Physics.PhysicsDebugger(new global::YamaEngine.Physics.DebugDrawConfig()).SetWarningLifetime(1f); return "void-ok";
+                case 233: new global::YamaEngine.Physics.EnhancedPhysicsBody(1).ApplyImpulse(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One); return "void-ok";
+                case 234: new global::YamaEngine.Physics.PhysicsEngineEnhanced().Step(1f); return "void-ok";
+                case 235: return Describe(new global::YamaEngine.Physics.PhysicsEngineEnhanced().Raycast(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, 1f));
+                case 236: return Describe(new global::YamaEngine.Physics.PhysicsEngineEnhanced().SphereCast(global::System.Numerics.Vector3.One, 1f, global::System.Numerics.Vector3.One, 1f));
+                case 237: return Describe(new global::YamaEngine.Physics.PhysicsEngineEnhanced().GenerateDebugLines());
+                case 238: return Describe(new global::YamaEngine.Physics.EnhancedPhysicsBody(1).IsStatic);
+                case 239: return Describe(new global::YamaEngine.Physics.EnhancedPhysicsBody(1).IsKinematic);
+                case 240: new global::YamaEngine.Physics.Real.PhysicsComponent().ApplyForce(global::System.Numerics.Vector3.One); return "void-ok";
+                case 241: new global::YamaEngine.Physics.Real.PhysicsComponent().ApplyForceAtPoint(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One); return "void-ok";
+                case 242: new global::YamaEngine.Physics.Real.PhysicsComponent().ApplyImpulse(global::System.Numerics.Vector3.One); return "void-ok";
+                case 243: new global::YamaEngine.Physics.Real.PhysicsComponent().ApplyImpulseAtPoint(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One); return "void-ok";
+                case 244: new global::YamaEngine.Physics.Real.PhysicsComponent().SetVelocity(global::System.Numerics.Vector3.One); return "void-ok";
+                case 245: new global::YamaEngine.Physics.Real.PhysicsComponent().SetAngularVelocity(global::System.Numerics.Vector3.One); return "void-ok";
+                case 246: new global::YamaEngine.Physics.Real.PhysicsComponent().WakeUp(); return "void-ok";
+                case 247: new global::YamaEngine.Physics.Real.PhysicsComponent().SetStatic(); return "void-ok";
+                case 248: new global::YamaEngine.Physics.Real.PhysicsComponent().Dispose(); return "void-ok";
+                case 249: return Describe(new global::YamaEngine.Physics.Real.PhysicsComponent().Name);
+                case 250: return Describe(new global::YamaEngine.Physics.Real.PhysicsComponent().Material);
+                case 251: new global::YamaEngine.Physics.RopeSimulationSystem().SetWind(1f, global::System.Numerics.Vector3.One); return "void-ok";
+                case 252: new global::YamaEngine.Physics.RopeSimulationSystem().EnableBendConstraint(true, 1f); return "void-ok";
+                case 253: return Describe(new global::YamaEngine.Physics.RopeSimulationSystem().AddNode(global::System.Numerics.Vector3.One, 1f, 1f));
+                case 254: new global::YamaEngine.Physics.RopeSimulationSystem().AddSegment(1, 1, 1f, 1f); return "void-ok";
+                case 255: new global::YamaEngine.Physics.RopeSimulationSystem().Step(1f); return "void-ok";
+                case 256: return Describe(new global::YamaEngine.Physics.RopeSimulationSystem().GetNodePosition(1));
+                case 257: new global::YamaEngine.Physics.RopeSimulationSystem().SetNodePosition(1, global::System.Numerics.Vector3.One); return "void-ok";
+                case 258: new global::YamaEngine.Physics.RopeSimulationSystem().PinNode(1); return "void-ok";
+                case 259: new global::YamaEngine.Physics.RopeSimulationSystem().UnpinNode(1); return "void-ok";
+                case 260: new global::YamaEngine.Physics.RopeSimulationSystem().ApplyImpulse(1, global::System.Numerics.Vector3.One); return "void-ok";
+                case 261: new global::YamaEngine.Physics.RopeSimulationSystem().ApplyForce(1, global::System.Numerics.Vector3.One, 1f); return "void-ok";
+                case 262: return Describe(new global::YamaEngine.Physics.RopeSimulationSystem().GetPositions());
+                case 263: return Describe(global::YamaEngine.Physics.UnityFixedJoint.Create(default(global::YamaEngine.Physics.PhysicsSystemHandle), 1u, 1u));
+                case 264: new global::YamaEngine.PluginSystem.PatchContext().SetReturnValue(null); return "void-ok";
+                case 265: new global::YamaEngine.PluginSystem.PatchContext().SetArgument(1, null); return "void-ok";
+                case 266: return Describe(new global::YamaEngine.PluginSystem.ContentPatcher().EnablePatch("{}"));
+                case 267: return Describe(new global::YamaEngine.PluginSystem.ContentPatcher().DisablePatch("{}"));
+                case 268: return Describe(new global::YamaEngine.PluginSystem.ContentPatcher().GetPatchesByPlugin("{}"));
+                case 269: return Describe(new global::YamaEngine.PluginSystem.ContentPatcher().GetAllPatches());
+                case 270: return Describe(new global::YamaEngine.PluginSystem.ContentPatcher().GetStats());
+                case 271: new global::YamaEngine.PluginSystem.ContentPatcher().ClearAll(); return "void-ok";
+                case 272: return Describe(new global::YamaEngine.PluginSystem.PatchContext().ReturnValue);
+                case 273: return Describe(new global::YamaEngine.PluginSystem.PatchContext().Instance);
+                case 274: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().RollbackPlugin("{}"));
+                case 275: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().GetReviews("{}"));
+                case 276: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().ReportReview("{}", "{}"));
+                case 277: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().ReplyToReview("{}", new global::YamaEngine.PluginSystem.PluginReview()));
+                case 278: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().ModerateReview("{}", default(global::YamaEngine.PluginSystem.ReviewStatus)));
+                case 279: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().CalculateRating("{}"));
+                case 280: new global::YamaEngine.PluginSystem.PluginMarket().ClearSearchCache(); return "void-ok";
+                case 281: new global::YamaEngine.PluginSystem.PluginMarket().ClearDetailCache(); return "void-ok";
+                case 282: new global::YamaEngine.PluginSystem.PluginMarket().ClearAllCache(); return "void-ok";
+                case 283: return Describe(new global::YamaEngine.PluginSystem.PluginMarket().GetStats());
+                case 284: return Describe(new global::YamaEngine.PluginSystem.MarketPluginInfo().DownloadSize);
+                case 285: return Describe(new global::YamaEngine.PluginSystem.MarketPluginInfo().DownloadCount);
+                case 286: return Describe(global::YamaEngine.Reality.ContactFriction.InsideCone(default(global::YamaEngine.Reality.RVec3), 1f, 1f));
+                case 287: return Describe(global::YamaEngine.Reality.YrFluidRigid.SurfaceVelocity(new global::YamaEngine.Reality.RigidBody3D(), default(global::YamaEngine.Reality.RVec3)));
+                case 288: new global::YamaEngine.Reality.YrShapeMatch().Solve(new float[] { 1f }, new float[] { 1f }, new float[] { 1f }); return "void-ok";
+                case 289: return Describe(new global::YamaEngine.Reality.YrShapeMatch().Count);
+                case 290: return Describe(new global::YamaEngine.Reality.YrVolumeConstraint().Volume(1, new float[] { 1f }, new float[] { 1f }, new float[] { 1f }));
+                case 291: return Describe(new global::YamaEngine.Reality.YrVolumeConstraint().TotalVolume(new float[] { 1f }, new float[] { 1f }, new float[] { 1f }));
+                case 292: return Describe(new global::YamaEngine.Reality.YrVolumeConstraint().Gradients(1, new float[] { 1f }, new float[] { 1f }, new float[] { 1f }));
+                case 293: return Describe(new global::YamaEngine.Reality.YrVolumeConstraint().TetrahedronCount);
+                case 294: return Describe(new global::YamaEngine.Reality.YrVolumeConstraint().Compliance);
+                case 295: new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Initialize(); return "void-ok";
+                case 296: new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).SetMaterial(default(global::YamaEngine.Rendering.DeferredMaterialUBO)); return "void-ok";
+                case 297: new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHICommandList(), default(global::YamaEngine.Rendering.DeferredLightingUBO)); return "void-ok";
+                case 298: new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose(); return "void-ok";
+                case 299: return Describe(new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Plan);
+                case 300: return Describe(new global::YamaEngine.Rendering.DeferredGpuRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).TargetCount);
+                case 301: return Describe(new global::YamaEngine.Rendering.DOFProcessorConfig().ComputeCoCPhysical(1f, 1f, 1f, 1f));
+                case 302: return Describe(new global::YamaEngine.Rendering.DOFProcessorConfig().ComputeCoCSmoothstep(1f));
+                case 303: new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHITexture(), new global::YamaEngine.RHI.RHITexture(), global::System.Numerics.Matrix4x4.Identity); return "void-ok";
+                case 304: new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1); return "void-ok";
+                case 305: new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose(); return "void-ok";
+                case 306: return Describe(new global::YamaEngine.Rendering.DepthOfFieldProcessor(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Config);
+                case 307: new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).Update(1f); return "void-ok";
+                case 308: new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).UpsampleToOutput(); return "void-ok";
+                case 309: return Describe(new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).GetStats());
+                case 310: new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).Dispose(); return "void-ok";
+                case 311: return Describe(new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).CurrentScale);
+                case 312: return Describe(new global::YamaEngine.Rendering.DynamicResolutionScaler(new global::YamaEngine.RHI.RHIDevice()).CurrentWidth);
+                case 313: return Describe(global::YamaEngine.Rendering.IrisRefraction.RefractIrisUV(global::System.Numerics.Vector2.One, 1f, 1f));
+                case 314: return Describe(global::YamaEngine.Rendering.IrisRefraction.ComputeCorneaNormal(global::System.Numerics.Vector2.One, global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One));
+                case 315: new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Initialize(); return "void-ok";
+                case 316: new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).SetPupilSize(1f); return "void-ok";
+                case 317: new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).SetLookAt(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One); return "void-ok";
+                case 318: new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Render(new global::YamaEngine.RHI.RHICommandList(), new global::YamaEngine.Rendering.CameraData(), 1); return "void-ok";
+                case 319: new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Dispose(); return "void-ok";
+                case 320: return Describe(new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).Parameters);
+                case 321: return Describe(new global::YamaEngine.Rendering.EyeRenderingSystem(new global::YamaEngine.RHI.RHIDevice()).SpecParams);
+                case 322: return Describe(global::YamaEngine.Rendering.LightweightLightingConfig.AutoDetect(1, 1));
+                case 323: return Describe(global::YamaEngine.Rendering.ToneMapper.ACESFilm(global::System.Numerics.Vector3.One, 1f));
+                case 324: return Describe(global::YamaEngine.Rendering.ToneMapper.Reinhard(global::System.Numerics.Vector3.One, 1f));
+                case 325: return Describe(global::YamaEngine.Rendering.ToneMapper.Linear(global::System.Numerics.Vector3.One, 1f));
+                case 326: new global::YamaEngine.Rendering.LUTColorGrading(new global::YamaEngine.Rendering.LightweightLightingConfig()).UpdateLUT(); return "void-ok";
+                case 327: return Describe(new global::YamaEngine.Rendering.LUTColorGrading(new global::YamaEngine.Rendering.LightweightLightingConfig()).SampleLUT(global::System.Numerics.Vector3.One));
+                case 328: new global::YamaEngine.Rendering.LUTColorGrading(new global::YamaEngine.Rendering.LightweightLightingConfig()).LoadPreset(default(global::YamaEngine.Rendering.ColorGradingPreset)); return "void-ok";
+                case 329: return Describe(new global::YamaEngine.Rendering.VolumetricLightBeam(new global::YamaEngine.Rendering.LightweightLightingConfig()).ComputeBeamContribution(global::System.Numerics.Vector3.One));
+                case 330: return Describe(new global::YamaEngine.Rendering.AtmosphericScatteringApprox(new global::YamaEngine.Rendering.LightweightLightingConfig()).ComputeSkyColor(global::System.Numerics.Vector3.One));
+                case 331: return Describe(new global::YamaEngine.Rendering.AtmosphericScatteringApprox(new global::YamaEngine.Rendering.LightweightLightingConfig()).ComputeFogColor(global::System.Numerics.Vector3.One, 1f, 1f));
+                case 332: return Describe(new global::YamaEngine.Rendering.LightweightBloom(new global::YamaEngine.Rendering.LightweightLightingConfig()).Composite(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One));
+                case 333: return Describe(new global::YamaEngine.Rendering.LightweightLightingPipeline().EstimateCostMS(1, 1));
+                case 334: new global::YamaEngine.Rendering.CameraMotionData().CalculateVelocities(1f); return "void-ok";
+                case 335: return Describe(new global::YamaEngine.Rendering.CameraMotionData().EstimateMaxScreenVelocity(1, 1f));
+                case 336: new global::YamaEngine.Rendering.MotionBlurSystem(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHITexture(), new global::YamaEngine.RHI.RHITexture(), new global::YamaEngine.RHI.RHITexture()); return "void-ok";
+                case 337: new global::YamaEngine.Rendering.MotionBlurSystem(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1); return "void-ok";
+                case 338: new global::YamaEngine.Rendering.MotionBlurSystem(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose(); return "void-ok";
+                case 339: return Describe(new global::YamaEngine.Rendering.CameraMotionData().AngularVelocity);
+                case 340: return Describe(new global::YamaEngine.Rendering.CameraMotionData().LinearVelocity);
+                case 341: return Describe(new global::YamaEngine.Rendering.ResolutionRegion().ContainsPoint(1f, 1f));
+                case 342: return Describe(new global::YamaEngine.Rendering.ResolutionRegion().GetWeight(1f, 1f));
+                case 343: new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).UpdateGaze(1f, 1f); return "void-ok";
+                case 344: new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).SetRenderTargetsForRegion(1); return "void-ok";
+                case 345: new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Composite(); return "void-ok";
+                case 346: new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1); return "void-ok";
+                case 347: new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Dispose(); return "void-ok";
+                case 348: return Describe(new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Width);
+                case 349: return Describe(new global::YamaEngine.Rendering.MultiResolutionRenderer(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Height);
+                case 350: return Describe(new global::YamaEngine.Rendering.RenderGapReport().Summary());
+                case 351: return Describe(new global::YamaEngine.Rendering.RenderGapReport().GapCount);
+                case 352: new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).Build(new float[] { 1f }, 1, 1); return "void-ok";
+                case 353: return Describe(new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).SampleDepth(1, 1f, 1f));
+                case 354: new global::YamaEngine.Rendering.FSR2Upscaler(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).ResetHistory(); return "void-ok";
+                case 355: return Describe(new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).MipLevels);
+                case 356: return Describe(new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).RequestPage(1, 1, 1, 1, 1));
+                case 357: new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).MarkPageResident(1L); return "void-ok";
+                case 358: new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).MarkPageDirty(1L, 1); return "void-ok";
+                case 359: new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).MarkAllDirty(1); return "void-ok";
+                case 360: return Describe(new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).FindPhysicalPage(1, 1, 1, 1));
+                case 361: return Describe(new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).GetPagesNeedingRasterization());
+                case 362: return Describe(new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).GetClippedRangeUV(global::System.Numerics.Vector2.One, 1, 1));
+                case 363: new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).BeginFrame(); return "void-ok";
+                case 364: return Describe(new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).IsPageCached(1L));
+                case 365: new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).EndFrame(); return "void-ok";
+                case 366: return Describe(new global::YamaEngine.Rendering.VisibilityCache(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).GetHitRate());
+                case 367: new global::YamaEngine.Rendering.PageStreaming(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).EnqueueRequest(1L, 1f, 1); return "void-ok";
+                case 368: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.ACESFit(global::System.Numerics.Vector3.One));
+                case 369: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.ACESFilmic(global::System.Numerics.Vector3.One));
+                case 370: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.Reinhard(global::System.Numerics.Vector3.One));
+                case 371: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.ReinhardExtended(global::System.Numerics.Vector3.One, 1f));
+                case 372: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.Hable(global::System.Numerics.Vector3.One));
+                case 373: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.AgX(global::System.Numerics.Vector3.One));
+                case 374: return Describe(global::YamaEngine.Rendering.ToneMappingFunctions.UEFourToneMap(global::System.Numerics.Vector3.One));
+                case 375: new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Execute(new global::YamaEngine.RHI.RHITexture()); return "void-ok";
+                case 376: return Describe(new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).ApplyToneMappingCPU(global::System.Numerics.Vector3.One));
+                case 377: new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Resize(1, 1); return "void-ok";
+                case 378: return Describe(new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).Config);
+                case 379: return Describe(new global::YamaEngine.Rendering.ToneMappingStack(new global::YamaEngine.RHI.RHIDevice(), 1, 1).AverageLuminance);
+                case 380: return Describe(global::YamaEngine.Rendering.CloudDensitySampler.FBM(global::System.Numerics.Vector3.One, 1));
+                case 381: new global::YamaEngine.Rendering.VolumetricCloudConfig().ApplyPreset(default(global::YamaEngine.Rendering.CloudPreset)); return "void-ok";
+                case 382: return Describe(new global::YamaEngine.Rendering.CloudSimulation().SampleCloudDensity(global::System.Numerics.Vector3.One));
+                case 383: return Describe(new global::YamaEngine.Rendering.CloudSimulation().RenderCloud(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, 1f, global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One));
+                case 384: new global::YamaEngine.Rendering.RippleSimulation(new global::YamaEngine.RHI.RHIDevice()).AddImpulse(global::System.Numerics.Vector2.One, 1f, 1f); return "void-ok";
+                case 385: new global::YamaEngine.Rendering.RippleSimulation(new global::YamaEngine.RHI.RHIDevice()).Update(new global::YamaEngine.RHI.RHICommandList(), 1f, 1f, global::System.Numerics.Vector2.One); return "void-ok";
+                case 386: new global::YamaEngine.Rendering.RippleSimulation(new global::YamaEngine.RHI.RHIDevice()).Dispose(); return "void-ok";
+                case 387: new global::YamaEngine.Rendering.FoamSimulation(new global::YamaEngine.RHI.RHIDevice()).Update(new global::YamaEngine.RHI.RHICommandList(), default(global::YamaEngine.RHI.RHIDescriptorHandle), 1f, 1f, global::System.Numerics.Vector2.One); return "void-ok";
+                case 388: new global::YamaEngine.Rendering.FoamSimulation(new global::YamaEngine.RHI.RHIDevice()).Dispose(); return "void-ok";
+                case 389: new global::YamaEngine.Rendering.WetnessMap(new global::YamaEngine.RHI.RHIDevice()).Update(new global::YamaEngine.RHI.RHICommandList(), 1f); return "void-ok";
+                case 390: new global::YamaEngine.Rendering.WetnessMap(new global::YamaEngine.RHI.RHIDevice()).AddWetSpot(global::System.Numerics.Vector2.One, 1f); return "void-ok";
+                case 391: new global::YamaEngine.Rendering.WetnessMap(new global::YamaEngine.RHI.RHIDevice()).Dispose(); return "void-ok";
+                case 392: new global::YamaEngine.Rendering.WaterBodyInteraction(default(global::YamaEngine.Rendering.WaterBodyType)).ApplyDefaults(); return "void-ok";
+                case 393: new global::YamaEngine.Rendering.WaterInteractionSystem(new global::YamaEngine.RHI.RHIDevice(), default(global::YamaEngine.Rendering.WaterBodyType)).Initialize(); return "void-ok";
+                case 394: new global::YamaEngine.Rendering.WaterInteractionSystem(new global::YamaEngine.RHI.RHIDevice(), default(global::YamaEngine.Rendering.WaterBodyType)).ApplyBodyToSubsystems(); return "void-ok";
+                case 395: new global::YamaEngine.Rendering.WaterInteractionSystem(new global::YamaEngine.RHI.RHIDevice(), default(global::YamaEngine.Rendering.WaterBodyType)).Update(1f, new global::YamaEngine.ECS.EntityComponentSystem()); return "void-ok";
+                case 396: new global::YamaEngine.Runtime.AsyncComputeManager().Start(); return "void-ok";
+                case 397: new global::YamaEngine.Runtime.AsyncComputeManager().Stop(); return "void-ok";
+                case 398: return Describe(new global::YamaEngine.Runtime.AsyncComputeManager().GetStats());
+                case 399: new global::YamaEngine.Runtime.AsyncComputeManager().Dispose(); return "void-ok";
+                case 400: return Describe(new global::YamaEngine.Runtime.AsyncComputeManager().ComputeQueue);
+                case 401: return Describe(new global::YamaEngine.Runtime.AsyncComputeManager().GraphScheduler);
+                case 402: return Describe(new global::YamaEngine.Testing.AdvancedAutomationRunner().Run(new global::YamaEngine.Testing.AutomationRunFilter()));
+                case 403: new global::YamaEngine.UI.ColorRamp().AddStop(1f, global::System.Numerics.Vector4.One); return "void-ok";
+                case 404: return Describe(new global::YamaEngine.UI.ColorRamp().Sample(1f));
+                case 405: return Describe(new global::YamaEngine.UI.CPUParticles2D("{}").GetParticles());
+                case 406: new global::YamaEngine.UI.CPUParticles2D("{}").Update(1f); return "void-ok";
+                case 407: new global::YamaEngine.UI.CPUParticles2D("{}").Restart(); return "void-ok";
+                case 408: return Describe(new global::YamaEngine.UI.ColorRamp().StopCount);
+                case 409: return Describe(new global::YamaEngine.UI.CPUParticles2D("{}").OneShot);
+                case 410: new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Dispose(); return "void-ok";
+                case 411: new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Update(1f, global::System.Numerics.Vector2.One); return "void-ok";
+                case 412: new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Tick(1f); return "void-ok";
+                case 413: return Describe(new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).GetCanvas(1));
+                case 414: new global::YamaEngine.UI.EcsUIBridge(new global::YamaEngine.ECS.EntityComponentSystem()).Cleanup(); return "void-ok";
+                case 415: return Describe(global::YamaEngine.UI.ParallaxBackground.PredictScreenOffset(global::System.Numerics.Vector2.One, global::System.Numerics.Vector2.One, global::System.Numerics.Vector2.One));
+                case 416: new global::YamaEngine.UI.ParallaxBackground("{}").UpdateScroll(); return "void-ok";
+                case 417: return Describe(new global::YamaEngine.UI.ParallaxBackground("{}").Layer);
+                case 418: return Describe(new global::YamaEngine.UI.ParallaxBackground("{}").Camera);
+                case 419: new global::YamaEngine.UI.RigidBodyWorld().AddBody(new global::YamaEngine.UI.RigidBody2D()); return "void-ok";
+                case 420: new global::YamaEngine.UI.RigidBodyWorld().Step(1f); return "void-ok";
+                case 421: return Describe(new global::YamaEngine.UI.RigidBodyWorld().BodyCount);
+                case 422: return Describe(new global::YamaEngine.UI.RigidBodyWorld().StaticCount);
+                case 423: return Describe(new global::YamaEngine.UI.TextBox().DisplayText);
+                case 424: global::YamaEngine.UI.TileMapAutotileExtensions.SetAutoTileRules(new global::YamaEngine.UI.TileMap(), new global::YamaEngine.UI.AutoTileRules()); return "void-ok";
+                case 425: return Describe(global::YamaEngine.UI.TileMapAutotileExtensions.GetAutoTileRules(new global::YamaEngine.UI.TileMap()));
+                case 426: global::YamaEngine.UI.TileMapAutotileExtensions.ClearAutoTileRules(new global::YamaEngine.UI.TileMap()); return "void-ok";
+                case 427: new global::YamaEngine.UI.AutoTileRules().AddCandidate(1, default(global::YamaEngine.UI.TileNeighbor)); return "void-ok";
+                case 428: return Describe(new global::YamaEngine.UI.AutoTileRules().PickTileForMask(default(global::YamaEngine.UI.TileNeighbor)));
+                case 429: return Describe(new global::YamaEngine.UI.AutoTileCandidate(1, default(global::YamaEngine.UI.TileNeighbor)).TileId);
+                case 430: return Describe(new global::YamaEngine.UI.AutoTileCandidate(1, default(global::YamaEngine.UI.TileNeighbor)).TemplateMask);
+                case 431: return Describe(new global::YamaEngine.UI.WidgetTree().RemoveRoot(new global::YamaEngine.UI.WidgetBase()));
+                case 432: new global::YamaEngine.UI.WidgetTree().Clear(); return "void-ok";
+                case 433: new global::YamaEngine.UI.WidgetTree().MarkLayoutDirty(); return "void-ok";
+                case 434: return Describe(new global::YamaEngine.UI.WidgetTree().GetSortedRoots());
+                case 435: return Describe(new global::YamaEngine.UI.WidgetTree().GetTotalWidgetCount());
+                case 436: return Describe(new global::YamaEngine.UI.WidgetTree().FindWidgetByName("{}"));
+                case 437: new global::YamaEngine.UI.WidgetTree().UpdateLayout(); return "void-ok";
+                case 438: new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).Initialize(1f, 1f); return "void-ok";
+                case 439: return Describe(new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).CreateCanvas("{}"));
+                case 440: new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).RemoveCanvas(new global::YamaEngine.UI.CanvasPanel()); return "void-ok";
+                case 441: return Describe(new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).GetCanvases());
+                case 442: return Describe(new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).AddToViewport(new global::YamaEngine.UI.WidgetBase()));
                 default: return null;
             }
         }
 
         public static string[] ExecuteAll()
         {
-            var r = new string[466];
+            var r = new string[443];
             for (int i = 0; i < Count; i++) r[i] = Execute(i) ?? "null";
             return r;
         }

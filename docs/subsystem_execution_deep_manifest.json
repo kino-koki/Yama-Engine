@@ -1167,42 +1167,6 @@
    "candidates": 19
   },
   {
-   "kind": "im",
-   "type": "YamaEngine.Core.TaskHandle",
-   "member": "Wait",
-   "expr": "new global::YamaEngine.Core.TaskHandle().Wait()",
-   "ret": "void",
-   "name": "YamaEngine.Core.TaskHandle.Wait#0",
-   "file": "YamaEngine/Core/ThreadPoolManager.cs",
-   "lines": 244,
-   "domain": "Core",
-   "candidates": 3
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Core.TaskHandle",
-   "member": "Wait",
-   "expr": "new global::YamaEngine.Core.TaskHandle().Wait(1)",
-   "ret": "bool",
-   "name": "YamaEngine.Core.TaskHandle.Wait#1",
-   "file": "YamaEngine/Core/ThreadPoolManager.cs",
-   "lines": 244,
-   "domain": "Core",
-   "candidates": 3
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.Core.TaskHandle",
-   "member": "Name",
-   "expr": "new global::YamaEngine.Core.TaskHandle().Name",
-   "ret": "string",
-   "name": "YamaEngine.Core.TaskHandle.Name#2",
-   "file": "YamaEngine/Core/ThreadPoolManager.cs",
-   "lines": 244,
-   "domain": "Core",
-   "candidates": 3
-  },
-  {
    "kind": "ip",
    "type": "YamaEngine.Diagnostics.ProjectDiagnosticsOptions",
    "member": "Assets",
@@ -1336,66 +1300,6 @@
   },
   {
    "kind": "im",
-   "type": "YamaEngine.Editor.EditorSceneController",
-   "member": "Dispose",
-   "expr": "new global::YamaEngine.Editor.EditorSceneController().Dispose()",
-   "ret": "void",
-   "name": "YamaEngine.Editor.EditorSceneController.Dispose#0",
-   "file": "YamaEngine/Editor/EditorSceneController.cs",
-   "lines": 488,
-   "domain": "Editor",
-   "candidates": 7
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Editor.EditorSceneController",
-   "member": "MarkDirty",
-   "expr": "new global::YamaEngine.Editor.EditorSceneController().MarkDirty()",
-   "ret": "void",
-   "name": "YamaEngine.Editor.EditorSceneController.MarkDirty#1",
-   "file": "YamaEngine/Editor/EditorSceneController.cs",
-   "lines": 488,
-   "domain": "Editor",
-   "candidates": 7
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Editor.EditorSceneController",
-   "member": "ClearDirty",
-   "expr": "new global::YamaEngine.Editor.EditorSceneController().ClearDirty()",
-   "ret": "void",
-   "name": "YamaEngine.Editor.EditorSceneController.ClearDirty#2",
-   "file": "YamaEngine/Editor/EditorSceneController.cs",
-   "lines": 488,
-   "domain": "Editor",
-   "candidates": 7
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.Editor.EditorSceneController",
-   "member": "SceneManager",
-   "expr": "new global::YamaEngine.Editor.EditorSceneController().SceneManager",
-   "ret": "SceneManager",
-   "name": "YamaEngine.Editor.EditorSceneController.SceneManager#3",
-   "file": "YamaEngine/Editor/EditorSceneController.cs",
-   "lines": 488,
-   "domain": "Editor",
-   "candidates": 7
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.Editor.EditorSceneController",
-   "member": "CurrentScenePath",
-   "expr": "new global::YamaEngine.Editor.EditorSceneController().CurrentScenePath",
-   "ret": "string?",
-   "name": "YamaEngine.Editor.EditorSceneController.CurrentScenePath#4",
-   "file": "YamaEngine/Editor/EditorSceneController.cs",
-   "lines": 488,
-   "domain": "Editor",
-   "candidates": 7
-  },
-  {
-   "kind": "im",
    "type": "YamaEngine.Editor.LevelEditor.PrefabInstance",
    "member": "AddOverride",
    "expr": "new global::YamaEngine.Editor.LevelEditor.PrefabInstance().AddOverride(\"{}\", \"{}\", \"{}\")",
@@ -1525,18 +1429,6 @@
    "lines": 445,
    "domain": "Editor",
    "candidates": 12
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Editor.Panels.TimelineEditorPanel",
-   "member": "Reset",
-   "expr": "new global::YamaEngine.Editor.Panels.TimelineEditorPanel().Reset()",
-   "ret": "void",
-   "name": "YamaEngine.Editor.Panels.TimelineEditorPanel.Reset#0",
-   "file": "YamaEngine/Editor/Panels/TimelineEditorPanel.cs",
-   "lines": 267,
-   "domain": "Editor",
-   "candidates": 1
   },
   {
    "kind": "im",
@@ -1828,39 +1720,15 @@
   },
   {
    "kind": "im",
-   "type": "YamaEngine.Localization.LocalizedTextAsset",
-   "member": "SetTextPath",
-   "expr": "new global::YamaEngine.Localization.LocalizedTextAsset().SetTextPath(\"{}\", \"{}\")",
-   "ret": "void",
-   "name": "YamaEngine.Localization.LocalizedTextAsset.SetTextPath#0",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 12
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizedTextAsset",
-   "member": "SetTextContent",
-   "expr": "new global::YamaEngine.Localization.LocalizedTextAsset().SetTextContent(\"{}\", \"{}\")",
-   "ret": "void",
-   "name": "YamaEngine.Localization.LocalizedTextAsset.SetTextContent#1",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 12
-  },
-  {
-   "kind": "im",
    "type": "YamaEngine.Localization.LocalizationAssetRegistry",
    "member": "GetAsset",
    "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAsset(\"{}\")",
    "ret": "LocalizationAsset?",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.GetAsset#2",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.GetAsset#0",
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 12
+   "candidates": 8
   },
   {
    "kind": "im",
@@ -1868,11 +1736,11 @@
    "member": "GetAssetsByType",
    "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAssetsByType(default(global::YamaEngine.Localization.LocalizationAssetType))",
    "ret": "IEnumerable<LocalizationAsset>",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.GetAssetsByType#3",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.GetAssetsByType#1",
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 12
+   "candidates": 8
   },
   {
    "kind": "im",
@@ -1880,11 +1748,11 @@
    "member": "CreateAudioAsset",
    "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateAudioAsset(\"{}\")",
    "ret": "LocalizedAudioAsset",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateAudioAsset#4",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateAudioAsset#2",
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 12
+   "candidates": 8
   },
   {
    "kind": "im",
@@ -1892,11 +1760,11 @@
    "member": "CreateImageAsset",
    "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateImageAsset(\"{}\")",
    "ret": "LocalizedImageAsset",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateImageAsset#5",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateImageAsset#3",
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 12
+   "candidates": 8
   },
   {
    "kind": "im",
@@ -1904,11 +1772,11 @@
    "member": "CreateVideoAsset",
    "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateVideoAsset(\"{}\")",
    "ret": "LocalizedVideoAsset",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateVideoAsset#6",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateVideoAsset#4",
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 12
+   "candidates": 8
   },
   {
    "kind": "im",
@@ -1916,35 +1784,35 @@
    "member": "CreateFontAsset",
    "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateFontAsset(\"{}\")",
    "ret": "LocalizedFontAsset",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateFontAsset#7",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateFontAsset#5",
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 12
+   "candidates": 8
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.Localization.LocalizedTextAsset",
-   "member": "SupportsRichText",
-   "expr": "new global::YamaEngine.Localization.LocalizedTextAsset().SupportsRichText",
-   "ret": "bool",
-   "name": "YamaEngine.Localization.LocalizedTextAsset.SupportsRichText#8",
+   "type": "YamaEngine.Localization.FontConfig",
+   "member": "FallbackFont",
+   "expr": "new global::YamaEngine.Localization.FontConfig().FallbackFont",
+   "ret": "string?",
+   "name": "YamaEngine.Localization.FontConfig.FallbackFont#6",
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 12
+   "candidates": 8
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.Localization.LocalizedTextAsset",
-   "member": "SupportsMarkdown",
-   "expr": "new global::YamaEngine.Localization.LocalizedTextAsset().SupportsMarkdown",
-   "ret": "bool",
-   "name": "YamaEngine.Localization.LocalizedTextAsset.SupportsMarkdown#9",
+   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
+   "member": "AssetCount",
+   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().AssetCount",
+   "ret": "int",
+   "name": "YamaEngine.Localization.LocalizationAssetRegistry.AssetCount#7",
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 12
+   "candidates": 8
   },
   {
    "kind": "im",
@@ -2680,42 +2548,6 @@
   },
   {
    "kind": "im",
-   "type": "YamaEngine.Physics.CCDSystem",
-   "member": "Reset",
-   "expr": "new global::YamaEngine.Physics.CCDSystem().Reset()",
-   "ret": "void",
-   "name": "YamaEngine.Physics.CCDSystem.Reset#0",
-   "file": "YamaEngine/Physics/CCDSystem.cs",
-   "lines": 322,
-   "domain": "Physics",
-   "candidates": 3
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.Physics.CCDSystem",
-   "member": "HasCCDThisFrame",
-   "expr": "new global::YamaEngine.Physics.CCDSystem().HasCCDThisFrame",
-   "ret": "bool",
-   "name": "YamaEngine.Physics.CCDSystem.HasCCDThisFrame#1",
-   "file": "YamaEngine/Physics/CCDSystem.cs",
-   "lines": 322,
-   "domain": "Physics",
-   "candidates": 3
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.Physics.CCDSystem",
-   "member": "Config",
-   "expr": "new global::YamaEngine.Physics.CCDSystem().Config",
-   "ret": "CCDConfig",
-   "name": "YamaEngine.Physics.CCDSystem.Config#2",
-   "file": "YamaEngine/Physics/CCDSystem.cs",
-   "lines": 322,
-   "domain": "Physics",
-   "candidates": 3
-  },
-  {
-   "kind": "im",
    "type": "YamaEngine.Physics.ClothSimulationSystem",
    "member": "AddConstraint",
    "expr": "new global::YamaEngine.Physics.ClothSimulationSystem().AddConstraint(1, 1, 1f, default(global::YamaEngine.Physics.ClothPBDConstraintType), 1f)",
@@ -3060,7 +2892,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 18
+   "candidates": 17
   },
   {
    "kind": "im",
@@ -3072,7 +2904,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 18
+   "candidates": 17
   },
   {
    "kind": "im",
@@ -3084,7 +2916,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 18
+   "candidates": 17
   },
   {
    "kind": "im",
@@ -3096,7 +2928,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 18
+   "candidates": 17
   },
   {
    "kind": "im",
@@ -3108,7 +2940,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 18
+   "candidates": 17
   },
   {
    "kind": "im",
@@ -3120,7 +2952,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 18
+   "candidates": 17
   },
   {
    "kind": "im",
@@ -3132,7 +2964,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 18
+   "candidates": 17
   },
   {
    "kind": "im",
@@ -3144,19 +2976,7 @@
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 18
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Physics.Real.PhysicsComponent",
-   "member": "RemoveCollider",
-   "expr": "new global::YamaEngine.Physics.Real.PhysicsComponent().RemoveCollider(new global::YamaEngine.Physics.Real.Collider())",
-   "ret": "void",
-   "name": "YamaEngine.Physics.Real.PhysicsComponent.RemoveCollider#8",
-   "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
-   "lines": 275,
-   "domain": "Physics",
-   "candidates": 18
+   "candidates": 17
   },
   {
    "kind": "im",
@@ -3164,11 +2984,11 @@
    "member": "Dispose",
    "expr": "new global::YamaEngine.Physics.Real.PhysicsComponent().Dispose()",
    "ret": "void",
-   "name": "YamaEngine.Physics.Real.PhysicsComponent.Dispose#9",
+   "name": "YamaEngine.Physics.Real.PhysicsComponent.Dispose#8",
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 18
+   "candidates": 17
   },
   {
    "kind": "ip",
@@ -3176,11 +2996,11 @@
    "member": "Name",
    "expr": "new global::YamaEngine.Physics.Real.PhysicsComponent().Name",
    "ret": "string",
-   "name": "YamaEngine.Physics.Real.PhysicsComponent.Name#10",
+   "name": "YamaEngine.Physics.Real.PhysicsComponent.Name#9",
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 18
+   "candidates": 17
   },
   {
    "kind": "ip",
@@ -3188,11 +3008,11 @@
    "member": "Material",
    "expr": "new global::YamaEngine.Physics.Real.PhysicsComponent().Material",
    "ret": "PhysicsMaterial?",
-   "name": "YamaEngine.Physics.Real.PhysicsComponent.Material#11",
+   "name": "YamaEngine.Physics.Real.PhysicsComponent.Material#10",
    "file": "YamaEngine/Physics/Real/PhysicsComponent.cs",
    "lines": 275,
    "domain": "Physics",
-   "candidates": 18
+   "candidates": 17
   },
   {
    "kind": "im",
@@ -3348,91 +3168,7 @@
    "file": "YamaEngine/Physics/UnityJointSystem.cs",
    "lines": 446,
    "domain": "Physics",
-   "candidates": 20
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Physics.UnityHingeJoint",
-   "member": "SetLimits",
-   "expr": "new global::YamaEngine.Physics.UnityHingeJoint().SetLimits(1f, 1f)",
-   "ret": "void",
-   "name": "YamaEngine.Physics.UnityHingeJoint.SetLimits#1",
-   "file": "YamaEngine/Physics/UnityJointSystem.cs",
-   "lines": 446,
-   "domain": "Physics",
-   "candidates": 20
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Physics.UnityHingeJoint",
-   "member": "SetMotor",
-   "expr": "new global::YamaEngine.Physics.UnityHingeJoint().SetMotor(default(global::YamaEngine.Physics.JointDrive))",
-   "ret": "void",
-   "name": "YamaEngine.Physics.UnityHingeJoint.SetMotor#2",
-   "file": "YamaEngine/Physics/UnityJointSystem.cs",
-   "lines": 446,
-   "domain": "Physics",
-   "candidates": 20
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Physics.UnityConfigurableJoint",
-   "member": "UpdateConfiguration",
-   "expr": "new global::YamaEngine.Physics.UnityConfigurableJoint().UpdateConfiguration()",
-   "ret": "void",
-   "name": "YamaEngine.Physics.UnityConfigurableJoint.UpdateConfiguration#3",
-   "file": "YamaEngine/Physics/UnityJointSystem.cs",
-   "lines": 446,
-   "domain": "Physics",
-   "candidates": 20
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Physics.UnityConfigurableJoint",
-   "member": "SetTargetPosition",
-   "expr": "new global::YamaEngine.Physics.UnityConfigurableJoint().SetTargetPosition(global::System.Numerics.Vector3.One)",
-   "ret": "void",
-   "name": "YamaEngine.Physics.UnityConfigurableJoint.SetTargetPosition#4",
-   "file": "YamaEngine/Physics/UnityJointSystem.cs",
-   "lines": 446,
-   "domain": "Physics",
-   "candidates": 20
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Physics.UnityConfigurableJoint",
-   "member": "SetTargetVelocity",
-   "expr": "new global::YamaEngine.Physics.UnityConfigurableJoint().SetTargetVelocity(global::System.Numerics.Vector3.One)",
-   "ret": "void",
-   "name": "YamaEngine.Physics.UnityConfigurableJoint.SetTargetVelocity#5",
-   "file": "YamaEngine/Physics/UnityJointSystem.cs",
-   "lines": 446,
-   "domain": "Physics",
-   "candidates": 20
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.Physics.UnityHingeJoint",
-   "member": "Axis",
-   "expr": "new global::YamaEngine.Physics.UnityHingeJoint().Axis",
-   "ret": "Vector3",
-   "name": "YamaEngine.Physics.UnityHingeJoint.Axis#6",
-   "file": "YamaEngine/Physics/UnityJointSystem.cs",
-   "lines": 446,
-   "domain": "Physics",
-   "candidates": 20
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.Physics.UnityHingeJoint",
-   "member": "Anchor",
-   "expr": "new global::YamaEngine.Physics.UnityHingeJoint().Anchor",
-   "ret": "Vector3",
-   "name": "YamaEngine.Physics.UnityHingeJoint.Anchor#7",
-   "file": "YamaEngine/Physics/UnityJointSystem.cs",
-   "lines": 446,
-   "domain": "Physics",
-   "candidates": 20
+   "candidates": 1
   },
   {
    "kind": "im",
@@ -5028,7 +4764,7 @@
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 16
+   "candidates": 7
   },
   {
    "kind": "im",
@@ -5040,7 +4776,7 @@
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 16
+   "candidates": 7
   },
   {
    "kind": "im",
@@ -5052,7 +4788,7 @@
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 16
+   "candidates": 7
   },
   {
    "kind": "im",
@@ -5064,31 +4800,31 @@
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 16
+   "candidates": 7
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.Runtime.ComputeTask",
-   "member": "ShaderName",
-   "expr": "new global::YamaEngine.Runtime.ComputeTask().ShaderName",
-   "ret": "string",
-   "name": "YamaEngine.Runtime.ComputeTask.ShaderName#4",
+   "type": "YamaEngine.Runtime.AsyncComputeManager",
+   "member": "ComputeQueue",
+   "expr": "new global::YamaEngine.Runtime.AsyncComputeManager().ComputeQueue",
+   "ret": "AsyncComputeQueue",
+   "name": "YamaEngine.Runtime.AsyncComputeManager.ComputeQueue#4",
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 16
+   "candidates": 7
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.Runtime.ComputeTask",
-   "member": "ThreadGroupsX",
-   "expr": "new global::YamaEngine.Runtime.ComputeTask().ThreadGroupsX",
-   "ret": "int",
-   "name": "YamaEngine.Runtime.ComputeTask.ThreadGroupsX#5",
+   "type": "YamaEngine.Runtime.AsyncComputeManager",
+   "member": "GraphScheduler",
+   "expr": "new global::YamaEngine.Runtime.AsyncComputeManager().GraphScheduler",
+   "ret": "TaskGraphScheduler",
+   "name": "YamaEngine.Runtime.AsyncComputeManager.GraphScheduler#5",
    "file": "YamaEngine/Runtime/AsyncComputeManager.cs",
    "lines": 697,
    "domain": "Runtime",
-   "candidates": 16
+   "candidates": 7
   },
   {
    "kind": "im",
@@ -5304,19 +5040,7 @@
    "file": "YamaEngine/UI/RigidBody2D.cs",
    "lines": 393,
    "domain": "UI",
-   "candidates": 5
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.UI.RigidBodyWorld",
-   "member": "AddStatic",
-   "expr": "new global::YamaEngine.UI.RigidBodyWorld().AddStatic(new global::YamaEngine.UI.PhysicsBody2D())",
-   "ret": "void",
-   "name": "YamaEngine.UI.RigidBodyWorld.AddStatic#1",
-   "file": "YamaEngine/UI/RigidBody2D.cs",
-   "lines": 393,
-   "domain": "UI",
-   "candidates": 5
+   "candidates": 4
   },
   {
    "kind": "im",
@@ -5324,11 +5048,11 @@
    "member": "Step",
    "expr": "new global::YamaEngine.UI.RigidBodyWorld().Step(1f)",
    "ret": "void",
-   "name": "YamaEngine.UI.RigidBodyWorld.Step#2",
+   "name": "YamaEngine.UI.RigidBodyWorld.Step#1",
    "file": "YamaEngine/UI/RigidBody2D.cs",
    "lines": 393,
    "domain": "UI",
-   "candidates": 5
+   "candidates": 4
   },
   {
    "kind": "ip",
@@ -5336,11 +5060,11 @@
    "member": "BodyCount",
    "expr": "new global::YamaEngine.UI.RigidBodyWorld().BodyCount",
    "ret": "int",
-   "name": "YamaEngine.UI.RigidBodyWorld.BodyCount#3",
+   "name": "YamaEngine.UI.RigidBodyWorld.BodyCount#2",
    "file": "YamaEngine/UI/RigidBody2D.cs",
    "lines": 393,
    "domain": "UI",
-   "candidates": 5
+   "candidates": 4
   },
   {
    "kind": "ip",
@@ -5348,11 +5072,11 @@
    "member": "StaticCount",
    "expr": "new global::YamaEngine.UI.RigidBodyWorld().StaticCount",
    "ret": "int",
-   "name": "YamaEngine.UI.RigidBodyWorld.StaticCount#4",
+   "name": "YamaEngine.UI.RigidBodyWorld.StaticCount#3",
    "file": "YamaEngine/UI/RigidBody2D.cs",
    "lines": 393,
    "domain": "UI",
-   "candidates": 5
+   "candidates": 4
   },
   {
    "kind": "ip",
@@ -5596,7 +5320,7 @@
   }
  ],
  "skipped": {
-  "无安全执行入口": 11
+  "无安全执行入口": 15
  },
  "rest": [
   "YamaEngine/AI/EnhancedPerceptionSystem.cs",
