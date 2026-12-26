@@ -1124,7 +1124,6 @@ namespace YamaEngine.UI
         public Color ScrollBarColor = new(0.4f, 0.4f, 0.45f, 0.8f);
         public float ScrollBarWidth = 10f;
         public bool AutoScrollToBottom;
-        private bool _draggingBar;
 
         protected internal override void HandleMouseWheel(WidgetEventArgs e)
         {

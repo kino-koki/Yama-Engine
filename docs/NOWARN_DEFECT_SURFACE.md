@@ -185,3 +185,21 @@ run 591 的 10 条注解显示存量跨类别分批显现：9 条 CS0219 + 1 条
 这批说明两点：一是注解上限让**多个类别的存量同时分批**，不能只看单一类别；
 二是「未使用变量」里也混着真实语义垃圾（空转循环、无效状态机标志、双存储属性），
 不是简单删一行声明就完事。
+
+## 追加 6：第 6 批（run 592）—— 10 条 CS0169 未使用字段
+
+run 592 的 10 条全部是 CS0169（字段从未使用，连赋值都没有），逐个确认在各自作用域内
+无任何其它出现后删除声明：
+
+`RHI/RHIReadbackManager.cs:658` `_frameAssigned`；`Rendering/GeometryBufferGenerator.cs:497`
+`_geometrybufferSkinnedVS`；`Physics/WindFieldSystem.cs:366` `_noiseOffset`；
+`Rendering/ClusterForwardRenderer.cs:687` `_resolvePipeline`；
+`Physics/BroadphaseSystem.cs:957` `_cells`（旁边注释已说明改用 `_sparseCells` 稀疏字典，删除后口径更准）；
+`Rendering/MeshShaderRenderer.cs:799` `_frameCullTimeMs`；`UI/UmgWidgetSystem.cs:1127`
+`_draggingBar`；`Rendering/LightResolveProcessor.cs:350` `_computePipeline`；
+`Vulkan/VulkanQueryPool.cs:925` `_frameStart`；`Rendering/CascadeShadowMapRenderer.cs:1020`
+`_lastCameraPos`（同类兄弟字段 `_lastCameraView` 仍在用，不动）。
+
+至此已按云端逐条证据清掉 **6 批 / 60 条**（首批 4 类探针 40 条中的可见 10 条 +
+后续分批 50 条，口径以各 run 的 annotations 为准）。注解上限 10 条/run 决定了存量只能
+分批显现，**无法从本地静态分析可靠估出剩余总数**，继续按 run 推进，不猜测、不谎报清零。

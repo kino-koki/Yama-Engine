@@ -10,7 +10,7 @@
 | C# 文件 | 31 |
 | 类型声明 | 230 |
 | 公开/受保护成员 | 1753 |
-| 源码行数 | 14487 |
+| 源码行数 | 14486 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 8 |
 | 平均成员/类型 | 7.62 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/UI/UmgWidgetSystem.cs` | 2033 | 51 | 395 |
+| `YamaEngine/UI/UmgWidgetSystem.cs` | 2032 | 51 | 395 |
 | `YamaEngine/UI/UIRendererReal.cs` | 1692 | 13 | 113 |
 | `YamaEngine/UI/WidgetControls.cs` | 1429 | 16 | 212 |
 | `YamaEngine/UI/UILayoutReal.cs` | 1157 | 14 | 103 |
@@ -61,7 +61,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/UI/UmgWidgetSystem.cs` — 2033 行
+- `YamaEngine/UI/UmgWidgetSystem.cs` — 2032 行
 - `YamaEngine/UI/UIRendererReal.cs` — 1692 行
 - `YamaEngine/UI/WidgetControls.cs` — 1429 行
 - `YamaEngine/UI/UILayoutReal.cs` — 1157 行
@@ -264,22 +264,22 @@
 | `HorizontalBoxWidget` | `class` | 3 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1071 |
 | `BorderWidget` | `class` | 7 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1093 |
 | `ScrollBoxWidget` | `class` | 10 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1119 |
-| `BindingMode` | `enum` | 0 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1179 |
-| `Binding` | `class` | 7 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1185 |
-| `BindingManager` | `class` | 5 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1262 |
-| `AnimationTrackType` | `enum` | 0 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1285 |
-| `AnimationTrack` | `struct` | 6 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1288 |
-| `WidgetAnimation` | `class` | 12 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1301 |
-| `SDFFontAtlas` | `class` | 10 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1391 |
-| `GlyphInfo` | `struct` | 5 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1426 |
-| `RichTextSegment` | `struct` | 6 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1436 |
-| `RichTextParser` | `class` | 1 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1447 |
-| `DrawElementType` | `enum` | 0 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1507 |
-| `DrawElement` | `struct` | 10 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1510 |
-| `UmgPaintContext` | `class` | 12 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1528 |
-| `UmgRenderer` | `class` | 12 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1570 |
-| `DPIScaler` | `class` | 8 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1877 |
-| `UmgRoot` | `class` | 23 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1915 |
+| `BindingMode` | `enum` | 0 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1178 |
+| `Binding` | `class` | 7 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1184 |
+| `BindingManager` | `class` | 5 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1261 |
+| `AnimationTrackType` | `enum` | 0 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1284 |
+| `AnimationTrack` | `struct` | 6 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1287 |
+| `WidgetAnimation` | `class` | 12 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1300 |
+| `SDFFontAtlas` | `class` | 10 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1390 |
+| `GlyphInfo` | `struct` | 5 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1425 |
+| `RichTextSegment` | `struct` | 6 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1435 |
+| `RichTextParser` | `class` | 1 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1446 |
+| `DrawElementType` | `enum` | 0 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1506 |
+| `DrawElement` | `struct` | 10 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1509 |
+| `UmgPaintContext` | `class` | 12 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1527 |
+| `UmgRenderer` | `class` | 12 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1569 |
+| `DPIScaler` | `class` | 8 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1876 |
+| `UmgRoot` | `class` | 23 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1914 |
 | `EasingType` | `enum` | 0 | `YamaEngine/UI/WidgetAnimation.cs` | 24 |
 | `WidgetEasing` | `class` | 1 | `YamaEngine/UI/WidgetAnimation.cs` | 51 |
 | `WidgetTrackType` | `enum` | 0 | `YamaEngine/UI/WidgetAnimation.cs` | 98 |

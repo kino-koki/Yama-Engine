@@ -1017,7 +1017,6 @@ namespace YamaEngine.Rendering
         private float _lightIntensity = 5.0f;
 
         // 相机信息（上一帧的，用于稳定投影）
-        private Vector3 _lastCameraPos;
         private Matrix4x4 _lastCameraView;
 
         // 统计

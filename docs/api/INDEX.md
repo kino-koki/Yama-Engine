@@ -59,7 +59,7 @@
 | [Networking](by-subsystem/Networking.md) | 3 | 98 | 820 | 6976 |
 | [Packages](by-subsystem/Packages.md) | 2 | 18 | 111 | 856 |
 | [Particles](by-subsystem/Particles.md) | 16 | 266 | 1824 | 15670 |
-| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6323 | 67249 |
+| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6323 | 67247 |
 | [Platform](by-subsystem/Platform.md) | 7 | 47 | 839 | 5699 |
 | [Platforms](by-subsystem/Platforms.md) | 1 | 16 | 194 | 994 |
 | [PluginSystem](by-subsystem/PluginSystem.md) | 8 | 115 | 903 | 8070 |
@@ -67,9 +67,9 @@
 | [Prefabs](by-subsystem/Prefabs.md) | 1 | 7 | 44 | 563 |
 | [Processing](by-subsystem/Processing.md) | 3 | 50 | 247 | 4605 |
 | [Projects](by-subsystem/Projects.md) | 1 | 2 | 11 | 126 |
-| [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11050 |
+| [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11049 |
 | [Reality](by-subsystem/Reality.md) | 45 | 80 | 688 | 7967 |
-| [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9312 | 99146 |
+| [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9312 | 99141 |
 | [Runtime](by-subsystem/Runtime.md) | 13 | 100 | 641 | 10537 |
 | [Scenes](by-subsystem/Scenes.md) | 3 | 16 | 121 | 2245 |
 | [Scripting](by-subsystem/Scripting.md) | 23 | 224 | 1002 | 11028 |
@@ -78,10 +78,10 @@
 | [Shaders](by-subsystem/Shaders.md) | 3 | 25 | 212 | 2763 |
 | [Skinning](by-subsystem/Skinning.md) | 3 | 7 | 44 | 403 |
 | [Testing](by-subsystem/Testing.md) | 16 | 57 | 230 | 2618 |
-| [UI](by-subsystem/UI.md) | 31 | 230 | 1753 | 14487 |
+| [UI](by-subsystem/UI.md) | 31 | 230 | 1753 | 14486 |
 | [VFX](by-subsystem/VFX.md) | 11 | 177 | 1509 | 9471 |
 | [VisualScript](by-subsystem/VisualScript.md) | 9 | 100 | 831 | 12580 |
-| [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2150 | 20798 |
+| [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2150 | 20797 |
 | [World](by-subsystem/World.md) | 8 | 142 | 1098 | 10793 |
 | [YamaCLI](by-subsystem/YamaCLI.md) | 1 | 1 | 1 | 242 |
 | [YamaCel2DSandbox](by-subsystem/YamaCel2DSandbox.md) | 4 | 4 | 4 | 537 |

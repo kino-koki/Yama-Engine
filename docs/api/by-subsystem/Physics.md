@@ -11,7 +11,7 @@
 | 类型声明 | 696 |
 | 公开/受保护成员 | 6323 |
 | 带 XML/行注释的类型 | 618 |
-| 源码行数（含注释与空行） | 67249 |
+| 源码行数（含注释与空行） | 67247 |
 | 涉及命名空间 | 6 |
 
 ---
@@ -601,7 +601,7 @@
 
 ### 源文件 `YamaEngine/Physics/BroadphaseSystem.cs`
 
-该文件 1204 行；下列 4 个类型声明。
+该文件 1203 行；下列 4 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`
 
 #### `YamaEngine.Physics.BroadphaseAlgorithm`
@@ -700,22 +700,22 @@
 | `void EndUpdate()` | 906 |  |
 | `void QueryPairs(List<CandidatePair> results)` | 915 |  |
 | `void QueryAABB(AABB aabb, List<int> results)` | 937 |  |
-| `UniformGrid()` | 962 |  |
-| `void Clear()` | 967 |  |
-| `void SetCellSize(Vector3 size)` | 969 |  |
-| `void Insert(int bodyId, AABB box)` | 971 |  |
-| `void QueryPairs(List<CandidatePair> results)` | 1011 |  |
-| `void QueryAABB(AABB aabb, List<int> results)` | 1030 |  |
-| `AABB Box` | 1064 |  |
-| `int Left;       // 内部节点` | 1065 |  |
-| `int Right` | 1066 |  |
-| `int BodyId;     // 叶子节点` | 1067 |  |
-| `bool IsLeaf` | 1068 |  |
-| `void Clear()` | 1076 |  |
-| `void Build(List<(int id, AABB box)> prims)` | 1083 |  |
-| `void QueryPairs(List<CandidatePair> results)` | 1151 |  |
-| `void QueryAABB(AABB aabb, List<int> results)` | 1179 |  |
-| `string GetStats()` | 1199 | summary>获取宽相位统计信息（调试用）。</summary> |
+| `UniformGrid()` | 961 |  |
+| `void Clear()` | 966 |  |
+| `void SetCellSize(Vector3 size)` | 968 |  |
+| `void Insert(int bodyId, AABB box)` | 970 |  |
+| `void QueryPairs(List<CandidatePair> results)` | 1010 |  |
+| `void QueryAABB(AABB aabb, List<int> results)` | 1029 |  |
+| `AABB Box` | 1063 |  |
+| `int Left;       // 内部节点` | 1064 |  |
+| `int Right` | 1065 |  |
+| `int BodyId;     // 叶子节点` | 1066 |  |
+| `bool IsLeaf` | 1067 |  |
+| `void Clear()` | 1075 |  |
+| `void Build(List<(int id, AABB box)> prims)` | 1082 |  |
+| `void QueryPairs(List<CandidatePair> results)` | 1150 |  |
+| `void QueryAABB(AABB aabb, List<int> results)` | 1178 |  |
+| `string GetStats()` | 1198 | summary>获取宽相位统计信息（调试用）。</summary> |
 
 ### 源文件 `YamaEngine/Physics/BuoyancySystem.cs`
 
@@ -14427,7 +14427,7 @@
 
 ### 源文件 `YamaEngine/Physics/WindFieldSystem.cs`
 
-该文件 1124 行；下列 12 个类型声明。
+该文件 1123 行；下列 12 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`
 
 #### `YamaEngine.Physics.WindZoneType`
@@ -14571,46 +14571,46 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `IReadOnlyList<WindZone> WindZones` | 368 |  |
-| `GlobalWindConfig GlobalConfig` | 369 |  |
-| `int BodyCount` | 374 |  |
-| `int ActiveZoneCount` | 375 |  |
-| `float Time` | 376 |  |
-| `float TotalForceApplied` | 377 |  |
-| `Vector3 CurrentGlobalWind` | 378 |  |
-| `WindFieldSystem()` | 380 |  |
-| `WindZone AddDirectionalWind(Vector3 direction, float strength, float turbulence = 0.2f)` | 395 | summary>添加全局方向风。</summary> |
-| `WindZone AddSphericalWind(Vector3 center, float radius, Vector3 direction, float strength,` | 412 | summary>添加球形风区。</summary> |
-| `WindZone AddBoxWind(Vector3 center, Vector3 size, Vector3 direction, float strength,` | 432 | summary>添加盒形风区。</summary> |
-| `WindZone AddVortex(Vector3 center, float radius, float strength, float height,` | 451 | summary>添加旋风。</summary> |
-| `WindZone AddFan(Vector3 position, Vector3 direction, float range, float angle,` | 475 | summary>添加风扇。</summary> |
-| `WindZone AddPulseWind(Vector3 center, float radius, Vector3 direction,` | 495 | summary>添加脉冲风(爆炸性气流)。</summary> |
-| `bool RemoveWindZone(int zoneId)` | 516 | summary>移除风区。</summary> |
-| `WindZone? GetWindZone(int zoneId)` | 525 | summary>获取风区。</summary> |
-| `void ClearWindZones()` | 531 | summary>清除所有风区。</summary> |
-| `void RegisterBody(WindAffectedBody body)` | 541 | summary>注册受风物体。</summary> |
-| `void RegisterBody(int bodyId, float mass, float dragCoef, float frontalArea,` | 547 | summary>简化注册。</summary> |
-| `bool UnregisterBody(int bodyId)` | 563 | summary>移除物体。</summary> |
-| `WindAffectedBody? GetBody(int bodyId)` | 569 | summary>获取物体。</summary> |
-| `void Update(float dt, Func<int, (Vector3 pos, Quaternion rot, Vector3 vel)> getState,` | 581 | summary> |
-| `Vector3 ComputeWindAt(Vector3 point, float time)` | 666 | summary>计算某点的总风速(全局+所有风区)。</summary> |
-| `Vector3 GetWindAt(Vector3 point)` | 772 | summary>获取某点的风速。</summary> |
-| `float GetWindSpeedAt(Vector3 point)` | 778 | summary>获取某点的风速强度。</summary> |
-| `Vector3 GetWindDirectionAt(Vector3 point)` | 784 | summary>获取某点的风向(归一化)。</summary> |
-| `void TriggerPulse(int zoneId, float strength, float duration)` | 791 | summary>触发某风区的脉冲。</summary> |
-| `void SetGlobalWind(Vector3 direction, float strength)` | 801 | summary>设置全局风。</summary> |
-| `void ApplyPresetCalmBreeze()` | 812 | summary>应用预设: 晴天微风。</summary> |
-| `void ApplyPresetStrongWind()` | 828 | summary>应用预设: 强风。</summary> |
-| `void ApplyPresetStorm()` | 844 | summary>应用预设: 暴风雨。</summary> |
-| `void ApplyPresetTornado(Vector3 center, float radius = 15f)` | 860 | summary>应用预设: 龙卷风。</summary> |
-| `void GetStats(out int zoneCount, out int bodyCount, out float totalForce,` | 874 |  |
-| `void CollectVisualizationData(List<WindVisualizationData> output, Vector3 sampleCenter,` | 885 | summary>收集可视化数据。</summary> |
-| `void Dispose()` | 916 |  |
+| `IReadOnlyList<WindZone> WindZones` | 367 |  |
+| `GlobalWindConfig GlobalConfig` | 368 |  |
+| `int BodyCount` | 373 |  |
+| `int ActiveZoneCount` | 374 |  |
+| `float Time` | 375 |  |
+| `float TotalForceApplied` | 376 |  |
+| `Vector3 CurrentGlobalWind` | 377 |  |
+| `WindFieldSystem()` | 379 |  |
+| `WindZone AddDirectionalWind(Vector3 direction, float strength, float turbulence = 0.2f)` | 394 | summary>添加全局方向风。</summary> |
+| `WindZone AddSphericalWind(Vector3 center, float radius, Vector3 direction, float strength,` | 411 | summary>添加球形风区。</summary> |
+| `WindZone AddBoxWind(Vector3 center, Vector3 size, Vector3 direction, float strength,` | 431 | summary>添加盒形风区。</summary> |
+| `WindZone AddVortex(Vector3 center, float radius, float strength, float height,` | 450 | summary>添加旋风。</summary> |
+| `WindZone AddFan(Vector3 position, Vector3 direction, float range, float angle,` | 474 | summary>添加风扇。</summary> |
+| `WindZone AddPulseWind(Vector3 center, float radius, Vector3 direction,` | 494 | summary>添加脉冲风(爆炸性气流)。</summary> |
+| `bool RemoveWindZone(int zoneId)` | 515 | summary>移除风区。</summary> |
+| `WindZone? GetWindZone(int zoneId)` | 524 | summary>获取风区。</summary> |
+| `void ClearWindZones()` | 530 | summary>清除所有风区。</summary> |
+| `void RegisterBody(WindAffectedBody body)` | 540 | summary>注册受风物体。</summary> |
+| `void RegisterBody(int bodyId, float mass, float dragCoef, float frontalArea,` | 546 | summary>简化注册。</summary> |
+| `bool UnregisterBody(int bodyId)` | 562 | summary>移除物体。</summary> |
+| `WindAffectedBody? GetBody(int bodyId)` | 568 | summary>获取物体。</summary> |
+| `void Update(float dt, Func<int, (Vector3 pos, Quaternion rot, Vector3 vel)> getState,` | 580 | summary> |
+| `Vector3 ComputeWindAt(Vector3 point, float time)` | 665 | summary>计算某点的总风速(全局+所有风区)。</summary> |
+| `Vector3 GetWindAt(Vector3 point)` | 771 | summary>获取某点的风速。</summary> |
+| `float GetWindSpeedAt(Vector3 point)` | 777 | summary>获取某点的风速强度。</summary> |
+| `Vector3 GetWindDirectionAt(Vector3 point)` | 783 | summary>获取某点的风向(归一化)。</summary> |
+| `void TriggerPulse(int zoneId, float strength, float duration)` | 790 | summary>触发某风区的脉冲。</summary> |
+| `void SetGlobalWind(Vector3 direction, float strength)` | 800 | summary>设置全局风。</summary> |
+| `void ApplyPresetCalmBreeze()` | 811 | summary>应用预设: 晴天微风。</summary> |
+| `void ApplyPresetStrongWind()` | 827 | summary>应用预设: 强风。</summary> |
+| `void ApplyPresetStorm()` | 843 | summary>应用预设: 暴风雨。</summary> |
+| `void ApplyPresetTornado(Vector3 center, float radius = 15f)` | 859 | summary>应用预设: 龙卷风。</summary> |
+| `void GetStats(out int zoneCount, out int bodyCount, out float totalForce,` | 873 |  |
+| `void CollectVisualizationData(List<WindVisualizationData> output, Vector3 sampleCenter,` | 884 | summary>收集可视化数据。</summary> |
+| `void Dispose()` | 915 |  |
 
 #### `YamaEngine.Physics.WindVisualizationData`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Physics/WindFieldSystem.cs:926`
+- 声明位置：`YamaEngine/Physics/WindFieldSystem.cs:925`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Physics`
@@ -14618,14 +14618,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 928 |  |
-| `Vector3 WindVector` | 929 |  |
-| `float Strength` | 930 |  |
+| `Vector3 Position` | 927 |  |
+| `Vector3 WindVector` | 928 |  |
+| `float Strength` | 929 |  |
 
 #### `YamaEngine.Physics.VegetationWindData`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Physics/WindFieldSystem.cs:939`
+- 声明位置：`YamaEngine/Physics/WindFieldSystem.cs:938`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Physics`
@@ -14633,16 +14633,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 941 |  |
-| `float Stiffness;     // 刚度(越硬越不动)` | 942 |  |
-| `float PhaseOffset;   // 相位偏移(让每棵树不同步)` | 943 |  |
-| `float MaxBend;       // 最大弯曲角度` | 944 |  |
-| `Vector3 CurrentBend` | 945 |  |
+| `Vector3 Position` | 940 |  |
+| `float Stiffness;     // 刚度(越硬越不动)` | 941 |  |
+| `float PhaseOffset;   // 相位偏移(让每棵树不同步)` | 942 |  |
+| `float MaxBend;       // 最大弯曲角度` | 943 |  |
+| `Vector3 CurrentBend` | 944 |  |
 
 #### `YamaEngine.Physics.VegetationWindSystem`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/WindFieldSystem.cs:949`
+- 声明位置：`YamaEngine/Physics/WindFieldSystem.cs:948`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Physics`
@@ -14650,16 +14650,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `VegetationWindSystem(WindFieldSystem wind)` | 955 |  |
-| `void AddVegetation(Vector3 position, float stiffness, float phaseOffset, float maxBend)` | 960 |  |
-| `void Clear()` | 972 |  |
-| `void Update(float dt)` | 977 |  |
-| `IReadOnlyList<VegetationWindData> Vegetation` | 1002 |  |
+| `VegetationWindSystem(WindFieldSystem wind)` | 954 |  |
+| `void AddVegetation(Vector3 position, float stiffness, float phaseOffset, float maxBend)` | 959 |  |
+| `void Clear()` | 971 |  |
+| `void Update(float dt)` | 976 |  |
+| `IReadOnlyList<VegetationWindData> Vegetation` | 1001 |  |
 
 #### `YamaEngine.Physics.FlagPhysics`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/WindFieldSystem.cs:1011`
+- 声明位置：`YamaEngine/Physics/WindFieldSystem.cs:1010`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Physics`
@@ -14667,10 +14667,10 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Width` | 1022 |  |
-| `int Height` | 1023 |  |
-| `Vector3[] Points` | 1024 |  |
-| `FlagPhysics(int width, int height, Vector3 startPos, Vector3 flagDir, Vector3 upDir,` | 1026 |  |
-| `void Update(float dt)` | 1051 |  |
-| `void SetPinned(int x, int y, bool pinned)` | 1118 | summary>设置固定点。</summary> |
+| `int Width` | 1021 |  |
+| `int Height` | 1022 |  |
+| `Vector3[] Points` | 1023 |  |
+| `FlagPhysics(int width, int height, Vector3 startPos, Vector3 flagDir, Vector3 upDir,` | 1025 |  |
+| `void Update(float dt)` | 1050 |  |
+| `void SetPinned(int x, int y, bool pinned)` | 1117 | summary>设置固定点。</summary> |
 

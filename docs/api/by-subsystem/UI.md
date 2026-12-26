@@ -11,7 +11,7 @@
 | 类型声明 | 230 |
 | 公开/受保护成员 | 1753 |
 | 带 XML/行注释的类型 | 204 |
-| 源码行数（含注释与空行） | 14487 |
+| 源码行数（含注释与空行） | 14486 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -2448,7 +2448,7 @@
 
 ### 源文件 `YamaEngine/UI/UmgWidgetSystem.cs`
 
-该文件 2033 行；下列 51 个类型声明。
+该文件 2032 行；下列 51 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Text`, `YamaEngine.RHI`
 
 #### `YamaEngine.UI.Color`
@@ -3121,15 +3121,15 @@
 | `Color ScrollBarColor = new(0.4f, 0.4f, 0.45f, 0.8f)` | 1124 |  |
 | `float ScrollBarWidth = 10f` | 1125 |  |
 | `bool AutoScrollToBottom` | 1126 |  |
-| `override void HandleMouseWheel(WidgetEventArgs e)` | 1129 |  |
-| `void ScrollToEnd()` | 1135 |  |
-| `override void ArrangeChildren(float scale)` | 1140 |  |
-| `override void Paint(UmgRenderer renderer)` | 1155 |  |
+| `override void HandleMouseWheel(WidgetEventArgs e)` | 1128 |  |
+| `void ScrollToEnd()` | 1134 |  |
+| `override void ArrangeChildren(float scale)` | 1139 |  |
+| `override void Paint(UmgRenderer renderer)` | 1154 |  |
 
 #### `YamaEngine.UI.BindingMode`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1179`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1178`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.UI`
@@ -3138,7 +3138,7 @@
 #### `YamaEngine.UI.Binding`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1185`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1184`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.UI`
@@ -3146,18 +3146,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Widget? Target` | 1187 |  |
-| `string? TargetProperty` | 1188 |  |
-| `string? SourcePath` | 1189 |  |
-| `BindingMode Mode = BindingMode.OneWay` | 1190 |  |
-| `object? LastValue` | 1191 |  |
-| `void Pull()` | 1194 | summary>从源读取值并写入目标控件属性 (反射)。</summary> |
-| `void Push()` | 1208 | summary>从控件读取值回写源 (TwoWay)。</summary> |
+| `Widget? Target` | 1186 |  |
+| `string? TargetProperty` | 1187 |  |
+| `string? SourcePath` | 1188 |  |
+| `BindingMode Mode = BindingMode.OneWay` | 1189 |  |
+| `object? LastValue` | 1190 |  |
+| `void Pull()` | 1193 | summary>从源读取值并写入目标控件属性 (反射)。</summary> |
+| `void Push()` | 1207 | summary>从控件读取值回写源 (TwoWay)。</summary> |
 
 #### `YamaEngine.UI.BindingManager`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1262`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1261`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.UI`
@@ -3165,16 +3165,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `void Add(Binding b)` | 1265 |  |
-| `void Remove(Binding b)` | 1266 |  |
-| `void Clear()` | 1267 |  |
-| `void Update()` | 1269 | summary>每帧拉取所有 OneWay 绑定。</summary> |
-| `int Count` | 1277 |  |
+| `void Add(Binding b)` | 1264 |  |
+| `void Remove(Binding b)` | 1265 |  |
+| `void Clear()` | 1266 |  |
+| `void Update()` | 1268 | summary>每帧拉取所有 OneWay 绑定。</summary> |
+| `int Count` | 1276 |  |
 
 #### `YamaEngine.UI.AnimationTrackType`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1285`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1284`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.UI`
@@ -3183,7 +3183,7 @@
 #### `YamaEngine.UI.AnimationTrack`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1288`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1287`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.UI`
@@ -3191,17 +3191,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `AnimationTrackType Type` | 1290 |  |
-| `float From` | 1291 |  |
-| `float To` | 1292 |  |
-| `float StartTime` | 1293 |  |
-| `float Duration` | 1294 |  |
-| `EasingType Easing` | 1295 |  |
+| `AnimationTrackType Type` | 1289 |  |
+| `float From` | 1290 |  |
+| `float To` | 1291 |  |
+| `float StartTime` | 1292 |  |
+| `float Duration` | 1293 |  |
+| `EasingType Easing` | 1294 |  |
 
 #### `YamaEngine.UI.WidgetAnimation`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1301`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1300`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.UI`
@@ -3209,23 +3209,23 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name = "Anim"` | 1303 |  |
-| `float Duration = 0.3f` | 1304 |  |
-| `bool Loop` | 1305 |  |
-| `bool AutoPlay` | 1306 |  |
-| `bool IsPlaying` | 1307 |  |
-| `float CurrentTime` | 1308 |  |
-| `readonly List<AnimationTrack> Tracks = new()` | 1309 |  |
-| `WidgetAnimation AddTrack(AnimationTrackType type, float from, float to, float start, float dur, EasingType ease = EasingType.EaseInOut)` | 1311 |  |
-| `void Play()` | 1317 |  |
-| `void Stop()` | 1318 |  |
-| `void Pause()` | 1319 |  |
-| `void Update(Widget target, float dt)` | 1322 | summary>推进动画并应用到目标控件。</summary> |
+| `string Name = "Anim"` | 1302 |  |
+| `float Duration = 0.3f` | 1303 |  |
+| `bool Loop` | 1304 |  |
+| `bool AutoPlay` | 1305 |  |
+| `bool IsPlaying` | 1306 |  |
+| `float CurrentTime` | 1307 |  |
+| `readonly List<AnimationTrack> Tracks = new()` | 1308 |  |
+| `WidgetAnimation AddTrack(AnimationTrackType type, float from, float to, float start, float dur, EasingType ease = EasingType.EaseInOut)` | 1310 |  |
+| `void Play()` | 1316 |  |
+| `void Stop()` | 1317 |  |
+| `void Pause()` | 1318 |  |
+| `void Update(Widget target, float dt)` | 1321 | summary>推进动画并应用到目标控件。</summary> |
 
 #### `YamaEngine.UI.SDFFontAtlas`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1391`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1390`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.UI`
@@ -3233,21 +3233,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string FontName = "Default"` | 1393 |  |
-| `string AtlasTextureName = "Font_Atlas"` | 1395 | summary>距离场纹理名 (由资源管理器解析为 RHITexture)。</summary> |
-| `int AtlasWidth = 1024` | 1396 |  |
-| `int AtlasHeight = 1024` | 1397 |  |
-| `float BaseSize = 32f` | 1398 |  |
-| `float Spread = 4f` | 1399 |  |
-| `readonly Dictionary<char, GlyphInfo> Glyphs = new()` | 1400 |  |
-| `void AddGlyph(char c, Vector2 uvMin, Vector2 uvMax, Vector2 offset, Vector2 size, float advance)` | 1403 | summary>注册一个字形的图集信息。</summary> |
-| `bool TryGetGlyph(char c, out GlyphInfo info)` | 1408 |  |
-| `Vector2 MeasureString(string text, float fontSize)` | 1411 | summary>计算字符串在给定字号下的布局尺寸。</summary> |
+| `string FontName = "Default"` | 1392 |  |
+| `string AtlasTextureName = "Font_Atlas"` | 1394 | summary>距离场纹理名 (由资源管理器解析为 RHITexture)。</summary> |
+| `int AtlasWidth = 1024` | 1395 |  |
+| `int AtlasHeight = 1024` | 1396 |  |
+| `float BaseSize = 32f` | 1397 |  |
+| `float Spread = 4f` | 1398 |  |
+| `readonly Dictionary<char, GlyphInfo> Glyphs = new()` | 1399 |  |
+| `void AddGlyph(char c, Vector2 uvMin, Vector2 uvMax, Vector2 offset, Vector2 size, float advance)` | 1402 | summary>注册一个字形的图集信息。</summary> |
+| `bool TryGetGlyph(char c, out GlyphInfo info)` | 1407 |  |
+| `Vector2 MeasureString(string text, float fontSize)` | 1410 | summary>计算字符串在给定字号下的布局尺寸。</summary> |
 
 #### `YamaEngine.UI.GlyphInfo`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1426`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1425`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.UI`
@@ -3255,16 +3255,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector2 UVMin` | 1428 |  |
-| `Vector2 UVMax` | 1429 |  |
-| `Vector2 Offset` | 1430 |  |
-| `Vector2 Size` | 1431 |  |
-| `float Advance` | 1432 |  |
+| `Vector2 UVMin` | 1427 |  |
+| `Vector2 UVMax` | 1428 |  |
+| `Vector2 Offset` | 1429 |  |
+| `Vector2 Size` | 1430 |  |
+| `float Advance` | 1431 |  |
 
 #### `YamaEngine.UI.RichTextSegment`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1436`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1435`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.UI`
@@ -3272,17 +3272,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Text` | 1438 |  |
-| `Color Color` | 1439 |  |
-| `bool Bold` | 1440 |  |
-| `bool Italic` | 1441 |  |
-| `float Size` | 1442 |  |
-| `string Link` | 1443 |  |
+| `string Text` | 1437 |  |
+| `Color Color` | 1438 |  |
+| `bool Bold` | 1439 |  |
+| `bool Italic` | 1440 |  |
+| `float Size` | 1441 |  |
+| `string Link` | 1442 |  |
 
 #### `YamaEngine.UI.RichTextParser`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1447`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1446`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.UI`
@@ -3290,12 +3290,12 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static List<RichTextSegment> Parse(string input, SlateFontInfo defaultFont)` | 1450 | summary>解析形如 "&lt;color=red&gt;红字&lt;/color&gt;普通" 的标记文本。</summary> |
+| `static List<RichTextSegment> Parse(string input, SlateFontInfo defaultFont)` | 1449 | summary>解析形如 "&lt;color=red&gt;红字&lt;/color&gt;普通" 的标记文本。</summary> |
 
 #### `YamaEngine.UI.DrawElementType`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1507`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1506`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.UI`
@@ -3304,7 +3304,7 @@
 #### `YamaEngine.UI.DrawElement`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1510`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1509`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.UI`
@@ -3312,21 +3312,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `DrawElementType Type` | 1512 |  |
-| `int VertexStart` | 1513 |  |
-| `int VertexCount` | 1514 |  |
-| `int IndexStart` | 1515 |  |
-| `int IndexCount` | 1516 |  |
-| `string TextureName` | 1517 |  |
-| `string MaterialName` | 1518 |  |
-| `float Depth` | 1519 |  |
-| `Vector4 ClipRect` | 1520 |  |
-| `bool HasClip` | 1521 |  |
+| `DrawElementType Type` | 1511 |  |
+| `int VertexStart` | 1512 |  |
+| `int VertexCount` | 1513 |  |
+| `int IndexStart` | 1514 |  |
+| `int IndexCount` | 1515 |  |
+| `string TextureName` | 1516 |  |
+| `string MaterialName` | 1517 |  |
+| `float Depth` | 1518 |  |
+| `Vector4 ClipRect` | 1519 |  |
+| `bool HasClip` | 1520 |  |
 
 #### `YamaEngine.UI.UmgPaintContext`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1528`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1527`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.UI`
@@ -3334,23 +3334,23 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `readonly List<UIVertex> Vertices = new(4096)` | 1530 |  |
-| `readonly List<ushort> Indices = new(8192)` | 1531 |  |
-| `readonly List<DrawElement> Elements = new(256)` | 1532 |  |
-| `float CurrentOpacity = 1f` | 1533 |  |
-| `readonly Stack<Vector4> ClipStack = new()` | 1534 |  |
-| `readonly Stack<float> OpacityStack = new()` | 1535 |  |
-| `void PushOpacity(float opacity)` | 1537 |  |
-| `void PopOpacity()` | 1542 |  |
-| `void PushClip(Vector2 pos, Vector2 size)` | 1546 |  |
-| `void PopClip()` | 1557 |  |
-| `bool HasClip` | 1558 |  |
-| `Vector4 CurrentClip` | 1559 |  |
+| `readonly List<UIVertex> Vertices = new(4096)` | 1529 |  |
+| `readonly List<ushort> Indices = new(8192)` | 1530 |  |
+| `readonly List<DrawElement> Elements = new(256)` | 1531 |  |
+| `float CurrentOpacity = 1f` | 1532 |  |
+| `readonly Stack<Vector4> ClipStack = new()` | 1533 |  |
+| `readonly Stack<float> OpacityStack = new()` | 1534 |  |
+| `void PushOpacity(float opacity)` | 1536 |  |
+| `void PopOpacity()` | 1541 |  |
+| `void PushClip(Vector2 pos, Vector2 size)` | 1545 |  |
+| `void PopClip()` | 1556 |  |
+| `bool HasClip` | 1557 |  |
+| `Vector4 CurrentClip` | 1558 |  |
 
 #### `YamaEngine.UI.UmgRenderer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1570`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1569`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.UI`
@@ -3358,23 +3358,23 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int DrawCallCount` | 1582 | summary>当前帧绘制调用数 (供性能统计)。</summary> |
-| `UmgPaintContext Context` | 1585 | summary>绘制上下文 (供控件写入顶点)。</summary> |
-| `void PushOpacity(float o)` | 1587 |  |
-| `void PopOpacity()` | 1588 |  |
-| `void PushClip(Vector2 pos, Vector2 size)` | 1589 |  |
-| `void PopClip()` | 1590 |  |
-| `void Initialize(RHIDevice device, RHICommandList cmdList)` | 1593 | summary>绑定 RHI 设备与命令表, 创建 UI 管线。</summary> |
-| `void DrawRect(Vector2 pos, Vector2 size, Color color, float borderThickness, Color borderColor)` | 1626 | summary>绘制填充矩形。</summary> |
-| `void DrawBrush(Vector2 pos, Vector2 size, SlateBrush brush)` | 1666 | summary>绘制笔刷 (纯色/纹理/9-Slice/渐变/材质)。</summary> |
-| `void DrawNineSlice(Vector2 pos, Vector2 size, SlateBrush brush)` | 1714 | summary> |
-| `void DrawText(Vector2 pos, Vector2 size, string text, SlateFontInfo font, Color color,` | 1777 | summary>绘制文本 (简化: 每字符一个纹理矩形)。</summary> |
-| `void Flush(RHIViewport viewport)` | 1812 | summary>结束一帧: 上传顶点/索引缓冲, 提交绘制调用。</summary> |
+| `int DrawCallCount` | 1581 | summary>当前帧绘制调用数 (供性能统计)。</summary> |
+| `UmgPaintContext Context` | 1584 | summary>绘制上下文 (供控件写入顶点)。</summary> |
+| `void PushOpacity(float o)` | 1586 |  |
+| `void PopOpacity()` | 1587 |  |
+| `void PushClip(Vector2 pos, Vector2 size)` | 1588 |  |
+| `void PopClip()` | 1589 |  |
+| `void Initialize(RHIDevice device, RHICommandList cmdList)` | 1592 | summary>绑定 RHI 设备与命令表, 创建 UI 管线。</summary> |
+| `void DrawRect(Vector2 pos, Vector2 size, Color color, float borderThickness, Color borderColor)` | 1625 | summary>绘制填充矩形。</summary> |
+| `void DrawBrush(Vector2 pos, Vector2 size, SlateBrush brush)` | 1665 | summary>绘制笔刷 (纯色/纹理/9-Slice/渐变/材质)。</summary> |
+| `void DrawNineSlice(Vector2 pos, Vector2 size, SlateBrush brush)` | 1713 | summary> |
+| `void DrawText(Vector2 pos, Vector2 size, string text, SlateFontInfo font, Color color,` | 1776 | summary>绘制文本 (简化: 每字符一个纹理矩形)。</summary> |
+| `void Flush(RHIViewport viewport)` | 1811 | summary>结束一帧: 上传顶点/索引缓冲, 提交绘制调用。</summary> |
 
 #### `YamaEngine.UI.DPIScaler`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1877`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1876`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.UI`
@@ -3382,19 +3382,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const float BaseDPI = 96f` | 1880 | summary>基准 DPI (96 = 100%)。</summary> |
-| `static float CurrentDPI = 96f` | 1882 | summary>当前屏幕 DPI。</summary> |
-| `static float UIScaleCurve = 1f` | 1884 | summary>缩放曲线 (DPI 比例 -> UI 比例), 可自定义。</summary> |
-| `static float ScaleFactor` | 1887 | summary>当前 UI 缩放因子。</summary> |
-| `static float Scale(float pixels)` | 1899 | summary>按 DPI 缩放像素值。</summary> |
-| `static Vector2 Scale(Vector2 pixels)` | 1900 |  |
-| `static float ScaleFontSize(float size)` | 1901 |  |
-| `static void SetDPI(float dpi)` | 1904 | summary>设置屏幕 DPI (由窗口系统查询后调用)。</summary> |
+| `const float BaseDPI = 96f` | 1879 | summary>基准 DPI (96 = 100%)。</summary> |
+| `static float CurrentDPI = 96f` | 1881 | summary>当前屏幕 DPI。</summary> |
+| `static float UIScaleCurve = 1f` | 1883 | summary>缩放曲线 (DPI 比例 -> UI 比例), 可自定义。</summary> |
+| `static float ScaleFactor` | 1886 | summary>当前 UI 缩放因子。</summary> |
+| `static float Scale(float pixels)` | 1898 | summary>按 DPI 缩放像素值。</summary> |
+| `static Vector2 Scale(Vector2 pixels)` | 1899 |  |
+| `static float ScaleFontSize(float size)` | 1900 |  |
+| `static void SetDPI(float dpi)` | 1903 | summary>设置屏幕 DPI (由窗口系统查询后调用)。</summary> |
 
 #### `YamaEngine.UI.UmgRoot`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1915`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1914`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：23
 - 命名空间：`YamaEngine.UI`
@@ -3402,29 +3402,29 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `PanelWidget RootWidget` | 1918 | summary>根控件 (通常是一个铺满屏幕的 CanvasPanel)。</summary> |
-| `WidgetEventSystem Events` | 1928 | summary>事件系统。</summary> |
-| `BindingManager Bindings` | 1930 | summary>绑定管理器。</summary> |
-| `UmgRenderer Renderer` | 1932 | summary>渲染器。</summary> |
-| `SlateStyle Style` | 1934 | summary>当前样式。</summary> |
-| `Vector2 ViewportSize` | 1936 | summary>视口尺寸。</summary> |
-| `UmgRoot()` | 1938 |  |
-| `void Initialize(RHIDevice device, int width, int height)` | 1944 |  |
-| `void Update(float dt)` | 1949 |  |
-| `void OnResize(int width, int height)` | 1951 |  |
-| `void Dispose()` | 1956 |  |
-| `Widget AddToViewport(Widget widget)` | 1959 | summary>添加顶层控件到根画布。</summary> |
-| `bool RemoveFromViewport(Widget widget)` | 1967 | summary>移除顶层控件。</summary> |
-| `WidgetAnimation PlayAnimation(WidgetAnimation anim)` | 1970 | summary>注册控件动画。</summary> |
-| `void Tick(float dt)` | 1978 | summary>每帧更新: 布局 -> 事件 -> 绑定 -> 动画 -> 渲染收集。</summary> |
-| `void Render(RHIViewport viewport)` | 2005 | summary>渲染: 收集绘制元素并提交到 RHI。</summary> |
-| `bool HandleMouseDown(Vector2 pos, MouseButton button)` | 2012 |  |
-| `bool HandleMouseUp(Vector2 pos, MouseButton button)` | 2013 |  |
-| `void HandleMouseMove(Vector2 pos)` | 2014 |  |
-| `void HandleMouseWheel(Vector2 pos, float delta)` | 2015 |  |
-| `bool HandleKeyDown(int keyCode)` | 2016 |  |
-| `bool HandleCharInput(char c)` | 2017 |  |
-| `string GetStatsSummary()` | 2020 | summary>统计摘要。</summary> |
+| `PanelWidget RootWidget` | 1917 | summary>根控件 (通常是一个铺满屏幕的 CanvasPanel)。</summary> |
+| `WidgetEventSystem Events` | 1927 | summary>事件系统。</summary> |
+| `BindingManager Bindings` | 1929 | summary>绑定管理器。</summary> |
+| `UmgRenderer Renderer` | 1931 | summary>渲染器。</summary> |
+| `SlateStyle Style` | 1933 | summary>当前样式。</summary> |
+| `Vector2 ViewportSize` | 1935 | summary>视口尺寸。</summary> |
+| `UmgRoot()` | 1937 |  |
+| `void Initialize(RHIDevice device, int width, int height)` | 1943 |  |
+| `void Update(float dt)` | 1948 |  |
+| `void OnResize(int width, int height)` | 1950 |  |
+| `void Dispose()` | 1955 |  |
+| `Widget AddToViewport(Widget widget)` | 1958 | summary>添加顶层控件到根画布。</summary> |
+| `bool RemoveFromViewport(Widget widget)` | 1966 | summary>移除顶层控件。</summary> |
+| `WidgetAnimation PlayAnimation(WidgetAnimation anim)` | 1969 | summary>注册控件动画。</summary> |
+| `void Tick(float dt)` | 1977 | summary>每帧更新: 布局 -> 事件 -> 绑定 -> 动画 -> 渲染收集。</summary> |
+| `void Render(RHIViewport viewport)` | 2004 | summary>渲染: 收集绘制元素并提交到 RHI。</summary> |
+| `bool HandleMouseDown(Vector2 pos, MouseButton button)` | 2011 |  |
+| `bool HandleMouseUp(Vector2 pos, MouseButton button)` | 2012 |  |
+| `void HandleMouseMove(Vector2 pos)` | 2013 |  |
+| `void HandleMouseWheel(Vector2 pos, float delta)` | 2014 |  |
+| `bool HandleKeyDown(int keyCode)` | 2015 |  |
+| `bool HandleCharInput(char c)` | 2016 |  |
+| `string GetStatsSummary()` | 2019 | summary>统计摘要。</summary> |
 
 ### 源文件 `YamaEngine/UI/WidgetAnimation.cs`
 

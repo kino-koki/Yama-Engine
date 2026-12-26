@@ -1,5 +1,5 @@
 ﻿组,域,清单名,文件,行数,编译集,显式排除,唯一声明名数,歧义名数,编译集引用者数,A1a引用者,A1b引用者,A2引用者,C引用者,测试引用者,登记面引用者,执行面引用者,假阴性特征,判定
-1,渲染,ClusterForwardRenderer,YamaEngine/Rendering/ClusterForwardRenderer.cs,1208,是,否,19,0,2,2,0,0,0,0,0,0,,活跃链(A1a引用)
+1,渲染,ClusterForwardRenderer,YamaEngine/Rendering/ClusterForwardRenderer.cs,1207,是,否,19,0,2,2,0,0,0,0,0,0,,活跃链(A1a引用)
 2,渲染,RenderGraph,YamaEngine/Rendering/RenderGraph.cs,846,是,否,13,0,13,12,1,0,0,1,0,0,,活跃链(A1a引用)
 2,渲染,RenderGraphV2,YamaEngine/Rendering/RenderGraphV2.cs,2477,是,否,35,1,0,0,0,0,0,0,0,0,扩展,待复核(假阴性风险:扩展)
 3,渲染,PostProcessStack,YamaEngine/Rendering/PostProcessStack.cs,1469,是,否,6,1,3,3,0,0,0,0,0,0,,活跃链(A1a引用)

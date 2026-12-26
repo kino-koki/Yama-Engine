@@ -10,7 +10,7 @@
 | C# 文件 | 13 |
 | 类型声明 | 214 |
 | 公开/受保护成员 | 1596 |
-| 源码行数 | 11050 |
+| 源码行数 | 11049 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 9 |
 | 平均成员/类型 | 7.46 |
@@ -32,7 +32,7 @@
 | `YamaEngine/RHI/RHICore.cs` | 1123 | 71 | 307 |
 | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 1118 | 17 | 114 |
 | `YamaEngine/RHI/RHIResourceUploader.cs` | 942 | 9 | 73 |
-| `YamaEngine/RHI/RHIReadbackManager.cs` | 918 | 7 | 91 |
+| `YamaEngine/RHI/RHIReadbackManager.cs` | 917 | 7 | 91 |
 | `YamaEngine/RHI/RHIDeviceExtensions.cs` | 856 | 13 | 57 |
 | `YamaEngine/RHI/RHIDevice.cs` | 795 | 14 | 295 |
 | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 593 | 7 | 97 |
@@ -48,7 +48,7 @@
 - `YamaEngine/RHI/RHICore.cs` — 1123 行
 - `YamaEngine/RHI/RHIRenderPassBuilder.cs` — 1118 行
 - `YamaEngine/RHI/RHIResourceUploader.cs` — 942 行
-- `YamaEngine/RHI/RHIReadbackManager.cs` — 918 行
+- `YamaEngine/RHI/RHIReadbackManager.cs` — 917 行
 - `YamaEngine/RHI/RHIDeviceExtensions.cs` — 856 行
 - `YamaEngine/RHI/RHIDevice.cs` — 795 行
 - `YamaEngine/RHI/RHIPipelineStateManager.cs` — 593 行
@@ -256,10 +256,10 @@
 | `RHIReadbackManager` | `class` | 31 | `YamaEngine/RHI/RHIReadbackManager.cs` | 32 |
 | `ReadbackType` | `enum` | 14 | `YamaEngine/RHI/RHIReadbackManager.cs` | 618 |
 | `ReadbackFrameBuffer` | `class` | 9 | `YamaEngine/RHI/RHIReadbackManager.cs` | 651 |
-| `ReadbackAllocation` | `struct` | 9 | `YamaEngine/RHI/RHIReadbackManager.cs` | 754 |
-| `ReadbackResult` | `class` | 14 | `YamaEngine/RHI/RHIReadbackManager.cs` | 768 |
-| `ReadbackStats` | `class` | 12 | `YamaEngine/RHI/RHIReadbackManager.cs` | 826 |
-| `ReadbackManagerExtensions` | `class` | 2 | `YamaEngine/RHI/RHIReadbackManager.cs` | 879 |
+| `ReadbackAllocation` | `struct` | 9 | `YamaEngine/RHI/RHIReadbackManager.cs` | 753 |
+| `ReadbackResult` | `class` | 14 | `YamaEngine/RHI/RHIReadbackManager.cs` | 767 |
+| `ReadbackStats` | `class` | 12 | `YamaEngine/RHI/RHIReadbackManager.cs` | 825 |
+| `ReadbackManagerExtensions` | `class` | 2 | `YamaEngine/RHI/RHIReadbackManager.cs` | 878 |
 | `RHIRenderPassBuilder` | `class` | 27 | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 43 |
 | `RHIRenderPassDesc` | `class` | 14 | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 469 |
 | `RenderPassColorAttachment` | `struct` | 10 | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 535 |

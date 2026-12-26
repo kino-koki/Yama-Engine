@@ -954,7 +954,6 @@ namespace YamaEngine.Physics
             private Vector3 _cellSize = new(2f, 2f, 2f);
             private Vector3 _origin = Vector3.Zero;
             private int _dimX = 64, _dimY = 64, _dimZ = 64;
-            private readonly List<int>[, ,] _cells; // 慎用，三维数组大起来很占内存
 
             // 改用字典存稀疏cell，避免大场景空cell浪费
             private readonly Dictionary<long, List<int>> _sparseCells = new();

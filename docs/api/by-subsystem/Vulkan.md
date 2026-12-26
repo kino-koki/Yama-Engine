@@ -11,7 +11,7 @@
 | 类型声明 | 250 |
 | 公开/受保护成员 | 2150 |
 | 带 XML/行注释的类型 | 138 |
-| 源码行数（含注释与空行） | 20798 |
+| 源码行数（含注释与空行） | 20797 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -3410,7 +3410,7 @@
 
 ### 源文件 `YamaEngine/Vulkan/VulkanQueryPool.cs`
 
-该文件 1096 行；下列 19 个类型声明。
+该文件 1095 行；下列 19 个类型声明。
 文件级 using（10）：`Silk.NET.Vulkan`, `Silk.NET.Vulkan = Vulkan`, `Silk.NET.Vulkan.Buffer = Buffer`, `Silk.NET.Vulkan.Semaphore = Semaphore`, `System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`, `System.Threading`
 
 #### `YamaEngine.Vulkan.QueryTypeExt`
@@ -3670,65 +3670,65 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `FrameTimeTracker(VulkanQueryPoolManager poolMgr)` | 927 |  |
-| `void BeginFrame(string label = "Frame")` | 932 |  |
-| `void EndFrame(string label = "Frame")` | 937 |  |
-| `void RecordFrame(double frameMs)` | 942 |  |
-| `(double avg, double max, double min, double p99) GetStats()` | 951 |  |
+| `FrameTimeTracker(VulkanQueryPoolManager poolMgr)` | 926 |  |
+| `void BeginFrame(string label = "Frame")` | 931 |  |
+| `void EndFrame(string label = "Frame")` | 936 |  |
+| `void RecordFrame(double frameMs)` | 941 |  |
+| `(double avg, double max, double min, double p99) GetStats()` | 950 |  |
 
 #### `YamaEngine.Vulkan.QueryPoolMonitor`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:975`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:974`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `event Action<QueryPoolStats> OnStatsUpdated` | 984 |  |
-| `QueryPoolMonitor(VulkanQueryPoolManager mgr, TimeSpan? interval = null)` | 986 |  |
-| `QueryPoolStats[] GetHistory()` | 1006 |  |
-| `void Dispose()` | 1011 |  |
+| `event Action<QueryPoolStats> OnStatsUpdated` | 983 |  |
+| `QueryPoolMonitor(VulkanQueryPoolManager mgr, TimeSpan? interval = null)` | 985 |  |
+| `QueryPoolStats[] GetHistory()` | 1005 |  |
+| `void Dispose()` | 1010 |  |
 
 #### `YamaEngine.Vulkan.QueryPoolStatsExporter`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1022`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1021`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static string ToJson(in QueryPoolStats s)` | 1024 |  |
+| `static string ToJson(in QueryPoolStats s)` | 1023 |  |
 
 #### `YamaEngine.Vulkan.QueryPoolVersion`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1041`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1040`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string Version = "1.0.0"` | 1043 |  |
-| `const string Description = "YamaEngine Vulkan Query Pool Manager (timestamp/occlusion/pipeline stats)"` | 1044 |  |
+| `const string Version = "1.0.0"` | 1042 |  |
+| `const string Description = "YamaEngine Vulkan Query Pool Manager (timestamp/occlusion/pipeline stats)"` | 1043 |  |
 
 #### `YamaEngine.Vulkan.QueryPoolTestStub`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1051`
+- 声明位置：`YamaEngine/Vulkan/VulkanQueryPool.cs:1050`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static double TestTimestampToMs(ulong ticks, float period)` | 1053 |  |
-| `static bool TestStatsFlags(PipelineStatisticFlagsExt flags, PipelineStatisticFlagsExt check)` | 1056 |  |
-| `static int TestCountBits(uint v)` | 1059 |  |
+| `static double TestTimestampToMs(ulong ticks, float period)` | 1052 |  |
+| `static bool TestStatsFlags(PipelineStatisticFlagsExt flags, PipelineStatisticFlagsExt check)` | 1055 |  |
+| `static int TestCountBits(uint v)` | 1058 |  |
 
 ### 源文件 `YamaEngine/Vulkan/VulkanResources.cs`
 

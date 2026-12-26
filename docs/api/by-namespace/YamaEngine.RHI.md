@@ -190,10 +190,10 @@
 | `RHIReadbackManager` | `class` | 31 | `YamaEngine/RHI/RHIReadbackManager.cs` | 32 |
 | `ReadbackType` | `enum` | 14 | `YamaEngine/RHI/RHIReadbackManager.cs` | 618 |
 | `ReadbackFrameBuffer` | `class` | 9 | `YamaEngine/RHI/RHIReadbackManager.cs` | 651 |
-| `ReadbackAllocation` | `struct` | 9 | `YamaEngine/RHI/RHIReadbackManager.cs` | 754 |
-| `ReadbackResult` | `class` | 14 | `YamaEngine/RHI/RHIReadbackManager.cs` | 768 |
-| `ReadbackStats` | `class` | 12 | `YamaEngine/RHI/RHIReadbackManager.cs` | 826 |
-| `ReadbackManagerExtensions` | `class` | 2 | `YamaEngine/RHI/RHIReadbackManager.cs` | 879 |
+| `ReadbackAllocation` | `struct` | 9 | `YamaEngine/RHI/RHIReadbackManager.cs` | 753 |
+| `ReadbackResult` | `class` | 14 | `YamaEngine/RHI/RHIReadbackManager.cs` | 767 |
+| `ReadbackStats` | `class` | 12 | `YamaEngine/RHI/RHIReadbackManager.cs` | 825 |
+| `ReadbackManagerExtensions` | `class` | 2 | `YamaEngine/RHI/RHIReadbackManager.cs` | 878 |
 | `RHIRenderPassBuilder` | `class` | 27 | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 43 |
 | `RHIRenderPassDesc` | `class` | 14 | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 469 |
 | `RenderPassColorAttachment` | `struct` | 10 | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 535 |

@@ -10,7 +10,7 @@
 | C# 文件 | 17 |
 | 类型声明 | 250 |
 | 公开/受保护成员 | 2150 |
-| 源码行数 | 20798 |
+| 源码行数 | 20797 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 8.6 |
@@ -35,7 +35,7 @@
 | `YamaEngine/Vulkan/VulkanPipelineCache.cs` | 1427 | 18 | 107 |
 | `YamaEngine/Vulkan/VulkanShaderManager.cs` | 1193 | 22 | 124 |
 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 1131 | 18 | 128 |
-| `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1096 | 19 | 104 |
+| `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1095 | 19 | 104 |
 | `YamaEngine/Vulkan/VulkanResources.cs` | 1092 | 8 | 69 |
 | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 824 | 6 | 33 |
 | `YamaEngine/Vulkan/VulkanBarrierOptimizer.cs` | 817 | 13 | 86 |
@@ -55,7 +55,7 @@
 - `YamaEngine/Vulkan/VulkanPipelineCache.cs` — 1427 行
 - `YamaEngine/Vulkan/VulkanShaderManager.cs` — 1193 行
 - `YamaEngine/Vulkan/VulkanSyncManager.cs` — 1131 行
-- `YamaEngine/Vulkan/VulkanQueryPool.cs` — 1096 行
+- `YamaEngine/Vulkan/VulkanQueryPool.cs` — 1095 行
 - `YamaEngine/Vulkan/VulkanResources.cs` — 1092 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
@@ -272,10 +272,10 @@
 | `VulkanQueryPoolManager` | `class` | 11 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 692 |
 | `GpuProfiler` | `class` | 8 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 815 |
 | `FrameTimeTracker` | `class` | 5 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 920 |
-| `QueryPoolMonitor` | `class` | 4 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 975 |
-| `QueryPoolStatsExporter` | `class` | 1 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1022 |
-| `QueryPoolVersion` | `class` | 2 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1041 |
-| `QueryPoolTestStub` | `class` | 3 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1051 |
+| `QueryPoolMonitor` | `class` | 4 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 974 |
+| `QueryPoolStatsExporter` | `class` | 1 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1021 |
+| `QueryPoolVersion` | `class` | 2 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1040 |
+| `QueryPoolTestStub` | `class` | 3 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1050 |
 | `VkFormatMapper` | `class` | 16 | `YamaEngine/Vulkan/VulkanResources.cs` | 17 |
 | `VkHelper` | `class` | 5 | `YamaEngine/Vulkan/VulkanResources.cs` | 363 |
 | `VkAllocation` | `struct` | 6 | `YamaEngine/Vulkan/VulkanResources.cs` | 409 |

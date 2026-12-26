@@ -684,7 +684,6 @@ namespace YamaEngine.Rendering
         private RHIBuffer? _linkListBuffer;
         private RHIBuffer? _countBuffer;
         private RHIPipeline? _renderPipeline;
-        private RHIPipeline? _resolvePipeline;
 
         public bool IsEnabled { get; set; }
         public int MaxFragmentsPerPixel { get; set; } = 8;

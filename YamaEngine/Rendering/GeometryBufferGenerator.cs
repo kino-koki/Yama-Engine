@@ -494,7 +494,6 @@ namespace YamaEngine.Rendering
         private readonly Dictionary<byte, RHIPipeline> _pipelineCache = new();
         private RHIPipeline? _fallbackPipeline;
         private RHIShader? _geometrybufferVS;
-        private RHIShader? _geometrybufferSkinnedVS;
 
         public GeometryBufferPipelineCache(RHIDevice device)
         {

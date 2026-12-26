@@ -49,14 +49,14 @@
 | `Allocate` | `RHIDescriptorAllocator` | `RHIDescriptorHandle Allocate(RHIDescriptorType type)` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 219 |
 | `Allocate` | `RHIDescriptorHeap` | `abstract RHIDescriptorHandle Allocate()` | `YamaEngine/RHI/RHIDevice.cs` | 60 |
 | `Allocate` | `RHIFrameDescriptorAllocator` | `RHIDescriptorHandle Allocate(RHIDescriptorType type)` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 427 |
-| `Allocate` | `ReadbackFrameBuffer` | `ReadbackAllocation Allocate(ulong size, ulong alignment = 256)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 687 |
+| `Allocate` | `ReadbackFrameBuffer` | `ReadbackAllocation Allocate(ulong size, ulong alignment = 256)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 686 |
 | `Allocate` | `UploadRingBuffer` | `UploadAllocation Allocate(ulong size, ulong alignment = 256)` | `YamaEngine/RHI/RHICopyEngine.cs` | 830 |
 | `AllocateRange` | `DescriptorHeap` | `RHIDescriptorTable AllocateRange(uint count)` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 156 |
 | `AllocateRange` | `RHIDescriptorAllocator` | `RHIDescriptorTable AllocateRange(RHIDescriptorType type, uint count)` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 237 |
 | `AllocateRange` | `RHIFrameDescriptorAllocator` | `RHIDescriptorTable AllocateRange(RHIDescriptorType type, uint count)` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 430 |
 | `AllocatedBytes` | `RHIResource` | `abstract ulong AllocatedBytes` | `YamaEngine/RHI/RHIDevice.cs` | 18 |
 | `AllocatedCount` | `RHIDescriptorHeap` | `virtual int AllocatedCount` | `YamaEngine/RHI/RHIDevice.cs` | 55 |
-| `AllocationCount` | `ReadbackFrameBuffer` | `int AllocationCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 667 |
+| `AllocationCount` | `ReadbackFrameBuffer` | `int AllocationCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 666 |
 | `AllocationCount` | `UploadRingBuffer` | `int AllocationCount` | `YamaEngine/RHI/RHICopyEngine.cs` | 805 |
 | `Allocator` | `RHIDescriptorAllocatorVersion` | `const string Description = "YamaEngine RHI Descriptor Allocator (backend-agnostic)"` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 453 |
 | `AllowInputAssembler` | `RHIRootSignatureDesc` | `bool AllowInputAssembler` | `YamaEngine/RHI/RHICore.cs` | 1030 |
@@ -83,7 +83,7 @@
 | `ArraySize` | `RHITexture` | `virtual int ArraySize` | `YamaEngine/RHI/RHIDevice.cs` | 36 |
 | `ArraySize` | `RHITextureDesc` | `int ArraySize` | `YamaEngine/RHI/RHICore.cs` | 631 |
 | `ArraySize` | `RHIUAVDesc` | `uint ArraySize` | `YamaEngine/RHI/RHICore.cs` | 976 |
-| `AsSpan` | `ReadbackResult` | `unsafe Span<byte> AsSpan()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 782 |
+| `AsSpan` | `ReadbackResult` | `unsafe Span<byte> AsSpan()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 781 |
 | `AsyncUploadCount` | `UploadStats` | `int AsyncUploadCount` | `YamaEngine/RHI/RHIResourceUploader.cs` | 672 |
 | `AutoBarriers` | `RHICopyEngine` | `bool AutoBarriers` | `YamaEngine/RHI/RHICopyEngine.cs` | 65 |
 | `AutoBarriers` | `RHIRenderPassExecutor` | `bool AutoBarriers` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 634 |
@@ -135,8 +135,8 @@
 | `Bottom` | `RHIScissorRect` | `int Bottom` | `YamaEngine/RHI/RHICore.cs` | 714 |
 | `BudgetExceededCount` | `UploadStats` | `int BudgetExceededCount` | `YamaEngine/RHI/RHIResourceUploader.cs` | 674 |
 | `Buffer` | `RHIDescriptorBinding` | `RHIBuffer Buffer` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 398 |
-| `Buffer` | `ReadbackAllocation` | `RHIResource Buffer` | `YamaEngine/RHI/RHIReadbackManager.cs` | 757 |
-| `Buffer` | `ReadbackResult` | `RHIResource Buffer` | `YamaEngine/RHI/RHIReadbackManager.cs` | 772 |
+| `Buffer` | `ReadbackAllocation` | `RHIResource Buffer` | `YamaEngine/RHI/RHIReadbackManager.cs` | 756 |
+| `Buffer` | `ReadbackResult` | `RHIResource Buffer` | `YamaEngine/RHI/RHIReadbackManager.cs` | 771 |
 | `Buffer` | `UploadAllocation` | `RHIResource Buffer` | `YamaEngine/RHI/RHICopyEngine.cs` | 960 |
 | `Buffer` | `UploadRingBuffer` | `RHIResource Buffer` | `YamaEngine/RHI/RHICopyEngine.cs` | 808 |
 | `BufferAlignment` | `RHICopyEngine` | `const ulong BufferAlignment = 256` | `YamaEngine/RHI/RHICopyEngine.cs` | 44 |
@@ -145,8 +145,8 @@
 | `BufferDesc` | `RHIResource` | `virtual RHIBufferDesc? BufferDesc` | `YamaEngine/RHI/RHIDevice.cs` | 14 |
 | `BufferLocation` | `RHICBVDesc` | `ulong BufferLocation` | `YamaEngine/RHI/RHICore.cs` | 938 |
 | `BufferOffset` | `RHICBVDesc` | `ulong BufferOffset` | `YamaEngine/RHI/RHICore.cs` | 942 |
-| `BufferReadbackCount` | `ReadbackStats` | `int BufferReadbackCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 828 |
-| `BufferSize` | `ReadbackFrameBuffer` | `ulong BufferSize` | `YamaEngine/RHI/RHIReadbackManager.cs` | 661 |
+| `BufferReadbackCount` | `ReadbackStats` | `int BufferReadbackCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 827 |
+| `BufferSize` | `ReadbackFrameBuffer` | `ulong BufferSize` | `YamaEngine/RHI/RHIReadbackManager.cs` | 660 |
 | `BufferSize` | `UploadRingBuffer` | `ulong BufferSize` | `YamaEngine/RHI/RHICopyEngine.cs` | 796 |
 | `BufferToBufferCount` | `CopyStats` | `int BufferToBufferCount` | `YamaEngine/RHI/RHICopyEngine.cs` | 1134 |
 | `BufferUploadCount` | `CopyStats` | `int BufferUploadCount` | `YamaEngine/RHI/RHICopyEngine.cs` | 1132 |
@@ -193,7 +193,7 @@
 | `ClearColor` | `RHIRenderPassExecutor` | `void ClearColor(int index, float r, float g, float b, float a)` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 813 |
 | `ClearColor` | `RenderPassColorAttachment` | `ClearColorValue ClearColor` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 543 |
 | `ClearColorValue` | `ClearColorValue` | `ClearColorValue(float r, float g, float b, float a)` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 571 |
-| `ClearCompleted` | `ReadbackFrameBuffer` | `void ClearCompleted()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 726 |
+| `ClearCompleted` | `ReadbackFrameBuffer` | `void ClearCompleted()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 725 |
 | `ClearDepth` | `RenderPassDepthAttachment` | `float ClearDepth` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 559 |
 | `ClearDepthStencil` | `RHICommandList` | `virtual void ClearDepthStencil(RHITexture target, float depth = 1.0f, byte stencil = 0)` | `YamaEngine/RHI/RHIDevice.cs` | 197 |
 | `ClearDepthStencil` | `RHIDeviceImmediateExtensions` | `static void ClearDepthStencil(this RHIDevice d, RHITexture rt, float depth = 1f, byte stencil = 0)` | `YamaEngine/RHI/RHIDeviceImmediateExtensions.cs` | 96 |
@@ -231,10 +231,10 @@
 | `ComparisonFunc` | `RHISamplerDesc` | `RHIComparison ComparisonFunc` | `YamaEngine/RHI/RHICore.cs` | 480 |
 | `CompileShader` | `RHIDevice` | `abstract RHIShaderBytecode CompileShader(string hlslSource, string entryPoint,` | `YamaEngine/RHI/RHIDevice.cs` | 607 |
 | `CompileShaderFromFile` | `RHIDevice` | `abstract RHIShaderBytecode CompileShaderFromFile(string filePath, string entryPoint,` | `YamaEngine/RHI/RHIDevice.cs` | 609 |
-| `CompleteFrame` | `ReadbackResult` | `ulong CompleteFrame` | `YamaEngine/RHI/RHIReadbackManager.cs` | 779 |
+| `CompleteFrame` | `ReadbackResult` | `ulong CompleteFrame` | `YamaEngine/RHI/RHIReadbackManager.cs` | 778 |
 | `Completed` | `StreamingTextureState` | `bool Completed` | `YamaEngine/RHI/RHIResourceUploader.cs` | 651 |
 | `CompletedCount` | `RHIReadbackManager` | `int CompletedCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 88 |
-| `CompletedCount` | `ReadbackStats` | `int CompletedCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 831 |
+| `CompletedCount` | `ReadbackStats` | `int CompletedCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 830 |
 | `CompletedTaskCount` | `UploadStats` | `int CompletedTaskCount` | `YamaEngine/RHI/RHIResourceUploader.cs` | 673 |
 | `CompletedValue` | `RHIFence` | `abstract ulong CompletedValue` | `YamaEngine/RHI/RHIDevice.cs` | 94 |
 | `CompletionFrame` | `ReadbackType` | `ulong CompletionFrame` | `YamaEngine/RHI/RHIReadbackManager.cs` | 638 |
@@ -248,7 +248,7 @@
 | `ConstantBuffers` | `RHIRootSignatureDesc` | `RHIRootDescriptorRange[]? ConstantBuffers` | `YamaEngine/RHI/RHICore.cs` | 1036 |
 | `Constants` | `RHIRootParameter` | `RHIRootConstants? Constants` | `YamaEngine/RHI/RHICore.cs` | 993 |
 | `Copy` | `CopyStats` | `void Copy(CopyStats other)` | `YamaEngine/RHI/RHICopyEngine.cs` | 1157 |
-| `Copy` | `ReadbackStats` | `void Copy(ReadbackStats other)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 851 |
+| `Copy` | `ReadbackStats` | `void Copy(ReadbackStats other)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 850 |
 | `Copy` | `UploadStats` | `void Copy(UploadStats other)` | `YamaEngine/RHI/RHIResourceUploader.cs` | 694 |
 | `CopyBuffer` | `RHICopyEngine` | `void CopyBuffer(RHIResource srcBuffer, RHIResource dstBuffer)` | `YamaEngine/RHI/RHICopyEngine.cs` | 274 |
 | `CopyBufferRegion` | `CopyCommandList` | `void CopyBufferRegion(RHIResource src, ulong srcOffset,` | `YamaEngine/RHI/RHICopyEngine.cs` | 1088 |
@@ -280,7 +280,7 @@
 | `CountByCategory` | `ResourceTrackerStats` | `Dictionary<RHIResourceCategory, int> CountByCategory` | `YamaEngine/RHI/RHIResourceTracker.cs` | 78 |
 | `CountByType` | `DescriptorAllocatorStats` | `Dictionary<RHIDescriptorType, int> CountByType` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 97 |
 | `CpuAccess` | `RHIBufferDesc` | `RHICpuAccess CpuAccess` | `YamaEngine/RHI/RHICore.cs` | 571 |
-| `CpuAddress` | `ReadbackResult` | `IntPtr CpuAddress` | `YamaEngine/RHI/RHIReadbackManager.cs` | 775 |
+| `CpuAddress` | `ReadbackResult` | `IntPtr CpuAddress` | `YamaEngine/RHI/RHIReadbackManager.cs` | 774 |
 | `CpuAddress` | `UploadAllocation` | `IntPtr CpuAddress` | `YamaEngine/RHI/RHICopyEngine.cs` | 964 |
 | `CpuHandle` | `RHIDescriptorHandle` | `ulong CpuHandle` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 49 |
 | `Create` | `RHIDevice` | `static RHIDevice Create(RHIDeviceDescriptor desc)` | `YamaEngine/RHI/RHIDevice.cs` | 731 |
@@ -530,7 +530,7 @@
 | `Dispose` | `RHISwapChain` | `abstract void Dispose()` | `YamaEngine/RHI/RHIDevice.cs` | 120 |
 | `Dispose` | `RHITimerQuery` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 262 |
 | `Dispose` | `RHITimestampQueryHeap` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 270 |
-| `Dispose` | `ReadbackFrameBuffer` | `void Dispose()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 746 |
+| `Dispose` | `ReadbackFrameBuffer` | `void Dispose()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 745 |
 | `Dispose` | `RenderPassScope` | `void Dispose()` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 866 |
 | `Dispose` | `RenderPassSequence` | `void Dispose()` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 987 |
 | `Dispose` | `UploadAllocation` | `void Dispose()` | `YamaEngine/RHI/RHICopyEngine.cs` | 977 |
@@ -600,7 +600,7 @@
 | `EventScope` | `RHIDebugExtensions` | `static RHIEventScope EventScope(this RHICommandList cmd, string name)` | `YamaEngine/RHI/RHIDeviceExtensions.cs` | 827 |
 | `EvictUnused` | `RHIPipelineStateManager` | `void EvictUnused(long maxIdleFrames)` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 370 |
 | `EvictedCount` | `PipelineStateManagerStats` | `int EvictedCount` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 49 |
-| `EvictedCount` | `ReadbackStats` | `int EvictedCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 834 |
+| `EvictedCount` | `ReadbackStats` | `int EvictedCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 833 |
 | `Execute` | `CopyCommandList` | `void Execute()` | `YamaEngine/RHI/RHICopyEngine.cs` | 1083 |
 | `Execute` | `RHICommandList` | `virtual void Execute()` | `YamaEngine/RHI/RHIDevice.cs` | 230 |
 | `Execute` | `RenderPassSequence` | `void Execute(IRHICommandList cmdList)` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 944 |
@@ -609,7 +609,7 @@
 | `ExecuteCommandLists` | `RHICommandQueue` | `abstract void ExecuteCommandLists(params RHICommandList[] commandLists)` | `YamaEngine/RHI/RHIDevice.cs` | 131 |
 | `ExecuteIndirect` | `RHICommandList` | `virtual void ExecuteIndirect(RHIBuffer argsBuffer, ulong argsOffset)` | `YamaEngine/RHI/RHIDevice.cs` | 252 |
 | `ExportName` | `RHISBTEntry` | `string ExportName` | `YamaEngine/Rendering/RayTracingReflections.cs` | 158 |
-| `FailedCount` | `ReadbackStats` | `int FailedCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 833 |
+| `FailedCount` | `ReadbackStats` | `int FailedCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 832 |
 | `FillMode` | `RHIGraphicsPipelineDesc` | `RHIFillMode FillMode` | `YamaEngine/RHI/RHICore.cs` | 850 |
 | `FillMode` | `RHIPipelineStateDesc` | `RHIFillMode FillMode = RHIFillMode.Solid` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 82 |
 | `FillMode` | `RHIRasterizerDesc` | `RHIFillMode FillMode` | `YamaEngine/RHI/RHICore.cs` | 430 |
@@ -646,8 +646,8 @@
 | `Format` | `RHITexture` | `virtual RHIFormat Format` | `YamaEngine/RHI/RHIDevice.cs` | 37 |
 | `Format` | `RHITextureDesc` | `RHIFormat Format` | `YamaEngine/RHI/RHICore.cs` | 610 |
 | `Format` | `RHIUAVDesc` | `RHIFormat Format` | `YamaEngine/RHI/RHICore.cs` | 970 |
-| `Format` | `ReadbackAllocation` | `RHIFormat Format` | `YamaEngine/RHI/RHIReadbackManager.cs` | 762 |
-| `Format` | `ReadbackResult` | `RHIFormat Format` | `YamaEngine/RHI/RHIReadbackManager.cs` | 777 |
+| `Format` | `ReadbackAllocation` | `RHIFormat Format` | `YamaEngine/RHI/RHIReadbackManager.cs` | 761 |
+| `Format` | `ReadbackResult` | `RHIFormat Format` | `YamaEngine/RHI/RHIReadbackManager.cs` | 776 |
 | `Format` | `ReadbackType` | `RHIFormat Format` | `YamaEngine/RHI/RHIReadbackManager.cs` | 633 |
 | `Format` | `RenderPassColorAttachment` | `RHIFormat Format` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 538 |
 | `Format` | `RenderPassDepthAttachment` | `RHIFormat Format` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 554 |
@@ -700,7 +700,7 @@
 | `GetCapabilities` | `RHIDeviceQueryExtensions` | `static RHIDeviceCapabilities GetCapabilities(this RHIDevice device)` | `YamaEngine/RHI/RHIDeviceExtensions.cs` | 650 |
 | `GetCapabilities2` | `RHIDeviceImmediateExtensions` | `static RHIDeviceCapabilities GetCapabilities2(this RHIDevice d)` | `YamaEngine/RHI/RHIDeviceImmediateExtensions.cs` | 154 |
 | `GetCommandQueue` | `RHIDevice` | `abstract RHICommandQueue GetCommandQueue(RHIQueueType type)` | `YamaEngine/RHI/RHIDevice.cs` | 469 |
-| `GetCompletedAllocations` | `ReadbackFrameBuffer` | `List<ReadbackAllocation> GetCompletedAllocations(ulong currentFrame)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 718 |
+| `GetCompletedAllocations` | `ReadbackFrameBuffer` | `List<ReadbackAllocation> GetCompletedAllocations(ulong currentFrame)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 717 |
 | `GetCurrentBackBuffer` | `RHISwapChain` | `abstract RHITexture GetCurrentBackBuffer()` | `YamaEngine/RHI/RHIDevice.cs` | 116 |
 | `GetCurrentBackBufferRTV` | `RHISwapChain` | `abstract RHIDescriptorHandle GetCurrentBackBufferRTV()` | `YamaEngine/RHI/RHIDevice.cs` | 117 |
 | `GetDeviceInfo` | `RHIDevice` | `virtual RHIDeviceInfo GetDeviceInfo()` | `YamaEngine/RHI/RHIDevice.cs` | 667 |
@@ -735,7 +735,7 @@
 | `GetState` | `RHIBarrierTracker` | `RHIResourceState GetState(RHIResource resource)` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 259 |
 | `GetStats` | `RHIDescriptorAllocator` | `DescriptorAllocatorStats GetStats()` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 304 |
 | `GetStats` | `RHIResourceTracker` | `ResourceTrackerStats GetStats()` | `YamaEngine/RHI/RHIResourceTracker.cs` | 322 |
-| `GetStatus` | `ReadbackFrameBuffer` | `string GetStatus()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 733 |
+| `GetStatus` | `ReadbackFrameBuffer` | `string GetStatus()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 732 |
 | `GetStatus` | `UploadRingBuffer` | `string GetStatus()` | `YamaEngine/RHI/RHICopyEngine.cs` | 941 |
 | `GetStorageBufferAlignment` | `RHIDevice` | `virtual int GetStorageBufferAlignment()` | `YamaEngine/RHI/RHIDevice.cs` | 693 |
 | `GetStreamingState` | `StreamingTextureState` | `StreamingTextureState? GetStreamingState(RHIResource texture)` | `YamaEngine/RHI/RHIResourceUploader.cs` | 520 |
@@ -766,8 +766,8 @@
 | `Height` | `RHITexture` | `virtual int Height` | `YamaEngine/RHI/RHIDevice.cs` | 34 |
 | `Height` | `RHITextureDesc` | `int Height` | `YamaEngine/RHI/RHICore.cs` | 612 |
 | `Height` | `RHIViewport` | `float Height` | `YamaEngine/RHI/RHICore.cs` | 695 |
-| `Height` | `ReadbackAllocation` | `int Width, Height` | `YamaEngine/RHI/RHIReadbackManager.cs` | 761 |
-| `Height` | `ReadbackResult` | `int Width, Height` | `YamaEngine/RHI/RHIReadbackManager.cs` | 776 |
+| `Height` | `ReadbackAllocation` | `int Width, Height` | `YamaEngine/RHI/RHIReadbackManager.cs` | 760 |
+| `Height` | `ReadbackResult` | `int Width, Height` | `YamaEngine/RHI/RHIReadbackManager.cs` | 775 |
 | `Height` | `ReadbackType` | `int Width, Height` | `YamaEngine/RHI/RHIReadbackManager.cs` | 632 |
 | `Height` | `StreamingTextureState` | `int Width, Height` | `YamaEngine/RHI/RHIResourceUploader.cs` | 646 |
 | `Height` | `TextureCopyFootprint` | `int Height` | `YamaEngine/RHI/RHICopyEngine.cs` | 755 |
@@ -841,7 +841,7 @@
 | `IsValid` | `RHIDescriptorTable` | `bool IsValid` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 79 |
 | `IsValid` | `RHIMaterial` | `bool IsValid` | `YamaEngine/RHI/RHIMissingTypes.cs` | 278 |
 | `IsValid` | `RHIShaderBytecode` | `bool IsValid` | `YamaEngine/RHI/RHICore.cs` | 753 |
-| `IsValid` | `ReadbackAllocation` | `bool IsValid` | `YamaEngine/RHI/RHIReadbackManager.cs` | 756 |
+| `IsValid` | `ReadbackAllocation` | `bool IsValid` | `YamaEngine/RHI/RHIReadbackManager.cs` | 755 |
 | `IsVertexBuffer` | `RHIBufferDesc` | `bool IsVertexBuffer` | `YamaEngine/RHI/RHICore.cs` | 582 |
 | `Key` | `PipelineStateEntry` | `RHIPipelineStateKey Key` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 231 |
 | `LastFrameStats` | `RHIBarrierTracker` | `ref readonly BarrierStats LastFrameStats` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 113 |
@@ -979,8 +979,8 @@
 | `OMSetStencilRef` | `RHICommandList` | `abstract void OMSetStencilRef(uint refValue)` | `YamaEngine/RHI/RHIDevice.cs` | 275 |
 | `OMSetStencilRef` | `RHICommandList` | `virtual void OMSetStencilRef(int refValue)` | `YamaEngine/RHI/RHIDevice.cs` | 364 |
 | `Offset` | `RHIDescriptorBinding` | `ulong Offset` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 401 |
-| `Offset` | `ReadbackAllocation` | `ulong Offset` | `YamaEngine/RHI/RHIReadbackManager.cs` | 758 |
-| `Offset` | `ReadbackResult` | `ulong Offset` | `YamaEngine/RHI/RHIReadbackManager.cs` | 773 |
+| `Offset` | `ReadbackAllocation` | `ulong Offset` | `YamaEngine/RHI/RHIReadbackManager.cs` | 757 |
+| `Offset` | `ReadbackResult` | `ulong Offset` | `YamaEngine/RHI/RHIReadbackManager.cs` | 772 |
 | `Offset` | `TextureCopyFootprint` | `ulong Offset` | `YamaEngine/RHI/RHICopyEngine.cs` | 752 |
 | `Offset` | `TextureCopyFootprint` | `ulong Offset` | `YamaEngine/RHI/RHICopyEngine.cs` | 1258 |
 | `Offset` | `UploadAllocation` | `ulong Offset` | `YamaEngine/RHI/RHICopyEngine.cs` | 961 |
@@ -1102,13 +1102,13 @@
 | `ReadResources` | `RenderPassSequence` | `List<RHIResource> ReadResources` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 997 |
 | `ReadTexture` | `RHICommandList` | `virtual void ReadTexture(RHITexture texture, RHIBuffer readBackBuffer, int offset)` | `YamaEngine/RHI/RHIDevice.cs` | 232 |
 | `ReadTexture` | `RHICommandList` | `virtual void ReadTexture(RHITexture texture, byte[] readBackBuffer, int offset)` | `YamaEngine/RHI/RHIDevice.cs` | 407 |
-| `ReadbackBufferSync` | `ReadbackManagerExtensions` | `static byte[] ReadbackBufferSync(this RHIReadbackManager manager,` | `YamaEngine/RHI/RHIReadbackManager.cs` | 882 |
+| `ReadbackBufferSync` | `ReadbackManagerExtensions` | `static byte[] ReadbackBufferSync(this RHIReadbackManager manager,` | `YamaEngine/RHI/RHIReadbackManager.cs` | 881 |
 | `ReadbackCompletedHandler` | `RHIReadbackManager` | `delegate void ReadbackCompletedHandler(ReadbackResult result)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 95 |
-| `ReadbackFrameBuffer` | `ReadbackFrameBuffer` | `ReadbackFrameBuffer(RHIDevice device, ulong size)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 669 |
+| `ReadbackFrameBuffer` | `ReadbackFrameBuffer` | `ReadbackFrameBuffer(RHIDevice device, ulong size)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 668 |
 | `ReadbackFrameDelay` | `RHIReadbackManager` | `const int ReadbackFrameDelay = 2` | `YamaEngine/RHI/RHIReadbackManager.cs` | 48 |
 | `ReadbackTexture` | `RHIDeviceImmediateExtensions` | `static void ReadbackTexture(this RHIDevice d, RHITexture tex, out byte[] data)` | `YamaEngine/RHI/RHIDeviceImmediateExtensions.cs` | 203 |
 | `ReadbackTextureRegion` | `RHIDeviceImmediateExtensions` | `static void ReadbackTextureRegion(this RHIDevice d, RHITexture tex, int x, int y, int w, int h, out byte[] data)` | `YamaEngine/RHI/RHIDeviceImmediateExtensions.cs` | 204 |
-| `ReadbackTextureSync` | `ReadbackManagerExtensions` | `static byte[] ReadbackTextureSync(this RHIReadbackManager manager,` | `YamaEngine/RHI/RHIReadbackManager.cs` | 901 |
+| `ReadbackTextureSync` | `ReadbackManagerExtensions` | `static byte[] ReadbackTextureSync(this RHIReadbackManager manager,` | `YamaEngine/RHI/RHIReadbackManager.cs` | 900 |
 | `Reads` | `RenderPassSequence` | `RenderPassSequence Reads(RHIResource resource)` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 928 |
 | `Red` | `ClearColorValue` | `static ClearColorValue Red` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 579 |
 | `RefCount` | `RHIResourceEntry` | `int RefCount` | `YamaEngine/RHI/RHIResourceTracker.cs` | 66 |
@@ -1137,15 +1137,15 @@
 | `RenderTargets` | `RHIBlendStateDesc` | `RHIRenderTargetBlendDesc[] RenderTargets = Array.Empty<RHIRenderTargetBlendDesc>()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 383 |
 | `RequestBufferReadback` | `RHIReadbackManager` | `long RequestBufferReadback(RHIResource srcBuffer, ulong offset, ulong size)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 247 |
 | `RequestFrame` | `ReadbackType` | `ulong RequestFrame` | `YamaEngine/RHI/RHIReadbackManager.cs` | 636 |
-| `RequestId` | `ReadbackAllocation` | `long RequestId` | `YamaEngine/RHI/RHIReadbackManager.cs` | 760 |
-| `RequestId` | `ReadbackResult` | `long RequestId` | `YamaEngine/RHI/RHIReadbackManager.cs` | 770 |
+| `RequestId` | `ReadbackAllocation` | `long RequestId` | `YamaEngine/RHI/RHIReadbackManager.cs` | 759 |
+| `RequestId` | `ReadbackResult` | `long RequestId` | `YamaEngine/RHI/RHIReadbackManager.cs` | 769 |
 | `RequestScreenshot` | `RHIReadbackManager` | `long RequestScreenshot(RHIResource srcTexture, int width, int height, RHIFormat format)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 516 |
 | `RequestTextureReadback` | `RHIReadbackManager` | `long RequestTextureReadback(RHIResource srcTexture, int mip, int arraySlice,` | `YamaEngine/RHI/RHIReadbackManager.cs` | 275 |
 | `RequestTimestampReadback` | `RHIReadbackManager` | `long RequestTimestampReadback(RHIResource queryResultBuffer, ulong offset, int queryCount)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 544 |
 | `Reset` | `CopyStats` | `void Reset()` | `YamaEngine/RHI/RHICopyEngine.cs` | 1143 |
 | `Reset` | `RHICommandList` | `abstract void Reset(RHIPipelineState? initialState = null)` | `YamaEngine/RHI/RHIDevice.cs` | 149 |
 | `Reset` | `RHIRenderPassBuilder` | `RHIRenderPassBuilder Reset()` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 86 |
-| `Reset` | `ReadbackStats` | `void Reset()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 838 |
+| `Reset` | `ReadbackStats` | `void Reset()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 837 |
 | `Reset` | `UploadStats` | `void Reset()` | `YamaEngine/RHI/RHIResourceUploader.cs` | 681 |
 | `ResetFence` | `RHIDevice` | `virtual void ResetFence(RHIFence fence)` | `YamaEngine/RHI/RHIDevice.cs` | 655 |
 | `ResetTo` | `RHIBarrierTracker` | `void ResetTo(RHIResourceState state)` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 66 |
@@ -1165,7 +1165,7 @@
 | `ResourceHolder` | `RHIResourceLifetimeExtensions` | `ResourceHolder(RHIDevice device, RHIResource res)` | `YamaEngine/RHI/RHIDeviceExtensions.cs` | 627 |
 | `ResourceMinLODClamp` | `RHISRVDesc` | `float ResourceMinLODClamp` | `YamaEngine/RHI/RHICore.cs` | 965 |
 | `ResourceStateEntry` | `RHIBarrierTracker` | `ResourceStateEntry(RHIResource resource, bool isTexture, int numSubresources)` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 51 |
-| `ResultRetrievedCount` | `ReadbackStats` | `int ResultRetrievedCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 832 |
+| `ResultRetrievedCount` | `ReadbackStats` | `int ResultRetrievedCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 831 |
 | `Return` | `CopyCommandListPool` | `void Return(CopyCommandList cmdList)` | `YamaEngine/RHI/RHICopyEngine.cs` | 1028 |
 | `Right` | `RHIRect` | `int Right` | `YamaEngine/RHI/RHICore.cs` | 727 |
 | `Right` | `RHIScissorRect` | `int Right` | `YamaEngine/RHI/RHICore.cs` | 713 |
@@ -1175,8 +1175,8 @@
 | `RootSignature` | `RHIMeshPipelineDesc` | `RHIRootSignature? RootSignature` | `YamaEngine/RHI/RHICore.cs` | 914 |
 | `RootSignature` | `RHIPipelineStateDesc` | `RHIRootSignature? RootSignature` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 113 |
 | `RowPitch` | `RHICopyEngine` | `int RowPitch` | `YamaEngine/RHI/RHICopyEngine.cs` | 742 |
-| `RowPitch` | `ReadbackAllocation` | `int RowPitch` | `YamaEngine/RHI/RHIReadbackManager.cs` | 763 |
-| `RowPitch` | `ReadbackResult` | `int RowPitch` | `YamaEngine/RHI/RHIReadbackManager.cs` | 778 |
+| `RowPitch` | `ReadbackAllocation` | `int RowPitch` | `YamaEngine/RHI/RHIReadbackManager.cs` | 762 |
+| `RowPitch` | `ReadbackResult` | `int RowPitch` | `YamaEngine/RHI/RHIReadbackManager.cs` | 777 |
 | `RowPitch` | `TextureCopyFootprint` | `ulong RowPitch` | `YamaEngine/RHI/RHICopyEngine.cs` | 753 |
 | `RowPitch` | `TextureCopyFootprint` | `ulong RowPitch` | `YamaEngine/RHI/RHICopyEngine.cs` | 1259 |
 | `SRVCount` | `RHIRootSignatureDesc` | `int SRVCount` | `YamaEngine/RHI/RHICore.cs` | 1039 |
@@ -1340,8 +1340,8 @@
 | `Size` | `RHICopyEngine` | `ulong Size` | `YamaEngine/RHI/RHICopyEngine.cs` | 737 |
 | `Size` | `RHIDescriptorBinding` | `ulong Size` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 402 |
 | `Size` | `RHIResource` | `virtual ulong Size` | `YamaEngine/RHI/RHIDevice.cs` | 19 |
-| `Size` | `ReadbackAllocation` | `ulong Size` | `YamaEngine/RHI/RHIReadbackManager.cs` | 759 |
-| `Size` | `ReadbackResult` | `ulong Size` | `YamaEngine/RHI/RHIReadbackManager.cs` | 774 |
+| `Size` | `ReadbackAllocation` | `ulong Size` | `YamaEngine/RHI/RHIReadbackManager.cs` | 758 |
+| `Size` | `ReadbackResult` | `ulong Size` | `YamaEngine/RHI/RHIReadbackManager.cs` | 773 |
 | `Size` | `ReadbackType` | `ulong Size` | `YamaEngine/RHI/RHIReadbackManager.cs` | 635 |
 | `Size` | `UploadAllocation` | `ulong Size` | `YamaEngine/RHI/RHICopyEngine.cs` | 962 |
 | `SizeInBytes` | `RHIBufferDesc` | `ulong SizeInBytes` | `YamaEngine/RHI/RHICore.cs` | 554 |
@@ -1418,7 +1418,7 @@
 | `Stride` | `RHIBufferDesc` | `ulong Stride` | `YamaEngine/RHI/RHICore.cs` | 558 |
 | `Stride` | `RHIShaderBindingTable` | `uint Stride` | `YamaEngine/Rendering/RayTracingReflections.cs` | 179 |
 | `StructureByteStride` | `RHIBufferDesc` | `ulong StructureByteStride` | `YamaEngine/RHI/RHICore.cs` | 577 |
-| `SubmittedCount` | `ReadbackStats` | `int SubmittedCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 830 |
+| `SubmittedCount` | `ReadbackStats` | `int SubmittedCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 829 |
 | `SubresourceStates` | `RHIBarrierTracker` | `RHIResourceState[] SubresourceStates` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 42 |
 | `SubresourceStates` | `ResourceStateInfo` | `RHIResourceState[] SubresourceStates` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 962 |
 | `Suggestions` | `BarrierOptimizationAnalyzer` | `IReadOnlyList<OptimizationSuggestion> Suggestions` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 1413 |
@@ -1460,13 +1460,13 @@
 | `TextureAlignment` | `RHICopyEngine` | `const ulong TextureAlignment = 512` | `YamaEngine/RHI/RHICopyEngine.cs` | 45 |
 | `TextureCopyFootprint` | `TextureCopyFootprint` | `static implicit operator RHICopyEngineUtil.TextureCopyFootprint(TextureCopyFootprint f)` | `YamaEngine/RHI/RHICopyEngine.cs` | 760 |
 | `TextureDesc` | `RHIResource` | `virtual RHITextureDesc? TextureDesc` | `YamaEngine/RHI/RHIDevice.cs` | 15 |
-| `TextureReadbackCount` | `ReadbackStats` | `int TextureReadbackCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 829 |
+| `TextureReadbackCount` | `ReadbackStats` | `int TextureReadbackCount` | `YamaEngine/RHI/RHIReadbackManager.cs` | 828 |
 | `TextureToBufferCount` | `CopyStats` | `int TextureToBufferCount` | `YamaEngine/RHI/RHICopyEngine.cs` | 1136 |
 | `TextureToTextureCount` | `CopyStats` | `int TextureToTextureCount` | `YamaEngine/RHI/RHICopyEngine.cs` | 1135 |
 | `TextureUploadCount` | `CopyStats` | `int TextureUploadCount` | `YamaEngine/RHI/RHICopyEngine.cs` | 1133 |
 | `TickFrame` | `RHIPipelineStateManager` | `void TickFrame(long frameIndex)` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 363 |
 | `TickFrame` | `RHIResourceTracker` | `void TickFrame(long frameIndex, Action<RHIResource> destroyCallback)` | `YamaEngine/RHI/RHIResourceTracker.cs` | 248 |
-| `ToArray` | `ReadbackResult` | `byte[] ToArray()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 790 |
+| `ToArray` | `ReadbackResult` | `byte[] ToArray()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 789 |
 | `ToDebugString` | `PassDependencyGraph` | `string ToDebugString()` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 1055 |
 | `ToDetailedString` | `RHIRenderPassDesc` | `string ToDetailedString()` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 506 |
 | `ToString` | `ClearColorValue` | `override string ToString()` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 583 |
@@ -1477,8 +1477,8 @@
 | `ToString` | `RHIBarrier` | `override string ToString()` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 927 |
 | `ToString` | `RHIPipelineStateKey` | `override string ToString()` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 39 |
 | `ToString` | `RHIRenderPassDesc` | `override string ToString()` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 499 |
-| `ToString` | `ReadbackResult` | `override string ToString()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 814 |
-| `ToString` | `ReadbackStats` | `override string ToString()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 864 |
+| `ToString` | `ReadbackResult` | `override string ToString()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 813 |
+| `ToString` | `ReadbackStats` | `override string ToString()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 863 |
 | `ToString` | `RenderPassStats` | `override string ToString()` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 846 |
 | `ToString` | `ResourceTrackerStats` | `override string ToString()` | `YamaEngine/RHI/RHIResourceTracker.cs` | 82 |
 | `ToString` | `UploadStats` | `override string ToString()` | `YamaEngine/RHI/RHIResourceUploader.cs` | 707 |
@@ -1493,8 +1493,8 @@
 | `TotalBarriers` | `BarrierStats` | `int TotalBarriers` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 942 |
 | `TotalBytesCopied` | `CopyStats` | `ulong TotalBytesCopied` | `YamaEngine/RHI/RHICopyEngine.cs` | 1141 |
 | `TotalBytesQueued` | `UploadStats` | `ulong TotalBytesQueued` | `YamaEngine/RHI/RHIResourceUploader.cs` | 679 |
-| `TotalBytesReadback` | `ReadbackStats` | `ulong TotalBytesReadback` | `YamaEngine/RHI/RHIReadbackManager.cs` | 836 |
-| `TotalBytesRequested` | `ReadbackStats` | `ulong TotalBytesRequested` | `YamaEngine/RHI/RHIReadbackManager.cs` | 835 |
+| `TotalBytesReadback` | `ReadbackStats` | `ulong TotalBytesReadback` | `YamaEngine/RHI/RHIReadbackManager.cs` | 835 |
+| `TotalBytesRequested` | `ReadbackStats` | `ulong TotalBytesRequested` | `YamaEngine/RHI/RHIReadbackManager.cs` | 834 |
 | `TotalBytesUploaded` | `CopyStats` | `ulong TotalBytesUploaded` | `YamaEngine/RHI/RHICopyEngine.cs` | 1140 |
 | `TotalBytesUploaded` | `UploadStats` | `ulong TotalBytesUploaded` | `YamaEngine/RHI/RHIResourceUploader.cs` | 678 |
 | `TotalClears` | `RenderPassStats` | `int TotalClears` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 844 |
@@ -1530,8 +1530,8 @@
 | `Type` | `RHIPipeline` | `RHIPipelineType Type` | `YamaEngine/RHI/RHICore.cs` | 1088 |
 | `Type` | `RHIResourceLoader` | `ResourceType Type` | `YamaEngine/RHI/RHIResourceUploader.cs` | 919 |
 | `Type` | `RHITextureDesc` | `RHITextureType Type` | `YamaEngine/RHI/RHICore.cs` | 621 |
-| `Type` | `ReadbackAllocation` | `RHIReadbackManager.ReadbackType Type` | `YamaEngine/RHI/RHIReadbackManager.cs` | 764 |
-| `Type` | `ReadbackResult` | `RHIReadbackManager.ReadbackType Type` | `YamaEngine/RHI/RHIReadbackManager.cs` | 771 |
+| `Type` | `ReadbackAllocation` | `RHIReadbackManager.ReadbackType Type` | `YamaEngine/RHI/RHIReadbackManager.cs` | 763 |
+| `Type` | `ReadbackResult` | `RHIReadbackManager.ReadbackType Type` | `YamaEngine/RHI/RHIReadbackManager.cs` | 770 |
 | `Type` | `ReadbackType` | `ReadbackType Type` | `YamaEngine/RHI/RHIReadbackManager.cs` | 628 |
 | `Type` | `StreamingTextureState` | `UploadTaskType Type` | `YamaEngine/RHI/RHIResourceUploader.cs` | 640 |
 | `UAVBarrier` | `RHIBarrierTracker` | `void UAVBarrier(RHIResource resource)` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 498 |
@@ -1575,7 +1575,7 @@
 | `UseCopyQueue` | `RHICopyEngine` | `bool UseCopyQueue` | `YamaEngine/RHI/RHICopyEngine.cs` | 62 |
 | `UseCount` | `PipelineStateEntry` | `int UseCount` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 236 |
 | `UsedCount` | `DescriptorHeap` | `int UsedCount` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 129 |
-| `UsedSize` | `ReadbackFrameBuffer` | `ulong UsedSize` | `YamaEngine/RHI/RHIReadbackManager.cs` | 664 |
+| `UsedSize` | `ReadbackFrameBuffer` | `ulong UsedSize` | `YamaEngine/RHI/RHIReadbackManager.cs` | 663 |
 | `Validate` | `BarrierValidator` | `bool Validate(in RHIBarrierTracker.RHIBarrier barrier)` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 1194 |
 | `ValidateState` | `RHIBarrierTracker` | `bool ValidateState(RHIResource resource, RHIResourceState expected, out string errorMsg)` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 836 |
 | `VendorName` | `RHIDeviceInfo` | `string VendorName` | `YamaEngine/RHI/RHIMissingTypes.cs` | 184 |
@@ -1648,7 +1648,7 @@
 | `struct` | `RHIDeviceImmediateExtensions` | `static void ReadbackTexture<T>(this RHIDevice d, RHITexture tex, out T[] data) where T : struct` | `YamaEngine/RHI/RHIDeviceImmediateExtensions.cs` | 206 |
 | `struct` | `RHIDeviceImmediateExtensions` | `static void ReadbackTextureRegion<T>(this RHIDevice d, RHITexture tex, int x, int y, int w, int h, out T[] data) where T : struct` | `YamaEngine/RHI/RHIDeviceImmediateExtensions.cs` | 209 |
 | `struct` | `RHIReadbackManager` | `T[] GetResultData<T>(long requestId) where T : struct` | `YamaEngine/RHI/RHIReadbackManager.cs` | 370 |
-| `struct` | `ReadbackResult` | `T[] ToArray<T>() where T : struct` | `YamaEngine/RHI/RHIReadbackManager.cs` | 798 |
+| `struct` | `ReadbackResult` | `T[] ToArray<T>() where T : struct` | `YamaEngine/RHI/RHIReadbackManager.cs` | 797 |
 | `unchecked` | `RHIGraphicsPipelineDesc` | `int SampleMask = unchecked((int)0xFFFFFFFF)` | `YamaEngine/RHI/RHICore.cs` | 806 |
 | `创建时的调用栈` | `RHIResourceEntry` | `string StackTrace;  // 创建时的调用栈 (调试用)` | `YamaEngine/RHI/RHIResourceTracker.cs` | 67 |
 | `垂直同步开关` | `RHISwapChainDesc` | `bool VSync; // 垂直同步开关` | `YamaEngine/RHI/RHICore.cs` | 1066 |

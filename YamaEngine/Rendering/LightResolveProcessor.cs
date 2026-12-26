@@ -347,7 +347,6 @@ namespace YamaEngine.Rendering
         private readonly ClusterDeferredLightCuller _clusterCuller;
         private RHITexture? _outDiffuse, _outSpecular;
         private RHIBuffer? _lightingCB, _tiledDataBuf, _lightIndexBuf, _lightDataBuf;
-        private RHIPipeline? _computePipeline;
         private bool _disposed;
 
         public LightResolveConfig Config => _config;

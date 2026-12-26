@@ -363,7 +363,6 @@ namespace YamaEngine.Physics
 
         // 噪声采样(简化)
         private readonly float[] _noiseTable = new float[256];
-        private int _noiseOffset;
 
         public IReadOnlyList<WindZone> WindZones => _windZones;
         public GlobalWindConfig GlobalConfig

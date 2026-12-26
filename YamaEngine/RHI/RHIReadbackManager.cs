@@ -655,7 +655,6 @@ namespace YamaEngine.RHI
         private readonly ulong _bufferSize;
         private readonly List<ReadbackAllocation> _allocations = new(16);
         private ulong _currentOffset;
-        private ulong _frameAssigned;
 
         /// <summary>缓冲区大小</summary>
         public ulong BufferSize => _bufferSize;

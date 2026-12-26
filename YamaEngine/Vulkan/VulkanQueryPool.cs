@@ -922,7 +922,6 @@ namespace YamaEngine.Vulkan
         private readonly VulkanQueryPoolManager _poolMgr;
         private readonly List<double> _frameTimes = new();
         private const int MaxSamples = 300;
-        private double _frameStart;
 
         public FrameTimeTracker(VulkanQueryPoolManager poolMgr)
         {

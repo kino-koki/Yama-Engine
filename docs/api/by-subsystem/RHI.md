@@ -11,7 +11,7 @@
 | 类型声明 | 214 |
 | 公开/受保护成员 | 1596 |
 | 带 XML/行注释的类型 | 130 |
-| 源码行数（含注释与空行） | 11050 |
+| 源码行数（含注释与空行） | 11049 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -3162,7 +3162,7 @@
 
 ### 源文件 `YamaEngine/RHI/RHIReadbackManager.cs`
 
-该文件 918 行；下列 7 个类型声明。
+该文件 917 行；下列 7 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`, `System.Text`
 
 #### `YamaEngine.RHI.RHIReadbackManager`
@@ -3245,20 +3245,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ulong BufferSize` | 661 | summary>缓冲区大小</summary> |
-| `ulong UsedSize` | 664 | summary>已用大小</summary> |
-| `int AllocationCount` | 667 | summary>分配数</summary> |
-| `ReadbackFrameBuffer(RHIDevice device, ulong size)` | 669 |  |
-| `ReadbackAllocation Allocate(ulong size, ulong alignment = 256)` | 687 | summary> |
-| `List<ReadbackAllocation> GetCompletedAllocations(ulong currentFrame)` | 718 | summary> |
-| `void ClearCompleted()` | 726 | summary>清除已完成的分配记录。</summary> |
-| `string GetStatus()` | 733 | summary>获取状态字符串。</summary> |
-| `void Dispose()` | 746 |  |
+| `ulong BufferSize` | 660 | summary>缓冲区大小</summary> |
+| `ulong UsedSize` | 663 | summary>已用大小</summary> |
+| `int AllocationCount` | 666 | summary>分配数</summary> |
+| `ReadbackFrameBuffer(RHIDevice device, ulong size)` | 668 |  |
+| `ReadbackAllocation Allocate(ulong size, ulong alignment = 256)` | 686 | summary> |
+| `List<ReadbackAllocation> GetCompletedAllocations(ulong currentFrame)` | 717 | summary> |
+| `void ClearCompleted()` | 725 | summary>清除已完成的分配记录。</summary> |
+| `string GetStatus()` | 732 | summary>获取状态字符串。</summary> |
+| `void Dispose()` | 745 |  |
 
 #### `YamaEngine.RHI.ReadbackAllocation`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/RHI/RHIReadbackManager.cs:754`
+- 声明位置：`YamaEngine/RHI/RHIReadbackManager.cs:753`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.RHI`
@@ -3266,20 +3266,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool IsValid` | 756 |  |
-| `RHIResource Buffer` | 757 |  |
-| `ulong Offset` | 758 |  |
-| `ulong Size` | 759 |  |
-| `long RequestId` | 760 |  |
-| `int Width, Height` | 761 |  |
-| `RHIFormat Format` | 762 |  |
-| `int RowPitch` | 763 |  |
-| `RHIReadbackManager.ReadbackType Type` | 764 |  |
+| `bool IsValid` | 755 |  |
+| `RHIResource Buffer` | 756 |  |
+| `ulong Offset` | 757 |  |
+| `ulong Size` | 758 |  |
+| `long RequestId` | 759 |  |
+| `int Width, Height` | 760 |  |
+| `RHIFormat Format` | 761 |  |
+| `int RowPitch` | 762 |  |
+| `RHIReadbackManager.ReadbackType Type` | 763 |  |
 
 #### `YamaEngine.RHI.ReadbackResult`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/RHI/RHIReadbackManager.cs:768`
+- 声明位置：`YamaEngine/RHI/RHIReadbackManager.cs:767`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：14
 - 命名空间：`YamaEngine.RHI`
@@ -3287,25 +3287,25 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `long RequestId` | 770 |  |
-| `RHIReadbackManager.ReadbackType Type` | 771 |  |
-| `RHIResource Buffer` | 772 |  |
-| `ulong Offset` | 773 |  |
-| `ulong Size` | 774 |  |
-| `IntPtr CpuAddress` | 775 |  |
-| `int Width, Height` | 776 |  |
-| `RHIFormat Format` | 777 |  |
-| `int RowPitch` | 778 |  |
-| `ulong CompleteFrame` | 779 |  |
-| `unsafe Span<byte> AsSpan()` | 782 | summary>获取数据的 Span</summary> |
-| `byte[] ToArray()` | 790 | summary>获取数据为 byte 数组</summary> |
-| `T[] ToArray<T>() where T : struct` | 798 | summary>获取数据为泛型数组</summary> |
-| `override string ToString()` | 814 |  |
+| `long RequestId` | 769 |  |
+| `RHIReadbackManager.ReadbackType Type` | 770 |  |
+| `RHIResource Buffer` | 771 |  |
+| `ulong Offset` | 772 |  |
+| `ulong Size` | 773 |  |
+| `IntPtr CpuAddress` | 774 |  |
+| `int Width, Height` | 775 |  |
+| `RHIFormat Format` | 776 |  |
+| `int RowPitch` | 777 |  |
+| `ulong CompleteFrame` | 778 |  |
+| `unsafe Span<byte> AsSpan()` | 781 | summary>获取数据的 Span</summary> |
+| `byte[] ToArray()` | 789 | summary>获取数据为 byte 数组</summary> |
+| `T[] ToArray<T>() where T : struct` | 797 | summary>获取数据为泛型数组</summary> |
+| `override string ToString()` | 813 |  |
 
 #### `YamaEngine.RHI.ReadbackStats`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/RHI/RHIReadbackManager.cs:826`
+- 声明位置：`YamaEngine/RHI/RHIReadbackManager.cs:825`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.RHI`
@@ -3313,23 +3313,23 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int BufferReadbackCount` | 828 |  |
-| `int TextureReadbackCount` | 829 |  |
-| `int SubmittedCount` | 830 |  |
-| `int CompletedCount` | 831 |  |
-| `int ResultRetrievedCount` | 832 |  |
-| `int FailedCount` | 833 |  |
-| `int EvictedCount` | 834 |  |
-| `ulong TotalBytesRequested` | 835 |  |
-| `ulong TotalBytesReadback` | 836 |  |
-| `void Reset()` | 838 |  |
-| `void Copy(ReadbackStats other)` | 851 |  |
-| `override string ToString()` | 864 |  |
+| `int BufferReadbackCount` | 827 |  |
+| `int TextureReadbackCount` | 828 |  |
+| `int SubmittedCount` | 829 |  |
+| `int CompletedCount` | 830 |  |
+| `int ResultRetrievedCount` | 831 |  |
+| `int FailedCount` | 832 |  |
+| `int EvictedCount` | 833 |  |
+| `ulong TotalBytesRequested` | 834 |  |
+| `ulong TotalBytesReadback` | 835 |  |
+| `void Reset()` | 837 |  |
+| `void Copy(ReadbackStats other)` | 850 |  |
+| `override string ToString()` | 863 |  |
 
 #### `YamaEngine.RHI.ReadbackManagerExtensions`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/RHI/RHIReadbackManager.cs:879`
+- 声明位置：`YamaEngine/RHI/RHIReadbackManager.cs:878`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.RHI`
@@ -3337,8 +3337,8 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static byte[] ReadbackBufferSync(this RHIReadbackManager manager,` | 882 | summary>同步回读 buffer 数据。阻塞直到完成。</summary> |
-| `static byte[] ReadbackTextureSync(this RHIReadbackManager manager,` | 901 | summary>同步回读纹理数据。阻塞直到完成。</summary> |
+| `static byte[] ReadbackBufferSync(this RHIReadbackManager manager,` | 881 | summary>同步回读 buffer 数据。阻塞直到完成。</summary> |
+| `static byte[] ReadbackTextureSync(this RHIReadbackManager manager,` | 900 | summary>同步回读纹理数据。阻塞直到完成。</summary> |
 
 ### 源文件 `YamaEngine/RHI/RHIRenderPassBuilder.cs`
 

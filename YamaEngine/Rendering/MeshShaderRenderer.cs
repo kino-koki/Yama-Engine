@@ -796,7 +796,6 @@ namespace YamaEngine.Rendering
         // 统计
         private int _frameTotalMeshlets;
         private int _frameVisibleMeshlets;
-        private double _frameCullTimeMs;
         private double _frameRenderTimeMs;
 
         public MeshShaderConfig Config => _config;

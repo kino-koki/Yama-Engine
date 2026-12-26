@@ -10,7 +10,7 @@
 | C# 文件 | 127 |
 | 类型声明 | 1165 |
 | 公开/受保护成员 | 9312 |
-| 源码行数 | 99146 |
+| 源码行数 | 99141 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 29 |
 | 平均成员/类型 | 7.99 |
@@ -33,7 +33,7 @@
 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2145 | 16 | 190 |
 | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 2125 | 24 | 181 |
 | `YamaEngine/Rendering/RenderPrimitives.cs` | 2096 | 15 | 151 |
-| `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1855 | 24 | 195 |
+| `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1854 | 24 | 195 |
 | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 1819 | 21 | 195 |
 | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 1661 | 11 | 119 |
 | `YamaEngine/Rendering/RayTracingReflections.cs` | 1563 | 25 | 163 |
@@ -54,9 +54,9 @@
 | `YamaEngine/Rendering/RayTracedShadows.cs` | 1224 | 19 | 153 |
 | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 1221 | 10 | 108 |
 | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 1216 | 16 | 146 |
-| `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1208 | 19 | 169 |
+| `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1207 | 19 | 169 |
 | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 1180 | 15 | 95 |
-| `YamaEngine/Rendering/MeshShaderRenderer.cs` | 1156 | 2 | 100 |
+| `YamaEngine/Rendering/MeshShaderRenderer.cs` | 1155 | 2 | 100 |
 | `YamaEngine/Rendering/VegetationSystem.cs` | 1141 | 16 | 155 |
 | `YamaEngine/Rendering/ReSTIRDirectIllumination.cs` | 1116 | 8 | 68 |
 | `YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs` | 1104 | 13 | 107 |
@@ -68,7 +68,7 @@
 | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 960 | 13 | 89 |
 | `YamaEngine/Rendering/WorldShaders.cs` | 949 | 1 | 12 |
 | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 934 | 11 | 84 |
-| `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 927 | 17 | 115 |
+| `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 926 | 17 | 115 |
 | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 922 | 12 | 123 |
 | `YamaEngine/Rendering/VariableRateShading.cs` | 910 | 9 | 77 |
 | `YamaEngine/Rendering/ForwardRenderer.cs` | 898 | 7 | 76 |
@@ -102,7 +102,7 @@
 | `YamaEngine/Rendering/PostProcessSystem.cs` | 530 | 1 | 32 |
 | `YamaEngine/Rendering/Water/Real/EfficientWaterRenderer.cs` | 530 | 6 | 44 |
 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 524 | 8 | 84 |
-| `YamaEngine/Rendering/LightResolveProcessor.cs` | 514 | 12 | 95 |
+| `YamaEngine/Rendering/LightResolveProcessor.cs` | 513 | 12 | 95 |
 | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 508 | 9 | 101 |
 | `YamaEngine/Rendering/TextureManager.cs` | 506 | 3 | 29 |
 | `YamaEngine/Rendering/MotionBlurEffect.cs` | 487 | 6 | 37 |
@@ -163,7 +163,7 @@
 - `YamaEngine/Rendering/AtmosphereRenderer.cs` — 2145 行
 - `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` — 2125 行
 - `YamaEngine/Rendering/RenderPrimitives.cs` — 2096 行
-- `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` — 1855 行
+- `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` — 1854 行
 - `YamaEngine/Rendering/SparseShadowAtlases.cs` — 1819 行
 - `YamaEngine/Rendering/VisibilityBufferRenderer.cs` — 1661 行
 - `YamaEngine/Rendering/RayTracingReflections.cs` — 1563 行
@@ -328,15 +328,15 @@
 | `OrthoProjectionBuilder` | `class` | 3 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 750 |
 | `CSMShadowMapResources` | `class` | 10 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 857 |
 | `CascadeShadowMapRenderer` | `class` | 26 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 995 |
-| `ShadowMapSampler` | `class` | 3 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1609 |
-| `CameraData` | `class` | 19 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1760 |
-| `RHIConstantBuffer` | `class` | 5 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1804 |
-| `RHIDepthStencilView` | `class` | 2 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1813 |
-| `RHIShaderResourceView` | `class` | 1 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1820 |
-| `RHIDSVDesc` | `struct` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1825 |
-| `RHIDSVDimension` | `enum` | 0 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1833 |
-| `RHIMesh` | `class` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1835 |
-| `RendererViewExtensions` | `class` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1844 |
+| `ShadowMapSampler` | `class` | 3 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1608 |
+| `CameraData` | `class` | 19 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1759 |
+| `RHIConstantBuffer` | `class` | 5 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1803 |
+| `RHIDepthStencilView` | `class` | 2 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1812 |
+| `RHIShaderResourceView` | `class` | 1 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1819 |
+| `RHIDSVDesc` | `struct` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1824 |
+| `RHIDSVDimension` | `enum` | 0 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1832 |
+| `RHIMesh` | `class` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1834 |
+| `RendererViewExtensions` | `class` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1843 |
 | `ChromaticAberrationSettings` | `struct` | 5 | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 25 |
 | `ChromaticAberrationEffect` | `class` | 2 | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 54 |
 | `VignetteSettings` | `struct` | 7 | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 129 |
@@ -363,12 +363,12 @@
 | `ZPrePassRenderer` | `class` | 5 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 511 |
 | `OpaqueForwardPass` | `class` | 4 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 583 |
 | `OITRenderer` | `class` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 680 |
-| `CSMManager` | `class` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 743 |
-| `PBRMaterial` | `class` | 10 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 916 |
-| `RenderMeshInstance` | `class` | 12 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 931 |
-| `RenderObjectCB` | `struct` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 949 |
-| `ClusterForwardStats` | `struct` | 13 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 961 |
-| `ClusterForwardRenderer` | `class` | 9 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 979 |
+| `CSMManager` | `class` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 742 |
+| `PBRMaterial` | `class` | 10 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 915 |
+| `RenderMeshInstance` | `class` | 12 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 930 |
+| `RenderObjectCB` | `struct` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 948 |
+| `ClusterForwardStats` | `struct` | 13 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 960 |
+| `ClusterForwardRenderer` | `class` | 9 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 978 |
 | `LightType` | `enum` | 0 | `YamaEngine/Rendering/ClusteredLighting.cs` | 25 |
 | `GPULight` | `struct` | 11 | `YamaEngine/Rendering/ClusteredLighting.cs` | 40 |
 | `ClusteredLightingSettings` | `class` | 9 | `YamaEngine/Rendering/ClusteredLighting.cs` | 56 |
@@ -591,10 +591,10 @@
 | `GeometryBufferDebugMode` | `enum` | 0 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 347 |
 | `GeometryBufferResources` | `class` | 13 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 369 |
 | `GeometryBufferPipelineCache` | `class` | 5 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 491 |
-| `GeometryBufferStats` | `struct` | 10 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 558 |
-| `GeometryBufferGenerator` | `class` | 9 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 576 |
-| `GeometryBufferReader` | `class` | 4 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 832 |
-| `GeometryBufferCompression` | `class` | 3 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 901 |
+| `GeometryBufferStats` | `struct` | 10 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 557 |
+| `GeometryBufferGenerator` | `class` | 9 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 575 |
+| `GeometryBufferReader` | `class` | 4 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 831 |
+| `GeometryBufferCompression` | `class` | 3 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 900 |
 | `SHOrder` | `enum` | 0 | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 43 |
 | `SphericalHarmonics` | `class` | 7 | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 55 |
 | `GIProbe` | `struct` | 12 | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 157 |
@@ -687,8 +687,8 @@
 | `ClusterDeferredLightCuller` | `class` | 5 | `YamaEngine/Rendering/LightResolveProcessor.cs` | 286 |
 | `LightResolveStats` | `struct` | 4 | `YamaEngine/Rendering/LightResolveProcessor.cs` | 333 |
 | `LightResolveProcessor` | `class` | 9 | `YamaEngine/Rendering/LightResolveProcessor.cs` | 342 |
-| `DeferredComposite` | `class` | 3 | `YamaEngine/Rendering/LightResolveProcessor.cs` | 456 |
-| `DeferredIBL` | `class` | 7 | `YamaEngine/Rendering/LightResolveProcessor.cs` | 484 |
+| `DeferredComposite` | `class` | 3 | `YamaEngine/Rendering/LightResolveProcessor.cs` | 455 |
+| `DeferredIBL` | `class` | 7 | `YamaEngine/Rendering/LightResolveProcessor.cs` | 483 |
 | `LightingQualityLevel` | `enum` | 0 | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 36 |
 | `LightweightLightingConfig` | `class` | 26 | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 53 |
 | `ScreenSpaceGodRays` | `class` | 4 | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 171 |

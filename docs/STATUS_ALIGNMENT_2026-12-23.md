@@ -236,7 +236,7 @@ A2 的实现获得真实编译引用，但引用只来自 typeof / 按名装配�
   18 组均有执行证据。Godot 5.0 官方无具体时间表（最新稳定 4.8 / 4.9-dev1 开发中），
   矩阵以 4.x 功能面为可核对基准，**不宣称打平**；静态证据不等于运行时画质、性能或生产可用性。
 - 本轮改动全部在工作区，未提交、未推送；云端 CI 与 release 正文未改动。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856375 行 / 广口径(A+T) = 869727 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856366 行 / 广口径(A+T) = 869717 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ## 16. 多条目执行 / 分帧调度 / 功能点级台账（2026-12-25 / 本地扩展，未提交）
 
@@ -474,4 +474,12 @@ run 591 再暴露 10 条（9 条 CS0219 + 1 条 CS0108），证实注解上限 1
 `ShapeDatabase.cs` 的无副作用空转内层循环、`PluginLoadContext.IsCollectible` 的隐藏双存储
 （复用基类属性）；`AdvancedLocalizationSystem` 的 `inMsgId` 是只写不读的无效状态标志。
 证据 `docs/NOWARN_DEFECT_SURFACE.md` 追加 5。边界不变：主管线 GPU 接线、0xC0000005、
+性能基线、workflow 落地仍是独立待办。
+
+## 27. 第 6 批 NoWarn 存量清尾（2026-12-26）
+
+run 592 再暴露 10 条 CS0169 未使用字段，逐条确认作用域内无其它出现后删除声明，
+清单见 `docs/NOWARN_DEFECT_SURFACE.md` 追加 6。累计按云端逐条证据清掉 6 批 / 60 条。
+annotation 上限 10 条/run 决定存量只能分批显现，**剩余总量无法从本地静态分析可靠估计**，
+继续只认云端逐条证据、逐批真修，不猜测、不谎报清零。主管线 GPU 接线、0xC0000005、
 性能基线、workflow 落地仍是独立待办。

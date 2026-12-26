@@ -11,7 +11,7 @@
 | 类型声明 | 1165 |
 | 公开/受保护成员 | 9312 |
 | 带 XML/行注释的类型 | 762 |
-| 源码行数（含注释与空行） | 99146 |
+| 源码行数（含注释与空行） | 99141 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -1878,7 +1878,7 @@
 
 ### 源文件 `YamaEngine/Rendering/CascadeShadowMapRenderer.cs`
 
-该文件 1855 行；下列 24 个类型声明。
+该文件 1854 行；下列 24 个类型声明。
 文件级 using（7）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.CascadeSplitMode`
@@ -2174,37 +2174,37 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `CascadeShadowConfig Config` | 1031 |  |
-| `CascadeData[] Cascades` | 1032 |  |
-| `CSMShadowMapResources? ShadowResources` | 1033 |  |
-| `Vector3 LightDirection` | 1034 |  |
-| `Vector3 LightColor` | 1039 |  |
-| `float LightIntensity` | 1040 |  |
-| `int TotalShadowDrawCalls` | 1042 |  |
-| `int TotalCascadedObjects` | 1043 |  |
-| `float LastShadowRenderTimeMs` | 1044 |  |
-| `CascadeShadowMapRenderer(RHIDevice device, CascadeShadowConfig? config = null)` | 1046 |  |
-| `void Initialize()` | 1058 | summary>初始化渲染器（创建阴影贴图、PSO、常量缓冲等）。</summary> |
-| `void UpdateCascades(` | 1130 | summary>更新级联的投影矩阵和剔除。</summary> |
-| `void RenderShadowMaps(RHICommandList cmdList)` | 1218 | summary>渲染所有级联的阴影贴图。</summary> |
-| `void UpdateShadowSamplingConstants(CameraData camera)` | 1288 | summary>更新像素着色器常量缓冲（供主渲染阶段采样阴影使用）。</summary> |
-| `void BindShadowResources(RHICommandList cmdList, int srvSlot, int cbSlot)` | 1365 | summary>绑定阴影贴图 SRV 到着色器（主渲染阶段）。</summary> |
-| `void ApplyScreenSpaceFilter(` | 1376 | summary>应用屏幕空间阴影过滤（减少阴影噪声）。</summary> |
-| `int SelectCascadeIndex(float viewSpaceDepth)` | 1405 |  |
-| `(float blendWeight, int nextCascade) ComputeCascadeBlend(` | 1420 | summary>计算级联融合权重（用于级联间平滑过渡）。</summary> |
-| `float SampleShadowFactorCPU(` | 1442 | summary>采样单个级联的阴影因子（CPU 参考）。</summary> |
-| `float SampleShadowFactorBlendedCPU(` | 1475 | summary>采样阴影因子（考虑级联选择和融合）。</summary> |
-| `float ComputeShadowFade(float viewSpaceDepth)` | 1496 |  |
-| `void SetCascadeCount(int count)` | 1509 | summary>更改级联数量（需要重建阴影贴图）。</summary> |
-| `void SetShadowMapSize(int size)` | 1521 | summary>更改阴影贴图分辨率（需要重建阴影贴图）。</summary> |
-| `string GetDebugInfo()` | 1553 | summary>获取调试信息字符串。</summary> |
-| `static readonly Vector4[] CascadeDebugColors = new Vector4[8]` | 1575 | summary>获取每级 cascade 的可视化颜色（调试用）。</summary> |
-| `void Dispose()` | 1588 | summary>释放资源。</summary> |
+| `CascadeShadowConfig Config` | 1030 |  |
+| `CascadeData[] Cascades` | 1031 |  |
+| `CSMShadowMapResources? ShadowResources` | 1032 |  |
+| `Vector3 LightDirection` | 1033 |  |
+| `Vector3 LightColor` | 1038 |  |
+| `float LightIntensity` | 1039 |  |
+| `int TotalShadowDrawCalls` | 1041 |  |
+| `int TotalCascadedObjects` | 1042 |  |
+| `float LastShadowRenderTimeMs` | 1043 |  |
+| `CascadeShadowMapRenderer(RHIDevice device, CascadeShadowConfig? config = null)` | 1045 |  |
+| `void Initialize()` | 1057 | summary>初始化渲染器（创建阴影贴图、PSO、常量缓冲等）。</summary> |
+| `void UpdateCascades(` | 1129 | summary>更新级联的投影矩阵和剔除。</summary> |
+| `void RenderShadowMaps(RHICommandList cmdList)` | 1217 | summary>渲染所有级联的阴影贴图。</summary> |
+| `void UpdateShadowSamplingConstants(CameraData camera)` | 1287 | summary>更新像素着色器常量缓冲（供主渲染阶段采样阴影使用）。</summary> |
+| `void BindShadowResources(RHICommandList cmdList, int srvSlot, int cbSlot)` | 1364 | summary>绑定阴影贴图 SRV 到着色器（主渲染阶段）。</summary> |
+| `void ApplyScreenSpaceFilter(` | 1375 | summary>应用屏幕空间阴影过滤（减少阴影噪声）。</summary> |
+| `int SelectCascadeIndex(float viewSpaceDepth)` | 1404 |  |
+| `(float blendWeight, int nextCascade) ComputeCascadeBlend(` | 1419 | summary>计算级联融合权重（用于级联间平滑过渡）。</summary> |
+| `float SampleShadowFactorCPU(` | 1441 | summary>采样单个级联的阴影因子（CPU 参考）。</summary> |
+| `float SampleShadowFactorBlendedCPU(` | 1474 | summary>采样阴影因子（考虑级联选择和融合）。</summary> |
+| `float ComputeShadowFade(float viewSpaceDepth)` | 1495 |  |
+| `void SetCascadeCount(int count)` | 1508 | summary>更改级联数量（需要重建阴影贴图）。</summary> |
+| `void SetShadowMapSize(int size)` | 1520 | summary>更改阴影贴图分辨率（需要重建阴影贴图）。</summary> |
+| `string GetDebugInfo()` | 1552 | summary>获取调试信息字符串。</summary> |
+| `static readonly Vector4[] CascadeDebugColors = new Vector4[8]` | 1574 | summary>获取每级 cascade 的可视化颜色（调试用）。</summary> |
+| `void Dispose()` | 1587 | summary>释放资源。</summary> |
 
 #### `YamaEngine.Rendering.ShadowMapSampler`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1609`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1608`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
@@ -2212,14 +2212,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ShadowMapSampler(CSMShadowMapResources resources, CascadeData[] cascades)` | 1617 |  |
-| `void SetDepthData(int cascade, float[] data)` | 1625 | summary>设置 CPU 端的深度数据（调试用）。</summary> |
-| `float Sample(` | 1631 | summary>采样阴影贴图。</summary> |
+| `ShadowMapSampler(CSMShadowMapResources resources, CascadeData[] cascades)` | 1616 |  |
+| `void SetDepthData(int cascade, float[] data)` | 1624 | summary>设置 CPU 端的深度数据（调试用）。</summary> |
+| `float Sample(` | 1630 | summary>采样阴影贴图。</summary> |
 
 #### `YamaEngine.Rendering.CameraData`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1760`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1759`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：19
 - 命名空间：`YamaEngine.Rendering`
@@ -2227,86 +2227,86 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 1762 |  |
-| `Vector3 Forward` | 1763 |  |
-| `Vector3 Right` | 1764 |  |
-| `Vector3 Up` | 1765 |  |
-| `float NearPlane = 0.1f` | 1766 |  |
-| `float FarPlane = 1000.0f` | 1767 |  |
-| `float FOV = 60.0f * MathF.PI / 180.0f` | 1768 |  |
-| `float AspectRatio = 16.0f / 9.0f` | 1769 |  |
-| `Vector3 LightDirection` | 1770 |  |
-| `Matrix4x4 ViewMatrix` | 1771 |  |
-| `Matrix4x4 ProjMatrix` | 1772 |  |
-| `Matrix4x4 ViewProjMatrix` | 1773 |  |
-| `Matrix4x4 InvViewProjMatrix` | 1774 |  |
-| `Matrix4x4 ViewProjectionMatrix` | 1777 |  |
-| `Matrix4x4 ProjectionMatrix` | 1779 | summary>投影矩阵（与 ProjMatrix 等价）。</summary> |
-| `float FieldOfView` | 1781 | summary>视场角（弧度，同 FOV）。</summary> |
-| `float NearClip` | 1783 | summary>近裁剪面（与 NearPlane 等价）。</summary> |
-| `float FarClip` | 1785 | summary>远裁剪面（与 FarPlane 等价）。</summary> |
-| `void UpdateMatrices()` | 1787 |  |
+| `Vector3 Position` | 1761 |  |
+| `Vector3 Forward` | 1762 |  |
+| `Vector3 Right` | 1763 |  |
+| `Vector3 Up` | 1764 |  |
+| `float NearPlane = 0.1f` | 1765 |  |
+| `float FarPlane = 1000.0f` | 1766 |  |
+| `float FOV = 60.0f * MathF.PI / 180.0f` | 1767 |  |
+| `float AspectRatio = 16.0f / 9.0f` | 1768 |  |
+| `Vector3 LightDirection` | 1769 |  |
+| `Matrix4x4 ViewMatrix` | 1770 |  |
+| `Matrix4x4 ProjMatrix` | 1771 |  |
+| `Matrix4x4 ViewProjMatrix` | 1772 |  |
+| `Matrix4x4 InvViewProjMatrix` | 1773 |  |
+| `Matrix4x4 ViewProjectionMatrix` | 1776 |  |
+| `Matrix4x4 ProjectionMatrix` | 1778 | summary>投影矩阵（与 ProjMatrix 等价）。</summary> |
+| `float FieldOfView` | 1780 | summary>视场角（弧度，同 FOV）。</summary> |
+| `float NearClip` | 1782 | summary>近裁剪面（与 NearPlane 等价）。</summary> |
+| `float FarClip` | 1784 | summary>远裁剪面（与 FarPlane 等价）。</summary> |
+| `void UpdateMatrices()` | 1786 |  |
 
 #### `YamaEngine.Rendering.RHIConstantBuffer`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1804`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1803`
 - 继承/泛型尾缀：`: RHIBuffer`
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `override RHIResourceState CurrentState` | 1806 |  |
-| `override string Name` | 1807 |  |
-| `override ulong AllocatedBytes` | 1808 |  |
-| `void UpdateData<T>(ref T data) where T : struct` | 1809 |  |
-| `override void Dispose()` | 1810 |  |
+| `override RHIResourceState CurrentState` | 1805 |  |
+| `override string Name` | 1806 |  |
+| `override ulong AllocatedBytes` | 1807 |  |
+| `void UpdateData<T>(ref T data) where T : struct` | 1808 |  |
+| `override void Dispose()` | 1809 |  |
 
 #### `YamaEngine.Rendering.RHIDepthStencilView`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1813`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1812`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `void Dispose()` | 1815 |  |
-| `static implicit operator RHIDescriptorHandle(RHIDepthStencilView v)` | 1817 | summary>隐式转换为底层描述符句柄（供 RHICommandList 绑定用）。</summary> |
+| `void Dispose()` | 1814 |  |
+| `static implicit operator RHIDescriptorHandle(RHIDepthStencilView v)` | 1816 | summary>隐式转换为底层描述符句柄（供 RHICommandList 绑定用）。</summary> |
 
 #### `YamaEngine.Rendering.RHIShaderResourceView`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1820`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1819`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `void Dispose()` | 1822 |  |
+| `void Dispose()` | 1821 |  |
 
 #### `YamaEngine.Rendering.RHIDSVDesc`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1825`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1824`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHIFormat Format` | 1827 |  |
-| `RHIDSVDimension ViewDimension` | 1828 |  |
-| `int FirstArraySlice` | 1829 |  |
-| `int ArraySize` | 1830 |  |
+| `RHIFormat Format` | 1826 |  |
+| `RHIDSVDimension ViewDimension` | 1827 |  |
+| `int FirstArraySlice` | 1828 |  |
+| `int ArraySize` | 1829 |  |
 
 #### `YamaEngine.Rendering.RHIDSVDimension`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1833`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1832`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Rendering`
@@ -2314,22 +2314,22 @@
 #### `YamaEngine.Rendering.RHIMesh`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1835`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1834`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int VertexCount` | 1837 |  |
-| `int IndexCount` | 1838 |  |
-| `int VertexStride` | 1839 |  |
-| `void Dispose()` | 1840 |  |
+| `int VertexCount` | 1836 |  |
+| `int IndexCount` | 1837 |  |
+| `int VertexStride` | 1838 |  |
+| `void Dispose()` | 1839 |  |
 
 #### `YamaEngine.Rendering.RendererViewExtensions`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1844`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1843`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Rendering`
@@ -2337,10 +2337,10 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static RHIDepthStencilView CreateDepthStencilView(this RHIDevice d, RHITexture tex, RHIDSVDesc desc)` | 1846 |  |
-| `static RHIShaderResourceView CreateShaderResourceView(this RHIDevice d, RHITexture tex, RHISRVDesc desc)` | 1848 |  |
-| `static void DrawIndexed(this RHICommandList cl, RHIMesh mesh)` | 1850 |  |
-| `static void SetShaderResourceView(this RHICommandList cl, int slot, RHIShaderResourceView srv)` | 1852 |  |
+| `static RHIDepthStencilView CreateDepthStencilView(this RHIDevice d, RHITexture tex, RHIDSVDesc desc)` | 1845 |  |
+| `static RHIShaderResourceView CreateShaderResourceView(this RHIDevice d, RHITexture tex, RHISRVDesc desc)` | 1847 |  |
+| `static void DrawIndexed(this RHICommandList cl, RHIMesh mesh)` | 1849 |  |
+| `static void SetShaderResourceView(this RHICommandList cl, int slot, RHIShaderResourceView srv)` | 1851 |  |
 
 ### 源文件 `YamaEngine/Rendering/ChromaticAberrationVignette.cs`
 
@@ -2576,7 +2576,7 @@
 
 ### 源文件 `YamaEngine/Rendering/ClusterForwardRenderer.cs`
 
-该文件 1208 行；下列 19 个类型声明。
+该文件 1207 行；下列 19 个类型声明。
 文件级 using（9）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Linq`, `System.Numerics`, `System.Runtime.InteropServices`, `System.Text`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.ClusterForwardRendererConfig`
@@ -2827,18 +2827,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool IsEnabled` | 689 |  |
-| `int MaxFragmentsPerPixel` | 690 |  |
-| `OITRenderer(RHIDevice device)` | 692 |  |
-| `void InitResources(int width, int height)` | 699 | summary>初始化 OIT 资源。</summary> |
-| `void Render(RHICommandList cmd, RenderMeshInstance[] transparentMeshes, RHITexture depthTarget)` | 713 | summary>渲染透明物体到 OIT 缓冲区。</summary> |
-| `void Resolve(RHICommandList cmd, RHITexture colorTarget, RHITexture depthTarget)` | 723 | summary>解析 OIT 结果并合成到最终颜色目标。</summary> |
-| `void Resized(int width, int height)` | 729 |  |
+| `bool IsEnabled` | 688 |  |
+| `int MaxFragmentsPerPixel` | 689 |  |
+| `OITRenderer(RHIDevice device)` | 691 |  |
+| `void InitResources(int width, int height)` | 698 | summary>初始化 OIT 资源。</summary> |
+| `void Render(RHICommandList cmd, RenderMeshInstance[] transparentMeshes, RHITexture depthTarget)` | 712 | summary>渲染透明物体到 OIT 缓冲区。</summary> |
+| `void Resolve(RHICommandList cmd, RHITexture colorTarget, RHITexture depthTarget)` | 722 | summary>解析 OIT 结果并合成到最终颜色目标。</summary> |
+| `void Resized(int width, int height)` | 728 |  |
 
 #### `YamaEngine.Rendering.CSMManager`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:743`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:742`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
@@ -2846,18 +2846,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHITexture? ShadowMap` | 752 |  |
-| `int ShadowMapSize` | 753 |  |
-| `CSMManager(RHIDevice device, ClusterForwardRendererConfig config)` | 755 |  |
-| `void ComputeCascades(Matrix4x4 viewProj, Vector3 lightDir, float near, float far)` | 793 | summary>计算级联分割和光空间矩阵。</summary> |
-| `void RenderShadows(RHICommandList cmd, RenderMeshInstance[] shadowCasters)` | 847 | summary>渲染阴影贴图。</summary> |
-| `CFRCsmCB BuildCsmCB(Vector3 lightDir)` | 879 | summary>构建 CSM CB。</summary> |
-| `void Dispose()` | 902 | summary>释放资源。</summary> |
+| `RHITexture? ShadowMap` | 751 |  |
+| `int ShadowMapSize` | 752 |  |
+| `CSMManager(RHIDevice device, ClusterForwardRendererConfig config)` | 754 |  |
+| `void ComputeCascades(Matrix4x4 viewProj, Vector3 lightDir, float near, float far)` | 792 | summary>计算级联分割和光空间矩阵。</summary> |
+| `void RenderShadows(RHICommandList cmd, RenderMeshInstance[] shadowCasters)` | 846 | summary>渲染阴影贴图。</summary> |
+| `CFRCsmCB BuildCsmCB(Vector3 lightDir)` | 878 | summary>构建 CSM CB。</summary> |
+| `void Dispose()` | 901 | summary>释放资源。</summary> |
 
 #### `YamaEngine.Rendering.PBRMaterial`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:916`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:915`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Rendering`
@@ -2865,21 +2865,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHITexture? AlbedoTexture` | 918 |  |
-| `RHITexture? NormalTexture` | 919 |  |
-| `RHITexture? RoughnessTexture` | 920 |  |
-| `RHITexture? MetallicTexture` | 921 |  |
-| `RHITexture? AOTexture` | 922 |  |
-| `RHITexture? EmissiveTexture` | 923 |  |
-| `bool TwoSided` | 924 |  |
-| `bool AlphaTest` | 925 |  |
-| `int MaterialId` | 926 |  |
-| `ShadingModel ShadingModel = ShadingModel.DefaultLit` | 927 |  |
+| `RHITexture? AlbedoTexture` | 917 |  |
+| `RHITexture? NormalTexture` | 918 |  |
+| `RHITexture? RoughnessTexture` | 919 |  |
+| `RHITexture? MetallicTexture` | 920 |  |
+| `RHITexture? AOTexture` | 921 |  |
+| `RHITexture? EmissiveTexture` | 922 |  |
+| `bool TwoSided` | 923 |  |
+| `bool AlphaTest` | 924 |  |
+| `int MaterialId` | 925 |  |
+| `ShadingModel ShadingModel = ShadingModel.DefaultLit` | 926 |  |
 
 #### `YamaEngine.Rendering.RenderMeshInstance`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:931`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:930`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Rendering`
@@ -2887,41 +2887,41 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name = ""` | 933 |  |
-| `RenderMesh? Mesh` | 934 |  |
-| `PBRMaterial? Material` | 935 |  |
-| `Matrix4x4 WorldMatrix = Matrix4x4.Identity` | 936 |  |
-| `Matrix4x4 PrevWorldMatrix = Matrix4x4.Identity` | 937 |  |
-| `bool Visible = true` | 938 |  |
-| `bool CastShadow = true` | 939 |  |
-| `bool ReceiveShadow = true` | 940 |  |
-| `bool IsTransparent = false` | 941 |  |
-| `bool IsSkinned = false` | 942 |  |
-| `int ObjectId` | 943 |  |
-| `float DistanceSquaredToScreen` | 944 |  |
+| `string Name = ""` | 932 |  |
+| `RenderMesh? Mesh` | 933 |  |
+| `PBRMaterial? Material` | 934 |  |
+| `Matrix4x4 WorldMatrix = Matrix4x4.Identity` | 935 |  |
+| `Matrix4x4 PrevWorldMatrix = Matrix4x4.Identity` | 936 |  |
+| `bool Visible = true` | 937 |  |
+| `bool CastShadow = true` | 938 |  |
+| `bool ReceiveShadow = true` | 939 |  |
+| `bool IsTransparent = false` | 940 |  |
+| `bool IsSkinned = false` | 941 |  |
+| `int ObjectId` | 942 |  |
+| `float DistanceSquaredToScreen` | 943 |  |
 
 #### `YamaEngine.Rendering.RenderObjectCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:949`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:948`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Matrix4x4 World` | 951 |  |
-| `Matrix4x4 InvWorld` | 952 |  |
-| `Matrix4x4 WorldViewProj` | 953 |  |
-| `Matrix4x4 PrevWorldViewProj` | 954 |  |
-| `int ObjectId` | 955 |  |
-| `int MaterialId` | 956 |  |
-| `float Pad0, Pad1` | 957 |  |
+| `Matrix4x4 World` | 950 |  |
+| `Matrix4x4 InvWorld` | 951 |  |
+| `Matrix4x4 WorldViewProj` | 952 |  |
+| `Matrix4x4 PrevWorldViewProj` | 953 |  |
+| `int ObjectId` | 954 |  |
+| `int MaterialId` | 955 |  |
+| `float Pad0, Pad1` | 956 |  |
 
 #### `YamaEngine.Rendering.ClusterForwardStats`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:961`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:960`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：13
 - 命名空间：`YamaEngine.Rendering`
@@ -2929,24 +2929,24 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int TotalDrawCalls` | 963 |  |
-| `int OpaqueDrawCalls` | 964 |  |
-| `int TransparentDrawCalls` | 965 |  |
-| `int ShadowDrawCalls` | 966 |  |
-| `int TotalTriangles` | 967 |  |
-| `int ClusterCount` | 968 |  |
-| `int ActiveClusterCount` | 969 |  |
-| `float ClusterBuildMs` | 970 |  |
-| `float ZPrePassMs` | 971 |  |
-| `float OpaqueMs` | 972 |  |
-| `float TransparentMs` | 973 |  |
-| `float ShadowMs` | 974 |  |
-| `float TotalMs` | 975 |  |
+| `int TotalDrawCalls` | 962 |  |
+| `int OpaqueDrawCalls` | 963 |  |
+| `int TransparentDrawCalls` | 964 |  |
+| `int ShadowDrawCalls` | 965 |  |
+| `int TotalTriangles` | 966 |  |
+| `int ClusterCount` | 967 |  |
+| `int ActiveClusterCount` | 968 |  |
+| `float ClusterBuildMs` | 969 |  |
+| `float ZPrePassMs` | 970 |  |
+| `float OpaqueMs` | 971 |  |
+| `float TransparentMs` | 972 |  |
+| `float ShadowMs` | 973 |  |
+| `float TotalMs` | 974 |  |
 
 #### `YamaEngine.Rendering.ClusterForwardRenderer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:979`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:978`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Rendering`
@@ -2954,15 +2954,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ClusterForwardRendererConfig Config` | 1003 |  |
-| `ClusterForwardStats LastStats` | 1004 |  |
-| `RHITexture? OutputColor` | 1005 |  |
-| `RHITexture? OutputDepth` | 1006 |  |
-| `ClusterForwardRenderer(RHIDevice device, ClusterForwardRendererConfig? config = null)` | 1008 |  |
-| `void Resize(int width, int height)` | 1025 | summary>初始化/调整渲染目标。</summary> |
-| `void Render(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 invViewProj,` | 1061 | summary>渲染一帧。</summary> |
-| `string GetDebugInfo()` | 1180 | summary>获取聚簇调试信息。</summary> |
-| `void Dispose()` | 1193 |  |
+| `ClusterForwardRendererConfig Config` | 1002 |  |
+| `ClusterForwardStats LastStats` | 1003 |  |
+| `RHITexture? OutputColor` | 1004 |  |
+| `RHITexture? OutputDepth` | 1005 |  |
+| `ClusterForwardRenderer(RHIDevice device, ClusterForwardRendererConfig? config = null)` | 1007 |  |
+| `void Resize(int width, int height)` | 1024 | summary>初始化/调整渲染目标。</summary> |
+| `void Render(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 invViewProj,` | 1060 | summary>渲染一帧。</summary> |
+| `string GetDebugInfo()` | 1179 | summary>获取聚簇调试信息。</summary> |
+| `void Dispose()` | 1192 |  |
 
 ### 源文件 `YamaEngine/Rendering/ClusteredLighting.cs`
 
@@ -6957,7 +6957,7 @@
 
 ### 源文件 `YamaEngine/Rendering/GeometryBufferGenerator.cs`
 
-该文件 927 行；下列 17 个类型声明。
+该文件 926 行；下列 17 个类型声明。
 文件级 using（7）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `System.Text`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.GeometryBufferChannel`
@@ -7180,16 +7180,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `GeometryBufferPipelineCache(RHIDevice device)` | 499 |  |
-| `RHIPipeline GetPipeline(byte channelMask, RHIFormat[] activeFormats, RHIFormat depthFormat,` | 507 | summary>根据通道掩码获取或创建对应的 pipeline。</summary> |
-| `RHIPipeline GetSkinnedPipeline(byte channelMask, RHIFormat[] activeFormats, RHIFormat depthFormat)` | 536 | summary>获取 Skinned Mesh 的 GeometryBuffer pipeline。</summary> |
-| `void ClearCache()` | 543 | summary>清除所有缓存的 pipeline。</summary> |
-| `int CachedCount` | 550 |  |
+| `GeometryBufferPipelineCache(RHIDevice device)` | 498 |  |
+| `RHIPipeline GetPipeline(byte channelMask, RHIFormat[] activeFormats, RHIFormat depthFormat,` | 506 | summary>根据通道掩码获取或创建对应的 pipeline。</summary> |
+| `RHIPipeline GetSkinnedPipeline(byte channelMask, RHIFormat[] activeFormats, RHIFormat depthFormat)` | 535 | summary>获取 Skinned Mesh 的 GeometryBuffer pipeline。</summary> |
+| `void ClearCache()` | 542 | summary>清除所有缓存的 pipeline。</summary> |
+| `int CachedCount` | 549 |  |
 
 #### `YamaEngine.Rendering.GeometryBufferStats`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:558`
+- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:557`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Rendering`
@@ -7197,21 +7197,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int DrawCallCount` | 560 |  |
-| `int TriangleCount` | 561 |  |
-| `int ActiveTargets` | 562 |  |
-| `double GenerateTimeMs` | 563 |  |
-| `double ClearTimeMs` | 564 |  |
-| `ulong MemoryBytes` | 565 |  |
-| `int SkinnedMeshCount` | 566 |  |
-| `int StaticMeshCount` | 567 |  |
-| `int TwoSidedCount` | 568 |  |
-| `int AlphaTestCount` | 569 |  |
+| `int DrawCallCount` | 559 |  |
+| `int TriangleCount` | 560 |  |
+| `int ActiveTargets` | 561 |  |
+| `double GenerateTimeMs` | 562 |  |
+| `double ClearTimeMs` | 563 |  |
+| `ulong MemoryBytes` | 564 |  |
+| `int SkinnedMeshCount` | 565 |  |
+| `int StaticMeshCount` | 566 |  |
+| `int TwoSidedCount` | 567 |  |
+| `int AlphaTestCount` | 568 |  |
 
 #### `YamaEngine.Rendering.GeometryBufferGenerator`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:576`
+- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:575`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Rendering`
@@ -7219,20 +7219,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `GeometryBufferResources Resources` | 587 | summary>GeometryBuffer 资源集。</summary> |
-| `GeometryBufferConfig Config` | 588 |  |
-| `GeometryBufferStats LastStats` | 589 |  |
-| `GeometryBufferGenerator(RHIDevice device, GeometryBufferConfig? config = null)` | 591 |  |
-| `void Resize(int width, int height)` | 603 | summary>初始化/调整 GeometryBuffer 尺寸。</summary> |
-| `void Generate(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 prevViewProj,` | 609 | summary>填充 GeometryBuffer。</summary> |
-| `void DebugVisualize(RHICommandList cmd, GeometryBufferDebugMode mode, RHITexture output)` | 778 | summary>生成 Debug 可视化的颜色到目标纹理。</summary> |
-| `string GetStatsString()` | 808 | summary>获取 GeometryBuffer 统计信息。</summary> |
-| `void Dispose()` | 816 |  |
+| `GeometryBufferResources Resources` | 586 | summary>GeometryBuffer 资源集。</summary> |
+| `GeometryBufferConfig Config` | 587 |  |
+| `GeometryBufferStats LastStats` | 588 |  |
+| `GeometryBufferGenerator(RHIDevice device, GeometryBufferConfig? config = null)` | 590 |  |
+| `void Resize(int width, int height)` | 602 | summary>初始化/调整 GeometryBuffer 尺寸。</summary> |
+| `void Generate(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 prevViewProj,` | 608 | summary>填充 GeometryBuffer。</summary> |
+| `void DebugVisualize(RHICommandList cmd, GeometryBufferDebugMode mode, RHITexture output)` | 777 | summary>生成 Debug 可视化的颜色到目标纹理。</summary> |
+| `string GetStatsString()` | 807 | summary>获取 GeometryBuffer 统计信息。</summary> |
+| `void Dispose()` | 815 |  |
 
 #### `YamaEngine.Rendering.GeometryBufferReader`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:832`
+- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:831`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Rendering`
@@ -7240,15 +7240,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `GeometryBufferReader(RHIDevice device)` | 839 |  |
-| `void Init(int width, int height, int channels)` | 846 | summary>初始化读取缓冲区大小。</summary> |
-| `void ReadBack(RHICommandList cmd, GeometryBufferResources resources)` | 855 | summary>从 GPU 读取 GeometryBuffer 数据（注意：会 stall GPU！）。</summary> |
-| `unsafe GeometryBufferPixel ReadPixel(int x, int y)` | 869 | summary>读取指定像素的 GeometryBuffer 数据。</summary> |
+| `GeometryBufferReader(RHIDevice device)` | 838 |  |
+| `void Init(int width, int height, int channels)` | 845 | summary>初始化读取缓冲区大小。</summary> |
+| `void ReadBack(RHICommandList cmd, GeometryBufferResources resources)` | 854 | summary>从 GPU 读取 GeometryBuffer 数据（注意：会 stall GPU！）。</summary> |
+| `unsafe GeometryBufferPixel ReadPixel(int x, int y)` | 868 | summary>读取指定像素的 GeometryBuffer 数据。</summary> |
 
 #### `YamaEngine.Rendering.GeometryBufferCompression`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:901`
+- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:900`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
@@ -7256,9 +7256,9 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static void CompressAlbedo(RHITexture source, RHITexture dest)` | 904 | summary>压缩 Albedo 通道（BC7 压缩，约 4:1）。</summary> |
-| `static void CompressNormals(RHITexture source, RHITexture dest)` | 911 | summary>压缩 Normal 通道（BC6H，适合 HDR 法线）。</summary> |
-| `static ulong EstimateCompressedSize(int width, int height, int channels)` | 917 | summary>估算压缩后的数据量。</summary> |
+| `static void CompressAlbedo(RHITexture source, RHITexture dest)` | 903 | summary>压缩 Albedo 通道（BC7 压缩，约 4:1）。</summary> |
+| `static void CompressNormals(RHITexture source, RHITexture dest)` | 910 | summary>压缩 Normal 通道（BC6H，适合 HDR 法线）。</summary> |
+| `static ulong EstimateCompressedSize(int width, int height, int channels)` | 916 | summary>估算压缩后的数据量。</summary> |
 
 ### 源文件 `YamaEngine/Rendering/GlobalIlluminationProbe.cs`
 
@@ -8891,7 +8891,7 @@
 
 ### 源文件 `YamaEngine/Rendering/LightResolveProcessor.cs`
 
-该文件 514 行；下列 12 个类型声明。
+该文件 513 行；下列 12 个类型声明。
 文件级 using（9）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Linq`, `System.Numerics`, `System.Runtime.InteropServices`, `System.Text`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.LightResolveMode`
@@ -9083,20 +9083,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `LightResolveConfig Config` | 353 |  |
-| `LightResolveStats LastStats` | 354 |  |
-| `RHITexture? OutputDiffuse` | 355 |  |
-| `RHITexture? OutputSpecular` | 356 |  |
-| `LightResolveProcessor(RHIDevice device, LightResolveConfig? config = null)` | 358 |  |
-| `void Resize(int w, int h)` | 366 |  |
-| `void Process(RHICommandList cmd, GeometryBufferResources geometrybuffer, GPULight[] lights, Matrix4x4 invViewProj, Vector3 camPos, float near, float far)` | 381 | summary>执行延迟光照计算。</summary> |
-| `string GetDebugInfo()` | 441 |  |
-| `void Dispose()` | 447 |  |
+| `LightResolveConfig Config` | 352 |  |
+| `LightResolveStats LastStats` | 353 |  |
+| `RHITexture? OutputDiffuse` | 354 |  |
+| `RHITexture? OutputSpecular` | 355 |  |
+| `LightResolveProcessor(RHIDevice device, LightResolveConfig? config = null)` | 357 |  |
+| `void Resize(int w, int h)` | 365 |  |
+| `void Process(RHICommandList cmd, GeometryBufferResources geometrybuffer, GPULight[] lights, Matrix4x4 invViewProj, Vector3 camPos, float near, float far)` | 380 | summary>执行延迟光照计算。</summary> |
+| `string GetDebugInfo()` | 440 |  |
+| `void Dispose()` | 446 |  |
 
 #### `YamaEngine.Rendering.DeferredComposite`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/LightResolveProcessor.cs:456`
+- 声明位置：`YamaEngine/Rendering/LightResolveProcessor.cs:455`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
@@ -9104,14 +9104,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `DeferredComposite(RHIDevice device)` | 462 |  |
-| `void Initialize(int w, int h)` | 464 |  |
-| `void Composite(RHICommandList cmd, RHITexture diffuse, RHITexture specular, RHITexture emissiveGeometryBuffer, RHITexture output)` | 471 | summary>合成 GeometryBuffer + 光照结果到最终颜色输出。</summary> |
+| `DeferredComposite(RHIDevice device)` | 461 |  |
+| `void Initialize(int w, int h)` | 463 |  |
+| `void Composite(RHICommandList cmd, RHITexture diffuse, RHITexture specular, RHITexture emissiveGeometryBuffer, RHITexture output)` | 470 | summary>合成 GeometryBuffer + 光照结果到最终颜色输出。</summary> |
 
 #### `YamaEngine.Rendering.DeferredIBL`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/LightResolveProcessor.cs:484`
+- 声明位置：`YamaEngine/Rendering/LightResolveProcessor.cs:483`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
@@ -9119,13 +9119,13 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Intensity` | 492 |  |
-| `RHITexture? IrradianceMap` | 493 |  |
-| `RHITexture? PrefilterEnvMap` | 494 |  |
-| `RHITexture? BRDFLUT` | 495 |  |
-| `DeferredIBL(RHIDevice device)` | 497 |  |
-| `void SetEnvironmentMaps(RHITexture irradiance, RHITexture prefilter, RHITexture brdfLut)` | 499 |  |
-| `void BindToCompute(RHICommandList cmd, int startSlot)` | 507 | summary>在延迟光照 compute shader 中绑定 IBL 纹理。</summary> |
+| `float Intensity` | 491 |  |
+| `RHITexture? IrradianceMap` | 492 |  |
+| `RHITexture? PrefilterEnvMap` | 493 |  |
+| `RHITexture? BRDFLUT` | 494 |  |
+| `DeferredIBL(RHIDevice device)` | 496 |  |
+| `void SetEnvironmentMaps(RHITexture irradiance, RHITexture prefilter, RHITexture brdfLut)` | 498 |  |
+| `void BindToCompute(RHICommandList cmd, int startSlot)` | 506 | summary>在延迟光照 compute shader 中绑定 IBL 纹理。</summary> |
 
 ### 源文件 `YamaEngine/Rendering/LightweightLightingSystem.cs`
 
@@ -9888,7 +9888,7 @@
 
 ### 源文件 `YamaEngine/Rendering/MeshShaderRenderer.cs`
 
-该文件 1156 行；下列 2 个类型声明。
+该文件 1155 行；下列 2 个类型声明。
 文件级 using（7）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.MeshShaderDebugMode`
@@ -9970,49 +9970,49 @@
 | `void ExtractFromMatrix(in Matrix4x4 vp)` | 713 | summary>从 ViewProj 矩阵提取视锥体平面。</summary> |
 | `bool Intersects(BoundingSphere sphere)` | 739 | summary>测试球体是否与视锥体相交。</summary> |
 | `bool Intersects(Vector3 min, Vector3 max)` | 753 | summary>测试 AABB 是否与视锥体相交。</summary> |
-| `MeshShaderConfig Config` | 802 |  |
-| `int TotalMeshletsThisFrame` | 803 |  |
-| `int VisibleMeshletsThisFrame` | 804 |  |
-| `float CullRateThisFrame` | 805 |  |
-| `MeshShaderRenderer(RHIDevice device, MeshShaderConfig? config = null)` | 808 |  |
-| `void RegisterMesh(string name, ReadOnlySpan<Vector3> positions, ReadOnlySpan<uint> indices)` | 865 | summary>注册一个网格（预构建 meshlet）。</summary> |
-| `void Draw(string meshName, in Matrix4x4 worldMatrix, uint instanceID = 0)` | 878 | summary>提交一个绘制命令。</summary> |
-| `MeshShaderRenderStats Render(` | 897 | summary>执行渲染。</summary> |
-| `void SetRenderTargets(RHITexture colorTarget, RHITexture depthTarget)` | 1069 | summary>设置渲染目标。</summary> |
-| `void Dispose()` | 1076 |  |
-| `string Name = string.Empty` | 1098 |  |
-| `MeshletBuilder Builder = null!` | 1099 |  |
-| `int VertexOffset` | 1100 |  |
-| `int MeshletOffset` | 1101 |  |
-| `string MeshName` | 1107 |  |
-| `Matrix4x4 WorldMatrix` | 1108 |  |
-| `uint InstanceID` | 1109 |  |
-| `int MeshletOffset` | 1110 |  |
-| `int MeshletCount` | 1111 |  |
-| `Matrix4x4 ViewProj` | 1118 |  |
-| `Vector3 CameraPos` | 1119 |  |
-| `uint ScreenWidth` | 1120 |  |
-| `uint ScreenHeight` | 1121 |  |
-| `uint MeshletCount` | 1122 |  |
-| `uint EnableFrustumCulling` | 1123 |  |
-| `uint EnableOcclusionCulling` | 1124 |  |
-| `uint EnableBackfaceCulling` | 1125 |  |
-| `uint EnableConeCulling` | 1126 |  |
-| `float ConeCullThreshold` | 1127 |  |
-| `float SmallTriThreshold` | 1128 |  |
-| `Vector2 Pad0` | 1129 |  |
-| `int TotalMeshlets` | 1135 |  |
-| `int VisibleMeshlets` | 1136 |  |
-| `int FrustumCulled` | 1137 |  |
-| `int BackfaceCulled` | 1138 |  |
-| `int OcclusionCulled` | 1139 |  |
-| `int SmallTriCulled` | 1140 |  |
-| `int DrawCalls` | 1141 |  |
-| `uint DispatchGroupCount` | 1142 |  |
-| `double CullTimeMs` | 1143 |  |
-| `double TotalRenderTimeMs` | 1144 |  |
-| `float CullRate` | 1146 |  |
-| `override string ToString()` | 1149 |  |
+| `MeshShaderConfig Config` | 801 |  |
+| `int TotalMeshletsThisFrame` | 802 |  |
+| `int VisibleMeshletsThisFrame` | 803 |  |
+| `float CullRateThisFrame` | 804 |  |
+| `MeshShaderRenderer(RHIDevice device, MeshShaderConfig? config = null)` | 807 |  |
+| `void RegisterMesh(string name, ReadOnlySpan<Vector3> positions, ReadOnlySpan<uint> indices)` | 864 | summary>注册一个网格（预构建 meshlet）。</summary> |
+| `void Draw(string meshName, in Matrix4x4 worldMatrix, uint instanceID = 0)` | 877 | summary>提交一个绘制命令。</summary> |
+| `MeshShaderRenderStats Render(` | 896 | summary>执行渲染。</summary> |
+| `void SetRenderTargets(RHITexture colorTarget, RHITexture depthTarget)` | 1068 | summary>设置渲染目标。</summary> |
+| `void Dispose()` | 1075 |  |
+| `string Name = string.Empty` | 1097 |  |
+| `MeshletBuilder Builder = null!` | 1098 |  |
+| `int VertexOffset` | 1099 |  |
+| `int MeshletOffset` | 1100 |  |
+| `string MeshName` | 1106 |  |
+| `Matrix4x4 WorldMatrix` | 1107 |  |
+| `uint InstanceID` | 1108 |  |
+| `int MeshletOffset` | 1109 |  |
+| `int MeshletCount` | 1110 |  |
+| `Matrix4x4 ViewProj` | 1117 |  |
+| `Vector3 CameraPos` | 1118 |  |
+| `uint ScreenWidth` | 1119 |  |
+| `uint ScreenHeight` | 1120 |  |
+| `uint MeshletCount` | 1121 |  |
+| `uint EnableFrustumCulling` | 1122 |  |
+| `uint EnableOcclusionCulling` | 1123 |  |
+| `uint EnableBackfaceCulling` | 1124 |  |
+| `uint EnableConeCulling` | 1125 |  |
+| `float ConeCullThreshold` | 1126 |  |
+| `float SmallTriThreshold` | 1127 |  |
+| `Vector2 Pad0` | 1128 |  |
+| `int TotalMeshlets` | 1134 |  |
+| `int VisibleMeshlets` | 1135 |  |
+| `int FrustumCulled` | 1136 |  |
+| `int BackfaceCulled` | 1137 |  |
+| `int OcclusionCulled` | 1138 |  |
+| `int SmallTriCulled` | 1139 |  |
+| `int DrawCalls` | 1140 |  |
+| `uint DispatchGroupCount` | 1141 |  |
+| `double CullTimeMs` | 1142 |  |
+| `double TotalRenderTimeMs` | 1143 |  |
+| `float CullRate` | 1145 |  |
+| `override string ToString()` | 1148 |  |
 
 ### 源文件 `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs`
 
