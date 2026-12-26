@@ -62,7 +62,8 @@
     <Exec Condition="Exists('$(YamaTrxDir)')"
           ContinueOnError="true"
           IgnoreExitCode="true"
-          Command="powershell -NoProfile -NonInteractive -Command &quot;&amp; { Get-ChildItem -Path '$(YamaTrxDir)' -Filter *.trx -ErrorAction SilentlyContinue | ForEach-Object { try { [xml]$d = Get-Content $_.FullName -Raw; $ns = New-Object System.Xml.XmlNamespaceManager($d.NameTable); $ns.AddNamespace('t','http://microsoft.com/schemas/VisualStudio/TeamTest/2010'); $fails = $d.SelectNodes('//t:UnitTestResult[@outcome=&quot;Failed&quot;]',$ns); foreach($f in $fails){ $n=$f.GetAttribute('testName'); $m=$f.SelectSingleNode('t:Output/t:ErrorInfo/t:Message',$ns); $txt = if($m){$m.InnerText}else{'(no message)'}; $txt = $txt -replace '%','%25' -replace &quot;`r&quot;,'%0D' -replace &quot;`n&quot;,'%0A'; if($txt.Length -gt 400){$txt=$txt.Substring(0,400)}; Write-Output ('::error::TRXFAIL ' + $n + ' -> ' + $txt) } } catch { } } }&quot;" />
+          StandardOutputImportance="High"
+          Command="powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)ci\surface_trx_failures.ps1&quot; -Dir &quot;$(YamaTrxDir)&quot;" />
   </Target>
 
   <Target Name="CopyDxcNativeBinaries" AfterTargets="Build">
