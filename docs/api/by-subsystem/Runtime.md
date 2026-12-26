@@ -11,7 +11,7 @@
 | 类型声明 | 100 |
 | 公开/受保护成员 | 641 |
 | 带 XML/行注释的类型 | 53 |
-| 源码行数（含注释与空行） | 11270 |
+| 源码行数（含注释与空行） | 11086 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -1666,7 +1666,7 @@
 
 ### 源文件 `YamaEngine/Runtime/SubsystemExecutionDeep.cs`
 
-该文件 1892 行；下列 1 个类型声明。
+该文件 1800 行；下列 1 个类型声明。
 文件级 using（2）：`System`, `System.Collections.Generic`
 
 #### `YamaEngine.Runtime.SubsystemExecutionDeep`
@@ -1680,21 +1680,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const int Count = 443` | 12 |  |
+| `const int Count = 420` | 12 |  |
 | `const int ProbeFrom = 0` | 13 |  |
 | `const int ProbeTo = Count` | 14 |  |
 | `const string ProbeKind = ""` | 15 |  |
 | `static int Executions` | 18 |  |
-| `static IReadOnlyList<string> Names()` | 1359 |  |
-| `static IReadOnlyList<string> Kinds()` | 1360 |  |
-| `static IReadOnlyList<string> Domains()` | 1361 |  |
-| `static string? Execute(int index)` | 1371 | summary>按下标真实执行一个条目；越界返回 null，异常原样抛出。</summary> |
-| `static string[] ExecuteAll()` | 1827 |  |
-| `static string[] ExecuteDomain(string domain)` | 1834 |  |
-| `static Dictionary<string, int> KindCounts()` | 1844 |  |
-| `static Dictionary<string, int> DomainCounts()` | 1855 |  |
-| `static bool Verify(out string reason)` | 1866 |  |
-| `static string Diagnostics()` | 1881 |  |
+| `static IReadOnlyList<string> Names()` | 1290 |  |
+| `static IReadOnlyList<string> Kinds()` | 1291 |  |
+| `static IReadOnlyList<string> Domains()` | 1292 |  |
+| `static string? Execute(int index)` | 1302 | summary>按下标真实执行一个条目；越界返回 null，异常原样抛出。</summary> |
+| `static string[] ExecuteAll()` | 1735 |  |
+| `static string[] ExecuteDomain(string domain)` | 1742 |  |
+| `static Dictionary<string, int> KindCounts()` | 1752 |  |
+| `static Dictionary<string, int> DomainCounts()` | 1763 |  |
+| `static bool Verify(out string reason)` | 1774 |  |
+| `static string Diagnostics()` | 1789 |  |
 
 ### 源文件 `YamaEngine/Runtime/SubsystemExecutionPlan.cs`
 
@@ -1731,7 +1731,7 @@
 
 ### 源文件 `YamaEngine/Runtime/SubsystemExecutionScheduler.cs`
 
-该文件 2554 行；下列 3 个类型声明。
+该文件 2462 行；下列 3 个类型声明。
 文件级 using（2）：`System`, `System.Collections.Generic`
 
 #### `YamaEngine.Runtime.ExecutionScheduleOptions`
@@ -1781,10 +1781,10 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const int TotalEntries = 593` | 39 |  |
+| `const int TotalEntries = 570` | 39 |  |
 | `const int PlanEntries = 150` | 40 |  |
-| `const int DeepEntries = 443` | 41 |  |
-| `const int TotalBudgetTicks = 1770` | 42 |  |
+| `const int DeepEntries = 420` | 41 |  |
+| `const int TotalBudgetTicks = 1703` | 42 |  |
 | `const int DomainCount = 37` | 43 |  |
 | `SubsystemExecutionScheduler(ExecutionScheduleOptions? options = null)` | 53 |  |
 | `int Cursor` | 56 |  |
@@ -1794,15 +1794,15 @@
 | `bool IsComplete` | 60 |  |
 | `IReadOnlyList<ExecutionLedgerRow> Ledger` | 61 |  |
 | `IReadOnlyDictionary<string, int> DomainTicks` | 62 |  |
-| `static IReadOnlyList<string> Names()` | 2449 |  |
-| `static IReadOnlyList<string> Domains()` | 2450 |  |
-| `static IReadOnlyList<string> Kinds()` | 2451 |  |
-| `static IReadOnlyList<int> Budget()` | 2452 |  |
-| `static string ExecuteAt(int index)` | 2455 | summary>按下标取一个执行条目的真实结果（Plan 优先，其后 Deep）。</summary> |
-| `int Tick()` | 2464 | summary>消耗一帧预算；返回本帧真实执行条目数。</summary> |
-| `int RunToCompletion()` | 2488 | summary>推进到全部完成；返回帧数。异常原样抛出。</summary> |
-| `Dictionary<string, int> KindTicks()` | 2502 | summary>按方式聚合登记预算。</summary> |
-| `bool IsWithinBudget(out string reason)` | 2515 | summary>超额判定：账本累计不得超过登记总预算。</summary> |
-| `static bool Verify(out string reason)` | 2524 | summary>自校验：数组长度、常量一致、名称唯一、预算为正。</summary> |
-| `string Diagnostics()` | 2543 | summary>可核对诊断：条目、游标、帧、账本行、跳过数、预算内。</summary> |
+| `static IReadOnlyList<string> Names()` | 2357 |  |
+| `static IReadOnlyList<string> Domains()` | 2358 |  |
+| `static IReadOnlyList<string> Kinds()` | 2359 |  |
+| `static IReadOnlyList<int> Budget()` | 2360 |  |
+| `static string ExecuteAt(int index)` | 2363 | summary>按下标取一个执行条目的真实结果（Plan 优先，其后 Deep）。</summary> |
+| `int Tick()` | 2372 | summary>消耗一帧预算；返回本帧真实执行条目数。</summary> |
+| `int RunToCompletion()` | 2396 | summary>推进到全部完成；返回帧数。异常原样抛出。</summary> |
+| `Dictionary<string, int> KindTicks()` | 2410 | summary>按方式聚合登记预算。</summary> |
+| `bool IsWithinBudget(out string reason)` | 2423 | summary>超额判定：账本累计不得超过登记总预算。</summary> |
+| `static bool Verify(out string reason)` | 2432 | summary>自校验：数组长度、常量一致、名称唯一、预算为正。</summary> |
+| `string Diagnostics()` | 2451 | summary>可核对诊断：条目、游标、帧、账本行、跳过数、预算内。</summary> |
 

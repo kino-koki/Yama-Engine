@@ -96,8 +96,9 @@ def type_table():
     # 构造签名：full -> {(必填参数数, 总参数数)}。
     # 关键：构造声明常跨行（如 `public EditorSceneController(\n EntityComponentSystem ecs, ...)`），
     # 必须拼接后续行直到括号平衡；只靠单行正则会漏扫，进而误判 `new T()` 可编译。
-    ctor_sigs = collections.defaultdict(set)
+    ctor_sigs = collections.defaultdict(set)   # full -> {(必填, 总数, 是否 public)}
     has_ctor_decl = set()
+    required_members = set()                  # 含 `required` 成员的类型：new T() 会触发 CS9035
     for q in (ROOT / 'YamaEngine').rglob('*.cs'):
         try:
             cl = G.clean(q.read_text(encoding='utf-8-sig', errors='replace').splitlines())
@@ -116,21 +117,25 @@ def type_table():
                 cur = (ns + '.' if ns else '') + t.group(3)
                 td, kind = depth, t.group(2)
             if cur and depth == td + 1:
+                # `public required string MethodName;` 等：new T() 必须初始化，触发 CS9035
+                if re.match(r'^\s*(?:public\s+required\b|required\s+public\b|public\s+[\w<>?\[\],. ]+\s+required\b)', l):
+                    required_members.add(cur)
                 # 任意可见性：internal/private 构造同样会取消隐式无参构造
-                cm = re.match(r'^\s*(?:public|internal|protected|private)?\s*(\w+)\s*\(', l)
-                if cm and cm.group(1) == cur.split('.')[-1]:
+                cm = re.match(r'^\s*(public|internal|protected|private)?\s*(\w+)\s*\(', l)
+                if cm and cm.group(2) == cur.split('.')[-1]:
+                    vis = cm.group(1) or 'private'   # 类成员默认 private
                     joined, level = l, l.count('(') - l.count(')')
                     j = i + 1
                     while level > 0 and j < len(cl) and j < i + 12:
                         joined += ' ' + cl[j].strip()
                         level += cl[j].count('(') - cl[j].count(')')
                         j += 1
-                    pm = re.search(r'\b' + re.escape(cm.group(1)) + r'\s*\(([^)]*)\)', joined)
+                    pm = re.search(r'\b' + re.escape(cm.group(2)) + r'\s*\(([^)]*)\)', joined)
                     if pm:
                         parts = [x.strip() for x in pm.group(1).split(',')] if pm.group(1).strip() else []
                         total = len(parts)
                         required = sum(1 for x in parts if '=' not in x)
-                        ctor_sigs[cur].add((required, total))
+                        ctor_sigs[cur].add((required, total, vis == 'public'))
                         has_ctor_decl.add(cur)
             depth += l.count('{') - l.count('}')
     safe_ctor = set()
@@ -141,10 +146,12 @@ def type_table():
         if not sigs and full not in has_ctor_decl:
             # 确实无构造声明 -> C# 隐式无参构造
             safe_ctor.add(full)
-        elif sigs and any(req == 0 for req, _ in sigs):
-            # 存在全可选参数构造 -> new T() 合法
+        elif sigs and any(req == 0 and pub for req, _, pub in sigs):
+            # 存在 public 全可选参数构造 -> new T() 合法
             safe_ctor.add(full)
-    _TYPE_TABLE = (known, safe_ctor, ctor_sigs)
+        if full in required_members:
+            safe_ctor.discard(full)
+    _TYPE_TABLE = (known, safe_ctor, ctor_sigs, required_members)
     return _TYPE_TABLE
 
 
@@ -268,7 +275,7 @@ def scan(f):
       2. `Type(int id) { ... }` / `Type(Skeleton s) : base(s) { }` 这类显式构造未被识别，
          生成器误以为存在隐式无参构造。
     """
-    known, safe_ctor, ctor_sigs = type_table()
+    known, safe_ctor, ctor_sigs, required_members = type_table()
     cl = G.clean((ROOT / f).read_text(encoding='utf-8-sig', errors='replace').splitlines())
     ns, depth, top = '', 0, 0
     cur, td, kind = None, -1, None
@@ -401,10 +408,14 @@ def collect():
     return entries, skipped, rest
 
 
-def constructor_expr_valid(expr, ctor_sigs):
-    """校验表达式里所有 `new global::T(...)` 的实参个数落在真实构造签名 [必填, 总数] 内。"""
+def constructor_expr_valid(expr, ctor_sigs, required_members=None):
+    """校验表达式里所有 `new global::T(...)`：签名可见性/实参数合法，且类型无 required 成员。"""
+    if required_members is None:
+        required_members = type_table()[3]
     for m in re.finditer(r'new global::([A-Za-z_][\w.]*)\(', expr):
         full = m.group(1)
+        if full in required_members:
+            return False, full + ' 含 required 成员，new 表达式需对象初始化器'
         sigs = ctor_sigs.get(full)
         if not sigs:
             continue  # 无显式构造 -> 隐式无参，由 safe_ctor 保证
@@ -424,7 +435,7 @@ def constructor_expr_valid(expr, ctor_sigs):
                 lv -= 1
             elif ch == ',' and lv == 0:
                 n += 1
-        if not any(req <= n <= total for req, total in sigs):
+        if not any(req <= n <= total and pub for req, total, pub in sigs):
             return False, full + ' 需要 ' + str(sorted(sigs)) + ' 个实参，实际 ' + str(n)
     return True, ''
 
@@ -737,9 +748,9 @@ def main():
             'entries': entries, 'skipped': dict(skipped), 'rest': rest,
         }, ensure_ascii=False, indent=1), encoding='utf-8')
         print('采集并固化清单')
-    _, _, sigs = type_table()
+    _, _, sigs, req = type_table()
     for e in entries:
-        ok, why = constructor_expr_valid(e['expr'], sigs)
+        ok, why = constructor_expr_valid(e['expr'], sigs, req)
         if not ok:
             raise RuntimeError('生成了不可编译的构造表达式: ' + e['name'] + ' / ' + why)
     print('覆盖', len({e['file'] for e in entries}), '文件 /',

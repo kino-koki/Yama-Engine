@@ -851,9 +851,9 @@ YamaEngine/Runtime/RuntimeGameLoop.cs,A,A1,A1a,182,5,1,0,0,2
 YamaEngine/Runtime/RuntimeSceneLoader.cs,A,A1,A1a,112,4,3,0,1,1
 YamaEngine/Runtime/Scripting/ScriptEngine.cs,A,A1,A1a,980,9,8,0,0,0
 YamaEngine/Runtime/StreamingManager.cs,A,A1,A1a,1077,15,10,0,0,1
-YamaEngine/Runtime/SubsystemExecutionDeep.cs,A,A1,A1a,1892,1,2,0,1,1
+YamaEngine/Runtime/SubsystemExecutionDeep.cs,A,A1,A1a,1800,1,2,0,1,1
 YamaEngine/Runtime/SubsystemExecutionPlan.cs,A,A1,A1a,759,1,2,0,1,1
-YamaEngine/Runtime/SubsystemExecutionScheduler.cs,A,A1,A1b,2554,3,1,0,1,1
+YamaEngine/Runtime/SubsystemExecutionScheduler.cs,A,A1,A1b,2462,3,1,0,1,1
 YamaEngine/Scenes/JsonToYamlConverter.cs,A,A1,A1a,709,2,1,0,0,0
 YamaEngine/Scenes/SceneManager.cs,A,A1,A1a,382,2,9,0,0,1
 YamaEngine/Scenes/SceneSerializer.cs,A,A1,A1a,1154,13,477,0,1,4
@@ -926,7 +926,7 @@ YamaEngine/UI/UILayoutReal.cs,A,A1,A1a,1157,14,5,0,0,2
 YamaEngine/UI/UIRendererReal.cs,A,A1,A1a,1692,14,2,0,0,0
 YamaEngine/UI/UmgWidgetSystem.cs,A,A1,A1a,2035,51,163,0,0,26
 YamaEngine/UI/WidgetAnimation.cs,A,A1,A1a,245,7,1,0,0,0
-YamaEngine/UI/WidgetBase.cs,A,A1,A1a,568,7,15,0,1,1
+YamaEngine/UI/WidgetBase.cs,A,A1,A1a,568,7,14,0,0,1
 YamaEngine/UI/WidgetControls.cs,A,A1,A1a,1431,16,53,0,0,4
 YamaEngine/UI/WidgetPanels.cs,A,A1,A1a,927,14,11,0,1,0
 YamaEngine/UI/WidgetSystem.cs,A,A1,A1b,682,3,2,1,1,1

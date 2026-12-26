@@ -164,7 +164,7 @@
     "DCC"
    ],
    "registry": 23,
-   "execution": 23,
+   "execution": 7,
    "sample": "YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.DCC.DccConnectorCatalog.CreateDefault",
    "state": "executed"
   },
@@ -175,7 +175,7 @@
     "PluginSystem"
    ],
    "registry": 19,
-   "execution": 22,
+   "execution": 6,
    "sample": "YamaEngine.PluginSystem.PatchContext.SetReturnValue",
    "state": "executed"
   },
@@ -618,7 +618,7 @@
     "Localization"
    ],
    "registry": 19,
-   "execution": 12,
+   "execution": 5,
    "sample": "YamaEngine.Localization.PluralRuleSet.ctor",
    "state": "executed"
   },
@@ -629,7 +629,7 @@
     "Localization"
    ],
    "registry": 19,
-   "execution": 12,
+   "execution": 5,
    "sample": "YamaEngine.Localization.PluralRuleSet.ctor",
    "state": "executed"
   },
@@ -641,7 +641,7 @@
     "UI"
    ],
    "registry": 45,
-   "execution": 54,
+   "execution": 47,
    "sample": "YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
    "state": "executed"
   },
@@ -653,7 +653,7 @@
     "UI"
    ],
    "registry": 45,
-   "execution": 54,
+   "execution": 47,
    "sample": "YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor",
    "state": "executed"
   },
@@ -802,7 +802,7 @@
     "Editor"
    ],
    "registry": 47,
-   "execution": 25,
+   "execution": 18,
    "sample": "YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },
@@ -814,7 +814,7 @@
     "Editor"
    ],
    "registry": 47,
-   "execution": 35,
+   "execution": 19,
    "sample": "YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor",
    "state": "executed"
   },

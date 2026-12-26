@@ -12,8 +12,8 @@
    ],
    "registry": 120,
    "execution": 95,
-   "a1a": 55204,
-   "a1b": 233728,
+   "a1a": 55112,
+   "a1b": 233636,
    "a2": 359,
    "state": "executed"
   },
@@ -39,7 +39,7 @@
     "Projects"
    ],
    "registry": 25,
-   "execution": 23,
+   "execution": 7,
    "a1a": 10008,
    "a1b": 1879,
    "a2": 126,
@@ -158,7 +158,7 @@
     "Localization"
    ],
    "registry": 19,
-   "execution": 12,
+   "execution": 5,
    "a1a": 4110,
    "a1b": 1858,
    "a2": 0,
@@ -303,7 +303,7 @@
   "GameFramework": 9,
   "Gameplay": 77,
   "Input": 1,
-  "Localization": 12,
+  "Localization": 5,
   "Memory": 1,
   "MicroCluster": 1,
   "Modeling": 7,
@@ -324,7 +324,7 @@
   "CodeEditing": 16,
   "Root": 4,
   "Network": 18,
-  "PluginSystem": 22,
+  "PluginSystem": 6,
   "Testing": 1
  }
 }

@@ -29,9 +29,9 @@
 
 | 功能面组 | Yama 域 | 登记 | 真实执行 | A1a | A1b | A2 | 状态 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `NodeSceneSystem` | `Gameplay`, `GameFramework`, `Runtime`, `Core` | 120 | 95 | 55204 | 233728 | 359 | `executed` |
+| `NodeSceneSystem` | `Gameplay`, `GameFramework`, `Runtime`, `Core` | 120 | 95 | 55112 | 233636 | 359 | `executed` |
 | `ScriptingLanguages` | `Scripting`, `VisualScript`, `CodeEditing` | 12 | 18 | 23681 | 1978 | 0 | `executed` |
-| `NativeExtension` | `PluginSystem`, `DCC`, `Projects` | 25 | 23 | 10008 | 1879 | 126 | `executed` |
+| `NativeExtension` | `PluginSystem`, `DCC`, `Projects` | 25 | 7 | 10008 | 1879 | 126 | `executed` |
 | `Dedicated2D` | `Cel2D`, `UI` | 46 | 50 | 15022 | 3345 | 0 | `executed` |
 | `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 121 | 107501 | 22558 | 2403 | `executed` |
 | `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 120 | 98047 | 22845 | 2403 | `executed` |
@@ -40,7 +40,7 @@
 | `Physics3D2D` | `Physics`, `Reality` | 100 | 74 | 63036 | 10570 | 322 | `executed` |
 | `NavigationPathfinding` | `AI`, `NPC` | 96 | 43 | 40923 | 4793 | 706 | `executed` |
 | `AudioBusEffects` | `Audio` | 83 | 32 | 27491 | 4819 | 0 | `executed` |
-| `Internationalization` | `Localization` | 19 | 12 | 4110 | 1858 | 0 | `executed` |
+| `Internationalization` | `Localization` | 19 | 5 | 4110 | 1858 | 0 | `executed` |
 | `ProfilerDebugger` | `Diagnostics`, `Testing` | 32 | 8 | 6769 | 1574 | 3545 | `executed` |
 | `MultiplayerNetworking` | `Network` | 13 | 18 | 24653 | 2216 | 0 | `executed` |
 | `CrossPlatformEditor` | `Editor`, `Platform`, `Input` | 45 | 16 | 41357 | 4183 | 3392 | `executed` |

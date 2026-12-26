@@ -29,8 +29,8 @@
 | `ScriptingLanguages` | `CSharpDotNet` | `Scripting`, `Core` | 21 | 3 | YamaEngine.Scripting.ScriptTemplates.GetTemplate; YamaEngine.Core.CheatManager.Execute | `executed` |
 | `ScriptingLanguages` | `VisualScripting` | `VisualScript` | 7 | 1 | YamaEngine.VisualScript.StateGraphNode.FromJson | `executed` |
 | `ScriptingLanguages` | `CodeEditingIntegration` | `CodeEditing`, `Editor` | 32 | 29 | YamaEngine.CodeEditing.CodeEditorViewModelAdvanced.NewDocument; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
-| `NativeExtension` | `GDExtensionCppRustZig` | `PluginSystem`, `DCC` | 23 | 23 | YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.DCC.DccConnectorCatalog.CreateDefault | `executed` |
-| `NativeExtension` | `PluginExtensionPoints` | `PluginSystem` | 19 | 22 | YamaEngine.PluginSystem.PatchContext.SetReturnValue | `executed` |
+| `NativeExtension` | `GDExtensionCppRustZig` | `PluginSystem`, `DCC` | 23 | 7 | YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.DCC.DccConnectorCatalog.CreateDefault | `executed` |
+| `NativeExtension` | `PluginExtensionPoints` | `PluginSystem` | 19 | 6 | YamaEngine.PluginSystem.PatchContext.SetReturnValue | `executed` |
 | `NativeExtension` | `ProjectTemplates` | `Projects` | 2 | 0 | YamaEngine.Projects.YamaProject | `registered` |
 | `Dedicated2D` | `Dedicated2DPixelCoordinates` | `Cel2D` | 20 | 8 | YamaEngine.Cel2D.Cel9SliceBorder.ctor | `executed` |
 | `Dedicated2D` | `2DNodes` | `Cel2D`, `UI` | 46 | 50 | YamaEngine.Cel2D.Cel9SliceBorder.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
@@ -68,10 +68,10 @@
 | `AudioBusEffects` | `BusEffectChain` | `Audio` | 83 | 32 | YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion | `executed` |
 | `AudioBusEffects` | `ReverbCompressorLimiter` | `Audio` | 83 | 32 | YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion | `executed` |
 | `AudioBusEffects` | `RealtimeSpectrum` | `Audio`, `Diagnostics` | 108 | 39 | YamaEngine.Audio.Middleware.MWAudioOcclusion.SmoothOcclusion; YamaEngine.Diagnostics.AdvancedProfileSummary.ctor | `executed` |
-| `Internationalization` | `CsvTranslationTables` | `Localization` | 19 | 12 | YamaEngine.Localization.PluralRuleSet.ctor | `executed` |
-| `Internationalization` | `POFilesAndStringExtraction` | `Localization` | 19 | 12 | YamaEngine.Localization.PluralRuleSet.ctor | `executed` |
-| `Internationalization` | `RTLAndLineBreaking` | `Localization`, `UI` | 45 | 54 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
-| `Internationalization` | `EmojiFontFallback` | `Localization`, `UI` | 45 | 54 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
+| `Internationalization` | `CsvTranslationTables` | `Localization` | 19 | 5 | YamaEngine.Localization.PluralRuleSet.ctor | `executed` |
+| `Internationalization` | `POFilesAndStringExtraction` | `Localization` | 19 | 5 | YamaEngine.Localization.PluralRuleSet.ctor | `executed` |
+| `Internationalization` | `RTLAndLineBreaking` | `Localization`, `UI` | 45 | 47 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
+| `Internationalization` | `EmojiFontFallback` | `Localization`, `UI` | 45 | 47 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.UI.CanvasLayerReal.ctor | `executed` |
 | `ProfilerDebugger` | `CPUAndGPUFrameProfiler` | `Diagnostics` | 25 | 7 | YamaEngine.Diagnostics.AdvancedProfileSummary.ctor | `executed` |
 | `ProfilerDebugger` | `MemoryAndNodeMonitors` | `Diagnostics` | 25 | 7 | YamaEngine.Diagnostics.AdvancedProfileSummary.ctor | `executed` |
 | `ProfilerDebugger` | `CustomPerformanceMonitors` | `Diagnostics` | 25 | 7 | YamaEngine.Diagnostics.AdvancedProfileSummary.ctor | `executed` |
@@ -84,8 +84,8 @@
 | `CrossPlatformEditor` | `WindowsMacLinuxBSD` | `Platform`, `Editor` | 43 | 15 | YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
 | `CrossPlatformEditor` | `AndroidTabletEditing` | `Platform`, `Editor` | 43 | 15 | YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
 | `CrossPlatformEditor` | `OfflineReferenceDocs` | `Editor`, `Scripting` | 29 | 14 | YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor; YamaEngine.Scripting.ScriptTemplates.GetTemplate | `executed` |
-| `CrossPlatformEditor` | `CommunityTranslations` | `Localization`, `Editor` | 47 | 25 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
-| `CrossPlatformEditor` | `EditorPluginsAndAssetStore` | `PluginSystem`, `Editor` | 47 | 35 | YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `CrossPlatformEditor` | `CommunityTranslations` | `Localization`, `Editor` | 47 | 18 | YamaEngine.Localization.PluralRuleSet.ctor; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
+| `CrossPlatformEditor` | `EditorPluginsAndAssetStore` | `PluginSystem`, `Editor` | 47 | 19 | YamaEngine.PluginSystem.PatchContext.SetReturnValue; YamaEngine.Editor.CodeOss.YamaCodeOssBridge.ctor | `executed` |
 | `XRTools` | `OpenXRAndWebXR` | `Platform`, `RHI` | 37 | 4 | YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType; YamaEngine.RHI.RHIDeviceExtensionsVersion.Version | `executed` |
 | `XRTools` | `XRExport` | `Build`, `Platform` | 75 | 16 | YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType | `executed` |
 | `ExportAndPackaging` | `DesktopMobileWebExport` | `Build`, `Platform` | 75 | 16 | YamaEngine.Build.AssetBundleManifest.FromJson; YamaEngine.Platform.AndroidDeviceInfo.IdentifyGPUType | `executed` |

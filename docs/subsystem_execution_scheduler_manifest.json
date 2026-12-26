@@ -2,8 +2,8 @@
  "generator": "scripts/gen_execution_scheduler.py",
  "note": "两层真实执行清单的分帧调度；预算为登记值，不是实测性能",
  "plan_entries": 150,
- "deep_entries": 443,
- "total": 593,
+ "deep_entries": 420,
+ "total": 570,
  "kind_budget": {
   "component": 8,
   "ctor": 3,
@@ -21,8 +21,8 @@
   "prop": 4,
   "component": 60,
   "sm": 39,
-  "im": 311,
-  "ip": 93
+  "im": 289,
+  "ip": 92
  },
  "domain_counts": {
   "AI": 17,
@@ -39,7 +39,7 @@
   "GameFramework": 9,
   "Gameplay": 77,
   "Input": 1,
-  "Localization": 12,
+  "Localization": 5,
   "Memory": 1,
   "MicroCluster": 1,
   "Modeling": 7,
@@ -60,8 +60,8 @@
   "CodeEditing": 16,
   "Root": 4,
   "Network": 18,
-  "PluginSystem": 22,
+  "PluginSystem": 6,
   "Testing": 1
  },
- "total_budget_ticks": 1770
+ "total_budget_ticks": 1703
 }

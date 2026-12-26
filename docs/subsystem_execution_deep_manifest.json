@@ -1719,100 +1719,16 @@
    "candidates": 41
   },
   {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
-   "member": "GetAsset",
-   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAsset(\"{}\")",
-   "ret": "LocalizationAsset?",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.GetAsset#0",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 8
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
-   "member": "GetAssetsByType",
-   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAssetsByType(default(global::YamaEngine.Localization.LocalizationAssetType))",
-   "ret": "IEnumerable<LocalizationAsset>",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.GetAssetsByType#1",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 8
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
-   "member": "CreateAudioAsset",
-   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateAudioAsset(\"{}\")",
-   "ret": "LocalizedAudioAsset",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateAudioAsset#2",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 8
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
-   "member": "CreateImageAsset",
-   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateImageAsset(\"{}\")",
-   "ret": "LocalizedImageAsset",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateImageAsset#3",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 8
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
-   "member": "CreateVideoAsset",
-   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateVideoAsset(\"{}\")",
-   "ret": "LocalizedVideoAsset",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateVideoAsset#4",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 8
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
-   "member": "CreateFontAsset",
-   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateFontAsset(\"{}\")",
-   "ret": "LocalizedFontAsset",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.CreateFontAsset#5",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 8
-  },
-  {
    "kind": "ip",
    "type": "YamaEngine.Localization.FontConfig",
    "member": "FallbackFont",
    "expr": "new global::YamaEngine.Localization.FontConfig().FallbackFont",
    "ret": "string?",
-   "name": "YamaEngine.Localization.FontConfig.FallbackFont#6",
+   "name": "YamaEngine.Localization.FontConfig.FallbackFont#0",
    "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
    "lines": 679,
    "domain": "Localization",
-   "candidates": 8
-  },
-  {
-   "kind": "ip",
-   "type": "YamaEngine.Localization.LocalizationAssetRegistry",
-   "member": "AssetCount",
-   "expr": "new global::YamaEngine.Localization.LocalizationAssetRegistry().AssetCount",
-   "ret": "int",
-   "name": "YamaEngine.Localization.LocalizationAssetRegistry.AssetCount#7",
-   "file": "YamaEngine/Localization/LocalizationAssetSystem.cs",
-   "lines": 679,
-   "domain": "Localization",
-   "candidates": 8
+   "candidates": 1
   },
   {
    "kind": "im",
@@ -2296,27 +2212,27 @@
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.Network.RPCMethodEntry",
-   "member": "IsStatic",
-   "expr": "new global::YamaEngine.Network.RPCMethodEntry().IsStatic",
-   "ret": "bool",
-   "name": "YamaEngine.Network.RPCMethodEntry.IsStatic#0",
+   "type": "YamaEngine.Network.RPCDispatcherReal",
+   "member": "TotalCallsSent",
+   "expr": "new global::YamaEngine.Network.RPCDispatcherReal(new global::YamaEngine.Network.RPCRegistryReal()).TotalCallsSent",
+   "ret": "long",
+   "name": "YamaEngine.Network.RPCDispatcherReal.TotalCallsSent#0",
    "file": "YamaEngine/Network/NetworkRPCReal.cs",
    "lines": 944,
    "domain": "Network",
-   "candidates": 6
+   "candidates": 4
   },
   {
    "kind": "ip",
-   "type": "YamaEngine.Network.RPCMethodEntry",
-   "member": "HasReturnValue",
-   "expr": "new global::YamaEngine.Network.RPCMethodEntry().HasReturnValue",
-   "ret": "bool",
-   "name": "YamaEngine.Network.RPCMethodEntry.HasReturnValue#1",
+   "type": "YamaEngine.Network.RPCDispatcherReal",
+   "member": "TotalCallsReceived",
+   "expr": "new global::YamaEngine.Network.RPCDispatcherReal(new global::YamaEngine.Network.RPCRegistryReal()).TotalCallsReceived",
+   "ret": "long",
+   "name": "YamaEngine.Network.RPCDispatcherReal.TotalCallsReceived#1",
    "file": "YamaEngine/Network/NetworkRPCReal.cs",
    "lines": 944,
    "domain": "Network",
-   "candidates": 6
+   "candidates": 4
   },
   {
    "kind": "im",
@@ -3180,7 +3096,7 @@
    "file": "YamaEngine/PluginSystem/ContentPatchSystem.cs",
    "lines": 806,
    "domain": "PluginSystem",
-   "candidates": 32
+   "candidates": 24
   },
   {
    "kind": "im",
@@ -3192,79 +3108,7 @@
    "file": "YamaEngine/PluginSystem/ContentPatchSystem.cs",
    "lines": 806,
    "domain": "PluginSystem",
-   "candidates": 32
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.ContentPatcher",
-   "member": "EnablePatch",
-   "expr": "new global::YamaEngine.PluginSystem.ContentPatcher().EnablePatch(\"{}\")",
-   "ret": "bool",
-   "name": "YamaEngine.PluginSystem.ContentPatcher.EnablePatch#2",
-   "file": "YamaEngine/PluginSystem/ContentPatchSystem.cs",
-   "lines": 806,
-   "domain": "PluginSystem",
-   "candidates": 32
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.ContentPatcher",
-   "member": "DisablePatch",
-   "expr": "new global::YamaEngine.PluginSystem.ContentPatcher().DisablePatch(\"{}\")",
-   "ret": "bool",
-   "name": "YamaEngine.PluginSystem.ContentPatcher.DisablePatch#3",
-   "file": "YamaEngine/PluginSystem/ContentPatchSystem.cs",
-   "lines": 806,
-   "domain": "PluginSystem",
-   "candidates": 32
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.ContentPatcher",
-   "member": "GetPatchesByPlugin",
-   "expr": "new global::YamaEngine.PluginSystem.ContentPatcher().GetPatchesByPlugin(\"{}\")",
-   "ret": "List<PatchDescriptor>",
-   "name": "YamaEngine.PluginSystem.ContentPatcher.GetPatchesByPlugin#4",
-   "file": "YamaEngine/PluginSystem/ContentPatchSystem.cs",
-   "lines": 806,
-   "domain": "PluginSystem",
-   "candidates": 32
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.ContentPatcher",
-   "member": "GetAllPatches",
-   "expr": "new global::YamaEngine.PluginSystem.ContentPatcher().GetAllPatches()",
-   "ret": "List<PatchDescriptor>",
-   "name": "YamaEngine.PluginSystem.ContentPatcher.GetAllPatches#5",
-   "file": "YamaEngine/PluginSystem/ContentPatchSystem.cs",
-   "lines": 806,
-   "domain": "PluginSystem",
-   "candidates": 32
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.ContentPatcher",
-   "member": "GetStats",
-   "expr": "new global::YamaEngine.PluginSystem.ContentPatcher().GetStats()",
-   "ret": "string",
-   "name": "YamaEngine.PluginSystem.ContentPatcher.GetStats#6",
-   "file": "YamaEngine/PluginSystem/ContentPatchSystem.cs",
-   "lines": 806,
-   "domain": "PluginSystem",
-   "candidates": 32
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.ContentPatcher",
-   "member": "ClearAll",
-   "expr": "new global::YamaEngine.PluginSystem.ContentPatcher().ClearAll()",
-   "ret": "void",
-   "name": "YamaEngine.PluginSystem.ContentPatcher.ClearAll#7",
-   "file": "YamaEngine/PluginSystem/ContentPatchSystem.cs",
-   "lines": 806,
-   "domain": "PluginSystem",
-   "candidates": 32
+   "candidates": 24
   },
   {
    "kind": "ip",
@@ -3272,11 +3116,11 @@
    "member": "ReturnValue",
    "expr": "new global::YamaEngine.PluginSystem.PatchContext().ReturnValue",
    "ret": "object?",
-   "name": "YamaEngine.PluginSystem.PatchContext.ReturnValue#8",
+   "name": "YamaEngine.PluginSystem.PatchContext.ReturnValue#2",
    "file": "YamaEngine/PluginSystem/ContentPatchSystem.cs",
    "lines": 806,
    "domain": "PluginSystem",
-   "candidates": 32
+   "candidates": 24
   },
   {
    "kind": "ip",
@@ -3284,131 +3128,11 @@
    "member": "Instance",
    "expr": "new global::YamaEngine.PluginSystem.PatchContext().Instance",
    "ret": "object?",
-   "name": "YamaEngine.PluginSystem.PatchContext.Instance#9",
+   "name": "YamaEngine.PluginSystem.PatchContext.Instance#3",
    "file": "YamaEngine/PluginSystem/ContentPatchSystem.cs",
    "lines": 806,
    "domain": "PluginSystem",
-   "candidates": 32
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.PluginMarket",
-   "member": "RollbackPlugin",
-   "expr": "new global::YamaEngine.PluginSystem.PluginMarket().RollbackPlugin(\"{}\")",
-   "ret": "bool",
-   "name": "YamaEngine.PluginSystem.PluginMarket.RollbackPlugin#0",
-   "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
-   "lines": 1073,
-   "domain": "PluginSystem",
-   "candidates": 50
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.PluginMarket",
-   "member": "GetReviews",
-   "expr": "new global::YamaEngine.PluginSystem.PluginMarket().GetReviews(\"{}\")",
-   "ret": "List<PluginReview>",
-   "name": "YamaEngine.PluginSystem.PluginMarket.GetReviews#1",
-   "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
-   "lines": 1073,
-   "domain": "PluginSystem",
-   "candidates": 50
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.PluginMarket",
-   "member": "ReportReview",
-   "expr": "new global::YamaEngine.PluginSystem.PluginMarket().ReportReview(\"{}\", \"{}\")",
-   "ret": "bool",
-   "name": "YamaEngine.PluginSystem.PluginMarket.ReportReview#2",
-   "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
-   "lines": 1073,
-   "domain": "PluginSystem",
-   "candidates": 50
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.PluginMarket",
-   "member": "ReplyToReview",
-   "expr": "new global::YamaEngine.PluginSystem.PluginMarket().ReplyToReview(\"{}\", new global::YamaEngine.PluginSystem.PluginReview())",
-   "ret": "bool",
-   "name": "YamaEngine.PluginSystem.PluginMarket.ReplyToReview#3",
-   "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
-   "lines": 1073,
-   "domain": "PluginSystem",
-   "candidates": 50
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.PluginMarket",
-   "member": "ModerateReview",
-   "expr": "new global::YamaEngine.PluginSystem.PluginMarket().ModerateReview(\"{}\", default(global::YamaEngine.PluginSystem.ReviewStatus))",
-   "ret": "bool",
-   "name": "YamaEngine.PluginSystem.PluginMarket.ModerateReview#4",
-   "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
-   "lines": 1073,
-   "domain": "PluginSystem",
-   "candidates": 50
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.PluginMarket",
-   "member": "CalculateRating",
-   "expr": "new global::YamaEngine.PluginSystem.PluginMarket().CalculateRating(\"{}\")",
-   "ret": "double",
-   "name": "YamaEngine.PluginSystem.PluginMarket.CalculateRating#5",
-   "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
-   "lines": 1073,
-   "domain": "PluginSystem",
-   "candidates": 50
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.PluginMarket",
-   "member": "ClearSearchCache",
-   "expr": "new global::YamaEngine.PluginSystem.PluginMarket().ClearSearchCache()",
-   "ret": "void",
-   "name": "YamaEngine.PluginSystem.PluginMarket.ClearSearchCache#6",
-   "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
-   "lines": 1073,
-   "domain": "PluginSystem",
-   "candidates": 50
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.PluginMarket",
-   "member": "ClearDetailCache",
-   "expr": "new global::YamaEngine.PluginSystem.PluginMarket().ClearDetailCache()",
-   "ret": "void",
-   "name": "YamaEngine.PluginSystem.PluginMarket.ClearDetailCache#7",
-   "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
-   "lines": 1073,
-   "domain": "PluginSystem",
-   "candidates": 50
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.PluginMarket",
-   "member": "ClearAllCache",
-   "expr": "new global::YamaEngine.PluginSystem.PluginMarket().ClearAllCache()",
-   "ret": "void",
-   "name": "YamaEngine.PluginSystem.PluginMarket.ClearAllCache#8",
-   "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
-   "lines": 1073,
-   "domain": "PluginSystem",
-   "candidates": 50
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.PluginSystem.PluginMarket",
-   "member": "GetStats",
-   "expr": "new global::YamaEngine.PluginSystem.PluginMarket().GetStats()",
-   "ret": "string",
-   "name": "YamaEngine.PluginSystem.PluginMarket.GetStats#9",
-   "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
-   "lines": 1073,
-   "domain": "PluginSystem",
-   "candidates": 50
+   "candidates": 24
   },
   {
    "kind": "ip",
@@ -3416,11 +3140,11 @@
    "member": "DownloadSize",
    "expr": "new global::YamaEngine.PluginSystem.MarketPluginInfo().DownloadSize",
    "ret": "long",
-   "name": "YamaEngine.PluginSystem.MarketPluginInfo.DownloadSize#10",
+   "name": "YamaEngine.PluginSystem.MarketPluginInfo.DownloadSize#0",
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 50
+   "candidates": 40
   },
   {
    "kind": "ip",
@@ -3428,11 +3152,11 @@
    "member": "DownloadCount",
    "expr": "new global::YamaEngine.PluginSystem.MarketPluginInfo().DownloadCount",
    "ret": "long",
-   "name": "YamaEngine.PluginSystem.MarketPluginInfo.DownloadCount#11",
+   "name": "YamaEngine.PluginSystem.MarketPluginInfo.DownloadCount#1",
    "file": "YamaEngine/PluginSystem/PluginMarketSystem.cs",
    "lines": 1073,
    "domain": "PluginSystem",
-   "candidates": 50
+   "candidates": 40
   },
   {
    "kind": "sm",
@@ -5177,26 +4901,14 @@
   {
    "kind": "im",
    "type": "YamaEngine.UI.WidgetTree",
-   "member": "RemoveRoot",
-   "expr": "new global::YamaEngine.UI.WidgetTree().RemoveRoot(new global::YamaEngine.UI.WidgetBase())",
-   "ret": "bool",
-   "name": "YamaEngine.UI.WidgetTree.RemoveRoot#0",
-   "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
-   "domain": "UI",
-   "candidates": 35
-  },
-  {
-   "kind": "im",
-   "type": "YamaEngine.UI.WidgetTree",
    "member": "Clear",
    "expr": "new global::YamaEngine.UI.WidgetTree().Clear()",
    "ret": "void",
-   "name": "YamaEngine.UI.WidgetTree.Clear#1",
+   "name": "YamaEngine.UI.WidgetTree.Clear#0",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 35
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -5204,11 +4916,11 @@
    "member": "MarkLayoutDirty",
    "expr": "new global::YamaEngine.UI.WidgetTree().MarkLayoutDirty()",
    "ret": "void",
-   "name": "YamaEngine.UI.WidgetTree.MarkLayoutDirty#2",
+   "name": "YamaEngine.UI.WidgetTree.MarkLayoutDirty#1",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 35
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -5216,11 +4928,11 @@
    "member": "GetSortedRoots",
    "expr": "new global::YamaEngine.UI.WidgetTree().GetSortedRoots()",
    "ret": "List<WidgetBase>",
-   "name": "YamaEngine.UI.WidgetTree.GetSortedRoots#3",
+   "name": "YamaEngine.UI.WidgetTree.GetSortedRoots#2",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 35
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -5228,11 +4940,11 @@
    "member": "GetTotalWidgetCount",
    "expr": "new global::YamaEngine.UI.WidgetTree().GetTotalWidgetCount()",
    "ret": "int",
-   "name": "YamaEngine.UI.WidgetTree.GetTotalWidgetCount#4",
+   "name": "YamaEngine.UI.WidgetTree.GetTotalWidgetCount#3",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 35
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -5240,11 +4952,11 @@
    "member": "FindWidgetByName",
    "expr": "new global::YamaEngine.UI.WidgetTree().FindWidgetByName(\"{}\")",
    "ret": "WidgetBase",
-   "name": "YamaEngine.UI.WidgetTree.FindWidgetByName#5",
+   "name": "YamaEngine.UI.WidgetTree.FindWidgetByName#4",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 35
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -5252,11 +4964,11 @@
    "member": "UpdateLayout",
    "expr": "new global::YamaEngine.UI.WidgetTree().UpdateLayout()",
    "ret": "void",
-   "name": "YamaEngine.UI.WidgetTree.UpdateLayout#6",
+   "name": "YamaEngine.UI.WidgetTree.UpdateLayout#5",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 35
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -5264,11 +4976,11 @@
    "member": "Initialize",
    "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).Initialize(1f, 1f)",
    "ret": "void",
-   "name": "YamaEngine.UI.WidgetSystem.Initialize#7",
+   "name": "YamaEngine.UI.WidgetSystem.Initialize#6",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 35
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -5276,11 +4988,11 @@
    "member": "CreateCanvas",
    "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).CreateCanvas(\"{}\")",
    "ret": "CanvasPanel",
-   "name": "YamaEngine.UI.WidgetSystem.CreateCanvas#8",
+   "name": "YamaEngine.UI.WidgetSystem.CreateCanvas#7",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 35
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -5288,11 +5000,11 @@
    "member": "RemoveCanvas",
    "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).RemoveCanvas(new global::YamaEngine.UI.CanvasPanel())",
    "ret": "void",
-   "name": "YamaEngine.UI.WidgetSystem.RemoveCanvas#9",
+   "name": "YamaEngine.UI.WidgetSystem.RemoveCanvas#8",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 35
+   "candidates": 29
   },
   {
    "kind": "im",
@@ -5300,23 +5012,35 @@
    "member": "GetCanvases",
    "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).GetCanvases()",
    "ret": "List<CanvasPanel>",
-   "name": "YamaEngine.UI.WidgetSystem.GetCanvases#10",
+   "name": "YamaEngine.UI.WidgetSystem.GetCanvases#9",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 35
+   "candidates": 29
   },
   {
    "kind": "im",
    "type": "YamaEngine.UI.WidgetSystem",
-   "member": "AddToViewport",
-   "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).AddToViewport(new global::YamaEngine.UI.WidgetBase())",
-   "ret": "WidgetBase",
-   "name": "YamaEngine.UI.WidgetSystem.AddToViewport#11",
+   "member": "FocusNextWidget",
+   "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).FocusNextWidget()",
+   "ret": "void",
+   "name": "YamaEngine.UI.WidgetSystem.FocusNextWidget#10",
    "file": "YamaEngine/UI/WidgetSystem.cs",
    "lines": 682,
    "domain": "UI",
-   "candidates": 35
+   "candidates": 29
+  },
+  {
+   "kind": "im",
+   "type": "YamaEngine.UI.WidgetSystem",
+   "member": "FocusPreviousWidget",
+   "expr": "new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).FocusPreviousWidget()",
+   "ret": "void",
+   "name": "YamaEngine.UI.WidgetSystem.FocusPreviousWidget#11",
+   "file": "YamaEngine/UI/WidgetSystem.cs",
+   "lines": 682,
+   "domain": "UI",
+   "candidates": 29
   }
  ],
  "skipped": {

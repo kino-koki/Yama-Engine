@@ -11,9 +11,9 @@
 - `im`：`new` 具体类型（显式安全构造或隐式无参构造）后调用 public 实例方法；
 - `ip`：`new` 具体类型后读取 public 实例属性，或 `default(struct)` 的 readonly 字段。
 
-- 新增覆盖 **76** 文件 / **40953** 行，共 **443** 条真实执行；
+- 新增覆盖 **76** 文件 / **40953** 行，共 **420** 条真实执行；
   候选未覆盖文件 91 个，其中 {'无安全执行入口': 15}；每文件最多 12 条、ip 最多 2 条
-- 执行方式分布：{'sm': 39, 'im': 311, 'ip': 93}；覆盖子系统域 **26** 个
+- 执行方式分布：{'sm': 39, 'im': 289, 'ip': 92}；覆盖子系统域 **26** 个
 
 ## 安全筛选
 
@@ -174,14 +174,7 @@
 | Gameplay | `YamaEngine/Gameplay/DialogueSystem.cs` | 1198 | im | `YamaEngine.Gameplay.DialogueHistory.ExportText` | `new global::YamaEngine.Gameplay.DialogueHistory().ExportText()` |
 | Gameplay | `YamaEngine/Gameplay/DialogueSystem.cs` | 1198 | im | `YamaEngine.Gameplay.DialogueSystem.RegisterGraph` | `new global::YamaEngine.Gameplay.DialogueSystem().RegisterGraph(new global::YamaEngine.Gameplay.DialogueGraph())` |
 | Gameplay | `YamaEngine/Gameplay/DialogueSystem.cs` | 1198 | im | `YamaEngine.Gameplay.DialogueSystem.SetVariable` | `new global::YamaEngine.Gameplay.DialogueSystem().SetVariable(new global::YamaEngine.Gameplay.DialogueVariable())` |
-| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.GetAsset` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAsset("{}")` |
-| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.GetAssetsByType` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().GetAssetsByType(default(global::YamaEngine.Localization.LocalizationAssetType))` |
-| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.CreateAudioAsset` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateAudioAsset("{}")` |
-| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.CreateImageAsset` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateImageAsset("{}")` |
-| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.CreateVideoAsset` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateVideoAsset("{}")` |
-| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | im | `YamaEngine.Localization.LocalizationAssetRegistry.CreateFontAsset` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().CreateFontAsset("{}")` |
 | Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | ip | `YamaEngine.Localization.FontConfig.FallbackFont` | `new global::YamaEngine.Localization.FontConfig().FallbackFont` |
-| Localization | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | ip | `YamaEngine.Localization.LocalizationAssetRegistry.AssetCount` | `new global::YamaEngine.Localization.LocalizationAssetRegistry().AssetCount` |
 | Localization | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 540 | im | `YamaEngine.Localization.LocalizationBuildReport.ToString` | `new global::YamaEngine.Localization.LocalizationBuildReport().ToString()` |
 | Localization | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 540 | ip | `YamaEngine.Localization.LocalizationBuildConfig.TargetLocales` | `new global::YamaEngine.Localization.LocalizationBuildConfig().TargetLocales` |
 | Localization | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 540 | ip | `YamaEngine.Localization.LocalizationBuildPipeline.CurrentReport` | `new global::YamaEngine.Localization.LocalizationBuildPipeline().CurrentReport` |
@@ -222,8 +215,8 @@
 | Network | `YamaEngine/Network/NetworkInterpolator.cs` | 994 | im | `YamaEngine.Network.NetworkInterpolator.Dispose` | `new global::YamaEngine.Network.NetworkInterpolator().Dispose()` |
 | Network | `YamaEngine/Network/NetworkInterpolator.cs` | 994 | ip | `YamaEngine.Network.ObjectInterpolator.ObjectId` | `new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).ObjectId` |
 | Network | `YamaEngine/Network/NetworkInterpolator.cs` | 994 | ip | `YamaEngine.Network.ObjectInterpolator.Config` | `new global::YamaEngine.Network.ObjectInterpolator(1u, new global::YamaEngine.Network.InterpolationConfig()).Config` |
-| Network | `YamaEngine/Network/NetworkRPCReal.cs` | 944 | ip | `YamaEngine.Network.RPCMethodEntry.IsStatic` | `new global::YamaEngine.Network.RPCMethodEntry().IsStatic` |
-| Network | `YamaEngine/Network/NetworkRPCReal.cs` | 944 | ip | `YamaEngine.Network.RPCMethodEntry.HasReturnValue` | `new global::YamaEngine.Network.RPCMethodEntry().HasReturnValue` |
+| Network | `YamaEngine/Network/NetworkRPCReal.cs` | 944 | ip | `YamaEngine.Network.RPCDispatcherReal.TotalCallsSent` | `new global::YamaEngine.Network.RPCDispatcherReal(new global::YamaEngine.Network.RPCRegistryReal()).TotalCallsSent` |
+| Network | `YamaEngine/Network/NetworkRPCReal.cs` | 944 | ip | `YamaEngine.Network.RPCDispatcherReal.TotalCallsReceived` | `new global::YamaEngine.Network.RPCDispatcherReal(new global::YamaEngine.Network.RPCRegistryReal()).TotalCallsReceived` |
 | Network | `YamaEngine/Network/NetworkSessionManager.cs` | 278 | im | `YamaEngine.Network.NetworkSessionManager.LeaveRoom` | `new global::YamaEngine.Network.NetworkSessionManager().LeaveRoom(1)` |
 | Network | `YamaEngine/Network/NetworkSessionManager.cs` | 278 | im | `YamaEngine.Network.NetworkSessionManager.Heartbeat` | `new global::YamaEngine.Network.NetworkSessionManager().Heartbeat(1, 1f)` |
 | Network | `YamaEngine/Network/NetworkSessionManager.cs` | 278 | im | `YamaEngine.Network.NetworkSessionManager.Update` | `new global::YamaEngine.Network.NetworkSessionManager().Update(1f)` |
@@ -297,24 +290,8 @@
 | Physics | `YamaEngine/Physics/UnityJointSystem.cs` | 446 | sm | `YamaEngine.Physics.UnityFixedJoint.Create` | `global::YamaEngine.Physics.UnityFixedJoint.Create(default(global::YamaEngine.Physics.PhysicsSystemHandle), 1u, 1u)` |
 | PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.PatchContext.SetReturnValue` | `new global::YamaEngine.PluginSystem.PatchContext().SetReturnValue(null)` |
 | PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.PatchContext.SetArgument` | `new global::YamaEngine.PluginSystem.PatchContext().SetArgument(1, null)` |
-| PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.ContentPatcher.EnablePatch` | `new global::YamaEngine.PluginSystem.ContentPatcher().EnablePatch("{}")` |
-| PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.ContentPatcher.DisablePatch` | `new global::YamaEngine.PluginSystem.ContentPatcher().DisablePatch("{}")` |
-| PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.ContentPatcher.GetPatchesByPlugin` | `new global::YamaEngine.PluginSystem.ContentPatcher().GetPatchesByPlugin("{}")` |
-| PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.ContentPatcher.GetAllPatches` | `new global::YamaEngine.PluginSystem.ContentPatcher().GetAllPatches()` |
-| PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.ContentPatcher.GetStats` | `new global::YamaEngine.PluginSystem.ContentPatcher().GetStats()` |
-| PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.ContentPatcher.ClearAll` | `new global::YamaEngine.PluginSystem.ContentPatcher().ClearAll()` |
 | PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | ip | `YamaEngine.PluginSystem.PatchContext.ReturnValue` | `new global::YamaEngine.PluginSystem.PatchContext().ReturnValue` |
 | PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | ip | `YamaEngine.PluginSystem.PatchContext.Instance` | `new global::YamaEngine.PluginSystem.PatchContext().Instance` |
-| PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | im | `YamaEngine.PluginSystem.PluginMarket.RollbackPlugin` | `new global::YamaEngine.PluginSystem.PluginMarket().RollbackPlugin("{}")` |
-| PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | im | `YamaEngine.PluginSystem.PluginMarket.GetReviews` | `new global::YamaEngine.PluginSystem.PluginMarket().GetReviews("{}")` |
-| PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | im | `YamaEngine.PluginSystem.PluginMarket.ReportReview` | `new global::YamaEngine.PluginSystem.PluginMarket().ReportReview("{}", "{}")` |
-| PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | im | `YamaEngine.PluginSystem.PluginMarket.ReplyToReview` | `new global::YamaEngine.PluginSystem.PluginMarket().ReplyToReview("{}", new global::YamaEngine.PluginSystem.PluginReview())` |
-| PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | im | `YamaEngine.PluginSystem.PluginMarket.ModerateReview` | `new global::YamaEngine.PluginSystem.PluginMarket().ModerateReview("{}", default(global::YamaEngine.PluginSystem.ReviewStatus))` |
-| PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | im | `YamaEngine.PluginSystem.PluginMarket.CalculateRating` | `new global::YamaEngine.PluginSystem.PluginMarket().CalculateRating("{}")` |
-| PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | im | `YamaEngine.PluginSystem.PluginMarket.ClearSearchCache` | `new global::YamaEngine.PluginSystem.PluginMarket().ClearSearchCache()` |
-| PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | im | `YamaEngine.PluginSystem.PluginMarket.ClearDetailCache` | `new global::YamaEngine.PluginSystem.PluginMarket().ClearDetailCache()` |
-| PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | im | `YamaEngine.PluginSystem.PluginMarket.ClearAllCache` | `new global::YamaEngine.PluginSystem.PluginMarket().ClearAllCache()` |
-| PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | im | `YamaEngine.PluginSystem.PluginMarket.GetStats` | `new global::YamaEngine.PluginSystem.PluginMarket().GetStats()` |
 | PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | ip | `YamaEngine.PluginSystem.MarketPluginInfo.DownloadSize` | `new global::YamaEngine.PluginSystem.MarketPluginInfo().DownloadSize` |
 | PluginSystem | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | ip | `YamaEngine.PluginSystem.MarketPluginInfo.DownloadCount` | `new global::YamaEngine.PluginSystem.MarketPluginInfo().DownloadCount` |
 | Reality | `YamaEngine/Reality/ContactFriction.cs` | 54 | sm | `YamaEngine.Reality.ContactFriction.InsideCone` | `global::YamaEngine.Reality.ContactFriction.InsideCone(default(global::YamaEngine.Reality.RVec3), 1f, 1f)` |
@@ -466,7 +443,6 @@
 | UI | `YamaEngine/UI/TileMapAutotile.cs` | 220 | im | `YamaEngine.UI.AutoTileRules.PickTileForMask` | `new global::YamaEngine.UI.AutoTileRules().PickTileForMask(default(global::YamaEngine.UI.TileNeighbor))` |
 | UI | `YamaEngine/UI/TileMapAutotile.cs` | 220 | ip | `YamaEngine.UI.AutoTileCandidate.TileId` | `new global::YamaEngine.UI.AutoTileCandidate(1, default(global::YamaEngine.UI.TileNeighbor)).TileId` |
 | UI | `YamaEngine/UI/TileMapAutotile.cs` | 220 | ip | `YamaEngine.UI.AutoTileCandidate.TemplateMask` | `new global::YamaEngine.UI.AutoTileCandidate(1, default(global::YamaEngine.UI.TileNeighbor)).TemplateMask` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetTree.RemoveRoot` | `new global::YamaEngine.UI.WidgetTree().RemoveRoot(new global::YamaEngine.UI.WidgetBase())` |
 | UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetTree.Clear` | `new global::YamaEngine.UI.WidgetTree().Clear()` |
 | UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetTree.MarkLayoutDirty` | `new global::YamaEngine.UI.WidgetTree().MarkLayoutDirty()` |
 | UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetTree.GetSortedRoots` | `new global::YamaEngine.UI.WidgetTree().GetSortedRoots()` |
@@ -477,7 +453,8 @@
 | UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.CreateCanvas` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).CreateCanvas("{}")` |
 | UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.RemoveCanvas` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).RemoveCanvas(new global::YamaEngine.UI.CanvasPanel())` |
 | UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.GetCanvases` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).GetCanvases()` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.AddToViewport` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).AddToViewport(new global::YamaEngine.UI.WidgetBase())` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.FocusNextWidget` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).FocusNextWidget()` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.FocusPreviousWidget` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).FocusPreviousWidget()` |
 
 ## 口径边界
 
