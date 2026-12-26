@@ -11,7 +11,7 @@
 | 类型声明 | 77 |
 | 公开/受保护成员 | 544 |
 | 带 XML/行注释的类型 | 69 |
-| 源码行数（含注释与空行） | 5968 |
+| 源码行数（含注释与空行） | 5965 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -24,7 +24,7 @@
 
 ### 源文件 `YamaEngine/Localization/AdvancedLocalizationSystem.cs`
 
-该文件 623 行；下列 12 个类型声明。
+该文件 620 行；下列 12 个类型声明。
 文件级 using（8）：`System`, `System.Collections.Generic`, `System.Globalization`, `System.IO`, `System.Linq`, `System.Text`, `System.Text.RegularExpressions`, `System.Xml.Linq`
 
 #### `YamaEngine.Localization.TextDirection`
@@ -184,12 +184,12 @@
 | `static LocaleData ImportXLIFF(string filePath, string locale)` | 362 |  |
 | `static void ExportXLIFF(LocaleData data, string filePath, string sourceLocale = "en")` | 391 |  |
 | `static LocaleData ImportPO(string filePath, string locale)` | 414 |  |
-| `static void ExportPO(LocaleData data, string filePath)` | 485 |  |
+| `static void ExportPO(LocaleData data, string filePath)` | 482 |  |
 
 #### `YamaEngine.Localization.LocalizationLivePreview`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Localization/AdvancedLocalizationSystem.cs:573`
+- 声明位置：`YamaEngine/Localization/AdvancedLocalizationSystem.cs:570`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Localization`
@@ -197,13 +197,13 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `LocalizationLivePreview(LocalizationManager manager)` | 580 |  |
-| `bool IsPreviewActive` | 585 |  |
-| `string? PreviewLocale` | 586 |  |
-| `void BeginPreview(string locale)` | 588 |  |
-| `void EndPreview()` | 597 |  |
-| `void TogglePreview(string locale)` | 607 |  |
-| `void RefreshPreview()` | 615 |  |
+| `LocalizationLivePreview(LocalizationManager manager)` | 577 |  |
+| `bool IsPreviewActive` | 582 |  |
+| `string? PreviewLocale` | 583 |  |
+| `void BeginPreview(string locale)` | 585 |  |
+| `void EndPreview()` | 594 |  |
+| `void TogglePreview(string locale)` | 604 |  |
+| `void RefreshPreview()` | 612 |  |
 
 ### 源文件 `YamaEngine/Localization/LocalizationAssetSystem.cs`
 

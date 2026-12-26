@@ -254,7 +254,6 @@ namespace YamaEngine.DCC
             };
 
             float halfH = height * 0.5f;
-            int topCapStart = 0;
             int bottomCapStart = segments + 1;
             int sideStart = (segments + 1) * 2;
 

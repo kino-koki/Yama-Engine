@@ -11,7 +11,7 @@
 - `im`：`new` 具体类型（显式安全构造或隐式无参构造）后调用 public 实例方法；
 - `ip`：`new` 具体类型后读取 public 实例属性，或 `default(struct)` 的 readonly 字段。
 
-- 新增覆盖 **73** 文件 / **39840** 行，共 **350** 条真实执行；
+- 新增覆盖 **73** 文件 / **39839** 行，共 **350** 条真实执行；
   候选未覆盖文件 91 个，其中 {'CI 实测诊断排除': 21, '无安全执行入口': 17, 'CI 全文件排除': 1}；每文件最多 12 条、ip 最多 2 条
 - 执行方式分布：{'sm': 38, 'im': 232, 'ip': 80}；覆盖子系统域 **26** 个
 
@@ -60,7 +60,7 @@
 | Animation | `YamaEngine/Animation/BlendSpace3DSystem.cs` | 410 | ip | `YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D.Clip` | `new global::YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D(new global::YamaEngine.Animation.AnimationClip(), global::System.Numerics.Vector3.One).Clip` |
 | Animation | `YamaEngine/Animation/BlendSpace3DSystem.cs` | 410 | ip | `YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D.Position` | `new global::YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D(new global::YamaEngine.Animation.AnimationClip(), global::System.Numerics.Vector3.One).Position` |
 | Assets | `YamaEngine/Assets/Importers/AlembicImporter.cs` | 970 | ip | `YamaEngine.Assets.Importers.AlembicImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.AlembicImporterAdapter().SupportedExtensions` |
-| Assets | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1256 | ip | `YamaEngine.Assets.Importers.AnimationImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.AnimationImporterAdapter().SupportedExtensions` |
+| Assets | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1255 | ip | `YamaEngine.Assets.Importers.AnimationImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.AnimationImporterAdapter().SupportedExtensions` |
 | Assets | `YamaEngine/Assets/Importers/PLYImporter.cs` | 949 | ip | `YamaEngine.Assets.Importers.PLYImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.PLYImporterAdapter().SupportedExtensions` |
 | Assets | `YamaEngine/Assets/Importers/STLImporter.cs` | 619 | ip | `YamaEngine.Assets.Importers.STLImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.STLImporterAdapter().SupportedExtensions` |
 | Audio | `YamaEngine/Audio/AudioMixer.cs` | 153 | im | `YamaEngine.Audio.Audio3DSpatializer.SetListener` | `new global::YamaEngine.Audio.Audio3DSpatializer().SetListener(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)` |

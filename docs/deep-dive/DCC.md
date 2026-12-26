@@ -10,7 +10,7 @@
 | C# 文件 | 7 |
 | 类型声明 | 61 |
 | 公开/受保护成员 | 388 |
-| 源码行数 | 5832 |
+| 源码行数 | 5831 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 6.36 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/DCC/DCCBridge.cs` | 1965 | 9 | 129 |
+| `YamaEngine/DCC/DCCBridge.cs` | 1964 | 9 | 129 |
 | `YamaEngine/DCC/BlenderPythonPlugin.cs` | 1044 | 1 | 10 |
 | `YamaEngine/DCC/GlTFImporter.cs` | 967 | 40 | 182 |
 | `YamaEngine/DCC/LiveLinkServer.cs` | 835 | 5 | 45 |
@@ -37,7 +37,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/DCC/DCCBridge.cs` — 1965 行
+- `YamaEngine/DCC/DCCBridge.cs` — 1964 行
 - `YamaEngine/DCC/BlenderPythonPlugin.cs` — 1044 行
 - `YamaEngine/DCC/GlTFImporter.cs` — 967 行
 - `YamaEngine/DCC/LiveLinkServer.cs` — 835 行
@@ -82,11 +82,11 @@
 | `DCCTransform` | `struct` | 5 | `YamaEngine/DCC/DCCBridge.cs` | 27 |
 | `DCCVertex` | `class` | 8 | `YamaEngine/DCC/DCCBridge.cs` | 51 |
 | `DCCMeshData` | `class` | 18 | `YamaEngine/DCC/DCCBridge.cs` | 63 |
-| `DCCMaterialData` | `class` | 18 | `YamaEngine/DCC/DCCBridge.cs` | 401 |
-| `DCCLightData` | `class` | 13 | `YamaEngine/DCC/DCCBridge.cs` | 435 |
-| `DCCCameraData` | `class` | 11 | `YamaEngine/DCC/DCCBridge.cs` | 455 |
-| `DCCSceneData` | `class` | 13 | `YamaEngine/DCC/DCCBridge.cs` | 477 |
-| `DCCBridge` | `class` | 43 | `YamaEngine/DCC/DCCBridge.cs` | 515 |
+| `DCCMaterialData` | `class` | 18 | `YamaEngine/DCC/DCCBridge.cs` | 400 |
+| `DCCLightData` | `class` | 13 | `YamaEngine/DCC/DCCBridge.cs` | 434 |
+| `DCCCameraData` | `class` | 11 | `YamaEngine/DCC/DCCBridge.cs` | 454 |
+| `DCCSceneData` | `class` | 13 | `YamaEngine/DCC/DCCBridge.cs` | 476 |
+| `DCCBridge` | `class` | 43 | `YamaEngine/DCC/DCCBridge.cs` | 514 |
 | `DccConnectorCatalog` | `class` | 3 | `YamaEngine/DCC/DccConnectorCatalog.cs` | 3 |
 | `DccConnectorDescriptor` | `record` | 0 | `YamaEngine/DCC/DccConnectorCatalog.cs` | 33 |
 | `DccCorePolicy` | `class` | 3 | `YamaEngine/DCC/DccConnectorCatalog.cs` | 38 |

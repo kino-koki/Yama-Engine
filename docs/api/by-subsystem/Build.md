@@ -11,7 +11,7 @@
 | 类型声明 | 136 |
 | 公开/受保护成员 | 909 |
 | 带 XML/行注释的类型 | 126 |
-| 源码行数（含注释与空行） | 13662 |
+| 源码行数（含注释与空行） | 13661 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -1091,7 +1091,7 @@
 
 ### 源文件 `YamaEngine/Build/BuildPipelineReal.cs`
 
-该文件 3274 行；下列 20 个类型声明。
+该文件 3273 行；下列 20 个类型声明。
 文件级 using（12）：`System`, `System.Collections.Concurrent`, `System.Collections.Generic`, `System.Diagnostics`, `System.IO`, `System.Linq`, `System.Security.Cryptography`, `System.Text`, `System.Text.Json`, `System.Threading`, `System.Threading.Tasks`, `YamaEngine.Assets`
 
 #### `YamaEngine.Build.BuildTarget`
@@ -1352,13 +1352,13 @@
 | `byte[] CookMesh(float[] vertices, int[] indices, float[]? normals,` | 1040 | summary> |
 | `float[] ComputeNormals(float[] vertices, int[] indices)` | 1100 | summary> |
 | `float[] ComputeTangents(float[] vertices, int[] indices, float[] normals, float[]? uvs)` | 1159 | summary> |
-| `byte[] CookAudio(byte[] pcmData, int sampleRate, int channels, int bitsPerSample,` | 1493 | summary> |
-| `byte[] CookShader(string hlslSource, string entryPoint,` | 1813 | summary> |
+| `byte[] CookAudio(byte[] pcmData, int sampleRate, int channels, int bitsPerSample,` | 1492 | summary> |
+| `byte[] CookShader(string hlslSource, string entryPoint,` | 1812 | summary> |
 
 #### `YamaEngine.Build.BuildPipelineReal`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Build/BuildPipelineReal.cs:1925`
+- 声明位置：`YamaEngine/Build/BuildPipelineReal.cs:1924`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Build`
@@ -1366,17 +1366,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `BuildStatus Status` | 1935 | summary>当前构建状态</summary> |
-| `BuildResult Build(BuildConfig config, IBuildProgress? progress = null)` | 1947 | summary> |
-| `bool Success` | 2070 |  |
-| `double ElapsedMs` | 2071 |  |
-| `object? Data` | 2072 |  |
-| `List<string> Errors` | 2073 |  |
-| `static byte[] CompressLZ4(byte[] source)` | 2973 | summary> |
-| `static byte[] CompressLZMA(byte[] source)` | 3091 | summary> |
-| `static byte[] CompressZlib(byte[] source)` | 3163 | summary> |
-| `static ulong ComputeFNV1a(string text)` | 3209 | summary>FNV-1a哈希</summary> |
-| `void Cancel()` | 3261 | summary>取消构建</summary> |
+| `BuildStatus Status` | 1934 | summary>当前构建状态</summary> |
+| `BuildResult Build(BuildConfig config, IBuildProgress? progress = null)` | 1946 | summary> |
+| `bool Success` | 2069 |  |
+| `double ElapsedMs` | 2070 |  |
+| `object? Data` | 2071 |  |
+| `List<string> Errors` | 2072 |  |
+| `static byte[] CompressLZ4(byte[] source)` | 2972 | summary> |
+| `static byte[] CompressLZMA(byte[] source)` | 3090 | summary> |
+| `static byte[] CompressZlib(byte[] source)` | 3162 | summary> |
+| `static ulong ComputeFNV1a(string text)` | 3208 | summary>FNV-1a哈希</summary> |
+| `void Cancel()` | 3260 | summary>取消构建</summary> |
 
 ### 源文件 `YamaEngine/Build/BuildProfilerSystem.cs`
 

@@ -10,7 +10,7 @@
 | C# 文件 | 14 |
 | 类型声明 | 178 |
 | 公开/受保护成员 | 1448 |
-| 源码行数 | 13124 |
+| 源码行数 | 13121 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 8 |
 | 平均成员/类型 | 8.13 |
@@ -33,7 +33,7 @@
 | `YamaEngine/Input/InputDeviceSystem.cs` | 1172 | 17 | 190 |
 | `YamaEngine/Input/InputModifierSystem.cs` | 1118 | 18 | 115 |
 | `YamaEngine/Input/InputRebindingReal.cs` | 1013 | 7 | 57 |
-| `YamaEngine/Input/InputActionMapReal.cs` | 889 | 18 | 81 |
+| `YamaEngine/Input/InputActionMapReal.cs` | 886 | 18 | 81 |
 | `YamaEngine/Input/InputBrushSystem.cs` | 715 | 11 | 65 |
 | `YamaEngine/Input/InputActionAssetSerialization.cs` | 614 | 9 | 54 |
 | `YamaEngine/Input/InputTriggerSystem.cs` | 530 | 12 | 45 |
@@ -50,7 +50,7 @@
 - `YamaEngine/Input/InputDeviceSystem.cs` — 1172 行
 - `YamaEngine/Input/InputModifierSystem.cs` — 1118 行
 - `YamaEngine/Input/InputRebindingReal.cs` — 1013 行
-- `YamaEngine/Input/InputActionMapReal.cs` — 889 行
+- `YamaEngine/Input/InputActionMapReal.cs` — 886 行
 - `YamaEngine/Input/InputBrushSystem.cs` — 715 行
 - `YamaEngine/Input/InputActionAssetSerialization.cs` — 614 行
 - `YamaEngine/Input/InputTriggerSystem.cs` — 530 行
@@ -109,22 +109,22 @@
 | `BindingOverrideDTO` | `class` | 5 | `YamaEngine/Input/InputActionAssetSerialization.cs` | 604 |
 | `InputEvent` | `struct` | 9 | `YamaEngine/Input/InputActionMapReal.cs` | 22 |
 | `InputActionMapReal` | `class` | 17 | `YamaEngine/Input/InputActionMapReal.cs` | 40 |
-| `CompositeBindingType` | `enum` | 0 | `YamaEngine/Input/InputActionMapReal.cs` | 221 |
-| `InputActionBindingReal` | `class` | 11 | `YamaEngine/Input/InputActionMapReal.cs` | 234 |
-| `IInputInteraction` | `interface` | 0 | `YamaEngine/Input/InputActionMapReal.cs` | 356 |
-| `HoldInteraction` | `class` | 3 | `YamaEngine/Input/InputActionMapReal.cs` | 368 |
-| `MultiTapInteraction` | `class` | 4 | `YamaEngine/Input/InputActionMapReal.cs` | 410 |
-| `SlowTapInteraction` | `class` | 4 | `YamaEngine/Input/InputActionMapReal.cs` | 479 |
-| `TapInteraction` | `class` | 3 | `YamaEngine/Input/InputActionMapReal.cs` | 544 |
-| `StickDeadzone` | `class` | 4 | `YamaEngine/Input/InputActionMapReal.cs` | 606 |
-| `AxisDeadzone` | `class` | 2 | `YamaEngine/Input/InputActionMapReal.cs` | 647 |
-| `Normalize` | `class` | 2 | `YamaEngine/Input/InputActionMapReal.cs` | 670 |
-| `Invert` | `class` | 1 | `YamaEngine/Input/InputActionMapReal.cs` | 704 |
-| `Scale` | `class` | 3 | `YamaEngine/Input/InputActionMapReal.cs` | 715 |
-| `Add` | `class` | 3 | `YamaEngine/Input/InputActionMapReal.cs` | 735 |
-| `ProcessorChain` | `class` | 10 | `YamaEngine/Input/InputActionMapReal.cs` | 756 |
-| `CurveProcessor` | `class` | 2 | `YamaEngine/Input/InputActionMapReal.cs` | 828 |
-| `EnvelopeFollower` | `class` | 3 | `YamaEngine/Input/InputActionMapReal.cs` | 853 |
+| `CompositeBindingType` | `enum` | 0 | `YamaEngine/Input/InputActionMapReal.cs` | 218 |
+| `InputActionBindingReal` | `class` | 11 | `YamaEngine/Input/InputActionMapReal.cs` | 231 |
+| `IInputInteraction` | `interface` | 0 | `YamaEngine/Input/InputActionMapReal.cs` | 353 |
+| `HoldInteraction` | `class` | 3 | `YamaEngine/Input/InputActionMapReal.cs` | 365 |
+| `MultiTapInteraction` | `class` | 4 | `YamaEngine/Input/InputActionMapReal.cs` | 407 |
+| `SlowTapInteraction` | `class` | 4 | `YamaEngine/Input/InputActionMapReal.cs` | 476 |
+| `TapInteraction` | `class` | 3 | `YamaEngine/Input/InputActionMapReal.cs` | 541 |
+| `StickDeadzone` | `class` | 4 | `YamaEngine/Input/InputActionMapReal.cs` | 603 |
+| `AxisDeadzone` | `class` | 2 | `YamaEngine/Input/InputActionMapReal.cs` | 644 |
+| `Normalize` | `class` | 2 | `YamaEngine/Input/InputActionMapReal.cs` | 667 |
+| `Invert` | `class` | 1 | `YamaEngine/Input/InputActionMapReal.cs` | 701 |
+| `Scale` | `class` | 3 | `YamaEngine/Input/InputActionMapReal.cs` | 712 |
+| `Add` | `class` | 3 | `YamaEngine/Input/InputActionMapReal.cs` | 732 |
+| `ProcessorChain` | `class` | 10 | `YamaEngine/Input/InputActionMapReal.cs` | 753 |
+| `CurveProcessor` | `class` | 2 | `YamaEngine/Input/InputActionMapReal.cs` | 825 |
+| `EnvelopeFollower` | `class` | 3 | `YamaEngine/Input/InputActionMapReal.cs` | 850 |
 | `InputActionType` | `enum` | 0 | `YamaEngine/Input/InputActionSystem.cs` | 33 |
 | `InputActionState` | `enum` | 0 | `YamaEngine/Input/InputActionSystem.cs` | 50 |
 | `InputActionPhase` | `enum` | 0 | `YamaEngine/Input/InputActionSystem.cs` | 67 |

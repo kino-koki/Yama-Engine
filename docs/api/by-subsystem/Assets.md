@@ -11,7 +11,7 @@
 | 类型声明 | 295 |
 | 公开/受保护成员 | 1714 |
 | 带 XML/行注释的类型 | 224 |
-| 源码行数（含注释与空行） | 30588 |
+| 源码行数（含注释与空行） | 30586 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -1453,7 +1453,7 @@
 
 ### 源文件 `YamaEngine/Assets/Importers/AnimationImporter.cs`
 
-该文件 1256 行；下列 6 个类型声明。
+该文件 1255 行；下列 6 个类型声明。
 文件级 using（7）：`System`, `System.Collections.Generic`, `System.Globalization`, `System.IO`, `System.Numerics`, `System.Text`, `System.Xml`
 
 #### `YamaEngine.Assets.Importers.AnimationImportOptions`
@@ -1541,7 +1541,7 @@
 #### `YamaEngine.Assets.Importers.AnimationImporterAdapter`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Assets/Importers/AnimationImporter.cs:1244`
+- 声明位置：`YamaEngine/Assets/Importers/AnimationImporter.cs:1243`
 - 继承/泛型尾缀：`: IAssetImporter`
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Assets.Importers`
@@ -1549,8 +1549,8 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `IEnumerable<string> SupportedExtensions` | 1247 | summary>支持的扩展名。</summary> |
-| `InterchangeScene Import(string filePath)` | 1250 | summary>导入动画文件。</summary> |
+| `IEnumerable<string> SupportedExtensions` | 1246 | summary>支持的扩展名。</summary> |
+| `InterchangeScene Import(string filePath)` | 1249 | summary>导入动画文件。</summary> |
 
 ### 源文件 `YamaEngine/Assets/Importers/AssetImportManager.cs`
 
@@ -1704,7 +1704,7 @@
 
 ### 源文件 `YamaEngine/Assets/Importers/AudioImporter.cs`
 
-该文件 1237 行；下列 7 个类型声明。
+该文件 1236 行；下列 7 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.IO`, `System.Threading`, `System.Threading.Tasks`, `YamaEngine.Audio`
 
 #### `YamaEngine.Assets.Importers.AudioFormat`

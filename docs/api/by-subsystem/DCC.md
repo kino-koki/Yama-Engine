@@ -11,7 +11,7 @@
 | 类型声明 | 61 |
 | 公开/受保护成员 | 388 |
 | 带 XML/行注释的类型 | 7 |
-| 源码行数（含注释与空行） | 5832 |
+| 源码行数（含注释与空行） | 5831 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -51,7 +51,7 @@
 
 ### 源文件 `YamaEngine/DCC/DCCBridge.cs`
 
-该文件 1965 行；下列 9 个类型声明。
+该文件 1964 行；下列 9 个类型声明。
 文件级 using（8）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.IO`, `System.Numerics`, `System.Runtime.InteropServices`, `System.Text`, `System.Threading.Tasks`
 
 #### `YamaEngine.DCC.DCCApplication`
@@ -124,160 +124,160 @@
 | `static DCCMeshData CreateSphere(float radius = 0.5f, int segments = 24)` | 145 |  |
 | `static DCCMeshData CreatePlane(float size = 10f, int subdivisions = 10)` | 196 |  |
 | `static DCCMeshData CreateCylinder(float radius = 0.5f, float height = 2f, int segments = 16)` | 242 |  |
-| `static DCCMeshData CreateTorus(float majorRadius = 1f, float minorRadius = 0.3f, int majorSegments = 32, int minorSegments = 16)` | 342 |  |
+| `static DCCMeshData CreateTorus(float majorRadius = 1f, float minorRadius = 0.3f, int majorSegments = 32, int minorSegments = 16)` | 341 |  |
 
 #### `YamaEngine.DCC.DCCMaterialData`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/DCC/DCCBridge.cs:401`
+- 声明位置：`YamaEngine/DCC/DCCBridge.cs:400`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：18
 - 命名空间：`YamaEngine.DCC`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `DCCMaterialData()` | 403 |  |
-| `string Name = string.Empty` | 407 |  |
-| `Vector3 BaseColor` | 408 |  |
-| `float Metallic` | 409 |  |
-| `float Roughness` | 410 |  |
-| `float Specular` | 411 |  |
-| `float Emissive` | 412 |  |
-| `float Opacity = 1f` | 413 |  |
-| `string DiffuseMapPath = string.Empty` | 414 |  |
-| `string NormalMapPath = string.Empty` | 415 |  |
-| `string RoughnessMapPath = string.Empty` | 416 |  |
-| `string MetallicMapPath = string.Empty` | 417 |  |
-| `string EmissiveMapPath = string.Empty` | 418 |  |
-| `string AOMapPath = string.Empty` | 419 |  |
-| `string OpacityMapPath = string.Empty` | 420 |  |
-| `Vector2 Tiling = new(1, 1)` | 421 |  |
-| `Vector2 Offset = new(0, 0)` | 422 |  |
-| `static DCCMaterialData Default` | 424 |  |
+| `DCCMaterialData()` | 402 |  |
+| `string Name = string.Empty` | 406 |  |
+| `Vector3 BaseColor` | 407 |  |
+| `float Metallic` | 408 |  |
+| `float Roughness` | 409 |  |
+| `float Specular` | 410 |  |
+| `float Emissive` | 411 |  |
+| `float Opacity = 1f` | 412 |  |
+| `string DiffuseMapPath = string.Empty` | 413 |  |
+| `string NormalMapPath = string.Empty` | 414 |  |
+| `string RoughnessMapPath = string.Empty` | 415 |  |
+| `string MetallicMapPath = string.Empty` | 416 |  |
+| `string EmissiveMapPath = string.Empty` | 417 |  |
+| `string AOMapPath = string.Empty` | 418 |  |
+| `string OpacityMapPath = string.Empty` | 419 |  |
+| `Vector2 Tiling = new(1, 1)` | 420 |  |
+| `Vector2 Offset = new(0, 0)` | 421 |  |
+| `static DCCMaterialData Default` | 423 |  |
 
 #### `YamaEngine.DCC.DCCLightData`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/DCC/DCCBridge.cs:435`
+- 声明位置：`YamaEngine/DCC/DCCBridge.cs:434`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：13
 - 命名空间：`YamaEngine.DCC`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `DCCLightData()` | 437 |  |
-| `string Name = string.Empty` | 441 |  |
-| `string Type = "directional"` | 442 |  |
-| `Vector3 Position` | 443 |  |
-| `Quaternion Rotation` | 444 |  |
-| `Vector3 Color = Vector3.One` | 445 |  |
-| `float Intensity = 1f` | 446 |  |
-| `float Range = 10f` | 447 |  |
-| `float InnerConeAngle = 30f` | 448 |  |
-| `float OuterConeAngle = 45f` | 449 |  |
-| `bool CastsShadow = true` | 450 |  |
-| `float ShadowBias = 0.005f` | 451 |  |
-| `float ShadowSoftness = 1f` | 452 |  |
+| `DCCLightData()` | 436 |  |
+| `string Name = string.Empty` | 440 |  |
+| `string Type = "directional"` | 441 |  |
+| `Vector3 Position` | 442 |  |
+| `Quaternion Rotation` | 443 |  |
+| `Vector3 Color = Vector3.One` | 444 |  |
+| `float Intensity = 1f` | 445 |  |
+| `float Range = 10f` | 446 |  |
+| `float InnerConeAngle = 30f` | 447 |  |
+| `float OuterConeAngle = 45f` | 448 |  |
+| `bool CastsShadow = true` | 449 |  |
+| `float ShadowBias = 0.005f` | 450 |  |
+| `float ShadowSoftness = 1f` | 451 |  |
 
 #### `YamaEngine.DCC.DCCCameraData`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/DCC/DCCBridge.cs:455`
+- 声明位置：`YamaEngine/DCC/DCCBridge.cs:454`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.DCC`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `DCCCameraData()` | 457 |  |
-| `string Name = string.Empty` | 461 |  |
-| `Vector3 Position` | 462 |  |
-| `Quaternion Rotation` | 463 |  |
-| `float FieldOfView = 70f` | 464 |  |
-| `float FOV` | 465 |  |
-| `float AspectRatio = 1.77777f` | 470 |  |
-| `float NearClip = 0.1f` | 471 |  |
-| `float FarClip = 1000f` | 472 |  |
-| `float Aperture = 16f` | 473 |  |
-| `float FocusDistance = 10f` | 474 |  |
+| `DCCCameraData()` | 456 |  |
+| `string Name = string.Empty` | 460 |  |
+| `Vector3 Position` | 461 |  |
+| `Quaternion Rotation` | 462 |  |
+| `float FieldOfView = 70f` | 463 |  |
+| `float FOV` | 464 |  |
+| `float AspectRatio = 1.77777f` | 469 |  |
+| `float NearClip = 0.1f` | 470 |  |
+| `float FarClip = 1000f` | 471 |  |
+| `float Aperture = 16f` | 472 |  |
+| `float FocusDistance = 10f` | 473 |  |
 
 #### `YamaEngine.DCC.DCCSceneData`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/DCC/DCCBridge.cs:477`
+- 声明位置：`YamaEngine/DCC/DCCBridge.cs:476`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：13
 - 命名空间：`YamaEngine.DCC`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `DCCSceneData()` | 479 |  |
-| `string Name = string.Empty` | 483 |  |
-| `string SourceFile = string.Empty` | 484 |  |
-| `DCCApplication SourceApplication` | 485 |  |
-| `List<DCCMeshData> Meshes = new()` | 486 |  |
-| `List<DCCMaterialData> Materials = new()` | 487 |  |
-| `List<DCCLightData> Lights = new()` | 488 |  |
-| `List<DCCCameraData> Cameras = new()` | 489 |  |
-| `DCCTransform RootTransform` | 490 |  |
-| `Vector3 UpAxis = new(0, 1, 0)` | 491 |  |
-| `float UnitScale = 1f` | 492 |  |
-| `int TotalTriangles` | 494 |  |
-| `int TotalVertices` | 504 |  |
+| `DCCSceneData()` | 478 |  |
+| `string Name = string.Empty` | 482 |  |
+| `string SourceFile = string.Empty` | 483 |  |
+| `DCCApplication SourceApplication` | 484 |  |
+| `List<DCCMeshData> Meshes = new()` | 485 |  |
+| `List<DCCMaterialData> Materials = new()` | 486 |  |
+| `List<DCCLightData> Lights = new()` | 487 |  |
+| `List<DCCCameraData> Cameras = new()` | 488 |  |
+| `DCCTransform RootTransform` | 489 |  |
+| `Vector3 UpAxis = new(0, 1, 0)` | 490 |  |
+| `float UnitScale = 1f` | 491 |  |
+| `int TotalTriangles` | 493 |  |
+| `int TotalVertices` | 503 |  |
 
 #### `YamaEngine.DCC.DCCBridge`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/DCC/DCCBridge.cs:515`
+- 声明位置：`YamaEngine/DCC/DCCBridge.cs:514`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：43
 - 命名空间：`YamaEngine.DCC`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `event Action<string, DCCSceneData>? OnSceneImported` | 520 |  |
-| `event Action<DCCApplication, string>? OnApplicationLaunched` | 521 |  |
-| `event Action<string>? OnLogMessage` | 522 |  |
-| `IReadOnlyDictionary<DCCApplication, string> ApplicationPaths` | 524 |  |
-| `DCCBridge()` | 526 |  |
-| `void SetApplicationPath(DCCApplication app, string path)` | 546 |  |
-| `string GetApplicationName(DCCApplication app)` | 552 |  |
-| `bool IsApplicationAvailable(DCCApplication app)` | 557 |  |
-| `bool LaunchApplication(DCCApplication app, string fileToOpen = null)` | 612 |  |
-| `DCCSceneData ImportScene(string filePath)` | 641 |  |
-| `bool ExportScene(string filePath, DCCSceneData scene)` | 1077 |  |
-| `bool SendToBlender(DCCSceneData scene, bool launchBlender = true)` | 1182 |  |
-| `bool SendToMaya(DCCSceneData scene)` | 1208 |  |
-| `bool SendToMax(DCCSceneData scene)` | 1235 |  |
-| `List<string> GetSupportedImportFormats()` | 1262 |  |
-| `List<string> GetSupportedExportFormats()` | 1279 |  |
-| `const uint ASSIMP_CALCTANGENTS = 0x00000004` | 1328 |  |
-| `const uint ASSIMP_JOINVERTICES = 0x00000002` | 1329 |  |
-| `const uint ASSIMP_TRIANGULATE = 0x00000020` | 1330 |  |
-| `const uint ASSIMP_GENNORMALS = 0x00000040` | 1331 |  |
-| `const uint ASSIMP_GEN_SMOOTH_NORMALS = 0x00000100` | 1332 |  |
-| `const uint ASSIMP_PRETRANSFORM_VERTICES = 0x00001000` | 1333 |  |
-| `const uint ASSIMP_LIMITBONEWEIGHTS = 0x00000080` | 1334 |  |
-| `const uint ASSIMP_VALIDATEDS = 0x00000200` | 1335 |  |
-| `const uint ASSIMP_IMPROVECACHELOCALITY = 0x00000400` | 1336 |  |
-| `const uint ASSIMP_FIXINFACINGNORMALS = 0x00000800` | 1337 |  |
-| `const uint ASSIMP_SORTBYPTYPE = 0x00000001` | 1338 |  |
-| `const uint ASSIMP_FINDINVALIDDATA = 0x00002000` | 1339 |  |
-| `const uint ASSIMP_GENUVCOORDS = 0x00004000` | 1340 |  |
-| `const uint ASSIMP_FLIPUVS = 0x00008000` | 1341 |  |
-| `const uint ASSIMP_FLIPWINDINGORDER = 0x00010000` | 1342 |  |
-| `const uint ASSIMP_DEBONE = 0x00020000` | 1343 |  |
-| `const uint ASSIMP_SPLITLARGE = 0x00040000` | 1344 |  |
-| `DCCSceneData ImportWithAssimp(string filePath, bool calculateTangents = true, bool triangulate = true, bool genSmoothNormals = true)` | 1351 | summary> |
-| `LiveLinkServer LiveLink` | 1680 |  |
-| `bool StartLiveLink(int port = 18888)` | 1686 | summary> |
-| `void StopLiveLink()` | 1712 | summary> |
-| `void RequestBlenderScene()` | 1733 | summary> |
-| `void SelectInBlender(string objectName)` | 1741 | summary> |
-| `DCCSceneData SmartImport(string filePath)` | 1754 | summary> |
-| `List<DCCSceneData> ImportDirectory(string directory, bool recursive = false, string[] extensions = null)` | 1809 | summary> |
-| `List<DCCMeshData> GenerateLODs(DCCMeshData original, int levels = 4, float ratio = 0.5f)` | 1854 | summary> |
-| `DCCMeshData MergeMeshes(List<DCCMeshData> meshes)` | 1915 | summary> |
+| `event Action<string, DCCSceneData>? OnSceneImported` | 519 |  |
+| `event Action<DCCApplication, string>? OnApplicationLaunched` | 520 |  |
+| `event Action<string>? OnLogMessage` | 521 |  |
+| `IReadOnlyDictionary<DCCApplication, string> ApplicationPaths` | 523 |  |
+| `DCCBridge()` | 525 |  |
+| `void SetApplicationPath(DCCApplication app, string path)` | 545 |  |
+| `string GetApplicationName(DCCApplication app)` | 551 |  |
+| `bool IsApplicationAvailable(DCCApplication app)` | 556 |  |
+| `bool LaunchApplication(DCCApplication app, string fileToOpen = null)` | 611 |  |
+| `DCCSceneData ImportScene(string filePath)` | 640 |  |
+| `bool ExportScene(string filePath, DCCSceneData scene)` | 1076 |  |
+| `bool SendToBlender(DCCSceneData scene, bool launchBlender = true)` | 1181 |  |
+| `bool SendToMaya(DCCSceneData scene)` | 1207 |  |
+| `bool SendToMax(DCCSceneData scene)` | 1234 |  |
+| `List<string> GetSupportedImportFormats()` | 1261 |  |
+| `List<string> GetSupportedExportFormats()` | 1278 |  |
+| `const uint ASSIMP_CALCTANGENTS = 0x00000004` | 1327 |  |
+| `const uint ASSIMP_JOINVERTICES = 0x00000002` | 1328 |  |
+| `const uint ASSIMP_TRIANGULATE = 0x00000020` | 1329 |  |
+| `const uint ASSIMP_GENNORMALS = 0x00000040` | 1330 |  |
+| `const uint ASSIMP_GEN_SMOOTH_NORMALS = 0x00000100` | 1331 |  |
+| `const uint ASSIMP_PRETRANSFORM_VERTICES = 0x00001000` | 1332 |  |
+| `const uint ASSIMP_LIMITBONEWEIGHTS = 0x00000080` | 1333 |  |
+| `const uint ASSIMP_VALIDATEDS = 0x00000200` | 1334 |  |
+| `const uint ASSIMP_IMPROVECACHELOCALITY = 0x00000400` | 1335 |  |
+| `const uint ASSIMP_FIXINFACINGNORMALS = 0x00000800` | 1336 |  |
+| `const uint ASSIMP_SORTBYPTYPE = 0x00000001` | 1337 |  |
+| `const uint ASSIMP_FINDINVALIDDATA = 0x00002000` | 1338 |  |
+| `const uint ASSIMP_GENUVCOORDS = 0x00004000` | 1339 |  |
+| `const uint ASSIMP_FLIPUVS = 0x00008000` | 1340 |  |
+| `const uint ASSIMP_FLIPWINDINGORDER = 0x00010000` | 1341 |  |
+| `const uint ASSIMP_DEBONE = 0x00020000` | 1342 |  |
+| `const uint ASSIMP_SPLITLARGE = 0x00040000` | 1343 |  |
+| `DCCSceneData ImportWithAssimp(string filePath, bool calculateTangents = true, bool triangulate = true, bool genSmoothNormals = true)` | 1350 | summary> |
+| `LiveLinkServer LiveLink` | 1679 |  |
+| `bool StartLiveLink(int port = 18888)` | 1685 | summary> |
+| `void StopLiveLink()` | 1711 | summary> |
+| `void RequestBlenderScene()` | 1732 | summary> |
+| `void SelectInBlender(string objectName)` | 1740 | summary> |
+| `DCCSceneData SmartImport(string filePath)` | 1753 | summary> |
+| `List<DCCSceneData> ImportDirectory(string directory, bool recursive = false, string[] extensions = null)` | 1808 | summary> |
+| `List<DCCMeshData> GenerateLODs(DCCMeshData original, int levels = 4, float ratio = 0.5f)` | 1853 | summary> |
+| `DCCMeshData MergeMeshes(List<DCCMeshData> meshes)` | 1914 | summary> |
 
 ### 源文件 `YamaEngine/DCC/DccConnectorCatalog.cs`
 

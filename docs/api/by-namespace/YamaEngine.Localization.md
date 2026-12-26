@@ -26,7 +26,7 @@
 | `LocaleData` | `class` | 6 | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 279 |
 | `ImportFormat` | `enum` | 0 | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 304 |
 | `LocaleAssetImporter` | `class` | 6 | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 314 |
-| `LocalizationLivePreview` | `class` | 7 | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 573 |
+| `LocalizationLivePreview` | `class` | 7 | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 570 |
 | `LocalizationAssetType` | `enum` | 0 | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 24 |
 | `AssetFallbackStrategy` | `enum` | 0 | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 43 |
 | `LocalizationAsset` | `class` | 10 | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 57 |

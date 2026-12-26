@@ -4,12 +4,12 @@
    "exec": 500,
    "features": 82,
    "groups": 18,
-   "files": 110
+   "files": 51
   },
-  "sample_size": 711,
+  "sample_size": 652,
   "sample_ratio": "全量 (--full)",
   "mode": "full",
-  "checks_total": 4500,
+  "checks_total": 4323,
   "bad_units": 0,
   "bad_rate": 0.0,
   "threshold": 0.1,
@@ -7210,7 +7210,31 @@
    }
   },
   {
-   "unit": "file:YamaEngine.Tests/ApiSurfaceContractTests.cs",
+   "unit": "file:YamaEngine/Assets/Importers/AnimationImporter.cs",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:YamaEngine/Assets/Importers/AudioImporter.cs",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:YamaEngine/Build/BuildPipelineReal.cs",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:YamaEngine/DCC/DCCBridge.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7226,7 +7250,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AIBricks1.cs",
+   "unit": "file:YamaEngine/Editor/Panels/StatsPanel.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7234,7 +7258,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AIBricks2.cs",
+   "unit": "file:YamaEngine/Input/InputActionMapReal.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7242,7 +7266,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AIBricks3.cs",
+   "unit": "file:YamaEngine/Localization/AdvancedLocalizationSystem.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7250,7 +7274,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AIBricks4.cs",
+   "unit": "file:YamaEngine/Physics/ShapeDatabase.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7258,487 +7282,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AIBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AnimationBricks1.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AnimationBricks2.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AnimationBricks3.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AnimationBricks4.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AnimationBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AudioBricks1.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AudioBricks2.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AudioBricks3.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AudioBricks4.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/AudioBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/DiagnosticsBricks1.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/DiagnosticsBricks2.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/DiagnosticsBricks3.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/DiagnosticsBricks4.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/DiagnosticsBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/GameplayBricks1.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/GameplayBricks2.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/GameplayBricks3.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/GameplayBricks4.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/GameplayBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/NetworkBricks1.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/NetworkBricks2.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/NetworkBricks3.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/NetworkBricks4.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/NetworkBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/PhysicsBricks1.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/PhysicsBricks2.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/PhysicsBricks3.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/PhysicsBricks4.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/PhysicsBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/RenderingBricks1.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/RenderingBricks2.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/RenderingBricks3.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/RenderingBricks4.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/RenderingBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/TransformBricks1.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/TransformBricks2.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/TransformBricks3.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/TransformBricks4.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/TransformBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/UIBricks1.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/UIBricks2.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/UIBricks3.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/UIBricks4.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/UIBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/VfxBricks1.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/VfxBricks2.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/VfxBricks3.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/VfxBricks4.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/VfxBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/WorldBricks1.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/WorldBricks2.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/WorldBricks3.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/WorldBricks4.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Gameplay/Bricks/WorldBricks5.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/UI/TextBox.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/UI/WidgetControls.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/UI/WidgetPanels.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/VFX/PostProcessSystem.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/VFX/ScreenEffectSystem.cs",
+   "unit": "file:YamaEngine/PluginSystem/PluginCoreSystem.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7762,14 +7306,6 @@
    }
   },
   {
-   "unit": "file:docs/FINAL_QUALITY_AUDIT.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
    "unit": "file:docs/NOWARN_DEFECT_SURFACE.md",
    "checks": {
     "非空": true,
@@ -7786,6 +7322,14 @@
    }
   },
   {
+   "unit": "file:docs/SUBSYSTEM_EXECUTION_DEEP.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
    "unit": "file:docs/api/INDEX.md",
    "checks": {
     "非空": true,
@@ -7794,7 +7338,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.AI.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.Assets.Importers.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7802,7 +7346,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.Animation.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.Build.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7810,7 +7354,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.Audio.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.DCC.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7818,7 +7362,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.Diagnostics.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.Input.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7826,7 +7370,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.Gameplay.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.Localization.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7834,7 +7378,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.Network.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.Physics.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7842,7 +7386,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.Physics.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.PluginSystem.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7850,7 +7394,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.Rendering.md",
+   "unit": "file:docs/api/by-subsystem/Assets.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7858,7 +7402,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.Transform.md",
+   "unit": "file:docs/api/by-subsystem/Build.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7866,7 +7410,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.UI.md",
+   "unit": "file:docs/api/by-subsystem/DCC.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7874,7 +7418,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.Vfx.md",
+   "unit": "file:docs/api/by-subsystem/Editor.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7882,7 +7426,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Bricks.World.md",
+   "unit": "file:docs/api/by-subsystem/Input.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7890,7 +7434,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-subsystem/Gameplay.md",
+   "unit": "file:docs/api/by-subsystem/Localization.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7898,7 +7442,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-subsystem/UI.md",
+   "unit": "file:docs/api/by-subsystem/Physics.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7906,7 +7450,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-subsystem/VFX.md",
+   "unit": "file:docs/api/by-subsystem/PluginSystem.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7914,7 +7458,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.AI.md",
+   "unit": "file:docs/api/signatures/YamaEngine.Assets.Importers.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7922,7 +7466,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.Animation.md",
+   "unit": "file:docs/api/signatures/YamaEngine.Build.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7930,7 +7474,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.Audio.md",
+   "unit": "file:docs/api/signatures/YamaEngine.DCC.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7938,7 +7482,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.Diagnostics.md",
+   "unit": "file:docs/api/signatures/YamaEngine.Input.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7946,7 +7490,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.Gameplay.md",
+   "unit": "file:docs/api/signatures/YamaEngine.Localization.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7954,7 +7498,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.Network.md",
+   "unit": "file:docs/api/signatures/YamaEngine.Physics.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7962,63 +7506,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.Physics.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.Rendering.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.Transform.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.UI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.Vfx.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.Bricks.World.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.UI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.VFX.md",
+   "unit": "file:docs/api/signatures/YamaEngine.PluginSystem.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -8034,7 +7522,63 @@
    }
   },
   {
-   "unit": "file:docs/deep-dive/Gameplay.md",
+   "unit": "file:docs/deep-dive/Assets.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/Build.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/DCC.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/Editor.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/Input.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/Localization.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/Physics.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/PluginSystem.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -8050,27 +7594,11 @@
    }
   },
   {
-   "unit": "file:docs/final_quality_audit.json",
+   "unit": "file:docs/subsystem_execution_deep_manifest.json",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
     "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:scripts/final_quality_audit.py",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:scripts/gen_brick_kit.py",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "生成器幂等": true
    }
   }
  ]

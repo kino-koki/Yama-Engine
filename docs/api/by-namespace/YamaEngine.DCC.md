@@ -20,11 +20,11 @@
 | `DCCTransform` | `struct` | 5 | `YamaEngine/DCC/DCCBridge.cs` | 27 |
 | `DCCVertex` | `class` | 8 | `YamaEngine/DCC/DCCBridge.cs` | 51 |
 | `DCCMeshData` | `class` | 18 | `YamaEngine/DCC/DCCBridge.cs` | 63 |
-| `DCCMaterialData` | `class` | 18 | `YamaEngine/DCC/DCCBridge.cs` | 401 |
-| `DCCLightData` | `class` | 13 | `YamaEngine/DCC/DCCBridge.cs` | 435 |
-| `DCCCameraData` | `class` | 11 | `YamaEngine/DCC/DCCBridge.cs` | 455 |
-| `DCCSceneData` | `class` | 13 | `YamaEngine/DCC/DCCBridge.cs` | 477 |
-| `DCCBridge` | `class` | 43 | `YamaEngine/DCC/DCCBridge.cs` | 515 |
+| `DCCMaterialData` | `class` | 18 | `YamaEngine/DCC/DCCBridge.cs` | 400 |
+| `DCCLightData` | `class` | 13 | `YamaEngine/DCC/DCCBridge.cs` | 434 |
+| `DCCCameraData` | `class` | 11 | `YamaEngine/DCC/DCCBridge.cs` | 454 |
+| `DCCSceneData` | `class` | 13 | `YamaEngine/DCC/DCCBridge.cs` | 476 |
+| `DCCBridge` | `class` | 43 | `YamaEngine/DCC/DCCBridge.cs` | 514 |
 | `DccConnectorCatalog` | `class` | 3 | `YamaEngine/DCC/DccConnectorCatalog.cs` | 3 |
 | `DccConnectorDescriptor` | `record` | 0 | `YamaEngine/DCC/DccConnectorCatalog.cs` | 33 |
 | `DccCorePolicy` | `class` | 3 | `YamaEngine/DCC/DccConnectorCatalog.cs` | 38 |

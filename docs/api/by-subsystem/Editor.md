@@ -11,7 +11,7 @@
 | 类型声明 | 299 |
 | 公开/受保护成员 | 2368 |
 | 带 XML/行注释的类型 | 257 |
-| 源码行数（含注释与空行） | 30105 |
+| 源码行数（含注释与空行） | 30103 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -5677,7 +5677,7 @@
 
 ### 源文件 `YamaEngine/Editor/Panels/StatsPanel.cs`
 
-该文件 373 行；下列 4 个类型声明。
+该文件 371 行；下列 4 个类型声明。
 文件级 using（7）：`ImGuiNET`, `System`, `System.Collections.Generic`, `System.Linq`, `System.Numerics`, `YamaEngine.Assets`, `YamaEngine.ECS`
 
 #### `YamaEngine.Editor.Panels.FrameTimeBreakdown`

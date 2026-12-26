@@ -423,7 +423,6 @@ namespace YamaEngine.Assets.Importers
             }
 
             // 3) 逐帧解析动画数据
-            int globalChannelOffset = 0;
             for (int frame = 0; frame < _bvhFrameData.Count; frame++)
             {
                 float time = frame * _bvhFrameTime;

@@ -169,3 +169,19 @@ TODO/FIXME 与空 catch（此前不在变更面所以从未被验收扫到）：
 `scripts/gen_brick_kit.py` 及其 6 个稳定产出（核心类、编号组件样本、CATALOG.json、
 BrickKitTests.cs、INDEX.md）补登记，幂等检查改为真重跑一次比哈希，而不是补一个
 「信任」例外。`regen_all.py --full` 复核 711 单元 / 4500 检查 / 0 不达标。
+
+## 追加 5：第 5 批（run 591）与两处「只写不读」的语义收口
+
+run 591 的 10 条注解显示存量跨类别分批显现：9 条 CS0219 + 1 条 CS0108。
+
+| 文件:行 | 类别 | 处置 |
+| --- | --- | --- |
+| `Physics/ShapeDatabase.cs:570` | CS0219 | 删除只写未用的 `isExtreme` 及其**完全无副作用的空转内层 foreach**（真正去重由 `Contains` 完成），注释改为准确口径 |
+| `Input/InputActionMapReal.cs:133` | CS0219 | `matched` 从未被读，`break` 已承担「一个事件只匹配一个绑定」，删声明与赋值 |
+| `Build/BuildPipelineReal.cs:1391`、`Editor/Panels/StatsPanel.cs:330/331`、`Assets/Importers/AnimationImporter.cs:426`、`Assets/Importers/AudioImporter.cs:876`、`DCC/DCCBridge.cs:257` | CS0219 | 纯未用声明，删除（各自作用域内无其它出现；同文件同名不同方法者不受影响） |
+| `Localization/AdvancedLocalizationSystem.cs:422` | CS0219 | PO 解析器里 `inMsgId` 两处只赋 false、从不读，真实状态机是 `inMsgStr`；删标志与两处赋值 |
+| `PluginSystem/PluginCoreSystem.cs:816` | CS0108 | 与追加 3 同类的**隐藏 + 双存储**：`PluginLoadContext` 重声明 `IsCollectible`，而基类 `AssemblyLoadContext` 已由 `base(..., isCollectible)` 提供。删除子类声明与构造内赋值，类内 `if (!IsCollectible)` 与 1298 行读点统一解析到基类属性，值同源、语义不变 |
+
+这批说明两点：一是注解上限让**多个类别的存量同时分批**，不能只看单一类别；
+二是「未使用变量」里也混着真实语义垃圾（空转循环、无效状态机标志、双存储属性），
+不是简单删一行声明就完事。

@@ -1388,7 +1388,6 @@ namespace YamaEngine.Build
             int[] outputIndices = new int[newIndices.Length];
             var cache = new int[32]; // 模拟32项顶点缓存
             Array.Fill(cache, -1);
-            int cacheHits = 0;
 
             // 按三角形评分排序
             var triangleScores = new (float score, int triIdx)[newIndices.Length / 3];

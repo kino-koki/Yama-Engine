@@ -419,7 +419,6 @@ namespace YamaEngine.Localization
             string? currentMsgStr = null;
             string? currentContext = null;
             var sb = new StringBuilder();
-            bool inMsgId = false;
             bool inMsgStr = false;
 
             foreach (var raw in lines)
@@ -447,7 +446,6 @@ namespace YamaEngine.Localization
                     currentMsgStr = null;
                     currentContext = null;
                     sb.Clear();
-                    inMsgId = false;
                     inMsgStr = false;
                 }
                 else if (line.StartsWith("msgstr "))
@@ -455,7 +453,6 @@ namespace YamaEngine.Localization
                     sb.Clear();
                     sb.Append(UnescapePoString(line.Substring(7).Trim().Trim('"')));
                     inMsgStr = true;
-                    inMsgId = false;
                 }
                 else if (line.StartsWith("\"") && inMsgStr)
                 {

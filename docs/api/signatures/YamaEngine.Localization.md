@@ -42,7 +42,7 @@
 | `AssetUnregistered` | `LocalizationAssetRegistry` | `event EventHandler<string>? AssetUnregistered` | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 500 |
 | `Author` | `TranslationEntry` | `string? Author` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 231 |
 | `BaseKeys` | `StringTableCollection` | `IEnumerable<string> BaseKeys` | `YamaEngine/Localization/StringTableSystem.cs` | 309 |
-| `BeginPreview` | `LocalizationLivePreview` | `void BeginPreview(string locale)` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 588 |
+| `BeginPreview` | `LocalizationLivePreview` | `void BeginPreview(string locale)` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 585 |
 | `Bottom` | `Thickness` | `float Bottom` | `YamaEngine/Localization/RTLTextSystem.cs` | 483 |
 | `Build` | `LocalizationBuildPipeline` | `LocalizationBuildResult Build(LocalizationBuildConfig config)` | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 96 |
 | `BuildCompleted` | `LocalizationBuildPipeline` | `event EventHandler<LocalizationBuildReport>? BuildCompleted` | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 85 |
@@ -135,7 +135,7 @@
 | `Duration` | `LocalizedVideoAsset` | `float Duration` | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 322 |
 | `EnableFontSubsetting` | `LocalizationBuildConfig` | `bool EnableFontSubsetting` | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 56 |
 | `Encoding` | `LocalizedTextAsset` | `string Encoding` | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 115 |
-| `EndPreview` | `LocalizationLivePreview` | `void EndPreview()` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 597 |
+| `EndPreview` | `LocalizationLivePreview` | `void EndPreview()` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 594 |
 | `EndTime` | `LocalizationBuildReport` | `DateTime EndTime` | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 498 |
 | `EnglishRule` | `PluralRules` | `static PluralCategory EnglishRule(decimal n, int digits)` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 75 |
 | `Entries` | `StringTable` | `IEnumerable<StringTableEntry> Entries` | `YamaEngine/Localization/StringTableSystem.cs` | 124 |
@@ -148,7 +148,7 @@
 | `Errors` | `LocalizationBuildReport` | `List<string> Errors` | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 519 |
 | `ExportCSV` | `LocaleAssetImporter` | `static void ExportCSV(LocaleData data, string filePath)` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 348 |
 | `ExportMultilingualCsv` | `StringTableCollection` | `string ExportMultilingualCsv()` | `YamaEngine/Localization/StringTableSystem.cs` | 609 |
-| `ExportPO` | `LocaleAssetImporter` | `static void ExportPO(LocaleData data, string filePath)` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 485 |
+| `ExportPO` | `LocaleAssetImporter` | `static void ExportPO(LocaleData data, string filePath)` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 482 |
 | `ExportToCsv` | `StringTableCollection` | `string ExportToCsv(string localeTag)` | `YamaEngine/Localization/StringTableSystem.cs` | 568 |
 | `ExportToJson` | `StringTableCollection` | `string ExportToJson(string localeTag, bool indent = true)` | `YamaEngine/Localization/StringTableSystem.cs` | 588 |
 | `ExportXLIFF` | `LocaleAssetImporter` | `static void ExportXLIFF(LocaleData data, string filePath, string sourceLocale = "en")` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 391 |
@@ -308,7 +308,7 @@
 | `IsLeftToRight` | `BidiCharacterClassifier` | `static bool IsLeftToRight(char c)` | `YamaEngine/Localization/RTLTextSystem.cs` | 136 |
 | `IsLocaleRegistered` | `LocalizationManager` | `bool IsLocaleRegistered(string tag)` | `YamaEngine/Localization/LocalizationCoreSystem.cs` | 617 |
 | `IsMandatory` | `GlossaryTerm` | `bool IsMandatory` | `YamaEngine/Localization/LocalizationEditorSystem.cs` | 732 |
-| `IsPreviewActive` | `LocalizationLivePreview` | `bool IsPreviewActive` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 585 |
+| `IsPreviewActive` | `LocalizationLivePreview` | `bool IsPreviewActive` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 582 |
 | `IsPureRTL` | `BidiTextAnalyzer` | `static bool IsPureRTL(string text)` | `YamaEngine/Localization/RTLTextSystem.cs` | 301 |
 | `IsRTL` | `Locale` | `bool IsRTL` | `YamaEngine/Localization/LocalizationCoreSystem.cs` | 118 |
 | `IsRTL` | `RTLLayoutAdjustment` | `bool IsRTL` | `YamaEngine/Localization/RTLTextSystem.cs` | 605 |
@@ -348,7 +348,7 @@
 | `LocaleTag` | `StringTable` | `string LocaleTag` | `YamaEngine/Localization/StringTableSystem.cs` | 109 |
 | `LocaleUnregistered` | `LocalizationManager` | `event EventHandler<Locale>? LocaleUnregistered` | `YamaEngine/Localization/LocalizationCoreSystem.cs` | 326 |
 | `LocalizationAsset` | `LocalizationAsset` | `LocalizationAsset(string assetId)` | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 77 |
-| `LocalizationLivePreview` | `LocalizationLivePreview` | `LocalizationLivePreview(LocalizationManager manager)` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 580 |
+| `LocalizationLivePreview` | `LocalizationLivePreview` | `LocalizationLivePreview(LocalizationManager manager)` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 577 |
 | `Localize` | `LocalizationManager` | `string Localize(string key)` | `YamaEngine/Localization/LocalizationCoreSystem.cs` | 806 |
 | `Localize` | `LocalizationManager` | `string Localize(string key, params object[] args)` | `YamaEngine/Localization/LocalizationCoreSystem.cs` | 823 |
 | `LocalizedAudioAsset` | `LocalizedAudioAsset` | `LocalizedAudioAsset(string assetId) : base(assetId)` | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 221 |
@@ -392,13 +392,13 @@
 | `PluralRuleSet` | `PluralRuleSet` | `PluralRuleSet(string languageCode)` | `YamaEngine/Localization/PluralRulesSystem.cs` | 102 |
 | `PolishRule` | `PluralRules` | `static PluralCategory PolishRule(decimal n, int digits)` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 110 |
 | `Position` | `GlossaryMatch` | `int Position` | `YamaEngine/Localization/LocalizationEditorSystem.cs` | 742 |
-| `PreviewLocale` | `LocalizationLivePreview` | `string? PreviewLocale` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 586 |
+| `PreviewLocale` | `LocalizationLivePreview` | `string? PreviewLocale` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 583 |
 | `ProcessText` | `RTLTextProcessor` | `string ProcessText(string text, string localeTag,` | `YamaEngine/Localization/RTLTextSystem.cs` | 522 |
 | `Progress` | `HotReloadStateChangedEventArgs` | `float Progress` | `YamaEngine/Localization/LocalizationCoreSystem.cs` | 224 |
 | `RTLEnabled` | `RTLTextProcessor` | `bool RTLEnabled` | `YamaEngine/Localization/RTLTextSystem.cs` | 502 |
 | `RecordId` | `ApprovalRecord` | `string RecordId` | `YamaEngine/Localization/LocalizationEditorSystem.cs` | 871 |
 | `Refresh` | `LocalizationDashboard` | `void Refresh()` | `YamaEngine/Localization/LocalizationEditorSystem.cs` | 75 |
-| `RefreshPreview` | `LocalizationLivePreview` | `void RefreshPreview()` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 615 |
+| `RefreshPreview` | `LocalizationLivePreview` | `void RefreshPreview()` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 612 |
 | `RegionCode` | `Locale` | `string RegionCode` | `YamaEngine/Localization/LocalizationCoreSystem.cs` | 76 |
 | `RegisterAsset` | `LocalizationAssetRegistry` | `void RegisterAsset(LocalizationAsset asset)` | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 507 |
 | `RegisterCollection` | `StringTableRegistry` | `void RegisterCollection(StringTableCollection collection)` | `YamaEngine/Localization/StringTableSystem.cs` | 775 |
@@ -521,7 +521,7 @@
 | `ToString` | `PluralRule` | `override string ToString()` | `YamaEngine/Localization/PluralRulesSystem.cs` | 77 |
 | `ToString` | `StringTableEntry` | `override string ToString()` | `YamaEngine/Localization/StringTableSystem.cs` | 95 |
 | `ToString` | `TranslationMemorySuggestion` | `override string ToString()` | `YamaEngine/Localization/LocalizationEditorSystem.cs` | 525 |
-| `TogglePreview` | `LocalizationLivePreview` | `void TogglePreview(string locale)` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 607 |
+| `TogglePreview` | `LocalizationLivePreview` | `void TogglePreview(string locale)` | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 604 |
 | `Top` | `Thickness` | `float Top` | `YamaEngine/Localization/RTLTextSystem.cs` | 481 |
 | `TotalCollections` | `LocalizationBuildReport` | `int TotalCollections` | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 504 |
 | `TotalCriticalMissing` | `LocalizationDashboard` | `int TotalCriticalMissing` | `YamaEngine/Localization/LocalizationEditorSystem.cs` | 69 |

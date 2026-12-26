@@ -84,9 +84,9 @@ YamaEngine/Assets/EngineContent.cs,A,A1,A1a,871,7,3,0,0,0,0
 YamaEngine/Assets/FBXTextImporter.cs,C,C,C,557,3,0,0,0,0,1
 YamaEngine/Assets/FileSystem.cs,A,A1,A1a,740,3,1,0,0,1,1
 YamaEngine/Assets/Importers/AlembicImporter.cs,A,A1,A1b,970,7,2,1,1,0,0
-YamaEngine/Assets/Importers/AnimationImporter.cs,A,A1,A1b,1256,6,2,1,1,0,0
+YamaEngine/Assets/Importers/AnimationImporter.cs,A,A1,A1b,1255,6,2,1,1,0,0
 YamaEngine/Assets/Importers/AssetImportManager.cs,C,C,C,643,9,0,0,0,0,2
-YamaEngine/Assets/Importers/AudioImporter.cs,A,A1,A1a,1237,7,6,0,0,0,2
+YamaEngine/Assets/Importers/AudioImporter.cs,A,A1,A1a,1236,7,6,0,0,0,2
 YamaEngine/Assets/Importers/FbxBinaryParser.cs,A,A1,A1a,778,5,1,0,0,1,0
 YamaEngine/Assets/Importers/FbxImporter.cs,A,A1,A1a,1594,14,7,0,0,0,0
 YamaEngine/Assets/Importers/InterchangeScene.cs,A,A1,A1a,533,9,18,0,0,0,1
@@ -153,7 +153,7 @@ YamaEngine/Build/AssetBundleSystem.cs,A,A1,A1b,1046,14,2,1,1,2,0
 YamaEngine/Build/AssetPackagingReal.cs,C,C,C,1236,5,0,0,0,0,2
 YamaEngine/Build/BuildCacheSystem.cs,A,A1,A1b,435,4,2,1,1,0,0
 YamaEngine/Build/BuildConfiguration.cs,A,A1,A1b,85,1,2,1,1,1,0
-YamaEngine/Build/BuildPipelineReal.cs,A,A1,A1a,3274,21,4,0,0,3,2
+YamaEngine/Build/BuildPipelineReal.cs,A,A1,A1a,3273,21,4,0,0,3,2
 YamaEngine/Build/BuildProfilerSystem.cs,A,A1,A1b,510,5,2,1,1,0,0
 YamaEngine/Build/CookingSystem.cs,A,A1,A1a,1226,18,1,0,0,0,0
 YamaEngine/Build/DeploySystem.cs,A,A1,A1b,908,11,2,1,1,0,0
@@ -214,7 +214,7 @@ YamaEngine/Core/ThreadPoolManager.cs,A,A2,A2,244,5,1,1,0,0,0
 YamaEngine/Core/Time.cs,C,C,C,70,1,0,0,0,0,1
 YamaEngine/Core/TimeManager.cs,A,A1,A1a,352,3,5,0,0,4,0
 YamaEngine/Core/WorldSystemsBootstrap.cs,A,A1,A1a,1045,7,2,0,0,0,1
-YamaEngine/DCC/DCCBridge.cs,A,A1,A1a,1965,9,6,0,0,1,0
+YamaEngine/DCC/DCCBridge.cs,A,A1,A1a,1964,9,6,0,0,1,0
 YamaEngine/DCC/DccConnectorCatalog.cs,A,A1,A1a,50,4,3,1,1,1,0
 YamaEngine/DCC/GlTFImporter.cs,A,A1,A1a,967,40,1,0,0,0,13
 YamaEngine/DCC/GlTFSceneExtensions.cs,C,C,C,202,1,0,0,0,0,0
@@ -319,7 +319,7 @@ YamaEngine/Editor/Panels/InspectorPanel.cs,A,A1,A1a,416,1,1,0,0,0,0
 YamaEngine/Editor/Panels/ModelingPanel.cs,A,A1,A1a,414,4,1,0,0,0,0
 YamaEngine/Editor/Panels/OutlinerPanel.cs,A,A1,A1a,364,1,1,0,0,0,0
 YamaEngine/Editor/Panels/ParticleEditorPanel.cs,A,A2,A2,366,1,1,1,0,0,0
-YamaEngine/Editor/Panels/StatsPanel.cs,A,A1,A1a,373,4,1,0,0,0,1
+YamaEngine/Editor/Panels/StatsPanel.cs,A,A1,A1a,371,4,1,0,0,0,1
 YamaEngine/Editor/Panels/TerrainEditorPanel.cs,A,A1,A1a,539,1,1,0,0,0,0
 YamaEngine/Editor/Panels/TimelineEditorPanel.cs,A,A2,A2,267,1,1,1,0,0,0
 YamaEngine/Editor/Panels/ToolbarPanel.cs,A,A1,A1a,216,3,2,0,0,0,0
@@ -432,7 +432,7 @@ YamaEngine/Gameplay/SaveGameSystem.cs,C,C,C,338,4,0,0,0,0,1
 YamaEngine/Gameplay/SaveSystem.cs,C,C,C,1336,14,0,0,0,0,3
 YamaEngine/Input/EnhancedInputSystem.cs,A,A1,A1a,2035,17,1,0,0,0,4
 YamaEngine/Input/InputActionAssetSerialization.cs,A,A1,A1b,614,9,2,1,1,0,0
-YamaEngine/Input/InputActionMapReal.cs,A,A1,A1a,889,18,720,2,3,90,4
+YamaEngine/Input/InputActionMapReal.cs,A,A1,A1a,886,18,720,2,3,90,4
 YamaEngine/Input/InputActionSystem.cs,A,A1,A1a,1721,23,4,0,0,1,1
 YamaEngine/Input/InputBrushSystem.cs,C,C,C,715,11,0,0,0,0,2
 YamaEngine/Input/InputDeviceSystem.cs,A,A1,A1a,1172,17,1,0,0,0,8
@@ -444,7 +444,7 @@ YamaEngine/Input/InputRebindingSystem.cs,C,C,C,459,7,0,0,0,0,1
 YamaEngine/Input/InputSystem.cs,A,A1,A1a,509,7,18,0,0,3,0
 YamaEngine/Input/InputSystemReal.cs,A,A1,A1a,1453,21,3,0,0,0,8
 YamaEngine/Input/InputTriggerSystem.cs,A,A1,A1a,530,12,1,0,0,1,1
-YamaEngine/Localization/AdvancedLocalizationSystem.cs,A,A1,A1a,623,12,1,0,0,0,2
+YamaEngine/Localization/AdvancedLocalizationSystem.cs,A,A1,A1a,620,12,1,0,0,0,2
 YamaEngine/Localization/LocalizationAssetSystem.cs,A,A1,A1b,679,10,2,1,1,0,0
 YamaEngine/Localization/LocalizationBuildPipeline.cs,A,A1,A1b,540,4,2,1,1,0,0
 YamaEngine/Localization/LocalizationCoreSystem.cs,A,A1,A1a,937,10,2,0,0,0,0
@@ -621,7 +621,7 @@ YamaEngine/Physics/Reality/RealityWorld.cs,A,A1,A1a,328,3,2,0,0,2,0
 YamaEngine/Physics/RigidBodyDynamics.cs,A,A1,A1a,696,9,2,0,0,1,1
 YamaEngine/Physics/RigidBodyDynamicsReal.cs,A,A1,A1a,789,11,12,0,0,0,0
 YamaEngine/Physics/RopeSimulationSystem.cs,A,A1,A1b,623,3,2,1,1,0,0
-YamaEngine/Physics/ShapeDatabase.cs,A,A1,A1a,1029,7,6,0,0,1,0
+YamaEngine/Physics/ShapeDatabase.cs,A,A1,A1a,1024,7,6,0,0,1,0
 YamaEngine/Physics/SoftBodyPhysicsSystem.cs,C,C,C,586,6,0,0,0,0,1
 YamaEngine/Physics/SoftBodySystem.cs,C,C,C,639,6,0,0,0,0,2
 YamaEngine/Physics/UnityCharacterController.cs,A,A1,A1a,411,3,1,0,0,0,0

@@ -873,7 +873,6 @@ namespace YamaEngine.Assets.Importers
             };
 
             // ADTS 帧头解析
-            int offset = 0;
             if (data.Length >= 7 && data[0] == 0xFF && (data[1] & 0xF0) == 0xF0)
             {
                 // ADTS 同步字

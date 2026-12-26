@@ -1,6 +1,6 @@
 # API 参考 · PluginSystem
 
-> 源码目录 `PluginSystem` 下 8 个 C# 文件、115 个类型声明、904 个公开/受保护成员签名。
+> 源码目录 `PluginSystem` 下 8 个 C# 文件、115 个类型声明、903 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -9,7 +9,7 @@
 | --- | --- |
 | C# 文件 | 8 |
 | 类型声明 | 115 |
-| 公开/受保护成员 | 904 |
+| 公开/受保护成员 | 903 |
 | 带 XML/行注释的类型 | 112 |
 | 源码行数（含注释与空行） | 8070 |
 | 涉及命名空间 | 1 |
@@ -954,16 +954,15 @@
 - 类别：`public class`
 - 声明位置：`YamaEngine/PluginSystem/PluginCoreSystem.cs:809`
 - 继承/泛型尾缀：`: AssemblyLoadContext`
-- 公开/受保护成员：9
+- 公开/受保护成员：8
 - 命名空间：`YamaEngine.PluginSystem`
 - 源码注释摘要：summary>插件加载上下文 (AssemblyLoadContext 隔离 / 可卸载)。</summary>
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
 | `string PluginPath` | 815 |  |
-| `bool IsCollectible` | 816 |  |
-| `List<Assembly> LoadedAssemblies` | 817 |  |
-| `PluginLoadContext(string pluginPath, bool isCollectible = true)` | 819 |  |
+| `List<Assembly> LoadedAssemblies` | 818 |  |
+| `PluginLoadContext(string pluginPath, bool isCollectible = true)` | 820 |  |
 | `void AddProbingPath(string path)` | 832 |  |
 | `override Assembly Load(AssemblyName assemblyName)` | 838 |  |
 | `override IntPtr LoadUnmanagedDll(string unmanagedDllName)` | 865 |  |

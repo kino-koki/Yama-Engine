@@ -10,7 +10,7 @@
 | C# 文件 | 55 |
 | 类型声明 | 299 |
 | 公开/受保护成员 | 2368 |
-| 源码行数 | 30105 |
+| 源码行数 | 30103 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 36 |
 | 平均成员/类型 | 7.92 |
@@ -58,7 +58,7 @@
 | `YamaEngine/Editor/Panels/ModelingPanel.cs` | 414 | 4 | 6 |
 | `YamaEngine/Editor/LevelEditor/GridSnappingSystem.cs` | 406 | 5 | 43 |
 | `YamaEngine/Editor/CodeOss/YamaRemoteInspector.cs` | 387 | 6 | 39 |
-| `YamaEngine/Editor/Panels/StatsPanel.cs` | 373 | 4 | 24 |
+| `YamaEngine/Editor/Panels/StatsPanel.cs` | 371 | 4 | 24 |
 | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 366 | 1 | 5 |
 | `YamaEngine/Editor/Panels/OutlinerPanel.cs` | 364 | 1 | 2 |
 | `YamaEngine/Editor/EditorWorkflowSuite.cs` | 352 | 12 | 53 |

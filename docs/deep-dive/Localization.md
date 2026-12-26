@@ -10,7 +10,7 @@
 | C# 文件 | 8 |
 | 类型声明 | 77 |
 | 公开/受保护成员 | 544 |
-| 源码行数 | 5968 |
+| 源码行数 | 5965 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 10 |
 | 平均成员/类型 | 7.06 |
@@ -32,7 +32,7 @@
 | `YamaEngine/Localization/LocalizationEditorSystem.cs` | 888 | 17 | 119 |
 | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 679 | 10 | 95 |
 | `YamaEngine/Localization/PluralRulesSystem.cs` | 639 | 5 | 27 |
-| `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 623 | 12 | 54 |
+| `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 620 | 12 | 54 |
 | `YamaEngine/Localization/RTLTextSystem.cs` | 616 | 12 | 45 |
 | `YamaEngine/Localization/LocalizationBuildPipeline.cs` | 540 | 4 | 28 |
 
@@ -43,7 +43,7 @@
 - `YamaEngine/Localization/LocalizationEditorSystem.cs` — 888 行
 - `YamaEngine/Localization/LocalizationAssetSystem.cs` — 679 行
 - `YamaEngine/Localization/PluralRulesSystem.cs` — 639 行
-- `YamaEngine/Localization/AdvancedLocalizationSystem.cs` — 623 行
+- `YamaEngine/Localization/AdvancedLocalizationSystem.cs` — 620 行
 - `YamaEngine/Localization/RTLTextSystem.cs` — 616 行
 - `YamaEngine/Localization/LocalizationBuildPipeline.cs` — 540 行
 
@@ -86,7 +86,7 @@
 | `LocaleData` | `class` | 6 | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 279 |
 | `ImportFormat` | `enum` | 0 | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 304 |
 | `LocaleAssetImporter` | `class` | 6 | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 314 |
-| `LocalizationLivePreview` | `class` | 7 | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 573 |
+| `LocalizationLivePreview` | `class` | 7 | `YamaEngine/Localization/AdvancedLocalizationSystem.cs` | 570 |
 | `LocalizationAssetType` | `enum` | 0 | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 24 |
 | `AssetFallbackStrategy` | `enum` | 0 | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 43 |
 | `LocalizationAsset` | `class` | 10 | `YamaEngine/Localization/LocalizationAssetSystem.cs` | 57 |

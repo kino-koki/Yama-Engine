@@ -9,7 +9,7 @@
 | --- | --- |
 | tracked C# 文件 | 1270 |
 | 类型声明 | 11435 |
-| 公开 / 受保护成员签名 | 106937 |
+| 公开 / 受保护成员签名 | 106936 |
 | 命名空间 | 114 |
 | 源码子系统分组 | 64 |
 | 命名空间依赖边（去重） | 348 |
@@ -29,26 +29,26 @@
 | --- | ---: | ---: | ---: | ---: |
 | [AI](by-subsystem/AI.md) | 34 | 595 | 4034 | 40082 |
 | [Animation](by-subsystem/Animation.md) | 40 | 374 | 2682 | 28386 |
-| [Assets](by-subsystem/Assets.md) | 34 | 295 | 1714 | 30588 |
+| [Assets](by-subsystem/Assets.md) | 34 | 295 | 1714 | 30586 |
 | [Audio](by-subsystem/Audio.md) | 40 | 389 | 2916 | 32487 |
-| [Build](by-subsystem/Build.md) | 14 | 136 | 909 | 13662 |
+| [Build](by-subsystem/Build.md) | 14 | 136 | 909 | 13661 |
 | [Cel2D](by-subsystem/Cel2D.md) | 14 | 61 | 456 | 3876 |
 | [Character](by-subsystem/Character.md) | 6 | 49 | 359 | 2627 |
 | [Cinematics](by-subsystem/Cinematics.md) | 2 | 46 | 345 | 3115 |
 | [CodeEditing](by-subsystem/CodeEditing.md) | 8 | 74 | 557 | 5589 |
 | [Config](by-subsystem/Config.md) | 2 | 14 | 95 | 1036 |
 | [Core](by-subsystem/Core.md) | 24 | 185 | 1391 | 11401 |
-| [DCC](by-subsystem/DCC.md) | 7 | 61 | 388 | 5832 |
+| [DCC](by-subsystem/DCC.md) | 7 | 61 | 388 | 5831 |
 | [DataSystem](by-subsystem/DataSystem.md) | 9 | 66 | 595 | 5916 |
 | [Diagnostics](by-subsystem/Diagnostics.md) | 24 | 123 | 886 | 10804 |
 | [ECS](by-subsystem/ECS.md) | 19 | 130 | 967 | 10531 |
-| [Editor](by-subsystem/Editor.md) | 55 | 299 | 2368 | 30105 |
+| [Editor](by-subsystem/Editor.md) | 55 | 299 | 2368 | 30103 |
 | [GameFramework](by-subsystem/GameFramework.md) | 19 | 77 | 726 | 7022 |
 | [Gameplay](by-subsystem/Gameplay.md) | 82 | 2798 | 40868 | 256619 |
 | [IO](by-subsystem/IO.md) | 1 | 8 | 46 | 521 |
-| [Input](by-subsystem/Input.md) | 14 | 178 | 1448 | 13124 |
+| [Input](by-subsystem/Input.md) | 14 | 178 | 1448 | 13121 |
 | [Jobs](by-subsystem/Jobs.md) | 1 | 11 | 39 | 551 |
-| [Localization](by-subsystem/Localization.md) | 8 | 77 | 544 | 5968 |
+| [Localization](by-subsystem/Localization.md) | 8 | 77 | 544 | 5965 |
 | [Materials](by-subsystem/Materials.md) | 8 | 98 | 697 | 8772 |
 | [Memory](by-subsystem/Memory.md) | 3 | 29 | 222 | 2380 |
 | [MicroCluster](by-subsystem/MicroCluster.md) | 5 | 23 | 191 | 3816 |
@@ -59,10 +59,10 @@
 | [Networking](by-subsystem/Networking.md) | 3 | 98 | 820 | 6976 |
 | [Packages](by-subsystem/Packages.md) | 2 | 18 | 111 | 856 |
 | [Particles](by-subsystem/Particles.md) | 16 | 266 | 1824 | 15670 |
-| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6323 | 67254 |
+| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6323 | 67249 |
 | [Platform](by-subsystem/Platform.md) | 7 | 47 | 839 | 5699 |
 | [Platforms](by-subsystem/Platforms.md) | 1 | 16 | 194 | 994 |
-| [PluginSystem](by-subsystem/PluginSystem.md) | 8 | 115 | 904 | 8070 |
+| [PluginSystem](by-subsystem/PluginSystem.md) | 8 | 115 | 903 | 8070 |
 | [Plugins](by-subsystem/Plugins.md) | 2 | 34 | 260 | 2509 |
 | [Prefabs](by-subsystem/Prefabs.md) | 1 | 7 | 44 | 563 |
 | [Processing](by-subsystem/Processing.md) | 3 | 50 | 247 | 4605 |
@@ -178,7 +178,7 @@
 | `YamaEngine.Physics.Reality` | 33 | 287 |
 | `YamaEngine.Platform` | 47 | 839 |
 | `YamaEngine.Platforms` | 16 | 194 |
-| `YamaEngine.PluginSystem` | 115 | 904 |
+| `YamaEngine.PluginSystem` | 115 | 903 |
 | `YamaEngine.Plugins` | 34 | 260 |
 | `YamaEngine.Prefabs` | 7 | 44 |
 | `YamaEngine.Processing` | 50 | 247 |

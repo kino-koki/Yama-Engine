@@ -813,14 +813,14 @@ namespace YamaEngine.PluginSystem
         private readonly List<string> _probingPaths = new List<string>();
 
         public string PluginPath => _pluginPath;
-        public bool IsCollectible { get; }
+        // IsCollectible 由基类 AssemblyLoadContext 提供（构造时 base(..., isCollectible)
+        // 已设置）；不再声明同名属性，避免隐藏基类成员与双存储。
         public List<Assembly> LoadedAssemblies { get; } = new List<Assembly>();
 
         public PluginLoadContext(string pluginPath, bool isCollectible = true)
             : base(name: Path.GetFileNameWithoutExtension(pluginPath), isCollectible)
         {
             _pluginPath = pluginPath;
-            IsCollectible = isCollectible;
             _resolver = new AssemblyDependencyResolver(pluginPath);
 
             // Add plugin directory as probing path

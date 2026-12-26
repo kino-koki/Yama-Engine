@@ -27,7 +27,7 @@
 | `AnimationFormat` | `enum` | 0 | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 88 |
 | `BvhNode` | `class` | 7 | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 102 |
 | `AnimationImporter` | `class` | 3 | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 121 |
-| `AnimationImporterAdapter` | `class` | 2 | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1244 |
+| `AnimationImporterAdapter` | `class` | 2 | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1243 |
 | `ImportResultStatus` | `enum` | 0 | `YamaEngine/Assets/Importers/AssetImportManager.cs` | 29 |
 | `ImportResult` | `class` | 9 | `YamaEngine/Assets/Importers/AssetImportManager.cs` | 39 |
 | `ImportTaskState` | `enum` | 0 | `YamaEngine/Assets/Importers/AssetImportManager.cs` | 74 |

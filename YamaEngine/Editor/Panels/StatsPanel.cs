@@ -327,8 +327,6 @@ namespace YamaEngine.Editor.Panels
             int entityCount = ctx?.Assets?.ObjectCount ?? 0;
             int visibleCount = 0;
             int meshCount = 0;
-            int lightCount = 0;
-            int cameraCount = 0;
             int componentCount = 0;
 
             if (ctx?.Assets != null)

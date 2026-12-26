@@ -564,15 +564,10 @@ namespace YamaEngine.Physics
                             y == 0 ? min.Y : max.Y,
                             z == 0 ? min.Z : max.Z));
 
-            // 加上极值点
+            // 加上极值点：去重后统一加入（旧版在此有一个只写未用标志的
+            // 空转内层循环，无副作用，已删除；真正的去重由 Contains 完成）
             foreach (var p in unique)
             {
-                bool isExtreme = false;
-                foreach (var r in result)
-                {
-                    if (Vector3.DistanceSquared(p, r) < 0.001f) { isExtreme = false; break; }
-                }
-                // 简化: 都加上
                 if (!result.Contains(p))
                     result.Add(p);
             }

@@ -130,8 +130,6 @@ namespace YamaEngine.Input
 
             foreach (var action in Actions.Values)
             {
-                bool matched = false;
-
                 foreach (var binding in action.Bindings)
                 {
                     if (MatchBinding(binding, evt))
@@ -149,7 +147,6 @@ namespace YamaEngine.Input
 
                         action.ProcessInput(processedValue, processedVec, evt.BoolValue,
                             1.0f / 60.0f); // 简化deltaTime
-                        matched = true;
                         break; // 一个事件只匹配一个绑定
                     }
                 }

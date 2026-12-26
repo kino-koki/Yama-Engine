@@ -217,7 +217,7 @@
 | `Import` | `AlembicImporter` | `InterchangeScene Import(AbcImportOptions? options = null)` | `YamaEngine/Assets/Importers/AlembicImporter.cs` | 169 |
 | `Import` | `AlembicImporterAdapter` | `InterchangeScene Import(string filePath)` | `YamaEngine/Assets/Importers/AlembicImporter.cs` | 964 |
 | `Import` | `AnimationImporter` | `InterchangeScene Import(AnimationImportOptions? options = null)` | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 137 |
-| `Import` | `AnimationImporterAdapter` | `InterchangeScene Import(string filePath)` | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1250 |
+| `Import` | `AnimationImporterAdapter` | `InterchangeScene Import(string filePath)` | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1249 |
 | `Import` | `AudioImporter` | `ImportedAudio Import(string filePath, AudioImportOptions? options = null)` | `YamaEngine/Assets/Importers/AudioImporter.cs` | 179 |
 | `Import` | `FbxImporter` | `InterchangeScene Import()` | `YamaEngine/Assets/Importers/FbxImporter.cs` | 43 |
 | `Import` | `FbxImporterAdapter` | `InterchangeScene Import(string filePath)` | `YamaEngine/Assets/Importers/AssetImportManager.cs` | 156 |
@@ -531,7 +531,7 @@
 | `State` | `ImportTask` | `ImportTaskState State = ImportTaskState.Pending` | `YamaEngine/Assets/Importers/AssetImportManager.cs` | 93 |
 | `Status` | `ImportResult` | `ImportResultStatus Status` | `YamaEngine/Assets/Importers/AssetImportManager.cs` | 45 |
 | `SupportedExtensions` | `AlembicImporterAdapter` | `IEnumerable<string> SupportedExtensions` | `YamaEngine/Assets/Importers/AlembicImporter.cs` | 961 |
-| `SupportedExtensions` | `AnimationImporterAdapter` | `IEnumerable<string> SupportedExtensions` | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1247 |
+| `SupportedExtensions` | `AnimationImporterAdapter` | `IEnumerable<string> SupportedExtensions` | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1246 |
 | `SupportedExtensions` | `FbxImporterAdapter` | `IEnumerable<string> SupportedExtensions` | `YamaEngine/Assets/Importers/AssetImportManager.cs` | 154 |
 | `SupportedExtensions` | `GlTFImporterAdapter` | `IEnumerable<string> SupportedExtensions` | `YamaEngine/Assets/Importers/glTFImporter.cs` | 2295 |
 | `SupportedExtensions` | `OBJImporterAdapter` | `IEnumerable<string> SupportedExtensions` | `YamaEngine/Assets/Importers/OBJImporter.cs` | 869 |

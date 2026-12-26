@@ -40,12 +40,12 @@
 | `A` | `NativeContactManifold` | `NativeVec3 AverageNormal;      // Points from B to A` | `YamaEngine/Physics/JoltPhysicsBridge.cs` | 152 |
 | `AABB` | `AABB` | `AABB(Vector3 min, Vector3 max)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 54 |
 | `AABB` | `DynamicTreeNode` | `AABBShape AABB` | `YamaEngine/Physics/BroadphaseReal.cs` | 29 |
-| `AABBCenter` | `ShapeQuery` | `static Vector3 AABBCenter(Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 780 |
+| `AABBCenter` | `ShapeQuery` | `static Vector3 AABBCenter(Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 775 |
 | `AABBColor` | `DebugDrawConfig` | `Vector4 AABBColor = DebugColors.Lime` | `YamaEngine/Physics/PhysicsDebugger.cs` | 220 |
 | `AABBDirty` | `BodySlot` | `bool AABBDirty` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 152 |
 | `AABBHalfExtents` | `MeshShape` | `Vector3 AABBHalfExtents` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1483 |
 | `AABBHalfExtents` | `WindAffectedBody` | `Vector3 AABBHalfExtents` | `YamaEngine/Physics/WindFieldSystem.cs` | 295 |
-| `AABBIntersect` | `ShapeQuery` | `static bool AABBIntersect(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB,` | `YamaEngine/Physics/ShapeDatabase.cs` | 749 |
+| `AABBIntersect` | `ShapeQuery` | `static bool AABBIntersect(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB,` | `YamaEngine/Physics/ShapeDatabase.cs` | 744 |
 | `AABBMax` | `BodyDebugData` | `Vector3 AABBMax` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2212 |
 | `AABBMax` | `BodySlot` | `Vector3 AABBMax` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 151 |
 | `AABBMax` | `IslandDebugData` | `Vector3 AABBMax` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2264 |
@@ -55,11 +55,11 @@
 | `AABBMin` | `IslandDebugData` | `Vector3 AABBMin` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2263 |
 | `AABBMinA` | `BroadphasePairDebugData` | `Vector3 AABBMinA` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2288 |
 | `AABBMinB` | `BroadphasePairDebugData` | `Vector3 AABBMinB` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2290 |
-| `AABBOverlap` | `ShapeQuery` | `static bool AABBOverlap(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB)` | `YamaEngine/Physics/ShapeDatabase.cs` | 741 |
+| `AABBOverlap` | `ShapeQuery` | `static bool AABBOverlap(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB)` | `YamaEngine/Physics/ShapeDatabase.cs` | 736 |
 | `AABBShape` | `AABBShape` | `AABBShape(PhysicsVector3 min, PhysicsVector3 max)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 1489 |
-| `AABBSurfaceArea` | `ShapeQuery` | `static float AABBSurfaceArea(Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 766 |
-| `AABBUnion` | `ShapeQuery` | `static void AABBUnion(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB,` | `YamaEngine/Physics/ShapeDatabase.cs` | 758 |
-| `AABBVolume` | `ShapeQuery` | `static float AABBVolume(Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 773 |
+| `AABBSurfaceArea` | `ShapeQuery` | `static float AABBSurfaceArea(Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 761 |
+| `AABBUnion` | `ShapeQuery` | `static void AABBUnion(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB,` | `YamaEngine/Physics/ShapeDatabase.cs` | 753 |
+| `AABBVolume` | `ShapeQuery` | `static float AABBVolume(Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 768 |
 | `AABB_AABB_Test` | `CollisionUtils` | `static bool AABB_AABB_Test(AABB a, AABB b, out ContactPoint cp)` | `YamaEngine/Physics/PhysicsSystem.cs` | 114 |
 | `AICharacterController` | `AICharacterController` | `AICharacterController(CharacterControllerSystem controller)` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2230 |
 | `AabbMargin` | `PhysicsPipeline` | `float AabbMargin = 0.05f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1349 |
@@ -102,17 +102,17 @@
 | `ActualMotion` | `CharacterMoveResult` | `PhysicsVector3 ActualMotion` | `YamaEngine/Physics/CharacterControllerReal.cs` | 93 |
 | `AdaptiveSubstep` | `ContinuousCollisionDetector` | `void AdaptiveSubstep(float dt, float maxSpeed, float minBodyRadius,` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 726 |
 | `Add` | `ForceRegistry` | `void Add(BodyHandle body, IForceGenerator generator)` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 669 |
-| `Add` | `ShapeContainer` | `void Add(ShapeInstance instance)` | `YamaEngine/Physics/ShapeDatabase.cs` | 918 |
-| `Add` | `ShapeContainer` | `void Add(ShapeId shapeId, Vector3? offset = null, Quaternion? rotation = null,` | `YamaEngine/Physics/ShapeDatabase.cs` | 924 |
+| `Add` | `ShapeContainer` | `void Add(ShapeInstance instance)` | `YamaEngine/Physics/ShapeDatabase.cs` | 913 |
+| `Add` | `ShapeContainer` | `void Add(ShapeId shapeId, Vector3? offset = null, Quaternion? rotation = null,` | `YamaEngine/Physics/ShapeDatabase.cs` | 919 |
 | `AddBody` | `PhysicsWorld` | `uint AddBody(ShapeHandle shape, Vector3 position, Quaternion rotation,` | `YamaEngine/Physics/PhysicsWorld.cs` | 247 |
 | `AddBody` | `PhysicsWorldReal` | `int AddBody(RigidBody body)` | `YamaEngine/Physics/PhysicsWorldReal.cs` | 195 |
-| `AddBox` | `CompoundBuilder` | `CompoundBuilder AddBox(Vector3 halfExtents, Vector3 offset, Quaternion? rotation = null)` | `YamaEngine/Physics/ShapeDatabase.cs` | 704 |
+| `AddBox` | `CompoundBuilder` | `CompoundBuilder AddBox(Vector3 halfExtents, Vector3 offset, Quaternion? rotation = null)` | `YamaEngine/Physics/ShapeDatabase.cs` | 699 |
 | `AddBoxCollider` | `PhysicsScene` | `object AddBoxCollider(params object[] __args)` | `YamaEngine/EngineSubsystemScaffold.cs` | 207 |
 | `AddBoxWind` | `WindFieldSystem` | `WindZone AddBoxWind(Vector3 center, Vector3 size, Vector3 direction, float strength,` | `YamaEngine/Physics/WindFieldSystem.cs` | 432 |
-| `AddCapsule` | `CompoundBuilder` | `CompoundBuilder AddCapsule(float radius, float height, Vector3 offset, Quaternion? rotation = null)` | `YamaEngine/Physics/ShapeDatabase.cs` | 709 |
+| `AddCapsule` | `CompoundBuilder` | `CompoundBuilder AddCapsule(float radius, float height, Vector3 offset, Quaternion? rotation = null)` | `YamaEngine/Physics/ShapeDatabase.cs` | 704 |
 | `AddChild` | `ChildShape` | `void AddChild(ICollisionShape shape, Vector3 offset, Quaternion? rotation = null)` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1644 |
 | `AddChild` | `CompositeShape` | `void AddChild(Shape shape, PhysicsTransform localTransform)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 2490 |
-| `AddChild` | `CompoundBuilder` | `CompoundBuilder AddChild(ICollisionShape shape, Vector3 offset, Quaternion? rotation = null)` | `YamaEngine/Physics/ShapeDatabase.cs` | 688 |
+| `AddChild` | `CompoundBuilder` | `CompoundBuilder AddChild(ICollisionShape shape, Vector3 offset, Quaternion? rotation = null)` | `YamaEngine/Physics/ShapeDatabase.cs` | 683 |
 | `AddCollider` | `UnityClothSimulator` | `void AddCollider(ClothCollider collider)` | `YamaEngine/Physics/UnityClothSystem.cs` | 352 |
 | `AddConstraint` | `ClothSimulationSystem` | `void AddConstraint(int a, int b, float stiffness, ClothPBDConstraintType type, float tearThreshold = float.MaxValue)` | `YamaEngine/Physics/ClothSimulationSystem.cs` | 133 |
 | `AddConstraint` | `ParticleConstraintSystem` | `void AddConstraint(int a, int b, float restLength, float stiffness = 1f, float damping = 0.1f)` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 1423 |
@@ -158,7 +158,7 @@
 | `AddRigidBody` | `PhysicsScene` | `object AddRigidBody(params object[] __args)` | `YamaEngine/EngineSubsystemScaffold.cs` | 206 |
 | `AddRigidCollider` | `SoftBodyPhysicsSystem` | `void AddRigidCollider(RigidColliderProxy collider)` | `YamaEngine/Physics/SoftBodyPhysicsSystem.cs` | 150 |
 | `AddSegment` | `RopeSimulationSystem` | `void AddSegment(int a, int b, float stiffness = 1f, float maxLengthFactor = 1.1f)` | `YamaEngine/Physics/RopeSimulationSystem.cs` | 112 |
-| `AddSphere` | `CompoundBuilder` | `CompoundBuilder AddSphere(float radius, Vector3 offset, Quaternion? rotation = null)` | `YamaEngine/Physics/ShapeDatabase.cs` | 699 |
+| `AddSphere` | `CompoundBuilder` | `CompoundBuilder AddSphere(float radius, Vector3 offset, Quaternion? rotation = null)` | `YamaEngine/Physics/ShapeDatabase.cs` | 694 |
 | `AddSphericalWind` | `WindFieldSystem` | `WindZone AddSphericalWind(Vector3 center, float radius, Vector3 direction, float strength,` | `YamaEngine/Physics/WindFieldSystem.cs` | 412 |
 | `AddSpring` | `SoftBodyPhysicsSystem` | `void AddSpring(int a, int b, float stiffness, float damping, SoftBodySpringType type)` | `YamaEngine/Physics/SoftBodyPhysicsSystem.cs` | 136 |
 | `AddSpring` | `SoftBodySystem` | `void AddSpring(int a, int b, float stiffness, float damping, SpringType type = SpringType.Structural)` | `YamaEngine/Physics/SoftBodySystem.cs` | 125 |
@@ -646,7 +646,7 @@
 | `BubbleCount` | `EnhancedFluidStats` | `int BubbleCount` | `YamaEngine/Physics/EnhancedFluidSystem.cs` | 802 |
 | `BufferedEventCount` | `CollisionEventSystem` | `int BufferedEventCount` | `YamaEngine/Physics/UnityCollisionEventsSystem.cs` | 265 |
 | `Build` | `BroadphaseSystem` | `void Build(List<(int id, AABB box)> prims)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1083 |
-| `Build` | `CompoundBuilder` | `CompoundShape Build()` | `YamaEngine/Physics/ShapeDatabase.cs` | 714 |
+| `Build` | `CompoundBuilder` | `CompoundShape Build()` | `YamaEngine/Physics/ShapeDatabase.cs` | 709 |
 | `Build` | `ConvexHullBuilder` | `int[] Build(Vector3[] inputVertices, int maxVertices = 0)` | `YamaEngine/Physics/CollisionBaker.cs` | 452 |
 | `Build` | `ConvexHullBuilder` | `void Build(Vector3[] inputVertices, out Vector3[] hullVertices, out int[] hullIndices, int maxVertices = 0)` | `YamaEngine/Physics/CollisionBaker.cs` | 491 |
 | `BuildGizmo` | `GizmoArrow` | `void BuildGizmo(ForceFieldComponent fc, List<GizmoLine> lines, List<GizmoArrow> arrows)` | `YamaEngine/Physics/ForceFieldSystem.cs` | 930 |
@@ -802,7 +802,7 @@
 | `Clear` | `RippleField` | `void Clear()` | `YamaEngine/Physics/EnhancedFluidSystem.cs` | 198 |
 | `Clear` | `RopeSimulationSystem` | `void Clear()` | `YamaEngine/Physics/RopeSimulationSystem.cs` | 486 |
 | `Clear` | `SceneCollisionFilter` | `void Clear()` | `YamaEngine/Physics/UnityPhysicsSceneSystem.cs` | 242 |
-| `Clear` | `ShapeContainer` | `void Clear()` | `YamaEngine/Physics/ShapeDatabase.cs` | 938 |
+| `Clear` | `ShapeContainer` | `void Clear()` | `YamaEngine/Physics/ShapeDatabase.cs` | 933 |
 | `Clear` | `ShapeDatabase` | `void Clear()` | `YamaEngine/Physics/ShapeDatabase.cs` | 137 |
 | `Clear` | `SleepManager` | `void Clear()` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1893 |
 | `Clear` | `SoftBodySystem` | `void Clear()` | `YamaEngine/Physics/SoftBodySystem.cs` | 546 |
@@ -840,7 +840,7 @@
 | `Clone` | `PhysicsMaterial` | `PhysicsMaterial Clone()` | `YamaEngine/Physics/PhysicsMaterial.cs` | 341 |
 | `ClosestPoint` | `AABBShape` | `PhysicsVector3 ClosestPoint(PhysicsVector3 p)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 1496 |
 | `ClosestPoint` | `OBBShape` | `PhysicsVector3 ClosestPoint(PhysicsVector3 p)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 1567 |
-| `ClosestPointOnAABB` | `ShapeQuery` | `static Vector3 ClosestPointOnAABB(Vector3 point, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 794 |
+| `ClosestPointOnAABB` | `ShapeQuery` | `static Vector3 ClosestPointOnAABB(Vector3 point, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 789 |
 | `ClosestPointOnSegment` | `CollisionDispatcher` | `static Vector3 ClosestPointOnSegment(Vector3 point, Vector3 a, Vector3 b)` | `YamaEngine/Physics/CollisionDispatcher.cs` | 995 |
 | `ClosestPointOnTriangle` | `CollisionUtils` | `static Vector3 ClosestPointOnTriangle(Vector3 p, Vector3 a, Vector3 b, Vector3 c)` | `YamaEngine/Physics/PhysicsSystem.cs` | 140 |
 | `ClosestPointToOrigin` | `NarrowphaseSystem` | `Vector3 ClosestPointToOrigin()` | `YamaEngine/Physics/NarrowphaseSystem.cs` | 678 |
@@ -880,7 +880,7 @@
 | `CollisionFilterMatrix` | `CollisionFilterMatrix` | `CollisionFilterMatrix(int numLayers)` | `YamaEngine/Physics/BroadphaseReal.cs` | 998 |
 | `CollisionGroup` | `RagdollBone` | `int CollisionGroup` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 183 |
 | `CollisionGroup` | `RigidBody` | `int CollisionGroup` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 108 |
-| `CollisionGroup` | `ShapeInstance` | `int CollisionGroup = 1` | `YamaEngine/Physics/ShapeDatabase.cs` | 870 |
+| `CollisionGroup` | `ShapeInstance` | `int CollisionGroup = 1` | `YamaEngine/Physics/ShapeDatabase.cs` | 865 |
 | `CollisionGroups` | `ParticleData` | `int[] CollisionGroups` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 207 |
 | `CollisionLayer` | `BodyDebugData` | `int CollisionLayer` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2205 |
 | `CollisionLayer` | `BodyDesc` | `int CollisionLayer` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 1206 |
@@ -901,7 +901,7 @@
 | `CollisionMask` | `RigidBody` | `int CollisionMask` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 107 |
 | `CollisionMask` | `SelectedBodyInfo` | `int CollisionMask` | `YamaEngine/Physics/PhysicsDebugger.cs` | 346 |
 | `CollisionMask` | `SerializedBody` | `ushort CollisionMask = 0xFFFF` | `YamaEngine/Physics/PhysicsSerialization.cs` | 303 |
-| `CollisionMask` | `ShapeInstance` | `int CollisionMask = ~0` | `YamaEngine/Physics/ShapeDatabase.cs` | 871 |
+| `CollisionMask` | `ShapeInstance` | `int CollisionMask = ~0` | `YamaEngine/Physics/ShapeDatabase.cs` | 866 |
 | `CollisionRadius` | `ClothConfig` | `float CollisionRadius = 0.3f` | `YamaEngine/Physics/ClothDestructionSystem.cs` | 127 |
 | `CollisionRadius` | `ClothGPUSimulator` | `float CollisionRadius` | `YamaEngine/Physics/ClothDestructionSystem.cs` | 444 |
 | `CollisionRadius` | `ParticleSystemConfig` | `float CollisionRadius` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 88 |
@@ -1146,7 +1146,7 @@
 | `Count` | `PhysicsMaterialTable` | `int Count` | `YamaEngine/Physics/PhysicsMaterial.cs` | 541 |
 | `Count` | `PhysicsRenderBridge` | `int Count` | `YamaEngine/Physics/PhysicsRenderBridge.cs` | 86 |
 | `Count` | `RagdollManager` | `int Count` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 1815 |
-| `Count` | `ShapeContainer` | `int Count` | `YamaEngine/Physics/ShapeDatabase.cs` | 910 |
+| `Count` | `ShapeContainer` | `int Count` | `YamaEngine/Physics/ShapeDatabase.cs` | 905 |
 | `Count` | `ShapeDatabase` | `int Count` | `YamaEngine/Physics/ShapeDatabase.cs` | 51 |
 | `CounterChanged` | `PhysicsProfiler` | `event Action<string, long>? CounterChanged` | `YamaEngine/Physics/PhysicsProfiler.cs` | 221 |
 | `CounterEntry` | `CounterEntry` | `CounterEntry(string name)` | `YamaEngine/Physics/PhysicsProfiler.cs` | 139 |
@@ -1330,7 +1330,7 @@
 | `Data` | `ParticlePhysicsSystem` | `ParticleData Data` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 530 |
 | `Data` | `VectorField` | `Vector3[] Data` | `YamaEngine/Physics/PhysicsField.cs` | 740 |
 | `DataSizeBytes` | `SerializationResult` | `long DataSizeBytes` | `YamaEngine/Physics/PhysicsSerialization.cs` | 125 |
-| `Database` | `ShapeContainer` | `ShapeDatabase Database` | `YamaEngine/Physics/ShapeDatabase.cs` | 911 |
+| `Database` | `ShapeContainer` | `ShapeDatabase Database` | `YamaEngine/Physics/ShapeDatabase.cs` | 906 |
 | `DeactivateBody` | `PhysicsWorld` | `void DeactivateBody(uint bodyId)` | `YamaEngine/Physics/PhysicsWorld.cs` | 402 |
 | `DebrisParticleCount` | `DestructibleMaterial` | `int DebrisParticleCount = 20` | `YamaEngine/Physics/ClothDestructionSystem.cs` | 591 |
 | `DebrisSpawned` | `DestructibleComponent` | `int DebrisSpawned` | `YamaEngine/Physics/ClothDestructionSystem.cs` | 663 |
@@ -1378,7 +1378,7 @@
 | `Density` | `SPHFluidParticle` | `float Density` | `YamaEngine/Physics/FluidSimulationSystem.cs` | 55 |
 | `Density` | `SerializedMaterial` | `float Density = 1f` | `YamaEngine/Physics/PhysicsSerialization.cs` | 260 |
 | `Density` | `SerializedShape` | `float Density = 1f` | `YamaEngine/Physics/PhysicsSerialization.cs` | 229 |
-| `Density` | `ShapeInstance` | `float Density = 1f` | `YamaEngine/Physics/ShapeDatabase.cs` | 869 |
+| `Density` | `ShapeInstance` | `float Density = 1f` | `YamaEngine/Physics/ShapeDatabase.cs` | 864 |
 | `Depth` | `DestructibleChunk` | `int Depth` | `YamaEngine/Physics/ClothDestructionSystem.cs` | 609 |
 | `DepthBias` | `DebugDrawConfig` | `float DepthBias = 0.001f` | `YamaEngine/Physics/PhysicsDebugger.cs` | 266 |
 | `DepthTest` | `DebugDrawConfig` | `bool DepthTest = true` | `YamaEngine/Physics/PhysicsDebugger.cs` | 286 |
@@ -1459,7 +1459,7 @@
 | `Distance` | `ThirdPersonFollowCamera` | `float Distance` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2470 |
 | `DistanceBasedLOD` | `LODConfig` | `bool DistanceBasedLOD = true` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 936 |
 | `DistanceJoint` | `DistanceJoint` | `DistanceJoint(RigidBody bodyA, RigidBody bodyB,` | `YamaEngine/Physics/ConstraintSystem.cs` | 198 |
-| `DistanceSquaredToAABB` | `ShapeQuery` | `static float DistanceSquaredToAABB(Vector3 point, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 803 |
+| `DistanceSquaredToAABB` | `ShapeQuery` | `static float DistanceSquaredToAABB(Vector3 point, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 798 |
 | `DistanceToCamera` | `BodyLODInfo` | `float DistanceToCamera` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1009 |
 | `Distribute` | `Differential` | `void Distribute(float inputTorque, WheelComponent left, WheelComponent right)` | `YamaEngine/Physics/VehiclePhysics.cs` | 584 |
 | `Dof6SpringConstraint` | `Dof6SpringConstraint` | `Dof6SpringConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1129 |
@@ -1632,7 +1632,7 @@
 | `EntityId` | `WheeledVehicleComponent` | `int EntityId` | `YamaEngine/Physics/VehiclePhysics.cs` | 890 |
 | `EntityIdA` | `ContactPoint` | `int EntityIdA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 89 |
 | `EntityIdB` | `ContactPoint` | `int EntityIdB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 91 |
-| `EnumerateShapes` | `ShapeDatabase` | `IEnumerable<(ShapeId id, ICollisionShape shape, string? name)> EnumerateShapes()` | `YamaEngine/Physics/ShapeDatabase.cs` | 604 |
+| `EnumerateShapes` | `ShapeDatabase` | `IEnumerable<(ShapeId id, ICollisionShape shape, string? name)> EnumerateShapes()` | `YamaEngine/Physics/ShapeDatabase.cs` | 599 |
 | `Enumerator` | `Enumerator` | `Enumerator(SpanRef<T> span)` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 501 |
 | `Equals` | `AABB` | `bool Equals(AABB other)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 105 |
 | `Equals` | `AABB` | `override bool Equals(object? obj)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 106 |
@@ -1678,7 +1678,7 @@
 | `Expand` | `AABBShape` | `void Expand(PhysicsVector3 v)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 1514 |
 | `Expand` | `EPA` | `static EPAContactInfo Expand(` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 1322 |
 | `Explosion` | `ParticleEffectPresets` | `static ParticleEmitterConfig Explosion` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 1139 |
-| `ExportAll` | `ShapeDatabase` | `List<ShapeExportData> ExportAll()` | `YamaEngine/Physics/ShapeDatabase.cs` | 622 |
+| `ExportAll` | `ShapeDatabase` | `List<ShapeExportData> ExportAll()` | `YamaEngine/Physics/ShapeDatabase.cs` | 617 |
 | `ExportCSV` | `PhysicsProfiler` | `string ExportCSV()` | `YamaEngine/Physics/PhysicsProfiler.cs` | 550 |
 | `ExportSectionsCSV` | `PhysicsProfiler` | `string ExportSectionsCSV()` | `YamaEngine/Physics/PhysicsProfiler.cs` | 567 |
 | `ExportToBullet` | `PhysicsSceneExporter` | `string ExportToBullet(PhysicsSceneData scene)` | `YamaEngine/Physics/PhysicsSerialization.cs` | 2356 |
@@ -1873,7 +1873,7 @@
 | `GetAABB` | `PlaneShape` | `void GetAABB(Vector3 position, Quaternion rotation, out Vector3 min, out Vector3 max)` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1379 |
 | `GetAABB` | `RagdollBone` | `void GetAABB(out Vector3 min, out Vector3 max)` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 211 |
 | `GetAABB` | `RagdollPhysicsSystem` | `void GetAABB(out Vector3 min, out Vector3 max)` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 1715 |
-| `GetAABB` | `ShapeContainer` | `void GetAABB(Vector3 bodyPos, Quaternion bodyRot, out Vector3 min, out Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 1013 |
+| `GetAABB` | `ShapeContainer` | `void GetAABB(Vector3 bodyPos, Quaternion bodyRot, out Vector3 min, out Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 1008 |
 | `GetAABB` | `ShapeDatabase` | `bool GetAABB(ShapeId id, Vector3 position, Quaternion rotation,` | `YamaEngine/Physics/ShapeDatabase.cs` | 292 |
 | `GetAABB` | `SphereShape` | `void GetAABB(Vector3 position, Quaternion rotation, out Vector3 min, out Vector3 max)` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1090 |
 | `GetActiveIndices` | `ParticleData` | `List<int> GetActiveIndices()` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 269 |
@@ -1913,7 +1913,7 @@
 | `GetCenter` | `RagdollPhysicsSystem` | `Vector3 GetCenter()` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 1695 |
 | `GetCenter` | `ShapeSupport` | `Vector3 GetCenter()` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1881 |
 | `GetCenter` | `TriangleShape` | `Vector3 GetCenter()` | `YamaEngine/Physics/NarrowphaseSystem.cs` | 1240 |
-| `GetCenterOfMass` | `ShapeContainer` | `Vector3 GetCenterOfMass()` | `YamaEngine/Physics/ShapeDatabase.cs` | 952 |
+| `GetCenterOfMass` | `ShapeContainer` | `Vector3 GetCenterOfMass()` | `YamaEngine/Physics/ShapeDatabase.cs` | 947 |
 | `GetChassisOrientation` | `VehiclePhysicsSystem` | `Quaternion GetChassisOrientation()` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 446 |
 | `GetChassisPosition` | `VehiclePhysicsSystem` | `Vector3 GetChassisPosition()` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 440 |
 | `GetChassisVelocity` | `VehiclePhysicsSystem` | `Vector3 GetChassisVelocity()` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 452 |
@@ -1973,7 +1973,7 @@
 | `GetHeightField` | `RippleField` | `float[] GetHeightField()` | `YamaEngine/Physics/EnhancedFluidSystem.cs` | 205 |
 | `GetHistory` | `JobSystemMonitor` | `double[] GetHistory()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1807 |
 | `GetInduction` | `ElectromagneticInductionCalculator` | `ElectromagneticInduction? GetInduction(int bodyId)` | `YamaEngine/Physics/MagnetismSystem.cs` | 877 |
-| `GetInertiaTensor` | `ShapeContainer` | `Matrix4x4 GetInertiaTensor()` | `YamaEngine/Physics/ShapeDatabase.cs` | 959 |
+| `GetInertiaTensor` | `ShapeContainer` | `Matrix4x4 GetInertiaTensor()` | `YamaEngine/Physics/ShapeDatabase.cs` | 954 |
 | `GetInterpolatedPosition` | `RigidbodyComponent` | `Vector3 GetInterpolatedPosition(float t)` | `YamaEngine/Physics/UnityRigidbodySystem.cs` | 404 |
 | `GetInterpolatedRotation` | `RigidbodyComponent` | `Quaternion GetInterpolatedRotation(float t)` | `YamaEngine/Physics/UnityRigidbodySystem.cs` | 417 |
 | `GetIterations` | `LODConfig` | `int GetIterations(PhysicsLOD lod)` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 965 |
@@ -2057,7 +2057,7 @@
 | `GetStats` | `MagnetismSystem` | `void GetStats(out int sourceCount, out int bodyCount, out int activeSources,` | `YamaEngine/Physics/MagnetismSystem.cs` | 735 |
 | `GetStats` | `ParticlePhysicsSystem` | `void GetStats(out int activeCount, out int maxActive, out float stepTime,` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 1097 |
 | `GetStats` | `PhysicsJobSystem` | `JobStats GetStats()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1115 |
-| `GetStats` | `ShapeDatabase` | `void GetStats(out int totalCount, out int namedCount, out int cacheCount,` | `YamaEngine/Physics/ShapeDatabase.cs` | 587 |
+| `GetStats` | `ShapeDatabase` | `void GetStats(out int totalCount, out int namedCount, out int cacheCount,` | `YamaEngine/Physics/ShapeDatabase.cs` | 582 |
 | `GetStats` | `WindFieldSystem` | `void GetStats(out int zoneCount, out int bodyCount, out float totalForce,` | `YamaEngine/Physics/WindFieldSystem.cs` | 874 |
 | `GetStress` | `DestructionSystem` | `float GetStress(int bodyId)` | `YamaEngine/Physics/DestructionSystem.cs` | 331 |
 | `GetSubmersion` | `WaterBody` | `float GetSubmersion(Vector3 point)` | `YamaEngine/Physics/BuoyancySystem.cs` | 319 |
@@ -2095,7 +2095,7 @@
 | `GetTexture` | `VectorField` | `RHITexture? GetTexture()` | `YamaEngine/Physics/PhysicsField.cs` | 824 |
 | `GetTornConstraintCount` | `ClothSimulationSystem` | `int GetTornConstraintCount()` | `YamaEngine/Physics/ClothSimulationSystem.cs` | 473 |
 | `GetTorqueAtRPM` | `EngineModel` | `float GetTorqueAtRPM(float rpm)` | `YamaEngine/Physics/VehiclePhysics.cs` | 439 |
-| `GetTotalMass` | `ShapeContainer` | `float GetTotalMass()` | `YamaEngine/Physics/ShapeDatabase.cs` | 945 |
+| `GetTotalMass` | `ShapeContainer` | `float GetTotalMass()` | `YamaEngine/Physics/ShapeDatabase.cs` | 940 |
 | `GetTotalRatio` | `Drivetrain` | `float GetTotalRatio()` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 110 |
 | `GetTransform` | `RigidBody` | `PhysicsTransform GetTransform()` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 175 |
 | `GetTuningAdvice` | `TuningAdvice` | `TuningAdvice GetTuningAdvice(` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1590 |
@@ -2120,7 +2120,7 @@
 | `GetWindVector` | `WindZone` | `Vector3 GetWindVector(Vector3 point, float time)` | `YamaEngine/Physics/WindFieldSystem.cs` | 167 |
 | `GetWindZone` | `WindFieldSystem` | `WindZone? GetWindZone(int zoneId)` | `YamaEngine/Physics/WindFieldSystem.cs` | 525 |
 | `GetWorkerStats` | `PhysicsJobSystem` | `(int id, long jobs, double activeMs, double idleMs, double utilization)[] GetWorkerStats()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1142 |
-| `GetWorldAABB` | `ShapeInstance` | `void GetWorldAABB(ShapeDatabase db, Vector3 bodyPos, Quaternion bodyRot,` | `YamaEngine/Physics/ShapeDatabase.cs` | 882 |
+| `GetWorldAABB` | `ShapeInstance` | `void GetWorldAABB(ShapeDatabase db, Vector3 bodyPos, Quaternion bodyRot,` | `YamaEngine/Physics/ShapeDatabase.cs` | 877 |
 | `GetWorldAnchorA` | `PhysicsJoint` | `PhysicsVector3 GetWorldAnchorA()` | `YamaEngine/Physics/ConstraintSystem.cs` | 142 |
 | `GetWorldAnchorB` | `PhysicsJoint` | `PhysicsVector3 GetWorldAnchorB()` | `YamaEngine/Physics/ConstraintSystem.cs` | 153 |
 | `GetWorldBounds` | `PhysicsWorld` | `(Vector3 min, Vector3 max) GetWorldBounds(uint bodyId)` | `YamaEngine/Physics/PhysicsWorld.cs` | 408 |
@@ -2307,7 +2307,7 @@
 | `Id` | `SerializedConstraint` | `int Id` | `YamaEngine/Physics/PhysicsSerialization.cs` | 314 |
 | `Id` | `SerializedMaterial` | `int Id` | `YamaEngine/Physics/PhysicsSerialization.cs` | 256 |
 | `Id` | `SerializedShape` | `int Id` | `YamaEngine/Physics/PhysicsSerialization.cs` | 210 |
-| `Id` | `ShapeExportData` | `int Id` | `YamaEngine/Physics/ShapeDatabase.cs` | 727 |
+| `Id` | `ShapeExportData` | `int Id` | `YamaEngine/Physics/ShapeDatabase.cs` | 722 |
 | `Id` | `WaterBody` | `int Id` | `YamaEngine/Physics/BuoyancySystem.cs` | 212 |
 | `Id` | `WindZone` | `int Id` | `YamaEngine/Physics/WindFieldSystem.cs` | 72 |
 | `IdleRPM` | `EngineModel` | `float IdleRPM = 800f` | `YamaEngine/Physics/VehiclePhysics.cs` | 407 |
@@ -2373,7 +2373,7 @@
 | `Instance` | `PhysXPhysicsSystem` | `static PhysXPhysicsSystem Instance` | `YamaEngine/Physics/PhysXIntegration.cs` | 467 |
 | `Instance` | `PhysicsWorldReal` | `static PhysicsWorldReal? Instance` | `YamaEngine/Physics/PhysicsWorldReal.cs` | 78 |
 | `Instance` | `RagdollController` | `RagdollInstance Instance` | `YamaEngine/Physics/RagdollSystem.cs` | 594 |
-| `Instances` | `ShapeContainer` | `IReadOnlyList<ShapeInstance> Instances` | `YamaEngine/Physics/ShapeDatabase.cs` | 909 |
+| `Instances` | `ShapeContainer` | `IReadOnlyList<ShapeInstance> Instances` | `YamaEngine/Physics/ShapeDatabase.cs` | 904 |
 | `Integrate` | `RK4Integrator` | `void Integrate(RigidBody body, float dt)` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 502 |
 | `Integrate` | `RagdollBone` | `void Integrate(float dt, Vector3 gravity)` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 339 |
 | `Integrate` | `SymplecticEulerIntegrator` | `void Integrate(RigidBody body, float dt)` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 381 |
@@ -2567,7 +2567,7 @@
 | `IsTrigger` | `CollisionEvent` | `bool IsTrigger` | `YamaEngine/Physics/UnityCollisionEventsSystem.cs` | 73 |
 | `IsTrigger` | `EnhancedPhysicsBody` | `bool IsTrigger` | `YamaEngine/Physics/PhysicsEngineEnhanced.cs` | 52 |
 | `IsTrigger` | `SelectedBodyInfo` | `bool IsTrigger` | `YamaEngine/Physics/PhysicsDebugger.cs` | 358 |
-| `IsTrigger` | `ShapeInstance` | `bool IsTrigger` | `YamaEngine/Physics/ShapeDatabase.cs` | 872 |
+| `IsTrigger` | `ShapeInstance` | `bool IsTrigger` | `YamaEngine/Physics/ShapeDatabase.cs` | 867 |
 | `IsUnderwater` | `BuoyancySystem` | `bool IsUnderwater(Vector3 point)` | `YamaEngine/Physics/BuoyancySystem.cs` | 514 |
 | `IsValid` | `BodyHandle` | `bool IsValid` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 100 |
 | `IsValid` | `PhysicsSceneHandle` | `bool IsValid` | `YamaEngine/Physics/UnityPhysicsSceneSystem.cs` | 76 |
@@ -2812,7 +2812,7 @@
 | `LocalInertiaTensor` | `RagdollBone` | `Matrix4x4 LocalInertiaTensor = Matrix4x4.Identity` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 161 |
 | `LocalOffset` | `PhysicsShapeInfo` | `Vector3 LocalOffset` | `YamaEngine/Physics/PhysicsSerialization.cs` | 2291 |
 | `LocalOffset` | `SerializedShape` | `Vector3 LocalOffset` | `YamaEngine/Physics/PhysicsSerialization.cs` | 227 |
-| `LocalOffset` | `ShapeInstance` | `Vector3 LocalOffset` | `YamaEngine/Physics/ShapeDatabase.cs` | 867 |
+| `LocalOffset` | `ShapeInstance` | `Vector3 LocalOffset` | `YamaEngine/Physics/ShapeDatabase.cs` | 862 |
 | `LocalPivotA` | `BallConstraint` | `Vector3 LocalPivotA` | `YamaEngine/Physics/Constraints.cs` | 176 |
 | `LocalPivotA` | `DistanceConstraint` | `Vector3 LocalPivotA` | `YamaEngine/Physics/Constraints.cs` | 276 |
 | `LocalPivotA` | `HingeConstraint` | `Vector3 LocalPivotA` | `YamaEngine/Physics/Constraints.cs` | 206 |
@@ -2823,7 +2823,7 @@
 | `LocalPivotB` | `SliderConstraint` | `Vector3 LocalPivotB` | `YamaEngine/Physics/Constraints.cs` | 244 |
 | `LocalRotation` | `PhysicsShapeInfo` | `Quaternion LocalRotation = Quaternion.Identity` | `YamaEngine/Physics/PhysicsSerialization.cs` | 2292 |
 | `LocalRotation` | `SerializedShape` | `Quaternion LocalRotation = Quaternion.Identity` | `YamaEngine/Physics/PhysicsSerialization.cs` | 228 |
-| `LocalRotation` | `ShapeInstance` | `Quaternion LocalRotation = Quaternion.Identity` | `YamaEngine/Physics/ShapeDatabase.cs` | 868 |
+| `LocalRotation` | `ShapeInstance` | `Quaternion LocalRotation = Quaternion.Identity` | `YamaEngine/Physics/ShapeDatabase.cs` | 863 |
 | `LocalRotationA` | `Dof6SpringConstraint` | `PhysicsQuaternion LocalRotationA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1116 |
 | `LocalRotationB` | `Dof6SpringConstraint` | `PhysicsQuaternion LocalRotationB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1117 |
 | `LocalShapeAxis` | `RagdollBone` | `Vector3 LocalShapeAxis = Vector3.UnitY;  // 胶囊沿哪个轴` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 167 |
@@ -3128,7 +3128,7 @@
 | `Name` | `SerializedConstraint` | `string Name = string.Empty` | `YamaEngine/Physics/PhysicsSerialization.cs` | 315 |
 | `Name` | `SerializedMaterial` | `string Name = string.Empty` | `YamaEngine/Physics/PhysicsSerialization.cs` | 257 |
 | `Name` | `SerializedShape` | `string Name = string.Empty` | `YamaEngine/Physics/PhysicsSerialization.cs` | 211 |
-| `Name` | `ShapeExportData` | `string? Name` | `YamaEngine/Physics/ShapeDatabase.cs` | 728 |
+| `Name` | `ShapeExportData` | `string? Name` | `YamaEngine/Physics/ShapeDatabase.cs` | 723 |
 | `Name` | `SimpleActionJob` | `string Name` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1733 |
 | `Name` | `SleepCheckJob` | `string Name` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 559 |
 | `Name` | `TankExtension` | `string Name` | `YamaEngine/Physics/VehiclePhysics.cs` | 834 |
@@ -3493,7 +3493,7 @@
 | `PointB` | `ClothCollider` | `Vector3 PointB` | `YamaEngine/Physics/UnityClothSystem.cs` | 97 |
 | `PointConstraint` | `PointConstraint` | `PointConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 615 |
 | `PointCount` | `NarrowphaseContactManifold` | `int PointCount` | `YamaEngine/Physics/NarrowphaseSystem.cs` | 44 |
-| `PointInAABB` | `ShapeQuery` | `static bool PointInAABB(Vector3 point, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 786 |
+| `PointInAABB` | `ShapeQuery` | `static bool PointInAABB(Vector3 point, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 781 |
 | `PointJoint` | `PointJoint` | `PointJoint(RigidBody bodyA, RigidBody bodyB,` | `YamaEngine/Physics/ConstraintSystem.cs` | 1157 |
 | `Points` | `ContactManifold` | `List<ContactPoint> Points = new List<ContactPoint>()` | `YamaEngine/Physics/CollisionSolverReal.cs` | 125 |
 | `Points` | `FlagPhysics` | `Vector3[] Points` | `YamaEngine/Physics/WindFieldSystem.cs` | 1024 |
@@ -3693,7 +3693,7 @@
 | `Range` | `MagneticSource` | `float Range = float.MaxValue; // 影响范围` | `YamaEngine/Physics/MagnetismSystem.cs` | 65 |
 | `Ratio` | `GearConstraint` | `float Ratio` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1242 |
 | `Ratio` | `PulleyConstraint` | `float Ratio = 1.0f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1288 |
-| `RayAABB` | `ShapeQuery` | `static bool RayAABB(Vector3 origin, Vector3 direction, Vector3 min, Vector3 max,` | `YamaEngine/Physics/ShapeDatabase.cs` | 810 |
+| `RayAABB` | `ShapeQuery` | `static bool RayAABB(Vector3 origin, Vector3 direction, Vector3 min, Vector3 max,` | `YamaEngine/Physics/ShapeDatabase.cs` | 805 |
 | `RayMesh` | `CollisionUtils` | `static bool RayMesh(Ray r, Vector3[] verts, int[] indices, out float t, out int tri)` | `YamaEngine/Physics/PhysicsSystem.cs` | 132 |
 | `RayTriangle` | `CollisionUtils` | `static bool RayTriangle(Ray r, Vector3 v0, Vector3 v1, Vector3 v2, out float t)` | `YamaEngine/Physics/PhysicsSystem.cs` | 123 |
 | `Raycast` | `AABB` | `bool Raycast(Vector3 origin, Vector3 dir, out float tmin)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 110 |
@@ -3807,7 +3807,7 @@
 | `Remove` | `ForceRegistry` | `void Remove(BodyHandle body, IForceGenerator generator)` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 674 |
 | `Remove` | `PhysicsMaterialTable` | `bool Remove(string name)` | `YamaEngine/Physics/PhysicsMaterial.cs` | 533 |
 | `Remove` | `RagdollManager` | `bool Remove(int id)` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 1866 |
-| `Remove` | `ShapeContainer` | `bool Remove(ShapeInstance instance)` | `YamaEngine/Physics/ShapeDatabase.cs` | 931 |
+| `Remove` | `ShapeContainer` | `bool Remove(ShapeInstance instance)` | `YamaEngine/Physics/ShapeDatabase.cs` | 926 |
 | `Remove` | `SpatialHash` | `void Remove(int bodyId)` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1235 |
 | `Remove` | `SpatialHashGrid` | `void Remove(int objectId)` | `YamaEngine/Physics/BroadphaseReal.cs` | 798 |
 | `RemoveAbsorbedParticles` | `FluidSimulationSystem` | `void RemoveAbsorbedParticles()` | `YamaEngine/Physics/FluidSimulationSystem.cs` | 552 |
@@ -4106,7 +4106,7 @@
 | `ScreenSizeBasedLOD` | `LODConfig` | `bool ScreenSizeBasedLOD = false` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 944 |
 | `SeaWater` | `FluidProperties` | `static FluidProperties SeaWater` | `YamaEngine/Physics/BuoyancySystem.cs` | 80 |
 | `SectionRecorded` | `PhysicsProfiler` | `event Action<string, ProfileSectionType, double>? SectionRecorded` | `YamaEngine/Physics/PhysicsProfiler.cs` | 220 |
-| `SegmentAABB` | `ShapeQuery` | `static bool SegmentAABB(Vector3 p0, Vector3 p1, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 845 |
+| `SegmentAABB` | `ShapeQuery` | `static bool SegmentAABB(Vector3 p0, Vector3 p1, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 840 |
 | `SegmentCount` | `RopeSimulationSystem` | `int SegmentCount` | `YamaEngine/Physics/RopeSimulationSystem.cs` | 70 |
 | `SelectBody` | `PhysicsDebugger` | `void SelectBody(int bodyId, SelectedBodyInfo info)` | `YamaEngine/Physics/PhysicsDebugger.cs` | 1086 |
 | `SelectedBodies` | `PhysicsDebugger` | `IReadOnlyDictionary<int, SelectedBodyInfo> SelectedBodies` | `YamaEngine/Physics/PhysicsDebugger.cs` | 399 |
@@ -4243,7 +4243,7 @@
 | `ShapeColorSleeping` | `DebugDrawConfig` | `Vector4 ShapeColorSleeping = DebugColors.Blue` | `YamaEngine/Physics/PhysicsDebugger.cs` | 222 |
 | `ShapeColorStatic` | `DebugDrawConfig` | `Vector4 ShapeColorStatic = DebugColors.Gray` | `YamaEngine/Physics/PhysicsDebugger.cs` | 224 |
 | `ShapeColorTrigger` | `DebugDrawConfig` | `Vector4 ShapeColorTrigger = DebugColors.Yellow` | `YamaEngine/Physics/PhysicsDebugger.cs` | 225 |
-| `ShapeContainer` | `ShapeContainer` | `ShapeContainer(ShapeDatabase db)` | `YamaEngine/Physics/ShapeDatabase.cs` | 913 |
+| `ShapeContainer` | `ShapeContainer` | `ShapeContainer(ShapeDatabase db)` | `YamaEngine/Physics/ShapeDatabase.cs` | 908 |
 | `ShapeCount` | `SerializationResult` | `int ShapeCount` | `YamaEngine/Physics/PhysicsSerialization.cs` | 122 |
 | `ShapeHandle` | `ShapeHandle` | `ShapeHandle(IntPtr v)` | `YamaEngine/Physics/JoltPhysicsBridge.cs` | 292 |
 | `ShapeId` | `BodyDesc` | `int ShapeId` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 1209 |
@@ -4252,10 +4252,10 @@
 | `ShapeId` | `SerializedBody` | `int ShapeId = -1` | `YamaEngine/Physics/PhysicsSerialization.cs` | 288 |
 | `ShapeId` | `SerializedSubShape` | `int ShapeId` | `YamaEngine/Physics/PhysicsSerialization.cs` | 235 |
 | `ShapeId` | `ShapeId` | `ShapeId(int value)` | `YamaEngine/Physics/ShapeDatabase.cs` | 30 |
-| `ShapeId` | `ShapeInstance` | `ShapeId ShapeId` | `YamaEngine/Physics/ShapeDatabase.cs` | 866 |
+| `ShapeId` | `ShapeInstance` | `ShapeId ShapeId` | `YamaEngine/Physics/ShapeDatabase.cs` | 861 |
 | `ShapeIndexA` | `ContactPoint` | `int ShapeIndexA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 44 |
 | `ShapeIndexB` | `ContactPoint` | `int ShapeIndexB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 47 |
-| `ShapeInstance` | `ShapeInstance` | `ShapeInstance(ShapeId shapeId, Vector3? offset = null, Quaternion? rotation = null)` | `YamaEngine/Physics/ShapeDatabase.cs` | 874 |
+| `ShapeInstance` | `ShapeInstance` | `ShapeInstance(ShapeId shapeId, Vector3? offset = null, Quaternion? rotation = null)` | `YamaEngine/Physics/ShapeDatabase.cs` | 869 |
 | `ShapeName` | `SelectedBodyInfo` | `string ShapeName = string.Empty` | `YamaEngine/Physics/PhysicsDebugger.cs` | 349 |
 | `ShapeSettingsHandle` | `ShapeSettingsHandle` | `ShapeSettingsHandle(IntPtr v)` | `YamaEngine/Physics/JoltPhysicsBridge.cs` | 281 |
 | `ShapeSupport` | `ShapeSupport` | `ShapeSupport(ICollisionShape shape, Vector3 position, Quaternion rotation)` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1872 |
@@ -4484,7 +4484,7 @@
 | `Sphere` | `ForceFieldShape` | `static ForceFieldShape Sphere(Vector3 center, float radius)` | `YamaEngine/Physics/ForceFieldSystem.cs` | 123 |
 | `Sphere` | `PhysicsFieldVolume` | `static PhysicsFieldVolume Sphere(Vector3 center, float radius,` | `YamaEngine/Physics/PhysicsField.cs` | 144 |
 | `Sphere` | `RigidColliderProxy` | `static RigidColliderProxy Sphere(Vector3 center, float radius, float inverseMass = 0f)` | `YamaEngine/Physics/SoftBodyPhysicsSystem.cs` | 83 |
-| `SphereAABB` | `ShapeQuery` | `static bool SphereAABB(Vector3 center, float radius, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 839 |
+| `SphereAABB` | `ShapeQuery` | `static bool SphereAABB(Vector3 center, float radius, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 834 |
 | `SphereBox` | `CollisionDispatcher` | `static void SphereBox(ref CollisionQueryInput input, ref CollisionQueryOutput output)` | `YamaEngine/Physics/CollisionDispatcher.cs` | 436 |
 | `SphereCapsule` | `CollisionDispatcher` | `static void SphereCapsule(ref CollisionQueryInput input, ref CollisionQueryOutput output)` | `YamaEngine/Physics/CollisionDispatcher.cs` | 491 |
 | `SphereCast` | `PhysicsEngineEnhanced` | `RayHitEnhanced? SphereCast(Vector3 origin, float radius, Vector3 direction, float maxDist)` | `YamaEngine/Physics/PhysicsEngineEnhanced.cs` | 538 |
@@ -4911,7 +4911,7 @@
 | `Type` | `SerializedConstraint` | `SerializationConstraintType Type` | `YamaEngine/Physics/PhysicsSerialization.cs` | 316 |
 | `Type` | `SerializedShape` | `CollisionShapeType Type` | `YamaEngine/Physics/PhysicsSerialization.cs` | 212 |
 | `Type` | `Shape` | `abstract ShapeType Type` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 2143 |
-| `Type` | `ShapeExportData` | `CollisionShapeType Type` | `YamaEngine/Physics/ShapeDatabase.cs` | 729 |
+| `Type` | `ShapeExportData` | `CollisionShapeType Type` | `YamaEngine/Physics/ShapeDatabase.cs` | 724 |
 | `Type` | `SoftBodySpring` | `SoftBodySpringType Type` | `YamaEngine/Physics/SoftBodyPhysicsSystem.cs` | 53 |
 | `Type` | `SoftSpring` | `SpringType Type` | `YamaEngine/Physics/SoftBodySystem.cs` | 49 |
 | `Type` | `SphereShape` | `override ShapeType Type` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1084 |
@@ -5135,7 +5135,7 @@
 | `Volume` | `NoiseField` | `PhysicsFieldVolume Volume` | `YamaEngine/Physics/PhysicsField.cs` | 677 |
 | `Volume` | `PlaneShape` | `float Volume` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1374 |
 | `Volume` | `RadialVectorField` | `PhysicsFieldVolume Volume` | `YamaEngine/Physics/PhysicsField.cs` | 572 |
-| `Volume` | `ShapeExportData` | `float Volume` | `YamaEngine/Physics/ShapeDatabase.cs` | 730 |
+| `Volume` | `ShapeExportData` | `float Volume` | `YamaEngine/Physics/ShapeDatabase.cs` | 725 |
 | `Volume` | `SphereShape` | `float Volume` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1086 |
 | `Volume` | `UniformVectorField` | `PhysicsFieldVolume Volume` | `YamaEngine/Physics/PhysicsField.cs` | 541 |
 | `Volume` | `VectorField` | `PhysicsFieldVolume Volume` | `YamaEngine/Physics/PhysicsField.cs` | 728 |

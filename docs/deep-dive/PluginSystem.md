@@ -9,25 +9,25 @@
 | --- | --- |
 | C# 文件 | 8 |
 | 类型声明 | 115 |
-| 公开/受保护成员 | 904 |
+| 公开/受保护成员 | 903 |
 | 源码行数 | 8070 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 18 |
-| 平均成员/类型 | 7.86 |
+| 平均成员/类型 | 7.85 |
 
 ---
 
 ## 结构画像
 
 本组共 115 个类型声明，类型形态分布：`class` 85、`enum` 20、`interface` 9、`struct` 1。
-公开/受保护成员 904 个，平均每个类型 7.86 个。
+公开/受保护成员 903 个，平均每个类型 7.85 个。
 命名空间分布：`YamaEngine.PluginSystem` 115。
 
 ## 文件清单（按行数降序）
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 1477 | 18 | 202 |
+| `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 1477 | 18 | 201 |
 | `YamaEngine/PluginSystem/ModSystem.cs` | 1136 | 12 | 143 |
 | `YamaEngine/PluginSystem/ScriptHotReloadSystem.cs` | 1102 | 13 | 98 |
 | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 1073 | 13 | 142 |
@@ -125,7 +125,7 @@
 | `IPlugin` | `interface` | 0 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 706 |
 | `PluginContext` | `class` | 11 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 722 |
 | `PluginBase` | `class` | 18 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 748 |
-| `PluginLoadContext` | `class` | 9 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 809 |
+| `PluginLoadContext` | `class` | 8 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 809 |
 | `LoadedPlugin` | `class` | 10 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 901 |
 | `PluginManager` | `class` | 37 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 921 |
 | `EventPriority` | `enum` | 0 | `YamaEngine/PluginSystem/PluginEventSystem.cs` | 27 |

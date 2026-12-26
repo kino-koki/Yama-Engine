@@ -23,8 +23,8 @@
 | `Actions` | `InputActionMapReal` | `Dictionary<string, InputActionReal> Actions` | `YamaEngine/Input/InputActionMapReal.cs` | 46 |
 | `ActiveControlScheme` | `PlayerInputComponent` | `string? ActiveControlScheme` | `YamaEngine/Input/EnhancedInputSystem.cs` | 989 |
 | `ActiveTouchCount` | `TouchDevice` | `int ActiveTouchCount` | `YamaEngine/Input/InputSystemReal.cs` | 908 |
-| `Add` | `Add` | `Add(float offset = 0.0f)` | `YamaEngine/Input/InputActionMapReal.cs` | 741 |
-| `Add` | `ProcessorChain` | `void Add(IInputProcessorReal processor)` | `YamaEngine/Input/InputActionMapReal.cs` | 778 |
+| `Add` | `Add` | `Add(float offset = 0.0f)` | `YamaEngine/Input/InputActionMapReal.cs` | 738 |
+| `Add` | `ProcessorChain` | `void Add(IInputProcessorReal processor)` | `YamaEngine/Input/InputActionMapReal.cs` | 775 |
 | `AddAction` | `InputActionMapReal` | `void AddAction(InputActionReal action)` | `YamaEngine/Input/InputActionMapReal.cs` | 58 |
 | `AddBinding` | `InputActionReal` | `void AddBinding(string path, float scale = 1.0f)` | `YamaEngine/Input/InputSystemReal.cs` | 1417 |
 | `AddBinding` | `InputMappingContext` | `InputMappingContext AddBinding(string actionName, KeyBinding binding)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 277 |
@@ -38,7 +38,7 @@
 | `ApplyDeadzone` | `GamepadDevice` | `static void ApplyDeadzone(float inputX, float inputY, float deadzone,` | `YamaEngine/Input/InputSystemReal.cs` | 706 |
 | `ApplyTriggerCurve` | `GamepadAxisProcessor` | `bool ApplyTriggerCurve` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1568 |
 | `Axis` | `KeyBinding` | `InputAxis Axis` | `YamaEngine/Input/EnhancedInputSystem.cs` | 99 |
-| `AxisDeadzone` | `AxisDeadzone` | `AxisDeadzone(float min = 0.1f, float max = 0.9f)` | `YamaEngine/Input/InputActionMapReal.cs` | 652 |
+| `AxisDeadzone` | `AxisDeadzone` | `AxisDeadzone(float min = 0.1f, float max = 0.9f)` | `YamaEngine/Input/InputActionMapReal.cs` | 649 |
 | `AxisDirection` | `KeyBinding` | `InputAxisDirection AxisDirection` | `YamaEngine/Input/EnhancedInputSystem.cs` | 102 |
 | `AxisProcessor` | `EnhancedInputSystem` | `GamepadAxisProcessor AxisProcessor` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1651 |
 | `AxisThreshold` | `KeyBinding` | `float AxisThreshold` | `YamaEngine/Input/EnhancedInputSystem.cs` | 105 |
@@ -56,29 +56,29 @@
 | `Bindings` | `InputActionReal` | `List<InputActionBinding> Bindings` | `YamaEngine/Input/InputSystemReal.cs` | 1295 |
 | `BlocksInput` | `InputContext` | `bool BlocksInput` | `YamaEngine/Input/InputSystem.cs` | 116 |
 | `BoolValue` | `InputEvent` | `bool BoolValue` | `YamaEngine/Input/InputActionMapReal.cs` | 29 |
-| `BuildPath` | `InputActionBindingReal` | `string BuildPath()` | `YamaEngine/Input/InputActionMapReal.cs` | 294 |
+| `BuildPath` | `InputActionBindingReal` | `string BuildPath()` | `YamaEngine/Input/InputActionMapReal.cs` | 291 |
 | `Cancel` | `InputActionNames` | `const string Cancel     = "Cancel"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 52 |
 | `CancelIMEComposition` | `KeyboardDevice` | `void CancelIMEComposition()` | `YamaEngine/Input/InputSystemReal.cs` | 269 |
 | `CancelRebind` | `InputRebindingReal` | `void CancelRebind()` | `YamaEngine/Input/InputRebindingReal.cs` | 332 |
 | `CancelTouch` | `TouchDevice` | `void CancelTouch(int touchId)` | `YamaEngine/Input/InputSystemReal.cs` | 955 |
 | `Category` | `InputAction` | `string Category` | `YamaEngine/Input/InputSystem.cs` | 49 |
 | `Clamp` | `InputModifier` | `static InputModifier Clamp(float min = -1f, float max = 1f)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 416 |
-| `Clear` | `ProcessorChain` | `void Clear()` | `YamaEngine/Input/InputActionMapReal.cs` | 796 |
+| `Clear` | `ProcessorChain` | `void Clear()` | `YamaEngine/Input/InputActionMapReal.cs` | 793 |
 | `ClearAllInput` | `InputSystem` | `void ClearAllInput()` | `YamaEngine/Input/InputSystem.cs` | 441 |
 | `ClearAllTouches` | `TouchDevice` | `void ClearAllTouches()` | `YamaEngine/Input/InputSystemReal.cs` | 1047 |
 | `ClearBindings` | `InputMappingContext` | `void ClearBindings()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 326 |
 | `ClearModifiers` | `PlayerInputComponent` | `void ClearModifiers(string actionName)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1081 |
-| `CompositeType` | `InputActionBindingReal` | `CompositeBindingType CompositeType` | `YamaEngine/Input/InputActionMapReal.cs` | 255 |
+| `CompositeType` | `InputActionBindingReal` | `CompositeBindingType CompositeType` | `YamaEngine/Input/InputActionMapReal.cs` | 252 |
 | `Condition` | `KeyBinding` | `Func<bool>? Condition` | `YamaEngine/Input/EnhancedInputSystem.cs` | 126 |
 | `Confirm` | `InputActionNames` | `const string Confirm    = "Confirm"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 51 |
 | `ConfirmRebind` | `InputRebindingReal` | `void ConfirmRebind()` | `YamaEngine/Input/InputRebindingReal.cs` | 347 |
 | `ControlName` | `InputActionBinding` | `string ControlName` | `YamaEngine/Input/InputSystemReal.cs` | 1267 |
-| `ControlName` | `InputActionBindingReal` | `string ControlName` | `YamaEngine/Input/InputActionMapReal.cs` | 243 |
+| `ControlName` | `InputActionBindingReal` | `string ControlName` | `YamaEngine/Input/InputActionMapReal.cs` | 240 |
 | `ControlPath` | `InputEvent` | `string ControlPath` | `YamaEngine/Input/InputActionMapReal.cs` | 26 |
 | `ControlScheme` | `BindingRecord` | `string ControlScheme` | `YamaEngine/Input/InputRebindingReal.cs` | 137 |
 | `ControlScheme` | `InputMappingContext` | `string? ControlScheme` | `YamaEngine/Input/EnhancedInputSystem.cs` | 261 |
 | `ControlScheme` | `KeyBinding` | `string? ControlScheme` | `YamaEngine/Input/EnhancedInputSystem.cs` | 117 |
-| `Count` | `ProcessorChain` | `int Count` | `YamaEngine/Input/InputActionMapReal.cs` | 821 |
+| `Count` | `ProcessorChain` | `int Count` | `YamaEngine/Input/InputActionMapReal.cs` | 818 |
 | `CreateEditorContext` | `EnhancedInputSystem` | `static InputMappingContext CreateEditorContext()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 2016 |
 | `CreateGameplayContext` | `EnhancedInputSystem` | `static InputMappingContext CreateGameplayContext()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1956 |
 | `CreateUIContext` | `EnhancedInputSystem` | `static InputMappingContext CreateUIContext()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1994 |
@@ -87,15 +87,15 @@
 | `CurrentRebindAction` | `InputRebindingReal` | `string CurrentRebindAction` | `YamaEngine/Input/InputRebindingReal.cs` | 219 |
 | `CurrentTime` | `PlayerInputComponent` | `float CurrentTime` | `YamaEngine/Input/EnhancedInputSystem.cs` | 998 |
 | `Curve` | `InputModifier` | `static InputModifier Curve(float exponent)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 419 |
-| `CurveProcessor` | `CurveProcessor` | `CurveProcessor(float exponent = 2.0f, float factor = 1.0f)` | `YamaEngine/Input/InputActionMapReal.cs` | 833 |
+| `CurveProcessor` | `CurveProcessor` | `CurveProcessor(float exponent = 2.0f, float factor = 1.0f)` | `YamaEngine/Input/InputActionMapReal.cs` | 830 |
 | `Custom` | `InputModifier` | `static InputModifier Custom(Func<float, float> process)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 425 |
 | `Custom` | `InputTrigger` | `static InputTrigger Custom(Func<float, float, bool, bool> evaluate)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 555 |
 | `CustomEvaluate` | `InputTrigger` | `Func<float, float, bool, bool>? CustomEvaluate` | `YamaEngine/Input/EnhancedInputSystem.cs` | 524 |
 | `CustomProcess` | `InputModifier` | `Func<float, float>? CustomProcess` | `YamaEngine/Input/EnhancedInputSystem.cs` | 397 |
 | `DeadZone` | `InputModifier` | `static InputModifier DeadZone(float min = 0.1f, float max = 1.0f)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 401 |
 | `Deadzone` | `GamepadDevice` | `float Deadzone` | `YamaEngine/Input/InputSystemReal.cs` | 652 |
-| `Deadzone` | `StickDeadzone` | `float Deadzone` | `YamaEngine/Input/InputActionMapReal.cs` | 612 |
-| `DebugValues` | `ProcessorChain` | `IReadOnlyList<(string Name, float Value)> DebugValues` | `YamaEngine/Input/InputActionMapReal.cs` | 765 |
+| `Deadzone` | `StickDeadzone` | `float Deadzone` | `YamaEngine/Input/InputActionMapReal.cs` | 609 |
+| `DebugValues` | `ProcessorChain` | `IReadOnlyList<(string Name, float Value)> DebugValues` | `YamaEngine/Input/InputActionMapReal.cs` | 762 |
 | `DefaultContext` | `InputSystem` | `InputContext DefaultContext` | `YamaEngine/Input/InputSystem.cs` | 215 |
 | `Delete` | `InputActionNames` | `const string Delete     = "Delete"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 62 |
 | `Delta` | `TouchPoint` | `Vector2 Delta` | `YamaEngine/Input/InputSystemReal.cs` | 866 |
@@ -106,7 +106,7 @@
 | `DeviceId` | `InputEvent` | `int DeviceId` | `YamaEngine/Input/InputActionMapReal.cs` | 25 |
 | `DeviceTimeout` | `InputDeviceHotplugDetector` | `float DeviceTimeout` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1332 |
 | `DeviceType` | `InputActionBinding` | `InputDeviceTypeReal DeviceType` | `YamaEngine/Input/InputSystemReal.cs` | 1266 |
-| `DeviceType` | `InputActionBindingReal` | `InputDeviceTypeReal DeviceType` | `YamaEngine/Input/InputActionMapReal.cs` | 240 |
+| `DeviceType` | `InputActionBindingReal` | `InputDeviceTypeReal DeviceType` | `YamaEngine/Input/InputActionMapReal.cs` | 237 |
 | `DeviceType` | `InputDeviceReal` | `InputDeviceTypeReal DeviceType` | `YamaEngine/Input/InputSystemReal.cs` | 127 |
 | `DeviceType` | `InputEvent` | `InputDeviceTypeReal DeviceType` | `YamaEngine/Input/InputActionMapReal.cs` | 24 |
 | `Disable` | `InputActionMapReal` | `void Disable()` | `YamaEngine/Input/InputActionMapReal.cs` | 95 |
@@ -133,10 +133,10 @@
 | `EnhancedInputSystem` | `EnhancedInputSystem` | `EnhancedInputSystem()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1689 |
 | `EnqueuePreprocess` | `PlayerInputComponent` | `void EnqueuePreprocess(Action action)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1086 |
 | `EnqueueSystemInput` | `EnhancedInputSystem` | `void EnqueueSystemInput(Action action)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1807 |
-| `EnvelopeFollower` | `EnvelopeFollower` | `EnvelopeFollower(float attackTime = 0.01f, float releaseTime = 0.1f)` | `YamaEngine/Input/InputActionMapReal.cs` | 860 |
+| `EnvelopeFollower` | `EnvelopeFollower` | `EnvelopeFollower(float attackTime = 0.01f, float releaseTime = 0.1f)` | `YamaEngine/Input/InputActionMapReal.cs` | 857 |
 | `Evaluate` | `InputTrigger` | `bool Evaluate(float value, float deltaTime, bool wasJustPressed)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 581 |
 | `EvaluateCondition` | `InputMappingContext` | `bool EvaluateCondition()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 352 |
-| `Factor` | `Scale` | `float Factor` | `YamaEngine/Input/InputActionMapReal.cs` | 719 |
+| `Factor` | `Scale` | `float Factor` | `YamaEngine/Input/InputActionMapReal.cs` | 716 |
 | `FadeCurve` | `RumbleCurve` | `RumbleCurve FadeCurve` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1474 |
 | `Fire` | `InputActionNames` | `const string Fire       = "Fire"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 43 |
 | `FloatValue` | `InputEvent` | `float FloatValue` | `YamaEngine/Input/InputActionMapReal.cs` | 27 |
@@ -151,7 +151,7 @@
 | `GetAccelerometer` | `SensorDevice` | `Vector3 GetAccelerometer()` | `YamaEngine/Input/InputSystemReal.cs` | 1155 |
 | `GetAction` | `InputActionMapReal` | `InputActionReal? GetAction(string name)` | `YamaEngine/Input/InputActionMapReal.cs` | 73 |
 | `GetAction` | `InputContext` | `InputAction GetAction(string name)` | `YamaEngine/Input/InputSystem.cs` | 133 |
-| `GetActionNames` | `InputActionMapReal` | `string[] GetActionNames()` | `YamaEngine/Input/InputActionMapReal.cs` | 206 |
+| `GetActionNames` | `InputActionMapReal` | `string[] GetActionNames()` | `YamaEngine/Input/InputActionMapReal.cs` | 203 |
 | `GetActionNames` | `InputMappingContext` | `IEnumerable<string> GetActionNames()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 329 |
 | `GetActionValue` | `EnhancedInputSystem` | `float GetActionValue(int playerIndex, string actionName)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1893 |
 | `GetActionValue` | `PlayerInputComponent` | `float GetActionValue(string actionName)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1255 |
@@ -217,7 +217,7 @@
 | `HasAction` | `InputActionMapReal` | `bool HasAction(string name)` | `YamaEngine/Input/InputActionMapReal.cs` | 115 |
 | `HasValue` | `KeyBinding` | `bool HasValue` | `YamaEngine/Input/EnhancedInputSystem.cs` | 138 |
 | `Hold` | `InputTrigger` | `static InputTrigger Hold(float holdTime = 0.2f)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 534 |
-| `HoldDuration` | `HoldInteraction` | `float HoldDuration` | `YamaEngine/Input/InputActionMapReal.cs` | 373 |
+| `HoldDuration` | `HoldInteraction` | `float HoldDuration` | `YamaEngine/Input/InputActionMapReal.cs` | 370 |
 | `HoldTime` | `InputAction` | `float HoldTime` | `YamaEngine/Input/InputSystem.cs` | 56 |
 | `HoldTime` | `InputActionReal` | `float HoldTime` | `YamaEngine/Input/InputSystemReal.cs` | 1326 |
 | `HoldTimer` | `InputTrigger` | `float HoldTimer` | `YamaEngine/Input/EnhancedInputSystem.cs` | 560 |
@@ -232,11 +232,11 @@
 | `InputRebindingReal` | `InputRebindingReal` | `InputRebindingReal()` | `YamaEngine/Input/InputRebindingReal.cs` | 238 |
 | `InputSystem` | `InputSystem` | `InputSystem()` | `YamaEngine/Input/InputSystem.cs` | 224 |
 | `InputTextCharacter` | `KeyboardDevice` | `void InputTextCharacter(char c)` | `YamaEngine/Input/InputSystemReal.cs` | 236 |
-| `Insert` | `ProcessorChain` | `void Insert(int index, IInputProcessorReal processor)` | `YamaEngine/Input/InputActionMapReal.cs` | 784 |
+| `Insert` | `ProcessorChain` | `void Insert(int index, IInputProcessorReal processor)` | `YamaEngine/Input/InputActionMapReal.cs` | 781 |
 | `Instance` | `EnhancedInputSystem` | `static EnhancedInputSystem Instance` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1631 |
 | `Interact` | `InputActionNames` | `const string Interact   = "Interact"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 41 |
-| `Interaction` | `InputActionBindingReal` | `IInputInteraction? Interaction` | `YamaEngine/Input/InputActionMapReal.cs` | 252 |
-| `InteractionParameters` | `InputActionBindingReal` | `Dictionary<string, float> InteractionParameters` | `YamaEngine/Input/InputActionMapReal.cs` | 258 |
+| `Interaction` | `InputActionBindingReal` | `IInputInteraction? Interaction` | `YamaEngine/Input/InputActionMapReal.cs` | 249 |
+| `InteractionParameters` | `InputActionBindingReal` | `Dictionary<string, float> InteractionParameters` | `YamaEngine/Input/InputActionMapReal.cs` | 255 |
 | `Invalid` | `InputEvent` | `static InputEvent Invalid` | `YamaEngine/Input/InputActionMapReal.cs` | 33 |
 | `Invalid` | `SensorData` | `static SensorData Invalid` | `YamaEngine/Input/InputSystemReal.cs` | 1068 |
 | `Invert` | `InputModifier` | `static InputModifier Invert(bool invertX = true, bool invertY = false)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 404 |
@@ -292,16 +292,16 @@
 | `LongPressMaxMovement` | `TouchGestureRecognizer` | `float LongPressMaxMovement` | `YamaEngine/Input/EnhancedInputSystem.cs` | 771 |
 | `LongPressMinDuration` | `TouchGestureRecognizer` | `float LongPressMinDuration` | `YamaEngine/Input/EnhancedInputSystem.cs` | 768 |
 | `Look` | `InputActionNames` | `const string Look       = "Look"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 35 |
-| `Matches` | `InputActionBindingReal` | `bool Matches(in InputEvent evt)` | `YamaEngine/Input/InputActionMapReal.cs` | 304 |
-| `MaxDuration` | `SlowTapInteraction` | `float MaxDuration` | `YamaEngine/Input/InputActionMapReal.cs` | 492 |
+| `Matches` | `InputActionBindingReal` | `bool Matches(in InputEvent evt)` | `YamaEngine/Input/InputActionMapReal.cs` | 301 |
+| `MaxDuration` | `SlowTapInteraction` | `float MaxDuration` | `YamaEngine/Input/InputActionMapReal.cs` | 489 |
 | `MaxKeyCount` | `KeyboardDevice` | `const int MaxKeyCount = 256` | `YamaEngine/Input/InputSystemReal.cs` | 147 |
 | `MaxPlayers` | `EnhancedInputSystem` | `int MaxPlayers` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1663 |
-| `MaxTapSpacing` | `MultiTapInteraction` | `float MaxTapSpacing` | `YamaEngine/Input/InputActionMapReal.cs` | 424 |
-| `MaxTapTime` | `TapInteraction` | `float MaxTapTime` | `YamaEngine/Input/InputActionMapReal.cs` | 550 |
+| `MaxTapSpacing` | `MultiTapInteraction` | `float MaxTapSpacing` | `YamaEngine/Input/InputActionMapReal.cs` | 421 |
+| `MaxTapTime` | `TapInteraction` | `float MaxTapTime` | `YamaEngine/Input/InputActionMapReal.cs` | 547 |
 | `Melee` | `InputActionNames` | `const string Melee      = "Melee"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 47 |
 | `Menu` | `InputActionNames` | `const string Menu       = "Menu"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 53 |
 | `MiddlePressed` | `MouseDevice` | `bool MiddlePressed` | `YamaEngine/Input/InputSystemReal.cs` | 576 |
-| `MinDuration` | `SlowTapInteraction` | `float MinDuration` | `YamaEngine/Input/InputActionMapReal.cs` | 486 |
+| `MinDuration` | `SlowTapInteraction` | `float MinDuration` | `YamaEngine/Input/InputActionMapReal.cs` | 483 |
 | `ModifierKeys` | `KeyBinding` | `List<InputKey> ModifierKeys` | `YamaEngine/Input/EnhancedInputSystem.cs` | 108 |
 | `Mouse` | `KeyBinding` | `static KeyBinding Mouse(InputKey button)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 155 |
 | `MouseDelta` | `InputSystem` | `Vector2 MouseDelta` | `YamaEngine/Input/InputSystem.cs` | 206 |
@@ -322,8 +322,8 @@
 | `Name` | `InputMappingProfile` | `string Name` | `YamaEngine/Input/InputSystem.cs` | 189 |
 | `Navigate` | `InputActionNames` | `const string Navigate   = "Navigate"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 50 |
 | `Normalize` | `InputModifier` | `static InputModifier Normalize()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 422 |
-| `Normalize` | `Normalize` | `Normalize(float min = 0.0f, float max = 1.0f, bool zeroCentered = false)` | `YamaEngine/Input/InputActionMapReal.cs` | 677 |
-| `Offset` | `Add` | `float Offset` | `YamaEngine/Input/InputActionMapReal.cs` | 739 |
+| `Normalize` | `Normalize` | `Normalize(float min = 0.0f, float max = 1.0f, bool zeroCentered = false)` | `YamaEngine/Input/InputActionMapReal.cs` | 674 |
+| `Offset` | `Add` | `float Offset` | `YamaEngine/Input/InputActionMapReal.cs` | 736 |
 | `OnActionCanceled` | `PlayerInputComponent` | `event Action<string>? OnActionCanceled` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1008 |
 | `OnActionCompleted` | `PlayerInputComponent` | `event Action<string>? OnActionCompleted` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1006 |
 | `OnActionStarted` | `PlayerInputComponent` | `event Action<string>? OnActionStarted` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1004 |
@@ -375,9 +375,9 @@
 | `Parameters` | `InputModifier` | `Dictionary<string, float> Parameters` | `YamaEngine/Input/EnhancedInputSystem.cs` | 388 |
 | `Parameters` | `InputTrigger` | `Dictionary<string, float> Parameters` | `YamaEngine/Input/EnhancedInputSystem.cs` | 521 |
 | `Parameters` | `ProcessorConfig` | `Dictionary<string, float> Parameters` | `YamaEngine/Input/InputRebindingReal.cs` | 150 |
-| `Parse` | `InputActionBindingReal` | `static InputActionBindingReal Parse(string path)` | `YamaEngine/Input/InputActionMapReal.cs` | 268 |
+| `Parse` | `InputActionBindingReal` | `static InputActionBindingReal Parse(string path)` | `YamaEngine/Input/InputActionMapReal.cs` | 265 |
 | `Path` | `InputActionBinding` | `string Path` | `YamaEngine/Input/InputSystemReal.cs` | 1265 |
-| `Path` | `InputActionBindingReal` | `string Path` | `YamaEngine/Input/InputActionMapReal.cs` | 237 |
+| `Path` | `InputActionBindingReal` | `string Path` | `YamaEngine/Input/InputActionMapReal.cs` | 234 |
 | `Path` | `KeyBinding` | `string? Path` | `YamaEngine/Input/EnhancedInputSystem.cs` | 120 |
 | `Pause` | `InputActionNames` | `const string Pause      = "Pause"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 54 |
 | `Phase` | `InputActionReal` | `InputActionPhase Phase` | `YamaEngine/Input/InputSystemReal.cs` | 1296 |
@@ -395,33 +395,33 @@
 | `Priority` | `InputActionMapReal` | `int Priority` | `YamaEngine/Input/InputActionMapReal.cs` | 52 |
 | `Priority` | `InputMappingContext` | `int Priority` | `YamaEngine/Input/EnhancedInputSystem.cs` | 248 |
 | `Priority` | `KeyBinding` | `int Priority` | `YamaEngine/Input/EnhancedInputSystem.cs` | 111 |
-| `Process` | `Add` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 746 |
-| `Process` | `AxisDeadzone` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 658 |
-| `Process` | `CurveProcessor` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 839 |
-| `Process` | `EnvelopeFollower` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 866 |
-| `Process` | `HoldInteraction` | `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | `YamaEngine/Input/InputActionMapReal.cs` | 379 |
+| `Process` | `Add` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 743 |
+| `Process` | `AxisDeadzone` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 655 |
+| `Process` | `CurveProcessor` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 836 |
+| `Process` | `EnvelopeFollower` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 863 |
+| `Process` | `HoldInteraction` | `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | `YamaEngine/Input/InputActionMapReal.cs` | 376 |
 | `Process` | `InputModifier` | `float Process(float value)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 433 |
-| `Process` | `Invert` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 706 |
-| `Process` | `MultiTapInteraction` | `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | `YamaEngine/Input/InputActionMapReal.cs` | 430 |
-| `Process` | `Normalize` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 684 |
-| `Process` | `ProcessorChain` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 805 |
-| `Process` | `Scale` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 726 |
-| `Process` | `SlowTapInteraction` | `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | `YamaEngine/Input/InputActionMapReal.cs` | 498 |
-| `Process` | `StickDeadzone` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 619 |
-| `Process` | `StickDeadzone` | `Vector2 Process(Vector2 value)` | `YamaEngine/Input/InputActionMapReal.cs` | 636 |
-| `Process` | `TapInteraction` | `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | `YamaEngine/Input/InputActionMapReal.cs` | 556 |
+| `Process` | `Invert` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 703 |
+| `Process` | `MultiTapInteraction` | `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | `YamaEngine/Input/InputActionMapReal.cs` | 427 |
+| `Process` | `Normalize` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 681 |
+| `Process` | `ProcessorChain` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 802 |
+| `Process` | `Scale` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 723 |
+| `Process` | `SlowTapInteraction` | `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | `YamaEngine/Input/InputActionMapReal.cs` | 495 |
+| `Process` | `StickDeadzone` | `float Process(float value)` | `YamaEngine/Input/InputActionMapReal.cs` | 616 |
+| `Process` | `StickDeadzone` | `Vector2 Process(Vector2 value)` | `YamaEngine/Input/InputActionMapReal.cs` | 633 |
+| `Process` | `TapInteraction` | `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | `YamaEngine/Input/InputActionMapReal.cs` | 553 |
 | `ProcessDPad` | `GamepadAxisProcessor` | `Vector2 ProcessDPad(Vector2 rawValue)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1604 |
 | `ProcessInput` | `InputActionReal` | `void ProcessInput(float inputValue, Vector2 vectorValue, bool boolValue, float deltaTime)` | `YamaEngine/Input/InputSystemReal.cs` | 1329 |
 | `ProcessInputEvent` | `InputActionMapReal` | `void ProcessInputEvent(in InputEvent evt)` | `YamaEngine/Input/InputActionMapReal.cs` | 127 |
 | `ProcessStick` | `GamepadAxisProcessor` | `Vector2 ProcessStick(Vector2 rawValue)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1571 |
 | `ProcessTrigger` | `GamepadAxisProcessor` | `float ProcessTrigger(float rawValue)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1592 |
 | `ProcessedValue` | `KeyBinding` | `float ProcessedValue` | `YamaEngine/Input/EnhancedInputSystem.cs` | 134 |
-| `ProcessorChain` | `ProcessorChain` | `ProcessorChain()` | `YamaEngine/Input/InputActionMapReal.cs` | 767 |
-| `ProcessorChain` | `ProcessorChain` | `ProcessorChain(params IInputProcessorReal[] processors)` | `YamaEngine/Input/InputActionMapReal.cs` | 772 |
+| `ProcessorChain` | `ProcessorChain` | `ProcessorChain()` | `YamaEngine/Input/InputActionMapReal.cs` | 764 |
+| `ProcessorChain` | `ProcessorChain` | `ProcessorChain(params IInputProcessorReal[] processors)` | `YamaEngine/Input/InputActionMapReal.cs` | 769 |
 | `ProcessorConfigs` | `BindingRecord` | `List<ProcessorConfig> ProcessorConfigs` | `YamaEngine/Input/InputRebindingReal.cs` | 140 |
 | `Processors` | `InputActionBinding` | `List<IInputProcessorReal> Processors` | `YamaEngine/Input/InputSystemReal.cs` | 1268 |
-| `Processors` | `InputActionBindingReal` | `List<IInputProcessorReal> Processors` | `YamaEngine/Input/InputActionMapReal.cs` | 246 |
-| `Processors` | `ProcessorChain` | `IReadOnlyList<IInputProcessorReal> Processors` | `YamaEngine/Input/InputActionMapReal.cs` | 762 |
+| `Processors` | `InputActionBindingReal` | `List<IInputProcessorReal> Processors` | `YamaEngine/Input/InputActionMapReal.cs` | 243 |
+| `Processors` | `ProcessorChain` | `IReadOnlyList<IInputProcessorReal> Processors` | `YamaEngine/Input/InputActionMapReal.cs` | 759 |
 | `Pulse` | `InputTrigger` | `static InputTrigger Pulse(float interval = 0.1f, float initialDelay = 0.5f)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 537 |
 | `PulseTimer` | `InputTrigger` | `float PulseTimer` | `YamaEngine/Input/EnhancedInputSystem.cs` | 562 |
 | `PushContext` | `PlayerInputComponent` | `void PushContext(InputMappingContext context)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1032 |
@@ -443,22 +443,22 @@
 | `Reload` | `InputActionNames` | `const string Reload     = "Reload"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 45 |
 | `RemainingTime` | `GamepadRumbleController` | `float RemainingTime` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1455 |
 | `RemainingTimeout` | `RebindUIData` | `float RemainingTimeout` | `YamaEngine/Input/InputRebindingReal.cs` | 187 |
-| `Remove` | `ProcessorChain` | `bool Remove(IInputProcessorReal processor)` | `YamaEngine/Input/InputActionMapReal.cs` | 790 |
+| `Remove` | `ProcessorChain` | `bool Remove(IInputProcessorReal processor)` | `YamaEngine/Input/InputActionMapReal.cs` | 787 |
 | `RemoveAction` | `InputActionMapReal` | `bool RemoveAction(string name)` | `YamaEngine/Input/InputActionMapReal.cs` | 67 |
 | `RemoveAction` | `InputMappingContext` | `bool RemoveAction(string actionName)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 323 |
 | `RequiredDevices` | `ControlScheme` | `List<InputDeviceTypeReal> RequiredDevices` | `YamaEngine/Input/InputRebindingReal.cs` | 49 |
 | `Reset` | `EnhancedInputSystem` | `void Reset()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1932 |
-| `Reset` | `EnvelopeFollower` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 881 |
-| `Reset` | `HoldInteraction` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 400 |
+| `Reset` | `EnvelopeFollower` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 878 |
+| `Reset` | `HoldInteraction` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 397 |
 | `Reset` | `InputActionReal` | `void Reset()` | `YamaEngine/Input/InputSystemReal.cs` | 1405 |
 | `Reset` | `InputModifier` | `void Reset()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 485 |
 | `Reset` | `InputTrigger` | `void Reset()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 706 |
-| `Reset` | `MultiTapInteraction` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 462 |
+| `Reset` | `MultiTapInteraction` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 459 |
 | `Reset` | `PlayerInputComponent` | `void Reset()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1292 |
-| `Reset` | `SlowTapInteraction` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 533 |
-| `Reset` | `TapInteraction` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 591 |
+| `Reset` | `SlowTapInteraction` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 530 |
+| `Reset` | `TapInteraction` | `void Reset()` | `YamaEngine/Input/InputActionMapReal.cs` | 588 |
 | `Reset` | `TouchGestureRecognizer` | `void Reset()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 939 |
-| `ResetAll` | `InputActionMapReal` | `void ResetAll()` | `YamaEngine/Input/InputActionMapReal.cs` | 199 |
+| `ResetAll` | `InputActionMapReal` | `void ResetAll()` | `YamaEngine/Input/InputActionMapReal.cs` | 196 |
 | `ResetAll` | `MouseDevice` | `void ResetAll()` | `YamaEngine/Input/InputSystemReal.cs` | 606 |
 | `ResetAllBindings` | `InputRebindingReal` | `void ResetAllBindings()` | `YamaEngine/Input/InputRebindingReal.cs` | 474 |
 | `ResetAllKeys` | `KeyboardDevice` | `void ResetAllKeys()` | `YamaEngine/Input/InputSystemReal.cs` | 392 |
@@ -472,8 +472,8 @@
 | `SaveToPlayerPrefs` | `InputRebindingReal` | `void SaveToPlayerPrefs(string prefix = "InputBindings_")` | `YamaEngine/Input/InputRebindingReal.cs` | 601 |
 | `Scalar` | `InputModifier` | `static InputModifier Scalar(float factor)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 407 |
 | `Scale` | `InputActionBinding` | `float Scale` | `YamaEngine/Input/InputSystemReal.cs` | 1269 |
-| `Scale` | `InputActionBindingReal` | `float Scale` | `YamaEngine/Input/InputActionMapReal.cs` | 249 |
-| `Scale` | `Scale` | `Scale(float factor = 1.0f)` | `YamaEngine/Input/InputActionMapReal.cs` | 721 |
+| `Scale` | `InputActionBindingReal` | `float Scale` | `YamaEngine/Input/InputActionMapReal.cs` | 246 |
+| `Scale` | `Scale` | `Scale(float factor = 1.0f)` | `YamaEngine/Input/InputActionMapReal.cs` | 718 |
 | `Select` | `InputActionNames` | `const string Select     = "Select"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 61 |
 | `SensorDevice` | `SensorDevice` | `SensorDevice()` | `YamaEngine/Input/InputSystemReal.cs` | 1087 |
 | `SensorType` | `SensorData` | `SensorType SensorType` | `YamaEngine/Input/InputSystemReal.cs` | 1065 |
@@ -510,7 +510,7 @@
 | `State` | `RebindUIData` | `RebindState State` | `YamaEngine/Input/InputRebindingReal.cs` | 184 |
 | `StickCurveExponent` | `GamepadAxisProcessor` | `float StickCurveExponent` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1565 |
 | `StickDeadzone` | `GamepadAxisProcessor` | `float StickDeadzone` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1553 |
-| `StickDeadzone` | `StickDeadzone` | `StickDeadzone(float deadzone = 0.15f)` | `YamaEngine/Input/InputActionMapReal.cs` | 614 |
+| `StickDeadzone` | `StickDeadzone` | `StickDeadzone(float deadzone = 0.15f)` | `YamaEngine/Input/InputActionMapReal.cs` | 611 |
 | `StickSensitivity` | `GamepadAxisProcessor` | `float StickSensitivity` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1556 |
 | `StopAllRumble` | `EnhancedInputSystem` | `void StopAllRumble()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1798 |
 | `StopRumble` | `RumbleCurve` | `void StopRumble()` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1495 |
@@ -522,7 +522,7 @@
 | `SystemTime` | `EnhancedInputSystem` | `float SystemTime` | `YamaEngine/Input/EnhancedInputSystem.cs` | 1687 |
 | `Tap` | `InputTrigger` | `static InputTrigger Tap(float maxHoldTime = 0.3f)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 546 |
 | `TapCount` | `InputTrigger` | `int TapCount` | `YamaEngine/Input/EnhancedInputSystem.cs` | 564 |
-| `TapCount` | `MultiTapInteraction` | `int TapCount` | `YamaEngine/Input/InputActionMapReal.cs` | 418 |
+| `TapCount` | `MultiTapInteraction` | `int TapCount` | `YamaEngine/Input/InputActionMapReal.cs` | 415 |
 | `Threshold` | `InputTrigger` | `static InputTrigger Threshold(float threshold = 0.5f)` | `YamaEngine/Input/EnhancedInputSystem.cs` | 552 |
 | `Throw` | `InputActionNames` | `const string Throw      = "Throw"` | `YamaEngine/Input/EnhancedInputSystem.cs` | 46 |
 | `Timestamp` | `InputEvent` | `long Timestamp` | `YamaEngine/Input/InputActionMapReal.cs` | 30 |

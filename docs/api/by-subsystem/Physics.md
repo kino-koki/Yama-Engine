@@ -11,7 +11,7 @@
 | 类型声明 | 696 |
 | 公开/受保护成员 | 6323 |
 | 带 XML/行注释的类型 | 618 |
-| 源码行数（含注释与空行） | 67254 |
+| 源码行数（含注释与空行） | 67249 |
 | 涉及命名空间 | 6 |
 
 ---
@@ -12561,7 +12561,7 @@
 
 ### 源文件 `YamaEngine/Physics/ShapeDatabase.cs`
 
-该文件 1029 行；下列 7 个类型声明。
+该文件 1024 行；下列 7 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`
 
 #### `YamaEngine.Physics.ShapeId`
@@ -12647,14 +12647,14 @@
 | `ShapeId ScaleBox(ShapeId source, Vector3 scale, string? name = null)` | 509 | summary>缩放盒子。</summary> |
 | `ShapeId ScaleConvexHull(ShapeId source, Vector3 scale, string? name = null)` | 517 | summary>缩放凸包。</summary> |
 | `ShapeId CreateConvexHullFromPoints(Vector3[] points, string? name = null)` | 532 | summary>从点集生成凸包(QuickHull简化版)。</summary> |
-| `void GetStats(out int totalCount, out int namedCount, out int cacheCount,` | 587 |  |
-| `IEnumerable<(ShapeId id, ICollisionShape shape, string? name)> EnumerateShapes()` | 604 | summary>枚举所有形状。</summary> |
-| `List<ShapeExportData> ExportAll()` | 622 | summary>导出形状信息(用于序列化)。</summary> |
+| `void GetStats(out int totalCount, out int namedCount, out int cacheCount,` | 582 |  |
+| `IEnumerable<(ShapeId id, ICollisionShape shape, string? name)> EnumerateShapes()` | 599 | summary>枚举所有形状。</summary> |
+| `List<ShapeExportData> ExportAll()` | 617 | summary>导出形状信息(用于序列化)。</summary> |
 
 #### `YamaEngine.Physics.CompoundBuilder`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/ShapeDatabase.cs:684`
+- 声明位置：`YamaEngine/Physics/ShapeDatabase.cs:679`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Physics`
@@ -12662,31 +12662,31 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `CompoundBuilder AddChild(ICollisionShape shape, Vector3 offset, Quaternion? rotation = null)` | 688 |  |
-| `CompoundBuilder AddSphere(float radius, Vector3 offset, Quaternion? rotation = null)` | 699 |  |
-| `CompoundBuilder AddBox(Vector3 halfExtents, Vector3 offset, Quaternion? rotation = null)` | 704 |  |
-| `CompoundBuilder AddCapsule(float radius, float height, Vector3 offset, Quaternion? rotation = null)` | 709 |  |
-| `CompoundShape Build()` | 714 |  |
+| `CompoundBuilder AddChild(ICollisionShape shape, Vector3 offset, Quaternion? rotation = null)` | 683 |  |
+| `CompoundBuilder AddSphere(float radius, Vector3 offset, Quaternion? rotation = null)` | 694 |  |
+| `CompoundBuilder AddBox(Vector3 halfExtents, Vector3 offset, Quaternion? rotation = null)` | 699 |  |
+| `CompoundBuilder AddCapsule(float radius, float height, Vector3 offset, Quaternion? rotation = null)` | 704 |  |
+| `CompoundShape Build()` | 709 |  |
 
 #### `YamaEngine.Physics.ShapeExportData`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Physics/ShapeDatabase.cs:725`
+- 声明位置：`YamaEngine/Physics/ShapeDatabase.cs:720`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Physics`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Id` | 727 |  |
-| `string? Name` | 728 |  |
-| `CollisionShapeType Type` | 729 |  |
-| `float Volume` | 730 |  |
+| `int Id` | 722 |  |
+| `string? Name` | 723 |  |
+| `CollisionShapeType Type` | 724 |  |
+| `float Volume` | 725 |  |
 
 #### `YamaEngine.Physics.ShapeQuery`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Physics/ShapeDatabase.cs:738`
+- 声明位置：`YamaEngine/Physics/ShapeDatabase.cs:733`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Physics`
@@ -12694,23 +12694,23 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static bool AABBOverlap(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB)` | 741 | summary>检查两个AABB是否重叠。</summary> |
-| `static bool AABBIntersect(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB,` | 749 | summary>计算两个AABB的交集。</summary> |
-| `static void AABBUnion(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB,` | 758 | summary>合并两个AABB。</summary> |
-| `static float AABBSurfaceArea(Vector3 min, Vector3 max)` | 766 | summary>计算AABB的表面积。</summary> |
-| `static float AABBVolume(Vector3 min, Vector3 max)` | 773 | summary>计算AABB的体积。</summary> |
-| `static Vector3 AABBCenter(Vector3 min, Vector3 max)` | 780 | summary>计算AABB中心。</summary> |
-| `static bool PointInAABB(Vector3 point, Vector3 min, Vector3 max)` | 786 | summary>点是否在AABB内。</summary> |
-| `static Vector3 ClosestPointOnAABB(Vector3 point, Vector3 min, Vector3 max)` | 794 | summary>点到AABB最近点。</summary> |
-| `static float DistanceSquaredToAABB(Vector3 point, Vector3 min, Vector3 max)` | 803 | summary>点到AABB距离的平方。</summary> |
-| `static bool RayAABB(Vector3 origin, Vector3 direction, Vector3 min, Vector3 max,` | 810 | summary>射线-AABB相交检测(slab method)。</summary> |
-| `static bool SphereAABB(Vector3 center, float radius, Vector3 min, Vector3 max)` | 839 | summary>球-AABB相交检测。</summary> |
-| `static bool SegmentAABB(Vector3 p0, Vector3 p1, Vector3 min, Vector3 max)` | 845 | summary>线段-AABB相交检测。</summary> |
+| `static bool AABBOverlap(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB)` | 736 | summary>检查两个AABB是否重叠。</summary> |
+| `static bool AABBIntersect(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB,` | 744 | summary>计算两个AABB的交集。</summary> |
+| `static void AABBUnion(Vector3 minA, Vector3 maxA, Vector3 minB, Vector3 maxB,` | 753 | summary>合并两个AABB。</summary> |
+| `static float AABBSurfaceArea(Vector3 min, Vector3 max)` | 761 | summary>计算AABB的表面积。</summary> |
+| `static float AABBVolume(Vector3 min, Vector3 max)` | 768 | summary>计算AABB的体积。</summary> |
+| `static Vector3 AABBCenter(Vector3 min, Vector3 max)` | 775 | summary>计算AABB中心。</summary> |
+| `static bool PointInAABB(Vector3 point, Vector3 min, Vector3 max)` | 781 | summary>点是否在AABB内。</summary> |
+| `static Vector3 ClosestPointOnAABB(Vector3 point, Vector3 min, Vector3 max)` | 789 | summary>点到AABB最近点。</summary> |
+| `static float DistanceSquaredToAABB(Vector3 point, Vector3 min, Vector3 max)` | 798 | summary>点到AABB距离的平方。</summary> |
+| `static bool RayAABB(Vector3 origin, Vector3 direction, Vector3 min, Vector3 max,` | 805 | summary>射线-AABB相交检测(slab method)。</summary> |
+| `static bool SphereAABB(Vector3 center, float radius, Vector3 min, Vector3 max)` | 834 | summary>球-AABB相交检测。</summary> |
+| `static bool SegmentAABB(Vector3 p0, Vector3 p1, Vector3 min, Vector3 max)` | 840 | summary>线段-AABB相交检测。</summary> |
 
 #### `YamaEngine.Physics.ShapeInstance`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/ShapeDatabase.cs:864`
+- 声明位置：`YamaEngine/Physics/ShapeDatabase.cs:859`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Physics`
@@ -12718,20 +12718,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ShapeId ShapeId` | 866 |  |
-| `Vector3 LocalOffset` | 867 |  |
-| `Quaternion LocalRotation = Quaternion.Identity` | 868 |  |
-| `float Density = 1f` | 869 |  |
-| `int CollisionGroup = 1` | 870 |  |
-| `int CollisionMask = ~0` | 871 |  |
-| `bool IsTrigger` | 872 |  |
-| `ShapeInstance(ShapeId shapeId, Vector3? offset = null, Quaternion? rotation = null)` | 874 |  |
-| `void GetWorldAABB(ShapeDatabase db, Vector3 bodyPos, Quaternion bodyRot,` | 882 | summary>获取世界空间AABB。</summary> |
+| `ShapeId ShapeId` | 861 |  |
+| `Vector3 LocalOffset` | 862 |  |
+| `Quaternion LocalRotation = Quaternion.Identity` | 863 |  |
+| `float Density = 1f` | 864 |  |
+| `int CollisionGroup = 1` | 865 |  |
+| `int CollisionMask = ~0` | 866 |  |
+| `bool IsTrigger` | 867 |  |
+| `ShapeInstance(ShapeId shapeId, Vector3? offset = null, Quaternion? rotation = null)` | 869 |  |
+| `void GetWorldAABB(ShapeDatabase db, Vector3 bodyPos, Quaternion bodyRot,` | 877 | summary>获取世界空间AABB。</summary> |
 
 #### `YamaEngine.Physics.ShapeContainer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/ShapeDatabase.cs:900`
+- 声明位置：`YamaEngine/Physics/ShapeDatabase.cs:895`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Physics`
@@ -12739,18 +12739,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `IReadOnlyList<ShapeInstance> Instances` | 909 |  |
-| `int Count` | 910 |  |
-| `ShapeDatabase Database` | 911 |  |
-| `ShapeContainer(ShapeDatabase db)` | 913 |  |
-| `void Add(ShapeInstance instance)` | 918 |  |
-| `void Add(ShapeId shapeId, Vector3? offset = null, Quaternion? rotation = null,` | 924 |  |
-| `bool Remove(ShapeInstance instance)` | 931 |  |
-| `void Clear()` | 938 |  |
-| `float GetTotalMass()` | 945 | summary>计算总质量。</summary> |
-| `Vector3 GetCenterOfMass()` | 952 | summary>计算质心(相对刚体局部系)。</summary> |
-| `Matrix4x4 GetInertiaTensor()` | 959 | summary>计算惯性张量。</summary> |
-| `void GetAABB(Vector3 bodyPos, Quaternion bodyRot, out Vector3 min, out Vector3 max)` | 1013 | summary>获取整体AABB。</summary> |
+| `IReadOnlyList<ShapeInstance> Instances` | 904 |  |
+| `int Count` | 905 |  |
+| `ShapeDatabase Database` | 906 |  |
+| `ShapeContainer(ShapeDatabase db)` | 908 |  |
+| `void Add(ShapeInstance instance)` | 913 |  |
+| `void Add(ShapeId shapeId, Vector3? offset = null, Quaternion? rotation = null,` | 919 |  |
+| `bool Remove(ShapeInstance instance)` | 926 |  |
+| `void Clear()` | 933 |  |
+| `float GetTotalMass()` | 940 | summary>计算总质量。</summary> |
+| `Vector3 GetCenterOfMass()` | 947 | summary>计算质心(相对刚体局部系)。</summary> |
+| `Matrix4x4 GetInertiaTensor()` | 954 | summary>计算惯性张量。</summary> |
+| `void GetAABB(Vector3 bodyPos, Quaternion bodyRot, out Vector3 min, out Vector3 max)` | 1008 | summary>获取整体AABB。</summary> |
 
 ### 源文件 `YamaEngine/Physics/SoftBodyPhysicsSystem.cs`
 

@@ -91,7 +91,7 @@
 | `BuildResult` | `class` | 9 | `YamaEngine/Build/BuildPipelineReal.cs` | 317 |
 | `DependencyResolverReal` | `class` | 6 | `YamaEngine/Build/BuildPipelineReal.cs` | 337 |
 | `AssetCookerReal` | `class` | 8 | `YamaEngine/Build/BuildPipelineReal.cs` | 531 |
-| `BuildPipelineReal` | `class` | 11 | `YamaEngine/Build/BuildPipelineReal.cs` | 1925 |
+| `BuildPipelineReal` | `class` | 11 | `YamaEngine/Build/BuildPipelineReal.cs` | 1924 |
 | `BuildTaskProfile` | `class` | 15 | `YamaEngine/Build/BuildProfilerSystem.cs` | 21 |
 | `BuildProfileData` | `class` | 16 | `YamaEngine/Build/BuildProfilerSystem.cs` | 72 |
 | `BuildBottleneckReport` | `class` | 6 | `YamaEngine/Build/BuildProfilerSystem.cs` | 132 |

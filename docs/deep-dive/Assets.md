@@ -10,7 +10,7 @@
 | C# 文件 | 34 |
 | 类型声明 | 295 |
 | 公开/受保护成员 | 1714 |
-| 源码行数 | 30588 |
+| 源码行数 | 30586 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 25 |
 | 平均成员/类型 | 5.81 |
@@ -34,8 +34,8 @@
 | `YamaEngine/Assets/Importers/UsdImporter.cs` | 1654 | 8 | 38 |
 | `YamaEngine/Assets/Importers/FbxImporter.cs` | 1594 | 2 | 74 |
 | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 1298 | 9 | 84 |
-| `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1256 | 6 | 27 |
-| `YamaEngine/Assets/Importers/AudioImporter.cs` | 1237 | 7 | 28 |
+| `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1255 | 6 | 27 |
+| `YamaEngine/Assets/Importers/AudioImporter.cs` | 1236 | 7 | 28 |
 | `YamaEngine/Assets/glTFImporter.cs` | 1050 | 20 | 117 |
 | `YamaEngine/Assets/ResourceLoader.cs` | 998 | 7 | 85 |
 | `YamaEngine/Assets/Importers/AlembicImporter.cs` | 970 | 7 | 31 |
@@ -71,8 +71,8 @@
 - `YamaEngine/Assets/Importers/UsdImporter.cs` — 1654 行
 - `YamaEngine/Assets/Importers/FbxImporter.cs` — 1594 行
 - `YamaEngine/Assets/AssetDatabaseAdvanced.cs` — 1298 行
-- `YamaEngine/Assets/Importers/AnimationImporter.cs` — 1256 行
-- `YamaEngine/Assets/Importers/AudioImporter.cs` — 1237 行
+- `YamaEngine/Assets/Importers/AnimationImporter.cs` — 1255 行
+- `YamaEngine/Assets/Importers/AudioImporter.cs` — 1236 行
 - `YamaEngine/Assets/glTFImporter.cs` — 1050 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
@@ -205,7 +205,7 @@
 | `AnimationFormat` | `enum` | 0 | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 88 |
 | `BvhNode` | `class` | 7 | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 102 |
 | `AnimationImporter` | `class` | 3 | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 121 |
-| `AnimationImporterAdapter` | `class` | 2 | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1244 |
+| `AnimationImporterAdapter` | `class` | 2 | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1243 |
 | `ImportResultStatus` | `enum` | 0 | `YamaEngine/Assets/Importers/AssetImportManager.cs` | 29 |
 | `ImportResult` | `class` | 9 | `YamaEngine/Assets/Importers/AssetImportManager.cs` | 39 |
 | `ImportTaskState` | `enum` | 0 | `YamaEngine/Assets/Importers/AssetImportManager.cs` | 74 |

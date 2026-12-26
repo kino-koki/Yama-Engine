@@ -5,6 +5,16 @@
 
 ## [Unreleased]
 
+### 第 5 批 NoWarn 存量清尾（第 26 节）
+
+- run 591 又暴露 10 条（9 条 CS0219 + 1 条 CS0108），说明注解上限让**多类别存量同时分批**；
+  逐条云端行号证据与处置见 `docs/NOWARN_DEFECT_SURFACE.md`「追加 5」。
+- 其中两处不只是"删一行声明"：`ShapeDatabase.cs` 的 `isExtreme` 带一个完全无副作用的
+  空转内层 foreach（一并删除，真正去重由 `Contains` 完成）；`PluginLoadContext.IsCollectible`
+  是与第 25 节同类的隐藏 + 双存储，改为复用基类 `AssemblyLoadContext.IsCollectible`。
+  另 `AdvancedLocalizationSystem` 的 `inMsgId` 是无效状态机标志，真实状态为 `inMsgStr`。
+- 本轮未新增功能、未接入未接线实现；改动经云端 Build/Test/Smoke 与 `regen_all.py --full` 复核。
+
 ### CS0108 分批清尾与生成器根因修复（第 25 节）
 
 - 移除 `CS0108` 抑制后，check-run 注解上限 10 条/run 让存量分批显现：run 588/589/590
@@ -115,7 +125,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856392 行 / 广口径(A+T) = 869744 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856375 行 / 广口径(A+T) = 869727 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

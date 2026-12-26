@@ -1,13 +1,13 @@
 # 签名倒排索引 · `YamaEngine.PluginSystem`
 
-> 904 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 903 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 904 |
+| 签名条数 | 903 |
 | 不同成员名 | 647 |
 | 涉及类型 | 85 |
 
@@ -397,7 +397,6 @@
 | `IsBuiltIn` | `PluginDescriptor` | `bool IsBuiltIn` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 405 |
 | `IsCancelled` | `PluginEvent` | `bool IsCancelled` | `YamaEngine/PluginSystem/PluginEventSystem.cs` | 53 |
 | `IsCollectible` | `PluginDescriptor` | `bool IsCollectible` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 407 |
-| `IsCollectible` | `PluginLoadContext` | `bool IsCollectible` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 816 |
 | `IsCompatible` | `ModCompatibilityReport` | `bool IsCompatible` | `YamaEngine/PluginSystem/ModSystem.cs` | 1122 |
 | `IsCompatibleWithApi` | `ModInfo` | `bool IsCompatibleWithApi(SemanticVersion apiVersion)` | `YamaEngine/PluginSystem/ModSystem.cs` | 148 |
 | `IsCompatibleWithEngine` | `ModInfo` | `bool IsCompatibleWithEngine(SemanticVersion engineVersion)` | `YamaEngine/PluginSystem/ModSystem.cs` | 142 |
@@ -454,7 +453,7 @@
 | `LoadPriority` | `PluginInfo` | `int LoadPriority` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 366 |
 | `LoadTime` | `LoadedPlugin` | `DateTime LoadTime` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 909 |
 | `LoadUnmanagedDll` | `PluginLoadContext` | `override IntPtr LoadUnmanagedDll(string unmanagedDllName)` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 865 |
-| `LoadedAssemblies` | `PluginLoadContext` | `List<Assembly> LoadedAssemblies` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 817 |
+| `LoadedAssemblies` | `PluginLoadContext` | `List<Assembly> LoadedAssemblies` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 818 |
 | `LoadedCount` | `PluginManager` | `int LoadedCount` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 1432 |
 | `LocalPath` | `DownloadTask` | `string LocalPath` | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 200 |
 | `LocalPath` | `MarketSource` | `string LocalPath` | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 94 |
@@ -626,7 +625,7 @@
 | `PluginId` | `PluginPermission` | `string PluginId` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 281 |
 | `PluginId` | `PluginReview` | `string PluginId` | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 234 |
 | `PluginId` | `ServiceDescriptor` | `string? PluginId` | `YamaEngine/PluginSystem/PluginServiceSystem.cs` | 70 |
-| `PluginLoadContext` | `PluginLoadContext` | `PluginLoadContext(string pluginPath, bool isCollectible = true)` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 819 |
+| `PluginLoadContext` | `PluginLoadContext` | `PluginLoadContext(string pluginPath, bool isCollectible = true)` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 820 |
 | `PluginLogger` | `PluginLogger` | `PluginLogger(string pluginId, string? logDir = null)` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 622 |
 | `PluginName` | `DownloadTask` | `string PluginName` | `YamaEngine/PluginSystem/PluginMarketSystem.cs` | 198 |
 | `PluginName` | `PluginDependency` | `string PluginName` | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 336 |

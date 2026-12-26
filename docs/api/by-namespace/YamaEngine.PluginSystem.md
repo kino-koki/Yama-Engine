@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | 类型声明 | 115 |
-| 公开/受保护成员 | 904 |
+| 公开/受保护成员 | 903 |
 | 涉及源文件 | 8 |
 
 ---
@@ -57,7 +57,7 @@
 | `IPlugin` | `interface` | 0 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 706 |
 | `PluginContext` | `class` | 11 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 722 |
 | `PluginBase` | `class` | 18 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 748 |
-| `PluginLoadContext` | `class` | 9 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 809 |
+| `PluginLoadContext` | `class` | 8 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 809 |
 | `LoadedPlugin` | `class` | 10 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 901 |
 | `PluginManager` | `class` | 37 | `YamaEngine/PluginSystem/PluginCoreSystem.cs` | 921 |
 | `EventPriority` | `enum` | 0 | `YamaEngine/PluginSystem/PluginEventSystem.cs` | 27 |

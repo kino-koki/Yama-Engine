@@ -11,7 +11,7 @@
 | 类型声明 | 178 |
 | 公开/受保护成员 | 1448 |
 | 带 XML/行注释的类型 | 171 |
-| 源码行数（含注释与空行） | 13124 |
+| 源码行数（含注释与空行） | 13121 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -625,7 +625,7 @@
 
 ### 源文件 `YamaEngine/Input/InputActionMapReal.cs`
 
-该文件 889 行；下列 18 个类型声明。
+该文件 886 行；下列 18 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Text`, `System.Text.RegularExpressions`
 
 #### `YamaEngine.Input.InputEvent`
@@ -675,13 +675,13 @@
 | `bool HasAction(string name)` | 115 | summary>检查是否包含动作</summary> |
 | `int ActionCount` | 121 | summary>获取动作数量</summary> |
 | `void ProcessInputEvent(in InputEvent evt)` | 127 | summary> |
-| `void ResetAll()` | 199 | summary>重置所有动作</summary> |
-| `string[] GetActionNames()` | 206 | summary>获取所有动作名称</summary> |
+| `void ResetAll()` | 196 | summary>重置所有动作</summary> |
+| `string[] GetActionNames()` | 203 | summary>获取所有动作名称</summary> |
 
 #### `YamaEngine.Input.CompositeBindingType`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:221`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:218`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Input`
@@ -690,7 +690,7 @@
 #### `YamaEngine.Input.InputActionBindingReal`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:234`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:231`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Input`
@@ -698,22 +698,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Path` | 237 | summary>绑定路径</summary> |
-| `InputDeviceTypeReal DeviceType` | 240 | summary>设备类型</summary> |
-| `string ControlName` | 243 | summary>控件名称</summary> |
-| `List<IInputProcessorReal> Processors` | 246 | summary>处理器列表</summary> |
-| `float Scale` | 249 | summary>缩放因子</summary> |
-| `IInputInteraction? Interaction` | 252 | summary>交互（按下/长按/多击/慢点击等）</summary> |
-| `CompositeBindingType CompositeType` | 255 | summary>复合绑定类型</summary> |
-| `Dictionary<string, float> InteractionParameters` | 258 | summary>交互参数</summary> |
-| `static InputActionBindingReal Parse(string path)` | 268 | summary> |
-| `string BuildPath()` | 294 | summary>构建路径字符串</summary> |
-| `bool Matches(in InputEvent evt)` | 304 | summary>检查是否匹配事件</summary> |
+| `string Path` | 234 | summary>绑定路径</summary> |
+| `InputDeviceTypeReal DeviceType` | 237 | summary>设备类型</summary> |
+| `string ControlName` | 240 | summary>控件名称</summary> |
+| `List<IInputProcessorReal> Processors` | 243 | summary>处理器列表</summary> |
+| `float Scale` | 246 | summary>缩放因子</summary> |
+| `IInputInteraction? Interaction` | 249 | summary>交互（按下/长按/多击/慢点击等）</summary> |
+| `CompositeBindingType CompositeType` | 252 | summary>复合绑定类型</summary> |
+| `Dictionary<string, float> InteractionParameters` | 255 | summary>交互参数</summary> |
+| `static InputActionBindingReal Parse(string path)` | 265 | summary> |
+| `string BuildPath()` | 291 | summary>构建路径字符串</summary> |
+| `bool Matches(in InputEvent evt)` | 301 | summary>检查是否匹配事件</summary> |
 
 #### `YamaEngine.Input.IInputInteraction`
 
 - 类别：`public interface`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:356`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:353`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Input`
@@ -722,7 +722,7 @@
 #### `YamaEngine.Input.HoldInteraction`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:368`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:365`
 - 继承/泛型尾缀：`: IInputInteraction`
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Input`
@@ -730,14 +730,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float HoldDuration` | 373 |  |
-| `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | 379 |  |
-| `void Reset()` | 400 |  |
+| `float HoldDuration` | 370 |  |
+| `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | 376 |  |
+| `void Reset()` | 397 |  |
 
 #### `YamaEngine.Input.MultiTapInteraction`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:410`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:407`
 - 继承/泛型尾缀：`: IInputInteraction`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Input`
@@ -745,15 +745,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int TapCount` | 418 |  |
-| `float MaxTapSpacing` | 424 |  |
-| `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | 430 |  |
-| `void Reset()` | 462 |  |
+| `int TapCount` | 415 |  |
+| `float MaxTapSpacing` | 421 |  |
+| `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | 427 |  |
+| `void Reset()` | 459 |  |
 
 #### `YamaEngine.Input.SlowTapInteraction`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:479`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:476`
 - 继承/泛型尾缀：`: IInputInteraction`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Input`
@@ -761,15 +761,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float MinDuration` | 486 |  |
-| `float MaxDuration` | 492 |  |
-| `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | 498 |  |
-| `void Reset()` | 533 |  |
+| `float MinDuration` | 483 |  |
+| `float MaxDuration` | 489 |  |
+| `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | 495 |  |
+| `void Reset()` | 530 |  |
 
 #### `YamaEngine.Input.TapInteraction`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:544`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:541`
 - 继承/泛型尾缀：`: IInputInteraction`
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Input`
@@ -777,14 +777,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float MaxTapTime` | 550 |  |
-| `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | 556 |  |
-| `void Reset()` | 591 |  |
+| `float MaxTapTime` | 547 |  |
+| `bool Process(ref float value, float holdTime, ref InputActionPhase phase)` | 553 |  |
+| `void Reset()` | 588 |  |
 
 #### `YamaEngine.Input.StickDeadzone`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:606`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:603`
 - 继承/泛型尾缀：`: IInputProcessorReal`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Input`
@@ -792,15 +792,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Deadzone` | 612 | summary>死区半径 (0.0 - 1.0)</summary> |
-| `StickDeadzone(float deadzone = 0.15f)` | 614 |  |
-| `float Process(float value)` | 619 |  |
-| `Vector2 Process(Vector2 value)` | 636 | summary>处理Vector2摇杆值（径向死区）</summary> |
+| `float Deadzone` | 609 | summary>死区半径 (0.0 - 1.0)</summary> |
+| `StickDeadzone(float deadzone = 0.15f)` | 611 |  |
+| `float Process(float value)` | 616 |  |
+| `Vector2 Process(Vector2 value)` | 633 | summary>处理Vector2摇杆值（径向死区）</summary> |
 
 #### `YamaEngine.Input.AxisDeadzone`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:647`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:644`
 - 继承/泛型尾缀：`: IInputProcessorReal`
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Input`
@@ -808,13 +808,13 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `AxisDeadzone(float min = 0.1f, float max = 0.9f)` | 652 |  |
-| `float Process(float value)` | 658 |  |
+| `AxisDeadzone(float min = 0.1f, float max = 0.9f)` | 649 |  |
+| `float Process(float value)` | 655 |  |
 
 #### `YamaEngine.Input.Normalize`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:670`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:667`
 - 继承/泛型尾缀：`: IInputProcessorReal`
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Input`
@@ -822,13 +822,13 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Normalize(float min = 0.0f, float max = 1.0f, bool zeroCentered = false)` | 677 | summary>归一化到[-1, 1]（zeroCentered=true）或[0, 1]（false）</summary> |
-| `float Process(float value)` | 684 |  |
+| `Normalize(float min = 0.0f, float max = 1.0f, bool zeroCentered = false)` | 674 | summary>归一化到[-1, 1]（zeroCentered=true）或[0, 1]（false）</summary> |
+| `float Process(float value)` | 681 |  |
 
 #### `YamaEngine.Input.Invert`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:704`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:701`
 - 继承/泛型尾缀：`: IInputProcessorReal`
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.Input`
@@ -836,12 +836,12 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Process(float value)` | 706 |  |
+| `float Process(float value)` | 703 |  |
 
 #### `YamaEngine.Input.Scale`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:715`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:712`
 - 继承/泛型尾缀：`: IInputProcessorReal`
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Input`
@@ -849,14 +849,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Factor` | 719 |  |
-| `Scale(float factor = 1.0f)` | 721 |  |
-| `float Process(float value)` | 726 |  |
+| `float Factor` | 716 |  |
+| `Scale(float factor = 1.0f)` | 718 |  |
+| `float Process(float value)` | 723 |  |
 
 #### `YamaEngine.Input.Add`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:735`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:732`
 - 继承/泛型尾缀：`: IInputProcessorReal`
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Input`
@@ -864,14 +864,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Offset` | 739 |  |
-| `Add(float offset = 0.0f)` | 741 |  |
-| `float Process(float value)` | 746 |  |
+| `float Offset` | 736 |  |
+| `Add(float offset = 0.0f)` | 738 |  |
+| `float Process(float value)` | 743 |  |
 
 #### `YamaEngine.Input.ProcessorChain`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:756`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:753`
 - 继承/泛型尾缀：`: IInputProcessorReal`
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Input`
@@ -879,21 +879,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `IReadOnlyList<IInputProcessorReal> Processors` | 762 | summary>处理器链中的处理器列表</summary> |
-| `IReadOnlyList<(string Name, float Value)> DebugValues` | 765 | summary>每个处理器的中间调试值</summary> |
-| `ProcessorChain()` | 767 |  |
-| `ProcessorChain(params IInputProcessorReal[] processors)` | 772 |  |
-| `void Add(IInputProcessorReal processor)` | 778 | summary>添加处理器到链尾</summary> |
-| `void Insert(int index, IInputProcessorReal processor)` | 784 | summary>插入处理器到指定位置</summary> |
-| `bool Remove(IInputProcessorReal processor)` | 790 | summary>移除指定处理器</summary> |
-| `void Clear()` | 796 | summary>清除所有处理器</summary> |
-| `float Process(float value)` | 805 | summary> |
-| `int Count` | 821 | summary>获取处理器数量</summary> |
+| `IReadOnlyList<IInputProcessorReal> Processors` | 759 | summary>处理器链中的处理器列表</summary> |
+| `IReadOnlyList<(string Name, float Value)> DebugValues` | 762 | summary>每个处理器的中间调试值</summary> |
+| `ProcessorChain()` | 764 |  |
+| `ProcessorChain(params IInputProcessorReal[] processors)` | 769 |  |
+| `void Add(IInputProcessorReal processor)` | 775 | summary>添加处理器到链尾</summary> |
+| `void Insert(int index, IInputProcessorReal processor)` | 781 | summary>插入处理器到指定位置</summary> |
+| `bool Remove(IInputProcessorReal processor)` | 787 | summary>移除指定处理器</summary> |
+| `void Clear()` | 793 | summary>清除所有处理器</summary> |
+| `float Process(float value)` | 802 | summary> |
+| `int Count` | 818 | summary>获取处理器数量</summary> |
 
 #### `YamaEngine.Input.CurveProcessor`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:828`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:825`
 - 继承/泛型尾缀：`: IInputProcessorReal`
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Input`
@@ -901,13 +901,13 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `CurveProcessor(float exponent = 2.0f, float factor = 1.0f)` | 833 |  |
-| `float Process(float value)` | 839 |  |
+| `CurveProcessor(float exponent = 2.0f, float factor = 1.0f)` | 830 |  |
+| `float Process(float value)` | 836 |  |
 
 #### `YamaEngine.Input.EnvelopeFollower`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:853`
+- 声明位置：`YamaEngine/Input/InputActionMapReal.cs:850`
 - 继承/泛型尾缀：`: IInputProcessorReal`
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Input`
@@ -915,9 +915,9 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `EnvelopeFollower(float attackTime = 0.01f, float releaseTime = 0.1f)` | 860 |  |
-| `float Process(float value)` | 866 |  |
-| `void Reset()` | 881 | summary>重置内部状态</summary> |
+| `EnvelopeFollower(float attackTime = 0.01f, float releaseTime = 0.1f)` | 857 |  |
+| `float Process(float value)` | 863 |  |
+| `void Reset()` | 878 | summary>重置内部状态</summary> |
 
 ### 源文件 `YamaEngine/Input/InputActionSystem.cs`
 

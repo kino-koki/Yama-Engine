@@ -310,7 +310,7 @@
    "ret": "IEnumerable<string>",
    "name": "YamaEngine.Assets.Importers.AnimationImporterAdapter.SupportedExtensions#1",
    "file": "YamaEngine/Assets/Importers/AnimationImporter.cs",
-   "lines": 1256,
+   "lines": 1255,
    "domain": "Assets",
    "candidates": 2
   },
