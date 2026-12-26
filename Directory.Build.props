@@ -39,7 +39,6 @@
       <!-- Silk.NET Vulkan 绑定模式：native 指针 / ref-in 转换为底层互操作惯用法 -->
       CS9191;CS9192;CS9193;
       <!-- 未使用局部变量：调试/占位赋值，非缺陷 -->
-      CS0219;
       <!-- SYSLIB0014：FTP 部署使用 FtpWebRequest（WebRequest 子类），HttpClient 不支持 FTP 协议，.NET 无替代 API，属合法遗留用法 -->
       SYSLIB0014
     </NoWarn>
