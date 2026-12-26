@@ -226,7 +226,7 @@
 | `Angle` | `PhysicsVector3` | `static float Angle(PhysicsVector3 from, PhysicsVector3 to)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 212 |
 | `AngularDamping` | `BodyDesc` | `float AngularDamping` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 1201 |
 | `AngularDamping` | `BodySlot` | `float AngularDamping` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 139 |
-| `AngularDamping` | `Dof6SpringConstraint` | `float AngularDamping = 0` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1122 |
+| `AngularDamping` | `Dof6SpringConstraint` | `float AngularDamping = 0` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1121 |
 | `AngularDamping` | `EnhancedPhysicsBody` | `float AngularDamping = 0.01f` | `YamaEngine/Physics/PhysicsEngineEnhanced.cs` | 54 |
 | `AngularDamping` | `IntegrateIslandJob` | `float AngularDamping` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 163 |
 | `AngularDamping` | `IntegrateVelocityJob` | `float AngularDamping` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 473 |
@@ -244,14 +244,14 @@
 | `AngularDrive` | `UnityConfigurableJoint` | `JointDrive AngularDrive` | `YamaEngine/Physics/UnityJointSystem.cs` | 398 |
 | `AngularLimitMax` | `UnityConfigurableJoint` | `Vector3 AngularLimitMax` | `YamaEngine/Physics/UnityJointSystem.cs` | 380 |
 | `AngularLimitMin` | `UnityConfigurableJoint` | `Vector3 AngularLimitMin` | `YamaEngine/Physics/UnityJointSystem.cs` | 377 |
-| `AngularLowerLimitX` | `Dof6SpringConstraint` | `float AngularLowerLimitX = -MathF.PI, AngularLowerLimitY = -MathF.PI, AngularLowerLimitZ = -MathF.PI` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1126 |
+| `AngularLowerLimitX` | `Dof6SpringConstraint` | `float AngularLowerLimitX = -MathF.PI, AngularLowerLimitY = -MathF.PI, AngularLowerLimitZ = -MathF.PI` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1125 |
 | `AngularSleepThreshold` | `PhysicsPipeline` | `float AngularSleepThreshold = 0.1f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1347 |
 | `AngularSleepThreshold` | `RagdollConfig` | `float AngularSleepThreshold = 0.2f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 494 |
 | `AngularSleepThreshold` | `SleepManager` | `float AngularSleepThreshold = 0.1f;      // rad/s` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1686 |
 | `AngularSleepThreshold` | `SleepSettings` | `float AngularSleepThreshold` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 765 |
-| `AngularStiffnessX` | `Dof6SpringConstraint` | `float AngularStiffnessX = 1, AngularStiffnessY = 1, AngularStiffnessZ = 1` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1120 |
+| `AngularStiffnessX` | `Dof6SpringConstraint` | `float AngularStiffnessX = 1, AngularStiffnessY = 1, AngularStiffnessZ = 1` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1119 |
 | `AngularThreshold` | `SleepCheckJob` | `float AngularThreshold = 0.1f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 555 |
-| `AngularUpperLimitX` | `Dof6SpringConstraint` | `float AngularUpperLimitX = MathF.PI, AngularUpperLimitY = MathF.PI, AngularUpperLimitZ = MathF.PI` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1127 |
+| `AngularUpperLimitX` | `Dof6SpringConstraint` | `float AngularUpperLimitX = MathF.PI, AngularUpperLimitY = MathF.PI, AngularUpperLimitZ = MathF.PI` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1126 |
 | `AngularVelocities` | `IntegrateIslandJob` | `Vector3[] AngularVelocities` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 157 |
 | `AngularVelocities` | `IntegratePositionJob` | `Vector3[] AngularVelocities = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 507 |
 | `AngularVelocities` | `IntegrateVelocityJob` | `Vector3[] AngularVelocities = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 465 |
@@ -441,7 +441,7 @@
 | `Bias3` | `ConstraintSolver` | `float Bias3` | `YamaEngine/Physics/ConstraintSolver.cs` | 72 |
 | `Bias4` | `ConstraintSolver` | `float Bias4` | `YamaEngine/Physics/ConstraintSolver.cs` | 73 |
 | `Bias5` | `ConstraintSolver` | `float Bias5` | `YamaEngine/Physics/ConstraintSolver.cs` | 74 |
-| `BiasFactor` | `ConeTwistConstraint` | `float BiasFactor = 0.3f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 932 |
+| `BiasFactor` | `ConeTwistConstraint` | `float BiasFactor = 0.3f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 931 |
 | `BiasFactor` | `ConeTwistJoint` | `float BiasFactor` | `YamaEngine/Physics/ConstraintSystem.cs` | 942 |
 | `BiasFactor` | `PointConstraint` | `float BiasFactor = 0.2f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 610 |
 | `BiasFactor` | `RagdollJoint` | `float BiasFactor = 0.2f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 440 |
@@ -1015,7 +1015,7 @@
 | `ConeHeight` | `SerializedShape` | `float ConeHeight` | `YamaEngine/Physics/PhysicsSerialization.cs` | 220 |
 | `ConeRadius` | `PhysicsShapeInfo` | `float ConeRadius = 0.3f` | `YamaEngine/Physics/PhysicsSerialization.cs` | 2283 |
 | `ConeRadius` | `SerializedShape` | `float ConeRadius` | `YamaEngine/Physics/PhysicsSerialization.cs` | 219 |
-| `ConeTwistConstraint` | `ConeTwistConstraint` | `ConeTwistConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 935 |
+| `ConeTwistConstraint` | `ConeTwistConstraint` | `ConeTwistConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 934 |
 | `ConeTwistJoint` | `ConeTwistJoint` | `ConeTwistJoint(RigidBody bodyA, RigidBody bodyB,` | `YamaEngine/Physics/ConstraintSystem.cs` | 953 |
 | `Config` | `CCDSystem` | `CCDConfig Config` | `YamaEngine/Physics/CCDSystem.cs` | 85 |
 | `Config` | `CharacterControllerReal` | `CharacterControllerConfig Config` | `YamaEngine/Physics/CharacterControllerReal.cs` | 178 |
@@ -1061,7 +1061,7 @@
 | `ConstraintsLoaded` | `DeserializationResult` | `int ConstraintsLoaded` | `YamaEngine/Physics/PhysicsSerialization.cs` | 156 |
 | `ContactBones` | `GroundContactDetection` | `List<string> ContactBones` | `YamaEngine/Physics/RagdollSystem.cs` | 801 |
 | `ContactColor` | `DebugDrawConfig` | `Vector4 ContactColor = DebugColors.Red` | `YamaEngine/Physics/PhysicsDebugger.cs` | 227 |
-| `ContactConstraint` | `ContactConstraint` | `ContactConstraint(ContactManifold manifold, SolverSettings settings)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1378 |
+| `ContactConstraint` | `ContactConstraint` | `ContactConstraint(ContactManifold manifold, SolverSettings settings)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1377 |
 | `ContactCount` | `CollisionQueryOutput` | `int ContactCount` | `YamaEngine/Physics/CollisionDispatcher.cs` | 99 |
 | `ContactCount` | `DebugStatsSnapshot` | `int ContactCount` | `YamaEngine/Physics/PhysicsDebugger.cs` | 312 |
 | `ContactCount` | `FrameStats` | `int ContactCount` | `YamaEngine/Physics/PhysicsProfiler.cs` | 120 |
@@ -1321,7 +1321,7 @@
 | `Damping` | `DistanceJoint` | `float Damping` | `YamaEngine/Physics/ConstraintSystem.cs` | 190 |
 | `Damping` | `ParticleConstraint` | `float Damping` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 1406 |
 | `Damping` | `SoftBodySpring` | `float Damping` | `YamaEngine/Physics/SoftBodyPhysicsSystem.cs` | 52 |
-| `Damping` | `SolverDistanceConstraint` | `float Damping = 0.0f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1036 |
+| `Damping` | `SolverDistanceConstraint` | `float Damping = 0.0f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1035 |
 | `Damping` | `SpringForce` | `float Damping` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 519 |
 | `Damping` | `SpringJoint` | `float Damping` | `YamaEngine/Physics/ConstraintSystem.cs` | 734 |
 | `Damping` | `UnityClothSettings` | `float Damping = 0.02f` | `YamaEngine/Physics/UnityClothSystem.cs` | 168 |
@@ -1462,7 +1462,7 @@
 | `DistanceSquaredToAABB` | `ShapeQuery` | `static float DistanceSquaredToAABB(Vector3 point, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 798 |
 | `DistanceToCamera` | `BodyLODInfo` | `float DistanceToCamera` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1009 |
 | `Distribute` | `Differential` | `void Distribute(float inputTorque, WheelComponent left, WheelComponent right)` | `YamaEngine/Physics/VehiclePhysics.cs` | 584 |
-| `Dof6SpringConstraint` | `Dof6SpringConstraint` | `Dof6SpringConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1129 |
+| `Dof6SpringConstraint` | `Dof6SpringConstraint` | `Dof6SpringConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1128 |
 | `DomainSize` | `FluidConfig` | `PhysicsVector3 DomainSize` | `YamaEngine/Physics/FluidParticleSystem.cs` | 171 |
 | `Dot` | `PhysicsVector2` | `float Dot(PhysicsVector2 b)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 286 |
 | `Dot` | `PhysicsVector3` | `float Dot(PhysicsVector3 b)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 112 |
@@ -1841,7 +1841,7 @@
 | `GJKIntersect` | `NarrowphaseSystem` | `bool GJKIntersect(ISupportShape a, ISupportShape b, out Vector3 closest)` | `YamaEngine/Physics/NarrowphaseSystem.cs` | 574 |
 | `GJKSupportFunction` | `PhysicsTransform` | `delegate PhysicsVector3 GJKSupportFunction(PhysicsVector3 direction)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 799 |
 | `GasConstant` | `FluidConfig` | `float GasConstant` | `YamaEngine/Physics/FluidParticleSystem.cs` | 159 |
-| `GearConstraint` | `GearConstraint` | `GearConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1245 |
+| `GearConstraint` | `GearConstraint` | `GearConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1244 |
 | `GearRatios` | `Drivetrain` | `float[] GearRatios =` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 94 |
 | `GearRatios` | `Transmission` | `float[] GearRatios =` | `YamaEngine/Physics/VehiclePhysics.cs` | 493 |
 | `Gearbox` | `WheeledVehicleComponent` | `Transmission Gearbox` | `YamaEngine/Physics/VehiclePhysics.cs` | 902 |
@@ -1999,10 +1999,10 @@
 | `GetNodePosition` | `RopeSimulationSystem` | `Vector3 GetNodePosition(int idx)` | `YamaEngine/Physics/RopeSimulationSystem.cs` | 364 |
 | `GetNormal` | `WaveGenerator` | `Vector3 GetNormal(Vector2 position)` | `YamaEngine/Physics/BuoyancySystem.cs` | 1208 |
 | `GetNormalAt` | `RippleField` | `Vector3 GetNormalAt(float x, float z)` | `YamaEngine/Physics/EnhancedFluidSystem.cs` | 183 |
-| `GetNumSolverIterations` | `ContactConstraint` | `override int GetNumSolverIterations()` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1397 |
-| `GetNumSolverIterations` | `Dof6SpringConstraint` | `override int GetNumSolverIterations()` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1234 |
+| `GetNumSolverIterations` | `ContactConstraint` | `override int GetNumSolverIterations()` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1396 |
+| `GetNumSolverIterations` | `Dof6SpringConstraint` | `override int GetNumSolverIterations()` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1233 |
 | `GetNumSolverIterations` | `SolverConstraint` | `virtual int GetNumSolverIterations()` | `YamaEngine/Physics/CollisionSolverReal.cs` | 600 |
-| `GetNumSolverIterations` | `SolverHingeConstraint` | `override int GetNumSolverIterations()` | `YamaEngine/Physics/CollisionSolverReal.cs` | 805 |
+| `GetNumSolverIterations` | `SolverHingeConstraint` | `override int GetNumSolverIterations()` | `YamaEngine/Physics/CollisionSolverReal.cs` | 804 |
 | `GetOutputTorque` | `Transmission` | `float GetOutputTorque(float engineTorque)` | `YamaEngine/Physics/VehiclePhysics.cs` | 563 |
 | `GetParticlePosition` | `SoftBodySystem` | `Vector3 GetParticlePosition(int idx)` | `YamaEngine/Physics/SoftBodySystem.cs` | 475 |
 | `GetParticlesInRadius` | `ParticlePhysicsSystem` | `List<int> GetParticlesInRadius(Vector3 center, float radius)` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 1028 |
@@ -2217,7 +2217,7 @@
 | `Handle` | `PhysicsSceneInstance` | `PhysicsSceneHandle Handle` | `YamaEngine/Physics/UnityPhysicsSceneSystem.cs` | 91 |
 | `Hardness` | `ColliderMaterial` | `float Hardness` | `YamaEngine/Physics/UnityColliderSystem.cs` | 154 |
 | `Hardness` | `DestructibleMaterial` | `float Hardness = 5f` | `YamaEngine/Physics/ClothDestructionSystem.cs` | 583 |
-| `HasAngleLimits` | `SolverHingeConstraint` | `bool HasAngleLimits` | `YamaEngine/Physics/CollisionSolverReal.cs` | 688 |
+| `HasAngleLimits` | `SolverHingeConstraint` | `bool HasAngleLimits` | `YamaEngine/Physics/CollisionSolverReal.cs` | 687 |
 | `HasCCDThisFrame` | `CCDSystem` | `bool HasCCDThisFrame` | `YamaEngine/Physics/CCDSystem.cs` | 84 |
 | `HasChanges` | `SceneDiff` | `bool HasChanges` | `YamaEngine/Physics/PhysicsSerialization.cs` | 2197 |
 | `HasCollision` | `CcdResult` | `bool HasCollision` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 111 |
@@ -2227,7 +2227,7 @@
 | `HasHit` | `RaycastDebugData` | `bool HasHit` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2276 |
 | `HasHit` | `RaycastHitEx` | `bool HasHit` | `YamaEngine/Physics/UnityRaycastSystem.cs` | 50 |
 | `HasHit` | `SweepResult` | `bool HasHit` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 801 |
-| `HasLimits` | `SolverSliderConstraint` | `bool HasLimits` | `YamaEngine/Physics/CollisionSolverReal.cs` | 816 |
+| `HasLimits` | `SolverSliderConstraint` | `bool HasLimits` | `YamaEngine/Physics/CollisionSolverReal.cs` | 815 |
 | `HasMore` | `PhysicsBinaryReader` | `bool HasMore` | `YamaEngine/Physics/PhysicsSerialization.cs` | 541 |
 | `HasSelection` | `PhysicsDebugger` | `bool HasSelection` | `YamaEngine/Physics/PhysicsDebugger.cs` | 400 |
 | `HasTarget` | `AICharacterController` | `bool HasTarget` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2217 |
@@ -2344,10 +2344,10 @@
 | `Infinite` | `PhysicsFieldVolume` | `static PhysicsFieldVolume Infinite()` | `YamaEngine/Physics/PhysicsField.cs` | 174 |
 | `InitPositionSolve` | `Constraint` | `virtual void InitPositionSolve(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/Constraints.cs` | 147 |
 | `InitVelocitySolve` | `Constraint` | `virtual void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/Constraints.cs` | 141 |
-| `InitVelocitySolve` | `PointConstraint` | `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 622 |
+| `InitVelocitySolve` | `PointConstraint` | `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 621 |
 | `InitVelocitySolve` | `SolverConstraint` | `virtual void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 591 |
-| `InitVelocitySolve` | `SolverHingeConstraint` | `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 707 |
-| `InitVelocitySolve` | `SolverSliderConstraint` | `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 833 |
+| `InitVelocitySolve` | `SolverHingeConstraint` | `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 706 |
+| `InitVelocitySolve` | `SolverSliderConstraint` | `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 832 |
 | `InitialAngularVelocity` | `Fragment` | `Vector3 InitialAngularVelocity` | `YamaEngine/Physics/DestructionSystem.cs` | 42 |
 | `InitialVelocity` | `Fragment` | `Vector3 InitialVelocity` | `YamaEngine/Physics/DestructionSystem.cs` | 41 |
 | `Initialize` | `ClothSimulator` | `void Initialize(Vector3 origin)` | `YamaEngine/Physics/ClothDestructionSystem.cs` | 185 |
@@ -2723,7 +2723,7 @@
 | `LinearCastThreshold` | `PhysicsWorldSettings` | `float LinearCastThreshold = 0.5f` | `YamaEngine/Physics/PhysicsWorld.cs` | 40 |
 | `LinearDamping` | `BodyDesc` | `float LinearDamping` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 1200 |
 | `LinearDamping` | `BodySlot` | `float LinearDamping` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 138 |
-| `LinearDamping` | `Dof6SpringConstraint` | `float LinearDamping = 0` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1121 |
+| `LinearDamping` | `Dof6SpringConstraint` | `float LinearDamping = 0` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1120 |
 | `LinearDamping` | `EnhancedPhysicsBody` | `float LinearDamping = 0.01f` | `YamaEngine/Physics/PhysicsEngineEnhanced.cs` | 53 |
 | `LinearDamping` | `IntegrateIslandJob` | `float LinearDamping` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 162 |
 | `LinearDamping` | `IntegrateVelocityJob` | `float LinearDamping` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 472 |
@@ -2738,14 +2738,14 @@
 | `LinearDrag` | `DragForce` | `float LinearDrag` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 644 |
 | `LinearLimitMax` | `UnityConfigurableJoint` | `Vector3 LinearLimitMax` | `YamaEngine/Physics/UnityJointSystem.cs` | 374 |
 | `LinearLimitMin` | `UnityConfigurableJoint` | `Vector3 LinearLimitMin` | `YamaEngine/Physics/UnityJointSystem.cs` | 371 |
-| `LinearLowerLimitX` | `Dof6SpringConstraint` | `float LinearLowerLimitX = float.MinValue, LinearLowerLimitY = float.MinValue, LinearLowerLimitZ = float.MinValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1124 |
+| `LinearLowerLimitX` | `Dof6SpringConstraint` | `float LinearLowerLimitX = float.MinValue, LinearLowerLimitY = float.MinValue, LinearLowerLimitZ = float.MinValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1123 |
 | `LinearSleepThreshold` | `PhysicsPipeline` | `float LinearSleepThreshold = 0.05f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1346 |
 | `LinearSleepThreshold` | `RagdollConfig` | `float LinearSleepThreshold = 0.1f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 493 |
 | `LinearSleepThreshold` | `SleepManager` | `float LinearSleepThreshold = 0.05f;     // m/s` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1685 |
 | `LinearSleepThreshold` | `SleepSettings` | `float LinearSleepThreshold` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 762 |
-| `LinearStiffnessX` | `Dof6SpringConstraint` | `float LinearStiffnessX = 1, LinearStiffnessY = 1, LinearStiffnessZ = 1` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1119 |
+| `LinearStiffnessX` | `Dof6SpringConstraint` | `float LinearStiffnessX = 1, LinearStiffnessY = 1, LinearStiffnessZ = 1` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1118 |
 | `LinearThreshold` | `SleepCheckJob` | `float LinearThreshold = 0.05f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 554 |
-| `LinearUpperLimitX` | `Dof6SpringConstraint` | `float LinearUpperLimitX = float.MaxValue, LinearUpperLimitY = float.MaxValue, LinearUpperLimitZ = float.MaxValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1125 |
+| `LinearUpperLimitX` | `Dof6SpringConstraint` | `float LinearUpperLimitX = float.MaxValue, LinearUpperLimitY = float.MaxValue, LinearUpperLimitZ = float.MaxValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1124 |
 | `LinearVelocities` | `RagdollSnapshot` | `Vector3[] LinearVelocities` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 2044 |
 | `LinearVelocity` | `BodyDesc` | `Vector3 LinearVelocity` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 1196 |
 | `LinearVelocity` | `BodySlot` | `Vector3 LinearVelocity` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 130 |
@@ -2766,41 +2766,41 @@
 | `Local` | `OriginShiftCoordinator` | `Vector3 Local(Vector3 worldPos)` | `YamaEngine/Physics/Innovations/OriginShiftCoordinator.cs` | 36 |
 | `LocalAABB` | `ConvexMeshShape` | `AABBShape LocalAABB` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 2241 |
 | `LocalAnchor` | `RaycastSuspension` | `Vector3 LocalAnchor = Vector3.Zero` | `YamaEngine/Physics/VehiclePhysics.cs` | 164 |
-| `LocalAnchorA` | `ConeTwistConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 925 |
-| `LocalAnchorA` | `Dof6SpringConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1114 |
+| `LocalAnchorA` | `ConeTwistConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 924 |
+| `LocalAnchorA` | `Dof6SpringConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1113 |
 | `LocalAnchorA` | `PhysicsJoint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/ConstraintSystem.cs` | 74 |
 | `LocalAnchorA` | `PointConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 608 |
-| `LocalAnchorA` | `PulleyConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1286 |
+| `LocalAnchorA` | `PulleyConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1285 |
 | `LocalAnchorA` | `RagdollJoint` | `Vector3 LocalAnchorA` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 413 |
-| `LocalAnchorA` | `SolverDistanceConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1030 |
-| `LocalAnchorA` | `SolverHingeConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 682 |
-| `LocalAnchorA` | `SolverSliderConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 811 |
-| `LocalAnchorB` | `ConeTwistConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 926 |
-| `LocalAnchorB` | `Dof6SpringConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1115 |
+| `LocalAnchorA` | `SolverDistanceConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1029 |
+| `LocalAnchorA` | `SolverHingeConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 681 |
+| `LocalAnchorA` | `SolverSliderConstraint` | `PhysicsVector3 LocalAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 810 |
+| `LocalAnchorB` | `ConeTwistConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 925 |
+| `LocalAnchorB` | `Dof6SpringConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1114 |
 | `LocalAnchorB` | `PhysicsJoint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/ConstraintSystem.cs` | 77 |
 | `LocalAnchorB` | `PointConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 609 |
-| `LocalAnchorB` | `PulleyConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1287 |
+| `LocalAnchorB` | `PulleyConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1286 |
 | `LocalAnchorB` | `RagdollJoint` | `Vector3 LocalAnchorB` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 414 |
-| `LocalAnchorB` | `SolverDistanceConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1031 |
-| `LocalAnchorB` | `SolverHingeConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 683 |
-| `LocalAnchorB` | `SolverSliderConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 812 |
+| `LocalAnchorB` | `SolverDistanceConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1030 |
+| `LocalAnchorB` | `SolverHingeConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 682 |
+| `LocalAnchorB` | `SolverSliderConstraint` | `PhysicsVector3 LocalAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 811 |
 | `LocalAttachA` | `BodySpringForce` | `Vector3 LocalAttachA` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 562 |
 | `LocalAttachB` | `BodySpringForce` | `Vector3 LocalAttachB` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 563 |
-| `LocalAxis` | `SolverSliderConstraint` | `PhysicsVector3 LocalAxis` | `YamaEngine/Physics/CollisionSolverReal.cs` | 813 |
-| `LocalAxisA` | `ConeTwistConstraint` | `PhysicsVector3 LocalAxisA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 927 |
-| `LocalAxisA` | `GearConstraint` | `PhysicsVector3 LocalAxisA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1240 |
+| `LocalAxis` | `SolverSliderConstraint` | `PhysicsVector3 LocalAxis` | `YamaEngine/Physics/CollisionSolverReal.cs` | 812 |
+| `LocalAxisA` | `ConeTwistConstraint` | `PhysicsVector3 LocalAxisA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 926 |
+| `LocalAxisA` | `GearConstraint` | `PhysicsVector3 LocalAxisA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1239 |
 | `LocalAxisA` | `HingeConstraint` | `Vector3 LocalAxisA` | `YamaEngine/Physics/Constraints.cs` | 209 |
 | `LocalAxisA` | `HingeJoint` | `PhysicsVector3 LocalAxisA` | `YamaEngine/Physics/ConstraintSystem.cs` | 299 |
 | `LocalAxisA` | `SliderConstraint` | `Vector3 LocalAxisA` | `YamaEngine/Physics/Constraints.cs` | 241 |
 | `LocalAxisA` | `SliderJoint` | `PhysicsVector3 LocalAxisA` | `YamaEngine/Physics/ConstraintSystem.cs` | 545 |
-| `LocalAxisA` | `SolverHingeConstraint` | `PhysicsVector3 LocalAxisA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 684 |
-| `LocalAxisB` | `ConeTwistConstraint` | `PhysicsVector3 LocalAxisB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 928 |
-| `LocalAxisB` | `GearConstraint` | `PhysicsVector3 LocalAxisB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1241 |
+| `LocalAxisA` | `SolverHingeConstraint` | `PhysicsVector3 LocalAxisA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 683 |
+| `LocalAxisB` | `ConeTwistConstraint` | `PhysicsVector3 LocalAxisB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 927 |
+| `LocalAxisB` | `GearConstraint` | `PhysicsVector3 LocalAxisB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1240 |
 | `LocalAxisB` | `HingeConstraint` | `Vector3 LocalAxisB` | `YamaEngine/Physics/Constraints.cs` | 215 |
 | `LocalAxisB` | `HingeJoint` | `PhysicsVector3 LocalAxisB` | `YamaEngine/Physics/ConstraintSystem.cs` | 302 |
 | `LocalAxisB` | `SliderConstraint` | `Vector3 LocalAxisB` | `YamaEngine/Physics/Constraints.cs` | 247 |
 | `LocalAxisB` | `SliderJoint` | `PhysicsVector3 LocalAxisB` | `YamaEngine/Physics/ConstraintSystem.cs` | 548 |
-| `LocalAxisB` | `SolverHingeConstraint` | `PhysicsVector3 LocalAxisB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 685 |
+| `LocalAxisB` | `SolverHingeConstraint` | `PhysicsVector3 LocalAxisB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 684 |
 | `LocalCenter` | `BoxShape` | `Vector3 LocalCenter = Vector3.Zero` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1127 |
 | `LocalCenter` | `CapsuleShape` | `Vector3 LocalCenter` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1214 |
 | `LocalCenter` | `ChildShape` | `Vector3 LocalCenter = Vector3.Zero` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1634 |
@@ -2824,8 +2824,8 @@
 | `LocalRotation` | `PhysicsShapeInfo` | `Quaternion LocalRotation = Quaternion.Identity` | `YamaEngine/Physics/PhysicsSerialization.cs` | 2292 |
 | `LocalRotation` | `SerializedShape` | `Quaternion LocalRotation = Quaternion.Identity` | `YamaEngine/Physics/PhysicsSerialization.cs` | 228 |
 | `LocalRotation` | `ShapeInstance` | `Quaternion LocalRotation = Quaternion.Identity` | `YamaEngine/Physics/ShapeDatabase.cs` | 863 |
-| `LocalRotationA` | `Dof6SpringConstraint` | `PhysicsQuaternion LocalRotationA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1116 |
-| `LocalRotationB` | `Dof6SpringConstraint` | `PhysicsQuaternion LocalRotationB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1117 |
+| `LocalRotationA` | `Dof6SpringConstraint` | `PhysicsQuaternion LocalRotationA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1115 |
+| `LocalRotationB` | `Dof6SpringConstraint` | `PhysicsQuaternion LocalRotationB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1116 |
 | `LocalShapeAxis` | `RagdollBone` | `Vector3 LocalShapeAxis = Vector3.UnitY;  // 胶囊沿哪个轴` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 167 |
 | `LocalShapeOffset` | `RagdollBone` | `Vector3 LocalShapeOffset = Vector3.Zero` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 164 |
 | `LogWarning` | `PhysicsDebugger` | `void LogWarning(string message, Vector3? position = null)` | `YamaEngine/Physics/PhysicsDebugger.cs` | 1042 |
@@ -2903,7 +2903,7 @@
 | `MaxActiveRagdolls` | `RagdollManager` | `int MaxActiveRagdolls` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 1817 |
 | `MaxAirSpeed` | `CharacterConfig` | `float MaxAirSpeed` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 110 |
 | `MaxAngle` | `HingeJoint` | `float MaxAngle` | `YamaEngine/Physics/ConstraintSystem.cs` | 308 |
-| `MaxAngle` | `SolverHingeConstraint` | `float MaxAngle` | `YamaEngine/Physics/CollisionSolverReal.cs` | 687 |
+| `MaxAngle` | `SolverHingeConstraint` | `float MaxAngle` | `YamaEngine/Physics/CollisionSolverReal.cs` | 686 |
 | `MaxAngularVelocity` | `NativeBodyCreationSettings` | `float MaxAngularVelocity` | `YamaEngine/Physics/JoltPhysicsBridge.cs` | 121 |
 | `MaxBodies` | `NativePhysicsSettings` | `int MaxBodies` | `YamaEngine/Physics/JoltPhysicsBridge.cs` | 88 |
 | `MaxBodies` | `PerformanceWarningConfig` | `int MaxBodies = 20000` | `YamaEngine/Physics/PhysicsProfiler.cs` | 618 |
@@ -2928,14 +2928,14 @@
 | `MaxDistance` | `DistanceConstraint` | `float MaxDistance` | `YamaEngine/Physics/Constraints.cs` | 285 |
 | `MaxDistance` | `DistanceJoint` | `float MaxDistance` | `YamaEngine/Physics/ConstraintSystem.cs` | 184 |
 | `MaxDistance` | `RaycastDebugData` | `float MaxDistance` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2275 |
-| `MaxDistance` | `SolverDistanceConstraint` | `float MaxDistance = float.MaxValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1034 |
-| `MaxDistance` | `SolverSliderConstraint` | `float MaxDistance` | `YamaEngine/Physics/CollisionSolverReal.cs` | 815 |
+| `MaxDistance` | `SolverDistanceConstraint` | `float MaxDistance = float.MaxValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1033 |
+| `MaxDistance` | `SolverSliderConstraint` | `float MaxDistance` | `YamaEngine/Physics/CollisionSolverReal.cs` | 814 |
 | `MaxDistance` | `UnitySpringJoint` | `float MaxDistance` | `YamaEngine/Physics/UnityJointSystem.cs` | 295 |
 | `MaxFallSpeed` | `CharacterConfig` | `float MaxFallSpeed` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 212 |
 | `MaxFallSpeed` | `CharacterControllerConfig` | `float MaxFallSpeed` | `YamaEngine/Physics/CharacterControllerReal.cs` | 66 |
 | `MaxFileSize` | `SerializationOptions` | `long MaxFileSize = 1024 * 1024 * 1024; // 1GB` | `YamaEngine/Physics/PhysicsSerialization.cs` | 102 |
 | `MaxForce` | `JointDrive` | `float MaxForce` | `YamaEngine/Physics/UnityJointSystem.cs` | 48 |
-| `MaxForce` | `PulleyConstraint` | `float MaxForce = float.MaxValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1289 |
+| `MaxForce` | `PulleyConstraint` | `float MaxForce = float.MaxValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1288 |
 | `MaxFrameTime` | `PerformanceTarget` | `double MaxFrameTime = 33.33;        // 最低30FPS` | `YamaEngine/Physics/PhysicsProfiler.cs` | 906 |
 | `MaxGlobalIterations` | `JacobianSolver` | `int MaxGlobalIterations` | `YamaEngine/Physics/ConstraintSystem.cs` | 1178 |
 | `MaxHeight` | `GlobalWindConfig` | `float MaxHeight` | `YamaEngine/Physics/WindFieldSystem.cs` | 329 |
@@ -2955,8 +2955,8 @@
 | `MaxLimit` | `SerializedConstraint` | `float MaxLimit = float.MaxValue` | `YamaEngine/Physics/PhysicsSerialization.cs` | 324 |
 | `MaxLimit` | `SliderConstraint` | `float MaxLimit` | `YamaEngine/Physics/Constraints.cs` | 253 |
 | `MaxLinearVelocity` | `NativeBodyCreationSettings` | `float MaxLinearVelocity` | `YamaEngine/Physics/JoltPhysicsBridge.cs` | 120 |
-| `MaxMotorForce` | `SolverSliderConstraint` | `float MaxMotorForce` | `YamaEngine/Physics/CollisionSolverReal.cs` | 818 |
-| `MaxMotorTorque` | `SolverHingeConstraint` | `float MaxMotorTorque` | `YamaEngine/Physics/CollisionSolverReal.cs` | 690 |
+| `MaxMotorForce` | `SolverSliderConstraint` | `float MaxMotorForce` | `YamaEngine/Physics/CollisionSolverReal.cs` | 817 |
+| `MaxMotorTorque` | `SolverHingeConstraint` | `float MaxMotorTorque` | `YamaEngine/Physics/CollisionSolverReal.cs` | 689 |
 | `MaxMs` | `HotspotInfo` | `double MaxMs` | `YamaEngine/Physics/PhysicsProfiler.cs` | 893 |
 | `MaxPairs` | `PerformanceWarningConfig` | `int MaxPairs = 100000` | `YamaEngine/Physics/PhysicsProfiler.cs` | 620 |
 | `MaxParallelIslands` | `PhysicsWorldV2Settings` | `int MaxParallelIslands = 16` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 74 |
@@ -2989,7 +2989,7 @@
 | `MaxTexts` | `DebugDrawConfig` | `int MaxTexts = 1000` | `YamaEngine/Physics/PhysicsDebugger.cs` | 277 |
 | `MaxTimeMs` | `ContinuousCollisionDetector` | `double MaxTimeMs` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 186 |
 | `MaxTimeMs` | `ProfileEntry` | `double MaxTimeMs` | `YamaEngine/Physics/PhysicsProfiler.cs` | 66 |
-| `MaxTorque` | `GearConstraint` | `float MaxTorque = float.MaxValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1243 |
+| `MaxTorque` | `GearConstraint` | `float MaxTorque = float.MaxValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1242 |
 | `MaxTravel` | `RaycastSuspension` | `float MaxTravel = 0.5f` | `YamaEngine/Physics/VehiclePhysics.cs` | 152 |
 | `MaxTrianglesPerSubMesh` | `CollisionCookingOptions` | `int MaxTrianglesPerSubMesh = 256` | `YamaEngine/Physics/CollisionBaker.cs` | 56 |
 | `MaxUtilization` | `JobSystemMonitor` | `double MaxUtilization` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1760 |
@@ -3032,14 +3032,14 @@
 | `Min` | `PhysicsVector3` | `static PhysicsVector3 Min(PhysicsVector3 a, PhysicsVector3 b)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 172 |
 | `Min` | `SAPInterval` | `float Min` | `YamaEngine/Physics/BroadphaseReal.cs` | 547 |
 | `MinAngle` | `HingeJoint` | `float MinAngle` | `YamaEngine/Physics/ConstraintSystem.cs` | 305 |
-| `MinAngle` | `SolverHingeConstraint` | `float MinAngle` | `YamaEngine/Physics/CollisionSolverReal.cs` | 686 |
+| `MinAngle` | `SolverHingeConstraint` | `float MinAngle` | `YamaEngine/Physics/CollisionSolverReal.cs` | 685 |
 | `MinBodyExtent` | `AdaptiveSubstepper` | `float MinBodyExtent` | `YamaEngine/Physics/Innovations/AdaptiveSubstepper.cs` | 25 |
 | `MinCompatible` | `PhysicsSerializationVersion` | `const int MinCompatible = 1` | `YamaEngine/Physics/PhysicsSerialization.cs` | 44 |
 | `MinContactImpulse` | `DebugDrawConfig` | `float MinContactImpulse = 0f` | `YamaEngine/Physics/PhysicsDebugger.cs` | 279 |
 | `MinDistance` | `DistanceConstraint` | `float MinDistance` | `YamaEngine/Physics/Constraints.cs` | 282 |
 | `MinDistance` | `DistanceJoint` | `float MinDistance` | `YamaEngine/Physics/ConstraintSystem.cs` | 181 |
-| `MinDistance` | `SolverDistanceConstraint` | `float MinDistance = 0` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1033 |
-| `MinDistance` | `SolverSliderConstraint` | `float MinDistance` | `YamaEngine/Physics/CollisionSolverReal.cs` | 814 |
+| `MinDistance` | `SolverDistanceConstraint` | `float MinDistance = 0` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1032 |
+| `MinDistance` | `SolverSliderConstraint` | `float MinDistance` | `YamaEngine/Physics/CollisionSolverReal.cs` | 813 |
 | `MinDistance` | `UnitySpringJoint` | `float MinDistance` | `YamaEngine/Physics/UnityJointSystem.cs` | 292 |
 | `MinForce` | `DebugDrawConfig` | `float MinForce = 0.1f` | `YamaEngine/Physics/PhysicsDebugger.cs` | 283 |
 | `MinHeight` | `GlobalWindConfig` | `float MinHeight` | `YamaEngine/Physics/WindFieldSystem.cs` | 328 |
@@ -3071,15 +3071,15 @@
 | `MotionType` | `BodyDesc` | `BodyMotionType MotionType` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 1193 |
 | `MotionType` | `BodySlot` | `BodyMotionType MotionType` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 126 |
 | `Motor` | `UnityHingeJoint` | `JointDrive Motor` | `YamaEngine/Physics/UnityJointSystem.cs` | 208 |
-| `MotorEnabled` | `SolverHingeConstraint` | `bool MotorEnabled` | `YamaEngine/Physics/CollisionSolverReal.cs` | 691 |
-| `MotorEnabled` | `SolverSliderConstraint` | `bool MotorEnabled` | `YamaEngine/Physics/CollisionSolverReal.cs` | 819 |
+| `MotorEnabled` | `SolverHingeConstraint` | `bool MotorEnabled` | `YamaEngine/Physics/CollisionSolverReal.cs` | 690 |
+| `MotorEnabled` | `SolverSliderConstraint` | `bool MotorEnabled` | `YamaEngine/Physics/CollisionSolverReal.cs` | 818 |
 | `MotorForce` | `SliderJoint` | `float MotorForce` | `YamaEngine/Physics/ConstraintSystem.cs` | 557 |
 | `MotorMaxForce` | `ConstraintConfig` | `bool EnableLimit, EnableMotor; public float MotorTarget, MotorMaxForce` | `YamaEngine/Physics/PhysicsSystem.cs` | 38 |
 | `MotorMaxTorque` | `HingeJoint` | `float MotorMaxTorque` | `YamaEngine/Physics/ConstraintSystem.cs` | 314 |
 | `MotorSpeed` | `HingeJoint` | `float MotorSpeed` | `YamaEngine/Physics/ConstraintSystem.cs` | 311 |
 | `MotorSpeed` | `SliderJoint` | `float MotorSpeed` | `YamaEngine/Physics/ConstraintSystem.cs` | 560 |
-| `MotorSpeed` | `SolverHingeConstraint` | `float MotorSpeed` | `YamaEngine/Physics/CollisionSolverReal.cs` | 689 |
-| `MotorSpeed` | `SolverSliderConstraint` | `float MotorSpeed` | `YamaEngine/Physics/CollisionSolverReal.cs` | 817 |
+| `MotorSpeed` | `SolverHingeConstraint` | `float MotorSpeed` | `YamaEngine/Physics/CollisionSolverReal.cs` | 688 |
+| `MotorSpeed` | `SolverSliderConstraint` | `float MotorSpeed` | `YamaEngine/Physics/CollisionSolverReal.cs` | 816 |
 | `Movable` | `ClothParticle` | `bool Movable` | `YamaEngine/Physics/ClothDestructionSystem.cs` | 74 |
 | `Move` | `CharacterController` | `void Move(Vector3 worldDirection, bool sprint = false)` | `YamaEngine/Physics/CharacterController.cs` | 253 |
 | `Move` | `CharacterControllerReal` | `CharacterMoveResult Move(PhysicsVector3 motion)` | `YamaEngine/Physics/CharacterControllerReal.cs` | 185 |
@@ -3491,7 +3491,7 @@
 | `PointA` | `ClothCollider` | `Vector3 PointA` | `YamaEngine/Physics/UnityClothSystem.cs` | 94 |
 | `PointB` | `CapsuleShapeData` | `PhysicsVector3 PointB` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 1591 |
 | `PointB` | `ClothCollider` | `Vector3 PointB` | `YamaEngine/Physics/UnityClothSystem.cs` | 97 |
-| `PointConstraint` | `PointConstraint` | `PointConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 615 |
+| `PointConstraint` | `PointConstraint` | `PointConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 614 |
 | `PointCount` | `NarrowphaseContactManifold` | `int PointCount` | `YamaEngine/Physics/NarrowphaseSystem.cs` | 44 |
 | `PointInAABB` | `ShapeQuery` | `static bool PointInAABB(Vector3 point, Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 781 |
 | `PointJoint` | `PointJoint` | `PointJoint(RigidBody bodyA, RigidBody bodyB,` | `YamaEngine/Physics/ConstraintSystem.cs` | 1157 |
@@ -3609,7 +3609,7 @@
 | `PropellerRpm` | `ShipPhysics` | `float PropellerRpm` | `YamaEngine/Physics/BuoyancySystem.cs` | 1076 |
 | `PropellerThrust` | `ShipConfig` | `float PropellerThrust = 5000f` | `YamaEngine/Physics/BuoyancySystem.cs` | 1037 |
 | `PruneOldContacts` | `ContactManifold` | `void PruneOldContacts(float maxAge)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 151 |
-| `PulleyConstraint` | `PulleyConstraint` | `PulleyConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1291 |
+| `PulleyConstraint` | `PulleyConstraint` | `PulleyConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1290 |
 | `PushForce` | `CharacterConfig` | `float PushForce` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 167 |
 | `PushMass` | `CharacterControllerConfig` | `float PushMass` | `YamaEngine/Physics/CharacterControllerReal.cs` | 69 |
 | `PutToSleep` | `PhysXWorld` | `void PutToSleep(IntPtr actor)` | `YamaEngine/Physics/PhysXIntegration.cs` | 421 |
@@ -3691,8 +3691,8 @@
 | `RagdollPhysicsSystem` | `RagdollPhysicsSystem` | `RagdollPhysicsSystem(RagdollConfig config)` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 797 |
 | `Rain` | `ParticleEffectPresets` | `static ParticleEmitterConfig Rain` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 1228 |
 | `Range` | `MagneticSource` | `float Range = float.MaxValue; // 影响范围` | `YamaEngine/Physics/MagnetismSystem.cs` | 65 |
-| `Ratio` | `GearConstraint` | `float Ratio` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1242 |
-| `Ratio` | `PulleyConstraint` | `float Ratio = 1.0f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1288 |
+| `Ratio` | `GearConstraint` | `float Ratio` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1241 |
+| `Ratio` | `PulleyConstraint` | `float Ratio = 1.0f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1287 |
 | `RayAABB` | `ShapeQuery` | `static bool RayAABB(Vector3 origin, Vector3 direction, Vector3 min, Vector3 max,` | `YamaEngine/Physics/ShapeDatabase.cs` | 805 |
 | `RayMesh` | `CollisionUtils` | `static bool RayMesh(Ray r, Vector3[] verts, int[] indices, out float t, out int tri)` | `YamaEngine/Physics/PhysicsSystem.cs` | 132 |
 | `RayTriangle` | `CollisionUtils` | `static bool RayTriangle(Ray r, Vector3 v0, Vector3 v1, Vector3 v2, out float t)` | `YamaEngine/Physics/PhysicsSystem.cs` | 123 |
@@ -3796,7 +3796,7 @@
 | `RegisterPermanentMagnet` | `MagnetismSystem` | `void RegisterPermanentMagnet(int bodyId, float mass, Vector3 magneticMoment, float multiplier = 1f)` | `YamaEngine/Physics/MagnetismSystem.cs` | 396 |
 | `RegisterToManager` | `PhysicsFieldComponent` | `bool RegisterToManager` | `YamaEngine/Physics/PhysicsField.cs` | 1087 |
 | `RelativeVelocity` | `CollisionEvent` | `Vector3 RelativeVelocity` | `YamaEngine/Physics/UnityCollisionEventsSystem.cs` | 67 |
-| `RelaxationFactor` | `ConeTwistConstraint` | `float RelaxationFactor = 1.0f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 933 |
+| `RelaxationFactor` | `ConeTwistConstraint` | `float RelaxationFactor = 1.0f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 932 |
 | `RelaxationFactor` | `ConeTwistJoint` | `float RelaxationFactor` | `YamaEngine/Physics/ConstraintSystem.cs` | 945 |
 | `RelaxationFactor` | `RagdollJoint` | `float RelaxationFactor = 1f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 441 |
 | `RemainingBytes` | `PhysicsBinaryReader` | `long RemainingBytes` | `YamaEngine/Physics/PhysicsSerialization.cs` | 677 |
@@ -4395,7 +4395,7 @@
 | `SoftBodyRigidbodyCollider` | `SoftBodyRigidbodyCollider` | `SoftBodyRigidbodyCollider(SoftBodySystem softBody)` | `YamaEngine/Physics/SoftBodySystem.cs` | 574 |
 | `SoftBodySpring` | `SoftBodySpring` | `SoftBodySpring(int a, int b, float restLength, float stiffness, float damping, SoftBodySpringType type)` | `YamaEngine/Physics/SoftBodyPhysicsSystem.cs` | 55 |
 | `SoftSpring` | `SoftSpring` | `SoftSpring(int a, int b, float restLength, float stiffness, float damping, SpringType type)` | `YamaEngine/Physics/SoftBodySystem.cs` | 51 |
-| `Softness` | `ConeTwistConstraint` | `float Softness = 0.8f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 931 |
+| `Softness` | `ConeTwistConstraint` | `float Softness = 0.8f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 930 |
 | `Softness` | `ConeTwistJoint` | `float Softness` | `YamaEngine/Physics/ConstraintSystem.cs` | 939 |
 | `Softness` | `ConstraintData` | `float Softness` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 179 |
 | `Softness` | `ConstraintDesc` | `float Softness` | `YamaEngine/Physics/ConstraintSolver.cs` | 640 |
@@ -4419,34 +4419,34 @@
 | `SolveIsland` | `ContactSolver` | `void SolveIsland(List<BodySlot> bodies, List<ContactPoint> contacts,` | `YamaEngine/Physics/ContactSolver.cs` | 76 |
 | `SolveJoints` | `RagdollController` | `void SolveJoints(float dt)` | `YamaEngine/Physics/RagdollSystem.cs` | 769 |
 | `SolveNormalImpulse` | `SequentialImpulseSolver` | `float SolveNormalImpulse(` | `YamaEngine/Physics/CollisionSolverReal.cs` | 359 |
-| `SolvePosition` | `ConeTwistConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1002 |
+| `SolvePosition` | `ConeTwistConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1001 |
 | `SolvePosition` | `Constraint` | `virtual void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/Constraints.cs` | 150 |
-| `SolvePosition` | `ContactConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1391 |
-| `SolvePosition` | `Dof6SpringConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1211 |
-| `SolvePosition` | `GearConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1275 |
-| `SolvePosition` | `PointConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 654 |
-| `SolvePosition` | `PulleyConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1339 |
+| `SolvePosition` | `ContactConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1390 |
+| `SolvePosition` | `Dof6SpringConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1210 |
+| `SolvePosition` | `GearConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1274 |
+| `SolvePosition` | `PointConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 653 |
+| `SolvePosition` | `PulleyConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1338 |
 | `SolvePosition` | `SolverConstraint` | `abstract void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 597 |
-| `SolvePosition` | `SolverDistanceConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1080 |
-| `SolvePosition` | `SolverHingeConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 781 |
-| `SolvePosition` | `SolverSliderConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 895 |
+| `SolvePosition` | `SolverDistanceConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1079 |
+| `SolvePosition` | `SolverHingeConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 780 |
+| `SolvePosition` | `SolverSliderConstraint` | `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 894 |
 | `SolvePositionConstraints` | `PositionConstraintSolver` | `void SolvePositionConstraints(` | `YamaEngine/Physics/CollisionSolverReal.cs` | 493 |
 | `SolveRollingFriction` | `SequentialImpulseSolver` | `PhysicsVector3 SolveRollingFriction(` | `YamaEngine/Physics/CollisionSolverReal.cs` | 446 |
-| `SolveVelocity` | `ConeTwistConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 947 |
+| `SolveVelocity` | `ConeTwistConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 946 |
 | `SolveVelocity` | `Constraint` | `virtual void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/Constraints.cs` | 144 |
-| `SolveVelocity` | `ContactConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1385 |
-| `SolveVelocity` | `Dof6SpringConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1147 |
-| `SolveVelocity` | `GearConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1254 |
-| `SolveVelocity` | `PointConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 630 |
-| `SolveVelocity` | `PulleyConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1302 |
+| `SolveVelocity` | `ContactConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1384 |
+| `SolveVelocity` | `Dof6SpringConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1146 |
+| `SolveVelocity` | `GearConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1253 |
+| `SolveVelocity` | `PointConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 629 |
+| `SolveVelocity` | `PulleyConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1301 |
 | `SolveVelocity` | `SolverConstraint` | `abstract void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 594 |
-| `SolveVelocity` | `SolverDistanceConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1047 |
-| `SolveVelocity` | `SolverHingeConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 715 |
-| `SolveVelocity` | `SolverSliderConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 838 |
+| `SolveVelocity` | `SolverDistanceConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1046 |
+| `SolveVelocity` | `SolverHingeConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 714 |
+| `SolveVelocity` | `SolverSliderConstraint` | `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | `YamaEngine/Physics/CollisionSolverReal.cs` | 837 |
 | `SolveVelocityConstraints` | `SequentialImpulseSolver` | `void SolveVelocityConstraints(` | `YamaEngine/Physics/CollisionSolverReal.cs` | 269 |
 | `Solver` | `RagdollInstance` | `JacobianSolver Solver` | `YamaEngine/Physics/RagdollSystem.cs` | 122 |
-| `SolverDistanceConstraint` | `SolverDistanceConstraint` | `SolverDistanceConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1038 |
-| `SolverHingeConstraint` | `SolverHingeConstraint` | `SolverHingeConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 695 |
+| `SolverDistanceConstraint` | `SolverDistanceConstraint` | `SolverDistanceConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1037 |
+| `SolverHingeConstraint` | `SolverHingeConstraint` | `SolverHingeConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 694 |
 | `SolverIterations` | `ClothSimulationSystem` | `int SolverIterations` | `YamaEngine/Physics/ClothSimulationSystem.cs` | 92 |
 | `SolverIterations` | `PhysicsEngineEnhanced` | `int SolverIterations` | `YamaEngine/Physics/PhysicsEngineEnhanced.cs` | 113 |
 | `SolverIterations` | `PhysicsPipeline` | `int SolverIterations = 8` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1350 |
@@ -4454,7 +4454,7 @@
 | `SolverIterations` | `UnityClothSettings` | `int SolverIterations = 5` | `YamaEngine/Physics/UnityClothSystem.cs` | 180 |
 | `SolverMs` | `FrameStats` | `double SolverMs` | `YamaEngine/Physics/PhysicsProfiler.cs` | 115 |
 | `SolverScope` | `PhysicsProfilerExtensions` | `static ProfileScope SolverScope(this PhysicsProfiler p)` | `YamaEngine/Physics/PhysicsProfiler.cs` | 772 |
-| `SolverSliderConstraint` | `SolverSliderConstraint` | `SolverSliderConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 823 |
+| `SolverSliderConstraint` | `SolverSliderConstraint` | `SolverSliderConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 822 |
 | `SolverThreshold` | `PerformanceWarningConfig` | `double SolverThreshold = 6.0` | `YamaEngine/Physics/PhysicsProfiler.cs` | 616 |
 | `SolverTimeMs` | `DebugStatsSnapshot` | `float SolverTimeMs` | `YamaEngine/Physics/PhysicsDebugger.cs` | 324 |
 | `SolverTimeMs` | `PipelineStats` | `double SolverTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1358 |
@@ -4611,7 +4611,7 @@
 | `Stiffness` | `ParticleConstraint` | `float Stiffness` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 1405 |
 | `Stiffness` | `SoftBodySpring` | `float Stiffness` | `YamaEngine/Physics/SoftBodyPhysicsSystem.cs` | 51 |
 | `Stiffness` | `SoftBodySystem` | `float Stiffness` | `YamaEngine/Physics/SoftBodySystem.cs` | 95 |
-| `Stiffness` | `SolverDistanceConstraint` | `float Stiffness = 1.0f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1035 |
+| `Stiffness` | `SolverDistanceConstraint` | `float Stiffness = 1.0f` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1034 |
 | `Stiffness` | `SpringForce` | `float Stiffness` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 518 |
 | `Stiffness` | `SpringJoint` | `float Stiffness` | `YamaEngine/Physics/ConstraintSystem.cs` | 731 |
 | `Stop` | `CharacterControllerSystem` | `void Stop()` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1512 |
@@ -4666,7 +4666,7 @@
 | `Swing2Limit` | `RagdollJoint` | `float Swing2Limit = MathF.PI * 0.5f;   // 绕Z轴摆动角度限制` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 421 |
 | `Swing2Restitution` | `RagdollJoint` | `float Swing2Restitution = 0.1f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 424 |
 | `SwingDamping` | `RagdollJoint` | `float SwingDamping = 0f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 430 |
-| `SwingSpan` | `ConeTwistConstraint` | `float SwingSpan` | `YamaEngine/Physics/CollisionSolverReal.cs` | 929 |
+| `SwingSpan` | `ConeTwistConstraint` | `float SwingSpan` | `YamaEngine/Physics/CollisionSolverReal.cs` | 928 |
 | `SwingSpan` | `ConeTwistJoint` | `float SwingSpan` | `YamaEngine/Physics/ConstraintSystem.cs` | 933 |
 | `SwingStiffness` | `RagdollJoint` | `float SwingStiffness = 0f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 429 |
 | `SwingTargetRotation` | `RagdollJoint` | `Quaternion SwingTargetRotation = Quaternion.Identity` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 431 |
@@ -4703,7 +4703,7 @@
 | `TargetBodyMask` | `ForceFieldComponent` | `uint TargetBodyMask` | `YamaEngine/Physics/ForceFieldSystem.cs` | 351 |
 | `TargetBroadphase` | `PerformanceTarget` | `double TargetBroadphase = 2.0` | `YamaEngine/Physics/PhysicsProfiler.cs` | 907 |
 | `TargetContactCount` | `PerformanceTarget` | `int TargetContactCount = 10000` | `YamaEngine/Physics/PhysicsProfiler.cs` | 912 |
-| `TargetDistance` | `SolverDistanceConstraint` | `float TargetDistance` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1032 |
+| `TargetDistance` | `SolverDistanceConstraint` | `float TargetDistance` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1031 |
 | `TargetDistance` | `UnitySpringJoint` | `float TargetDistance` | `YamaEngine/Physics/UnityJointSystem.cs` | 289 |
 | `TargetFrameTime` | `PerformanceTarget` | `double TargetFrameTime = 16.67;     // 60FPS` | `YamaEngine/Physics/PhysicsProfiler.cs` | 905 |
 | `TargetIntegration` | `PerformanceTarget` | `double TargetIntegration = 1.0` | `YamaEngine/Physics/PhysicsProfiler.cs` | 910 |
@@ -4861,7 +4861,7 @@
 | `TwistDamping` | `RagdollJoint` | `float TwistDamping = 0f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 435 |
 | `TwistLimit` | `RagdollJoint` | `float TwistLimit = MathF.PI * 0.3f;    // 绕Y轴扭转限制` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 422 |
 | `TwistRestitution` | `RagdollJoint` | `float TwistRestitution = 0.1f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 425 |
-| `TwistSpan` | `ConeTwistConstraint` | `float TwistSpan` | `YamaEngine/Physics/CollisionSolverReal.cs` | 930 |
+| `TwistSpan` | `ConeTwistConstraint` | `float TwistSpan` | `YamaEngine/Physics/CollisionSolverReal.cs` | 929 |
 | `TwistSpan` | `ConeTwistJoint` | `float TwistSpan` | `YamaEngine/Physics/ConstraintSystem.cs` | 936 |
 | `TwistStiffness` | `RagdollJoint` | `float TwistStiffness = 0f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 434 |
 | `TwistTargetAngle` | `RagdollJoint` | `float TwistTargetAngle = 0f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 436 |
@@ -5229,8 +5229,8 @@
 | `World` | `PhysicsSceneInstance` | `PhysicsWorldReal World` | `YamaEngine/Physics/UnityPhysicsSceneSystem.cs` | 94 |
 | `World` | `RigidbodyComponent` | `PhysicsWorld World` | `YamaEngine/Physics/UnityRigidbodySystem.cs` | 117 |
 | `World` | `VehiclePhysicsSystem` | `PhysicsWorldV2? World` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 140 |
-| `WorldAnchorA` | `PulleyConstraint` | `PhysicsVector3 WorldAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1284 |
-| `WorldAnchorB` | `PulleyConstraint` | `PhysicsVector3 WorldAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1285 |
+| `WorldAnchorA` | `PulleyConstraint` | `PhysicsVector3 WorldAnchorA` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1283 |
+| `WorldAnchorB` | `PulleyConstraint` | `PhysicsVector3 WorldAnchorB` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1284 |
 | `WorldOffset` | `UnityClothComponent` | `Vector3 WorldOffset` | `YamaEngine/Physics/UnityClothSystem.cs` | 216 |
 | `WrapAngle` | `MathHelper` | `static float WrapAngle(float angle)` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1542 |
 | `WrapAnglePositive` | `MathHelper` | `static float WrapAnglePositive(float angle)` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1551 |

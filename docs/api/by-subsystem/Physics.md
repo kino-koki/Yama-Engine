@@ -11,7 +11,7 @@
 | 类型声明 | 696 |
 | 公开/受保护成员 | 6323 |
 | 带 XML/行注释的类型 | 618 |
-| 源码行数（含注释与空行） | 67247 |
+| 源码行数（含注释与空行） | 67246 |
 | 涉及命名空间 | 6 |
 
 ---
@@ -3435,7 +3435,7 @@
 
 ### 源文件 `YamaEngine/Physics/CollisionSolverReal.cs`
 
-该文件 1401 行；下列 16 个类型声明。
+该文件 1400 行；下列 16 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`
 
 #### `YamaEngine.Physics.ContactPoint`
@@ -3592,15 +3592,15 @@
 | `PhysicsVector3 LocalAnchorB` | 609 |  |
 | `float BiasFactor = 0.2f` | 610 |  |
 | `float Softness = 0.0f` | 611 |  |
-| `PointConstraint(int bodyA, int bodyB,` | 615 |  |
-| `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | 622 |  |
-| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 630 |  |
-| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 654 |  |
+| `PointConstraint(int bodyA, int bodyB,` | 614 |  |
+| `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | 621 |  |
+| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 629 |  |
+| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 653 |  |
 
 #### `YamaEngine.Physics.SolverHingeConstraint`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:680`
+- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:679`
 - 继承/泛型尾缀：`: SolverConstraint`
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.Physics`
@@ -3608,26 +3608,26 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `PhysicsVector3 LocalAnchorA` | 682 |  |
-| `PhysicsVector3 LocalAnchorB` | 683 |  |
-| `PhysicsVector3 LocalAxisA` | 684 |  |
-| `PhysicsVector3 LocalAxisB` | 685 |  |
-| `float MinAngle` | 686 |  |
-| `float MaxAngle` | 687 |  |
-| `bool HasAngleLimits` | 688 |  |
-| `float MotorSpeed` | 689 |  |
-| `float MaxMotorTorque` | 690 |  |
-| `bool MotorEnabled` | 691 |  |
-| `SolverHingeConstraint(int bodyA, int bodyB,` | 695 |  |
-| `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | 707 |  |
-| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 715 |  |
-| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 781 |  |
-| `override int GetNumSolverIterations()` | 805 |  |
+| `PhysicsVector3 LocalAnchorA` | 681 |  |
+| `PhysicsVector3 LocalAnchorB` | 682 |  |
+| `PhysicsVector3 LocalAxisA` | 683 |  |
+| `PhysicsVector3 LocalAxisB` | 684 |  |
+| `float MinAngle` | 685 |  |
+| `float MaxAngle` | 686 |  |
+| `bool HasAngleLimits` | 687 |  |
+| `float MotorSpeed` | 688 |  |
+| `float MaxMotorTorque` | 689 |  |
+| `bool MotorEnabled` | 690 |  |
+| `SolverHingeConstraint(int bodyA, int bodyB,` | 694 |  |
+| `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | 706 |  |
+| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 714 |  |
+| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 780 |  |
+| `override int GetNumSolverIterations()` | 804 |  |
 
 #### `YamaEngine.Physics.SolverSliderConstraint`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:809`
+- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:808`
 - 继承/泛型尾缀：`: SolverConstraint`
 - 公开/受保护成员：13
 - 命名空间：`YamaEngine.Physics`
@@ -3635,24 +3635,24 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `PhysicsVector3 LocalAnchorA` | 811 |  |
-| `PhysicsVector3 LocalAnchorB` | 812 |  |
-| `PhysicsVector3 LocalAxis` | 813 |  |
-| `float MinDistance` | 814 |  |
-| `float MaxDistance` | 815 |  |
-| `bool HasLimits` | 816 |  |
-| `float MotorSpeed` | 817 |  |
-| `float MaxMotorForce` | 818 |  |
-| `bool MotorEnabled` | 819 |  |
-| `SolverSliderConstraint(int bodyA, int bodyB,` | 823 |  |
-| `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | 833 |  |
-| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 838 |  |
-| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 895 |  |
+| `PhysicsVector3 LocalAnchorA` | 810 |  |
+| `PhysicsVector3 LocalAnchorB` | 811 |  |
+| `PhysicsVector3 LocalAxis` | 812 |  |
+| `float MinDistance` | 813 |  |
+| `float MaxDistance` | 814 |  |
+| `bool HasLimits` | 815 |  |
+| `float MotorSpeed` | 816 |  |
+| `float MaxMotorForce` | 817 |  |
+| `bool MotorEnabled` | 818 |  |
+| `SolverSliderConstraint(int bodyA, int bodyB,` | 822 |  |
+| `override void InitVelocitySolve(IRigidBodyProxy[] bodies, float dt)` | 832 |  |
+| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 837 |  |
+| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 894 |  |
 
 #### `YamaEngine.Physics.ConeTwistConstraint`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:923`
+- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:922`
 - 继承/泛型尾缀：`: SolverConstraint`
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Physics`
@@ -3660,23 +3660,23 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `PhysicsVector3 LocalAnchorA` | 925 |  |
-| `PhysicsVector3 LocalAnchorB` | 926 |  |
-| `PhysicsVector3 LocalAxisA` | 927 |  |
-| `PhysicsVector3 LocalAxisB` | 928 |  |
-| `float SwingSpan` | 929 |  |
-| `float TwistSpan` | 930 |  |
-| `float Softness = 0.8f` | 931 |  |
-| `float BiasFactor = 0.3f` | 932 |  |
-| `float RelaxationFactor = 1.0f` | 933 |  |
-| `ConeTwistConstraint(int bodyA, int bodyB,` | 935 |  |
-| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 947 |  |
-| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1002 |  |
+| `PhysicsVector3 LocalAnchorA` | 924 |  |
+| `PhysicsVector3 LocalAnchorB` | 925 |  |
+| `PhysicsVector3 LocalAxisA` | 926 |  |
+| `PhysicsVector3 LocalAxisB` | 927 |  |
+| `float SwingSpan` | 928 |  |
+| `float TwistSpan` | 929 |  |
+| `float Softness = 0.8f` | 930 |  |
+| `float BiasFactor = 0.3f` | 931 |  |
+| `float RelaxationFactor = 1.0f` | 932 |  |
+| `ConeTwistConstraint(int bodyA, int bodyB,` | 934 |  |
+| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 946 |  |
+| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1001 |  |
 
 #### `YamaEngine.Physics.SolverDistanceConstraint`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:1028`
+- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:1027`
 - 继承/泛型尾缀：`: SolverConstraint`
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Physics`
@@ -3684,21 +3684,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `PhysicsVector3 LocalAnchorA` | 1030 |  |
-| `PhysicsVector3 LocalAnchorB` | 1031 |  |
-| `float TargetDistance` | 1032 |  |
-| `float MinDistance = 0` | 1033 |  |
-| `float MaxDistance = float.MaxValue` | 1034 |  |
-| `float Stiffness = 1.0f` | 1035 |  |
-| `float Damping = 0.0f` | 1036 |  |
-| `SolverDistanceConstraint(int bodyA, int bodyB,` | 1038 |  |
-| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 1047 |  |
-| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1080 |  |
+| `PhysicsVector3 LocalAnchorA` | 1029 |  |
+| `PhysicsVector3 LocalAnchorB` | 1030 |  |
+| `float TargetDistance` | 1031 |  |
+| `float MinDistance = 0` | 1032 |  |
+| `float MaxDistance = float.MaxValue` | 1033 |  |
+| `float Stiffness = 1.0f` | 1034 |  |
+| `float Damping = 0.0f` | 1035 |  |
+| `SolverDistanceConstraint(int bodyA, int bodyB,` | 1037 |  |
+| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 1046 |  |
+| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1079 |  |
 
 #### `YamaEngine.Physics.Dof6SpringConstraint`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:1112`
+- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:1111`
 - 继承/泛型尾缀：`: SolverConstraint`
 - 公开/受保护成员：16
 - 命名空间：`YamaEngine.Physics`
@@ -3706,27 +3706,27 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `PhysicsVector3 LocalAnchorA` | 1114 |  |
-| `PhysicsVector3 LocalAnchorB` | 1115 |  |
-| `PhysicsQuaternion LocalRotationA` | 1116 |  |
-| `PhysicsQuaternion LocalRotationB` | 1117 |  |
-| `float LinearStiffnessX = 1, LinearStiffnessY = 1, LinearStiffnessZ = 1` | 1119 |  |
-| `float AngularStiffnessX = 1, AngularStiffnessY = 1, AngularStiffnessZ = 1` | 1120 |  |
-| `float LinearDamping = 0` | 1121 |  |
-| `float AngularDamping = 0` | 1122 |  |
-| `float LinearLowerLimitX = float.MinValue, LinearLowerLimitY = float.MinValue, LinearLowerLimitZ = float.MinValue` | 1124 |  |
-| `float LinearUpperLimitX = float.MaxValue, LinearUpperLimitY = float.MaxValue, LinearUpperLimitZ = float.MaxValue` | 1125 |  |
-| `float AngularLowerLimitX = -MathF.PI, AngularLowerLimitY = -MathF.PI, AngularLowerLimitZ = -MathF.PI` | 1126 |  |
-| `float AngularUpperLimitX = MathF.PI, AngularUpperLimitY = MathF.PI, AngularUpperLimitZ = MathF.PI` | 1127 |  |
-| `Dof6SpringConstraint(int bodyA, int bodyB,` | 1129 |  |
-| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 1147 |  |
-| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1211 |  |
-| `override int GetNumSolverIterations()` | 1234 |  |
+| `PhysicsVector3 LocalAnchorA` | 1113 |  |
+| `PhysicsVector3 LocalAnchorB` | 1114 |  |
+| `PhysicsQuaternion LocalRotationA` | 1115 |  |
+| `PhysicsQuaternion LocalRotationB` | 1116 |  |
+| `float LinearStiffnessX = 1, LinearStiffnessY = 1, LinearStiffnessZ = 1` | 1118 |  |
+| `float AngularStiffnessX = 1, AngularStiffnessY = 1, AngularStiffnessZ = 1` | 1119 |  |
+| `float LinearDamping = 0` | 1120 |  |
+| `float AngularDamping = 0` | 1121 |  |
+| `float LinearLowerLimitX = float.MinValue, LinearLowerLimitY = float.MinValue, LinearLowerLimitZ = float.MinValue` | 1123 |  |
+| `float LinearUpperLimitX = float.MaxValue, LinearUpperLimitY = float.MaxValue, LinearUpperLimitZ = float.MaxValue` | 1124 |  |
+| `float AngularLowerLimitX = -MathF.PI, AngularLowerLimitY = -MathF.PI, AngularLowerLimitZ = -MathF.PI` | 1125 |  |
+| `float AngularUpperLimitX = MathF.PI, AngularUpperLimitY = MathF.PI, AngularUpperLimitZ = MathF.PI` | 1126 |  |
+| `Dof6SpringConstraint(int bodyA, int bodyB,` | 1128 |  |
+| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 1146 |  |
+| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1210 |  |
+| `override int GetNumSolverIterations()` | 1233 |  |
 
 #### `YamaEngine.Physics.GearConstraint`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:1238`
+- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:1237`
 - 继承/泛型尾缀：`: SolverConstraint`
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Physics`
@@ -3734,18 +3734,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `PhysicsVector3 LocalAxisA` | 1240 |  |
-| `PhysicsVector3 LocalAxisB` | 1241 |  |
-| `float Ratio` | 1242 |  |
-| `float MaxTorque = float.MaxValue` | 1243 |  |
-| `GearConstraint(int bodyA, int bodyB,` | 1245 |  |
-| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 1254 |  |
-| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1275 |  |
+| `PhysicsVector3 LocalAxisA` | 1239 |  |
+| `PhysicsVector3 LocalAxisB` | 1240 |  |
+| `float Ratio` | 1241 |  |
+| `float MaxTorque = float.MaxValue` | 1242 |  |
+| `GearConstraint(int bodyA, int bodyB,` | 1244 |  |
+| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 1253 |  |
+| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1274 |  |
 
 #### `YamaEngine.Physics.PulleyConstraint`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:1282`
+- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:1281`
 - 继承/泛型尾缀：`: SolverConstraint`
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Physics`
@@ -3753,20 +3753,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `PhysicsVector3 WorldAnchorA` | 1284 |  |
-| `PhysicsVector3 WorldAnchorB` | 1285 |  |
-| `PhysicsVector3 LocalAnchorA` | 1286 |  |
-| `PhysicsVector3 LocalAnchorB` | 1287 |  |
-| `float Ratio = 1.0f` | 1288 |  |
-| `float MaxForce = float.MaxValue` | 1289 |  |
-| `PulleyConstraint(int bodyA, int bodyB,` | 1291 |  |
-| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 1302 |  |
-| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1339 |  |
+| `PhysicsVector3 WorldAnchorA` | 1283 |  |
+| `PhysicsVector3 WorldAnchorB` | 1284 |  |
+| `PhysicsVector3 LocalAnchorA` | 1285 |  |
+| `PhysicsVector3 LocalAnchorB` | 1286 |  |
+| `float Ratio = 1.0f` | 1287 |  |
+| `float MaxForce = float.MaxValue` | 1288 |  |
+| `PulleyConstraint(int bodyA, int bodyB,` | 1290 |  |
+| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 1301 |  |
+| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1338 |  |
 
 #### `YamaEngine.Physics.ContactConstraint`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:1372`
+- 声明位置：`YamaEngine/Physics/CollisionSolverReal.cs:1371`
 - 继承/泛型尾缀：`: SolverConstraint`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Physics`
@@ -3774,10 +3774,10 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ContactConstraint(ContactManifold manifold, SolverSettings settings)` | 1378 |  |
-| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 1385 |  |
-| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1391 |  |
-| `override int GetNumSolverIterations()` | 1397 |  |
+| `ContactConstraint(ContactManifold manifold, SolverSettings settings)` | 1377 |  |
+| `override void SolveVelocity(IRigidBodyProxy[] bodies, float dt)` | 1384 |  |
+| `override void SolvePosition(IRigidBodyProxy[] bodies, float dt)` | 1390 |  |
+| `override int GetNumSolverIterations()` | 1396 |  |
 
 ### 源文件 `YamaEngine/Physics/ConstraintSolver.cs`
 

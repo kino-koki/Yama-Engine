@@ -10,7 +10,7 @@
 | C# 文件 | 7 |
 | 类型声明 | 61 |
 | 公开/受保护成员 | 388 |
-| 源码行数 | 5831 |
+| 源码行数 | 5830 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 6.36 |
@@ -30,7 +30,7 @@
 | `YamaEngine/DCC/DCCBridge.cs` | 1964 | 9 | 129 |
 | `YamaEngine/DCC/BlenderPythonPlugin.cs` | 1044 | 1 | 10 |
 | `YamaEngine/DCC/GlTFImporter.cs` | 967 | 40 | 182 |
-| `YamaEngine/DCC/LiveLinkServer.cs` | 835 | 5 | 45 |
+| `YamaEngine/DCC/LiveLinkServer.cs` | 834 | 5 | 45 |
 | `YamaEngine/DCC/MayaPythonPlugin.cs` | 769 | 1 | 11 |
 | `YamaEngine/DCC/GlTFSceneExtensions.cs` | 202 | 1 | 5 |
 | `YamaEngine/DCC/DccConnectorCatalog.cs` | 50 | 4 | 6 |
@@ -40,7 +40,7 @@
 - `YamaEngine/DCC/DCCBridge.cs` — 1964 行
 - `YamaEngine/DCC/BlenderPythonPlugin.cs` — 1044 行
 - `YamaEngine/DCC/GlTFImporter.cs` — 967 行
-- `YamaEngine/DCC/LiveLinkServer.cs` — 835 行
+- `YamaEngine/DCC/LiveLinkServer.cs` — 834 行
 - `YamaEngine/DCC/MayaPythonPlugin.cs` — 769 行
 - `YamaEngine/DCC/GlTFSceneExtensions.cs` — 202 行
 - `YamaEngine/DCC/DccConnectorCatalog.cs` — 50 行
@@ -133,8 +133,8 @@
 | `GlTFImporter` | `class` | 4 | `YamaEngine/DCC/GlTFImporter.cs` | 377 |
 | `GlTFSceneExtensions` | `class` | 5 | `YamaEngine/DCC/GlTFSceneExtensions.cs` | 13 |
 | `LiveLinkServer` | `class` | 28 | `YamaEngine/DCC/LiveLinkServer.cs` | 18 |
-| `LiveLinkMessage` | `class` | 2 | `YamaEngine/DCC/LiveLinkServer.cs` | 791 |
-| `LiveLinkAnimationFrame` | `class` | 5 | `YamaEngine/DCC/LiveLinkServer.cs` | 798 |
-| `LiveLinkBoneTransform` | `struct` | 5 | `YamaEngine/DCC/LiveLinkServer.cs` | 813 |
-| `TimeSyncResult` | `class` | 5 | `YamaEngine/DCC/LiveLinkServer.cs` | 827 |
+| `LiveLinkMessage` | `class` | 2 | `YamaEngine/DCC/LiveLinkServer.cs` | 790 |
+| `LiveLinkAnimationFrame` | `class` | 5 | `YamaEngine/DCC/LiveLinkServer.cs` | 797 |
+| `LiveLinkBoneTransform` | `struct` | 5 | `YamaEngine/DCC/LiveLinkServer.cs` | 812 |
+| `TimeSyncResult` | `class` | 5 | `YamaEngine/DCC/LiveLinkServer.cs` | 826 |
 | `MayaPythonPlugin` | `class` | 11 | `YamaEngine/DCC/MayaPythonPlugin.cs` | 36 |

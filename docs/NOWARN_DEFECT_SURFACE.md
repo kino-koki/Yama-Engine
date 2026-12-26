@@ -203,3 +203,18 @@ run 592 的 10 条全部是 CS0169（字段从未使用，连赋值都没有）�
 至此已按云端逐条证据清掉 **6 批 / 60 条**（首批 4 类探针 40 条中的可见 10 条 +
 后续分批 50 条，口径以各 run 的 annotations 为准）。注解上限 10 条/run 决定了存量只能
 分批显现，**无法从本地静态分析可靠估出剩余总数**，继续按 run 推进，不猜测、不谎报清零。
+
+## 追加 7：第 7 批（run 593）—— 又是 10 条 CS0169
+
+`ScreenSpaceReflections.cs:640` `_prevExposure`；`Network/NetworkDebugSystem.cs:88` `_jitterAccum`；
+`Editor/EditorGizmo.cs:47` `_boxSelectStart`；`Rendering/GeometryBufferGenerator.cs:496`
+`_geometrybufferVS`；`DCC/LiveLinkServer.cs:27` `_heartbeatTask`；`VFX/ParticleSystem.cs:1166`
+`_frameTimer`；`Rendering/HairRenderer.cs:810` `_lodBuffer`；`Editor/MainEditorWindow.cs:89`
+`_dockingInitialized`；`Rendering/WorldRenderPipeline.cs:466` `_timestampIndex`；
+`Physics/CollisionSolverReal.cs:613` `_massMatrix`。全部零其它引用、纯声明，删除。
+
+**进度口径**：7 批 / 70 条云端实证警告已修（首批 4 类探针 40 条 + 分批 60 条中已落地部分，
+以各 run annotations 为准）。CS0169 连续两批各 10 条，说明这一类的生成式存量明显多于
+其它三类；按 10 条/run 的上限还要继续若干批，**不静态估总数、不提前宣告清零**。
+这类清尾的边际价值低于第 24–25 节的根因级修复（生成器双存储、验收器覆盖缺口），
+但按「修好所有大范围生成遗留问题」的要求继续逐批做实。

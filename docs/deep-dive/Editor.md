@@ -10,7 +10,7 @@
 | C# 文件 | 55 |
 | 类型声明 | 299 |
 | 公开/受保护成员 | 2368 |
-| 源码行数 | 30103 |
+| 源码行数 | 30101 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 36 |
 | 平均成员/类型 | 7.92 |
@@ -32,7 +32,7 @@
 | `YamaEngine/Editor/EditorEngineBridge.cs` | 1412 | 3 | 74 |
 | `YamaEngine/Editor/GizmoSystem.cs` | 1334 | 8 | 67 |
 | `YamaEngine/Editor/LevelEditor/SelectionSystem.cs` | 1322 | 13 | 141 |
-| `YamaEngine/Editor/MainEditorWindow.cs` | 1315 | 1 | 25 |
+| `YamaEngine/Editor/MainEditorWindow.cs` | 1314 | 1 | 25 |
 | `YamaEngine/Editor/EditorViewport.cs` | 1282 | 15 | 99 |
 | `YamaEngine/Editor/EditorWorld.cs` | 1059 | 13 | 134 |
 | `YamaEngine/Editor/EditorCameraController.cs` | 994 | 4 | 83 |
@@ -53,7 +53,7 @@
 | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 445 | 12 | 62 |
 | `YamaEngine/Editor/CodeOss/YamaCameraSync.cs` | 437 | 6 | 54 |
 | `YamaEngine/Editor/EditorCommands.cs` | 435 | 9 | 74 |
-| `YamaEngine/Editor/EditorGizmo.cs` | 422 | 1 | 28 |
+| `YamaEngine/Editor/EditorGizmo.cs` | 421 | 1 | 28 |
 | `YamaEngine/Editor/Panels/InspectorPanel.cs` | 416 | 1 | 3 |
 | `YamaEngine/Editor/Panels/ModelingPanel.cs` | 414 | 4 | 6 |
 | `YamaEngine/Editor/LevelEditor/GridSnappingSystem.cs` | 406 | 5 | 43 |
@@ -90,7 +90,7 @@
 - `YamaEngine/Editor/EditorEngineBridge.cs` — 1412 行
 - `YamaEngine/Editor/GizmoSystem.cs` — 1334 行
 - `YamaEngine/Editor/LevelEditor/SelectionSystem.cs` — 1322 行
-- `YamaEngine/Editor/MainEditorWindow.cs` — 1315 行
+- `YamaEngine/Editor/MainEditorWindow.cs` — 1314 行
 - `YamaEngine/Editor/EditorViewport.cs` — 1282 行
 - `YamaEngine/Editor/EditorWorld.cs` — 1059 行
 - `YamaEngine/Editor/EditorCameraController.cs` — 994 行

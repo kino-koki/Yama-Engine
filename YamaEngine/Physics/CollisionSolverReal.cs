@@ -610,7 +610,6 @@ namespace YamaEngine.Physics
         public float BiasFactor = 0.2f;
         public float Softness = 0.0f;
         private PhysicsVector3 _rA, _rB;
-        private PhysicsMatrix3x3 _massMatrix;
 
         public PointConstraint(int bodyA, int bodyB,
             PhysicsVector3 localAnchorA, PhysicsVector3 localAnchorB)

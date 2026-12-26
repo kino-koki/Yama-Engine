@@ -24,7 +24,7 @@
 | `ActiveCount` | `DecalManager` | `int ActiveCount` | `YamaEngine/VFX/DecalSystem.cs` | 297 |
 | `ActiveEmitterCount` | `FlowVFXStackSystem` | `int ActiveEmitterCount` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1430 |
 | `ActiveParticleCount` | `GPUParticleSystem` | `int ActiveParticleCount` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 210 |
-| `ActiveParticleCount` | `ParticleEmitter` | `int ActiveParticleCount` | `YamaEngine/VFX/ParticleSystem.cs` | 1297 |
+| `ActiveParticleCount` | `ParticleEmitter` | `int ActiveParticleCount` | `YamaEngine/VFX/ParticleSystem.cs` | 1296 |
 | `ActiveVolumeCount` | `PostProcessManager` | `int ActiveVolumeCount` | `YamaEngine/VFX/PostProcessSystem.cs` | 1114 |
 | `ActorName` | `DecalActor` | `string ActorName` | `YamaEngine/VFX/DecalSystem.cs` | 233 |
 | `ActorTag` | `DecalActor` | `string ActorTag` | `YamaEngine/VFX/DecalSystem.cs` | 235 |
@@ -38,13 +38,13 @@
 | `AddEffect` | `PostProcessChain` | `void AddEffect(PostProcessEffect effect)` | `YamaEngine/VFX/PostProcessSystem.cs` | 927 |
 | `AddEffect` | `PostProcessVolume` | `void AddEffect(PostProcessEffect effect)` | `YamaEngine/VFX/PostProcessSystem.cs` | 134 |
 | `AddEffect` | `ScreenEffectManager` | `void AddEffect(ScreenEffect effect)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 844 |
-| `AddEmitter` | `ParticleSystem` | `void AddEmitter(ParticleEmitter emitter)` | `YamaEngine/VFX/ParticleSystem.cs` | 1723 |
+| `AddEmitter` | `ParticleSystem` | `void AddEmitter(ParticleEmitter emitter)` | `YamaEngine/VFX/ParticleSystem.cs` | 1722 |
 | `AddInput` | `StackModule` | `ModuleInputPin AddInput(string name, PinDataType type, object? defaultValue = null, bool required = true)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 656 |
 | `AddKey` | `ColorCurve` | `void AddKey(float time, Vector4 value)` | `YamaEngine/VFX/ParticleSystem.cs` | 238 |
 | `AddKey` | `FloatCurve` | `void AddKey(float time, float value)` | `YamaEngine/VFX/ParticleSystem.cs` | 208 |
 | `AddModule` | `ModuleDependencyGraph` | `void AddModule(StackModule module)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 194 |
 | `AddModule` | `ModulePipeline` | `void AddModule(ParticleModule module)` | `YamaEngine/VFX/ParticleModules.cs` | 718 |
-| `AddModule` | `ParticleSystem` | `void AddModule(ParticleModuleCore module)` | `YamaEngine/VFX/ParticleSystem.cs` | 1729 |
+| `AddModule` | `ParticleSystem` | `void AddModule(ParticleModuleCore module)` | `YamaEngine/VFX/ParticleSystem.cs` | 1728 |
 | `AddModule` | `StackEmitter` | `void AddModule(StackModule module)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 787 |
 | `AddOutput` | `StackModule` | `ModuleOutputPin AddOutput(string name, PinDataType type, object? value = null)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 671 |
 | `AddParameter` | `StackParameterCollection` | `void AddParameter(StackParameter param)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 385 |
@@ -65,7 +65,7 @@
 | `AffectsRotation` | `ForceType` | `bool AffectsRotation` | `YamaEngine/VFX/ParticleSystem.cs` | 1005 |
 | `AffectsWorld` | `LightModule` | `bool AffectsWorld = true` | `YamaEngine/VFX/ParticleSystem.cs` | 1071 |
 | `Age` | `Particle` | `float Age` | `YamaEngine/VFX/ParticleSystem.cs` | 292 |
-| `AliveCount` | `ParticlePool` | `int AliveCount` | `YamaEngine/VFX/ParticleSystem.cs` | 1572 |
+| `AliveCount` | `ParticlePool` | `int AliveCount` | `YamaEngine/VFX/ParticleSystem.cs` | 1571 |
 | `Alpha` | `Particle` | `float Alpha` | `YamaEngine/VFX/ParticleSystem.cs` | 280 |
 | `AlphaModule` | `AlphaModule` | `AlphaModule()` | `YamaEngine/VFX/ParticleSystem.cs` | 815 |
 | `AlphaOverLife` | `AlphaModule` | `FloatCurve AlphaOverLife` | `YamaEngine/VFX/ParticleSystem.cs` | 813 |
@@ -120,11 +120,11 @@
 | `BlurSharpness` | `SSAOEffect` | `float BlurSharpness` | `YamaEngine/VFX/PostProcessSystem.cs` | 509 |
 | `BokehQuality` | `DepthOfFieldEffect` | `int BokehQuality` | `YamaEngine/VFX/PostProcessSystem.cs` | 435 |
 | `Bounciness` | `CollisionModule` | `float Bounciness = 0.5f` | `YamaEngine/VFX/ParticleSystem.cs` | 857 |
-| `BoundingFrustum` | `BoundingFrustum` | `BoundingFrustum(Matrix4x4 viewProjection)` | `YamaEngine/VFX/ParticleSystem.cs` | 1472 |
+| `BoundingFrustum` | `BoundingFrustum` | `BoundingFrustum(Matrix4x4 viewProjection)` | `YamaEngine/VFX/ParticleSystem.cs` | 1471 |
 | `BoxDepth` | `DecalComponent` | `float BoxDepth` | `YamaEngine/VFX/DecalSystem.cs` | 130 |
 | `BoxExtent` | `WeatherVolume` | `Vector3 BoxExtent` | `YamaEngine/VFX/WeatherSystem.cs` | 234 |
 | `BoxHeight` | `DecalComponent` | `float BoxHeight` | `YamaEngine/VFX/DecalSystem.cs` | 129 |
-| `BoxSize` | `ParticleEmitter` | `Vector3 BoxSize` | `YamaEngine/VFX/ParticleSystem.cs` | 1277 |
+| `BoxSize` | `ParticleEmitter` | `Vector3 BoxSize` | `YamaEngine/VFX/ParticleSystem.cs` | 1276 |
 | `BoxWidth` | `DecalComponent` | `float BoxWidth` | `YamaEngine/VFX/DecalSystem.cs` | 128 |
 | `BurstCount` | `StackEmitter` | `int BurstCount` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 764 |
 | `Bursts` | `BurstInfo` | `List<BurstInfo> Bursts = new List<BurstInfo>()` | `YamaEngine/VFX/ParticleSystem.cs` | 464 |
@@ -132,10 +132,10 @@
 | `CameraMotionBlur` | `MotionBlurEffect` | `bool CameraMotionBlur` | `YamaEngine/VFX/PostProcessSystem.cs` | 476 |
 | `CameraPosition` | `ModuleData` | `Vector3 CameraPosition` | `YamaEngine/VFX/ParticleModules.cs` | 132 |
 | `CameraPosition` | `PostProcessRenderContext` | `Vector3 CameraPosition` | `YamaEngine/VFX/PostProcessSystem.cs` | 58 |
-| `Capacity` | `ParticlePool` | `int Capacity` | `YamaEngine/VFX/ParticleSystem.cs` | 1571 |
+| `Capacity` | `ParticlePool` | `int Capacity` | `YamaEngine/VFX/ParticleSystem.cs` | 1570 |
 | `CasEffect` | `CasEffect` | `CasEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 783 |
 | `CastShadows` | `BeamComponent` | `bool CastShadows` | `YamaEngine/VFX/BeamTrailSystem.cs` | 90 |
-| `CastShadows` | `ParticleEmitter` | `bool CastShadows` | `YamaEngine/VFX/ParticleSystem.cs` | 1290 |
+| `CastShadows` | `ParticleEmitter` | `bool CastShadows` | `YamaEngine/VFX/ParticleSystem.cs` | 1289 |
 | `Category` | `StackModule` | `string Category` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 633 |
 | `Center` | `LensDistortionEffect` | `Vector2 Center` | `YamaEngine/VFX/PostProcessSystem.cs` | 588 |
 | `Center` | `OrbitModule` | `Vector3 Center = Vector3.Zero` | `YamaEngine/VFX/ParticleModules.cs` | 522 |
@@ -188,18 +188,18 @@
 | `Columns` | `SubUVModule` | `int Columns = 4` | `YamaEngine/VFX/ParticleSystem.cs` | 1158 |
 | `Columns` | `TextureAtlas` | `int Columns = 4` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 111 |
 | `Compare` | `ParticleSortComparer` | `int Compare(int a, int b)` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 443 |
-| `ComputeMode` | `ParticleSystem` | `ParticleComputeMode ComputeMode` | `YamaEngine/VFX/ParticleSystem.cs` | 1682 |
+| `ComputeMode` | `ParticleSystem` | `ParticleComputeMode ComputeMode` | `YamaEngine/VFX/ParticleSystem.cs` | 1681 |
 | `ComputeShader` | `GPUParticleSystem` | `object? ComputeShader` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 195 |
 | `ComputeTarget` | `StackModule` | `ModuleComputeTarget ComputeTarget` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 638 |
 | `Condition` | `KillModule` | `KillConditionType Condition = KillConditionType.Age` | `YamaEngine/VFX/ParticleModules.cs` | 651 |
-| `ConeAngle` | `ParticleEmitter` | `float ConeAngle` | `YamaEngine/VFX/ParticleSystem.cs` | 1275 |
+| `ConeAngle` | `ParticleEmitter` | `float ConeAngle` | `YamaEngine/VFX/ParticleSystem.cs` | 1274 |
 | `ConeAngle` | `VelocityModule` | `float ConeAngle = 15f; // 度` | `YamaEngine/VFX/ParticleSystem.cs` | 619 |
 | `Connect` | `ModuleInputPin` | `void Connect(ModuleOutputPin source)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 89 |
 | `ConnectedSource` | `ModuleInputPin` | `ModuleOutputPin? ConnectedSource` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 79 |
 | `Connections` | `ModuleOutputPin` | `IReadOnlyList<ModuleInputPin> Connections` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 142 |
 | `Constant` | `MinMaxColorCurve` | `Vector4 Constant` | `YamaEngine/VFX/ParticleSystem.cs` | 165 |
 | `Constant` | `MinMaxCurve` | `float Constant` | `YamaEngine/VFX/ParticleSystem.cs` | 109 |
-| `Contains` | `BoundingFrustum` | `bool Contains(Vector3 point)` | `YamaEngine/VFX/ParticleSystem.cs` | 1477 |
+| `Contains` | `BoundingFrustum` | `bool Contains(Vector3 point)` | `YamaEngine/VFX/ParticleSystem.cs` | 1476 |
 | `ContainsPoint` | `PostProcessVolume` | `bool ContainsPoint(Vector3 point)` | `YamaEngine/VFX/PostProcessSystem.cs` | 126 |
 | `ContainsPoint` | `WeatherVolume` | `bool ContainsPoint(Vector3 point)` | `YamaEngine/VFX/WeatherSystem.cs` | 244 |
 | `Contrast` | `ColorGradingEffect` | `float Contrast` | `YamaEngine/VFX/PostProcessSystem.cs` | 330 |
@@ -222,16 +222,16 @@
 | `CriticalFlashDuration` | `DamageIndicator` | `float CriticalFlashDuration` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 78 |
 | `CullDistance` | `DecalManager` | `float CullDistance` | `YamaEngine/VFX/DecalSystem.cs` | 293 |
 | `CulledCount` | `DecalManager` | `int CulledCount` | `YamaEngine/VFX/DecalSystem.cs` | 299 |
-| `CulledCount` | `ParticleCullingSystem` | `int CulledCount` | `YamaEngine/VFX/ParticleSystem.cs` | 1520 |
-| `CullingSystem` | `ParticleSystem` | `ParticleCullingSystem CullingSystem` | `YamaEngine/VFX/ParticleSystem.cs` | 1698 |
+| `CulledCount` | `ParticleCullingSystem` | `int CulledCount` | `YamaEngine/VFX/ParticleSystem.cs` | 1519 |
+| `CullingSystem` | `ParticleSystem` | `ParticleCullingSystem CullingSystem` | `YamaEngine/VFX/ParticleSystem.cs` | 1697 |
 | `CurrentAccumulation` | `SnowEffect` | `float CurrentAccumulation` | `YamaEngine/VFX/WeatherSystem.cs` | 301 |
 | `CurrentAlpha` | `ScreenFlashEffect` | `float CurrentAlpha` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 186 |
 | `CurrentEV` | `ExposureEffect` | `float CurrentEV` | `YamaEngine/VFX/PostProcessSystem.cs` | 281 |
 | `CurrentExposure` | `PostProcessRenderContext` | `float CurrentExposure` | `YamaEngine/VFX/PostProcessSystem.cs` | 60 |
 | `CurrentFOVOffset` | `ShakeParams` | `float CurrentFOVOffset` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 260 |
-| `CurrentFrustum` | `ParticleCullingSystem` | `BoundingFrustum CurrentFrustum` | `YamaEngine/VFX/ParticleSystem.cs` | 1519 |
+| `CurrentFrustum` | `ParticleCullingSystem` | `BoundingFrustum CurrentFrustum` | `YamaEngine/VFX/ParticleSystem.cs` | 1518 |
 | `CurrentGustSpeed` | `WindSystem` | `float CurrentGustSpeed` | `YamaEngine/VFX/WeatherSystem.cs` | 446 |
-| `CurrentLOD` | `ParticleLODSystem` | `int CurrentLOD` | `YamaEngine/VFX/ParticleSystem.cs` | 1439 |
+| `CurrentLOD` | `ParticleLODSystem` | `int CurrentLOD` | `YamaEngine/VFX/ParticleSystem.cs` | 1438 |
 | `CurrentOffset` | `ShakeParams` | `Vector3 CurrentOffset` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 258 |
 | `CurrentProfile` | `PostProcessManager` | `PostProcessProfile CurrentProfile` | `YamaEngine/VFX/PostProcessSystem.cs` | 1096 |
 | `CurrentRotation` | `ShakeParams` | `Quaternion CurrentRotation` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 259 |
@@ -259,7 +259,7 @@
 | `DataType` | `ModuleOutputPin` | `PinDataType DataType` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 137 |
 | `DayLength` | `SeasonParameters` | `float DayLength` | `YamaEngine/VFX/WeatherSystem.cs` | 516 |
 | `Dead` | `Particle` | `static Particle Dead()` | `YamaEngine/VFX/ParticleSystem.cs` | 313 |
-| `DeadCount` | `ParticlePool` | `int DeadCount` | `YamaEngine/VFX/ParticleSystem.cs` | 1573 |
+| `DeadCount` | `ParticlePool` | `int DeadCount` | `YamaEngine/VFX/ParticleSystem.cs` | 1572 |
 | `Decal` | `DecalActor` | `DecalComponent Decal` | `YamaEngine/VFX/DecalSystem.cs` | 250 |
 | `DecalActor` | `DecalActor` | `DecalActor()` | `YamaEngine/VFX/DecalSystem.cs` | 253 |
 | `DecalActor` | `DecalActor` | `DecalActor(string materialAsset, Vector3 position, Vector3 normal)` | `YamaEngine/VFX/DecalSystem.cs` | 255 |
@@ -291,10 +291,10 @@
 | `DirectionFromEmitter` | `VelocityModule` | `bool DirectionFromEmitter` | `YamaEngine/VFX/ParticleSystem.cs` | 621 |
 | `DirtIntensity` | `BloomEffect` | `float DirtIntensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 147 |
 | `DirtTexture` | `BloomEffect` | `string DirtTexture` | `YamaEngine/VFX/PostProcessSystem.cs` | 148 |
-| `DisableCollision` | `ParticleLODLevel` | `bool DisableCollision` | `YamaEngine/VFX/ParticleSystem.cs` | 1422 |
+| `DisableCollision` | `ParticleLODLevel` | `bool DisableCollision` | `YamaEngine/VFX/ParticleSystem.cs` | 1421 |
 | `DisableLighting` | `ParticleLOD` | `bool DisableLighting = false` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 176 |
 | `DisableTrails` | `ParticleLOD` | `bool DisableTrails = false` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 174 |
-| `DisableTrails` | `ParticleLODLevel` | `bool DisableTrails` | `YamaEngine/VFX/ParticleSystem.cs` | 1421 |
+| `DisableTrails` | `ParticleLODLevel` | `bool DisableTrails` | `YamaEngine/VFX/ParticleSystem.cs` | 1420 |
 | `Disconnect` | `ModuleInputPin` | `void Disconnect()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 97 |
 | `DisplayName` | `ModuleInputPin` | `string DisplayName` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 74 |
 | `DisplayName` | `ModuleOutputPin` | `string DisplayName` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 136 |
@@ -324,7 +324,7 @@
 | `DropSize` | `RainEffect` | `float DropSize` | `YamaEngine/VFX/WeatherSystem.cs` | 266 |
 | `DropSpeed` | `RainEffect` | `float DropSpeed` | `YamaEngine/VFX/WeatherSystem.cs` | 267 |
 | `Duration` | `DamageIndicator` | `float Duration` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 69 |
-| `Duration` | `ParticleSystem` | `float Duration` | `YamaEngine/VFX/ParticleSystem.cs` | 1684 |
+| `Duration` | `ParticleSystem` | `float Duration` | `YamaEngine/VFX/ParticleSystem.cs` | 1683 |
 | `Duration` | `ScreenEffect` | `float Duration` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 33 |
 | `Duration` | `ShakeParams` | `float Duration` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 242 |
 | `Dust` | `WeatherSystem` | `DustEffect Dust` | `YamaEngine/VFX/WeatherSystem.cs` | 584 |
@@ -357,17 +357,17 @@
 | `EmitterPosition` | `ModuleData` | `Vector3 EmitterPosition` | `YamaEngine/VFX/ParticleModules.cs` | 134 |
 | `EmitterRotation` | `ModuleData` | `Quaternion EmitterRotation` | `YamaEngine/VFX/ParticleModules.cs` | 136 |
 | `EmitterTime` | `StackEmitter` | `float EmitterTime` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 769 |
-| `Emitters` | `ParticleSystem` | `readonly List<ParticleEmitter> Emitters = new List<ParticleEmitter>()` | `YamaEngine/VFX/ParticleSystem.cs` | 1686 |
+| `Emitters` | `ParticleSystem` | `readonly List<ParticleEmitter> Emitters = new List<ParticleEmitter>()` | `YamaEngine/VFX/ParticleSystem.cs` | 1685 |
 | `EnableAccumulation` | `SnowEffect` | `bool EnableAccumulation` | `YamaEngine/VFX/WeatherSystem.cs` | 298 |
 | `EnableCollision` | `BeamComponent` | `bool EnableCollision` | `YamaEngine/VFX/BeamTrailSystem.cs` | 95 |
 | `EnableCulling` | `DecalManager` | `bool EnableCulling` | `YamaEngine/VFX/DecalSystem.cs` | 294 |
-| `EnableDistanceCulling` | `ParticleCullingSystem` | `bool EnableDistanceCulling` | `YamaEngine/VFX/ParticleSystem.cs` | 1517 |
+| `EnableDistanceCulling` | `ParticleCullingSystem` | `bool EnableDistanceCulling` | `YamaEngine/VFX/ParticleSystem.cs` | 1516 |
 | `EnableDoubleFlash` | `LightningEffect` | `bool EnableDoubleFlash` | `YamaEngine/VFX/WeatherSystem.cs` | 370 |
 | `EnableFootprints` | `SnowEffect` | `bool EnableFootprints` | `YamaEngine/VFX/WeatherSystem.cs` | 302 |
-| `EnableFrustumCulling` | `ParticleCullingSystem` | `bool EnableFrustumCulling` | `YamaEngine/VFX/ParticleSystem.cs` | 1516 |
+| `EnableFrustumCulling` | `ParticleCullingSystem` | `bool EnableFrustumCulling` | `YamaEngine/VFX/ParticleSystem.cs` | 1515 |
 | `EnablePostProcessing` | `PostProcessManager` | `bool EnablePostProcessing` | `YamaEngine/VFX/PostProcessSystem.cs` | 1100 |
 | `EnableRipples` | `RainEffect` | `bool EnableRipples` | `YamaEngine/VFX/WeatherSystem.cs` | 271 |
-| `EnableScreenSizeCulling` | `ParticleCullingSystem` | `bool EnableScreenSizeCulling` | `YamaEngine/VFX/ParticleSystem.cs` | 1518 |
+| `EnableScreenSizeCulling` | `ParticleCullingSystem` | `bool EnableScreenSizeCulling` | `YamaEngine/VFX/ParticleSystem.cs` | 1517 |
 | `EnableSeasons` | `WeatherSystem` | `bool EnableSeasons` | `YamaEngine/VFX/WeatherSystem.cs` | 594 |
 | `EnableSplashes` | `RainEffect` | `bool EnableSplashes` | `YamaEngine/VFX/WeatherSystem.cs` | 272 |
 | `EnableVolumes` | `WeatherSystem` | `bool EnableVolumes` | `YamaEngine/VFX/WeatherSystem.cs` | 590 |
@@ -387,11 +387,11 @@
 | `Evaluate` | `FloatCurve` | `float Evaluate(float time)` | `YamaEngine/VFX/ParticleSystem.cs` | 210 |
 | `Evaluate` | `MinMaxColorCurve` | `Vector4 Evaluate(float random)` | `YamaEngine/VFX/ParticleSystem.cs` | 187 |
 | `Evaluate` | `MinMaxCurve` | `float Evaluate(float t, float random)` | `YamaEngine/VFX/ParticleSystem.cs` | 147 |
-| `EvaluateLOD` | `ParticleLODSystem` | `ParticleLODLevel EvaluateLOD(float distance)` | `YamaEngine/VFX/ParticleSystem.cs` | 1441 |
+| `EvaluateLOD` | `ParticleLODSystem` | `ParticleLODLevel EvaluateLOD(float distance)` | `YamaEngine/VFX/ParticleSystem.cs` | 1440 |
 | `EvaluateOverLife` | `MinMaxColorCurve` | `Vector4 EvaluateOverLife(float lifeRatio, float random)` | `YamaEngine/VFX/ParticleSystem.cs` | 193 |
 | `EvaluateSpline` | `SplineBeam` | `Vector3 EvaluateSpline(float t)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 746 |
 | `EvaporationTime` | `WaterDroplet` | `float EvaporationTime` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 717 |
-| `EventModule` | `EventModule` | `EventModule()` | `YamaEngine/VFX/ParticleSystem.cs` | 1217 |
+| `EventModule` | `EventModule` | `EventModule()` | `YamaEngine/VFX/ParticleSystem.cs` | 1216 |
 | `Execute` | `PostProcessChain` | `void Execute(RenderTexture source, RenderTexture destination, PostProcessRenderContext context)` | `YamaEngine/VFX/PostProcessSystem.cs` | 964 |
 | `ExecutionOrder` | `ModuleStage` | `int ExecutionOrder` | `YamaEngine/VFX/ParticleSystem.cs` | 429 |
 | `ExecutionOrder` | `PostProcessEffect` | `int ExecutionOrder` | `YamaEngine/VFX/PostProcessSystem.cs` | 83 |
@@ -437,9 +437,9 @@
 | `FastMode` | `FXAAEffect` | `bool FastMode` | `YamaEngine/VFX/PostProcessSystem.cs` | 717 |
 | `FilmGrainEffect` | `FilmGrainEffect` | `FilmGrainEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 647 |
 | `FindEffectByType` | `PostProcessChainExtensions` | `static PostProcessEffect FindEffectByType(this PostProcessChain chain, Type effectType)` | `YamaEngine/VFX/PostProcessSystem.cs` | 1286 |
-| `FireOnCollision` | `EventModule` | `bool FireOnCollision` | `YamaEngine/VFX/ParticleSystem.cs` | 1212 |
-| `FireOnDeath` | `EventModule` | `bool FireOnDeath` | `YamaEngine/VFX/ParticleSystem.cs` | 1211 |
-| `FireOnSpawn` | `EventModule` | `bool FireOnSpawn` | `YamaEngine/VFX/ParticleSystem.cs` | 1213 |
+| `FireOnCollision` | `EventModule` | `bool FireOnCollision` | `YamaEngine/VFX/ParticleSystem.cs` | 1211 |
+| `FireOnDeath` | `EventModule` | `bool FireOnDeath` | `YamaEngine/VFX/ParticleSystem.cs` | 1210 |
+| `FireOnSpawn` | `EventModule` | `bool FireOnSpawn` | `YamaEngine/VFX/ParticleSystem.cs` | 1212 |
 | `FixedDirection` | `SpriteModule` | `Vector3 FixedDirection = Vector3.UnitY` | `YamaEngine/VFX/ParticleModules.cs` | 454 |
 | `FlakeSize` | `SnowEffect` | `float FlakeSize` | `YamaEngine/VFX/WeatherSystem.cs` | 293 |
 | `FlareSize` | `LensFlareEffect` | `float FlareSize` | `YamaEngine/VFX/PostProcessSystem.cs` | 617 |
@@ -460,10 +460,10 @@
 | `FoliageDensity` | `SeasonParameters` | `float FoliageDensity` | `YamaEngine/VFX/WeatherSystem.cs` | 527 |
 | `FollowEmitter` | `AttractorModule` | `bool FollowEmitter = true` | `YamaEngine/VFX/ParticleModules.cs` | 590 |
 | `ForceDirection` | `ForceType` | `Vector3 ForceDirection = Vector3.UnitY` | `YamaEngine/VFX/ParticleSystem.cs` | 1001 |
-| `ForceLOD` | `ParticleLODSystem` | `bool ForceLOD` | `YamaEngine/VFX/ParticleSystem.cs` | 1436 |
+| `ForceLOD` | `ParticleLODSystem` | `bool ForceLOD` | `YamaEngine/VFX/ParticleSystem.cs` | 1435 |
 | `ForceModule` | `ForceType` | `ForceModule()` | `YamaEngine/VFX/ParticleSystem.cs` | 1008 |
 | `ForcePosition` | `ForceType` | `Vector3 ForcePosition = Vector3.Zero` | `YamaEngine/VFX/ParticleSystem.cs` | 1000 |
-| `ForcedLODLevel` | `ParticleLODSystem` | `int ForcedLODLevel` | `YamaEngine/VFX/ParticleSystem.cs` | 1437 |
+| `ForcedLODLevel` | `ParticleLODSystem` | `int ForcedLODLevel` | `YamaEngine/VFX/ParticleSystem.cs` | 1436 |
 | `Format` | `RenderTexture` | `string Format` | `YamaEngine/VFX/PostProcessSystem.cs` | 71 |
 | `Forward` | `DecalComponent` | `Vector3 Forward` | `YamaEngine/VFX/DecalSystem.cs` | 118 |
 | `FramesPerSecond` | `SubUVModule` | `float FramesPerSecond = 30f` | `YamaEngine/VFX/ParticleSystem.cs` | 1160 |
@@ -483,7 +483,7 @@
 | `GenerateParameterBuffer` | `HLSLGenerator` | `string GenerateParameterBuffer(StackParameterCollection parameters)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1387 |
 | `GenerateVertexShader` | `HLSLGenerator` | `string GenerateVertexShader(StackEmitter emitter, string vsVersion = "5_0")` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1028 |
 | `GenerateVertexShaderForEmitter` | `FlowVFXStackSystem` | `string? GenerateVertexShaderForEmitter(string emitterId)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1501 |
-| `GetAliveIndices` | `ParticlePool` | `List<int> GetAliveIndices(List<int> buffer)` | `YamaEngine/VFX/ParticleSystem.cs` | 1644 |
+| `GetAliveIndices` | `ParticlePool` | `List<int> GetAliveIndices(List<int> buffer)` | `YamaEngine/VFX/ParticleSystem.cs` | 1643 |
 | `GetAllParameters` | `StackParameterCollection` | `IEnumerable<StackParameter> GetAllParameters()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 416 |
 | `GetAnimationOffset` | `BeamComponent` | `float GetAnimationOffset()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 128 |
 | `GetBeamPoints` | `SplineBeam` | `List<BeamPoint> GetBeamPoints()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 778 |
@@ -495,7 +495,7 @@
 | `GetConfig` | `PostProcessEffect` | `virtual string GetConfig()` | `YamaEngine/VFX/PostProcessSystem.cs` | 96 |
 | `GetCurrentAlpha` | `BeamComponent` | `float GetCurrentAlpha()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 113 |
 | `GetCurrentFlashIntensity` | `LightningEffect` | `float GetCurrentFlashIntensity()` | `YamaEngine/VFX/WeatherSystem.cs` | 429 |
-| `GetCurrentFrame` | `SubUVModule` | `(int Column, int Row, float UVX, float UVY) GetCurrentFrame(float particleLife, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 1177 |
+| `GetCurrentFrame` | `SubUVModule` | `(int Column, int Row, float UVX, float UVY) GetCurrentFrame(float particleLife, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 1176 |
 | `GetCurrentOpacity` | `DecalComponent` | `float GetCurrentOpacity()` | `YamaEngine/VFX/DecalSystem.cs` | 164 |
 | `GetCurrentTimeScale` | `ScreenEffectManager` | `float GetCurrentTimeScale()` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 871 |
 | `GetData` | `ArrayDataInterface` | `override object? GetData(int index)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 511 |
@@ -527,7 +527,7 @@
 | `GetLightPosition` | `LightModule` | `Vector3 GetLightPosition(ref Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1080 |
 | `GetOutput` | `StackModule` | `ModuleOutputPin? GetOutput(string name)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 693 |
 | `GetParameter` | `StackParameterCollection` | `StackParameter? GetParameter(string name)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 391 |
-| `GetParticleRef` | `ParticleSystem` | `ref Particle GetParticleRef(int index)` | `YamaEngine/VFX/ParticleSystem.cs` | 1971 |
+| `GetParticleRef` | `ParticleSystem` | `ref Particle GetParticleRef(int index)` | `YamaEngine/VFX/ParticleSystem.cs` | 1970 |
 | `GetProgress` | `ScreenTransitionEffect` | `float GetProgress()` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 690 |
 | `GetProjectionMatrix` | `DecalComponent` | `Matrix4x4 GetProjectionMatrix()` | `YamaEngine/VFX/DecalSystem.cs` | 192 |
 | `GetRenderData` | `TrailRenderer` | `IReadOnlyList<RibbonVertex> GetRenderData(Vector3 cameraForward)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 564 |
@@ -538,18 +538,18 @@
 | `GetSortedModules` | `StackEmitter` | `List<StackModule> GetSortedModules()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 862 |
 | `GetSpawnCount` | `SpawnRateModule` | `int GetSpawnCount(float dt, float deltaDistance)` | `YamaEngine/VFX/ParticleSystem.cs` | 546 |
 | `GetSpawnCount` | `StackEmitter` | `int GetSpawnCount(float dt)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 901 |
-| `GetSpawnPosition` | `ParticleEmitter` | `Vector3 GetSpawnPosition(float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 1300 |
+| `GetSpawnPosition` | `ParticleEmitter` | `Vector3 GetSpawnPosition(float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 1299 |
 | `GetStartPosition` | `BeamEmitter` | `Func<Vector3> GetStartPosition` | `YamaEngine/VFX/BeamTrailSystem.cs` | 251 |
 | `GetSubTextureUV` | `TextureAtlas` | `void GetSubTextureUV(int index, out Vector2 uvOffset, out Vector2 uvScale)` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 126 |
 | `GetTimeOfDay` | `SeasonParameters` | `TimeOfDay GetTimeOfDay(float hourOfDay)` | `YamaEngine/VFX/WeatherSystem.cs` | 551 |
-| `GetUSize` | `SubUVModule` | `float GetUSize()` | `YamaEngine/VFX/ParticleSystem.cs` | 1198 |
-| `GetVSize` | `SubUVModule` | `float GetVSize()` | `YamaEngine/VFX/ParticleSystem.cs` | 1199 |
+| `GetUSize` | `SubUVModule` | `float GetUSize()` | `YamaEngine/VFX/ParticleSystem.cs` | 1197 |
+| `GetVSize` | `SubUVModule` | `float GetVSize()` | `YamaEngine/VFX/ParticleSystem.cs` | 1198 |
 | `GetValue` | `ModuleInputPin` | `object? GetValue(StackParameterCollection parameters)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 108 |
 | `GetValue` | `ModuleOutputPin` | `object? GetValue(StackParameterCollection parameters)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 147 |
 | `GetVector` | `ModuleData` | `Vector3 GetVector(string key)` | `YamaEngine/VFX/ParticleModules.cs` | 147 |
 | `GetVertices` | `RibbonRenderer` | `IReadOnlyList<RibbonVertex> GetVertices()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 688 |
 | `GetVisibleDecals` | `DecalManager` | `List<DecalComponent> GetVisibleDecals()` | `YamaEngine/VFX/DecalSystem.cs` | 389 |
-| `GetVisibleParticles` | `ParticleSystem` | `void GetVisibleParticles(Vector3 cameraPos, ref Matrix4x4 viewProj, List<int> visibleIndices)` | `YamaEngine/VFX/ParticleSystem.cs` | 1984 |
+| `GetVisibleParticles` | `ParticleSystem` | `void GetVisibleParticles(Vector3 cameraPos, ref Matrix4x4 viewProj, List<int> visibleIndices)` | `YamaEngine/VFX/ParticleSystem.cs` | 1983 |
 | `GetVolumeWeather` | `WeatherSystem` | `WeatherParameters GetVolumeWeather(Vector3 position)` | `YamaEngine/VFX/WeatherSystem.cs` | 642 |
 | `GetWidthAt` | `BeamComponent` | `float GetWidthAt(float t)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 195 |
 | `GetWindDirectionVector` | `WeatherParameters` | `Vector3 GetWindDirectionVector()` | `YamaEngine/VFX/WeatherSystem.cs` | 107 |
@@ -625,7 +625,7 @@
 | `Initialize` | `StackEmitter` | `void Initialize()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 870 |
 | `InitializeParticle` | `AlphaModule` | `override void InitializeParticle(ref Particle particle, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 821 |
 | `InitializeParticle` | `CollisionModule` | `override void InitializeParticle(ref Particle particle, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 869 |
-| `InitializeParticle` | `EventModule` | `override void InitializeParticle(ref Particle particle, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 1254 |
+| `InitializeParticle` | `EventModule` | `override void InitializeParticle(ref Particle particle, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 1253 |
 | `InitializeParticle` | `LifetimeModule` | `override void InitializeParticle(ref Particle particle, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 596 |
 | `InitializeParticle` | `ModuleStage` | `virtual void InitializeParticle(ref Particle particle, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 435 |
 | `InitializeParticle` | `RotationModule` | `override void InitializeParticle(ref Particle particle, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 787 |
@@ -648,7 +648,7 @@
 | `Intensity` | `VignetteEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 399 |
 | `IntensityOverLife` | `LightModule` | `float IntensityOverLife = 1f` | `YamaEngine/VFX/ParticleSystem.cs` | 1070 |
 | `InterfaceName` | `StackDataInterface` | `string InterfaceName` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 459 |
-| `IntersectsSphere` | `BoundingFrustum` | `ContainmentType IntersectsSphere(Vector3 center, float radius)` | `YamaEngine/VFX/ParticleSystem.cs` | 1488 |
+| `IntersectsSphere` | `BoundingFrustum` | `ContainmentType IntersectsSphere(Vector3 center, float radius)` | `YamaEngine/VFX/ParticleSystem.cs` | 1487 |
 | `InverseViewProjection` | `PostProcessRenderContext` | `Matrix4x4 InverseViewProjection` | `YamaEngine/VFX/PostProcessSystem.cs` | 56 |
 | `Invert` | `VignetteEffect` | `bool Invert` | `YamaEngine/VFX/PostProcessSystem.cs` | 404 |
 | `IsActive` | `ScreenEffect` | `bool IsActive` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 31 |
@@ -664,7 +664,7 @@
 | `IsEnabled` | `BeamComponent` | `bool IsEnabled` | `YamaEngine/VFX/BeamTrailSystem.cs` | 47 |
 | `IsEnabled` | `BeamEmitter` | `bool IsEnabled` | `YamaEngine/VFX/BeamTrailSystem.cs` | 238 |
 | `IsEnabled` | `DecalComponent` | `bool IsEnabled` | `YamaEngine/VFX/DecalSystem.cs` | 112 |
-| `IsEnabled` | `ParticleEmitter` | `bool IsEnabled` | `YamaEngine/VFX/ParticleSystem.cs` | 1271 |
+| `IsEnabled` | `ParticleEmitter` | `bool IsEnabled` | `YamaEngine/VFX/ParticleSystem.cs` | 1270 |
 | `IsEnabled` | `PostProcessVolume` | `bool IsEnabled` | `YamaEngine/VFX/PostProcessSystem.cs` | 108 |
 | `IsEnabled` | `RibbonRenderer` | `bool IsEnabled` | `YamaEngine/VFX/BeamTrailSystem.cs` | 587 |
 | `IsEnabled` | `SplineBeam` | `bool IsEnabled` | `YamaEngine/VFX/BeamTrailSystem.cs` | 702 |
@@ -678,8 +678,8 @@
 | `IsGusting` | `WindSystem` | `bool IsGusting` | `YamaEngine/VFX/WeatherSystem.cs` | 445 |
 | `IsInitialized` | `FlowVFXStackSystem` | `bool IsInitialized` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1429 |
 | `IsOptional` | `ModuleDependency` | `bool IsOptional` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 175 |
-| `IsPaused` | `ParticleSystem` | `bool IsPaused` | `YamaEngine/VFX/ParticleSystem.cs` | 1681 |
-| `IsPlaying` | `ParticleSystem` | `bool IsPlaying` | `YamaEngine/VFX/ParticleSystem.cs` | 1680 |
+| `IsPaused` | `ParticleSystem` | `bool IsPaused` | `YamaEngine/VFX/ParticleSystem.cs` | 1680 |
+| `IsPlaying` | `ParticleSystem` | `bool IsPlaying` | `YamaEngine/VFX/ParticleSystem.cs` | 1679 |
 | `IsRequired` | `ModuleInputPin` | `bool IsRequired` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 77 |
 | `IsShaking` | `ShakeParams` | `bool IsShaking` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 261 |
 | `IsShockwave` | `RadialBlurEffect` | `bool IsShockwave` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 490 |
@@ -691,20 +691,20 @@
 | `IsValid` | `StackDataInterface` | `virtual bool IsValid()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 475 |
 | `IsVisible` | `BeamComponent` | `bool IsVisible` | `YamaEngine/VFX/BeamTrailSystem.cs` | 48 |
 | `IsVisible` | `DecalComponent` | `bool IsVisible` | `YamaEngine/VFX/DecalSystem.cs` | 113 |
-| `IsVisible` | `ParticleCullingSystem` | `bool IsVisible(ref Particle particle, Vector3 cameraPos, ref Matrix4x4 viewProj)` | `YamaEngine/VFX/ParticleSystem.cs` | 1523 |
+| `IsVisible` | `ParticleCullingSystem` | `bool IsVisible(ref Particle particle, Vector3 cameraPos, ref Matrix4x4 viewProj)` | `YamaEngine/VFX/ParticleSystem.cs` | 1522 |
 | `IsVisible` | `SplineBeam` | `bool IsVisible` | `YamaEngine/VFX/BeamTrailSystem.cs` | 703 |
 | `JitterSpread` | `TAAEffect` | `float JitterSpread` | `YamaEngine/VFX/PostProcessSystem.cs` | 738 |
 | `KeyCount` | `ColorCurve` | `int KeyCount` | `YamaEngine/VFX/ParticleSystem.cs` | 236 |
 | `KeyCount` | `FloatCurve` | `int KeyCount` | `YamaEngine/VFX/ParticleSystem.cs` | 206 |
-| `Kill` | `ParticlePool` | `void Kill(int index)` | `YamaEngine/VFX/ParticleSystem.cs` | 1620 |
-| `KillDeadParticles` | `ParticlePool` | `void KillDeadParticles()` | `YamaEngine/VFX/ParticleSystem.cs` | 1631 |
-| `LODLevels` | `ParticleLODSystem` | `List<ParticleLODLevel> LODLevels = new List<ParticleLODLevel>` | `YamaEngine/VFX/ParticleSystem.cs` | 1428 |
-| `LODSystem` | `ParticleSystem` | `ParticleLODSystem LODSystem` | `YamaEngine/VFX/ParticleSystem.cs` | 1697 |
+| `Kill` | `ParticlePool` | `void Kill(int index)` | `YamaEngine/VFX/ParticleSystem.cs` | 1619 |
+| `KillDeadParticles` | `ParticlePool` | `void KillDeadParticles()` | `YamaEngine/VFX/ParticleSystem.cs` | 1630 |
+| `LODLevels` | `ParticleLODSystem` | `List<ParticleLODLevel> LODLevels = new List<ParticleLODLevel>` | `YamaEngine/VFX/ParticleSystem.cs` | 1427 |
+| `LODSystem` | `ParticleSystem` | `ParticleLODSystem LODSystem` | `YamaEngine/VFX/ParticleSystem.cs` | 1696 |
 | `Lacunarity` | `NoiseModule` | `float Lacunarity = 2f` | `YamaEngine/VFX/ParticleModules.cs` | 393 |
 | `Lacunarity` | `TurbulenceModule` | `float Lacunarity = 2f` | `YamaEngine/VFX/ParticleSystem.cs` | 919 |
 | `LastDrawCallCount` | `ParticleRenderer` | `int LastDrawCallCount` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 317 |
-| `LastFrameCPUTime` | `ParticleSystem` | `float LastFrameCPUTime` | `YamaEngine/VFX/ParticleSystem.cs` | 1710 |
-| `LastFrameGPUTime` | `ParticleSystem` | `float LastFrameGPUTime` | `YamaEngine/VFX/ParticleSystem.cs` | 1709 |
+| `LastFrameCPUTime` | `ParticleSystem` | `float LastFrameCPUTime` | `YamaEngine/VFX/ParticleSystem.cs` | 1709 |
+| `LastFrameGPUTime` | `ParticleSystem` | `float LastFrameGPUTime` | `YamaEngine/VFX/ParticleSystem.cs` | 1708 |
 | `LastRenderedParticleCount` | `ParticleRenderer` | `int LastRenderedParticleCount` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 319 |
 | `LeafFallAmount` | `SeasonParameters` | `float LeafFallAmount` | `YamaEngine/VFX/WeatherSystem.cs` | 529 |
 | `Length` | `RibbonRenderer` | `float Length` | `YamaEngine/VFX/BeamTrailSystem.cs` | 594 |
@@ -713,7 +713,7 @@
 | `Lerp` | `MathHelperExt` | `static float Lerp(float a, float b, float t)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 853 |
 | `Lerp` | `WeatherParameters` | `static WeatherParameters Lerp(WeatherParameters a, WeatherParameters b, float t)` | `YamaEngine/VFX/WeatherSystem.cs` | 114 |
 | `Level` | `ParticleLOD` | `int Level` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 164 |
-| `Level` | `ParticleLODLevel` | `int Level` | `YamaEngine/VFX/ParticleSystem.cs` | 1417 |
+| `Level` | `ParticleLODLevel` | `int Level` | `YamaEngine/VFX/ParticleSystem.cs` | 1416 |
 | `Life` | `Particle` | `float Life` | `YamaEngine/VFX/ParticleSystem.cs` | 283 |
 | `Life` | `TrailPoint` | `float Life` | `YamaEngine/VFX/ParticleSystem.cs` | 363 |
 | `Life` | `WaterDroplet` | `float Life` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 705 |
@@ -740,7 +740,7 @@
 | `LightningIntensity` | `WeatherParameters` | `float LightningIntensity` | `YamaEngine/VFX/WeatherSystem.cs` | 97 |
 | `LinearDrag` | `DragModule` | `float LinearDrag` | `YamaEngine/VFX/ParticleSystem.cs` | 739 |
 | `LoadEffectSettings` | `PostProcessProfile` | `bool LoadEffectSettings(PostProcessEffect effect)` | `YamaEngine/VFX/PostProcessSystem.cs` | 1048 |
-| `Looping` | `ParticleSystem` | `bool Looping` | `YamaEngine/VFX/ParticleSystem.cs` | 1683 |
+| `Looping` | `ParticleSystem` | `bool Looping` | `YamaEngine/VFX/ParticleSystem.cs` | 1682 |
 | `LuminanceResponse` | `FilmGrainEffect` | `float LuminanceResponse` | `YamaEngine/VFX/PostProcessSystem.cs` | 642 |
 | `LutSize` | `ColorLookupEffect` | `float LutSize` | `YamaEngine/VFX/PostProcessSystem.cs` | 897 |
 | `LutTexture` | `ColorLookupEffect` | `string LutTexture` | `YamaEngine/VFX/PostProcessSystem.cs` | 895 |
@@ -756,8 +756,8 @@
 | `Material` | `RibbonRenderer` | `string Material` | `YamaEngine/VFX/BeamTrailSystem.cs` | 588 |
 | `Material` | `TrailRenderer` | `string Material` | `YamaEngine/VFX/BeamTrailSystem.cs` | 533 |
 | `MaterialAsset` | `DecalComponent` | `string MaterialAsset` | `YamaEngine/VFX/DecalSystem.cs` | 135 |
-| `MaterialAsset` | `ParticleEmitter` | `string MaterialAsset` | `YamaEngine/VFX/ParticleSystem.cs` | 1292 |
-| `Matrix` | `BoundingFrustum` | `Matrix4x4 Matrix` | `YamaEngine/VFX/ParticleSystem.cs` | 1470 |
+| `MaterialAsset` | `ParticleEmitter` | `string MaterialAsset` | `YamaEngine/VFX/ParticleSystem.cs` | 1291 |
+| `Matrix` | `BoundingFrustum` | `Matrix4x4 Matrix` | `YamaEngine/VFX/ParticleSystem.cs` | 1469 |
 | `Matrix3x3` | `Matrix3x3` | `Matrix3x3(` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 24 |
 | `Max` | `MinMaxColorCurve` | `Vector4 Max` | `YamaEngine/VFX/ParticleSystem.cs` | 167 |
 | `Max` | `MinMaxCurve` | `float Max` | `YamaEngine/VFX/ParticleSystem.cs` | 111 |
@@ -767,13 +767,13 @@
 | `MaxBlurRadius` | `BloomEffect` | `float MaxBlurRadius` | `YamaEngine/VFX/PostProcessSystem.cs` | 151 |
 | `MaxBokehRadius` | `DepthOfFieldEffect` | `float MaxBokehRadius` | `YamaEngine/VFX/PostProcessSystem.cs` | 434 |
 | `MaxCollisionCount` | `KillModule` | `int MaxCollisionCount = 5` | `YamaEngine/VFX/ParticleModules.cs` | 661 |
-| `MaxDistance` | `ParticleCullingSystem` | `float MaxDistance` | `YamaEngine/VFX/ParticleSystem.cs` | 1514 |
-| `MaxDistance` | `ParticleLODLevel` | `float MaxDistance` | `YamaEngine/VFX/ParticleSystem.cs` | 1418 |
+| `MaxDistance` | `ParticleCullingSystem` | `float MaxDistance` | `YamaEngine/VFX/ParticleSystem.cs` | 1513 |
+| `MaxDistance` | `ParticleLODLevel` | `float MaxDistance` | `YamaEngine/VFX/ParticleSystem.cs` | 1417 |
 | `MaxDistance` | `SSREffect` | `float MaxDistance` | `YamaEngine/VFX/PostProcessSystem.cs` | 534 |
 | `MaxDrawDistance` | `DecalManager` | `float MaxDrawDistance` | `YamaEngine/VFX/DecalSystem.cs` | 292 |
 | `MaxDroplets` | `WaterDroplet` | `int MaxDroplets` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 712 |
 | `MaxEV` | `ExposureEffect` | `float MaxEV` | `YamaEngine/VFX/PostProcessSystem.cs` | 280 |
-| `MaxEventsPerFrame` | `EventModule` | `int MaxEventsPerFrame = 10` | `YamaEngine/VFX/ParticleSystem.cs` | 1214 |
+| `MaxEventsPerFrame` | `EventModule` | `int MaxEventsPerFrame = 10` | `YamaEngine/VFX/ParticleSystem.cs` | 1213 |
 | `MaxFloat` | `StackParameter` | `float MaxFloat` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 346 |
 | `MaxIndicators` | `DamageIndicator` | `int MaxIndicators` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 74 |
 | `MaxInt` | `StackParameter` | `int MaxInt` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 348 |
@@ -781,7 +781,7 @@
 | `MaxLife` | `Particle` | `float MaxLife` | `YamaEngine/VFX/ParticleSystem.cs` | 284 |
 | `MaxLife` | `WaterDroplet` | `float MaxLife` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 706 |
 | `MaxParticles` | `GPUParticleSystem` | `int MaxParticles = 1_000_000` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 193 |
-| `MaxParticles` | `ParticleEmitter` | `int MaxParticles` | `YamaEngine/VFX/ParticleSystem.cs` | 1284 |
+| `MaxParticles` | `ParticleEmitter` | `int MaxParticles` | `YamaEngine/VFX/ParticleSystem.cs` | 1283 |
 | `MaxParticles` | `StackEmitter` | `float MaxParticles` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 765 |
 | `MaxPoints` | `RibbonModule` | `int MaxPoints = 100` | `YamaEngine/VFX/ParticleModules.cs` | 485 |
 | `MaxPoints` | `TrailData` | `int MaxPoints` | `YamaEngine/VFX/ParticleSystem.cs` | 372 |
@@ -791,13 +791,13 @@
 | `MaxSize` | `WaterDroplet` | `float MaxSize` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 715 |
 | `MaxSpeed` | `GPUSimParameters` | `float MaxSpeed` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 267 |
 | `MaxSteps` | `SSREffect` | `int MaxSteps` | `YamaEngine/VFX/PostProcessSystem.cs` | 533 |
-| `MaxTotalParticles` | `ParticleSystem` | `int MaxTotalParticles` | `YamaEngine/VFX/ParticleSystem.cs` | 1693 |
+| `MaxTotalParticles` | `ParticleSystem` | `int MaxTotalParticles` | `YamaEngine/VFX/ParticleSystem.cs` | 1692 |
 | `MaxTrailPoints` | `TrailModule` | `int MaxTrailPoints = 64` | `YamaEngine/VFX/ParticleSystem.cs` | 1102 |
 | `MaxValue` | `ModuleInputPin` | `float MaxValue` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 86 |
 | `MaxVelocity` | `MotionVectorBlur` | `float MaxVelocity` | `YamaEngine/VFX/PostProcessSystem.cs` | 873 |
 | `MaxVisibleParticles` | `ParticleRenderer` | `int MaxVisibleParticles = 10000` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 305 |
 | `MeshAsset` | `MeshModule` | `object? MeshAsset` | `YamaEngine/VFX/ParticleModules.cs` | 502 |
-| `MeshAsset` | `ParticleEmitter` | `string MeshAsset` | `YamaEngine/VFX/ParticleSystem.cs` | 1293 |
+| `MeshAsset` | `ParticleEmitter` | `string MeshAsset` | `YamaEngine/VFX/ParticleSystem.cs` | 1292 |
 | `MeshScale` | `MeshModule` | `Vector3 MeshScale = Vector3.One` | `YamaEngine/VFX/ParticleModules.cs` | 506 |
 | `MetallicScale` | `DecalMaterial` | `float MetallicScale` | `YamaEngine/VFX/DecalSystem.cs` | 75 |
 | `Min` | `MinMaxColorCurve` | `Vector4 Min` | `YamaEngine/VFX/ParticleSystem.cs` | 166 |
@@ -819,7 +819,7 @@
 | `MinMaxCurve` | `RotationModule` | `MinMaxCurve RotationSpeed = new MinMaxCurve(0f)` | `YamaEngine/VFX/ParticleSystem.cs` | 777 |
 | `MinMaxCurve` | `TrailModule` | `MinMaxCurve WidthOverLife = new MinMaxCurve(0.5f)` | `YamaEngine/VFX/ParticleSystem.cs` | 1104 |
 | `MinMaxCurve` | `VelocityModule` | `MinMaxCurve Speed = new MinMaxCurve(1f)` | `YamaEngine/VFX/ParticleSystem.cs` | 617 |
-| `MinScreenSize` | `ParticleCullingSystem` | `float MinScreenSize` | `YamaEngine/VFX/ParticleSystem.cs` | 1515 |
+| `MinScreenSize` | `ParticleCullingSystem` | `float MinScreenSize` | `YamaEngine/VFX/ParticleSystem.cs` | 1514 |
 | `MinSize` | `KillModule` | `float MinSize = 0f` | `YamaEngine/VFX/ParticleModules.cs` | 657 |
 | `MinSize` | `WaterDroplet` | `float MinSize` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 714 |
 | `MinSpeed` | `KillModule` | `float MinSpeed = 0f` | `YamaEngine/VFX/ParticleModules.cs` | 659 |
@@ -832,7 +832,7 @@
 | `ModuleName` | `StackModule` | `string ModuleName` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 630 |
 | `ModuleStack` | `StackEmitter` | `readonly List<StackModule> ModuleStack = new List<StackModule>()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 755 |
 | `Modules` | `ModulePipeline` | `List<ParticleModule> Modules` | `YamaEngine/VFX/ParticleModules.cs` | 710 |
-| `Modules` | `ParticleSystem` | `readonly List<ParticleModuleCore> Modules = new List<ParticleModuleCore>()` | `YamaEngine/VFX/ParticleSystem.cs` | 1687 |
+| `Modules` | `ParticleSystem` | `readonly List<ParticleModuleCore> Modules = new List<ParticleModuleCore>()` | `YamaEngine/VFX/ParticleSystem.cs` | 1686 |
 | `MotionBlurEffect` | `MotionBlurEffect` | `MotionBlurEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 479 |
 | `MotionVectorBlur` | `MotionVectorBlur` | `MotionVectorBlur()` | `YamaEngine/VFX/PostProcessSystem.cs` | 875 |
 | `MotionVectorsEffect` | `MotionVectorsEffect` | `MotionVectorsEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 566 |
@@ -844,7 +844,7 @@
 | `Name` | `GPUParticleSystem` | `string Name = "GPUParticles"` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 189 |
 | `Name` | `ModuleInputPin` | `string Name` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 73 |
 | `Name` | `ModuleOutputPin` | `string Name` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 135 |
-| `Name` | `ParticleEmitter` | `string Name` | `YamaEngine/VFX/ParticleSystem.cs` | 1270 |
+| `Name` | `ParticleEmitter` | `string Name` | `YamaEngine/VFX/ParticleSystem.cs` | 1269 |
 | `Name` | `ParticleModule` | `string Name = "Module"` | `YamaEngine/VFX/ParticleModules.cs` | 160 |
 | `Name` | `ParticleRenderer` | `string Name = "ParticleRenderer"` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 283 |
 | `Name` | `PostProcessVolume` | `string Name` | `YamaEngine/VFX/PostProcessSystem.cs` | 106 |
@@ -876,9 +876,9 @@
 | `NormalIntensity` | `DecalMaterial` | `float NormalIntensity` | `YamaEngine/VFX/DecalSystem.cs` | 73 |
 | `NormalTexture` | `DecalMaterial` | `string NormalTexture` | `YamaEngine/VFX/DecalSystem.cs` | 61 |
 | `NormalizedAge` | `Particle` | `readonly float NormalizedAge` | `YamaEngine/VFX/ParticleSystem.cs` | 310 |
-| `NotifyCollision` | `EventModule` | `void NotifyCollision(ref Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1232 |
-| `NotifyDeath` | `EventModule` | `void NotifyDeath(ref Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1223 |
-| `NotifySpawn` | `EventModule` | `void NotifySpawn(ref Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1241 |
+| `NotifyCollision` | `EventModule` | `void NotifyCollision(ref Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1231 |
+| `NotifyDeath` | `EventModule` | `void NotifyDeath(ref Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1222 |
+| `NotifySpawn` | `EventModule` | `void NotifySpawn(ref Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1240 |
 | `ORMTexture` | `DecalMaterial` | `string ORMTexture` | `YamaEngine/VFX/DecalSystem.cs` | 64 |
 | `ObjectMotionBlur` | `MotionBlurEffect` | `bool ObjectMotionBlur` | `YamaEngine/VFX/PostProcessSystem.cs` | 475 |
 | `Octaves` | `NoiseModule` | `int Octaves = 1` | `YamaEngine/VFX/ParticleModules.cs` | 389 |
@@ -889,9 +889,9 @@
 | `OnEvent` | `StackModule` | `virtual void OnEvent(string eventType, ref Particle particle, StackParameterCollection parameters)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 719 |
 | `OnInitialize` | `StackModule` | `virtual void OnInitialize(StackParameterCollection parameters)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 707 |
 | `OnLightningFlash` | `LightningEffect` | `event Action OnLightningFlash` | `YamaEngine/VFX/WeatherSystem.cs` | 380 |
-| `OnParticleCollision` | `EventModule` | `event ParticleEventAction OnParticleCollision` | `YamaEngine/VFX/ParticleSystem.cs` | 1208 |
-| `OnParticleDeath` | `EventModule` | `event ParticleEventAction OnParticleDeath` | `YamaEngine/VFX/ParticleSystem.cs` | 1207 |
-| `OnParticleSpawn` | `EventModule` | `event ParticleEventAction OnParticleSpawn` | `YamaEngine/VFX/ParticleSystem.cs` | 1209 |
+| `OnParticleCollision` | `EventModule` | `event ParticleEventAction OnParticleCollision` | `YamaEngine/VFX/ParticleSystem.cs` | 1207 |
+| `OnParticleDeath` | `EventModule` | `event ParticleEventAction OnParticleDeath` | `YamaEngine/VFX/ParticleSystem.cs` | 1206 |
+| `OnParticleSpawn` | `EventModule` | `event ParticleEventAction OnParticleSpawn` | `YamaEngine/VFX/ParticleSystem.cs` | 1208 |
 | `OnRender` | `StackModule` | `virtual void OnRender(ref Particle particle, StackParameterCollection parameters)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 716 |
 | `OnReset` | `StackModule` | `virtual void OnReset()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 725 |
 | `OnSeasonChanged` | `WeatherSystem` | `event Action<Season> OnSeasonChanged` | `YamaEngine/VFX/WeatherSystem.cs` | 606 |
@@ -920,17 +920,17 @@
 | `Padding3` | `GPUSimParameters` | `int Padding3` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 270 |
 | `Parameters` | `StackEmitter` | `StackParameterCollection Parameters` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 760 |
 | `ParticleBuffer` | `GPUParticleSystem` | `object? ParticleBuffer` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 199 |
-| `ParticleEventAction` | `EventModule` | `delegate void ParticleEventAction(ref Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1205 |
+| `ParticleEventAction` | `EventModule` | `delegate void ParticleEventAction(ref Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1204 |
 | `ParticleModule` | `ModulePipeline` | `T? GetModule<T>() where T : ParticleModule` | `YamaEngine/VFX/ParticleModules.cs` | 735 |
 | `ParticleModule` | `ModulePipeline` | `List<T> GetModules<T>() where T : ParticleModule` | `YamaEngine/VFX/ParticleModules.cs` | 747 |
-| `ParticleModuleCoreCore` | `ParticleSystem` | `T FindModule<T>(string name) where T : ParticleModuleCoreCore` | `YamaEngine/VFX/ParticleSystem.cs` | 1761 |
+| `ParticleModuleCoreCore` | `ParticleSystem` | `T FindModule<T>(string name) where T : ParticleModuleCoreCore` | `YamaEngine/VFX/ParticleSystem.cs` | 1760 |
 | `ParticleMultiplier` | `ParticleLOD` | `float ParticleMultiplier = 1f` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 168 |
-| `ParticlePool` | `ParticlePool` | `ParticlePool(int capacity)` | `YamaEngine/VFX/ParticleSystem.cs` | 1577 |
+| `ParticlePool` | `ParticlePool` | `ParticlePool(int capacity)` | `YamaEngine/VFX/ParticleSystem.cs` | 1576 |
 | `ParticleSize` | `DustEffect` | `float ParticleSize` | `YamaEngine/VFX/WeatherSystem.cs` | 348 |
 | `ParticleSortComparer` | `ParticleSortComparer` | `ParticleSortComparer(float[] distances)` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 438 |
-| `ParticleSystem` | `ParticleSystem` | `ParticleSystem(int maxParticles = 50000)` | `YamaEngine/VFX/ParticleSystem.cs` | 1716 |
-| `Particles` | `ParticlePool` | `Span<Particle> Particles` | `YamaEngine/VFX/ParticleSystem.cs` | 1575 |
-| `Pause` | `ParticleSystem` | `void Pause()` | `YamaEngine/VFX/ParticleSystem.cs` | 1779 |
+| `ParticleSystem` | `ParticleSystem` | `ParticleSystem(int maxParticles = 50000)` | `YamaEngine/VFX/ParticleSystem.cs` | 1715 |
+| `Particles` | `ParticlePool` | `Span<Particle> Particles` | `YamaEngine/VFX/ParticleSystem.cs` | 1574 |
+| `Pause` | `ParticleSystem` | `void Pause()` | `YamaEngine/VFX/ParticleSystem.cs` | 1778 |
 | `PendingProfile` | `PostProcessManager` | `PostProcessProfile PendingProfile` | `YamaEngine/VFX/PostProcessSystem.cs` | 1097 |
 | `PerlinShake` | `ShakeParams` | `void PerlinShake(float amplitude, float frequency, float duration, float decay = 1f)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 285 |
 | `Persistence` | `NoiseModule` | `float Persistence = 0.5f` | `YamaEngine/VFX/ParticleModules.cs` | 391 |
@@ -938,13 +938,13 @@
 | `PhysicalCamera` | `DepthOfFieldEffect` | `bool PhysicalCamera` | `YamaEngine/VFX/PostProcessSystem.cs` | 437 |
 | `PincushionIntensity` | `LensDistortionEffect` | `float PincushionIntensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 586 |
 | `PipelineMode` | `StackEmitter` | `ExecutionPipelineMode PipelineMode` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 757 |
-| `PlaneHeight` | `ParticleEmitter` | `float PlaneHeight` | `YamaEngine/VFX/ParticleSystem.cs` | 1279 |
-| `PlaneWidth` | `ParticleEmitter` | `float PlaneWidth` | `YamaEngine/VFX/ParticleSystem.cs` | 1278 |
-| `Play` | `ParticleSystem` | `void Play()` | `YamaEngine/VFX/ParticleSystem.cs` | 1772 |
+| `PlaneHeight` | `ParticleEmitter` | `float PlaneHeight` | `YamaEngine/VFX/ParticleSystem.cs` | 1278 |
+| `PlaneWidth` | `ParticleEmitter` | `float PlaneWidth` | `YamaEngine/VFX/ParticleSystem.cs` | 1277 |
+| `Play` | `ParticleSystem` | `void Play()` | `YamaEngine/VFX/ParticleSystem.cs` | 1771 |
 | `PointCount` | `TrailDataExtended` | `int PointCount` | `YamaEngine/VFX/BeamTrailSystem.cs` | 385 |
 | `PointLifetime` | `TrailDataExtended` | `float PointLifetime` | `YamaEngine/VFX/BeamTrailSystem.cs` | 380 |
 | `Points` | `TrailData` | `TrailPoint[] Points` | `YamaEngine/VFX/ParticleSystem.cs` | 369 |
-| `Pool` | `ParticleSystem` | `ParticlePool Pool` | `YamaEngine/VFX/ParticleSystem.cs` | 1694 |
+| `Pool` | `ParticleSystem` | `ParticlePool Pool` | `YamaEngine/VFX/ParticleSystem.cs` | 1693 |
 | `PoolCount` | `DecalManager` | `int PoolCount` | `YamaEngine/VFX/DecalSystem.cs` | 298 |
 | `Position` | `AttractorModule` | `Vector3 Position = Vector3.Zero` | `YamaEngine/VFX/ParticleModules.cs` | 580 |
 | `Position` | `BeamPoint` | `Vector3 Position` | `YamaEngine/VFX/BeamTrailSystem.cs` | 839 |
@@ -956,7 +956,7 @@
 | `Position` | `TrailPoint` | `Vector3 Position` | `YamaEngine/VFX/ParticleSystem.cs` | 360 |
 | `Position` | `WaterDroplet` | `Vector2 Position` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 702 |
 | `Position` | `WeatherVolume` | `Vector3 Position` | `YamaEngine/VFX/WeatherSystem.cs` | 233 |
-| `PositionOffset` | `ParticleEmitter` | `Vector3 PositionOffset` | `YamaEngine/VFX/ParticleSystem.cs` | 1280 |
+| `PositionOffset` | `ParticleEmitter` | `Vector3 PositionOffset` | `YamaEngine/VFX/ParticleSystem.cs` | 1279 |
 | `PostProcessEffect` | `PostProcessChain` | `T FindEffect<T>() where T : PostProcessEffect` | `YamaEngine/VFX/PostProcessSystem.cs` | 940 |
 | `Power` | `ColorGradingEffect` | `Vector4 Power` | `YamaEngine/VFX/PostProcessSystem.cs` | 326 |
 | `PreallocatePool` | `DecalManager` | `void PreallocatePool(int count)` | `YamaEngine/VFX/DecalSystem.cs` | 415 |
@@ -1009,10 +1009,10 @@
 | `RandomStartRow` | `SubUVModule` | `int RandomStartRow` | `YamaEngine/VFX/ParticleSystem.cs` | 1164 |
 | `Range` | `AttractorModule` | `float Range = 10f` | `YamaEngine/VFX/ParticleModules.cs` | 586 |
 | `Rate` | `SpawnRateModule` | `MinMaxCurve Rate` | `YamaEngine/VFX/ParticleSystem.cs` | 533 |
-| `RateMultiplier` | `ParticleLODLevel` | `float RateMultiplier` | `YamaEngine/VFX/ParticleSystem.cs` | 1419 |
+| `RateMultiplier` | `ParticleLODLevel` | `float RateMultiplier` | `YamaEngine/VFX/ParticleSystem.cs` | 1418 |
 | `RateOverDistance` | `SpawnRateModule` | `float RateOverDistance` | `YamaEngine/VFX/ParticleSystem.cs` | 534 |
 | `ReceiveShadows` | `BeamComponent` | `bool ReceiveShadows` | `YamaEngine/VFX/BeamTrailSystem.cs` | 91 |
-| `ReceiveShadows` | `ParticleEmitter` | `bool ReceiveShadows` | `YamaEngine/VFX/ParticleSystem.cs` | 1291 |
+| `ReceiveShadows` | `ParticleEmitter` | `bool ReceiveShadows` | `YamaEngine/VFX/ParticleSystem.cs` | 1290 |
 | `RecoverySpeed` | `ScreenBloodEffect` | `float RecoverySpeed` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 142 |
 | `RecoverySpeed` | `SlowMotionEffect` | `float RecoverySpeed` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 398 |
 | `RedFlash` | `ScreenFlashEffect` | `void RedFlash(float intensity = 0.8f, float duration = 0.3f)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 207 |
@@ -1028,7 +1028,7 @@
 | `RemoveEffect` | `ScreenEffectManager` | `bool RemoveEffect(ScreenEffect effect)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 847 |
 | `RemoveEmitter` | `FlowVFXStackSystem` | `bool RemoveEmitter(string emitterId)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1441 |
 | `RemoveModule` | `ModulePipeline` | `bool RemoveModule(ParticleModule module)` | `YamaEngine/VFX/ParticleModules.cs` | 727 |
-| `RemoveModule` | `ParticleSystem` | `bool RemoveModule(ParticleModuleCore module)` | `YamaEngine/VFX/ParticleSystem.cs` | 1750 |
+| `RemoveModule` | `ParticleSystem` | `bool RemoveModule(ParticleModuleCore module)` | `YamaEngine/VFX/ParticleSystem.cs` | 1749 |
 | `RemoveModule` | `StackEmitter` | `bool RemoveModule(string moduleId)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 796 |
 | `RemoveVolume` | `WeatherSystem` | `bool RemoveVolume(WeatherVolume volume)` | `YamaEngine/VFX/WeatherSystem.cs` | 639 |
 | `Render` | `BloomEffect` | `override void Render(RenderTexture source, RenderTexture destination, PostProcessRenderContext context)` | `YamaEngine/VFX/PostProcessSystem.cs` | 162 |
@@ -1070,10 +1070,10 @@
 | `Render` | `WaterDroplet` | `override void Render(object renderContext)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 803 |
 | `RenderContext` | `PostProcessManager` | `PostProcessRenderContext RenderContext` | `YamaEngine/VFX/PostProcessSystem.cs` | 1111 |
 | `RenderDevice` | `PostProcessRenderContext` | `object RenderDevice` | `YamaEngine/VFX/PostProcessSystem.cs` | 63 |
-| `RenderMode` | `ParticleEmitter` | `VFXParticleRenderMode RenderMode` | `YamaEngine/VFX/ParticleSystem.cs` | 1288 |
+| `RenderMode` | `ParticleEmitter` | `VFXParticleRenderMode RenderMode` | `YamaEngine/VFX/ParticleSystem.cs` | 1287 |
 | `RenderMode` | `ParticleRenderer` | `ParticleRenderMode RenderMode = ParticleRenderMode.Sprite` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 285 |
 | `RenderMode` | `TrailModule` | `TrailRenderMode RenderMode = TrailRenderMode.Ribbon` | `YamaEngine/VFX/ParticleSystem.cs` | 1101 |
-| `RenderModules` | `ParticleSystem` | `readonly List<ParticleModuleCore> RenderModules = new List<ParticleModuleCore>()` | `YamaEngine/VFX/ParticleSystem.cs` | 1690 |
+| `RenderModules` | `ParticleSystem` | `readonly List<ParticleModuleCore> RenderModules = new List<ParticleModuleCore>()` | `YamaEngine/VFX/ParticleSystem.cs` | 1689 |
 | `RenderParticle` | `StackEmitter` | `void RenderParticle(ref Particle particle)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 943 |
 | `RenderShader` | `GPUParticleSystem` | `object? RenderShader` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 197 |
 | `Repulse` | `AttractorModule` | `bool Repulse = false` | `YamaEngine/VFX/ParticleModules.cs` | 592 |
@@ -1085,9 +1085,9 @@
 | `Reset` | `BurstInfo` | `override void Reset()` | `YamaEngine/VFX/ParticleSystem.cs` | 514 |
 | `Reset` | `FlowVFXStackSystem` | `void Reset()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1486 |
 | `Reset` | `ModuleStage` | `virtual void Reset()` | `YamaEngine/VFX/ParticleSystem.cs` | 444 |
-| `Reset` | `ParticleEmitter` | `void Reset()` | `YamaEngine/VFX/ParticleSystem.cs` | 1403 |
-| `Reset` | `ParticlePool` | `void Reset()` | `YamaEngine/VFX/ParticleSystem.cs` | 1656 |
-| `Reset` | `ParticleSystem` | `void Reset()` | `YamaEngine/VFX/ParticleSystem.cs` | 1793 |
+| `Reset` | `ParticleEmitter` | `void Reset()` | `YamaEngine/VFX/ParticleSystem.cs` | 1402 |
+| `Reset` | `ParticlePool` | `void Reset()` | `YamaEngine/VFX/ParticleSystem.cs` | 1655 |
+| `Reset` | `ParticleSystem` | `void Reset()` | `YamaEngine/VFX/ParticleSystem.cs` | 1792 |
 | `Reset` | `PostProcessProfile` | `void Reset()` | `YamaEngine/VFX/PostProcessSystem.cs` | 1077 |
 | `Reset` | `SpawnRateModule` | `override void Reset()` | `YamaEngine/VFX/ParticleSystem.cs` | 562 |
 | `Reset` | `StackEmitter` | `void Reset()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 879 |
@@ -1098,7 +1098,7 @@
 | `ResetAccumulation` | `SnowEffect` | `void ResetAccumulation()` | `YamaEngine/VFX/WeatherSystem.cs` | 317 |
 | `ResetAge` | `DecalComponent` | `void ResetAge()` | `YamaEngine/VFX/DecalSystem.cs` | 219 |
 | `ResetAll` | `StackParameterCollection` | `void ResetAll()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 419 |
-| `ResetStats` | `ParticleCullingSystem` | `void ResetStats()` | `YamaEngine/VFX/ParticleSystem.cs` | 1551 |
+| `ResetStats` | `ParticleCullingSystem` | `void ResetStats()` | `YamaEngine/VFX/ParticleSystem.cs` | 1550 |
 | `ResetTrail` | `TrailRenderer` | `void ResetTrail()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 571 |
 | `ResetUpdateTimer` | `TrailDataExtended` | `void ResetUpdateTimer()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 442 |
 | `Response` | `CollisionModule` | `VFXCollisionResponse Response = VFXCollisionResponse.Bounce` | `YamaEngine/VFX/ParticleSystem.cs` | 856 |
@@ -1110,7 +1110,7 @@
 | `Rotation` | `DecalComponent` | `Quaternion Rotation` | `YamaEngine/VFX/DecalSystem.cs` | 117 |
 | `Rotation` | `DecalMaterial` | `float Rotation` | `YamaEngine/VFX/DecalSystem.cs` | 87 |
 | `Rotation` | `Particle` | `float Rotation` | `YamaEngine/VFX/ParticleSystem.cs` | 278 |
-| `RotationEuler` | `ParticleEmitter` | `Vector3 RotationEuler` | `YamaEngine/VFX/ParticleSystem.cs` | 1281 |
+| `RotationEuler` | `ParticleEmitter` | `Vector3 RotationEuler` | `YamaEngine/VFX/ParticleSystem.cs` | 1280 |
 | `RotationModule` | `RotationModule` | `RotationModule()` | `YamaEngine/VFX/ParticleSystem.cs` | 780 |
 | `RotationOffset` | `ShakeParams` | `Quaternion RotationOffset` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 246 |
 | `RotationOverLife` | `RotationModule` | `FloatCurve RotationOverLife` | `YamaEngine/VFX/ParticleSystem.cs` | 778 |
@@ -1157,7 +1157,7 @@
 | `Segments` | `RibbonRenderer` | `int Segments` | `YamaEngine/VFX/BeamTrailSystem.cs` | 595 |
 | `Segments` | `SplineBeam` | `int Segments` | `YamaEngine/VFX/BeamTrailSystem.cs` | 707 |
 | `SelectLOD` | `ParticleRenderer` | `int SelectLOD(float cameraDistance)` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 418 |
-| `SetActiveCount` | `ParticleEmitter` | `void SetActiveCount(int count)` | `YamaEngine/VFX/ParticleSystem.cs` | 1398 |
+| `SetActiveCount` | `ParticleEmitter` | `void SetActiveCount(int count)` | `YamaEngine/VFX/ParticleSystem.cs` | 1397 |
 | `SetArray` | `ArrayDataInterface` | `void SetArray(Array? array)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 488 |
 | `SetDirection` | `DecalComponent` | `void SetDirection(Vector3 forward)` | `YamaEngine/VFX/DecalSystem.cs` | 203 |
 | `SetFloat` | `ModuleData` | `void SetFloat(string key, float value)` | `YamaEngine/VFX/ParticleModules.cs` | 144 |
@@ -1165,7 +1165,7 @@
 | `SetModuleData` | `ModulePipeline` | `void SetModuleData(ModuleData data)` | `YamaEngine/VFX/ParticleModules.cs` | 760 |
 | `SetNormal` | `DecalComponent` | `void SetNormal(Vector3 normal)` | `YamaEngine/VFX/DecalSystem.cs` | 213 |
 | `SetParameterValue` | `StackParameterCollection` | `void SetParameterValue(string name, object? value)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 408 |
-| `SetParticle` | `ParticleSystem` | `void SetParticle(int index, in Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1978 |
+| `SetParticle` | `ParticleSystem` | `void SetParticle(int index, in Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1977 |
 | `SetPreset` | `FSRQualityPreset` | `void SetPreset(FSRQualityPreset preset)` | `YamaEngine/VFX/PostProcessSystem.cs` | 820 |
 | `SetTexture` | `TextureDataInterface` | `void SetTexture(object? texture, int width, int height)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 577 |
 | `SetValue` | `StackParameter` | `void SetValue(object? value)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 365 |
@@ -1176,7 +1176,7 @@
 | `SetupDefaultChain` | `PostProcessManager` | `void SetupDefaultChain()` | `YamaEngine/VFX/PostProcessSystem.cs` | 1126 |
 | `Shake` | `ShakeParams` | `void Shake(float amplitude, float frequency, float duration, float decay = 1f)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 270 |
 | `ShakeWithFOV` | `ShakeParams` | `void ShakeWithFOV(float amplitude, float frequency, float duration, float fovOffset)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 300 |
-| `Shape` | `ParticleEmitter` | `EmitterShape Shape` | `YamaEngine/VFX/ParticleSystem.cs` | 1274 |
+| `Shape` | `ParticleEmitter` | `EmitterShape Shape` | `YamaEngine/VFX/ParticleSystem.cs` | 1273 |
 | `Shape` | `VelocityModule` | `EmitterShape Shape = EmitterShape.Cone` | `YamaEngine/VFX/ParticleSystem.cs` | 618 |
 | `SharpenClamp` | `TAAEffect` | `float SharpenClamp` | `YamaEngine/VFX/PostProcessSystem.cs` | 740 |
 | `SharpenEffect` | `SharpenEffect` | `SharpenEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 694 |
@@ -1189,7 +1189,7 @@
 | `ShouldAddPoint` | `TrailDataExtended` | `bool ShouldAddPoint()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 440 |
 | `Simulate` | `GPUParticleSystem` | `void Simulate(float deltaTime)` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 228 |
 | `SimulationSpace` | `ModuleData` | `ParticleSimulationSpace SimulationSpace` | `YamaEngine/VFX/ParticleModules.cs` | 138 |
-| `SimulationSpace` | `ParticleEmitter` | `ParticleSimulationSpace SimulationSpace` | `YamaEngine/VFX/ParticleSystem.cs` | 1285 |
+| `SimulationSpace` | `ParticleEmitter` | `ParticleSimulationSpace SimulationSpace` | `YamaEngine/VFX/ParticleSystem.cs` | 1284 |
 | `Size` | `FilmGrainEffect` | `float Size` | `YamaEngine/VFX/PostProcessSystem.cs` | 641 |
 | `Size` | `GPUEmitParameters` | `float Size` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 251 |
 | `Size` | `Particle` | `Vector2 Size` | `YamaEngine/VFX/ParticleSystem.cs` | 277 |
@@ -1197,7 +1197,7 @@
 | `SizeMax` | `SpawnModule` | `float SizeMax = 0.2f` | `YamaEngine/VFX/ParticleModules.cs` | 200 |
 | `SizeMin` | `SpawnModule` | `float SizeMin = 0.1f` | `YamaEngine/VFX/ParticleModules.cs` | 198 |
 | `SizeMultiplier` | `ModuleData` | `float SizeMultiplier` | `YamaEngine/VFX/ParticleModules.cs` | 128 |
-| `SizeMultiplier` | `ParticleLODLevel` | `float SizeMultiplier` | `YamaEngine/VFX/ParticleSystem.cs` | 1420 |
+| `SizeMultiplier` | `ParticleLODLevel` | `float SizeMultiplier` | `YamaEngine/VFX/ParticleSystem.cs` | 1419 |
 | `SkyBrightness` | `WeatherParameters` | `float SkyBrightness` | `YamaEngine/VFX/WeatherSystem.cs` | 104 |
 | `SkyColor` | `WeatherParameters` | `Vector3 SkyColor` | `YamaEngine/VFX/WeatherSystem.cs` | 102 |
 | `Slope` | `ColorGradingEffect` | `Vector4 Slope` | `YamaEngine/VFX/PostProcessSystem.cs` | 325 |
@@ -1209,7 +1209,7 @@
 | `SnowAccumulation` | `WeatherParameters` | `float SnowAccumulation` | `YamaEngine/VFX/WeatherSystem.cs` | 88 |
 | `SnowIntensity` | `SnowEffect` | `float SnowIntensity` | `YamaEngine/VFX/WeatherSystem.cs` | 292 |
 | `SnowTexture` | `SnowEffect` | `string SnowTexture` | `YamaEngine/VFX/WeatherSystem.cs` | 303 |
-| `SortMode` | `ParticleEmitter` | `VFXParticleSortMode SortMode` | `YamaEngine/VFX/ParticleSystem.cs` | 1289 |
+| `SortMode` | `ParticleEmitter` | `VFXParticleSortMode SortMode` | `YamaEngine/VFX/ParticleSystem.cs` | 1288 |
 | `SortMode` | `ParticleRenderer` | `ParticleSortMode SortMode = ParticleSortMode.ViewSort` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 287 |
 | `SortOrder` | `DecalComponent` | `DecalSortOrder SortOrder` | `YamaEngine/VFX/DecalSystem.cs` | 124 |
 | `SortOrder` | `SpriteModule` | `float SortOrder = 0f` | `YamaEngine/VFX/ParticleModules.cs` | 456 |
@@ -1220,7 +1220,7 @@
 | `Source` | `ModuleDependency` | `StackModule Source` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 172 |
 | `SpawnBurstModule` | `BurstInfo` | `SpawnBurstModule()` | `YamaEngine/VFX/ParticleSystem.cs` | 467 |
 | `SpawnDecal` | `DecalManager` | `DecalComponent SpawnDecal(Vector3 position, Vector3 normal, Vector3 size,` | `YamaEngine/VFX/DecalSystem.cs` | 302 |
-| `SpawnModules` | `ParticleSystem` | `readonly List<ParticleModuleCore> SpawnModules = new List<ParticleModuleCore>()` | `YamaEngine/VFX/ParticleSystem.cs` | 1688 |
+| `SpawnModules` | `ParticleSystem` | `readonly List<ParticleModuleCore> SpawnModules = new List<ParticleModuleCore>()` | `YamaEngine/VFX/ParticleSystem.cs` | 1687 |
 | `SpawnParticle` | `ModulePipeline` | `void SpawnParticle(ref Particle particle, Random rng)` | `YamaEngine/VFX/ParticleModules.cs` | 780 |
 | `SpawnParticle` | `StackEmitter` | `void SpawnParticle(ref Particle particle)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 911 |
 | `SpawnParticles` | `ModulePipeline` | `void SpawnParticles(Particle[] particles, int count, Random rng)` | `YamaEngine/VFX/ParticleModules.cs` | 810 |
@@ -1236,7 +1236,7 @@
 | `SpeedUp` | `ExposureEffect` | `float SpeedUp` | `YamaEngine/VFX/PostProcessSystem.cs` | 284 |
 | `SpeedVariance` | `GPUEmitParameters` | `float SpeedVariance` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 250 |
 | `SphereRadius` | `DecalComponent` | `float SphereRadius` | `YamaEngine/VFX/DecalSystem.cs` | 131 |
-| `SphereRadius` | `ParticleEmitter` | `float SphereRadius` | `YamaEngine/VFX/ParticleSystem.cs` | 1276 |
+| `SphereRadius` | `ParticleEmitter` | `float SphereRadius` | `YamaEngine/VFX/ParticleSystem.cs` | 1275 |
 | `SphereRadius` | `WeatherVolume` | `float SphereRadius` | `YamaEngine/VFX/WeatherSystem.cs` | 235 |
 | `Splash` | `WaterDroplet` | `void Splash(Vector2 position, int count = 5, float spread = 0.1f)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 731 |
 | `SplashSize` | `RainEffect` | `float SplashSize` | `YamaEngine/VFX/WeatherSystem.cs` | 269 |
@@ -1263,7 +1263,7 @@
 | `StartScale` | `SizeModule` | `float StartScale = 1f` | `YamaEngine/VFX/ParticleModules.cs` | 301 |
 | `StartSpace` | `BeamComponent` | `TransformSpace StartSpace` | `YamaEngine/VFX/BeamTrailSystem.cs` | 53 |
 | `StepSize` | `SSREffect` | `float StepSize` | `YamaEngine/VFX/PostProcessSystem.cs` | 539 |
-| `Stop` | `ParticleSystem` | `void Stop()` | `YamaEngine/VFX/ParticleSystem.cs` | 1785 |
+| `Stop` | `ParticleSystem` | `void Stop()` | `YamaEngine/VFX/ParticleSystem.cs` | 1784 |
 | `Stop` | `ScreenEffect` | `virtual void Stop()` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 46 |
 | `Strength` | `AttractorModule` | `float Strength = 10f` | `YamaEngine/VFX/ParticleModules.cs` | 584 |
 | `Strength` | `ForceType` | `float Strength = 10f` | `YamaEngine/VFX/ParticleSystem.cs` | 1002 |
@@ -1271,17 +1271,17 @@
 | `Strength` | `NoiseModule` | `float Strength = 1f` | `YamaEngine/VFX/ParticleModules.cs` | 375 |
 | `Strength` | `TurbulenceModule` | `float Strength = 1f` | `YamaEngine/VFX/ParticleSystem.cs` | 916 |
 | `SubTextureCount` | `TextureAtlas` | `int SubTextureCount` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 115 |
-| `SubUVModule` | `SubUVModule` | `SubUVModule(int columns = 4, int rows = 4)` | `YamaEngine/VFX/ParticleSystem.cs` | 1168 |
+| `SubUVModule` | `SubUVModule` | `SubUVModule(int columns = 4, int rows = 4)` | `YamaEngine/VFX/ParticleSystem.cs` | 1167 |
 | `SubpixelQuality` | `FXAAEffect` | `float SubpixelQuality` | `YamaEngine/VFX/PostProcessSystem.cs` | 713 |
 | `SummerTemp` | `SeasonParameters` | `float SummerTemp` | `YamaEngine/VFX/WeatherSystem.cs` | 521 |
 | `SunColor` | `WeatherParameters` | `Vector3 SunColor` | `YamaEngine/VFX/WeatherSystem.cs` | 103 |
 | `SunIntensity` | `WeatherParameters` | `float SunIntensity` | `YamaEngine/VFX/WeatherSystem.cs` | 100 |
 | `SwitchProfile` | `PostProcessManager` | `void SwitchProfile(PostProcessProfile newProfile)` | `YamaEngine/VFX/PostProcessSystem.cs` | 1229 |
-| `SwitchToCPU` | `ParticleSystem` | `void SwitchToCPU()` | `YamaEngine/VFX/ParticleSystem.cs` | 2043 |
-| `SwitchToGPU` | `ParticleSystem` | `void SwitchToGPU()` | `YamaEngine/VFX/ParticleSystem.cs` | 2035 |
-| `SystemName` | `ParticleSystem` | `string SystemName` | `YamaEngine/VFX/ParticleSystem.cs` | 1679 |
-| `SystemTime` | `ParticleEmitter` | `float SystemTime` | `YamaEngine/VFX/ParticleSystem.cs` | 1296 |
-| `SystemTime` | `ParticleSystem` | `float SystemTime` | `YamaEngine/VFX/ParticleSystem.cs` | 1701 |
+| `SwitchToCPU` | `ParticleSystem` | `void SwitchToCPU()` | `YamaEngine/VFX/ParticleSystem.cs` | 2042 |
+| `SwitchToGPU` | `ParticleSystem` | `void SwitchToGPU()` | `YamaEngine/VFX/ParticleSystem.cs` | 2034 |
+| `SystemName` | `ParticleSystem` | `string SystemName` | `YamaEngine/VFX/ParticleSystem.cs` | 1678 |
+| `SystemTime` | `ParticleEmitter` | `float SystemTime` | `YamaEngine/VFX/ParticleSystem.cs` | 1295 |
+| `SystemTime` | `ParticleSystem` | `float SystemTime` | `YamaEngine/VFX/ParticleSystem.cs` | 1700 |
 | `SystemTime` | `PostProcessRenderContext` | `float SystemTime` | `YamaEngine/VFX/PostProcessSystem.cs` | 54 |
 | `T` | `StackParameter` | `T GetValue<T>()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 359 |
 | `TAAEffect` | `TAAEffect` | `TAAEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 751 |
@@ -1306,7 +1306,7 @@
 | `Threshold` | `LensFlareEffect` | `float Threshold` | `YamaEngine/VFX/PostProcessSystem.cs` | 609 |
 | `ThunderDelay` | `LightningEffect` | `float ThunderDelay` | `YamaEngine/VFX/WeatherSystem.cs` | 373 |
 | `Tick` | `FlowVFXStackSystem` | `void Tick(float dt)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1509 |
-| `Tick` | `ParticleEmitter` | `void Tick(float dt)` | `YamaEngine/VFX/ParticleSystem.cs` | 1392 |
+| `Tick` | `ParticleEmitter` | `void Tick(float dt)` | `YamaEngine/VFX/ParticleSystem.cs` | 1391 |
 | `Tick` | `StackEmitter` | `void Tick(float dt)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 888 |
 | `TileCount` | `BeamComponent` | `float TileCount` | `YamaEngine/VFX/BeamTrailSystem.cs` | 64 |
 | `Tiling` | `DecalMaterial` | `Vector2 Tiling` | `YamaEngine/VFX/DecalSystem.cs` | 85 |
@@ -1320,11 +1320,11 @@
 | `ToneMappingEffect` | `ToneMappingEffect` | `ToneMappingEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 202 |
 | `TonemapColor` | `ToneMappingEffect` | `Vector3 TonemapColor(Vector3 color, float exposure)` | `YamaEngine/VFX/PostProcessSystem.cs` | 216 |
 | `TopologicalSort` | `ModuleDependencyGraph` | `List<StackModule> TopologicalSort()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 217 |
-| `TotalActiveParticles` | `ParticleSystem` | `int TotalActiveParticles` | `YamaEngine/VFX/ParticleSystem.cs` | 1702 |
+| `TotalActiveParticles` | `ParticleSystem` | `int TotalActiveParticles` | `YamaEngine/VFX/ParticleSystem.cs` | 1701 |
 | `TotalBurstParticlesEmitted` | `BurstInfo` | `int TotalBurstParticlesEmitted` | `YamaEngine/VFX/ParticleSystem.cs` | 465 |
-| `TotalChecked` | `ParticleCullingSystem` | `int TotalChecked` | `YamaEngine/VFX/ParticleSystem.cs` | 1521 |
-| `TotalKilledThisFrame` | `ParticleSystem` | `int TotalKilledThisFrame` | `YamaEngine/VFX/ParticleSystem.cs` | 1708 |
-| `TotalSpawnedThisFrame` | `ParticleSystem` | `int TotalSpawnedThisFrame` | `YamaEngine/VFX/ParticleSystem.cs` | 1707 |
+| `TotalChecked` | `ParticleCullingSystem` | `int TotalChecked` | `YamaEngine/VFX/ParticleSystem.cs` | 1520 |
+| `TotalKilledThisFrame` | `ParticleSystem` | `int TotalKilledThisFrame` | `YamaEngine/VFX/ParticleSystem.cs` | 1707 |
+| `TotalSpawnedThisFrame` | `ParticleSystem` | `int TotalSpawnedThisFrame` | `YamaEngine/VFX/ParticleSystem.cs` | 1706 |
 | `TraceBehind` | `SSREffect` | `bool TraceBehind` | `YamaEngine/VFX/PostProcessSystem.cs` | 541 |
 | `Trail` | `TrailRenderer` | `TrailDataExtended Trail` | `YamaEngine/VFX/BeamTrailSystem.cs` | 546 |
 | `TrailData` | `TrailData` | `TrailData(int maxPoints)` | `YamaEngine/VFX/ParticleSystem.cs` | 375 |
@@ -1345,7 +1345,7 @@
 | `TriggerShockwave` | `RadialBlurEffect` | `void TriggerShockwave(Vector2 center, float width, float speed, float duration)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 512 |
 | `TriggerSpeedLines` | `RadialBlurEffect` | `void TriggerSpeedLines(float intensity, float duration, Vector2? center = null)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 502 |
 | `TryGetTrail` | `TrailModule` | `bool TryGetTrail(int particleHash, out TrailData trail)` | `YamaEngine/VFX/ParticleSystem.cs` | 1143 |
-| `TrySpawn` | `ParticlePool` | `bool TrySpawn(out int index, out Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1593 |
+| `TrySpawn` | `ParticlePool` | `bool TrySpawn(out int index, out Particle particle)` | `YamaEngine/VFX/ParticleSystem.cs` | 1592 |
 | `Turbulence` | `WeatherParameters` | `float Turbulence` | `YamaEngine/VFX/WeatherSystem.cs` | 83 |
 | `Turbulence` | `WindSystem` | `float Turbulence` | `YamaEngine/VFX/WeatherSystem.cs` | 444 |
 | `TurbulenceModule` | `TurbulenceModule` | `TurbulenceModule(float strength = 1f)` | `YamaEngine/VFX/ParticleSystem.cs` | 927 |
@@ -1374,7 +1374,7 @@
 | `Update` | `DecalComponent` | `void Update(float dt)` | `YamaEngine/VFX/DecalSystem.cs` | 151 |
 | `Update` | `DecalManager` | `void Update(float dt, Vector3 cameraPosition)` | `YamaEngine/VFX/DecalSystem.cs` | 350 |
 | `Update` | `DustEffect` | `void Update(float dt, float intensity, Vector3 windDir, float windSpd)` | `YamaEngine/VFX/WeatherSystem.cs` | 354 |
-| `Update` | `EventModule` | `override void Update(float systemTime, float dt)` | `YamaEngine/VFX/ParticleSystem.cs` | 1249 |
+| `Update` | `EventModule` | `override void Update(float systemTime, float dt)` | `YamaEngine/VFX/ParticleSystem.cs` | 1248 |
 | `Update` | `FogEffect` | `void Update(float dt, float targetDensity)` | `YamaEngine/VFX/WeatherSystem.cs` | 337 |
 | `Update` | `HeatDistortionEffect` | `override void Update(float dt)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 563 |
 | `Update` | `KillModule` | `override void Update(ref Particle particle, float deltaTime, ModuleData data)` | `YamaEngine/VFX/ParticleModules.cs` | 665 |
@@ -1383,7 +1383,7 @@
 | `Update` | `NoiseModule` | `override void Update(ref Particle particle, float deltaTime, ModuleData data)` | `YamaEngine/VFX/ParticleModules.cs` | 395 |
 | `Update` | `OrbitModule` | `override void Update(ref Particle particle, float deltaTime, ModuleData data)` | `YamaEngine/VFX/ParticleModules.cs` | 548 |
 | `Update` | `ParticleModule` | `virtual void Update(ref Particle particle, float deltaTime, ModuleData data)` | `YamaEngine/VFX/ParticleModules.cs` | 174 |
-| `Update` | `ParticleSystem` | `void Update(float dt, Vector3 cameraPosition, ref Matrix4x4 viewProjection)` | `YamaEngine/VFX/ParticleSystem.cs` | 1812 |
+| `Update` | `ParticleSystem` | `void Update(float dt, Vector3 cameraPosition, ref Matrix4x4 viewProjection)` | `YamaEngine/VFX/ParticleSystem.cs` | 1811 |
 | `Update` | `RadialBlurEffect` | `override void Update(float dt)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 523 |
 | `Update` | `RainEffect` | `void Update(float dt, float intensity)` | `YamaEngine/VFX/WeatherSystem.cs` | 283 |
 | `Update` | `RibbonModule` | `override void Update(ref Particle particle, float deltaTime, ModuleData data)` | `YamaEngine/VFX/ParticleModules.cs` | 487 |
@@ -1409,7 +1409,7 @@
 | `UpdateBindings` | `StackEmitter` | `void UpdateBindings(Dictionary<string, object> gameParams)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 828 |
 | `UpdateInterval` | `TrailDataExtended` | `float UpdateInterval` | `YamaEngine/VFX/BeamTrailSystem.cs` | 381 |
 | `UpdateInterval` | `TrailModule` | `float UpdateInterval = 0.01f` | `YamaEngine/VFX/ParticleSystem.cs` | 1108 |
-| `UpdateModules` | `ParticleSystem` | `readonly List<ParticleModuleCore> UpdateModules = new List<ParticleModuleCore>()` | `YamaEngine/VFX/ParticleSystem.cs` | 1689 |
+| `UpdateModules` | `ParticleSystem` | `readonly List<ParticleModuleCore> UpdateModules = new List<ParticleModuleCore>()` | `YamaEngine/VFX/ParticleSystem.cs` | 1688 |
 | `UpdateParticle` | `AlphaModule` | `override void UpdateParticle(ref Particle particle, float dt, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 826 |
 | `UpdateParticle` | `CollisionModule` | `override void UpdateParticle(ref Particle particle, float dt, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 874 |
 | `UpdateParticle` | `DragModule` | `override void UpdateParticle(ref Particle particle, float dt, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 756 |
@@ -1443,7 +1443,7 @@
 | `UseTextureArray` | `TextureAtlas` | `bool UseTextureArray = false` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 121 |
 | `UseWidthOverLife` | `TrailDataExtended` | `bool UseWidthOverLife` | `YamaEngine/VFX/BeamTrailSystem.cs` | 395 |
 | `UseWorldCollision` | `CollisionModule` | `bool UseWorldCollision` | `YamaEngine/VFX/ParticleSystem.cs` | 861 |
-| `Utilization` | `ParticlePool` | `float Utilization` | `YamaEngine/VFX/ParticleSystem.cs` | 1574 |
+| `Utilization` | `ParticlePool` | `float Utilization` | `YamaEngine/VFX/ParticleSystem.cs` | 1573 |
 | `Value` | `ModuleOutputPin` | `object? Value` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 138 |
 | `Value` | `StackParameter` | `object? Value` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 341 |
 | `Vector3` | `AttractorModule` | `Vector3 LineEnd = new Vector3(0, 5, 0)` | `YamaEngine/VFX/ParticleModules.cs` | 582 |
@@ -1510,8 +1510,8 @@
 | `WobbleAmount` | `SnowEffect` | `float WobbleAmount` | `YamaEngine/VFX/WeatherSystem.cs` | 296 |
 | `WobbleFrequency` | `SnowEffect` | `float WobbleFrequency` | `YamaEngine/VFX/WeatherSystem.cs` | 297 |
 | `WorldGravity` | `GravityModule` | `bool WorldGravity` | `YamaEngine/VFX/ParticleSystem.cs` | 716 |
-| `WorldPosition` | `ParticleSystem` | `Vector3 WorldPosition` | `YamaEngine/VFX/ParticleSystem.cs` | 1703 |
-| `WorldRotation` | `ParticleSystem` | `Quaternion WorldRotation` | `YamaEngine/VFX/ParticleSystem.cs` | 1704 |
+| `WorldPosition` | `ParticleSystem` | `Vector3 WorldPosition` | `YamaEngine/VFX/ParticleSystem.cs` | 1702 |
+| `WorldRotation` | `ParticleSystem` | `Quaternion WorldRotation` | `YamaEngine/VFX/ParticleSystem.cs` | 1703 |
 | `WorldSpaceTrail` | `TrailRenderer` | `bool WorldSpaceTrail` | `YamaEngine/VFX/BeamTrailSystem.cs` | 537 |
 | `YearProgress` | `SeasonParameters` | `float YearProgress` | `YamaEngine/VFX/WeatherSystem.cs` | 517 |
 | `_updateTimer` | `TrailModule` | `float _updateTimer` | `YamaEngine/VFX/ParticleSystem.cs` | 1109 |

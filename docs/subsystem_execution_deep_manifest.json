@@ -3370,7 +3370,7 @@
    "ret": "void",
    "name": "YamaEngine.Rendering.HZBBuilder.Build#0",
    "file": "YamaEngine/Rendering/ScreenSpaceReflections.cs",
-   "lines": 1061,
+   "lines": 1060,
    "domain": "Rendering",
    "candidates": 4
   },
@@ -3382,7 +3382,7 @@
    "ret": "void",
    "name": "YamaEngine.Rendering.FSR2Upscaler.ResetHistory#2",
    "file": "YamaEngine/Rendering/ScreenSpaceReflections.cs",
-   "lines": 1061,
+   "lines": 1060,
    "domain": "Rendering",
    "candidates": 4
   },
@@ -3394,7 +3394,7 @@
    "ret": "int",
    "name": "YamaEngine.Rendering.HZBBuilder.MipLevels#3",
    "file": "YamaEngine/Rendering/ScreenSpaceReflections.cs",
-   "lines": 1061,
+   "lines": 1060,
    "domain": "Rendering",
    "candidates": 4
   },

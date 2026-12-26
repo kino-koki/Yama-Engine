@@ -11,7 +11,7 @@
 | 类型声明 | 61 |
 | 公开/受保护成员 | 388 |
 | 带 XML/行注释的类型 | 7 |
-| 源码行数（含注释与空行） | 5831 |
+| 源码行数（含注释与空行） | 5830 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -972,7 +972,7 @@
 
 ### 源文件 `YamaEngine/DCC/LiveLinkServer.cs`
 
-该文件 835 行；下列 5 个类型声明。
+该文件 834 行；下列 5 个类型声明。
 文件级 using（10）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.IO`, `System.Net`, `System.Net.Sockets`, `System.Numerics`, `System.Text`, `System.Threading`, `System.Threading.Tasks`
 
 #### `YamaEngine.DCC.LiveLinkServer`
@@ -986,52 +986,52 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `event Action<string>? OnLogMessage` | 40 |  |
-| `event Action<DCCSceneData>? OnSceneReceived` | 41 |  |
-| `event Action<string[]>? OnSelectionReceived` | 42 |  |
-| `event Action<string, Matrix4x4>? OnTransformReceived` | 43 |  |
-| `event Action<LiveLinkAnimationFrame>? OnAnimationFrameReceived` | 44 |  |
-| `event Action<TimeSyncResult>? OnTimeSyncCompleted` | 45 |  |
-| `event Action? OnClientConnected` | 46 |  |
-| `event Action? OnClientDisconnected` | 47 |  |
-| `bool IsConnected` | 49 |  |
-| `bool IsRunning` | 50 |  |
-| `string ClientAddress` | 51 |  |
-| `double RoundTripTimeMs` | 53 | summary>最近一次时间同步的往返延迟 (毫秒)。</summary> |
-| `double ClockOffsetMs` | 55 | summary>时钟偏移 (毫秒), DCC 时间 = 引擎时间 + 偏移。</summary> |
-| `LiveLinkServer(int port = 18888, int udpPort = 18889)` | 57 |  |
-| `bool Start()` | 63 |  |
-| `void Stop()` | 91 |  |
-| `void SendCommand(string type, object? payload = null)` | 545 |  |
-| `void RequestScene()` | 570 |  |
-| `void SelectObject(string name)` | 571 |  |
-| `void SetActiveObject(string name)` | 572 |  |
-| `void SendUdp(string host, int port, string type, object? payload = null)` | 640 | summary>通过 UDP 发送数据 (用于高频命令, 无可靠保证)。</summary> |
-| `void PlayAnimation(string clipName, float startTime = 0f)` | 709 | summary>发送动画播放控制命令到 DCC。</summary> |
-| `void StopAnimation()` | 711 |  |
-| `void SetAnimationTime(float time)` | 712 |  |
-| `void RequestTimeSync()` | 719 | summary>发起时间同步请求 (测量 RTT 和时钟偏移)。</summary> |
-| `long GetSyncedDccTimeMs()` | 765 | summary>获取同步后的 DCC 当前时间 (毫秒)。</summary> |
-| `double GetSyncedDccTimeSeconds()` | 771 | summary>获取同步后的 DCC 当前时间 (秒)。</summary> |
-| `List<string> GetSupportedFormats()` | 773 |  |
+| `event Action<string>? OnLogMessage` | 39 |  |
+| `event Action<DCCSceneData>? OnSceneReceived` | 40 |  |
+| `event Action<string[]>? OnSelectionReceived` | 41 |  |
+| `event Action<string, Matrix4x4>? OnTransformReceived` | 42 |  |
+| `event Action<LiveLinkAnimationFrame>? OnAnimationFrameReceived` | 43 |  |
+| `event Action<TimeSyncResult>? OnTimeSyncCompleted` | 44 |  |
+| `event Action? OnClientConnected` | 45 |  |
+| `event Action? OnClientDisconnected` | 46 |  |
+| `bool IsConnected` | 48 |  |
+| `bool IsRunning` | 49 |  |
+| `string ClientAddress` | 50 |  |
+| `double RoundTripTimeMs` | 52 | summary>最近一次时间同步的往返延迟 (毫秒)。</summary> |
+| `double ClockOffsetMs` | 54 | summary>时钟偏移 (毫秒), DCC 时间 = 引擎时间 + 偏移。</summary> |
+| `LiveLinkServer(int port = 18888, int udpPort = 18889)` | 56 |  |
+| `bool Start()` | 62 |  |
+| `void Stop()` | 90 |  |
+| `void SendCommand(string type, object? payload = null)` | 544 |  |
+| `void RequestScene()` | 569 |  |
+| `void SelectObject(string name)` | 570 |  |
+| `void SetActiveObject(string name)` | 571 |  |
+| `void SendUdp(string host, int port, string type, object? payload = null)` | 639 | summary>通过 UDP 发送数据 (用于高频命令, 无可靠保证)。</summary> |
+| `void PlayAnimation(string clipName, float startTime = 0f)` | 708 | summary>发送动画播放控制命令到 DCC。</summary> |
+| `void StopAnimation()` | 710 |  |
+| `void SetAnimationTime(float time)` | 711 |  |
+| `void RequestTimeSync()` | 718 | summary>发起时间同步请求 (测量 RTT 和时钟偏移)。</summary> |
+| `long GetSyncedDccTimeMs()` | 764 | summary>获取同步后的 DCC 当前时间 (毫秒)。</summary> |
+| `double GetSyncedDccTimeSeconds()` | 770 | summary>获取同步后的 DCC 当前时间 (秒)。</summary> |
+| `List<string> GetSupportedFormats()` | 772 |  |
 
 #### `YamaEngine.DCC.LiveLinkMessage`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/DCC/LiveLinkServer.cs:791`
+- 声明位置：`YamaEngine/DCC/LiveLinkServer.cs:790`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.DCC`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Type` | 793 |  |
-| `object? Payload` | 794 |  |
+| `string Type` | 792 |  |
+| `object? Payload` | 793 |  |
 
 #### `YamaEngine.DCC.LiveLinkAnimationFrame`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/DCC/LiveLinkServer.cs:798`
+- 声明位置：`YamaEngine/DCC/LiveLinkServer.cs:797`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.DCC`
@@ -1039,16 +1039,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float FrameTime` | 801 | summary>帧时间 (秒)。</summary> |
-| `int FrameIndex` | 803 | summary>帧索引。</summary> |
-| `float Fps` | 805 | summary>帧率 (FPS)。</summary> |
-| `List<LiveLinkBoneTransform> BoneTransforms` | 807 | summary>骨骼变换列表。</summary> |
-| `Dictionary<string, float> MorphTargetWeights` | 809 | summary>变形目标 (Morph Target) 权重。</summary> |
+| `float FrameTime` | 800 | summary>帧时间 (秒)。</summary> |
+| `int FrameIndex` | 802 | summary>帧索引。</summary> |
+| `float Fps` | 804 | summary>帧率 (FPS)。</summary> |
+| `List<LiveLinkBoneTransform> BoneTransforms` | 806 | summary>骨骼变换列表。</summary> |
+| `Dictionary<string, float> MorphTargetWeights` | 808 | summary>变形目标 (Morph Target) 权重。</summary> |
 
 #### `YamaEngine.DCC.LiveLinkBoneTransform`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/DCC/LiveLinkServer.cs:813`
+- 声明位置：`YamaEngine/DCC/LiveLinkServer.cs:812`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.DCC`
@@ -1056,16 +1056,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string BoneName` | 815 |  |
-| `Vector3 Position` | 816 |  |
-| `Quaternion Rotation` | 817 |  |
-| `Vector3 Scale` | 818 |  |
-| `readonly Matrix4x4 ToMatrix()` | 820 |  |
+| `string BoneName` | 814 |  |
+| `Vector3 Position` | 815 |  |
+| `Quaternion Rotation` | 816 |  |
+| `Vector3 Scale` | 817 |  |
+| `readonly Matrix4x4 ToMatrix()` | 819 |  |
 
 #### `YamaEngine.DCC.TimeSyncResult`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/DCC/LiveLinkServer.cs:827`
+- 声明位置：`YamaEngine/DCC/LiveLinkServer.cs:826`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.DCC`
@@ -1073,11 +1073,11 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `long SyncId` | 829 |  |
-| `double RoundTripTimeMs` | 830 |  |
-| `double ClockOffsetMs` | 831 |  |
-| `long EngineTimeMs` | 832 |  |
-| `long DccTimeMs` | 833 |  |
+| `long SyncId` | 828 |  |
+| `double RoundTripTimeMs` | 829 |  |
+| `double ClockOffsetMs` | 830 |  |
+| `long EngineTimeMs` | 831 |  |
+| `long DccTimeMs` | 832 |  |
 
 ### 源文件 `YamaEngine/DCC/MayaPythonPlugin.cs`
 

@@ -10,7 +10,7 @@
 | C# 文件 | 11 |
 | 类型声明 | 177 |
 | 公开/受保护成员 | 1509 |
-| 源码行数 | 9471 |
+| 源码行数 | 9470 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 7 |
 | 平均成员/类型 | 8.53 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/VFX/ParticleSystem.cs` | 2056 | 42 | 320 |
+| `YamaEngine/VFX/ParticleSystem.cs` | 2055 | 42 | 320 |
 | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1518 | 20 | 155 |
 | `YamaEngine/VFX/PostProcessSystem.cs` | 1295 | 35 | 271 |
 | `YamaEngine/VFX/ScreenEffectSystem.cs` | 881 | 15 | 180 |
@@ -41,7 +41,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/VFX/ParticleSystem.cs` — 2056 行
+- `YamaEngine/VFX/ParticleSystem.cs` — 2055 行
 - `YamaEngine/VFX/FlowVFXStackSystem.cs` — 1518 行
 - `YamaEngine/VFX/PostProcessSystem.cs` — 1295 行
 - `YamaEngine/VFX/ScreenEffectSystem.cs` — 881 行
@@ -182,15 +182,15 @@
 | `LightModule` | `class` | 11 | `YamaEngine/VFX/ParticleSystem.cs` | 1063 |
 | `TrailModule` | `class` | 14 | `YamaEngine/VFX/ParticleSystem.cs` | 1099 |
 | `SubUVModule` | `class` | 11 | `YamaEngine/VFX/ParticleSystem.cs` | 1156 |
-| `EventModule` | `class` | 14 | `YamaEngine/VFX/ParticleSystem.cs` | 1203 |
-| `ParticleEmitter` | `class` | 24 | `YamaEngine/VFX/ParticleSystem.cs` | 1267 |
-| `ParticleLODLevel` | `struct` | 6 | `YamaEngine/VFX/ParticleSystem.cs` | 1415 |
-| `ParticleLODSystem` | `class` | 5 | `YamaEngine/VFX/ParticleSystem.cs` | 1426 |
-| `BoundingFrustum` | `struct` | 4 | `YamaEngine/VFX/ParticleSystem.cs` | 1468 |
-| `ContainmentType` | `enum` | 0 | `YamaEngine/VFX/ParticleSystem.cs` | 1504 |
-| `ParticleCullingSystem` | `class` | 10 | `YamaEngine/VFX/ParticleSystem.cs` | 1512 |
-| `ParticlePool` | `class` | 11 | `YamaEngine/VFX/ParticleSystem.cs` | 1563 |
-| `ParticleSystem` | `class` | 38 | `YamaEngine/VFX/ParticleSystem.cs` | 1676 |
+| `EventModule` | `class` | 14 | `YamaEngine/VFX/ParticleSystem.cs` | 1202 |
+| `ParticleEmitter` | `class` | 24 | `YamaEngine/VFX/ParticleSystem.cs` | 1266 |
+| `ParticleLODLevel` | `struct` | 6 | `YamaEngine/VFX/ParticleSystem.cs` | 1414 |
+| `ParticleLODSystem` | `class` | 5 | `YamaEngine/VFX/ParticleSystem.cs` | 1425 |
+| `BoundingFrustum` | `struct` | 4 | `YamaEngine/VFX/ParticleSystem.cs` | 1467 |
+| `ContainmentType` | `enum` | 0 | `YamaEngine/VFX/ParticleSystem.cs` | 1503 |
+| `ParticleCullingSystem` | `class` | 10 | `YamaEngine/VFX/ParticleSystem.cs` | 1511 |
+| `ParticlePool` | `class` | 11 | `YamaEngine/VFX/ParticleSystem.cs` | 1562 |
+| `ParticleSystem` | `class` | 38 | `YamaEngine/VFX/ParticleSystem.cs` | 1675 |
 | `VolumeShape` | `enum` | 0 | `YamaEngine/VFX/PostProcessSystem.cs` | 22 |
 | `VolumeBlendMode` | `enum` | 0 | `YamaEngine/VFX/PostProcessSystem.cs` | 30 |
 | `PostProcessRenderContext` | `class` | 13 | `YamaEngine/VFX/PostProcessSystem.cs` | 49 |

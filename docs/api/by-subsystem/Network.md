@@ -11,7 +11,7 @@
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
 | 带 XML/行注释的类型 | 192 |
-| 源码行数（含注释与空行） | 26874 |
+| 源码行数（含注释与空行） | 26873 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -406,7 +406,7 @@
 
 ### 源文件 `YamaEngine/Network/NetworkDebugSystem.cs`
 
-该文件 929 行；下列 8 个类型声明。
+该文件 928 行；下列 8 个类型声明。
 文件级 using（9）：`System`, `System.Collections.Concurrent`, `System.Collections.Generic`, `System.Diagnostics`, `System.Linq`, `System.Numerics`, `System.Text`, `System.Threading`, `YamaEngine.Config.LogLevel = LogLevel`
 
 #### `YamaEngine.Network.NetworkStats`
@@ -436,20 +436,20 @@
 | `float PacketLossRate` | 71 | summary>丢包率 (0~1)。</summary> |
 | `long RPCCallCount` | 76 | summary>RPC 调用总数。</summary> |
 | `long PropertySyncCount` | 78 | summary>属性同步总数。</summary> |
-| `void RecordSent(int bytes)` | 92 | summary>记录发送数据。</summary> |
-| `void RecordReceived(int bytes)` | 99 | summary>记录接收数据。</summary> |
-| `void RecordRTT(float rttMs)` | 106 | summary>记录 RTT。</summary> |
-| `void RecordPacketLoss(int sentCount, int receivedCount)` | 121 | summary>记录丢包。</summary> |
-| `void RecordRPC()` | 129 | summary>记录 RPC 调用。</summary> |
-| `void RecordPropertySync()` | 132 | summary>记录属性同步。</summary> |
-| `void UpdateBandwidthSample()` | 135 | summary>更新带宽采样 (每秒调用一次)。</summary> |
-| `string GetFormattedStats()` | 151 | summary>获取格式化统计字符串。</summary> |
-| `void Reset()` | 167 | summary>重置所有统计。</summary> |
+| `void RecordSent(int bytes)` | 91 | summary>记录发送数据。</summary> |
+| `void RecordReceived(int bytes)` | 98 | summary>记录接收数据。</summary> |
+| `void RecordRTT(float rttMs)` | 105 | summary>记录 RTT。</summary> |
+| `void RecordPacketLoss(int sentCount, int receivedCount)` | 120 | summary>记录丢包。</summary> |
+| `void RecordRPC()` | 128 | summary>记录 RPC 调用。</summary> |
+| `void RecordPropertySync()` | 131 | summary>记录属性同步。</summary> |
+| `void UpdateBandwidthSample()` | 134 | summary>更新带宽采样 (每秒调用一次)。</summary> |
+| `string GetFormattedStats()` | 150 | summary>获取格式化统计字符串。</summary> |
+| `void Reset()` | 166 | summary>重置所有统计。</summary> |
 
 #### `YamaEngine.Network.NetworkLogger`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:187`
+- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:186`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.Network`
@@ -457,12 +457,12 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static NetworkLogger Instance` | 193 | summary>单例。</summary> |
+| `static NetworkLogger Instance` | 192 | summary>单例。</summary> |
 
 #### `YamaEngine.Network.LogEntry`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:202`
+- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:201`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：19
 - 命名空间：`YamaEngine.Network`
@@ -470,30 +470,30 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `DateTime Timestamp` | 204 |  |
-| `LogLevel Level` | 205 |  |
-| `string Category` | 206 |  |
-| `string Message` | 207 |  |
-| `int ConnectionId` | 208 |  |
-| `LogEntry(LogLevel level, string category, string message, int connId = 0)` | 210 |  |
-| `override string ToString()` | 219 |  |
-| `void Debug(string category, string message, int connId = 0)` | 226 | summary>记录调试日志。</summary> |
-| `void Info(string category, string message, int connId = 0)` | 230 | summary>记录信息日志。</summary> |
-| `void Warning(string category, string message, int connId = 0)` | 234 | summary>记录警告日志。</summary> |
-| `void Error(string category, string message, int connId = 0)` | 238 | summary>记录错误日志。</summary> |
-| `void LogRPC(string methodName, int connId, string direction)` | 255 | summary>记录 RPC 调用。</summary> |
-| `void LogPropertySync(string propName, object? oldValue, object? newValue, int networkId)` | 261 | summary>记录属性同步。</summary> |
-| `void LogConnectionEvent(string evt, int connId, string detail = "")` | 268 | summary>记录连接事件。</summary> |
-| `List<LogEntry> GetRecentLogs(int count = 100)` | 274 | summary>获取最近日志。</summary> |
-| `List<LogEntry> GetLogsByCategory(string category)` | 284 | summary>按类别过滤日志。</summary> |
-| `List<LogEntry> GetLogsByLevel(LogLevel level)` | 293 | summary>按级别过滤日志。</summary> |
-| `void ProcessPending()` | 302 | summary>处理待处理的日志队列。</summary> |
-| `void Clear()` | 308 | summary>清空日志。</summary> |
+| `DateTime Timestamp` | 203 |  |
+| `LogLevel Level` | 204 |  |
+| `string Category` | 205 |  |
+| `string Message` | 206 |  |
+| `int ConnectionId` | 207 |  |
+| `LogEntry(LogLevel level, string category, string message, int connId = 0)` | 209 |  |
+| `override string ToString()` | 218 |  |
+| `void Debug(string category, string message, int connId = 0)` | 225 | summary>记录调试日志。</summary> |
+| `void Info(string category, string message, int connId = 0)` | 229 | summary>记录信息日志。</summary> |
+| `void Warning(string category, string message, int connId = 0)` | 233 | summary>记录警告日志。</summary> |
+| `void Error(string category, string message, int connId = 0)` | 237 | summary>记录错误日志。</summary> |
+| `void LogRPC(string methodName, int connId, string direction)` | 254 | summary>记录 RPC 调用。</summary> |
+| `void LogPropertySync(string propName, object? oldValue, object? newValue, int networkId)` | 260 | summary>记录属性同步。</summary> |
+| `void LogConnectionEvent(string evt, int connId, string detail = "")` | 267 | summary>记录连接事件。</summary> |
+| `List<LogEntry> GetRecentLogs(int count = 100)` | 273 | summary>获取最近日志。</summary> |
+| `List<LogEntry> GetLogsByCategory(string category)` | 283 | summary>按类别过滤日志。</summary> |
+| `List<LogEntry> GetLogsByLevel(LogLevel level)` | 292 | summary>按级别过滤日志。</summary> |
+| `void ProcessPending()` | 301 | summary>处理待处理的日志队列。</summary> |
+| `void Clear()` | 307 | summary>清空日志。</summary> |
 
 #### `YamaEngine.Network.NetworkConditionSimulator`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:323`
+- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:322`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Network`
@@ -502,7 +502,7 @@
 #### `YamaEngine.Network.SimulationConfig`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:326`
+- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:325`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：18
 - 命名空间：`YamaEngine.Network`
@@ -510,29 +510,29 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float LatencyMs` | 329 | summary>注入延迟 (毫秒)。</summary> |
-| `float JitterMs` | 332 | summary>延迟抖动 (毫秒)。</summary> |
-| `float PacketLossRate` | 335 | summary>丢包率 (0~1)。</summary> |
-| `float BandwidthLimitBps` | 338 | summary>上行带宽限制 (字节/秒), 0=无限制。</summary> |
-| `bool IsEnabled` | 341 | summary>是否启用模拟。</summary> |
-| `SimulationConfig Config` | 350 | summary>当前模拟配置。</summary> |
-| `bool IsEnabled` | 353 | summary>是否启用模拟。</summary> |
-| `static readonly SimulationConfig Perfect = new SimulationConfig` | 356 | summary>预设条件。</summary> |
-| `static readonly SimulationConfig Good3G = new SimulationConfig` | 359 |  |
-| `static readonly SimulationConfig Poor3G = new SimulationConfig` | 362 |  |
-| `static readonly SimulationConfig EdgeCase = new SimulationConfig` | 365 |  |
-| `void SetConfig(SimulationConfig config)` | 369 | summary>设置模拟配置。</summary> |
-| `void SetEnabled(bool enabled)` | 375 | summary>启用/禁用模拟。</summary> |
-| `void ApplyPreset(SimulationConfig preset)` | 378 | summary>使用预设配置。</summary> |
-| `float SimulateSendDelay()` | 390 | summary> |
-| `bool ShouldDrop()` | 406 | summary>检查是否应该丢弃包。</summary> |
-| `void ResetBandwidthWindow()` | 426 | summary>重置带宽窗口。</summary> |
-| `string GetDescription()` | 433 | summary>获取模拟条件描述。</summary> |
+| `float LatencyMs` | 328 | summary>注入延迟 (毫秒)。</summary> |
+| `float JitterMs` | 331 | summary>延迟抖动 (毫秒)。</summary> |
+| `float PacketLossRate` | 334 | summary>丢包率 (0~1)。</summary> |
+| `float BandwidthLimitBps` | 337 | summary>上行带宽限制 (字节/秒), 0=无限制。</summary> |
+| `bool IsEnabled` | 340 | summary>是否启用模拟。</summary> |
+| `SimulationConfig Config` | 349 | summary>当前模拟配置。</summary> |
+| `bool IsEnabled` | 352 | summary>是否启用模拟。</summary> |
+| `static readonly SimulationConfig Perfect = new SimulationConfig` | 355 | summary>预设条件。</summary> |
+| `static readonly SimulationConfig Good3G = new SimulationConfig` | 358 |  |
+| `static readonly SimulationConfig Poor3G = new SimulationConfig` | 361 |  |
+| `static readonly SimulationConfig EdgeCase = new SimulationConfig` | 364 |  |
+| `void SetConfig(SimulationConfig config)` | 368 | summary>设置模拟配置。</summary> |
+| `void SetEnabled(bool enabled)` | 374 | summary>启用/禁用模拟。</summary> |
+| `void ApplyPreset(SimulationConfig preset)` | 377 | summary>使用预设配置。</summary> |
+| `float SimulateSendDelay()` | 389 | summary> |
+| `bool ShouldDrop()` | 405 | summary>检查是否应该丢弃包。</summary> |
+| `void ResetBandwidthWindow()` | 425 | summary>重置带宽窗口。</summary> |
+| `string GetDescription()` | 432 | summary>获取模拟条件描述。</summary> |
 
 #### `YamaEngine.Network.NetworkConsole`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:458`
+- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:457`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Network`
@@ -540,18 +540,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static NetworkConsole Instance` | 464 | summary>单例。</summary> |
-| `NetworkStats Stats` | 471 | summary>网络统计。</summary> |
-| `NetworkConditionSimulator Simulator` | 474 | summary>网络模拟器。</summary> |
-| `bool IsTraceEnabled` | 477 | summary>是否启用追踪。</summary> |
-| `event Action<string, string>? OnCommandExecuted` | 480 | summary>命令执行事件。</summary> |
-| `string ExecuteCommand(string command)` | 485 | summary>执行控制台命令。</summary> |
-| `void Update(float deltaTime)` | 691 | summary>每帧更新统计。</summary> |
+| `static NetworkConsole Instance` | 463 | summary>单例。</summary> |
+| `NetworkStats Stats` | 470 | summary>网络统计。</summary> |
+| `NetworkConditionSimulator Simulator` | 473 | summary>网络模拟器。</summary> |
+| `bool IsTraceEnabled` | 476 | summary>是否启用追踪。</summary> |
+| `event Action<string, string>? OnCommandExecuted` | 479 | summary>命令执行事件。</summary> |
+| `string ExecuteCommand(string command)` | 484 | summary>执行控制台命令。</summary> |
+| `void Update(float deltaTime)` | 690 | summary>每帧更新统计。</summary> |
 
 #### `YamaEngine.Network.NetworkVisualizer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:704`
+- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:703`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Network`
@@ -559,21 +559,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `IReadOnlyList<float> RTTHistory` | 713 | summary>RTT 历史数据。</summary> |
-| `IReadOnlyList<float> SendBandwidthHistory` | 716 | summary>上行带宽历史。</summary> |
-| `IReadOnlyList<float> RecvBandwidthHistory` | 719 | summary>下行带宽历史。</summary> |
-| `IReadOnlyList<float> LossHistory` | 722 | summary>丢包率历史。</summary> |
-| `int MaxHistorySize` | 725 | summary>最大历史数据点数。</summary> |
-| `void Sample(float rttMs, float sendBw, float recvBw, float lossRate)` | 732 | summary>采样当前数据。</summary> |
-| `string GenerateRTTChart(int width = 60, int height = 10)` | 751 | summary>生成 ASCII 延迟图。</summary> |
-| `string GenerateBandwidthChart(int width = 60, int height = 10)` | 784 | summary>生成 ASCII 带宽图。</summary> |
-| `string GenerateConnectionSummary()` | 821 | summary>生成连接状态摘要。</summary> |
-| `void ClearHistory()` | 848 | summary>清空历史数据。</summary> |
+| `IReadOnlyList<float> RTTHistory` | 712 | summary>RTT 历史数据。</summary> |
+| `IReadOnlyList<float> SendBandwidthHistory` | 715 | summary>上行带宽历史。</summary> |
+| `IReadOnlyList<float> RecvBandwidthHistory` | 718 | summary>下行带宽历史。</summary> |
+| `IReadOnlyList<float> LossHistory` | 721 | summary>丢包率历史。</summary> |
+| `int MaxHistorySize` | 724 | summary>最大历史数据点数。</summary> |
+| `void Sample(float rttMs, float sendBw, float recvBw, float lossRate)` | 731 | summary>采样当前数据。</summary> |
+| `string GenerateRTTChart(int width = 60, int height = 10)` | 750 | summary>生成 ASCII 延迟图。</summary> |
+| `string GenerateBandwidthChart(int width = 60, int height = 10)` | 783 | summary>生成 ASCII 带宽图。</summary> |
+| `string GenerateConnectionSummary()` | 820 | summary>生成连接状态摘要。</summary> |
+| `void ClearHistory()` | 847 | summary>清空历史数据。</summary> |
 
 #### `YamaEngine.Network.NetworkProfilerBridge`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:864`
+- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:863`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Network`
@@ -581,14 +581,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static NetworkProfilerBridge Instance` | 870 | summary>单例。</summary> |
-| `NetworkStats Stats` | 877 | summary>网络统计。</summary> |
-| `NetworkVisualizer Visualizer` | 880 | summary>可视化器。</summary> |
-| `bool IsProfiling` | 883 | summary>是否正在分析。</summary> |
-| `void StartProfiling()` | 888 | summary>开始分析。</summary> |
-| `void StopProfiling()` | 896 | summary>停止分析。</summary> |
-| `void Sample(float rtt, float sendBw, float recvBw, float lossRate)` | 902 | summary>每帧采样。</summary> |
-| `string GenerateReport()` | 910 | summary>生成完整报告。</summary> |
+| `static NetworkProfilerBridge Instance` | 869 | summary>单例。</summary> |
+| `NetworkStats Stats` | 876 | summary>网络统计。</summary> |
+| `NetworkVisualizer Visualizer` | 879 | summary>可视化器。</summary> |
+| `bool IsProfiling` | 882 | summary>是否正在分析。</summary> |
+| `void StartProfiling()` | 887 | summary>开始分析。</summary> |
+| `void StopProfiling()` | 895 | summary>停止分析。</summary> |
+| `void Sample(float rtt, float sendBw, float recvBw, float lossRate)` | 901 | summary>每帧采样。</summary> |
+| `string GenerateReport()` | 909 | summary>生成完整报告。</summary> |
 
 ### 源文件 `YamaEngine/Network/NetworkFramingReal.cs`
 

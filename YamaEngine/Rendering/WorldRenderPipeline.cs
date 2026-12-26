@@ -463,7 +463,6 @@ namespace YamaEngine.Rendering
 
         // ───── GPU Timer ─────
         private RHITimestampQueryHeap? _timestampHeap;
-        private int _timestampIndex;
 
         /// <summary>当前分辨率宽度。</summary>
         public int CurrentWidth => _currentWidth;

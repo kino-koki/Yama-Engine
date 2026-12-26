@@ -24,7 +24,6 @@ namespace YamaEngine.DCC
         private readonly int _port;
         private bool _isRunning;
         private Task? _receiveTask;
-        private Task? _heartbeatTask;
         private readonly List<byte> _receiveBuffer = new();
 
         // UDP 支持 (用于高频动画数据和广播发现)

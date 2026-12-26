@@ -11,7 +11,7 @@
 | 类型声明 | 1165 |
 | 公开/受保护成员 | 9312 |
 | 带 XML/行注释的类型 | 762 |
-| 源码行数（含注释与空行） | 99141 |
+| 源码行数（含注释与空行） | 99137 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -6957,7 +6957,7 @@
 
 ### 源文件 `YamaEngine/Rendering/GeometryBufferGenerator.cs`
 
-该文件 926 行；下列 17 个类型声明。
+该文件 925 行；下列 17 个类型声明。
 文件级 using（7）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `System.Text`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.GeometryBufferChannel`
@@ -7180,16 +7180,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `GeometryBufferPipelineCache(RHIDevice device)` | 498 |  |
-| `RHIPipeline GetPipeline(byte channelMask, RHIFormat[] activeFormats, RHIFormat depthFormat,` | 506 | summary>根据通道掩码获取或创建对应的 pipeline。</summary> |
-| `RHIPipeline GetSkinnedPipeline(byte channelMask, RHIFormat[] activeFormats, RHIFormat depthFormat)` | 535 | summary>获取 Skinned Mesh 的 GeometryBuffer pipeline。</summary> |
-| `void ClearCache()` | 542 | summary>清除所有缓存的 pipeline。</summary> |
-| `int CachedCount` | 549 |  |
+| `GeometryBufferPipelineCache(RHIDevice device)` | 497 |  |
+| `RHIPipeline GetPipeline(byte channelMask, RHIFormat[] activeFormats, RHIFormat depthFormat,` | 505 | summary>根据通道掩码获取或创建对应的 pipeline。</summary> |
+| `RHIPipeline GetSkinnedPipeline(byte channelMask, RHIFormat[] activeFormats, RHIFormat depthFormat)` | 534 | summary>获取 Skinned Mesh 的 GeometryBuffer pipeline。</summary> |
+| `void ClearCache()` | 541 | summary>清除所有缓存的 pipeline。</summary> |
+| `int CachedCount` | 548 |  |
 
 #### `YamaEngine.Rendering.GeometryBufferStats`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:557`
+- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:556`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Rendering`
@@ -7197,21 +7197,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int DrawCallCount` | 559 |  |
-| `int TriangleCount` | 560 |  |
-| `int ActiveTargets` | 561 |  |
-| `double GenerateTimeMs` | 562 |  |
-| `double ClearTimeMs` | 563 |  |
-| `ulong MemoryBytes` | 564 |  |
-| `int SkinnedMeshCount` | 565 |  |
-| `int StaticMeshCount` | 566 |  |
-| `int TwoSidedCount` | 567 |  |
-| `int AlphaTestCount` | 568 |  |
+| `int DrawCallCount` | 558 |  |
+| `int TriangleCount` | 559 |  |
+| `int ActiveTargets` | 560 |  |
+| `double GenerateTimeMs` | 561 |  |
+| `double ClearTimeMs` | 562 |  |
+| `ulong MemoryBytes` | 563 |  |
+| `int SkinnedMeshCount` | 564 |  |
+| `int StaticMeshCount` | 565 |  |
+| `int TwoSidedCount` | 566 |  |
+| `int AlphaTestCount` | 567 |  |
 
 #### `YamaEngine.Rendering.GeometryBufferGenerator`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:575`
+- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:574`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Rendering`
@@ -7219,20 +7219,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `GeometryBufferResources Resources` | 586 | summary>GeometryBuffer 资源集。</summary> |
-| `GeometryBufferConfig Config` | 587 |  |
-| `GeometryBufferStats LastStats` | 588 |  |
-| `GeometryBufferGenerator(RHIDevice device, GeometryBufferConfig? config = null)` | 590 |  |
-| `void Resize(int width, int height)` | 602 | summary>初始化/调整 GeometryBuffer 尺寸。</summary> |
-| `void Generate(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 prevViewProj,` | 608 | summary>填充 GeometryBuffer。</summary> |
-| `void DebugVisualize(RHICommandList cmd, GeometryBufferDebugMode mode, RHITexture output)` | 777 | summary>生成 Debug 可视化的颜色到目标纹理。</summary> |
-| `string GetStatsString()` | 807 | summary>获取 GeometryBuffer 统计信息。</summary> |
-| `void Dispose()` | 815 |  |
+| `GeometryBufferResources Resources` | 585 | summary>GeometryBuffer 资源集。</summary> |
+| `GeometryBufferConfig Config` | 586 |  |
+| `GeometryBufferStats LastStats` | 587 |  |
+| `GeometryBufferGenerator(RHIDevice device, GeometryBufferConfig? config = null)` | 589 |  |
+| `void Resize(int width, int height)` | 601 | summary>初始化/调整 GeometryBuffer 尺寸。</summary> |
+| `void Generate(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 prevViewProj,` | 607 | summary>填充 GeometryBuffer。</summary> |
+| `void DebugVisualize(RHICommandList cmd, GeometryBufferDebugMode mode, RHITexture output)` | 776 | summary>生成 Debug 可视化的颜色到目标纹理。</summary> |
+| `string GetStatsString()` | 806 | summary>获取 GeometryBuffer 统计信息。</summary> |
+| `void Dispose()` | 814 |  |
 
 #### `YamaEngine.Rendering.GeometryBufferReader`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:831`
+- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:830`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Rendering`
@@ -7240,15 +7240,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `GeometryBufferReader(RHIDevice device)` | 838 |  |
-| `void Init(int width, int height, int channels)` | 845 | summary>初始化读取缓冲区大小。</summary> |
-| `void ReadBack(RHICommandList cmd, GeometryBufferResources resources)` | 854 | summary>从 GPU 读取 GeometryBuffer 数据（注意：会 stall GPU！）。</summary> |
-| `unsafe GeometryBufferPixel ReadPixel(int x, int y)` | 868 | summary>读取指定像素的 GeometryBuffer 数据。</summary> |
+| `GeometryBufferReader(RHIDevice device)` | 837 |  |
+| `void Init(int width, int height, int channels)` | 844 | summary>初始化读取缓冲区大小。</summary> |
+| `void ReadBack(RHICommandList cmd, GeometryBufferResources resources)` | 853 | summary>从 GPU 读取 GeometryBuffer 数据（注意：会 stall GPU！）。</summary> |
+| `unsafe GeometryBufferPixel ReadPixel(int x, int y)` | 867 | summary>读取指定像素的 GeometryBuffer 数据。</summary> |
 
 #### `YamaEngine.Rendering.GeometryBufferCompression`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:900`
+- 声明位置：`YamaEngine/Rendering/GeometryBufferGenerator.cs:899`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
@@ -7256,9 +7256,9 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static void CompressAlbedo(RHITexture source, RHITexture dest)` | 903 | summary>压缩 Albedo 通道（BC7 压缩，约 4:1）。</summary> |
-| `static void CompressNormals(RHITexture source, RHITexture dest)` | 910 | summary>压缩 Normal 通道（BC6H，适合 HDR 法线）。</summary> |
-| `static ulong EstimateCompressedSize(int width, int height, int channels)` | 916 | summary>估算压缩后的数据量。</summary> |
+| `static void CompressAlbedo(RHITexture source, RHITexture dest)` | 902 | summary>压缩 Albedo 通道（BC7 压缩，约 4:1）。</summary> |
+| `static void CompressNormals(RHITexture source, RHITexture dest)` | 909 | summary>压缩 Normal 通道（BC6H，适合 HDR 法线）。</summary> |
+| `static ulong EstimateCompressedSize(int width, int height, int channels)` | 915 | summary>估算压缩后的数据量。</summary> |
 
 ### 源文件 `YamaEngine/Rendering/GlobalIlluminationProbe.cs`
 
@@ -7796,7 +7796,7 @@
 
 ### 源文件 `YamaEngine/Rendering/HairRenderer.cs`
 
-该文件 1494 行；下列 11 个类型声明。
+该文件 1493 行；下列 11 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.HairSettings`
@@ -7949,19 +7949,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHIDescriptorHandle HairColorSRV` | 820 | summary>Output colour SRV.</summary> |
-| `RHIDescriptorHandle HairDepthSRV` | 822 | summary>Output depth SRV.</summary> |
-| `HairStrandRenderer(RHIDevice device, HairSettings settings)` | 827 | summary>Creates the strand renderer.</summary> |
-| `void UploadAsset(HairAsset asset)` | 836 | summary> |
-| `void AllocateTargets(int width, int height)` | 894 | summary> |
-| `unsafe void Render(RHICommandList cmd, int width, int height,` | 926 | summary> |
-| `int ComputeLOD(Vector3 strandPos, Vector3 cameraPos, int screenWidth)` | 1043 | summary> |
-| `static float ComputeAACoverage(` | 1110 | summary> |
+| `RHIDescriptorHandle HairColorSRV` | 819 | summary>Output colour SRV.</summary> |
+| `RHIDescriptorHandle HairDepthSRV` | 821 | summary>Output depth SRV.</summary> |
+| `HairStrandRenderer(RHIDevice device, HairSettings settings)` | 826 | summary>Creates the strand renderer.</summary> |
+| `void UploadAsset(HairAsset asset)` | 835 | summary> |
+| `void AllocateTargets(int width, int height)` | 893 | summary> |
+| `unsafe void Render(RHICommandList cmd, int width, int height,` | 925 | summary> |
+| `int ComputeLOD(Vector3 strandPos, Vector3 cameraPos, int screenWidth)` | 1042 | summary> |
+| `static float ComputeAACoverage(` | 1109 | summary> |
 
 #### `YamaEngine.Rendering.ShellFurRenderer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/HairRenderer.cs:1144`
+- 声明位置：`YamaEngine/Rendering/HairRenderer.cs:1143`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
@@ -7969,62 +7969,62 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ShellFurRenderer(RHIDevice device, HairSettings settings)` | 1156 | summary>Creates the shell fur renderer.</summary> |
-| `void GenerateFurTexture(int size = 256)` | 1167 | summary> |
-| `unsafe void Render(RHICommandList cmd, RHIBuffer vertexBuffer,` | 1224 | summary> |
+| `ShellFurRenderer(RHIDevice device, HairSettings settings)` | 1155 | summary>Creates the shell fur renderer.</summary> |
+| `void GenerateFurTexture(int size = 256)` | 1166 | summary> |
+| `unsafe void Render(RHICommandList cmd, RHIBuffer vertexBuffer,` | 1223 | summary> |
 
 #### `YamaEngine.Rendering.HairRenderCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/HairRenderer.cs:1338`
+- 声明位置：`YamaEngine/Rendering/HairRenderer.cs:1337`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：16
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Matrix4x4 ViewProj` | 1341 | summary>View-projection matrix.</summary> |
-| `Vector3 CameraPos` | 1343 | summary>Camera world position.</summary> |
-| `Vector3 LightDir` | 1345 | summary>Light direction.</summary> |
-| `Vector3 LightColor` | 1347 | summary>Light colour.</summary> |
-| `Vector3 HairColor` | 1349 | summary>Hair base colour.</summary> |
-| `float StrandRadius` | 1351 | summary>Strand radius.</summary> |
-| `float RIntensity` | 1353 | summary>R lobe intensity.</summary> |
-| `float TTIntensity` | 1355 | summary>TT lobe intensity.</summary> |
-| `float TRTIntensity` | 1357 | summary>TRT lobe intensity.</summary> |
-| `float LongitudinalRoughness` | 1359 | summary>Longitudinal roughness.</summary> |
-| `float AzimuthalRoughness` | 1361 | summary>Azimuthal roughness.</summary> |
-| `float HairIOR` | 1363 | summary>Hair index of refraction.</summary> |
-| `int StrandCount` | 1365 | summary>Total strand count.</summary> |
-| `int MaxVertsPerStrand` | 1367 | summary>Max vertices per strand.</summary> |
-| `Vector2 Resolution` | 1369 | summary>Screen resolution.</summary> |
-| `float TessellationPixelsPerSegment` | 1371 | summary>Tessellation factor (pixels per segment).</summary> |
+| `Matrix4x4 ViewProj` | 1340 | summary>View-projection matrix.</summary> |
+| `Vector3 CameraPos` | 1342 | summary>Camera world position.</summary> |
+| `Vector3 LightDir` | 1344 | summary>Light direction.</summary> |
+| `Vector3 LightColor` | 1346 | summary>Light colour.</summary> |
+| `Vector3 HairColor` | 1348 | summary>Hair base colour.</summary> |
+| `float StrandRadius` | 1350 | summary>Strand radius.</summary> |
+| `float RIntensity` | 1352 | summary>R lobe intensity.</summary> |
+| `float TTIntensity` | 1354 | summary>TT lobe intensity.</summary> |
+| `float TRTIntensity` | 1356 | summary>TRT lobe intensity.</summary> |
+| `float LongitudinalRoughness` | 1358 | summary>Longitudinal roughness.</summary> |
+| `float AzimuthalRoughness` | 1360 | summary>Azimuthal roughness.</summary> |
+| `float HairIOR` | 1362 | summary>Hair index of refraction.</summary> |
+| `int StrandCount` | 1364 | summary>Total strand count.</summary> |
+| `int MaxVertsPerStrand` | 1366 | summary>Max vertices per strand.</summary> |
+| `Vector2 Resolution` | 1368 | summary>Screen resolution.</summary> |
+| `float TessellationPixelsPerSegment` | 1370 | summary>Tessellation factor (pixels per segment).</summary> |
 
 #### `YamaEngine.Rendering.ShellFurCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/HairRenderer.cs:1376`
+- 声明位置：`YamaEngine/Rendering/HairRenderer.cs:1375`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Matrix4x4 WorldMatrix` | 1379 | summary>World matrix.</summary> |
-| `Matrix4x4 ViewProj` | 1381 | summary>View-projection matrix.</summary> |
-| `Vector3 CameraPos` | 1383 | summary>Camera world position.</summary> |
-| `float ShellOffset` | 1385 | summary>Shell offset along normal.</summary> |
-| `float LayerFraction` | 1387 | summary>Layer fraction [0,1].</summary> |
-| `float FurLength` | 1389 | summary>Total fur length.</summary> |
-| `Vector3 FurBaseColor` | 1391 | summary>Fur base colour.</summary> |
-| `Vector3 FurTipColor` | 1393 | summary>Fur tip colour.</summary> |
-| `int ShellIndex` | 1395 | summary>Current shell index.</summary> |
-| `int ShellCount` | 1397 | summary>Total shell count.</summary> |
+| `Matrix4x4 WorldMatrix` | 1378 | summary>World matrix.</summary> |
+| `Matrix4x4 ViewProj` | 1380 | summary>View-projection matrix.</summary> |
+| `Vector3 CameraPos` | 1382 | summary>Camera world position.</summary> |
+| `float ShellOffset` | 1384 | summary>Shell offset along normal.</summary> |
+| `float LayerFraction` | 1386 | summary>Layer fraction [0,1].</summary> |
+| `float FurLength` | 1388 | summary>Total fur length.</summary> |
+| `Vector3 FurBaseColor` | 1390 | summary>Fur base colour.</summary> |
+| `Vector3 FurTipColor` | 1392 | summary>Fur tip colour.</summary> |
+| `int ShellIndex` | 1394 | summary>Current shell index.</summary> |
+| `int ShellCount` | 1396 | summary>Total shell count.</summary> |
 
 #### `YamaEngine.Rendering.HairRenderer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/HairRenderer.cs:1406`
+- 声明位置：`YamaEngine/Rendering/HairRenderer.cs:1405`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Rendering`
@@ -8032,15 +8032,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `readonly HairPBDSimulator Simulator` | 1412 | summary>PBD hair simulator.</summary> |
-| `readonly HairStrandRenderer Strands` | 1414 | summary>Strand-based hair renderer.</summary> |
-| `readonly ShellFurRenderer Shells` | 1416 | summary>Shell-based fur renderer.</summary> |
-| `HairRenderer(RHIDevice device, HairSettings? settings = null)` | 1422 | summary>Creates the master hair renderer.</summary> |
-| `void LoadAsset(HairAsset asset)` | 1434 | summary> |
-| `void UpdateSimulation(float dt)` | 1446 | summary> |
-| `void Render(RHICommandList cmd, int width, int height,` | 1460 | summary> |
-| `void OnResize(int width, int height)` | 1482 | summary> |
-| `void Dispose()` | 1488 | inheritdoc/> |
+| `readonly HairPBDSimulator Simulator` | 1411 | summary>PBD hair simulator.</summary> |
+| `readonly HairStrandRenderer Strands` | 1413 | summary>Strand-based hair renderer.</summary> |
+| `readonly ShellFurRenderer Shells` | 1415 | summary>Shell-based fur renderer.</summary> |
+| `HairRenderer(RHIDevice device, HairSettings? settings = null)` | 1421 | summary>Creates the master hair renderer.</summary> |
+| `void LoadAsset(HairAsset asset)` | 1433 | summary> |
+| `void UpdateSimulation(float dt)` | 1445 | summary> |
+| `void Render(RHICommandList cmd, int width, int height,` | 1459 | summary> |
+| `void OnResize(int width, int height)` | 1481 | summary> |
+| `void Dispose()` | 1487 | inheritdoc/> |
 
 ### 源文件 `YamaEngine/Rendering/HairRenderingSystem.cs`
 
@@ -16989,7 +16989,7 @@
 
 ### 源文件 `YamaEngine/Rendering/ScreenSpaceReflections.cs`
 
-该文件 1061 行；下列 9 个类型声明。
+该文件 1060 行；下列 9 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.ScreenSpaceReflectionConfig`
@@ -17116,14 +17116,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `FSR2Upscaler(ScreenSpaceReflectionConfig config)` | 645 |  |
-| `Vector3[] Upscale(` | 660 | summary>执行 FSR 2.2 上采样。</summary> |
-| `void ResetHistory()` | 895 | summary>重置历史。</summary> |
+| `FSR2Upscaler(ScreenSpaceReflectionConfig config)` | 644 |  |
+| `Vector3[] Upscale(` | 659 | summary>执行 FSR 2.2 上采样。</summary> |
+| `void ResetHistory()` | 894 | summary>重置历史。</summary> |
 
 #### `YamaEngine.Rendering.ScreenSpaceReflectionSystem`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ScreenSpaceReflections.cs:905`
+- 声明位置：`YamaEngine/Rendering/ScreenSpaceReflections.cs:904`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Rendering`
@@ -17131,36 +17131,36 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ScreenSpaceReflectionSystem(ScreenSpaceReflectionConfig config)` | 914 |  |
-| `(Vector3[] reflections, Vector3[] ssgi, float[] ao, Vector3[] upscaled) Execute(` | 932 | summary>执行完整的SSR+SSGI管线。</summary> |
+| `ScreenSpaceReflectionSystem(ScreenSpaceReflectionConfig config)` | 913 |  |
+| `(Vector3[] reflections, Vector3[] ssgi, float[] ao, Vector3[] upscaled) Execute(` | 931 | summary>执行完整的SSR+SSGI管线。</summary> |
 
 #### `YamaEngine.Rendering.SSRSSGICB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/ScreenSpaceReflections.cs:1041`
+- 声明位置：`YamaEngine/Rendering/ScreenSpaceReflections.cs:1040`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：17
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Width` | 1043 |  |
-| `int Height` | 1044 |  |
-| `int SSRMaxRaySteps` | 1045 |  |
-| `int SSGISampleCount` | 1046 |  |
-| `float SSRStepSize` | 1047 |  |
-| `float SSRThickness` | 1048 |  |
-| `float SSGIMaxRayLength` | 1049 |  |
-| `float SSGIRayStepSize` | 1050 |  |
-| `float TemporalAOAlpha` | 1051 |  |
-| `float RCASSharpness` | 1052 |  |
-| `float FlickerReductionStrength` | 1053 |  |
-| `float ReflectionFalloff` | 1054 |  |
-| `float RoughnessCutoff` | 1055 |  |
-| `int EnableTemporalAO` | 1056 |  |
-| `int EnableFSR` | 1057 |  |
-| `int EnableFresnel` | 1058 |  |
-| `int Padding` | 1059 |  |
+| `int Width` | 1042 |  |
+| `int Height` | 1043 |  |
+| `int SSRMaxRaySteps` | 1044 |  |
+| `int SSGISampleCount` | 1045 |  |
+| `float SSRStepSize` | 1046 |  |
+| `float SSRThickness` | 1047 |  |
+| `float SSGIMaxRayLength` | 1048 |  |
+| `float SSGIRayStepSize` | 1049 |  |
+| `float TemporalAOAlpha` | 1050 |  |
+| `float RCASSharpness` | 1051 |  |
+| `float FlickerReductionStrength` | 1052 |  |
+| `float ReflectionFalloff` | 1053 |  |
+| `float RoughnessCutoff` | 1054 |  |
+| `int EnableTemporalAO` | 1055 |  |
+| `int EnableFSR` | 1056 |  |
+| `int EnableFresnel` | 1057 |  |
+| `int Padding` | 1058 |  |
 
 ### 源文件 `YamaEngine/Rendering/ShadowFilteringSystem.cs`
 
@@ -22655,7 +22655,7 @@
 
 ### 源文件 `YamaEngine/Rendering/WorldRenderPipeline.cs`
 
-该文件 1229 行；下列 7 个类型声明。
+该文件 1228 行；下列 7 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Numerics`, `YamaEngine.RHI`
 
 #### `YamaEngine.Rendering.RenderPassClearFlags`
@@ -22806,36 +22806,36 @@
 | `void SetDefaultMaterial(object material)` | 450 | summary>设置默认材质。</summary> |
 | `void SetErrorMaterial(object material)` | 453 | summary>设置错误材质。</summary> |
 | `void SetDebugMaterial(object material)` | 456 | summary>设置调试材质。</summary> |
-| `int CurrentWidth` | 469 | summary>当前分辨率宽度。</summary> |
-| `int CurrentHeight` | 471 | summary>当前分辨率高度。</summary> |
-| `float ResolutionScale` | 473 | summary>当前分辨率缩放。</summary> |
-| `bool IsInitialized` | 475 | summary>是否已初始化。</summary> |
-| `RenderGraph? RenderGraph` | 477 | summary>绑定的 RenderGraph (可为 null)。</summary> |
-| `bool UseRenderGraph` | 479 | summary>是否使用 RenderGraph 调度。</summary> |
-| `RenderPassConfig GetPassConfig(RenderPass pass)` | 488 | summary> |
-| `void EnablePass(RenderPass pass)` | 495 |  |
-| `void SetParameter(string name, object value)` | 496 |  |
-| `T GetParameter<T>(string name, T defaultValue = default)` | 497 |  |
-| `RenderPassStats GetPassStats(RenderPass pass)` | 503 | summary> |
-| `RenderPassStats GetTotalStats()` | 509 | summary> |
-| `ReadOnlySpan<RenderPassRecord> GetPassRecords()` | 521 | summary> |
-| `void Initialize(RHIDevice device, SceneRendererReal? sceneRenderer,` | 536 | summary> |
-| `void Initialize(RHIDevice device, SceneRendererReal sceneRenderer, RenderGraph? renderGraph = null)` | 581 | summary> |
-| `void Execute(RHICommandList cmd, WorldRenderContext ctx)` | 597 | summary> |
-| `void SetPassEnabled(RenderPass pass, bool enabled)` | 733 | summary> |
-| `bool IsPassEnabled(RenderPass pass)` | 761 | summary> |
-| `void SetPassesEnabled(IReadOnlyList<(RenderPass pass, bool enabled)> settings)` | 767 | summary> |
-| `void SetResolutionScale(float scale)` | 782 | summary> |
-| `void Resize(int width, int height)` | 790 | summary> |
-| `void SetPassExecutor(RenderPass pass, RenderPassExecuteDelegate executor)` | 807 | summary> |
-| `void ConfigurePass(RenderPass pass, Action<RenderPassConfig> configure)` | 819 | summary> |
-| `RHITexture? GetRenderTarget(string name)` | 834 | summary>获取指定名称的渲染目标纹理。</summary> |
-| `RHIDescriptorHandle GetRTV(string name)` | 838 | summary>获取指定名称的 RTV 句柄。</summary> |
-| `RHIDescriptorHandle GetDSV(string name)` | 842 | summary>获取指定名称的 DSV 句柄。</summary> |
-| `RHIDescriptorHandle GetSRV(string name)` | 846 | summary>获取指定名称的 SRV 句柄。</summary> |
-| `RHIDescriptorHandle GetUAV(string name)` | 850 | summary>获取指定名称的 UAV 句柄。</summary> |
-| `string GetDiagnosticsString()` | 1176 | summary> |
-| `void Dispose()` | 1202 |  |
+| `int CurrentWidth` | 468 | summary>当前分辨率宽度。</summary> |
+| `int CurrentHeight` | 470 | summary>当前分辨率高度。</summary> |
+| `float ResolutionScale` | 472 | summary>当前分辨率缩放。</summary> |
+| `bool IsInitialized` | 474 | summary>是否已初始化。</summary> |
+| `RenderGraph? RenderGraph` | 476 | summary>绑定的 RenderGraph (可为 null)。</summary> |
+| `bool UseRenderGraph` | 478 | summary>是否使用 RenderGraph 调度。</summary> |
+| `RenderPassConfig GetPassConfig(RenderPass pass)` | 487 | summary> |
+| `void EnablePass(RenderPass pass)` | 494 |  |
+| `void SetParameter(string name, object value)` | 495 |  |
+| `T GetParameter<T>(string name, T defaultValue = default)` | 496 |  |
+| `RenderPassStats GetPassStats(RenderPass pass)` | 502 | summary> |
+| `RenderPassStats GetTotalStats()` | 508 | summary> |
+| `ReadOnlySpan<RenderPassRecord> GetPassRecords()` | 520 | summary> |
+| `void Initialize(RHIDevice device, SceneRendererReal? sceneRenderer,` | 535 | summary> |
+| `void Initialize(RHIDevice device, SceneRendererReal sceneRenderer, RenderGraph? renderGraph = null)` | 580 | summary> |
+| `void Execute(RHICommandList cmd, WorldRenderContext ctx)` | 596 | summary> |
+| `void SetPassEnabled(RenderPass pass, bool enabled)` | 732 | summary> |
+| `bool IsPassEnabled(RenderPass pass)` | 760 | summary> |
+| `void SetPassesEnabled(IReadOnlyList<(RenderPass pass, bool enabled)> settings)` | 766 | summary> |
+| `void SetResolutionScale(float scale)` | 781 | summary> |
+| `void Resize(int width, int height)` | 789 | summary> |
+| `void SetPassExecutor(RenderPass pass, RenderPassExecuteDelegate executor)` | 806 | summary> |
+| `void ConfigurePass(RenderPass pass, Action<RenderPassConfig> configure)` | 818 | summary> |
+| `RHITexture? GetRenderTarget(string name)` | 833 | summary>获取指定名称的渲染目标纹理。</summary> |
+| `RHIDescriptorHandle GetRTV(string name)` | 837 | summary>获取指定名称的 RTV 句柄。</summary> |
+| `RHIDescriptorHandle GetDSV(string name)` | 841 | summary>获取指定名称的 DSV 句柄。</summary> |
+| `RHIDescriptorHandle GetSRV(string name)` | 845 | summary>获取指定名称的 SRV 句柄。</summary> |
+| `RHIDescriptorHandle GetUAV(string name)` | 849 | summary>获取指定名称的 UAV 句柄。</summary> |
+| `string GetDiagnosticsString()` | 1175 | summary> |
+| `void Dispose()` | 1201 |  |
 
 ### 源文件 `YamaEngine/Rendering/WorldRenderer.cs`
 

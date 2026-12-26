@@ -11,7 +11,7 @@
 | 类型声明 | 299 |
 | 公开/受保护成员 | 2368 |
 | 带 XML/行注释的类型 | 257 |
-| 源码行数（含注释与空行） | 30103 |
+| 源码行数（含注释与空行） | 30101 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -1160,7 +1160,7 @@
 
 ### 源文件 `YamaEngine/Editor/EditorGizmo.cs`
 
-该文件 422 行；下列 1 个类型声明。
+该文件 421 行；下列 1 个类型声明。
 文件级 using（8）：`System`, `System.Collections.Generic`, `System.Linq`, `System.Numerics`, `YamaEngine.Assets`, `YamaEngine.Editor.Panels`, `YamaEngine.Input`, `YamaEngine.Rendering`
 
 #### `YamaEngine.Editor.EditorGizmo`
@@ -1180,28 +1180,28 @@
 | `float RotationSnapDegrees = 15.0f` | 40 |  |
 | `bool ScaleSnapEnabled = false` | 41 |  |
 | `float ScaleSnapSize = 0.25f` | 42 |  |
-| `Vector3 Position` | 53 |  |
-| `Quaternion Rotation` | 54 |  |
-| `Vector3 Scale` | 55 |  |
-| `GizmoMode Mode` | 60 |  |
-| `bool UseWorldSpace` | 66 |  |
-| `GizmoAxis ActiveAxis` | 72 |  |
-| `bool IsDragging` | 73 |  |
-| `float ScreenSize` | 74 |  |
-| `EditorGizmo(GizmoSystem gizmo, AssetDatabase assets, EditorCommandStack undo)` | 80 |  |
-| `void SetMode(GizmoMode mode)` | 90 | summary>设置变换模式并切换 Gizmo。</summary> |
-| `void ToggleSpace()` | 96 | summary>切换世界 / 本地坐标系。</summary> |
-| `void SyncSnapSettings(SnapSettings snap)` | 102 | summary>从 ToolbarPanel 的 SnapSettings 同步捕捉参数。</summary> |
-| `SceneObject Pick(Vector2 screenPx, ViewportCamera cam, Vector2 viewportSize, uint layerMask = 0)` | 120 | summary>执行射线拾取, 返回最近命中的对象。</summary> |
-| `SceneObject PickAndSelect(Vector2 screenPx, ViewportCamera cam, Vector2 viewportSize,` | 128 | summary>执行拾取并更新选择系统。</summary> |
-| `void PostUpdate(EditorContext ctx, ViewportCamera cam, Vector2 viewportSize)` | 164 | summary> |
-| `void ApplyBoxSelect(Vector2 min, Vector2 max, ViewportCamera cam,` | 329 | summary>执行屏幕空间框选。</summary> |
-| `BoundingBox ComputeSelectionBounds(List<SceneObject> selection)` | 358 | summary>计算选中对象的合并包围盒 (世界空间)。</summary> |
-| `Vector3 GetMultiSelectCenter(List<SceneObject> selection)` | 379 | summary>计算多选 Gizmo 位置 (选中对象包围盒中心)。</summary> |
-| `GizmoAxis HitTest(Vector2 screenPx, ViewportCamera cam, Vector2 viewportSize, List<SceneObject> selection)` | 391 | summary>测试鼠标悬停在哪个 Gizmo 轴上 (代理 GizmoSystem.HitTest)。</summary> |
-| `Vector3 GetGizmoPosition(List<SceneObject> selection, ViewportCamera cam)` | 397 | summary>获取当前 Gizmo 的世界位置 (代理 GizmoSystem.GetGizmoPosition)。</summary> |
-| `bool IsMouseOverGizmo(Vector2 screenPx, ViewportCamera cam, Vector2 viewportSize, List<SceneObject> selection)` | 405 | summary>检查点击是否落在 Gizmo 上 (而非场景对象)。</summary> |
-| `void Reset()` | 414 | summary>重置 Gizmo 状态。</summary> |
+| `Vector3 Position` | 52 |  |
+| `Quaternion Rotation` | 53 |  |
+| `Vector3 Scale` | 54 |  |
+| `GizmoMode Mode` | 59 |  |
+| `bool UseWorldSpace` | 65 |  |
+| `GizmoAxis ActiveAxis` | 71 |  |
+| `bool IsDragging` | 72 |  |
+| `float ScreenSize` | 73 |  |
+| `EditorGizmo(GizmoSystem gizmo, AssetDatabase assets, EditorCommandStack undo)` | 79 |  |
+| `void SetMode(GizmoMode mode)` | 89 | summary>设置变换模式并切换 Gizmo。</summary> |
+| `void ToggleSpace()` | 95 | summary>切换世界 / 本地坐标系。</summary> |
+| `void SyncSnapSettings(SnapSettings snap)` | 101 | summary>从 ToolbarPanel 的 SnapSettings 同步捕捉参数。</summary> |
+| `SceneObject Pick(Vector2 screenPx, ViewportCamera cam, Vector2 viewportSize, uint layerMask = 0)` | 119 | summary>执行射线拾取, 返回最近命中的对象。</summary> |
+| `SceneObject PickAndSelect(Vector2 screenPx, ViewportCamera cam, Vector2 viewportSize,` | 127 | summary>执行拾取并更新选择系统。</summary> |
+| `void PostUpdate(EditorContext ctx, ViewportCamera cam, Vector2 viewportSize)` | 163 | summary> |
+| `void ApplyBoxSelect(Vector2 min, Vector2 max, ViewportCamera cam,` | 328 | summary>执行屏幕空间框选。</summary> |
+| `BoundingBox ComputeSelectionBounds(List<SceneObject> selection)` | 357 | summary>计算选中对象的合并包围盒 (世界空间)。</summary> |
+| `Vector3 GetMultiSelectCenter(List<SceneObject> selection)` | 378 | summary>计算多选 Gizmo 位置 (选中对象包围盒中心)。</summary> |
+| `GizmoAxis HitTest(Vector2 screenPx, ViewportCamera cam, Vector2 viewportSize, List<SceneObject> selection)` | 390 | summary>测试鼠标悬停在哪个 Gizmo 轴上 (代理 GizmoSystem.HitTest)。</summary> |
+| `Vector3 GetGizmoPosition(List<SceneObject> selection, ViewportCamera cam)` | 396 | summary>获取当前 Gizmo 的世界位置 (代理 GizmoSystem.GetGizmoPosition)。</summary> |
+| `bool IsMouseOverGizmo(Vector2 screenPx, ViewportCamera cam, Vector2 viewportSize, List<SceneObject> selection)` | 404 | summary>检查点击是否落在 Gizmo 上 (而非场景对象)。</summary> |
+| `void Reset()` | 413 | summary>重置 Gizmo 状态。</summary> |
 
 ### 源文件 `YamaEngine/Editor/EditorPlayModeController.cs`
 
@@ -5028,7 +5028,7 @@
 
 ### 源文件 `YamaEngine/Editor/MainEditorWindow.cs`
 
-该文件 1315 行；下列 1 个类型声明。
+该文件 1314 行；下列 1 个类型声明。
 文件级 using（14）：`ImGuiNET`, `System`, `System.Collections.Generic`, `System.IO`, `System.Linq`, `System.Numerics`, `System.Text.Json`, `YamaEngine.Assets`, `YamaEngine.Config`, `YamaEngine.ECS`, `YamaEngine.Editor.Panels`, `YamaEngine.Input`, `YamaEngine.RHI`, `YamaEngine.Rendering`
 
 #### `YamaEngine.Editor.MainEditorWindow`
@@ -5061,12 +5061,12 @@
 | `EditorShortcutManager Shortcuts` | 82 |  |
 | `EditorGizmo GizmoManager` | 83 |  |
 | `DockSpace DockSpace` | 84 |  |
-| `MainEditorWindow(EditorWorld world, InputSystem input)` | 113 |  |
-| `void Initialize()` | 177 | summary>初始化: 注册命令 / 快捷键 / 创建 SRV / 应用主题。</summary> |
-| `void Render(float dt)` | 216 | summary>每帧渲染编辑器 UI (由宿主程序调用)。</summary> |
-| `void SaveLayout()` | 1026 |  |
-| `void LoadLayout()` | 1040 |  |
-| `void Dispose()` | 1310 | summary>释放资源。</summary> |
+| `MainEditorWindow(EditorWorld world, InputSystem input)` | 112 |  |
+| `void Initialize()` | 176 | summary>初始化: 注册命令 / 快捷键 / 创建 SRV / 应用主题。</summary> |
+| `void Render(float dt)` | 215 | summary>每帧渲染编辑器 UI (由宿主程序调用)。</summary> |
+| `void SaveLayout()` | 1025 |  |
+| `void LoadLayout()` | 1039 |  |
+| `void Dispose()` | 1309 | summary>释放资源。</summary> |
 
 ### 源文件 `YamaEngine/Editor/Panels/AnimGraphEditorPanel.cs`
 

@@ -54,8 +54,8 @@
 | `BaseColorFactor` | `GlTFPbrMetallicRoughness` | `float[]? BaseColorFactor` | `YamaEngine/DCC/GlTFImporter.cs` | 186 |
 | `BaseColorTexture` | `GlTFPbrMetallicRoughness` | `GlTFTextureInfo? BaseColorTexture` | `YamaEngine/DCC/GlTFImporter.cs` | 187 |
 | `BaseColorTextureIndex` | `GlTFImportMaterial` | `int BaseColorTextureIndex` | `YamaEngine/DCC/GlTFImporter.cs` | 328 |
-| `BoneName` | `LiveLinkBoneTransform` | `string BoneName` | `YamaEngine/DCC/LiveLinkServer.cs` | 815 |
-| `BoneTransforms` | `LiveLinkAnimationFrame` | `List<LiveLinkBoneTransform> BoneTransforms` | `YamaEngine/DCC/LiveLinkServer.cs` | 807 |
+| `BoneName` | `LiveLinkBoneTransform` | `string BoneName` | `YamaEngine/DCC/LiveLinkServer.cs` | 814 |
+| `BoneTransforms` | `LiveLinkAnimationFrame` | `List<LiveLinkBoneTransform> BoneTransforms` | `YamaEngine/DCC/LiveLinkServer.cs` | 806 |
 | `Bounds` | `DCCMeshData` | `YamaEngine.Assets.AABB Bounds` | `YamaEngine/DCC/DCCBridge.cs` | 71 |
 | `Buffer` | `GlTFBufferView` | `int? Buffer` | `YamaEngine/DCC/GlTFImporter.cs` | 158 |
 | `BufferView` | `GlTFAccessor` | `int? BufferView` | `YamaEngine/DCC/GlTFImporter.cs` | 125 |
@@ -79,9 +79,9 @@
 | `Channels` | `GlTFImportAnimation` | `GlTFImportChannel[] Channels` | `YamaEngine/DCC/GlTFImporter.cs` | 354 |
 | `Children` | `GlTFImportNode` | `int[] Children` | `YamaEngine/DCC/GlTFImporter.cs` | 347 |
 | `Children` | `GlTFNode` | `int[]? Children` | `YamaEngine/DCC/GlTFImporter.cs` | 79 |
-| `ClientAddress` | `LiveLinkServer` | `string ClientAddress` | `YamaEngine/DCC/LiveLinkServer.cs` | 51 |
-| `ClockOffsetMs` | `LiveLinkServer` | `double ClockOffsetMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 55 |
-| `ClockOffsetMs` | `TimeSyncResult` | `double ClockOffsetMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 831 |
+| `ClientAddress` | `LiveLinkServer` | `string ClientAddress` | `YamaEngine/DCC/LiveLinkServer.cs` | 50 |
+| `ClockOffsetMs` | `LiveLinkServer` | `double ClockOffsetMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 54 |
+| `ClockOffsetMs` | `TimeSyncResult` | `double ClockOffsetMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 830 |
 | `Color` | `DCCLightData` | `Vector3 Color = Vector3.One` | `YamaEngine/DCC/DCCBridge.cs` | 444 |
 | `Color` | `DCCVertex` | `Vector4 Color` | `YamaEngine/DCC/DCCBridge.cs` | 59 |
 | `Colors` | `GlTFImportMesh` | `float[] Colors` | `YamaEngine/DCC/GlTFImporter.cs` | 317 |
@@ -105,7 +105,7 @@
 | `DCCLightData` | `DCCLightData` | `DCCLightData()` | `YamaEngine/DCC/DCCBridge.cs` | 436 |
 | `DCCMaterialData` | `DCCMaterialData` | `DCCMaterialData()` | `YamaEngine/DCC/DCCBridge.cs` | 402 |
 | `DCCSceneData` | `DCCSceneData` | `DCCSceneData()` | `YamaEngine/DCC/DCCBridge.cs` | 478 |
-| `DccTimeMs` | `TimeSyncResult` | `long DccTimeMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 833 |
+| `DccTimeMs` | `TimeSyncResult` | `long DccTimeMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 832 |
 | `Default` | `DCCMaterialData` | `static DCCMaterialData Default` | `YamaEngine/DCC/DCCBridge.cs` | 423 |
 | `Description` | `BlenderPythonPlugin` | `string Description` | `YamaEngine/DCC/BlenderPythonPlugin.cs` | 54 |
 | `Description` | `MayaPythonPlugin` | `string Description` | `YamaEngine/DCC/MayaPythonPlugin.cs` | 56 |
@@ -118,7 +118,7 @@
 | `EmissiveMapPath` | `DCCMaterialData` | `string EmissiveMapPath = string.Empty` | `YamaEngine/DCC/DCCBridge.cs` | 417 |
 | `EmissiveTexture` | `GlTFMaterial` | `GlTFTextureInfo? EmissiveTexture` | `YamaEngine/DCC/GlTFImporter.cs` | 177 |
 | `EmissiveTextureIndex` | `GlTFImportMaterial` | `int EmissiveTextureIndex` | `YamaEngine/DCC/GlTFImporter.cs` | 335 |
-| `EngineTimeMs` | `TimeSyncResult` | `long EngineTimeMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 832 |
+| `EngineTimeMs` | `TimeSyncResult` | `long EngineTimeMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 831 |
 | `ExportDirectory` | `BlenderPythonPlugin` | `string ExportDirectory` | `YamaEngine/DCC/BlenderPythonPlugin.cs` | 58 |
 | `ExportDirectory` | `MayaPythonPlugin` | `string ExportDirectory` | `YamaEngine/DCC/MayaPythonPlugin.cs` | 62 |
 | `ExportScene` | `DCCBridge` | `bool ExportScene(string filePath, DCCSceneData scene)` | `YamaEngine/DCC/DCCBridge.cs` | 1076 |
@@ -129,9 +129,9 @@
 | `FlipUVs` | `GlTFImportConfig` | `bool FlipUVs` | `YamaEngine/DCC/GlTFImporter.cs` | 30 |
 | `FloatData` | `GlTFAccessorData` | `float[] FloatData` | `YamaEngine/DCC/GlTFImporter.cs` | 298 |
 | `FocusDistance` | `DCCCameraData` | `float FocusDistance = 10f` | `YamaEngine/DCC/DCCBridge.cs` | 473 |
-| `Fps` | `LiveLinkAnimationFrame` | `float Fps` | `YamaEngine/DCC/LiveLinkServer.cs` | 805 |
-| `FrameIndex` | `LiveLinkAnimationFrame` | `int FrameIndex` | `YamaEngine/DCC/LiveLinkServer.cs` | 803 |
-| `FrameTime` | `LiveLinkAnimationFrame` | `float FrameTime` | `YamaEngine/DCC/LiveLinkServer.cs` | 801 |
+| `Fps` | `LiveLinkAnimationFrame` | `float Fps` | `YamaEngine/DCC/LiveLinkServer.cs` | 804 |
+| `FrameIndex` | `LiveLinkAnimationFrame` | `int FrameIndex` | `YamaEngine/DCC/LiveLinkServer.cs` | 802 |
+| `FrameTime` | `LiveLinkAnimationFrame` | `float FrameTime` | `YamaEngine/DCC/LiveLinkServer.cs` | 800 |
 | `GenerateLODs` | `DCCBridge` | `List<DCCMeshData> GenerateLODs(DCCMeshData original, int levels = 4, float ratio = 0.5f)` | `YamaEngine/DCC/DCCBridge.cs` | 1853 |
 | `GenerateSourceCode` | `BlenderPythonPlugin` | `string GenerateSourceCode()` | `YamaEngine/DCC/BlenderPythonPlugin.cs` | 64 |
 | `GenerateSourceCode` | `MayaPythonPlugin` | `string GenerateSourceCode()` | `YamaEngine/DCC/MayaPythonPlugin.cs` | 68 |
@@ -142,10 +142,10 @@
 | `GetApplicationName` | `DCCBridge` | `string GetApplicationName(DCCApplication app)` | `YamaEngine/DCC/DCCBridge.cs` | 551 |
 | `GetMessages` | `GlTFImporter` | `string[] GetMessages()` | `YamaEngine/DCC/GlTFImporter.cs` | 443 |
 | `GetSupportedExportFormats` | `DCCBridge` | `List<string> GetSupportedExportFormats()` | `YamaEngine/DCC/DCCBridge.cs` | 1278 |
-| `GetSupportedFormats` | `LiveLinkServer` | `List<string> GetSupportedFormats()` | `YamaEngine/DCC/LiveLinkServer.cs` | 773 |
+| `GetSupportedFormats` | `LiveLinkServer` | `List<string> GetSupportedFormats()` | `YamaEngine/DCC/LiveLinkServer.cs` | 772 |
 | `GetSupportedImportFormats` | `DCCBridge` | `List<string> GetSupportedImportFormats()` | `YamaEngine/DCC/DCCBridge.cs` | 1261 |
-| `GetSyncedDccTimeMs` | `LiveLinkServer` | `long GetSyncedDccTimeMs()` | `YamaEngine/DCC/LiveLinkServer.cs` | 765 |
-| `GetSyncedDccTimeSeconds` | `LiveLinkServer` | `double GetSyncedDccTimeSeconds()` | `YamaEngine/DCC/LiveLinkServer.cs` | 771 |
+| `GetSyncedDccTimeMs` | `LiveLinkServer` | `long GetSyncedDccTimeMs()` | `YamaEngine/DCC/LiveLinkServer.cs` | 764 |
+| `GetSyncedDccTimeSeconds` | `LiveLinkServer` | `double GetSyncedDccTimeSeconds()` | `YamaEngine/DCC/LiveLinkServer.cs` | 770 |
 | `GlTFImporter` | `GlTFImporter` | `GlTFImporter(string filePath, GlTFImportConfig? config = null)` | `YamaEngine/DCC/GlTFImporter.cs` | 417 |
 | `HasNormals` | `DCCMeshData` | `bool HasNormals` | `YamaEngine/DCC/DCCBridge.cs` | 72 |
 | `HasTangents` | `DCCMeshData` | `bool HasTangents` | `YamaEngine/DCC/DCCBridge.cs` | 73 |
@@ -182,8 +182,8 @@
 | `InverseBindMatrices` | `GlTFImportSkin` | `float[] InverseBindMatrices` | `YamaEngine/DCC/GlTFImporter.cs` | 370 |
 | `InverseBindMatrices` | `GlTFSkin` | `int? InverseBindMatrices` | `YamaEngine/DCC/GlTFImporter.cs` | 237 |
 | `IsApplicationAvailable` | `DCCBridge` | `bool IsApplicationAvailable(DCCApplication app)` | `YamaEngine/DCC/DCCBridge.cs` | 556 |
-| `IsConnected` | `LiveLinkServer` | `bool IsConnected` | `YamaEngine/DCC/LiveLinkServer.cs` | 49 |
-| `IsRunning` | `LiveLinkServer` | `bool IsRunning` | `YamaEngine/DCC/LiveLinkServer.cs` | 50 |
+| `IsConnected` | `LiveLinkServer` | `bool IsConnected` | `YamaEngine/DCC/LiveLinkServer.cs` | 48 |
+| `IsRunning` | `LiveLinkServer` | `bool IsRunning` | `YamaEngine/DCC/LiveLinkServer.cs` | 49 |
 | `JointIndices` | `GlTFImportSkin` | `int[] JointIndices` | `YamaEngine/DCC/GlTFImporter.cs` | 369 |
 | `Joints` | `GlTFImportMesh` | `float[] Joints` | `YamaEngine/DCC/GlTFImporter.cs` | 318 |
 | `Joints` | `GlTFSkin` | `int[]? Joints` | `YamaEngine/DCC/GlTFImporter.cs` | 238 |
@@ -191,7 +191,7 @@
 | `KeyframeValues` | `GlTFImportChannel` | `float[] KeyframeValues` | `YamaEngine/DCC/GlTFImporter.cs` | 362 |
 | `LaunchApplication` | `DCCBridge` | `bool LaunchApplication(DCCApplication app, string fileToOpen = null)` | `YamaEngine/DCC/DCCBridge.cs` | 611 |
 | `LiveLink` | `DCCBridge` | `LiveLinkServer LiveLink` | `YamaEngine/DCC/DCCBridge.cs` | 1679 |
-| `LiveLinkServer` | `LiveLinkServer` | `LiveLinkServer(int port = 18888, int udpPort = 18889)` | `YamaEngine/DCC/LiveLinkServer.cs` | 57 |
+| `LiveLinkServer` | `LiveLinkServer` | `LiveLinkServer(int port = 18888, int udpPort = 18889)` | `YamaEngine/DCC/LiveLinkServer.cs` | 56 |
 | `LocalMatrix` | `GlTFImportNode` | `float[] LocalMatrix` | `YamaEngine/DCC/GlTFImporter.cs` | 348 |
 | `MagFilter` | `GlTFSampler` | `int? MagFilter` | `YamaEngine/DCC/GlTFImporter.cs` | 228 |
 | `Material` | `GlTFPrimitive` | `int? Material` | `YamaEngine/DCC/GlTFImporter.cs` | 98 |
@@ -216,7 +216,7 @@
 | `MinFilter` | `GlTFSampler` | `int? MinFilter` | `YamaEngine/DCC/GlTFImporter.cs` | 229 |
 | `MinVersion` | `GlTFAsset` | `string? MinVersion` | `YamaEngine/DCC/GlTFImporter.cs` | 64 |
 | `Mode` | `GlTFPrimitive` | `int Mode` | `YamaEngine/DCC/GlTFImporter.cs` | 99 |
-| `MorphTargetWeights` | `LiveLinkAnimationFrame` | `Dictionary<string, float> MorphTargetWeights` | `YamaEngine/DCC/LiveLinkServer.cs` | 809 |
+| `MorphTargetWeights` | `LiveLinkAnimationFrame` | `Dictionary<string, float> MorphTargetWeights` | `YamaEngine/DCC/LiveLinkServer.cs` | 808 |
 | `Name` | `DCCCameraData` | `string Name = string.Empty` | `YamaEngine/DCC/DCCBridge.cs` | 460 |
 | `Name` | `DCCLightData` | `string Name = string.Empty` | `YamaEngine/DCC/DCCBridge.cs` | 440 |
 | `Name` | `DCCMaterialData` | `string Name = string.Empty` | `YamaEngine/DCC/DCCBridge.cs` | 406 |
@@ -247,27 +247,27 @@
 | `Normals` | `GlTFImportMesh` | `float[] Normals` | `YamaEngine/DCC/GlTFImporter.cs` | 313 |
 | `OcclusionTexture` | `GlTFMaterial` | `GlTFOcclusionTextureInfo? OcclusionTexture` | `YamaEngine/DCC/GlTFImporter.cs` | 176 |
 | `OcclusionTextureIndex` | `GlTFImportMaterial` | `int OcclusionTextureIndex` | `YamaEngine/DCC/GlTFImporter.cs` | 333 |
-| `OnAnimationFrameReceived` | `LiveLinkServer` | `event Action<LiveLinkAnimationFrame>? OnAnimationFrameReceived` | `YamaEngine/DCC/LiveLinkServer.cs` | 44 |
+| `OnAnimationFrameReceived` | `LiveLinkServer` | `event Action<LiveLinkAnimationFrame>? OnAnimationFrameReceived` | `YamaEngine/DCC/LiveLinkServer.cs` | 43 |
 | `OnApplicationLaunched` | `DCCBridge` | `event Action<DCCApplication, string>? OnApplicationLaunched` | `YamaEngine/DCC/DCCBridge.cs` | 520 |
-| `OnClientConnected` | `LiveLinkServer` | `event Action? OnClientConnected` | `YamaEngine/DCC/LiveLinkServer.cs` | 46 |
-| `OnClientDisconnected` | `LiveLinkServer` | `event Action? OnClientDisconnected` | `YamaEngine/DCC/LiveLinkServer.cs` | 47 |
+| `OnClientConnected` | `LiveLinkServer` | `event Action? OnClientConnected` | `YamaEngine/DCC/LiveLinkServer.cs` | 45 |
+| `OnClientDisconnected` | `LiveLinkServer` | `event Action? OnClientDisconnected` | `YamaEngine/DCC/LiveLinkServer.cs` | 46 |
 | `OnLogMessage` | `DCCBridge` | `event Action<string>? OnLogMessage` | `YamaEngine/DCC/DCCBridge.cs` | 521 |
-| `OnLogMessage` | `LiveLinkServer` | `event Action<string>? OnLogMessage` | `YamaEngine/DCC/LiveLinkServer.cs` | 40 |
+| `OnLogMessage` | `LiveLinkServer` | `event Action<string>? OnLogMessage` | `YamaEngine/DCC/LiveLinkServer.cs` | 39 |
 | `OnSceneImported` | `DCCBridge` | `event Action<string, DCCSceneData>? OnSceneImported` | `YamaEngine/DCC/DCCBridge.cs` | 519 |
-| `OnSceneReceived` | `LiveLinkServer` | `event Action<DCCSceneData>? OnSceneReceived` | `YamaEngine/DCC/LiveLinkServer.cs` | 41 |
-| `OnSelectionReceived` | `LiveLinkServer` | `event Action<string[]>? OnSelectionReceived` | `YamaEngine/DCC/LiveLinkServer.cs` | 42 |
-| `OnTimeSyncCompleted` | `LiveLinkServer` | `event Action<TimeSyncResult>? OnTimeSyncCompleted` | `YamaEngine/DCC/LiveLinkServer.cs` | 45 |
-| `OnTransformReceived` | `LiveLinkServer` | `event Action<string, Matrix4x4>? OnTransformReceived` | `YamaEngine/DCC/LiveLinkServer.cs` | 43 |
+| `OnSceneReceived` | `LiveLinkServer` | `event Action<DCCSceneData>? OnSceneReceived` | `YamaEngine/DCC/LiveLinkServer.cs` | 40 |
+| `OnSelectionReceived` | `LiveLinkServer` | `event Action<string[]>? OnSelectionReceived` | `YamaEngine/DCC/LiveLinkServer.cs` | 41 |
+| `OnTimeSyncCompleted` | `LiveLinkServer` | `event Action<TimeSyncResult>? OnTimeSyncCompleted` | `YamaEngine/DCC/LiveLinkServer.cs` | 44 |
+| `OnTransformReceived` | `LiveLinkServer` | `event Action<string, Matrix4x4>? OnTransformReceived` | `YamaEngine/DCC/LiveLinkServer.cs` | 42 |
 | `Opacity` | `DCCMaterialData` | `float Opacity = 1f` | `YamaEngine/DCC/DCCBridge.cs` | 412 |
 | `OpacityMapPath` | `DCCMaterialData` | `string OpacityMapPath = string.Empty` | `YamaEngine/DCC/DCCBridge.cs` | 419 |
 | `Orthographic` | `GlTFCamera` | `GlTFOrthographicCamera? Orthographic` | `YamaEngine/DCC/GlTFImporter.cs` | 273 |
 | `OuterConeAngle` | `DCCLightData` | `float OuterConeAngle = 45f` | `YamaEngine/DCC/DCCBridge.cs` | 448 |
 | `Output` | `GlTFAnimationSampler` | `int Output` | `YamaEngine/DCC/GlTFImporter.cs` | 264 |
 | `Path` | `GlTFAnimationTarget` | `string? Path` | `YamaEngine/DCC/GlTFImporter.cs` | 258 |
-| `Payload` | `LiveLinkMessage` | `object? Payload` | `YamaEngine/DCC/LiveLinkServer.cs` | 794 |
+| `Payload` | `LiveLinkMessage` | `object? Payload` | `YamaEngine/DCC/LiveLinkServer.cs` | 793 |
 | `PbrMetallicRoughness` | `GlTFMaterial` | `GlTFPbrMetallicRoughness? PbrMetallicRoughness` | `YamaEngine/DCC/GlTFImporter.cs` | 174 |
 | `Perspective` | `GlTFCamera` | `GlTFPerspectiveCamera? Perspective` | `YamaEngine/DCC/GlTFImporter.cs` | 272 |
-| `PlayAnimation` | `LiveLinkServer` | `void PlayAnimation(string clipName, float startTime = 0f)` | `YamaEngine/DCC/LiveLinkServer.cs` | 709 |
+| `PlayAnimation` | `LiveLinkServer` | `void PlayAnimation(string clipName, float startTime = 0f)` | `YamaEngine/DCC/LiveLinkServer.cs` | 708 |
 | `PluginId` | `BlenderPythonPlugin` | `string PluginId` | `YamaEngine/DCC/BlenderPythonPlugin.cs` | 48 |
 | `PluginId` | `MayaPythonPlugin` | `string PluginId` | `YamaEngine/DCC/MayaPythonPlugin.cs` | 50 |
 | `PluginName` | `BlenderPythonPlugin` | `string PluginName` | `YamaEngine/DCC/BlenderPythonPlugin.cs` | 46 |
@@ -277,27 +277,27 @@
 | `Position` | `DCCLightData` | `Vector3 Position` | `YamaEngine/DCC/DCCBridge.cs` | 442 |
 | `Position` | `DCCTransform` | `Vector3 Position` | `YamaEngine/DCC/DCCBridge.cs` | 29 |
 | `Position` | `DCCVertex` | `Vector3 Position` | `YamaEngine/DCC/DCCBridge.cs` | 53 |
-| `Position` | `LiveLinkBoneTransform` | `Vector3 Position` | `YamaEngine/DCC/LiveLinkServer.cs` | 816 |
+| `Position` | `LiveLinkBoneTransform` | `Vector3 Position` | `YamaEngine/DCC/LiveLinkServer.cs` | 815 |
 | `Positions` | `GlTFImportMesh` | `float[] Positions` | `YamaEngine/DCC/GlTFImporter.cs` | 312 |
 | `PrimitiveMode` | `GlTFImportMesh` | `int PrimitiveMode` | `YamaEngine/DCC/GlTFImporter.cs` | 321 |
 | `Primitives` | `GlTFMesh` | `GlTFPrimitive[]? Primitives` | `YamaEngine/DCC/GlTFImporter.cs` | 90 |
 | `Range` | `DCCLightData` | `float Range = 10f` | `YamaEngine/DCC/DCCBridge.cs` | 446 |
 | `RequestBlenderScene` | `DCCBridge` | `void RequestBlenderScene()` | `YamaEngine/DCC/DCCBridge.cs` | 1732 |
-| `RequestScene` | `LiveLinkServer` | `void RequestScene()` | `YamaEngine/DCC/LiveLinkServer.cs` | 570 |
-| `RequestTimeSync` | `LiveLinkServer` | `void RequestTimeSync()` | `YamaEngine/DCC/LiveLinkServer.cs` | 719 |
+| `RequestScene` | `LiveLinkServer` | `void RequestScene()` | `YamaEngine/DCC/LiveLinkServer.cs` | 569 |
+| `RequestTimeSync` | `LiveLinkServer` | `void RequestTimeSync()` | `YamaEngine/DCC/LiveLinkServer.cs` | 718 |
 | `RequiresSelfDevelopedRuntimeCore` | `DccCorePolicy` | `bool RequiresSelfDevelopedRuntimeCore` | `YamaEngine/DCC/DccConnectorCatalog.cs` | 41 |
 | `RootTransform` | `DCCSceneData` | `DCCTransform RootTransform` | `YamaEngine/DCC/DCCBridge.cs` | 489 |
 | `Rotation` | `DCCCameraData` | `Quaternion Rotation` | `YamaEngine/DCC/DCCBridge.cs` | 462 |
 | `Rotation` | `DCCLightData` | `Quaternion Rotation` | `YamaEngine/DCC/DCCBridge.cs` | 443 |
 | `Rotation` | `DCCTransform` | `Quaternion Rotation` | `YamaEngine/DCC/DCCBridge.cs` | 30 |
 | `Rotation` | `GlTFNode` | `float[]? Rotation` | `YamaEngine/DCC/GlTFImporter.cs` | 82 |
-| `Rotation` | `LiveLinkBoneTransform` | `Quaternion Rotation` | `YamaEngine/DCC/LiveLinkServer.cs` | 817 |
+| `Rotation` | `LiveLinkBoneTransform` | `Quaternion Rotation` | `YamaEngine/DCC/LiveLinkServer.cs` | 816 |
 | `Roughness` | `DCCMaterialData` | `float Roughness` | `YamaEngine/DCC/DCCBridge.cs` | 409 |
 | `RoughnessFactor` | `GlTFImportMaterial` | `float RoughnessFactor` | `YamaEngine/DCC/GlTFImporter.cs` | 330 |
 | `RoughnessFactor` | `GlTFPbrMetallicRoughness` | `float RoughnessFactor` | `YamaEngine/DCC/GlTFImporter.cs` | 189 |
 | `RoughnessMapPath` | `DCCMaterialData` | `string RoughnessMapPath = string.Empty` | `YamaEngine/DCC/DCCBridge.cs` | 415 |
-| `RoundTripTimeMs` | `LiveLinkServer` | `double RoundTripTimeMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 53 |
-| `RoundTripTimeMs` | `TimeSyncResult` | `double RoundTripTimeMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 830 |
+| `RoundTripTimeMs` | `LiveLinkServer` | `double RoundTripTimeMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 52 |
+| `RoundTripTimeMs` | `TimeSyncResult` | `double RoundTripTimeMs` | `YamaEngine/DCC/LiveLinkServer.cs` | 829 |
 | `Sampler` | `GlTFAnimationChannel` | `int Sampler` | `YamaEngine/DCC/GlTFImporter.cs` | 251 |
 | `Sampler` | `GlTFTexture` | `int? Sampler` | `YamaEngine/DCC/GlTFImporter.cs` | 216 |
 | `Samplers` | `GlTFAnimation` | `GlTFAnimationSampler[]? Samplers` | `YamaEngine/DCC/GlTFImporter.cs` | 246 |
@@ -305,20 +305,20 @@
 | `Scale` | `DCCTransform` | `Vector3 Scale` | `YamaEngine/DCC/DCCBridge.cs` | 31 |
 | `Scale` | `GlTFNode` | `float[]? Scale` | `YamaEngine/DCC/GlTFImporter.cs` | 83 |
 | `Scale` | `GlTFNormalTextureInfo` | `float Scale` | `YamaEngine/DCC/GlTFImporter.cs` | 203 |
-| `Scale` | `LiveLinkBoneTransform` | `Vector3 Scale` | `YamaEngine/DCC/LiveLinkServer.cs` | 818 |
+| `Scale` | `LiveLinkBoneTransform` | `Vector3 Scale` | `YamaEngine/DCC/LiveLinkServer.cs` | 817 |
 | `ScaleFactor` | `GlTFImportConfig` | `float ScaleFactor` | `YamaEngine/DCC/GlTFImporter.cs` | 31 |
 | `Scene` | `GlTFImporter` | `InterchangeScene? Scene` | `YamaEngine/DCC/GlTFImporter.cs` | 389 |
 | `Scene` | `GlTFRoot` | `int? Scene` | `YamaEngine/DCC/GlTFImporter.cs` | 41 |
 | `Scenes` | `GlTFRoot` | `GlTFScene[]? Scenes` | `YamaEngine/DCC/GlTFImporter.cs` | 42 |
 | `SelectInBlender` | `DCCBridge` | `void SelectInBlender(string objectName)` | `YamaEngine/DCC/DCCBridge.cs` | 1740 |
-| `SelectObject` | `LiveLinkServer` | `void SelectObject(string name)` | `YamaEngine/DCC/LiveLinkServer.cs` | 571 |
-| `SendCommand` | `LiveLinkServer` | `void SendCommand(string type, object? payload = null)` | `YamaEngine/DCC/LiveLinkServer.cs` | 545 |
+| `SelectObject` | `LiveLinkServer` | `void SelectObject(string name)` | `YamaEngine/DCC/LiveLinkServer.cs` | 570 |
+| `SendCommand` | `LiveLinkServer` | `void SendCommand(string type, object? payload = null)` | `YamaEngine/DCC/LiveLinkServer.cs` | 544 |
 | `SendToBlender` | `DCCBridge` | `bool SendToBlender(DCCSceneData scene, bool launchBlender = true)` | `YamaEngine/DCC/DCCBridge.cs` | 1181 |
 | `SendToMax` | `DCCBridge` | `bool SendToMax(DCCSceneData scene)` | `YamaEngine/DCC/DCCBridge.cs` | 1234 |
 | `SendToMaya` | `DCCBridge` | `bool SendToMaya(DCCSceneData scene)` | `YamaEngine/DCC/DCCBridge.cs` | 1207 |
-| `SendUdp` | `LiveLinkServer` | `void SendUdp(string host, int port, string type, object? payload = null)` | `YamaEngine/DCC/LiveLinkServer.cs` | 640 |
-| `SetActiveObject` | `LiveLinkServer` | `void SetActiveObject(string name)` | `YamaEngine/DCC/LiveLinkServer.cs` | 572 |
-| `SetAnimationTime` | `LiveLinkServer` | `void SetAnimationTime(float time)` | `YamaEngine/DCC/LiveLinkServer.cs` | 712 |
+| `SendUdp` | `LiveLinkServer` | `void SendUdp(string host, int port, string type, object? payload = null)` | `YamaEngine/DCC/LiveLinkServer.cs` | 639 |
+| `SetActiveObject` | `LiveLinkServer` | `void SetActiveObject(string name)` | `YamaEngine/DCC/LiveLinkServer.cs` | 571 |
+| `SetAnimationTime` | `LiveLinkServer` | `void SetAnimationTime(float time)` | `YamaEngine/DCC/LiveLinkServer.cs` | 711 |
 | `SetApplicationPath` | `DCCBridge` | `void SetApplicationPath(DCCApplication app, string path)` | `YamaEngine/DCC/DCCBridge.cs` | 545 |
 | `SetImportAnimations` | `GlTFSceneExtensions` | `static void SetImportAnimations(this InterchangeScene scene, GlTFImportAnimation[] animations)` | `YamaEngine/DCC/GlTFSceneExtensions.cs` | 56 |
 | `SetImportMaterials` | `GlTFSceneExtensions` | `static void SetImportMaterials(this InterchangeScene scene, GlTFImportMaterial[] materials)` | `YamaEngine/DCC/GlTFSceneExtensions.cs` | 32 |
@@ -337,13 +337,13 @@
 | `SourceFile` | `DCCSceneData` | `string SourceFile = string.Empty` | `YamaEngine/DCC/DCCBridge.cs` | 483 |
 | `Sparse` | `GlTFAccessor` | `GlTFSparse? Sparse` | `YamaEngine/DCC/GlTFImporter.cs` | 133 |
 | `Specular` | `DCCMaterialData` | `float Specular` | `YamaEngine/DCC/DCCBridge.cs` | 410 |
-| `Start` | `LiveLinkServer` | `bool Start()` | `YamaEngine/DCC/LiveLinkServer.cs` | 63 |
+| `Start` | `LiveLinkServer` | `bool Start()` | `YamaEngine/DCC/LiveLinkServer.cs` | 62 |
 | `StartLiveLink` | `DCCBridge` | `bool StartLiveLink(int port = 18888)` | `YamaEngine/DCC/DCCBridge.cs` | 1685 |
-| `Stop` | `LiveLinkServer` | `void Stop()` | `YamaEngine/DCC/LiveLinkServer.cs` | 91 |
-| `StopAnimation` | `LiveLinkServer` | `void StopAnimation()` | `YamaEngine/DCC/LiveLinkServer.cs` | 711 |
+| `Stop` | `LiveLinkServer` | `void Stop()` | `YamaEngine/DCC/LiveLinkServer.cs` | 90 |
+| `StopAnimation` | `LiveLinkServer` | `void StopAnimation()` | `YamaEngine/DCC/LiveLinkServer.cs` | 710 |
 | `StopLiveLink` | `DCCBridge` | `void StopLiveLink()` | `YamaEngine/DCC/DCCBridge.cs` | 1711 |
 | `Strength` | `GlTFOcclusionTextureInfo` | `float Strength` | `YamaEngine/DCC/GlTFImporter.cs` | 210 |
-| `SyncId` | `TimeSyncResult` | `long SyncId` | `YamaEngine/DCC/LiveLinkServer.cs` | 829 |
+| `SyncId` | `TimeSyncResult` | `long SyncId` | `YamaEngine/DCC/LiveLinkServer.cs` | 828 |
 | `Tangent` | `DCCVertex` | `Vector4 Tangent` | `YamaEngine/DCC/DCCBridge.cs` | 55 |
 | `Tangents` | `GlTFImportMesh` | `float[] Tangents` | `YamaEngine/DCC/GlTFImporter.cs` | 314 |
 | `Target` | `GlTFAnimationChannel` | `GlTFAnimationTarget? Target` | `YamaEngine/DCC/GlTFImporter.cs` | 252 |
@@ -356,7 +356,7 @@
 | `TexCoord` | `GlTFOcclusionTextureInfo` | `int TexCoord` | `YamaEngine/DCC/GlTFImporter.cs` | 209 |
 | `TexCoord` | `GlTFTextureInfo` | `int TexCoord` | `YamaEngine/DCC/GlTFImporter.cs` | 196 |
 | `Textures` | `GlTFRoot` | `GlTFTexture[]? Textures` | `YamaEngine/DCC/GlTFImporter.cs` | 49 |
-| `ToMatrix` | `LiveLinkBoneTransform` | `readonly Matrix4x4 ToMatrix()` | `YamaEngine/DCC/LiveLinkServer.cs` | 820 |
+| `ToMatrix` | `LiveLinkBoneTransform` | `readonly Matrix4x4 ToMatrix()` | `YamaEngine/DCC/LiveLinkServer.cs` | 819 |
 | `TotalTriangles` | `DCCSceneData` | `int TotalTriangles` | `YamaEngine/DCC/DCCBridge.cs` | 493 |
 | `TotalVertices` | `DCCSceneData` | `int TotalVertices` | `YamaEngine/DCC/DCCBridge.cs` | 503 |
 | `Transform` | `DCCMeshData` | `DCCTransform Transform` | `YamaEngine/DCC/DCCBridge.cs` | 70 |
@@ -365,7 +365,7 @@
 | `Type` | `DCCLightData` | `string Type = "directional"` | `YamaEngine/DCC/DCCBridge.cs` | 441 |
 | `Type` | `GlTFAccessor` | `string? Type` | `YamaEngine/DCC/GlTFImporter.cs` | 129 |
 | `Type` | `GlTFCamera` | `string? Type` | `YamaEngine/DCC/GlTFImporter.cs` | 271 |
-| `Type` | `LiveLinkMessage` | `string Type` | `YamaEngine/DCC/LiveLinkServer.cs` | 793 |
+| `Type` | `LiveLinkMessage` | `string Type` | `YamaEngine/DCC/LiveLinkServer.cs` | 792 |
 | `UV0` | `DCCVertex` | `Vector2 UV0` | `YamaEngine/DCC/DCCBridge.cs` | 56 |
 | `UV0` | `GlTFImportMesh` | `float[] UV0` | `YamaEngine/DCC/GlTFImporter.cs` | 315 |
 | `UV1` | `DCCVertex` | `Vector2 UV1` | `YamaEngine/DCC/DCCBridge.cs` | 57 |

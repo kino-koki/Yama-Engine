@@ -637,7 +637,6 @@ namespace YamaEngine.Rendering
     {
         private readonly ScreenSpaceReflectionConfig _config;
         private Vector3[] _prevReconstructed;
-        private float[] _prevExposure;
         private int _prevWidth;
         private int _prevHeight;
         private bool _hasHistory;

@@ -1163,7 +1163,6 @@ namespace YamaEngine.VFX
         public int RandomStartColumn;
         public int RandomStartRow;
 
-        private float _frameTimer;
 
         public SubUVModule(int columns = 4, int rows = 4)
         {

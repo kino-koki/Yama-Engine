@@ -85,7 +85,6 @@ namespace YamaEngine.Network
         private float _rttSmoothFactor = 0.1f;
         private float _rttAccum;
         private int _rttSamples;
-        private float _jitterAccum;
         private int _jitterSamples;
 
         /// <summary>记录发送数据。</summary>

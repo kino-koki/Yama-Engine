@@ -807,7 +807,6 @@ namespace YamaEngine.Rendering
 
         private RHIBuffer? _vertexBuffer;
         private RHIBuffer? _strandBuffer;
-        private RHIBuffer? _lodBuffer;
         private RHIDescriptorHandle _vertexSRV;
         private RHIDescriptorHandle _strandSRV;
 

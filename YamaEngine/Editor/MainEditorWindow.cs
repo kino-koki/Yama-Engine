@@ -86,7 +86,6 @@ namespace YamaEngine.Editor
         // ── 布局 ──
         private bool _firstLayout = true;
         private string _layoutPath = "editor_layout.json";
-        private bool _dockingInitialized;
 
         // ── 弹窗状态 ──
         private bool _showOpenScene;

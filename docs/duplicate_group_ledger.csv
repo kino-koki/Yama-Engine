@@ -13,7 +13,7 @@
 7,渲染,ShadowMapSystem,YamaEngine/Rendering/ShadowMapSystem.cs,356,是,否,1,1,1,1,0,0,0,0,0,0,,活跃链(A1a引用)
 7,渲染,ShadowSystem,YamaEngine/Rendering/ShadowSystem.cs,1507,是,否,23,0,16,14,1,1,0,1,0,0,扩展,活跃链(A1a引用)
 8,渲染,RenderPipeline,YamaEngine/Rendering/RenderPipeline.cs,424,是,否,31,5,63,42,9,2,9,7,0,0,,活跃链(A1a引用)
-8,渲染,WorldRenderPipeline,YamaEngine/Rendering/WorldRenderPipeline.cs,1229,是,否,6,1,6,6,0,0,0,0,0,0,,活跃链(A1a引用)
+8,渲染,WorldRenderPipeline,YamaEngine/Rendering/WorldRenderPipeline.cs,1228,是,否,6,1,6,6,0,0,0,0,0,0,,活跃链(A1a引用)
 9,渲染,MicroClusterVirtualGeometry,YamaEngine/Rendering/MicroClusterVirtualGeometry.cs,2125,是,否,23,1,7,7,0,0,0,0,0,0,,活跃链(A1a引用)
 9,渲染,VirtualGeometry,YamaEngine/Rendering/VirtualGeometry.cs,214,是,否,7,1,0,0,0,0,0,1,0,0,,仅测试引用
 9,渲染,NaniteVirtualGeometryEnhanced,YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs,1104,是,否,13,0,2,1,0,1,0,1,1,1,,活跃链(A1a引用)
@@ -58,7 +58,7 @@
 25,网络,RPCSystem,YamaEngine/Network/RPCSystem.cs,1066,是,否,10,1,2,1,1,0,0,3,0,0,反射,活跃链(A1a引用)
 25,网络,NetworkRPCReal,YamaEngine/Network/NetworkRPCReal.cs,944,是,否,6,0,2,1,0,1,0,0,1,1,反射,活跃链(A1a引用)
 26,网络,NetworkCoreSystem,YamaEngine/Network/NetworkCoreSystem.cs,1889,是,否,18,2,10,7,1,0,2,1,0,0,,活跃链(A1a引用)
-26,网络,NetworkDebugSystem,YamaEngine/Network/NetworkDebugSystem.cs,929,是,否,7,1,0,0,0,0,0,0,0,0,扩展,待复核(假阴性风险:扩展)
+26,网络,NetworkDebugSystem,YamaEngine/Network/NetworkDebugSystem.cs,928,是,否,7,1,0,0,0,0,0,0,0,0,扩展,待复核(假阴性风险:扩展)
 27,音频,AudioSystem,YamaEngine/Audio/AudioSystem.cs,421,是,否,6,0,9,7,1,0,1,0,0,0,,活跃链(A1a引用)
 27,音频,AudioCoreSystem,YamaEngine/Audio/AudioCoreSystem.cs,955,是,否,8,5,4,4,0,0,0,0,0,0,PInvoke,活跃链(A1a引用)
 27,音频,FMODAudioSystem,YamaEngine/Audio/FMODAudioSystem.cs,589,是,否,7,0,2,1,0,1,0,0,1,1,PInvoke,活跃链(A1a引用)

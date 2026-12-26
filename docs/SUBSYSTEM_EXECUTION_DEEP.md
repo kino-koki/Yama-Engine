@@ -11,7 +11,7 @@
 - `im`：`new` 具体类型（显式安全构造或隐式无参构造）后调用 public 实例方法；
 - `ip`：`new` 具体类型后读取 public 实例属性，或 `default(struct)` 的 readonly 字段。
 
-- 新增覆盖 **73** 文件 / **39839** 行，共 **350** 条真实执行；
+- 新增覆盖 **73** 文件 / **39838** 行，共 **350** 条真实执行；
   候选未覆盖文件 91 个，其中 {'CI 实测诊断排除': 21, '无安全执行入口': 17, 'CI 全文件排除': 1}；每文件最多 12 条、ip 最多 2 条
 - 执行方式分布：{'sm': 38, 'im': 232, 'ip': 80}；覆盖子系统域 **26** 个
 
@@ -312,9 +312,9 @@
 | Rendering | `YamaEngine/Rendering/MultiResolutionRenderer.cs` | 301 | im | `YamaEngine.Rendering.ResolutionRegion.GetWeight` | `new global::YamaEngine.Rendering.ResolutionRegion().GetWeight(1f, 1f)` |
 | Rendering | `YamaEngine/Rendering/RenderGapAudit.cs` | 192 | im | `YamaEngine.Rendering.RenderGapReport.Summary` | `new global::YamaEngine.Rendering.RenderGapReport().Summary()` |
 | Rendering | `YamaEngine/Rendering/RenderGapAudit.cs` | 192 | ip | `YamaEngine.Rendering.RenderGapReport.GapCount` | `new global::YamaEngine.Rendering.RenderGapReport().GapCount` |
-| Rendering | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1061 | im | `YamaEngine.Rendering.HZBBuilder.Build` | `new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).Build(new float[] { 1f }, 1, 1)` |
-| Rendering | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1061 | im | `YamaEngine.Rendering.FSR2Upscaler.ResetHistory` | `new global::YamaEngine.Rendering.FSR2Upscaler(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).ResetHistory()` |
-| Rendering | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1061 | ip | `YamaEngine.Rendering.HZBBuilder.MipLevels` | `new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).MipLevels` |
+| Rendering | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1060 | im | `YamaEngine.Rendering.HZBBuilder.Build` | `new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).Build(new float[] { 1f }, 1, 1)` |
+| Rendering | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1060 | im | `YamaEngine.Rendering.FSR2Upscaler.ResetHistory` | `new global::YamaEngine.Rendering.FSR2Upscaler(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).ResetHistory()` |
+| Rendering | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1060 | ip | `YamaEngine.Rendering.HZBBuilder.MipLevels` | `new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).MipLevels` |
 | Rendering | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 1180 | im | `YamaEngine.Rendering.VSMPageTable.RequestPage` | `new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).RequestPage(1, 1, 1, 1, 1)` |
 | Rendering | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 1180 | im | `YamaEngine.Rendering.VSMPageTable.MarkPageResident` | `new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).MarkPageResident(1L)` |
 | Rendering | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 1180 | im | `YamaEngine.Rendering.VSMPageTable.MarkPageDirty` | `new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).MarkPageDirty(1L, 1)` |

@@ -44,7 +44,6 @@ namespace YamaEngine.Editor
         // ── 拖拽状态追踪 ──
         private bool _wasDragging;
         private Dictionary<Guid, TransformSnapshot> _preDragState;
-        private Vector2 _boxSelectStart;
         private bool _boxSelectActive;
 
         /// <summary>变换快照 (拖拽前记录)。</summary>

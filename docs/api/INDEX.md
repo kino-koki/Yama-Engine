@@ -38,11 +38,11 @@
 | [CodeEditing](by-subsystem/CodeEditing.md) | 8 | 74 | 557 | 5589 |
 | [Config](by-subsystem/Config.md) | 2 | 14 | 95 | 1036 |
 | [Core](by-subsystem/Core.md) | 24 | 185 | 1391 | 11401 |
-| [DCC](by-subsystem/DCC.md) | 7 | 61 | 388 | 5831 |
+| [DCC](by-subsystem/DCC.md) | 7 | 61 | 388 | 5830 |
 | [DataSystem](by-subsystem/DataSystem.md) | 9 | 66 | 595 | 5916 |
 | [Diagnostics](by-subsystem/Diagnostics.md) | 24 | 123 | 886 | 10804 |
 | [ECS](by-subsystem/ECS.md) | 19 | 130 | 967 | 10531 |
-| [Editor](by-subsystem/Editor.md) | 55 | 299 | 2368 | 30103 |
+| [Editor](by-subsystem/Editor.md) | 55 | 299 | 2368 | 30101 |
 | [GameFramework](by-subsystem/GameFramework.md) | 19 | 77 | 726 | 7022 |
 | [Gameplay](by-subsystem/Gameplay.md) | 82 | 2798 | 40868 | 256619 |
 | [IO](by-subsystem/IO.md) | 1 | 8 | 46 | 521 |
@@ -55,11 +55,11 @@
 | [Modeling](by-subsystem/Modeling.md) | 10 | 89 | 466 | 9783 |
 | [NPC](by-subsystem/NPC.md) | 25 | 118 | 701 | 6339 |
 | [NativeInterop](by-subsystem/NativeInterop.md) | 4 | 4 | 13 | 120 |
-| [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26874 |
+| [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26873 |
 | [Networking](by-subsystem/Networking.md) | 3 | 98 | 820 | 6976 |
 | [Packages](by-subsystem/Packages.md) | 2 | 18 | 111 | 856 |
 | [Particles](by-subsystem/Particles.md) | 16 | 266 | 1824 | 15670 |
-| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6323 | 67247 |
+| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6323 | 67246 |
 | [Platform](by-subsystem/Platform.md) | 7 | 47 | 839 | 5699 |
 | [Platforms](by-subsystem/Platforms.md) | 1 | 16 | 194 | 994 |
 | [PluginSystem](by-subsystem/PluginSystem.md) | 8 | 115 | 903 | 8070 |
@@ -69,7 +69,7 @@
 | [Projects](by-subsystem/Projects.md) | 1 | 2 | 11 | 126 |
 | [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11049 |
 | [Reality](by-subsystem/Reality.md) | 45 | 80 | 688 | 7967 |
-| [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9312 | 99141 |
+| [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9312 | 99137 |
 | [Runtime](by-subsystem/Runtime.md) | 13 | 100 | 641 | 10537 |
 | [Scenes](by-subsystem/Scenes.md) | 3 | 16 | 121 | 2245 |
 | [Scripting](by-subsystem/Scripting.md) | 23 | 224 | 1002 | 11028 |
@@ -79,7 +79,7 @@
 | [Skinning](by-subsystem/Skinning.md) | 3 | 7 | 44 | 403 |
 | [Testing](by-subsystem/Testing.md) | 16 | 57 | 230 | 2618 |
 | [UI](by-subsystem/UI.md) | 31 | 230 | 1753 | 14486 |
-| [VFX](by-subsystem/VFX.md) | 11 | 177 | 1509 | 9471 |
+| [VFX](by-subsystem/VFX.md) | 11 | 177 | 1509 | 9470 |
 | [VisualScript](by-subsystem/VisualScript.md) | 9 | 100 | 831 | 12580 |
 | [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2150 | 20797 |
 | [World](by-subsystem/World.md) | 8 | 142 | 1098 | 10793 |

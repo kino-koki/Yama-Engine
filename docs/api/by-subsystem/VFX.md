@@ -11,7 +11,7 @@
 | 类型声明 | 177 |
 | 公开/受保护成员 | 1509 |
 | 带 XML/行注释的类型 | 170 |
-| 源码行数（含注释与空行） | 9471 |
+| 源码行数（含注释与空行） | 9470 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -1441,7 +1441,7 @@
 
 ### 源文件 `YamaEngine/VFX/ParticleSystem.cs`
 
-该文件 2056 行；下列 42 个类型声明。
+该文件 2055 行；下列 42 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`
 
 #### `YamaEngine.VFX.ParticleSimulationSpace`
@@ -2011,15 +2011,15 @@
 | `bool Flipbook` | 1162 |  |
 | `int RandomStartColumn` | 1163 |  |
 | `int RandomStartRow` | 1164 |  |
-| `SubUVModule(int columns = 4, int rows = 4)` | 1168 |  |
-| `(int Column, int Row, float UVX, float UVY) GetCurrentFrame(float particleLife, float randomSeed)` | 1177 |  |
-| `float GetUSize()` | 1198 |  |
-| `float GetVSize()` | 1199 |  |
+| `SubUVModule(int columns = 4, int rows = 4)` | 1167 |  |
+| `(int Column, int Row, float UVX, float UVY) GetCurrentFrame(float particleLife, float randomSeed)` | 1176 |  |
+| `float GetUSize()` | 1197 |  |
+| `float GetVSize()` | 1198 |  |
 
 #### `YamaEngine.VFX.EventModule`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1203`
+- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1202`
 - 继承/泛型尾缀：`: ParticleModuleCore`
 - 公开/受保护成员：14
 - 命名空间：`YamaEngine.VFX`
@@ -2027,25 +2027,25 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `delegate void ParticleEventAction(ref Particle particle)` | 1205 |  |
-| `event ParticleEventAction OnParticleDeath` | 1207 |  |
-| `event ParticleEventAction OnParticleCollision` | 1208 |  |
-| `event ParticleEventAction OnParticleSpawn` | 1209 |  |
-| `bool FireOnDeath` | 1211 |  |
-| `bool FireOnCollision` | 1212 |  |
-| `bool FireOnSpawn` | 1213 |  |
-| `int MaxEventsPerFrame = 10` | 1214 |  |
-| `EventModule()` | 1217 |  |
-| `void NotifyDeath(ref Particle particle)` | 1223 |  |
-| `void NotifyCollision(ref Particle particle)` | 1232 |  |
-| `void NotifySpawn(ref Particle particle)` | 1241 |  |
-| `override void Update(float systemTime, float dt)` | 1249 |  |
-| `override void InitializeParticle(ref Particle particle, float randomSeed)` | 1254 |  |
+| `delegate void ParticleEventAction(ref Particle particle)` | 1204 |  |
+| `event ParticleEventAction OnParticleDeath` | 1206 |  |
+| `event ParticleEventAction OnParticleCollision` | 1207 |  |
+| `event ParticleEventAction OnParticleSpawn` | 1208 |  |
+| `bool FireOnDeath` | 1210 |  |
+| `bool FireOnCollision` | 1211 |  |
+| `bool FireOnSpawn` | 1212 |  |
+| `int MaxEventsPerFrame = 10` | 1213 |  |
+| `EventModule()` | 1216 |  |
+| `void NotifyDeath(ref Particle particle)` | 1222 |  |
+| `void NotifyCollision(ref Particle particle)` | 1231 |  |
+| `void NotifySpawn(ref Particle particle)` | 1240 |  |
+| `override void Update(float systemTime, float dt)` | 1248 |  |
+| `override void InitializeParticle(ref Particle particle, float randomSeed)` | 1253 |  |
 
 #### `YamaEngine.VFX.ParticleEmitter`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1267`
+- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1266`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：24
 - 命名空间：`YamaEngine.VFX`
@@ -2053,35 +2053,35 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 1270 |  |
-| `bool IsEnabled` | 1271 |  |
-| `EmitterShape Shape` | 1274 |  |
-| `float ConeAngle` | 1275 |  |
-| `float SphereRadius` | 1276 |  |
-| `Vector3 BoxSize` | 1277 |  |
-| `float PlaneWidth` | 1278 |  |
-| `float PlaneHeight` | 1279 |  |
-| `Vector3 PositionOffset` | 1280 |  |
-| `Vector3 RotationEuler` | 1281 |  |
-| `int MaxParticles` | 1284 |  |
-| `ParticleSimulationSpace SimulationSpace` | 1285 |  |
-| `VFXParticleRenderMode RenderMode` | 1288 |  |
-| `VFXParticleSortMode SortMode` | 1289 |  |
-| `bool CastShadows` | 1290 |  |
-| `bool ReceiveShadows` | 1291 |  |
-| `string MaterialAsset` | 1292 |  |
-| `string MeshAsset` | 1293 |  |
-| `float SystemTime` | 1296 |  |
-| `int ActiveParticleCount` | 1297 |  |
-| `Vector3 GetSpawnPosition(float randomSeed)` | 1300 | summary>生成粒子在指定形状内的位置。</summary> |
-| `void Tick(float dt)` | 1392 |  |
-| `void SetActiveCount(int count)` | 1398 |  |
-| `void Reset()` | 1403 |  |
+| `string Name` | 1269 |  |
+| `bool IsEnabled` | 1270 |  |
+| `EmitterShape Shape` | 1273 |  |
+| `float ConeAngle` | 1274 |  |
+| `float SphereRadius` | 1275 |  |
+| `Vector3 BoxSize` | 1276 |  |
+| `float PlaneWidth` | 1277 |  |
+| `float PlaneHeight` | 1278 |  |
+| `Vector3 PositionOffset` | 1279 |  |
+| `Vector3 RotationEuler` | 1280 |  |
+| `int MaxParticles` | 1283 |  |
+| `ParticleSimulationSpace SimulationSpace` | 1284 |  |
+| `VFXParticleRenderMode RenderMode` | 1287 |  |
+| `VFXParticleSortMode SortMode` | 1288 |  |
+| `bool CastShadows` | 1289 |  |
+| `bool ReceiveShadows` | 1290 |  |
+| `string MaterialAsset` | 1291 |  |
+| `string MeshAsset` | 1292 |  |
+| `float SystemTime` | 1295 |  |
+| `int ActiveParticleCount` | 1296 |  |
+| `Vector3 GetSpawnPosition(float randomSeed)` | 1299 | summary>生成粒子在指定形状内的位置。</summary> |
+| `void Tick(float dt)` | 1391 |  |
+| `void SetActiveCount(int count)` | 1397 |  |
+| `void Reset()` | 1402 |  |
 
 #### `YamaEngine.VFX.ParticleLODLevel`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1415`
+- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1414`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.VFX`
@@ -2089,17 +2089,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Level` | 1417 |  |
-| `float MaxDistance` | 1418 |  |
-| `float RateMultiplier` | 1419 |  |
-| `float SizeMultiplier` | 1420 |  |
-| `bool DisableTrails` | 1421 |  |
-| `bool DisableCollision` | 1422 |  |
+| `int Level` | 1416 |  |
+| `float MaxDistance` | 1417 |  |
+| `float RateMultiplier` | 1418 |  |
+| `float SizeMultiplier` | 1419 |  |
+| `bool DisableTrails` | 1420 |  |
+| `bool DisableCollision` | 1421 |  |
 
 #### `YamaEngine.VFX.ParticleLODSystem`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1426`
+- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1425`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.VFX`
@@ -2107,16 +2107,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `List<ParticleLODLevel> LODLevels = new List<ParticleLODLevel>` | 1428 |  |
-| `bool ForceLOD` | 1436 |  |
-| `int ForcedLODLevel` | 1437 |  |
-| `int CurrentLOD` | 1439 |  |
-| `ParticleLODLevel EvaluateLOD(float distance)` | 1441 |  |
+| `List<ParticleLODLevel> LODLevels = new List<ParticleLODLevel>` | 1427 |  |
+| `bool ForceLOD` | 1435 |  |
+| `int ForcedLODLevel` | 1436 |  |
+| `int CurrentLOD` | 1438 |  |
+| `ParticleLODLevel EvaluateLOD(float distance)` | 1440 |  |
 
 #### `YamaEngine.VFX.BoundingFrustum`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1468`
+- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1467`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.VFX`
@@ -2124,15 +2124,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Matrix4x4 Matrix` | 1470 |  |
-| `BoundingFrustum(Matrix4x4 viewProjection)` | 1472 |  |
-| `bool Contains(Vector3 point)` | 1477 |  |
-| `ContainmentType IntersectsSphere(Vector3 center, float radius)` | 1488 |  |
+| `Matrix4x4 Matrix` | 1469 |  |
+| `BoundingFrustum(Matrix4x4 viewProjection)` | 1471 |  |
+| `bool Contains(Vector3 point)` | 1476 |  |
+| `ContainmentType IntersectsSphere(Vector3 center, float radius)` | 1487 |  |
 
 #### `YamaEngine.VFX.ContainmentType`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1504`
+- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1503`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.VFX`
@@ -2141,7 +2141,7 @@
 #### `YamaEngine.VFX.ParticleCullingSystem`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1512`
+- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1511`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.VFX`
@@ -2149,21 +2149,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float MaxDistance` | 1514 |  |
-| `float MinScreenSize` | 1515 |  |
-| `bool EnableFrustumCulling` | 1516 |  |
-| `bool EnableDistanceCulling` | 1517 |  |
-| `bool EnableScreenSizeCulling` | 1518 |  |
-| `BoundingFrustum CurrentFrustum` | 1519 |  |
-| `int CulledCount` | 1520 |  |
-| `int TotalChecked` | 1521 |  |
-| `bool IsVisible(ref Particle particle, Vector3 cameraPos, ref Matrix4x4 viewProj)` | 1523 |  |
-| `void ResetStats()` | 1551 |  |
+| `float MaxDistance` | 1513 |  |
+| `float MinScreenSize` | 1514 |  |
+| `bool EnableFrustumCulling` | 1515 |  |
+| `bool EnableDistanceCulling` | 1516 |  |
+| `bool EnableScreenSizeCulling` | 1517 |  |
+| `BoundingFrustum CurrentFrustum` | 1518 |  |
+| `int CulledCount` | 1519 |  |
+| `int TotalChecked` | 1520 |  |
+| `bool IsVisible(ref Particle particle, Vector3 cameraPos, ref Matrix4x4 viewProj)` | 1522 |  |
+| `void ResetStats()` | 1550 |  |
 
 #### `YamaEngine.VFX.ParticlePool`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1563`
+- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1562`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.VFX`
@@ -2171,22 +2171,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Capacity` | 1571 |  |
-| `int AliveCount` | 1572 |  |
-| `int DeadCount` | 1573 |  |
-| `float Utilization` | 1574 |  |
-| `Span<Particle> Particles` | 1575 |  |
-| `ParticlePool(int capacity)` | 1577 |  |
-| `bool TrySpawn(out int index, out Particle particle)` | 1593 | summary>从池中获取一个死亡粒子槽位，返回索引和引用。</summary> |
-| `void Kill(int index)` | 1620 | summary>杀死一个粒子。</summary> |
-| `void KillDeadParticles()` | 1631 | summary>批量杀死。</summary> |
-| `List<int> GetAliveIndices(List<int> buffer)` | 1644 | summary>获取活着的粒子索引列表。</summary> |
-| `void Reset()` | 1656 | summary>重置池。</summary> |
+| `int Capacity` | 1570 |  |
+| `int AliveCount` | 1571 |  |
+| `int DeadCount` | 1572 |  |
+| `float Utilization` | 1573 |  |
+| `Span<Particle> Particles` | 1574 |  |
+| `ParticlePool(int capacity)` | 1576 |  |
+| `bool TrySpawn(out int index, out Particle particle)` | 1592 | summary>从池中获取一个死亡粒子槽位，返回索引和引用。</summary> |
+| `void Kill(int index)` | 1619 | summary>杀死一个粒子。</summary> |
+| `void KillDeadParticles()` | 1630 | summary>批量杀死。</summary> |
+| `List<int> GetAliveIndices(List<int> buffer)` | 1643 | summary>获取活着的粒子索引列表。</summary> |
+| `void Reset()` | 1655 | summary>重置池。</summary> |
 
 #### `YamaEngine.VFX.ParticleSystem`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1676`
+- 声明位置：`YamaEngine/VFX/ParticleSystem.cs:1675`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：38
 - 命名空间：`YamaEngine.VFX`
@@ -2194,44 +2194,44 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string SystemName` | 1679 |  |
-| `bool IsPlaying` | 1680 |  |
-| `bool IsPaused` | 1681 |  |
-| `ParticleComputeMode ComputeMode` | 1682 |  |
-| `bool Looping` | 1683 |  |
-| `float Duration` | 1684 |  |
-| `readonly List<ParticleEmitter> Emitters = new List<ParticleEmitter>()` | 1686 |  |
-| `readonly List<ParticleModuleCore> Modules = new List<ParticleModuleCore>()` | 1687 |  |
-| `readonly List<ParticleModuleCore> SpawnModules = new List<ParticleModuleCore>()` | 1688 |  |
-| `readonly List<ParticleModuleCore> UpdateModules = new List<ParticleModuleCore>()` | 1689 |  |
-| `readonly List<ParticleModuleCore> RenderModules = new List<ParticleModuleCore>()` | 1690 |  |
-| `int MaxTotalParticles` | 1693 |  |
-| `ParticlePool Pool` | 1694 |  |
-| `ParticleLODSystem LODSystem` | 1697 |  |
-| `ParticleCullingSystem CullingSystem` | 1698 |  |
-| `float SystemTime` | 1701 |  |
-| `int TotalActiveParticles` | 1702 |  |
-| `Vector3 WorldPosition` | 1703 |  |
-| `Quaternion WorldRotation` | 1704 |  |
-| `int TotalSpawnedThisFrame` | 1707 |  |
-| `int TotalKilledThisFrame` | 1708 |  |
-| `float LastFrameGPUTime` | 1709 |  |
-| `float LastFrameCPUTime` | 1710 |  |
-| `ParticleSystem(int maxParticles = 50000)` | 1716 |  |
-| `void AddEmitter(ParticleEmitter emitter)` | 1723 | summary>添加发射器。</summary> |
-| `void AddModule(ParticleModuleCore module)` | 1729 | summary>添加模块 (自动分类到对应管线阶段)。</summary> |
-| `bool RemoveModule(ParticleModuleCore module)` | 1750 | summary>移除模块。</summary> |
-| `T FindModule<T>(string name) where T : ParticleModuleCoreCore` | 1761 | summary>按名称查找模块。</summary> |
-| `void Play()` | 1772 | summary>播放系统。</summary> |
-| `void Pause()` | 1779 | summary>暂停系统。</summary> |
-| `void Stop()` | 1785 | summary>停止并重置系统。</summary> |
-| `void Reset()` | 1793 | summary>重置系统。</summary> |
-| `void Update(float dt, Vector3 cameraPosition, ref Matrix4x4 viewProjection)` | 1812 | summary> |
-| `ref Particle GetParticleRef(int index)` | 1971 |  |
-| `void SetParticle(int index, in Particle particle)` | 1978 |  |
-| `void GetVisibleParticles(Vector3 cameraPos, ref Matrix4x4 viewProj, List<int> visibleIndices)` | 1984 | summary>获取排序后的可见粒子列表 (用于渲染)。</summary> |
-| `void SwitchToGPU()` | 2035 | summary>切换到 GPU 计算模式。</summary> |
-| `void SwitchToCPU()` | 2043 | summary>切换到 CPU 计算模式。</summary> |
+| `string SystemName` | 1678 |  |
+| `bool IsPlaying` | 1679 |  |
+| `bool IsPaused` | 1680 |  |
+| `ParticleComputeMode ComputeMode` | 1681 |  |
+| `bool Looping` | 1682 |  |
+| `float Duration` | 1683 |  |
+| `readonly List<ParticleEmitter> Emitters = new List<ParticleEmitter>()` | 1685 |  |
+| `readonly List<ParticleModuleCore> Modules = new List<ParticleModuleCore>()` | 1686 |  |
+| `readonly List<ParticleModuleCore> SpawnModules = new List<ParticleModuleCore>()` | 1687 |  |
+| `readonly List<ParticleModuleCore> UpdateModules = new List<ParticleModuleCore>()` | 1688 |  |
+| `readonly List<ParticleModuleCore> RenderModules = new List<ParticleModuleCore>()` | 1689 |  |
+| `int MaxTotalParticles` | 1692 |  |
+| `ParticlePool Pool` | 1693 |  |
+| `ParticleLODSystem LODSystem` | 1696 |  |
+| `ParticleCullingSystem CullingSystem` | 1697 |  |
+| `float SystemTime` | 1700 |  |
+| `int TotalActiveParticles` | 1701 |  |
+| `Vector3 WorldPosition` | 1702 |  |
+| `Quaternion WorldRotation` | 1703 |  |
+| `int TotalSpawnedThisFrame` | 1706 |  |
+| `int TotalKilledThisFrame` | 1707 |  |
+| `float LastFrameGPUTime` | 1708 |  |
+| `float LastFrameCPUTime` | 1709 |  |
+| `ParticleSystem(int maxParticles = 50000)` | 1715 |  |
+| `void AddEmitter(ParticleEmitter emitter)` | 1722 | summary>添加发射器。</summary> |
+| `void AddModule(ParticleModuleCore module)` | 1728 | summary>添加模块 (自动分类到对应管线阶段)。</summary> |
+| `bool RemoveModule(ParticleModuleCore module)` | 1749 | summary>移除模块。</summary> |
+| `T FindModule<T>(string name) where T : ParticleModuleCoreCore` | 1760 | summary>按名称查找模块。</summary> |
+| `void Play()` | 1771 | summary>播放系统。</summary> |
+| `void Pause()` | 1778 | summary>暂停系统。</summary> |
+| `void Stop()` | 1784 | summary>停止并重置系统。</summary> |
+| `void Reset()` | 1792 | summary>重置系统。</summary> |
+| `void Update(float dt, Vector3 cameraPosition, ref Matrix4x4 viewProjection)` | 1811 | summary> |
+| `ref Particle GetParticleRef(int index)` | 1970 |  |
+| `void SetParticle(int index, in Particle particle)` | 1977 |  |
+| `void GetVisibleParticles(Vector3 cameraPos, ref Matrix4x4 viewProj, List<int> visibleIndices)` | 1983 | summary>获取排序后的可见粒子列表 (用于渲染)。</summary> |
+| `void SwitchToGPU()` | 2034 | summary>切换到 GPU 计算模式。</summary> |
+| `void SwitchToCPU()` | 2042 | summary>切换到 CPU 计算模式。</summary> |
 
 ### 源文件 `YamaEngine/VFX/PostProcessSystem.cs`
 
