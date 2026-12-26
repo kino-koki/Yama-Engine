@@ -1,14 +1,14 @@
 # 签名倒排索引 · `YamaEngine.Tests`
 
-> 3425 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 3422 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 3425 |
-| 不同成员名 | 3268 |
+| 签名条数 | 3422 |
+| 不同成员名 | 3265 |
 | 涉及类型 | 245 |
 
 ---
@@ -1143,8 +1143,8 @@
 | `TestDecisionMakerUpdate` | `AIControllerDepthTests` | `static void TestDecisionMakerUpdate()` | `YamaEngine.Tests/AIControllerDepthTests.cs` | 403 |
 | `TestDeepCopyIndependence` | `DataAssetDepthTests` | `static void TestDeepCopyIndependence()` | `YamaEngine.Tests/DataAssetDepthTests.cs` | 111 |
 | `TestDeepKindCounts` | `SubsystemExecutionDeepTests` | `static void TestDeepKindCounts()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 20 |
-| `TestDeepNoDiagnostics` | `SubsystemExecutionDeepTests` | `static void TestDeepNoDiagnostics()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 548 |
-| `TestDeepRunAllAndDiagnostics` | `SubsystemExecutionDeepTests` | `static void TestDeepRunAllAndDiagnostics()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 558 |
+| `TestDeepNoDiagnostics` | `SubsystemExecutionDeepTests` | `static void TestDeepNoDiagnostics()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 509 |
+| `TestDeepRunAllAndDiagnostics` | `SubsystemExecutionDeepTests` | `static void TestDeepRunAllAndDiagnostics()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 519 |
 | `TestDeepRun_000_010` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_000_010()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 39 |
 | `TestDeepRun_010_020` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_010_020()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 52 |
 | `TestDeepRun_020_030` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_020_030()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 65 |
@@ -1180,10 +1180,7 @@
 | `TestDeepRun_320_330` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_320_330()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 455 |
 | `TestDeepRun_330_340` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_330_340()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 468 |
 | `TestDeepRun_340_350` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_340_350()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 481 |
-| `TestDeepRun_350_360` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_350_360()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 494 |
-| `TestDeepRun_360_370` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_360_370()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 507 |
-| `TestDeepRun_370_371` | `SubsystemExecutionDeepTests` | `static void TestDeepRun_370_371()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 520 |
-| `TestDeepSecondRunDoesNotThrow` | `SubsystemExecutionDeepTests` | `static void TestDeepSecondRunDoesNotThrow()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 533 |
+| `TestDeepSecondRunDoesNotThrow` | `SubsystemExecutionDeepTests` | `static void TestDeepSecondRunDoesNotThrow()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 494 |
 | `TestDeepShape` | `SubsystemExecutionDeepTests` | `static void TestDeepShape()` | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 11 |
 | `TestDefaultClipModeDisabled` | `CanvasItemClipTests` | `static void TestDefaultClipModeDisabled()` | `YamaEngine.Tests/CanvasItemClipTests.cs` | 43 |
 | `TestDefaultDeferredGraphHasFourPasses` | `DeferredRenderTests` | `static void TestDefaultDeferredGraphHasFourPasses()` | `YamaEngine.Tests/DeferredRenderTests.cs` | 187 |

@@ -11,9 +11,9 @@
 - `im`：`new` 具体类型（显式安全构造或隐式无参构造）后调用 public 实例方法；
 - `ip`：`new` 具体类型后读取 public 实例属性，或 `default(struct)` 的 readonly 字段。
 
-- 新增覆盖 **74** 文件 / **40286** 行，共 **371** 条真实执行；
-  候选未覆盖文件 91 个，其中 {'无安全执行入口': 17}；每文件最多 12 条、ip 最多 2 条
-- 执行方式分布：{'sm': 39, 'im': 250, 'ip': 82}；覆盖子系统域 **26** 个
+- 新增覆盖 **73** 文件 / **39840** 行，共 **350** 条真实执行；
+  候选未覆盖文件 91 个，其中 {'CI 实测诊断排除': 21, '无安全执行入口': 17, 'CI 全文件排除': 1}；每文件最多 12 条、ip 最多 2 条
+- 执行方式分布：{'sm': 38, 'im': 232, 'ip': 80}；覆盖子系统域 **26** 个
 
 ## 安全筛选
 
@@ -42,9 +42,7 @@
 | AI | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 809 | im | `YamaEngine.AI.AABBOcclusionChecker.IsOccluded` | `new global::YamaEngine.AI.AABBOcclusionChecker().IsOccluded(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)` |
 | AI | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 809 | im | `YamaEngine.AI.PerceptionFilter.HearingStrength` | `new global::YamaEngine.AI.PerceptionFilter().HearingStrength(global::System.Numerics.Vector3.One, 1f, global::System.Numerics.Vector3.One, 1f)` |
 | AI | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 809 | im | `YamaEngine.AI.EnhancedSightSense.Update` | `new global::YamaEngine.AI.EnhancedSightSense().Update(new global::YamaEngine.AI.EnhancedPerceptionComponent(), 1f, 1f)` |
-| AI | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 809 | im | `YamaEngine.AI.EnhancedSightSense.DebugDraw` | `new global::YamaEngine.AI.EnhancedSightSense().DebugDraw(new global::YamaEngine.AI.EnhancedPerceptionComponent(), new global::YamaEngine.AI.PerceptionDebugDraw())` |
 | AI | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 809 | im | `YamaEngine.AI.EnhancedHearingSense.Update` | `new global::YamaEngine.AI.EnhancedHearingSense().Update(new global::YamaEngine.AI.EnhancedPerceptionComponent(), 1f, 1f)` |
-| AI | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 809 | im | `YamaEngine.AI.EnhancedHearingSense.DebugDraw` | `new global::YamaEngine.AI.EnhancedHearingSense().DebugDraw(new global::YamaEngine.AI.EnhancedPerceptionComponent(), new global::YamaEngine.AI.PerceptionDebugDraw())` |
 | AI | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 809 | im | `YamaEngine.AI.EnhancedSmellSense.DropScent` | `new global::YamaEngine.AI.EnhancedSmellSense().DropScent(1, global::System.Numerics.Vector3.One, 1f)` |
 | AI | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 809 | im | `YamaEngine.AI.EnhancedSmellSense.Update` | `new global::YamaEngine.AI.EnhancedSmellSense().Update(new global::YamaEngine.AI.EnhancedPerceptionComponent(), 1f, 1f)` |
 | AI | `YamaEngine/AI/LLMConfigFactory.cs` | 69 | sm | `YamaEngine.AI.LLMConfigFactory.Qwen` | `global::YamaEngine.AI.LLMConfigFactory.Qwen("{}", "{}")` |
@@ -61,13 +59,9 @@
 | Animation | `YamaEngine/Animation/AnimationRetargetingReal.cs` | 755 | ip | `YamaEngine.Animation.BoneMappingReal.TargetBoneIndex` | `new global::YamaEngine.Animation.BoneMappingReal().TargetBoneIndex` |
 | Animation | `YamaEngine/Animation/BlendSpace3DSystem.cs` | 410 | ip | `YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D.Clip` | `new global::YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D(new global::YamaEngine.Animation.AnimationClip(), global::System.Numerics.Vector3.One).Clip` |
 | Animation | `YamaEngine/Animation/BlendSpace3DSystem.cs` | 410 | ip | `YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D.Position` | `new global::YamaEngine.Animation.BlendSpaces.BlendSpaceSample3D(new global::YamaEngine.Animation.AnimationClip(), global::System.Numerics.Vector3.One).Position` |
-| Assets | `YamaEngine/Assets/Importers/AlembicImporter.cs` | 970 | im | `YamaEngine.Assets.Importers.AlembicImporterAdapter.Import` | `new global::YamaEngine.Assets.Importers.AlembicImporterAdapter().Import("{}")` |
 | Assets | `YamaEngine/Assets/Importers/AlembicImporter.cs` | 970 | ip | `YamaEngine.Assets.Importers.AlembicImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.AlembicImporterAdapter().SupportedExtensions` |
-| Assets | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1256 | im | `YamaEngine.Assets.Importers.AnimationImporterAdapter.Import` | `new global::YamaEngine.Assets.Importers.AnimationImporterAdapter().Import("{}")` |
 | Assets | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1256 | ip | `YamaEngine.Assets.Importers.AnimationImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.AnimationImporterAdapter().SupportedExtensions` |
-| Assets | `YamaEngine/Assets/Importers/PLYImporter.cs` | 949 | im | `YamaEngine.Assets.Importers.PLYImporterAdapter.Import` | `new global::YamaEngine.Assets.Importers.PLYImporterAdapter().Import("{}")` |
 | Assets | `YamaEngine/Assets/Importers/PLYImporter.cs` | 949 | ip | `YamaEngine.Assets.Importers.PLYImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.PLYImporterAdapter().SupportedExtensions` |
-| Assets | `YamaEngine/Assets/Importers/STLImporter.cs` | 619 | im | `YamaEngine.Assets.Importers.STLImporterAdapter.Import` | `new global::YamaEngine.Assets.Importers.STLImporterAdapter().Import("{}")` |
 | Assets | `YamaEngine/Assets/Importers/STLImporter.cs` | 619 | ip | `YamaEngine.Assets.Importers.STLImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.STLImporterAdapter().SupportedExtensions` |
 | Audio | `YamaEngine/Audio/AudioMixer.cs` | 153 | im | `YamaEngine.Audio.Audio3DSpatializer.SetListener` | `new global::YamaEngine.Audio.Audio3DSpatializer().SetListener(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)` |
 | Audio | `YamaEngine/Audio/AudioMixer.cs` | 153 | im | `YamaEngine.Audio.Audio3DSpatializer.CalculateDoppler` | `new global::YamaEngine.Audio.Audio3DSpatializer().CalculateDoppler(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, 1f)` |
@@ -87,12 +81,7 @@
 | Audio | `YamaEngine/Audio/AudioSoundSystem.cs` | 550 | ip | `YamaEngine.Audio.Middleware.MWAudioSound.MinLoopCount` | `new global::YamaEngine.Audio.Middleware.MWAudioSound().MinLoopCount` |
 | Audio | `YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs` | 413 | im | `YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.SetParameter` | `new global::YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).SetParameter("{}", 1f)` |
 | Audio | `YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs` | 413 | im | `YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.Trigger` | `new global::YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).Trigger()` |
-| Audio | `YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs` | 413 | im | `YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.ReadInput` | `new global::YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).ReadInput(new global::YamaEngine.Audio.MetaSounds.MetaSoundNode(), 1, 1)` |
-| Audio | `YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs` | 413 | im | `YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.Eval` | `new global::YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).Eval(new global::YamaEngine.Audio.MetaSounds.MetaSoundNode(), 1, 1)` |
 | Audio | `YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs` | 413 | im | `YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.IsTriggered` | `new global::YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).IsTriggered(new global::YamaEngine.Audio.MetaSounds.MetaSoundNode(), 1, 1)` |
-| Audio | `YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs` | 413 | im | `YamaEngine.Audio.MetaSounds.MetaSoundVoice.ReadSamples` | `new global::YamaEngine.Audio.MetaSounds.MetaSoundVoice(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).ReadSamples(new float[] { 1f }, 1, 1)` |
-| Audio | `YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs` | 413 | im | `YamaEngine.Audio.MetaSounds.MetaSoundVoice.RenderInto` | `new global::YamaEngine.Audio.MetaSounds.MetaSoundVoice(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).RenderInto(new float[] { 1f }, 1, 1, 1)` |
-| Audio | `YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs` | 413 | im | `YamaEngine.Audio.MetaSounds.MetaSoundVoice.RenderToClip` | `new global::YamaEngine.Audio.MetaSounds.MetaSoundVoice(new global::YamaEngine.Audio.MetaSounds.MetaSoundGraph(), 1.0).RenderToClip(1f, 1)` |
 | Build | `YamaEngine/Build/AdvancedBuildValidationAndCodeHealth.cs` | 104 | sm | `YamaEngine.Build.AdvancedCodeHealthAnalyzer.AnalyzeText` | `global::YamaEngine.Build.AdvancedCodeHealthAnalyzer.AnalyzeText("{}", "{}")` |
 | Build | `YamaEngine/Build/AdvancedBuildValidationAndCodeHealth.cs` | 104 | im | `YamaEngine.Build.AdvancedBuildValidationPipeline.RequireSetting` | `new global::YamaEngine.Build.AdvancedBuildValidationPipeline().RequireSetting("{}", "{}")` |
 | Build | `YamaEngine/Build/AdvancedBuildValidationAndCodeHealth.cs` | 104 | ip | `YamaEngine.Build.BuildValidationReport.Success` | `new global::YamaEngine.Build.BuildValidationReport().Success` |
@@ -187,7 +176,6 @@
 | NPC | `YamaEngine/NPC/NpcDecisionSystem.cs` | 192 | im | `YamaEngine.NPC.NpcDecisionSystem.OnCreate` | `new global::YamaEngine.NPC.NpcDecisionSystem().OnCreate()` |
 | NPC | `YamaEngine/NPC/NpcDecisionSystem.cs` | 192 | im | `YamaEngine.NPC.NpcDecisionSystem.OnDestroy` | `new global::YamaEngine.NPC.NpcDecisionSystem().OnDestroy()` |
 | NPC | `YamaEngine/NPC/NpcDecisionSystem.cs` | 192 | im | `YamaEngine.NPC.NpcDecisionSystem.OnUpdate` | `new global::YamaEngine.NPC.NpcDecisionSystem().OnUpdate(1f)` |
-| NPC | `YamaEngine/NPC/NpcDecisionSystem.cs` | 192 | im | `YamaEngine.NPC.NpcDecisionSystem.RegisterNpc` | `new global::YamaEngine.NPC.NpcDecisionSystem().RegisterNpc(new global::YamaEngine.NPC.NpcCharacter())` |
 | NPC | `YamaEngine/NPC/NpcDecisionSystem.cs` | 192 | ip | `YamaEngine.NPC.NpcDecisionSystem.NpcCount` | `new global::YamaEngine.NPC.NpcDecisionSystem().NpcCount` |
 | NPC | `YamaEngine/NPC/Runtime/NpcRuntimeAdapter.cs` | 142 | im | `YamaEngine.NPC.Runtime.NpcCharacterHost.DescribePersona` | `new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).DescribePersona("{}")` |
 | NPC | `YamaEngine/NPC/Runtime/NpcRuntimeAdapter.cs` | 142 | im | `YamaEngine.NPC.Runtime.NpcCharacterHost.ReadValence` | `new global::YamaEngine.NPC.Runtime.NpcCharacterHost(new global::YamaEngine.NPC.NpcWorld()).ReadValence("{}")` |
@@ -287,7 +275,6 @@
 | Physics | `YamaEngine/Physics/RopeSimulationSystem.cs` | 623 | im | `YamaEngine.Physics.RopeSimulationSystem.ApplyImpulse` | `new global::YamaEngine.Physics.RopeSimulationSystem().ApplyImpulse(1, global::System.Numerics.Vector3.One)` |
 | Physics | `YamaEngine/Physics/RopeSimulationSystem.cs` | 623 | im | `YamaEngine.Physics.RopeSimulationSystem.ApplyForce` | `new global::YamaEngine.Physics.RopeSimulationSystem().ApplyForce(1, global::System.Numerics.Vector3.One, 1f)` |
 | Physics | `YamaEngine/Physics/RopeSimulationSystem.cs` | 623 | im | `YamaEngine.Physics.RopeSimulationSystem.GetPositions` | `new global::YamaEngine.Physics.RopeSimulationSystem().GetPositions()` |
-| Physics | `YamaEngine/Physics/UnityJointSystem.cs` | 446 | sm | `YamaEngine.Physics.UnityFixedJoint.Create` | `global::YamaEngine.Physics.UnityFixedJoint.Create(default(global::YamaEngine.Physics.PhysicsSystemHandle), 1u, 1u)` |
 | PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.PatchContext.SetReturnValue` | `new global::YamaEngine.PluginSystem.PatchContext().SetReturnValue(null)` |
 | PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | im | `YamaEngine.PluginSystem.PatchContext.SetArgument` | `new global::YamaEngine.PluginSystem.PatchContext().SetArgument(1, null)` |
 | PluginSystem | `YamaEngine/PluginSystem/ContentPatchSystem.cs` | 806 | ip | `YamaEngine.PluginSystem.PatchContext.ReturnValue` | `new global::YamaEngine.PluginSystem.PatchContext().ReturnValue` |
@@ -298,9 +285,7 @@
 | Reality | `YamaEngine/Reality/YrFluidRigid.cs` | 74 | sm | `YamaEngine.Reality.YrFluidRigid.SurfaceVelocity` | `global::YamaEngine.Reality.YrFluidRigid.SurfaceVelocity(new global::YamaEngine.Reality.RigidBody3D(), default(global::YamaEngine.Reality.RVec3))` |
 | Reality | `YamaEngine/Reality/YrShapeMatch.cs` | 125 | im | `YamaEngine.Reality.YrShapeMatch.Solve` | `new global::YamaEngine.Reality.YrShapeMatch().Solve(new float[] { 1f }, new float[] { 1f }, new float[] { 1f })` |
 | Reality | `YamaEngine/Reality/YrShapeMatch.cs` | 125 | ip | `YamaEngine.Reality.YrShapeMatch.Count` | `new global::YamaEngine.Reality.YrShapeMatch().Count` |
-| Reality | `YamaEngine/Reality/YrVolumeConstraint.cs` | 106 | im | `YamaEngine.Reality.YrVolumeConstraint.Volume` | `new global::YamaEngine.Reality.YrVolumeConstraint().Volume(1, new float[] { 1f }, new float[] { 1f }, new float[] { 1f })` |
 | Reality | `YamaEngine/Reality/YrVolumeConstraint.cs` | 106 | im | `YamaEngine.Reality.YrVolumeConstraint.TotalVolume` | `new global::YamaEngine.Reality.YrVolumeConstraint().TotalVolume(new float[] { 1f }, new float[] { 1f }, new float[] { 1f })` |
-| Reality | `YamaEngine/Reality/YrVolumeConstraint.cs` | 106 | im | `YamaEngine.Reality.YrVolumeConstraint.Gradients` | `new global::YamaEngine.Reality.YrVolumeConstraint().Gradients(1, new float[] { 1f }, new float[] { 1f }, new float[] { 1f })` |
 | Reality | `YamaEngine/Reality/YrVolumeConstraint.cs` | 106 | ip | `YamaEngine.Reality.YrVolumeConstraint.TetrahedronCount` | `new global::YamaEngine.Reality.YrVolumeConstraint().TetrahedronCount` |
 | Reality | `YamaEngine/Reality/YrVolumeConstraint.cs` | 106 | ip | `YamaEngine.Reality.YrVolumeConstraint.Compliance` | `new global::YamaEngine.Reality.YrVolumeConstraint().Compliance` |
 | Rendering | `YamaEngine/Rendering/DepthOfFieldProcessor.cs` | 264 | im | `YamaEngine.Rendering.DOFProcessorConfig.ComputeCoCPhysical` | `new global::YamaEngine.Rendering.DOFProcessorConfig().ComputeCoCPhysical(1f, 1f, 1f, 1f)` |
@@ -328,7 +313,6 @@
 | Rendering | `YamaEngine/Rendering/RenderGapAudit.cs` | 192 | im | `YamaEngine.Rendering.RenderGapReport.Summary` | `new global::YamaEngine.Rendering.RenderGapReport().Summary()` |
 | Rendering | `YamaEngine/Rendering/RenderGapAudit.cs` | 192 | ip | `YamaEngine.Rendering.RenderGapReport.GapCount` | `new global::YamaEngine.Rendering.RenderGapReport().GapCount` |
 | Rendering | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1061 | im | `YamaEngine.Rendering.HZBBuilder.Build` | `new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).Build(new float[] { 1f }, 1, 1)` |
-| Rendering | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1061 | im | `YamaEngine.Rendering.HZBBuilder.SampleDepth` | `new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).SampleDepth(1, 1f, 1f)` |
 | Rendering | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1061 | im | `YamaEngine.Rendering.FSR2Upscaler.ResetHistory` | `new global::YamaEngine.Rendering.FSR2Upscaler(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).ResetHistory()` |
 | Rendering | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1061 | ip | `YamaEngine.Rendering.HZBBuilder.MipLevels` | `new global::YamaEngine.Rendering.HZBBuilder(new global::YamaEngine.Rendering.ScreenSpaceReflectionConfig()).MipLevels` |
 | Rendering | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 1180 | im | `YamaEngine.Rendering.VSMPageTable.RequestPage` | `new global::YamaEngine.Rendering.VSMPageTable(new global::YamaEngine.Rendering.SparseShadowAtlasConfig()).RequestPage(1, 1, 1, 1, 1)` |
@@ -360,11 +344,6 @@
 | Root | `YamaEngine/EngineApplication.cs` | 1831 | ip | `YamaEngine.EngineApplication.AssetDatabase` | `new global::YamaEngine.EngineApplication().AssetDatabase` |
 | Root | `YamaEngine/EngineApplication.cs` | 1831 | ip | `YamaEngine.EngineApplication.Config` | `new global::YamaEngine.EngineApplication().Config` |
 | Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | im | `YamaEngine.Runtime.AsyncComputeManager.Start` | `new global::YamaEngine.Runtime.AsyncComputeManager().Start()` |
-| Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | im | `YamaEngine.Runtime.AsyncComputeManager.Stop` | `new global::YamaEngine.Runtime.AsyncComputeManager().Stop()` |
-| Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | im | `YamaEngine.Runtime.AsyncComputeManager.GetStats` | `new global::YamaEngine.Runtime.AsyncComputeManager().GetStats()` |
-| Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | im | `YamaEngine.Runtime.AsyncComputeManager.Dispose` | `new global::YamaEngine.Runtime.AsyncComputeManager().Dispose()` |
-| Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | ip | `YamaEngine.Runtime.AsyncComputeManager.ComputeQueue` | `new global::YamaEngine.Runtime.AsyncComputeManager().ComputeQueue` |
-| Runtime | `YamaEngine/Runtime/AsyncComputeManager.cs` | 697 | ip | `YamaEngine.Runtime.AsyncComputeManager.GraphScheduler` | `new global::YamaEngine.Runtime.AsyncComputeManager().GraphScheduler` |
 | Testing | `YamaEngine/Testing/AdvancedAutomationAndBenchmarking.cs` | 123 | im | `YamaEngine.Testing.AdvancedAutomationRunner.Run` | `new global::YamaEngine.Testing.AdvancedAutomationRunner().Run(new global::YamaEngine.Testing.AutomationRunFilter())` |
 | UI | `YamaEngine/UI/CPUParticles2D.cs` | 272 | im | `YamaEngine.UI.ColorRamp.AddStop` | `new global::YamaEngine.UI.ColorRamp().AddStop(1f, global::System.Numerics.Vector4.One)` |
 | UI | `YamaEngine/UI/CPUParticles2D.cs` | 272 | im | `YamaEngine.UI.ColorRamp.Sample` | `new global::YamaEngine.UI.ColorRamp().Sample(1f)` |

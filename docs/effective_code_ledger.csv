@@ -580,7 +580,7 @@ YamaEngine/Physics/Innovations/AdaptiveSubstepper.cs,A,A1,A1a,92,1,1,0,0,0
 YamaEngine/Physics/Innovations/OriginShiftCoordinator.cs,A,A1,A1a,67,1,1,0,0,0
 YamaEngine/Physics/Innovations/SmartEdgeFilterSettings.cs,A,A1,A1b,57,2,2,1,1,0
 YamaEngine/Physics/Innovations/StackStabilizer.cs,A,A1,A1a,73,1,1,0,0,0
-YamaEngine/Physics/JoltPhysicsBridge.cs,A,A1,A1a,1128,22,14,0,1,0
+YamaEngine/Physics/JoltPhysicsBridge.cs,A,A1,A1a,1128,22,13,0,0,0
 YamaEngine/Physics/ListAsSpanExtensions.cs,C,C,C,29,1,0,0,0,0
 YamaEngine/Physics/MagnetismSystem.cs,A,A1,A1b,946,11,2,1,1,0
 YamaEngine/Physics/NarrowphaseSystem.cs,A,A1,A1a,1246,8,6,0,0,0
@@ -628,7 +628,7 @@ YamaEngine/Physics/UnityCharacterController.cs,A,A1,A1a,411,3,1,0,0,0
 YamaEngine/Physics/UnityClothSystem.cs,A,A1,A1a,631,8,1,0,0,0
 YamaEngine/Physics/UnityColliderSystem.cs,A,A1,A1a,335,4,11,0,0,2
 YamaEngine/Physics/UnityCollisionEventsSystem.cs,A,A1,A1a,433,4,3,0,0,0
-YamaEngine/Physics/UnityJointSystem.cs,A,A1,A1b,446,8,2,1,1,0
+YamaEngine/Physics/UnityJointSystem.cs,A,A2,A2,446,8,1,1,0,0
 YamaEngine/Physics/UnityPhysicsLayerSystem.cs,A,A1,A1a,410,3,5,0,0,1
 YamaEngine/Physics/UnityPhysicsSceneSystem.cs,A,A1,A1a,383,5,2,0,0,0
 YamaEngine/Physics/UnityRaycastSystem.cs,A,A1,A1a,585,3,1,0,0,1
@@ -851,9 +851,9 @@ YamaEngine/Runtime/RuntimeGameLoop.cs,A,A1,A1a,182,5,1,0,0,2
 YamaEngine/Runtime/RuntimeSceneLoader.cs,A,A1,A1a,112,4,3,0,1,1
 YamaEngine/Runtime/Scripting/ScriptEngine.cs,A,A1,A1a,980,9,8,0,0,0
 YamaEngine/Runtime/StreamingManager.cs,A,A1,A1a,1077,15,10,0,0,1
-YamaEngine/Runtime/SubsystemExecutionDeep.cs,A,A1,A1a,1615,1,2,0,1,1
+YamaEngine/Runtime/SubsystemExecutionDeep.cs,A,A1,A1a,1531,1,2,0,1,1
 YamaEngine/Runtime/SubsystemExecutionPlan.cs,A,A1,A1a,759,1,2,0,1,1
-YamaEngine/Runtime/SubsystemExecutionScheduler.cs,A,A1,A1b,2266,3,1,0,1,1
+YamaEngine/Runtime/SubsystemExecutionScheduler.cs,A,A1,A1b,2182,3,1,0,1,1
 YamaEngine/Scenes/JsonToYamlConverter.cs,A,A1,A1a,709,2,1,0,0,0
 YamaEngine/Scenes/SceneManager.cs,A,A1,A1a,382,2,9,0,0,1
 YamaEngine/Scenes/SceneSerializer.cs,A,A1,A1a,1154,13,477,0,1,4

@@ -6,14 +6,14 @@
 ## 这层解决什么
 
 前两层解决了「登记面 → 真实执行」，但执行仍是 `ExecuteAll()` 一次性顺序跑完。
-本层把 521 条真实执行接入**类 Unity 搭积木 + 分帧预算切片 + 字段级开销台账**的开发逻辑：
+本层把 500 条真实执行接入**类 Unity 搭积木 + 分帧预算切片 + 字段级开销台账**的开发逻辑：
 - 每条按 `kind` 登记预算 ticks（与 Brick Kit 的 `BrickCost` 同为登记口径）；
 - `Tick()` 按域序推进游标，一帧内累计预算不超过 `BudgetPerFrame`，放不下则登记一次 `skipped` 并停在本帧；
 - 账本逐行记录 `index / name / domain / kind / budgetTicks / frame / result`，提供 `KindTicks()` / `DomainTicks()` 聚合；
 - `IsWithinBudget(out reason)` 做超额判定，`RunToCompletion()` 推进到底，**异常原样抛出**。
 
-- 总条目 **521**（执行计划 1 150 + 深度层 371），登记总预算 **1576 ticks**，覆盖 **37 个域**
-- 方式分布：{'ctor': 27, 'field': 17, 'method': 42, 'prop': 4, 'component': 60, 'sm': 39, 'im': 250, 'ip': 82}
+- 总条目 **500**（执行计划 1 150 + 深度层 350），登记总预算 **1518 ticks**，覆盖 **37 个域**
+- 方式分布：{'ctor': 27, 'field': 17, 'method': 42, 'prop': 4, 'component': 60, 'sm': 38, 'im': 232, 'ip': 80}
 
 ## 登记预算表
 

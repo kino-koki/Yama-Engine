@@ -5,6 +5,18 @@
 
 ## [Unreleased]
 
+### 深度执行诊断二分与 21 条运行时排除（第 21 节）
+
+- `75a8589` 起 `Execute` 把异常转为 `ERR:` 结构化诊断，新增 `TestDeepNoDiagnostics` 断言 0 条 ERR；
+  job log / artifact 受 Azure Blob 403、`::error::` 未被 xUnit 适配层转注解、本地无 .NET SDK，
+  故改用 `ProbeFrom/ProbeTo` + PR 并发 CI 三分定位（前缀 8 段、47 段 ×8、96 条单条）。
+- 确证 21 条"静态可编译但运行时抛诊断"（导入器缺文件、MetaSound 图未初始化、数组越界、
+  AsyncComputeManager 线程/调度器、DebugDraw 宿主依赖等），`CI_EXCLUDED_ENTRIES` 以稳定名称固化；
+  其余 **350 条**有段级/单条级 CI 绿灯证据。证据链 `docs/CI_BISECT_DEEP_DIAGNOSTICS_2026-12-26.md`。
+- 诚实代价：深度层 371 → **350 条**（73 文件 / 39,840 行），两层 521 → **500 条**；
+  强有效代码 962,241 → **961,723**，广口径 **973,732**，A2 **12,009**。
+  诊断机制保留，后续任何 ERR 回归仍由门禁直接判红。
+
 ### CI 挂起定位与间接宿主入口排除（第 20 节）
 
 - run 401 的 Test 步骤挂起 >10 分钟：绿灯基线 `dfa2b93` 当时深度层未提交，这是深度层首次真跑进 Test；
@@ -29,7 +41,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 962376 行 / 广口径(A+T) = 973939 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 961723 行 / 广口径(A+T) = 973732 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

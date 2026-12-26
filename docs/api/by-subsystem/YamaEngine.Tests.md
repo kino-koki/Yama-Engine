@@ -1,6 +1,6 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 224 个 C# 文件、249 个类型声明、3344 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 224 个 C# 文件、249 个类型声明、3341 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -9,9 +9,9 @@
 | --- | --- |
 | C# 文件 | 224 |
 | 类型声明 | 249 |
-| 公开/受保护成员 | 3344 |
+| 公开/受保护成员 | 3341 |
 | 带 XML/行注释的类型 | 85 |
-| 源码行数（含注释与空行） | 61766 |
+| 源码行数（含注释与空行） | 61727 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -6011,7 +6011,7 @@
 
 ### 源文件 `YamaEngine.Tests/SubsystemExecutionDeepTests.cs`
 
-该文件 569 行；下列 1 个类型声明。
+该文件 530 行；下列 1 个类型声明。
 文件级 using（3）：`System`, `YamaEngine.Runtime`, `static YamaEngine.Tests.TestHelpers`
 
 #### `YamaEngine.Tests.SubsystemExecutionDeepTests`
@@ -6019,7 +6019,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/SubsystemExecutionDeepTests.cs:9`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：43
+- 公开/受保护成员：40
 - 命名空间：`YamaEngine.Tests`
 
 | 成员签名 | 行 | 摘要 |
@@ -6061,12 +6061,9 @@
 | `static void TestDeepRun_320_330()` | 455 |  |
 | `static void TestDeepRun_330_340()` | 468 |  |
 | `static void TestDeepRun_340_350()` | 481 |  |
-| `static void TestDeepRun_350_360()` | 494 |  |
-| `static void TestDeepRun_360_370()` | 507 |  |
-| `static void TestDeepRun_370_371()` | 520 |  |
-| `static void TestDeepSecondRunDoesNotThrow()` | 533 |  |
-| `static void TestDeepNoDiagnostics()` | 548 |  |
-| `static void TestDeepRunAllAndDiagnostics()` | 558 |  |
+| `static void TestDeepSecondRunDoesNotThrow()` | 494 |  |
+| `static void TestDeepNoDiagnostics()` | 509 |  |
+| `static void TestDeepRunAllAndDiagnostics()` | 519 |  |
 
 ### 源文件 `YamaEngine.Tests/SubsystemExecutionPlanTests.cs`
 

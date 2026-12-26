@@ -38,6 +38,36 @@ MAX_IP_PER_FILE = 2
 # 短且无 BAD 关键词，但 MainLoop() 是 Win32 窗口 + 引擎主循环，会让 dotnet test
 # 进程永不退出（CI run 401 / 417 的 Test 步骤挂起 >10 分钟，单条探针证实）。
 # 静态筛选只能看到直接方法体，故对这类"宿主入口"显式登记排除。
+# CI 实测诊断排除表（证据：47 段探针 run 433–479 + 96 单条探针，见
+# docs/CI_BISECT_DEEP_DIAGNOSTICS_2026-12-26.md）。
+# 静态筛选只能证明"表达式可编译 + 方法体无 BAD 关键词"，无法证明运行时不抛异常：
+# 下列 21 条在单条探针中返回 ERR: 诊断（导入器读不存在的文件、MetaSound 图未初始化、
+# 数组长度不足导致越界、AsyncComputeManager 线程/调度器状态、DebugDraw 宿主依赖等）；
+# 其余 350 条均有段级或单条级 CI 绿灯证据。排除后深度层才是"真实成功执行"面。
+CI_EXCLUDED_ENTRIES = {
+    'YamaEngine.AI.EnhancedSightSense.DebugDraw#7',
+    'YamaEngine.AI.EnhancedHearingSense.DebugDraw#9',
+    'YamaEngine.Assets.Importers.AlembicImporterAdapter.Import#0',
+    'YamaEngine.Assets.Importers.AnimationImporterAdapter.Import#0',
+    'YamaEngine.Assets.Importers.PLYImporterAdapter.Import#0',
+    'YamaEngine.Assets.Importers.STLImporterAdapter.Import#0',
+    'YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.ReadInput#2',
+    'YamaEngine.Audio.MetaSounds.MetaSoundGraphInstance.Eval#3',
+    'YamaEngine.Audio.MetaSounds.MetaSoundVoice.ReadSamples#5',
+    'YamaEngine.Audio.MetaSounds.MetaSoundVoice.RenderInto#6',
+    'YamaEngine.Audio.MetaSounds.MetaSoundVoice.RenderToClip#7',
+    'YamaEngine.NPC.NpcDecisionSystem.RegisterNpc#3',
+    'YamaEngine.Physics.UnityFixedJoint.Create#0',
+    'YamaEngine.Reality.YrVolumeConstraint.Volume#0',
+    'YamaEngine.Reality.YrVolumeConstraint.Gradients#2',
+    'YamaEngine.Rendering.HZBBuilder.SampleDepth#1',
+    'YamaEngine.Runtime.AsyncComputeManager.Stop#1',
+    'YamaEngine.Runtime.AsyncComputeManager.GetStats#2',
+    'YamaEngine.Runtime.AsyncComputeManager.Dispose#3',
+    'YamaEngine.Runtime.AsyncComputeManager.ComputeQueue#4',
+    'YamaEngine.Runtime.AsyncComputeManager.GraphScheduler#5',
+}
+
 EXCLUDE_MEMBERS = {
     'YamaEngine.EngineApplication.Run',
 }
@@ -407,6 +437,8 @@ def collect():
         if not c:
             skipped['无安全执行入口'] += 1
             continue
+        # 名称在选条目之后按每文件序号固化，故排除必须在命名之后做，
+        # 否则序号漂移会让 CI 证据清单与实际条目错位。
         # 每文件取多个真实执行条目：sm > im > ip，ip 单独限流（强度低于方法调用）
         order = {'sm': 0, 'im': 1, 'ip': 2}
         ranked = sorted(c, key=lambda x: order[x['kind']])
@@ -420,6 +452,7 @@ def collect():
             if len(chosen) >= MAX_PER_FILE:
                 break
         lines = sum(1 for _ in (ROOT / f).open('rb'))
+        kept = 0
         for k, x in enumerate(chosen):
             e = dict(x)
             e['name'] = e['type'] + '.' + e['member'] + '#' + str(k)
@@ -427,7 +460,13 @@ def collect():
             e['lines'] = lines
             e['domain'] = R1.domain_of(f)
             e['candidates'] = len(c)
+            if e['name'] in CI_EXCLUDED_ENTRIES:
+                skipped['CI 实测诊断排除'] += 1
+                continue
             entries.append(e)
+            kept += 1
+        if not kept and chosen:
+            skipped['CI 全文件排除'] += 1
     return entries, skipped, rest
 
 

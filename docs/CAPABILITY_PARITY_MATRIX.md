@@ -29,24 +29,24 @@
 
 | 功能面组 | Yama 域 | 登记 | 真实执行 | A1a | A1b | A2 | 状态 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `NodeSceneSystem` | `Gameplay`, `GameFramework`, `Runtime`, `Core` | 120 | 95 | 54927 | 233440 | 359 | `executed` |
+| `NodeSceneSystem` | `Gameplay`, `GameFramework`, `Runtime`, `Core` | 120 | 90 | 54843 | 233356 | 359 | `executed` |
 | `ScriptingLanguages` | `Scripting`, `VisualScript`, `CodeEditing` | 12 | 18 | 23681 | 1978 | 0 | `executed` |
 | `NativeExtension` | `PluginSystem`, `DCC`, `Projects` | 25 | 7 | 10008 | 1879 | 126 | `executed` |
 | `Dedicated2D` | `Cel2D`, `UI` | 46 | 50 | 15022 | 3345 | 0 | `executed` |
-| `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 73 | 107501 | 21891 | 3070 | `executed` |
-| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 72 | 98047 | 22178 | 3070 | `executed` |
-| `ShaderAuthoring` | `Rendering`, `Scripting` | 217 | 67 | 84550 | 16664 | 3070 | `executed` |
+| `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 72 | 107501 | 21891 | 3070 | `executed` |
+| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 71 | 98047 | 22178 | 3070 | `executed` |
+| `ShaderAuthoring` | `Rendering`, `Scripting` | 217 | 66 | 84550 | 16664 | 3070 | `executed` |
 | `AnimationEditor` | `Animation`, `Skinning`, `Character` | 43 | 20 | 26970 | 4306 | 43 | `executed` |
-| `Physics3D2D` | `Physics`, `Reality` | 100 | 74 | 63036 | 10570 | 322 | `executed` |
-| `NavigationPathfinding` | `AI`, `NPC` | 96 | 43 | 40923 | 4793 | 706 | `executed` |
-| `AudioBusEffects` | `Audio` | 83 | 32 | 27491 | 4819 | 0 | `executed` |
+| `Physics3D2D` | `Physics`, `Reality` | 100 | 71 | 63036 | 10124 | 768 | `executed` |
+| `NavigationPathfinding` | `AI`, `NPC` | 96 | 40 | 40923 | 4793 | 706 | `executed` |
+| `AudioBusEffects` | `Audio` | 83 | 27 | 27491 | 4819 | 0 | `executed` |
 | `Internationalization` | `Localization` | 19 | 5 | 4110 | 1858 | 0 | `executed` |
 | `ProfilerDebugger` | `Diagnostics`, `Testing` | 32 | 8 | 6769 | 1574 | 3545 | `executed` |
 | `MultiplayerNetworking` | `Network` | 13 | 18 | 24653 | 2216 | 0 | `executed` |
 | `CrossPlatformEditor` | `Editor`, `Platform`, `Input` | 45 | 16 | 41357 | 4183 | 3392 | `executed` |
 | `XRTools` | `Platform`, `RHI` | 37 | 4 | 13636 | 3113 | 0 | `executed` |
-| `ExportAndPackaging` | `Build`, `Assets`, `Memory` | 83 | 23 | 37149 | 8843 | 0 | `executed` |
-| `AssetAndContentTools` | `Assets`, `Modeling`, `Particles`, `DataSystem` | 94 | 33 | 50645 | 11313 | 0 | `executed` |
+| `ExportAndPackaging` | `Build`, `Assets`, `Memory` | 83 | 19 | 37149 | 8843 | 0 | `executed` |
+| `AssetAndContentTools` | `Assets`, `Modeling`, `Particles`, `DataSystem` | 94 | 29 | 50645 | 11313 | 0 | `executed` |
 
 ## 缺口（如实保留）
 

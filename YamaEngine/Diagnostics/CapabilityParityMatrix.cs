@@ -35,29 +35,29 @@ namespace YamaEngine.Diagnostics
     {
         public const int GroupCount = 18;
         public const int ExecutedGroupCount = 18;
-        public const int TotalExecutionEntries = 658;
+        public const int TotalExecutionEntries = 631;
         public const int TotalRegistryEntries = 1639;
 
         private static readonly ParityEvidence[] _items = new ParityEvidence[]
         {
-            new ParityEvidence("NodeSceneSystem", "Gameplay,GameFramework,Runtime,Core", 120, 95, 54927, 233440, 359, "executed"),
+            new ParityEvidence("NodeSceneSystem", "Gameplay,GameFramework,Runtime,Core", 120, 90, 54843, 233356, 359, "executed"),
             new ParityEvidence("ScriptingLanguages", "Scripting,VisualScript,CodeEditing", 12, 18, 23681, 1978, 0, "executed"),
             new ParityEvidence("NativeExtension", "PluginSystem,DCC,Projects", 25, 7, 10008, 1879, 126, "executed"),
             new ParityEvidence("Dedicated2D", "Cel2D,UI", 46, 50, 15022, 3345, 0, "executed"),
-            new ParityEvidence("3DRendering", "Rendering,RHI,Vulkan,MicroCluster", 292, 73, 107501, 21891, 3070, "executed"),
-            new ParityEvidence("RendererVariants", "Rendering,Vulkan,Platform", 282, 72, 98047, 22178, 3070, "executed"),
-            new ParityEvidence("ShaderAuthoring", "Rendering,Scripting", 217, 67, 84550, 16664, 3070, "executed"),
+            new ParityEvidence("3DRendering", "Rendering,RHI,Vulkan,MicroCluster", 292, 72, 107501, 21891, 3070, "executed"),
+            new ParityEvidence("RendererVariants", "Rendering,Vulkan,Platform", 282, 71, 98047, 22178, 3070, "executed"),
+            new ParityEvidence("ShaderAuthoring", "Rendering,Scripting", 217, 66, 84550, 16664, 3070, "executed"),
             new ParityEvidence("AnimationEditor", "Animation,Skinning,Character", 43, 20, 26970, 4306, 43, "executed"),
-            new ParityEvidence("Physics3D2D", "Physics,Reality", 100, 74, 63036, 10570, 322, "executed"),
-            new ParityEvidence("NavigationPathfinding", "AI,NPC", 96, 43, 40923, 4793, 706, "executed"),
-            new ParityEvidence("AudioBusEffects", "Audio", 83, 32, 27491, 4819, 0, "executed"),
+            new ParityEvidence("Physics3D2D", "Physics,Reality", 100, 71, 63036, 10124, 768, "executed"),
+            new ParityEvidence("NavigationPathfinding", "AI,NPC", 96, 40, 40923, 4793, 706, "executed"),
+            new ParityEvidence("AudioBusEffects", "Audio", 83, 27, 27491, 4819, 0, "executed"),
             new ParityEvidence("Internationalization", "Localization", 19, 5, 4110, 1858, 0, "executed"),
             new ParityEvidence("ProfilerDebugger", "Diagnostics,Testing", 32, 8, 6769, 1574, 3545, "executed"),
             new ParityEvidence("MultiplayerNetworking", "Network", 13, 18, 24653, 2216, 0, "executed"),
             new ParityEvidence("CrossPlatformEditor", "Editor,Platform,Input", 45, 16, 41357, 4183, 3392, "executed"),
             new ParityEvidence("XRTools", "Platform,RHI", 37, 4, 13636, 3113, 0, "executed"),
-            new ParityEvidence("ExportAndPackaging", "Build,Assets,Memory", 83, 23, 37149, 8843, 0, "executed"),
-            new ParityEvidence("AssetAndContentTools", "Assets,Modeling,Particles,DataSystem", 94, 33, 50645, 11313, 0, "executed"),
+            new ParityEvidence("ExportAndPackaging", "Build,Assets,Memory", 83, 19, 37149, 8843, 0, "executed"),
+            new ParityEvidence("AssetAndContentTools", "Assets,Modeling,Particles,DataSystem", 94, 29, 50645, 11313, 0, "executed"),
         };
 
         public static IReadOnlyList<ParityEvidence> Items() => _items;

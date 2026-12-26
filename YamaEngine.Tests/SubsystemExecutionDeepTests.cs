@@ -10,19 +10,19 @@ public static class SubsystemExecutionDeepTests
 {
     public static void TestDeepShape()
     {
-        AssertEqual(371, SubsystemExecutionDeep.Count, "深度条目数");
-        AssertEqual(371, SubsystemExecutionDeep.Names().Count, "名称表");
+        AssertEqual(350, SubsystemExecutionDeep.Count, "深度条目数");
+        AssertEqual(350, SubsystemExecutionDeep.Names().Count, "名称表");
         AssertTrue(SubsystemExecutionDeep.Verify(out string reason), "自校验: " + reason);
         AssertTrue(SubsystemExecutionDeep.Execute(-1) == null, "下界越界");
-        AssertTrue(SubsystemExecutionDeep.Execute(371) == null, "上界越界");
+        AssertTrue(SubsystemExecutionDeep.Execute(350) == null, "上界越界");
     }
 
     public static void TestDeepKindCounts()
     {
         var k = SubsystemExecutionDeep.KindCounts();
-        AssertEqual(250, k["im"], "方式 im 条目数");
-        AssertEqual(82, k["ip"], "方式 ip 条目数");
-        AssertEqual(39, k["sm"], "方式 sm 条目数");
+        AssertEqual(232, k["im"], "方式 im 条目数");
+        AssertEqual(80, k["ip"], "方式 ip 条目数");
+        AssertEqual(38, k["sm"], "方式 sm 条目数");
         AssertEqual(3, k.Count, "方式种类数");
         var d = SubsystemExecutionDeep.DomainCounts();
         int total = 0;
@@ -33,7 +33,7 @@ public static class SubsystemExecutionDeepTests
                        "域执行结果数: " + kv.Key);
             total += kv.Value;
         }
-        AssertEqual(371, total, "各域合计");
+        AssertEqual(350, total, "各域合计");
     }
 
     public static void TestDeepRun_000_010()
@@ -491,53 +491,14 @@ public static class SubsystemExecutionDeepTests
         }
     }
 
-    public static void TestDeepRun_350_360()
-    {
-        var names = SubsystemExecutionDeep.Names();
-        for (int i = 350; i < 360; i++)
-        {
-            var r = SubsystemExecutionDeep.Execute(i);
-            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
-                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
-            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
-                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
-        }
-    }
-
-    public static void TestDeepRun_360_370()
-    {
-        var names = SubsystemExecutionDeep.Names();
-        for (int i = 360; i < 370; i++)
-        {
-            var r = SubsystemExecutionDeep.Execute(i);
-            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
-                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
-            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
-                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
-        }
-    }
-
-    public static void TestDeepRun_370_371()
-    {
-        var names = SubsystemExecutionDeep.Names();
-        for (int i = 370; i < 371; i++)
-        {
-            var r = SubsystemExecutionDeep.Execute(i);
-            if (r != null && r.StartsWith("ERR:", StringComparison.Ordinal))
-                Console.Error.WriteLine("::error::DEEPFAIL " + names[i] + " -> " + r);
-            AssertTrue(r != null && r!.Length > 0 && !r.StartsWith("ERR:", StringComparison.Ordinal),
-                       "应返回真实结果而非诊断: " + names[i] + " / " + r);
-        }
-    }
-
     public static void TestDeepSecondRunDoesNotThrow()
     {
         // 弱幂等性：每个非 void 条目二次执行仍应返回结果且不抛异常。
         // 不比较字符串相等（部分返回值含实例态摘要），避免静态判定假阴性。
         var first = SubsystemExecutionDeep.ExecuteAll();
         var second = SubsystemExecutionDeep.ExecuteAll();
-        AssertEqual(371, first.Length, "首次结果数");
-        AssertEqual(371, second.Length, "二次结果数");
+        AssertEqual(350, first.Length, "首次结果数");
+        AssertEqual(350, second.Length, "二次结果数");
         for (int i = 0; i < first.Length; i++)
         {
             AssertTrue(first[i].Length > 0, "首次第 " + i.ToString() + " 项");
@@ -558,12 +519,12 @@ public static class SubsystemExecutionDeepTests
     public static void TestDeepRunAllAndDiagnostics()
     {
         var all = SubsystemExecutionDeep.ExecuteAll();
-        AssertEqual(371, all.Length, "全量执行结果数");
+        AssertEqual(350, all.Length, "全量执行结果数");
         for (int i = 0; i < all.Length; i++)
             AssertTrue(all[i] != null && all[i].Length > 0, "第 " + i.ToString() + " 项");
         var t = SubsystemExecutionDeep.Diagnostics();
-        AssertTrue(t.Contains("deep-entries=371"), "诊断应含条目数");
-        AssertTrue(SubsystemExecutionDeep.Executions >= 371, "累计执行次数");
+        AssertTrue(t.Contains("deep-entries=350"), "诊断应含条目数");
+        AssertTrue(SubsystemExecutionDeep.Executions >= 350, "累计执行次数");
     }
 }
 

@@ -9,18 +9,18 @@
 | --- | --- |
 | C# 文件 | 224 |
 | 类型声明 | 249 |
-| 公开/受保护成员 | 3344 |
-| 源码行数 | 61766 |
+| 公开/受保护成员 | 3341 |
+| 源码行数 | 61727 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 76 |
-| 平均成员/类型 | 13.43 |
+| 平均成员/类型 | 13.42 |
 
 ---
 
 ## 结构画像
 
 本组共 249 个类型声明，类型形态分布：`class` 246、`struct` 3。
-公开/受保护成员 3344 个，平均每个类型 13.43 个。
+公开/受保护成员 3341 个，平均每个类型 13.42 个。
 命名空间分布：`YamaEngine.Tests` 249。
 
 ## 文件清单（按行数降序）
@@ -41,9 +41,9 @@
 | `YamaEngine.Tests/ShurikenParticleDepthTests.cs` | 585 | 1 | 30 |
 | `YamaEngine.Tests/FlowVFXDepthTests.cs` | 578 | 1 | 26 |
 | `YamaEngine.Tests/EnhancedPerceptionDepthTests.cs` | 573 | 1 | 46 |
-| `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 569 | 1 | 43 |
 | `YamaEngine.Tests/PostProcessVolumeDepthTests.cs` | 535 | 1 | 14 |
 | `YamaEngine.Tests/NavMeshQueryTests.cs` | 534 | 1 | 28 |
+| `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 530 | 1 | 40 |
 | `YamaEngine.Tests/LLMIntelligenceDepthTests.cs` | 521 | 1 | 51 |
 | `YamaEngine.Tests/SceneWorldDepthTests.cs` | 520 | 2 | 25 |
 | `YamaEngine.Tests/ShaderGraphDepthTests.cs` | 520 | 1 | 27 |
@@ -534,7 +534,7 @@
 | `StandardShaderDepthTests` | `class` | 10 | `YamaEngine.Tests/StandardShaderDepthTests.cs` | 19 |
 | `StreamingTests` | `class` | 22 | `YamaEngine.Tests/StreamingTests.cs` | 15 |
 | `SubsystemCapabilityProbeTests` | `class` | 6 | `YamaEngine.Tests/SubsystemCapabilityProbeTests.cs` | 9 |
-| `SubsystemExecutionDeepTests` | `class` | 43 | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 9 |
+| `SubsystemExecutionDeepTests` | `class` | 40 | `YamaEngine.Tests/SubsystemExecutionDeepTests.cs` | 9 |
 | `SubsystemExecutionPlanTests` | `class` | 11 | `YamaEngine.Tests/SubsystemExecutionPlanTests.cs` | 10 |
 | `SubsystemExecutionSchedulerTests` | `class` | 5 | `YamaEngine.Tests/SubsystemExecutionSchedulerTests.cs` | 9 |
 | `SubsystemRegistryTests` | `class` | 16 | `YamaEngine.Tests/SubsystemRegistryTests.cs` | 10 |

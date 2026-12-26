@@ -1,0 +1,61 @@
+# 深度执行层诊断二分（2026-12-26）
+
+## 背景与限制
+
+`75a8589` 让 `SubsystemExecutionDeep.Execute` 把异常转成结构化 `ERR:<类型>:<消息>` 诊断，
+并新增 `TestDeepNoDiagnostics` 断言诊断条目数必须为 0。这样"编译通过但运行时抛异常"的条目
+不会再被静态计数成强有效代码。但 cloud run 480 的 Test 仍 failure，且：
+
+- job log 受 Azure Blob 403 阻挡（`productionresultssa*.blob.core.windows.net` 策略拒绝）；
+- `test-results` artifact 同样 403；
+- check-run annotations 只有 2 条（Node.js 20 弃用警告 + `Process completed with exit code 1`），
+  `Console.Error.WriteLine("::error::DEEPFAIL ...")` 没有被 xUnit 适配层转成注解；
+- 沙盒无 .NET SDK 且安装源 403，无法本地复现。
+
+因此采用**已有的 `ProbeFrom`/`ProbeTo` 守卫 + PR 并发 CI** 做可判定二分。被守卫跳过的条目返回
+`"skipped"`（长度 > 0），分段测试断言 `r.Length > 0` 仍成立；`build.yml` 的 push 只触发
+main/master/develop，故用 `pull_request` 事件触发探针。
+
+## 判定链
+
+| 轮次 | 分段 | run | 结论 |
+| --- | --- | --- | --- |
+| 前缀 | 8 个前缀 `[0,k)`，k=47..371 | 425–432 | 全部 failure；定位到 `[0,47)` 已含失败条目 |
+| 段级 | 371 条分 47 段，每段 8 条 | 433–479 | 失败段 `[0,1,3,4,6,7,19,31,33,37,40,41]` 共 12 段；其余 35 段 Build/Test/Smoke 全绿 |
+| 单条 | 12 个失败段 × 8 条 = 96 条逐条 | 480+ | 21 条失败、75 条通过 |
+
+**唯一失败集合（21 条）**，全部为"静态可编译、运行时抛诊断"：
+
+| 类别 | 条目 |
+| --- | --- |
+| 导入器读不存在的文件 | `AlembicImporterAdapter.Import#0`、`AnimationImporterAdapter.Import#0`、`PLYImporterAdapter.Import#0`、`STLImporterAdapter.Import#0` |
+| MetaSound 图未初始化 / 音频缓冲状态 | `MetaSoundGraphInstance.ReadInput#2`、`MetaSoundGraphInstance.Eval#3`、`MetaSoundVoice.ReadSamples#5`、`MetaSoundVoice.RenderInto#6`、`MetaSoundVoice.RenderToClip#7` |
+| 宿主绘制 / 调试 | `EnhancedSightSense.DebugDraw#7`、`EnhancedHearingSense.DebugDraw#9` |
+| 数组长度不足 / 索引越界 | `YrVolumeConstraint.Volume#0`、`YrVolumeConstraint.Gradients#2`、`HZBBuilder.SampleDepth#1` |
+| 线程 / 调度器状态 | `AsyncComputeManager.Stop#1`、`GetStats#2`、`Dispose#3`、`ComputeQueue#4`、`GraphScheduler#5` |
+| 其余语义前置条件 | `NpcDecisionSystem.RegisterNpc#3`、`UnityFixedJoint.Create#0` |
+
+35 个绿灯段（275 条）+ 75 条绿灯单条 = **350 条有 CI 绿灯证据的真实成功执行**。
+`CI_EXCLUDED_ENTRIES` 以稳定名称（每文件 `#k` 序号）固化这 21 条，排除必须在命名之后进行，
+否则序号漂移会让证据表与实际条目错位。
+
+## 修复与代价
+
+`gen_runtime_deep.py` 新增 `CI_EXCLUDED_ENTRIES`、`skipped['CI 实测诊断排除']` 与
+`'CI 全文件排除'` 计数；`regen_all.py` 同源再生所有下游清单、调度器、审计、验收与文档。
+
+| 指标 | 排除前 | 排除后 |
+| --- | ---: | ---: |
+| 深度层条目 | 371 | **350** |
+| 深度层覆盖 | 74 文件 / 40,286 行 | **73 文件 / 39,840 行** |
+| 两层总执行条目 | 521 | **500** |
+| 强有效代码 A1+T | 962,241 | **961,723** |
+| 广口径 A+T | 973,804 | **973,732** |
+| A2 登记面 | 11,563 | **12,009** |
+
+不为凑深度把"调用即抛异常"的条目算作有效代码。诊断机制继续保留：`TestDeepNoDiagnostics`
+断言 0 条 ERR，任何后续回归仍会直接判红。
+
+## 清理
+
+探针分支 `probe/prefix-*`、`probe/seg-*`、`probe/i-*` 与对应 PR 在定位完成后关闭并删除。
