@@ -12,8 +12,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>跟踪深度（单位 -，范围 0..64）。</summary>
@@ -35,7 +34,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Depth = 4;
             Tag = "";
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -127,7 +125,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Window = 60;
             Bucket = 0;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -219,7 +216,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Samples = 256;
             Window = 60;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -292,8 +288,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>批大小（单位 count，范围 1..65535）。</summary>
@@ -311,7 +306,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Enabled = true;
             Limit = 16.6f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -384,8 +378,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>缓存版本（单位 -，范围 0..65535）。</summary>
@@ -403,7 +396,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Enabled = true;
             Limit = 16.6f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -478,8 +470,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>块大小（单位 bytes，范围 0..1048576）。</summary>
         public int ChunkBytes = 4096;
 
@@ -495,7 +486,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Interval = 0.1f;
             Enabled = true;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -587,7 +577,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Window = 60;
             Bucket = 0;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -679,7 +668,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Window = 60;
             Bucket = 0;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -750,8 +738,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>跟踪深度（单位 -，范围 0..64）。</summary>
@@ -771,7 +758,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Limit = 16.6f;
             Depth = 4;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -842,8 +828,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>跟踪深度（单位 -，范围 0..64）。</summary>
@@ -863,7 +848,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Limit = 16.6f;
             Depth = 4;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -946,8 +930,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>跟踪深度（单位 -，范围 0..64）。</summary>
@@ -969,7 +952,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Depth = 4;
             Tag = "";
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1061,7 +1043,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Samples = 256;
             Window = 60;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1153,7 +1134,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Samples = 256;
             Window = 60;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1245,7 +1225,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Verbose = false;
             Samples = 256;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1337,7 +1316,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Priority = 0;
             Version = 1;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1429,7 +1407,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Verbose = false;
             Samples = 256;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1521,7 +1498,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Verbose = false;
             Samples = 256;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1594,8 +1570,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>固定步序号（单位 -，范围 0..1048576）。</summary>
@@ -1613,7 +1588,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Enabled = true;
             Limit = 16.6f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1678,8 +1652,7 @@ namespace YamaEngine.Bricks.Diagnostics
     /// <summary>Timer · 增量更新：只处理变更集，避免全量遍历。</summary>
     public sealed class BkDiaTimerIncremental : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>跟踪深度（单位 -，范围 0..64）。</summary>
@@ -1705,7 +1678,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Threshold = 0.8f;
             Verbose = false;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1779,8 +1751,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>字段校验和（单位 -，范围 0..1073741824）。</summary>
         public int Checksum = 0;
 
@@ -1796,7 +1767,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Interval = 0.1f;
             Enabled = true;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1902,7 +1872,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Samples = 256;
             Window = 60;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1967,8 +1936,7 @@ namespace YamaEngine.Bricks.Diagnostics
     /// <summary>Marker · 热路径优先：内联校验与顺序访问，牺牲可配置性换取热路径稳定。</summary>
     public sealed class BkDiaMarkerFast : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>跟踪深度（单位 -，范围 0..64）。</summary>
@@ -1994,7 +1962,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Threshold = 0.8f;
             Verbose = false;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2058,8 +2025,7 @@ namespace YamaEngine.Bricks.Diagnostics
     /// <summary>Marker · 池化复用：实例由 BrickPool 复用，避免逐帧托管分配。</summary>
     public sealed class BkDiaMarkerPooled : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>跟踪深度（单位 -，范围 0..64）。</summary>
@@ -2085,7 +2051,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Threshold = 0.8f;
             Verbose = false;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2149,8 +2114,7 @@ namespace YamaEngine.Bricks.Diagnostics
     /// <summary>Marker · 批处理：按批合并更新，摊薄每实体调度开销。</summary>
     public sealed class BkDiaMarkerBatched : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>跟踪深度（单位 -，范围 0..64）。</summary>
@@ -2176,7 +2140,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Threshold = 0.8f;
             Verbose = false;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2267,7 +2230,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Verbose = false;
             Samples = 256;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2332,8 +2294,7 @@ namespace YamaEngine.Bricks.Diagnostics
     /// <summary>Marker · 流式加载：字段按块读写，适配流式资产与分帧加载。</summary>
     public sealed class BkDiaMarkerStreamed : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>跟踪深度（单位 -，范围 0..64）。</summary>
@@ -2359,7 +2320,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Threshold = 0.8f;
             Verbose = false;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2450,7 +2410,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Samples = 256;
             Window = 60;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2525,8 +2484,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>固定步序号（单位 -，范围 0..1048576）。</summary>
         public int StepIndex = 0;
 
@@ -2542,7 +2500,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Interval = 0.1f;
             Enabled = true;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2615,8 +2572,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>脏位掩码（单位 -，范围 0..1048576）。</summary>
@@ -2634,7 +2590,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Enabled = true;
             Limit = 16.6f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2709,8 +2664,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>字段校验和（单位 -，范围 0..1073741824）。</summary>
         public int Checksum = 0;
 
@@ -2726,7 +2680,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Interval = 0.1f;
             Enabled = true;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2813,8 +2766,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>压缩标志位（单位 -，范围 0..65535）。</summary>
@@ -2832,7 +2784,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Enabled = true;
             Limit = 16.6f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2924,7 +2875,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Bucket = 0;
             Priority = 0;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3016,7 +2966,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Version = 1;
             Interval = 0.1f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3084,8 +3033,7 @@ namespace YamaEngine.Bricks.Diagnostics
     {
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>跟踪深度（单位 -，范围 0..64）。</summary>
@@ -3109,7 +3057,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Tag = "";
             Threshold = 0.8f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3201,7 +3148,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Version = 1;
             Interval = 0.1f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3294,7 +3240,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Verbose = false;
             Samples = 256;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3386,7 +3331,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Bucket = 0;
             Priority = 0;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3478,7 +3422,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Priority = 0;
             Version = 1;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3549,8 +3492,7 @@ namespace YamaEngine.Bricks.Diagnostics
         public int Version = 1;
         /// <summary>采样间隔（单位 s，范围 0.001f..600f）。</summary>
         public float Interval = 0.1f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>预算上限（单位 ms，范围 0f..1e6f）。</summary>
         public float Limit = 16.6f;
         /// <summary>跟踪深度（单位 -，范围 0..64）。</summary>
@@ -3570,7 +3512,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Limit = 16.6f;
             Depth = 4;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3662,7 +3603,6 @@ namespace YamaEngine.Bricks.Diagnostics
             Priority = 0;
             Version = 1;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()

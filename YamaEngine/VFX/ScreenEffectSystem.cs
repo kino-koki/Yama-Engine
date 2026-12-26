@@ -481,7 +481,7 @@ namespace YamaEngine.VFX
     public class RadialBlurEffect : ScreenEffect
     {
         public Vector2 Center { get; set; } = new Vector2(0.5f, 0.5f);
-        public float Intensity { get; set; } = 0.3f;
+        public new float Intensity { get; set; } = 0.3f;
         public float Width { get; set; } = 0.5f;
         public float Falloff { get; set; } = 1f;
         public int SampleCount { get; set; } = 12;

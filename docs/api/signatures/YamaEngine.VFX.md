@@ -634,14 +634,14 @@
 | `InputScale` | `FSREffect` | `float InputScale` | `YamaEngine/VFX/PostProcessSystem.cs` | 803 |
 | `Inputs` | `StackModule` | `readonly List<ModuleInputPin> Inputs = new List<ModuleInputPin>()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 643 |
 | `Intensity` | `BloomEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 145 |
-| `Intensity` | `ChromaticAberrationEffect` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 666 |
+| `Intensity` | `ChromaticAberrationEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 666 |
 | `Intensity` | `FilmGrainEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 640 |
 | `Intensity` | `LensFlareEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 610 |
 | `Intensity` | `LightningEffect` | `float Intensity` | `YamaEngine/VFX/WeatherSystem.cs` | 367 |
 | `Intensity` | `MotionBlurEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 473 |
-| `Intensity` | `MotionVectorBlur` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 872 |
+| `Intensity` | `MotionVectorBlur` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 872 |
 | `Intensity` | `PostProcessEffect` | `float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 84 |
-| `Intensity` | `RadialBlurEffect` | `float Intensity` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 484 |
+| `Intensity` | `RadialBlurEffect` | `new float Intensity` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 484 |
 | `Intensity` | `SSAOEffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 501 |
 | `Intensity` | `SSREffect` | `new float Intensity` | `YamaEngine/VFX/PostProcessSystem.cs` | 537 |
 | `Intensity` | `ScreenEffect` | `float Intensity` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 32 |

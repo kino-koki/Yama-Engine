@@ -29,7 +29,7 @@
 
 | 功能面组 | Yama 域 | 登记 | 真实执行 | A1a | A1b | A2 | 状态 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `NodeSceneSystem` | `Gameplay`, `GameFramework`, `Runtime`, `Core` | 120 | 90 | 44653 | 232013 | 1702 | `executed` |
+| `NodeSceneSystem` | `Gameplay`, `GameFramework`, `Runtime`, `Core` | 120 | 90 | 44653 | 229035 | 1702 | `executed` |
 | `ScriptingLanguages` | `Scripting`, `VisualScript`, `CodeEditing` | 12 | 18 | 20493 | 1978 | 0 | `executed` |
 | `NativeExtension` | `PluginSystem`, `DCC`, `Projects` | 25 | 7 | 7770 | 1879 | 126 | `executed` |
 | `Dedicated2D` | `Cel2D`, `UI` | 46 | 50 | 14388 | 3345 | 0 | `executed` |

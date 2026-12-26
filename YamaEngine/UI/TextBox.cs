@@ -35,7 +35,7 @@ public sealed class TextBox : WidgetBase
     public bool HasFocus { get; private set; }
     public bool CanFocus = true;
     public event Action<TextBox, string>? OnTextChanged, OnSubmit;
-    public event Action<TextBox>? OnFocusGained, OnFocusLost;
+    public new event Action<TextBox>? OnFocusGained, OnFocusLost;
 
     private int _cursorPos, _selectionStart, _selectionEnd;
     private float _cursorTimer; private bool _cursorVisible;

@@ -16,8 +16,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>压缩标志位（单位 -，范围 0..65535）。</summary>
@@ -35,7 +34,6 @@ namespace YamaEngine.Bricks.AI
             Enabled = true;
             Radius = 20f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -127,7 +125,6 @@ namespace YamaEngine.Bricks.AI
             Interval = 0.25f;
             Cooldown = 1f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -220,7 +217,6 @@ namespace YamaEngine.Bricks.AI
             Seed = 0;
             Interval = 0.25f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -313,7 +309,6 @@ namespace YamaEngine.Bricks.AI
             Weight = 1f;
             Priority = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -379,8 +374,7 @@ namespace YamaEngine.Bricks.AI
     /// <summary>Sequence · 缓存结果：缓存派生值，仅在脏标记变化时重算。</summary>
     public sealed class BkAIxSequenceCached : BrickComponent
     {
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -406,7 +400,6 @@ namespace YamaEngine.Bricks.AI
             Threshold = 0.5f;
             Seed = 0;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -473,8 +466,7 @@ namespace YamaEngine.Bricks.AI
     {
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -498,7 +490,6 @@ namespace YamaEngine.Bricks.AI
             Tag = "";
             Threshold = 0.5f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -590,7 +581,6 @@ namespace YamaEngine.Bricks.AI
             Cooldown = 1f;
             Weight = 1f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -683,7 +673,6 @@ namespace YamaEngine.Bricks.AI
             Interval = 0.25f;
             Cooldown = 1f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -751,8 +740,7 @@ namespace YamaEngine.Bricks.AI
     {
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -776,7 +764,6 @@ namespace YamaEngine.Bricks.AI
             Tag = "";
             Threshold = 0.5f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -868,7 +855,6 @@ namespace YamaEngine.Bricks.AI
             Priority = 0;
             Version = 1;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -975,7 +961,6 @@ namespace YamaEngine.Bricks.AI
             Priority = 0;
             Version = 1;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1051,8 +1036,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>内联预算（单位 ticks，范围 0..65535）。</summary>
         public int InlineBudget = 8;
 
@@ -1068,7 +1052,6 @@ namespace YamaEngine.Bricks.AI
             Memory = 64;
             Enabled = true;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1160,7 +1143,6 @@ namespace YamaEngine.Bricks.AI
             Weight = 1f;
             Priority = 0;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1226,8 +1208,7 @@ namespace YamaEngine.Bricks.AI
     /// <summary>Decision · 批处理：按批合并更新，摊薄每实体调度开销。</summary>
     public sealed class BkAIxDecisionBatched : BrickComponent
     {
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -1253,7 +1234,6 @@ namespace YamaEngine.Bricks.AI
             Threshold = 0.5f;
             Seed = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1328,8 +1308,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>缓存版本（单位 -，范围 0..65535）。</summary>
         public int CacheVersion = 0;
 
@@ -1345,7 +1324,6 @@ namespace YamaEngine.Bricks.AI
             Memory = 64;
             Enabled = true;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1412,8 +1390,7 @@ namespace YamaEngine.Bricks.AI
     {
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -1437,7 +1414,6 @@ namespace YamaEngine.Bricks.AI
             Tag = "";
             Threshold = 0.5f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1529,7 +1505,6 @@ namespace YamaEngine.Bricks.AI
             Interval = 0.25f;
             Cooldown = 1f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1622,7 +1597,6 @@ namespace YamaEngine.Bricks.AI
             Priority = 0;
             Version = 1;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1692,8 +1666,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -1715,7 +1688,6 @@ namespace YamaEngine.Bricks.AI
             Confidence = 0.5f;
             Tag = "";
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1784,8 +1756,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -1807,7 +1778,6 @@ namespace YamaEngine.Bricks.AI
             Confidence = 0.5f;
             Tag = "";
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1913,7 +1883,6 @@ namespace YamaEngine.Bricks.AI
             Seed = 0;
             Interval = 0.25f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1985,8 +1954,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -2006,7 +1974,6 @@ namespace YamaEngine.Bricks.AI
             Radius = 20f;
             Confidence = 0.5f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2098,7 +2065,6 @@ namespace YamaEngine.Bricks.AI
             Interval = 0.25f;
             Cooldown = 1f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2174,8 +2140,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>批大小（单位 count，范围 1..65535）。</summary>
         public int BatchSize = 64;
 
@@ -2191,7 +2156,6 @@ namespace YamaEngine.Bricks.AI
             Memory = 64;
             Enabled = true;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2283,7 +2247,6 @@ namespace YamaEngine.Bricks.AI
             Priority = 0;
             Version = 1;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2376,7 +2339,6 @@ namespace YamaEngine.Bricks.AI
             Seed = 0;
             Interval = 0.25f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2469,7 +2431,6 @@ namespace YamaEngine.Bricks.AI
             Weight = 1f;
             Priority = 0;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2541,8 +2502,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -2562,7 +2522,6 @@ namespace YamaEngine.Bricks.AI
             Radius = 20f;
             Confidence = 0.5f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2654,7 +2613,6 @@ namespace YamaEngine.Bricks.AI
             Cooldown = 1f;
             Weight = 1f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2728,8 +2686,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>字段校验和（单位 -，范围 0..1073741824）。</summary>
@@ -2747,7 +2704,6 @@ namespace YamaEngine.Bricks.AI
             Enabled = true;
             Radius = 20f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2853,7 +2809,6 @@ namespace YamaEngine.Bricks.AI
             Interval = 0.25f;
             Cooldown = 1f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2919,8 +2874,7 @@ namespace YamaEngine.Bricks.AI
     /// <summary>Squad · 热路径优先：内联校验与顺序访问，牺牲可配置性换取热路径稳定。</summary>
     public sealed class BkAIxSquadFast : BrickComponent
     {
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -2946,7 +2900,6 @@ namespace YamaEngine.Bricks.AI
             Threshold = 0.5f;
             Seed = 0;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3019,8 +2972,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>池编号（单位 -，范围 0..4096）。</summary>
@@ -3038,7 +2990,6 @@ namespace YamaEngine.Bricks.AI
             Enabled = true;
             Radius = 20f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3103,8 +3054,7 @@ namespace YamaEngine.Bricks.AI
     /// <summary>Squad · 批处理：按批合并更新，摊薄每实体调度开销。</summary>
     public sealed class BkAIxSquadBatched : BrickComponent
     {
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -3130,7 +3080,6 @@ namespace YamaEngine.Bricks.AI
             Threshold = 0.5f;
             Seed = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3201,8 +3150,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -3222,7 +3170,6 @@ namespace YamaEngine.Bricks.AI
             Radius = 20f;
             Confidence = 0.5f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3293,8 +3240,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>置信度（单位 -，范围 0f..1f）。</summary>
@@ -3314,7 +3260,6 @@ namespace YamaEngine.Bricks.AI
             Radius = 20f;
             Confidence = 0.5f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3406,7 +3351,6 @@ namespace YamaEngine.Bricks.AI
             Cooldown = 1f;
             Weight = 1f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3499,7 +3443,6 @@ namespace YamaEngine.Bricks.AI
             Interval = 0.25f;
             Cooldown = 1f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3575,8 +3518,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>脏位掩码（单位 -，范围 0..1048576）。</summary>
         public int DirtyMask = 0;
 
@@ -3592,7 +3534,6 @@ namespace YamaEngine.Bricks.AI
             Memory = 64;
             Enabled = true;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3665,8 +3606,7 @@ namespace YamaEngine.Bricks.AI
         public int Version = 1;
         /// <summary>记忆条目上限（单位 count，范围 1..65535）。</summary>
         public int Memory = 64;
-        /// <summary>参与决策（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>感知半径（单位 m，范围 0f..4096f）。</summary>
         public float Radius = 20f;
         /// <summary>字段校验和（单位 -，范围 0..1073741824）。</summary>
@@ -3684,7 +3624,6 @@ namespace YamaEngine.Bricks.AI
             Enabled = true;
             Radius = 20f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()

@@ -35,7 +35,6 @@ namespace YamaEngine.Bricks.Audio
             Quality = 2;
             Pan = 0f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -128,7 +127,6 @@ namespace YamaEngine.Bricks.Audio
             Quality = 2;
             Pan = 0f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -221,7 +219,6 @@ namespace YamaEngine.Bricks.Audio
             Voices = 16;
             Tag = "";
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -314,7 +311,6 @@ namespace YamaEngine.Bricks.Audio
             Priority = 0;
             Gain = 1f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -406,7 +402,6 @@ namespace YamaEngine.Bricks.Audio
             Loop = false;
             Pitch = 1f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -498,7 +493,6 @@ namespace YamaEngine.Bricks.Audio
             Loop = false;
             Pitch = 1f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -590,7 +584,6 @@ namespace YamaEngine.Bricks.Audio
             Voices = 16;
             Tag = "";
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -683,7 +676,6 @@ namespace YamaEngine.Bricks.Audio
             Release = 0.1f;
             Version = 1;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -775,7 +767,6 @@ namespace YamaEngine.Bricks.Audio
             Tag = "";
             Attack = 0.01f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -868,7 +859,6 @@ namespace YamaEngine.Bricks.Audio
             Quality = 2;
             Pan = 0f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -975,7 +965,6 @@ namespace YamaEngine.Bricks.Audio
             Quality = 2;
             Pan = 0f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1068,7 +1057,6 @@ namespace YamaEngine.Bricks.Audio
             Voices = 16;
             Tag = "";
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1161,7 +1149,6 @@ namespace YamaEngine.Bricks.Audio
             Voices = 16;
             Tag = "";
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1254,7 +1241,6 @@ namespace YamaEngine.Bricks.Audio
             Version = 1;
             Radius = 10f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1347,7 +1333,6 @@ namespace YamaEngine.Bricks.Audio
             Quality = 2;
             Pan = 0f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1440,7 +1425,6 @@ namespace YamaEngine.Bricks.Audio
             Loop = false;
             Pitch = 1f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1532,7 +1516,6 @@ namespace YamaEngine.Bricks.Audio
             Version = 1;
             Radius = 10f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1625,7 +1608,6 @@ namespace YamaEngine.Bricks.Audio
             Gain = 1f;
             Release = 0.1f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1717,7 +1699,6 @@ namespace YamaEngine.Bricks.Audio
             Version = 1;
             Radius = 10f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1810,7 +1791,6 @@ namespace YamaEngine.Bricks.Audio
             Loop = false;
             Pitch = 1f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1916,7 +1896,6 @@ namespace YamaEngine.Bricks.Audio
             Radius = 10f;
             Quality = 2;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2009,7 +1988,6 @@ namespace YamaEngine.Bricks.Audio
             Priority = 0;
             Gain = 1f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2101,7 +2079,6 @@ namespace YamaEngine.Bricks.Audio
             Release = 0.1f;
             Version = 1;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2193,7 +2170,6 @@ namespace YamaEngine.Bricks.Audio
             Priority = 0;
             Gain = 1f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2285,7 +2261,6 @@ namespace YamaEngine.Bricks.Audio
             Tag = "";
             Attack = 0.01f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2378,7 +2353,6 @@ namespace YamaEngine.Bricks.Audio
             Pan = 0f;
             Voices = 16;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2471,7 +2445,6 @@ namespace YamaEngine.Bricks.Audio
             Tag = "";
             Attack = 0.01f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2564,7 +2537,6 @@ namespace YamaEngine.Bricks.Audio
             Pitch = 1f;
             Priority = 0;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2656,7 +2628,6 @@ namespace YamaEngine.Bricks.Audio
             Pitch = 1f;
             Priority = 0;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2748,7 +2719,6 @@ namespace YamaEngine.Bricks.Audio
             Pan = 0f;
             Voices = 16;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2855,7 +2825,6 @@ namespace YamaEngine.Bricks.Audio
             Voices = 16;
             Tag = "";
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2948,7 +2917,6 @@ namespace YamaEngine.Bricks.Audio
             Tag = "";
             Attack = 0.01f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3041,7 +3009,6 @@ namespace YamaEngine.Bricks.Audio
             Radius = 10f;
             Quality = 2;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3134,7 +3101,6 @@ namespace YamaEngine.Bricks.Audio
             Tag = "";
             Attack = 0.01f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3227,7 +3193,6 @@ namespace YamaEngine.Bricks.Audio
             Priority = 0;
             Gain = 1f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3319,7 +3284,6 @@ namespace YamaEngine.Bricks.Audio
             Priority = 0;
             Gain = 1f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3411,7 +3375,6 @@ namespace YamaEngine.Bricks.Audio
             Pitch = 1f;
             Priority = 0;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3503,7 +3466,6 @@ namespace YamaEngine.Bricks.Audio
             Version = 1;
             Radius = 10f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3596,7 +3558,6 @@ namespace YamaEngine.Bricks.Audio
             Gain = 1f;
             Release = 0.1f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3688,7 +3649,6 @@ namespace YamaEngine.Bricks.Audio
             Version = 1;
             Radius = 10f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()

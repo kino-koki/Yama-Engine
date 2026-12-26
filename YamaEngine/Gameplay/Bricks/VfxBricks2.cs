@@ -35,7 +35,6 @@ namespace YamaEngine.Bricks.Vfx
             Radius = 1f;
             Loop = true;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -127,7 +126,6 @@ namespace YamaEngine.Bricks.Vfx
             Loop = true;
             Rate = 10f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -219,7 +217,6 @@ namespace YamaEngine.Bricks.Vfx
             Radius = 1f;
             Loop = true;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -311,7 +308,6 @@ namespace YamaEngine.Bricks.Vfx
             Count = 64;
             Noise = 0.5f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -404,7 +400,6 @@ namespace YamaEngine.Bricks.Vfx
             Quality = 2;
             Count = 64;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -497,7 +492,6 @@ namespace YamaEngine.Bricks.Vfx
             Tag = "";
             Strength = 1f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -589,7 +583,6 @@ namespace YamaEngine.Bricks.Vfx
             Radius = 1f;
             Loop = true;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -681,7 +674,6 @@ namespace YamaEngine.Bricks.Vfx
             Noise = 0.5f;
             Version = 1;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -774,7 +766,6 @@ namespace YamaEngine.Bricks.Vfx
             Tag = "";
             Strength = 1f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -866,7 +857,6 @@ namespace YamaEngine.Bricks.Vfx
             Quality = 2;
             Count = 64;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -973,7 +963,6 @@ namespace YamaEngine.Bricks.Vfx
             Strength = 1f;
             Seed = 0;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1065,7 +1054,6 @@ namespace YamaEngine.Bricks.Vfx
             Radius = 1f;
             Loop = true;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1157,7 +1145,6 @@ namespace YamaEngine.Bricks.Vfx
             Quality = 2;
             Count = 64;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1250,7 +1237,6 @@ namespace YamaEngine.Bricks.Vfx
             Rate = 10f;
             Priority = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1342,7 +1328,6 @@ namespace YamaEngine.Bricks.Vfx
             Strength = 1f;
             Seed = 0;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1434,7 +1419,6 @@ namespace YamaEngine.Bricks.Vfx
             Radius = 1f;
             Loop = true;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1526,7 +1510,6 @@ namespace YamaEngine.Bricks.Vfx
             Noise = 0.5f;
             Version = 1;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1619,7 +1602,6 @@ namespace YamaEngine.Bricks.Vfx
             Noise = 0.5f;
             Version = 1;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1712,7 +1694,6 @@ namespace YamaEngine.Bricks.Vfx
             Quality = 2;
             Count = 64;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1805,7 +1786,6 @@ namespace YamaEngine.Bricks.Vfx
             Priority = 0;
             Tag = "";
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1911,7 +1891,6 @@ namespace YamaEngine.Bricks.Vfx
             Lifetime = 1f;
             Quality = 2;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2004,7 +1983,6 @@ namespace YamaEngine.Bricks.Vfx
             Priority = 0;
             Tag = "";
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2096,7 +2074,6 @@ namespace YamaEngine.Bricks.Vfx
             Count = 64;
             Noise = 0.5f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2189,7 +2166,6 @@ namespace YamaEngine.Bricks.Vfx
             Strength = 1f;
             Seed = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2281,7 +2257,6 @@ namespace YamaEngine.Bricks.Vfx
             Radius = 1f;
             Loop = true;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2373,7 +2348,6 @@ namespace YamaEngine.Bricks.Vfx
             Version = 1;
             Radius = 1f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2466,7 +2440,6 @@ namespace YamaEngine.Bricks.Vfx
             Quality = 2;
             Count = 64;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2559,7 +2532,6 @@ namespace YamaEngine.Bricks.Vfx
             Noise = 0.5f;
             Version = 1;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2652,7 +2624,6 @@ namespace YamaEngine.Bricks.Vfx
             Priority = 0;
             Tag = "";
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2744,7 +2715,6 @@ namespace YamaEngine.Bricks.Vfx
             Seed = 0;
             Lifetime = 1f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2851,7 +2821,6 @@ namespace YamaEngine.Bricks.Vfx
             Noise = 0.5f;
             Version = 1;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2944,7 +2913,6 @@ namespace YamaEngine.Bricks.Vfx
             Radius = 1f;
             Loop = true;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3036,7 +3004,6 @@ namespace YamaEngine.Bricks.Vfx
             Loop = true;
             Rate = 10f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3128,7 +3095,6 @@ namespace YamaEngine.Bricks.Vfx
             Strength = 1f;
             Seed = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3220,7 +3186,6 @@ namespace YamaEngine.Bricks.Vfx
             Count = 64;
             Noise = 0.5f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3313,7 +3278,6 @@ namespace YamaEngine.Bricks.Vfx
             Quality = 2;
             Count = 64;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3406,7 +3370,6 @@ namespace YamaEngine.Bricks.Vfx
             Lifetime = 1f;
             Quality = 2;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3499,7 +3462,6 @@ namespace YamaEngine.Bricks.Vfx
             Rate = 10f;
             Priority = 0;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3591,7 +3553,6 @@ namespace YamaEngine.Bricks.Vfx
             Strength = 1f;
             Seed = 0;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3683,7 +3644,6 @@ namespace YamaEngine.Bricks.Vfx
             Lifetime = 1f;
             Quality = 2;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()

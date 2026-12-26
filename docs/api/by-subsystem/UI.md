@@ -1616,7 +1616,7 @@
 | `bool HasFocus` | 35 |  |
 | `bool CanFocus = true` | 36 |  |
 | `event Action<TextBox, string>? OnTextChanged, OnSubmit` | 37 |  |
-| `event Action<TextBox>? OnFocusGained, OnFocusLost` | 38 |  |
+| `new event Action<TextBox>? OnFocusGained, OnFocusLost` | 38 |  |
 | `TextBox()` | 44 |  |
 | `string PasswordChar = "*"` | 46 |  |
 | `string DisplayText` | 47 |  |
@@ -3794,7 +3794,7 @@
 | `string TextureName` | 132 | summary>纹理资源名（由资源管理器解析）。</summary> |
 | `object MaterialInterface` | 134 | summary>材质接口。</summary> |
 | `ImageStretch Stretch` | 135 |  |
-| `Color TintColor` | 136 |  |
+| `new Color TintColor` | 136 |  |
 | `Vector4 UVRegion` | 137 |  |
 | `float CornerRadius` | 140 |  |
 | `float NineSliceMargin` | 143 |  |
@@ -4118,7 +4118,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `virtual void Construct()` | 1393 | summary>构造时调用，类似于 UE 的 Construct。</summary> |
+| `new virtual void Construct()` | 1393 | summary>构造时调用，类似于 UE 的 Construct。</summary> |
 | `virtual void Destruct()` | 1396 | summary>销毁时调用，类似于 UE 的 Destruct。</summary> |
 | `Dictionary<string, object> BoundProperties` | 1399 | summary>绑定变量字典。</summary> |
 | `void SetBoundProperty<T>(string name, T value)` | 1402 | summary>设置绑定属性的值并触发更新。</summary> |
@@ -4180,7 +4180,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ChildAlignment Alignment` | 110 |  |
+| `new ChildAlignment Alignment` | 110 |  |
 
 #### `YamaEngine.UI.DistributionMode`
 
@@ -4221,7 +4221,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ChildAlignment Alignment` | 209 |  |
+| `new ChildAlignment Alignment` | 209 |  |
 | `VerticalBox()` | 211 |  |
 | `override Vector2 ComputeDesiredSize(Vector2 availableSize)` | 217 |  |
 | `override void ArrangeChildren()` | 237 |  |

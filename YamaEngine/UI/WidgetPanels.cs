@@ -107,7 +107,7 @@ namespace YamaEngine.UI
         public float Spacing { get; set; } = 4f;
 
         public enum ChildAlignment { Top, Center, Bottom }
-        public ChildAlignment Alignment { get; set; } = ChildAlignment.Center;
+        public new ChildAlignment Alignment { get; set; } = ChildAlignment.Center;
 
         public enum DistributionMode { LeftToRight, RightToLeft, Center, Uniform }
         public DistributionMode Distribution { get; set; } = DistributionMode.LeftToRight;
@@ -206,7 +206,7 @@ namespace YamaEngine.UI
         public float Spacing { get; set; } = 4f;
 
         public enum ChildAlignment { Left, Center, Right }
-        public ChildAlignment Alignment { get; set; } = ChildAlignment.Left;
+        public new ChildAlignment Alignment { get; set; } = ChildAlignment.Left;
 
         public VerticalBox()
         {

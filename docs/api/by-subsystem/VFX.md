@@ -2658,7 +2658,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Intensity` | 666 |  |
+| `new float Intensity` | 666 |  |
 | `Vector2 Direction` | 667 |  |
 | `bool Radial` | 668 |  |
 | `bool FastMode` | 669 |  |
@@ -2805,7 +2805,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Intensity` | 872 |  |
+| `new float Intensity` | 872 |  |
 | `float MaxVelocity` | 873 |  |
 | `MotionVectorBlur()` | 875 |  |
 | `override void Render(RenderTexture source, RenderTexture destination, PostProcessRenderContext context)` | 882 |  |
@@ -3115,7 +3115,7 @@
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
 | `Vector2 Center` | 483 |  |
-| `float Intensity` | 484 |  |
+| `new float Intensity` | 484 |  |
 | `float Width` | 485 |  |
 | `float Falloff` | 486 |  |
 | `int SampleCount` | 487 |  |

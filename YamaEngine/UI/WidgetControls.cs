@@ -133,7 +133,7 @@ namespace YamaEngine.UI
         /// <summary>材质接口。</summary>
         public object MaterialInterface { get; set; }
         public ImageStretch Stretch { get; set; } = ImageStretch.Fill;
-        public Color TintColor { get; set; } = Color.White;
+        public new Color TintColor { get; set; } = Color.White;
         public Vector4 UVRegion { get; set; } = new Vector4(0, 0, 1, 1);
 
         // 圆角
@@ -1390,7 +1390,7 @@ namespace YamaEngine.UI
     public abstract class UserWidget : WidgetBase
     {
         /// <summary>构造时调用，类似于 UE 的 Construct。</summary>
-        protected virtual void Construct() { }
+        protected new virtual void Construct() { }
 
         /// <summary>销毁时调用，类似于 UE 的 Destruct。</summary>
         protected virtual void Destruct() { }

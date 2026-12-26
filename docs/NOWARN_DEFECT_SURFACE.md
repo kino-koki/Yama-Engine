@@ -124,3 +124,48 @@ TODO/FIXME 与空 catch（此前不在变更面所以从未被验收扫到）：
 `artifacts/placeholder_inventory.csv` 全量台账承载；`final_quality_audit.py` 不再按词重复阻断，
 只保留代码级反模式（抛未实现异常、空 catch），检查项更名「无代码级占位反模式」。
 这样守卫与验收不再互相打架，且任何新出现的代码级占位仍会被阻断。
+
+## 追加 2：注解上限导致的分批暴露（run 588 / 589 / 590）
+
+移除 NoWarn 只是让警告不再隐藏，check-run 每 run 最多返回 10 条 annotation，
+因此 CS0108 的存量按批显现，每批都有云端行号证据，逐批真修：
+
+| 批次 | 云端 run | 条数 | 分布 |
+| --- | --- | ---: | --- |
+| 第 1 批（探针） | 584–587 | 10 | Actor.Id、VulkanSwapChain 4 项、AudioDistortion.Mix、AudioEffectsSystem 4 项 |
+| 第 2 批 | 588 | 10 | `GameFramework/Actor.cs` 10 项（Name/Position/Rotation/Scale/TickEnabled/World/Components/GetWorldMatrix/AddComponent<T>/GetComponent<T>） |
+| 第 3 批 | 589 | 10 | `VFX/PostProcessSystem.cs` 7 个 Intensity、GameState.IsReplicated、GameModeCoop.OnWaveStarted、Actor.GetComponents<T> |
+| 第 4 批 | 590 | 10 | AIBricks1.Enabled、ScreenEffectSystem.RadialBlurEffect.Intensity、PostProcessSystem 2 个 Intensity、WidgetPanels 2 个 Alignment、WidgetControls 2 项、TextBox 2 个事件 |
+
+处置：全部加 `new` 明确隐藏意图（零行为变化），唯独 `AIBricks1.Enabled` 走生成器根因修复。
+曾尝试用本地继承图静态估算剩余 CS0108 候选，结果把 `struct`/接口名当基类、把整文件成员
+归给所有类型，得出 121734 这种无意义数字，**已丢弃且未写入任何结论**；继续只认云端逐条证据。
+
+## 追加 3：生成器根因 —— `Enabled` 双存储（比警告更深的语义 bug）
+
+`run 590` 的 `YamaEngine/Gameplay/Bricks/AIBricks1.cs:18` 暴露出**大范围批量生成**留下的
+真实语义缺陷，不只是 CS0108 警告：
+
+- `scripts/gen_brick_kit.py` 的 `gen_component()` 把规格字段 `Enabled` 当成普通字段声明
+  `public bool Enabled = true;`，而基类 `BrickComponent` 已有 `public bool Enabled { get; set; } = true;`；
+- 于是子类字段**隐藏**基类属性并形成**双存储**：`ResetToDefault` / `Clone` / `SerializeTo` /
+  `DeserializeFrom` / `Validate` 写读的是子类字段，而 `BrickEntity` 遍历 `_components[i].Enabled`
+  时通过基类引用读的是基类属性——"参与决策"开关永远不生效；
+- `ResetToDefault()` 还被模板无条件追加一行 `Enabled = true;`，与字段循环里的赋值**重复**。
+
+修在生成器层（不是改产物）：`gen_component()` 对 `name == 'Enabled'` 的规格字段不再声明
+新字段、不输出悬空的 `/// <summary>`，改输出一行说明并复用基类属性；同时删掉
+`ResetToDefault()` 末尾重复的 `Enabled = true;`。规格里仍保留 Enabled 作为登记字段，
+序列化/校验/Clone/预算口径不变，但读写统一走基类属性，开关语义恢复正确。
+重跑 `gen_brick_kit.py` 后 57 个产物、`CATALOG.json`、回归测试与文档同源更新。
+这正是「修生成式问题要修生成器，而不是拿 sed 改产物」的实例。
+
+## 追加 4：验收器自身的覆盖缺口（同轮修）
+
+修 `gen_brick_kit.py` 后它首次进入 `final_quality_audit.py` 的变更面，触发
+「生成器幂等」默认 False 的误判——`GENERATOR_OUTPUTS` 表里此前没有登记这个生成器。
+这不是产物问题，是验收器覆盖缺口：注释里早已写明「未登记的 `scripts/gen_*.py`
+会以默认值 False 误判」，但表只覆盖了 6 个生成器。本轮把
+`scripts/gen_brick_kit.py` 及其 6 个稳定产出（核心类、编号组件样本、CATALOG.json、
+BrickKitTests.cs、INDEX.md）补登记，幂等检查改为真重跑一次比哈希，而不是补一个
+「信任」例外。`regen_all.py --full` 复核 711 单元 / 4500 检查 / 0 不达标。

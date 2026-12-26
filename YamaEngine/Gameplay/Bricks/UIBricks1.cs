@@ -35,7 +35,6 @@ namespace YamaEngine.Bricks.UI
             Version = 1;
             Padding = 4f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -128,7 +127,6 @@ namespace YamaEngine.Bricks.UI
             Duration = 0.2f;
             Version = 1;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -221,7 +219,6 @@ namespace YamaEngine.Bricks.UI
             Priority = 0;
             Tag = "";
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -313,7 +310,6 @@ namespace YamaEngine.Bricks.UI
             Quality = 2;
             Width = 100f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -406,7 +402,6 @@ namespace YamaEngine.Bricks.UI
             Version = 1;
             Padding = 4f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -499,7 +494,6 @@ namespace YamaEngine.Bricks.UI
             Width = 100f;
             Duration = 0.2f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -592,7 +586,6 @@ namespace YamaEngine.Bricks.UI
             Height = 40f;
             Priority = 0;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -684,7 +677,6 @@ namespace YamaEngine.Bricks.UI
             Quality = 2;
             Width = 100f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -777,7 +769,6 @@ namespace YamaEngine.Bricks.UI
             Tag = "";
             Order = 0;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -869,7 +860,6 @@ namespace YamaEngine.Bricks.UI
             Version = 1;
             Padding = 4f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -976,7 +966,6 @@ namespace YamaEngine.Bricks.UI
             Tag = "";
             Order = 0;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1068,7 +1057,6 @@ namespace YamaEngine.Bricks.UI
             Value = 0f;
             Opacity = 1f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1161,7 +1149,6 @@ namespace YamaEngine.Bricks.UI
             Padding = 4f;
             Interactive = true;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1253,7 +1240,6 @@ namespace YamaEngine.Bricks.UI
             Priority = 0;
             Tag = "";
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1345,7 +1331,6 @@ namespace YamaEngine.Bricks.UI
             Width = 100f;
             Duration = 0.2f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1438,7 +1423,6 @@ namespace YamaEngine.Bricks.UI
             Opacity = 1f;
             Quality = 2;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1531,7 +1515,6 @@ namespace YamaEngine.Bricks.UI
             Duration = 0.2f;
             Version = 1;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1624,7 +1607,6 @@ namespace YamaEngine.Bricks.UI
             Priority = 0;
             Tag = "";
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1716,7 +1698,6 @@ namespace YamaEngine.Bricks.UI
             Tag = "";
             Order = 0;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1808,7 +1789,6 @@ namespace YamaEngine.Bricks.UI
             Version = 1;
             Padding = 4f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1915,7 +1895,6 @@ namespace YamaEngine.Bricks.UI
             Duration = 0.2f;
             Version = 1;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2008,7 +1987,6 @@ namespace YamaEngine.Bricks.UI
             Version = 1;
             Padding = 4f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2101,7 +2079,6 @@ namespace YamaEngine.Bricks.UI
             Width = 100f;
             Duration = 0.2f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2194,7 +2171,6 @@ namespace YamaEngine.Bricks.UI
             Interactive = true;
             Height = 40f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2286,7 +2262,6 @@ namespace YamaEngine.Bricks.UI
             Tag = "";
             Order = 0;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2378,7 +2353,6 @@ namespace YamaEngine.Bricks.UI
             Quality = 2;
             Width = 100f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2471,7 +2445,6 @@ namespace YamaEngine.Bricks.UI
             Tag = "";
             Order = 0;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2563,7 +2536,6 @@ namespace YamaEngine.Bricks.UI
             Value = 0f;
             Opacity = 1f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2656,7 +2628,6 @@ namespace YamaEngine.Bricks.UI
             Interactive = true;
             Height = 40f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2748,7 +2719,6 @@ namespace YamaEngine.Bricks.UI
             Quality = 2;
             Width = 100f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2855,7 +2825,6 @@ namespace YamaEngine.Bricks.UI
             Duration = 0.2f;
             Version = 1;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2948,7 +2917,6 @@ namespace YamaEngine.Bricks.UI
             Padding = 4f;
             Interactive = true;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3040,7 +3008,6 @@ namespace YamaEngine.Bricks.UI
             Tag = "";
             Order = 0;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3132,7 +3099,6 @@ namespace YamaEngine.Bricks.UI
             Tag = "";
             Order = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3224,7 +3190,6 @@ namespace YamaEngine.Bricks.UI
             Opacity = 1f;
             Quality = 2;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3317,7 +3282,6 @@ namespace YamaEngine.Bricks.UI
             Version = 1;
             Padding = 4f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3410,7 +3374,6 @@ namespace YamaEngine.Bricks.UI
             Duration = 0.2f;
             Version = 1;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3503,7 +3466,6 @@ namespace YamaEngine.Bricks.UI
             Interactive = true;
             Height = 40f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3595,7 +3557,6 @@ namespace YamaEngine.Bricks.UI
             Value = 0f;
             Opacity = 1f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3688,7 +3649,6 @@ namespace YamaEngine.Bricks.UI
             Opacity = 1f;
             Quality = 2;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()

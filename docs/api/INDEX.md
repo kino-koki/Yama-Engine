@@ -9,7 +9,7 @@
 | --- | --- |
 | tracked C# 文件 | 1270 |
 | 类型声明 | 11435 |
-| 公开 / 受保护成员签名 | 107515 |
+| 公开 / 受保护成员签名 | 106937 |
 | 命名空间 | 114 |
 | 源码子系统分组 | 64 |
 | 命名空间依赖边（去重） | 348 |
@@ -44,7 +44,7 @@
 | [ECS](by-subsystem/ECS.md) | 19 | 130 | 967 | 10531 |
 | [Editor](by-subsystem/Editor.md) | 55 | 299 | 2368 | 30105 |
 | [GameFramework](by-subsystem/GameFramework.md) | 19 | 77 | 726 | 7022 |
-| [Gameplay](by-subsystem/Gameplay.md) | 82 | 2798 | 41446 | 259597 |
+| [Gameplay](by-subsystem/Gameplay.md) | 82 | 2798 | 40868 | 256619 |
 | [IO](by-subsystem/IO.md) | 1 | 8 | 46 | 521 |
 | [Input](by-subsystem/Input.md) | 14 | 178 | 1448 | 13124 |
 | [Jobs](by-subsystem/Jobs.md) | 1 | 11 | 39 | 551 |
@@ -122,18 +122,18 @@
 | `YamaEngine.Audio.MetaSounds` | 14 | 76 |
 | `YamaEngine.Audio.Middleware` | 48 | 340 |
 | `YamaEngine.Bricks` | 17 | 108 |
-| `YamaEngine.Bricks.AI` | 200 | 3220 |
-| `YamaEngine.Bricks.Animation` | 200 | 3220 |
+| `YamaEngine.Bricks.AI` | 200 | 3117 |
+| `YamaEngine.Bricks.Animation` | 200 | 3130 |
 | `YamaEngine.Bricks.Audio` | 200 | 3220 |
-| `YamaEngine.Bricks.Diagnostics` | 200 | 3220 |
-| `YamaEngine.Bricks.Gameplay` | 200 | 3220 |
+| `YamaEngine.Bricks.Diagnostics` | 200 | 3127 |
+| `YamaEngine.Bricks.Gameplay` | 200 | 3135 |
 | `YamaEngine.Bricks.Network` | 200 | 3220 |
-| `YamaEngine.Bricks.Physics` | 200 | 3220 |
+| `YamaEngine.Bricks.Physics` | 200 | 3131 |
 | `YamaEngine.Bricks.Rendering` | 200 | 3220 |
 | `YamaEngine.Bricks.Transform` | 200 | 3220 |
 | `YamaEngine.Bricks.UI` | 200 | 3220 |
 | `YamaEngine.Bricks.Vfx` | 200 | 3220 |
-| `YamaEngine.Bricks.World` | 200 | 3220 |
+| `YamaEngine.Bricks.World` | 200 | 3102 |
 | `YamaEngine.Build` | 136 | 909 |
 | `YamaEngine.Cel2D` | 61 | 456 |
 | `YamaEngine.Character` | 49 | 359 |

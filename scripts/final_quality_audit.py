@@ -245,6 +245,16 @@ GENERATOR_OUTPUTS = {
     'scripts/gen_api_reference.py': [
         'docs/api/INDEX.md',
         'docs/deep-dive/DEPENDENCY_GRAPH.md'],
+    # 2026-12-26 补登记：第 25 节修 gen_brick_kit.py 自身（Enabled 双存储根因）后
+    # 它首次进入变更面，未登记会被「生成器幂等」默认 False 误判。登记其稳定产出：
+    # 核心类、12 个域的编号组件文件、目录、测试与文档样本，重跑一次比对哈希。
+    'scripts/gen_brick_kit.py': [
+        'YamaEngine/Gameplay/Bricks/BrickKitCore.cs',
+        'YamaEngine/Gameplay/Bricks/AIBricks1.cs',
+        'YamaEngine/Gameplay/Bricks/VfxBricks5.cs',
+        'docs/brick-kit/CATALOG.json',
+        'YamaEngine.Tests/BrickKitTests.cs',
+        'docs/brick-kit/INDEX.md'],
 }
 
 

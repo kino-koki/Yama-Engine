@@ -663,7 +663,7 @@ namespace YamaEngine.VFX
     /// <summary>色差效果。</summary>
     public class ChromaticAberrationEffect : PostProcessEffect
     {
-        public float Intensity { get; set; } = 0.2f;
+        public new float Intensity { get; set; } = 0.2f;
         public Vector2 Direction { get; set; } = Vector2.Zero;
         public bool Radial { get; set; } = true;
         public bool FastMode { get; set; }
@@ -869,7 +869,7 @@ namespace YamaEngine.VFX
     /// <summary>运动矢量模糊。</summary>
     public class MotionVectorBlur : PostProcessEffect
     {
-        public float Intensity { get; set; } = 0.5f;
+        public new float Intensity { get; set; } = 0.5f;
         public float MaxVelocity { get; set; } = 100f;
 
         public MotionVectorBlur()

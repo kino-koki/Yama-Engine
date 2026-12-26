@@ -35,7 +35,6 @@ namespace YamaEngine.Bricks.Transform
             Tag = "";
             Pitch = 0f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -128,7 +127,6 @@ namespace YamaEngine.Bricks.Transform
             Pitch = 0f;
             SnapStep = 0.25f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -221,7 +219,6 @@ namespace YamaEngine.Bricks.Transform
             X = 0f;
             Roll = 0f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -314,7 +311,6 @@ namespace YamaEngine.Bricks.Transform
             Y = 0f;
             Scale = 1f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -407,7 +403,6 @@ namespace YamaEngine.Bricks.Transform
             Z = 0f;
             Priority = 0;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -500,7 +495,6 @@ namespace YamaEngine.Bricks.Transform
             Damping = 0.1f;
             Y = 0f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -593,7 +587,6 @@ namespace YamaEngine.Bricks.Transform
             Tag = "";
             Pitch = 0f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -686,7 +679,6 @@ namespace YamaEngine.Bricks.Transform
             Version = 1;
             Yaw = 0f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -779,7 +771,6 @@ namespace YamaEngine.Bricks.Transform
             Roll = 0f;
             Version = 1;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -872,7 +863,6 @@ namespace YamaEngine.Bricks.Transform
             Yaw = 0f;
             Damping = 0.1f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -979,7 +969,6 @@ namespace YamaEngine.Bricks.Transform
             Scale = 1f;
             Tag = "";
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1072,7 +1061,6 @@ namespace YamaEngine.Bricks.Transform
             Z = 0f;
             Priority = 0;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1165,7 +1153,6 @@ namespace YamaEngine.Bricks.Transform
             Tag = "";
             Pitch = 0f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1258,7 +1245,6 @@ namespace YamaEngine.Bricks.Transform
             Pitch = 0f;
             SnapStep = 0.25f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1351,7 +1337,6 @@ namespace YamaEngine.Bricks.Transform
             Yaw = 0f;
             Damping = 0.1f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1444,7 +1429,6 @@ namespace YamaEngine.Bricks.Transform
             X = 0f;
             Roll = 0f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1537,7 +1521,6 @@ namespace YamaEngine.Bricks.Transform
             SnapStep = 0.25f;
             Z = 0f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1630,7 +1613,6 @@ namespace YamaEngine.Bricks.Transform
             Version = 1;
             Yaw = 0f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1723,7 +1705,6 @@ namespace YamaEngine.Bricks.Transform
             Tag = "";
             Pitch = 0f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1816,7 +1797,6 @@ namespace YamaEngine.Bricks.Transform
             Tag = "";
             Pitch = 0f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1923,7 +1903,6 @@ namespace YamaEngine.Bricks.Transform
             Pitch = 0f;
             SnapStep = 0.25f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2016,7 +1995,6 @@ namespace YamaEngine.Bricks.Transform
             Tag = "";
             Pitch = 0f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2109,7 +2087,6 @@ namespace YamaEngine.Bricks.Transform
             SnapStep = 0.25f;
             Z = 0f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2202,7 +2179,6 @@ namespace YamaEngine.Bricks.Transform
             Version = 1;
             Yaw = 0f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2295,7 +2271,6 @@ namespace YamaEngine.Bricks.Transform
             Damping = 0.1f;
             Y = 0f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2388,7 +2363,6 @@ namespace YamaEngine.Bricks.Transform
             Tag = "";
             Pitch = 0f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2481,7 +2455,6 @@ namespace YamaEngine.Bricks.Transform
             Damping = 0.1f;
             Y = 0f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2574,7 +2547,6 @@ namespace YamaEngine.Bricks.Transform
             Tag = "";
             Pitch = 0f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2667,7 +2639,6 @@ namespace YamaEngine.Bricks.Transform
             Scale = 1f;
             Tag = "";
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2760,7 +2731,6 @@ namespace YamaEngine.Bricks.Transform
             Z = 0f;
             Priority = 0;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2867,7 +2837,6 @@ namespace YamaEngine.Bricks.Transform
             Y = 0f;
             Scale = 1f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2960,7 +2929,6 @@ namespace YamaEngine.Bricks.Transform
             Z = 0f;
             Priority = 0;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3053,7 +3021,6 @@ namespace YamaEngine.Bricks.Transform
             SnapStep = 0.25f;
             Z = 0f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3146,7 +3113,6 @@ namespace YamaEngine.Bricks.Transform
             Damping = 0.1f;
             Y = 0f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3239,7 +3205,6 @@ namespace YamaEngine.Bricks.Transform
             Scale = 1f;
             Tag = "";
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3332,7 +3297,6 @@ namespace YamaEngine.Bricks.Transform
             Roll = 0f;
             Version = 1;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3425,7 +3389,6 @@ namespace YamaEngine.Bricks.Transform
             Tag = "";
             Pitch = 0f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3518,7 +3481,6 @@ namespace YamaEngine.Bricks.Transform
             Z = 0f;
             Priority = 0;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3611,7 +3573,6 @@ namespace YamaEngine.Bricks.Transform
             X = 0f;
             Roll = 0f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3704,7 +3665,6 @@ namespace YamaEngine.Bricks.Transform
             X = 0f;
             Roll = 0f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()

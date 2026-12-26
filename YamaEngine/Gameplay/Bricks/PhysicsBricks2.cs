@@ -35,7 +35,6 @@ namespace YamaEngine.Bricks.Physics
             Restitution = 0.2f;
             Priority = 0;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -101,8 +100,7 @@ namespace YamaEngine.Bricks.Physics
     /// <summary>Damper · 热路径优先：内联校验与顺序访问，牺牲可配置性换取热路径稳定。</summary>
     public sealed class BkPhyDamperFast : BrickComponent
     {
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -128,7 +126,6 @@ namespace YamaEngine.Bricks.Physics
             Iterations = 8;
             Version = 1;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -203,8 +200,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>池编号（单位 -，范围 0..4096）。</summary>
         public int PoolId = 0;
 
@@ -220,7 +216,6 @@ namespace YamaEngine.Bricks.Physics
             Friction = 0.5f;
             Enabled = true;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -312,7 +307,6 @@ namespace YamaEngine.Bricks.Physics
             Tag = "";
             Friction = 0.5f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -405,7 +399,6 @@ namespace YamaEngine.Bricks.Physics
             Priority = 0;
             Stiffness = 100f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -498,7 +491,6 @@ namespace YamaEngine.Bricks.Physics
             Restitution = 0.2f;
             Priority = 0;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -591,7 +583,6 @@ namespace YamaEngine.Bricks.Physics
             Stiffness = 100f;
             Threshold = 0.01f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -667,8 +658,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>固定步序号（单位 -，范围 0..1048576）。</summary>
         public int StepIndex = 0;
 
@@ -684,7 +674,6 @@ namespace YamaEngine.Bricks.Physics
             Friction = 0.5f;
             Enabled = true;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -776,7 +765,6 @@ namespace YamaEngine.Bricks.Physics
             Restitution = 0.2f;
             Priority = 0;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -846,8 +834,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -869,7 +856,6 @@ namespace YamaEngine.Bricks.Physics
             Substeps = 2;
             Mass = 1f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -975,7 +961,6 @@ namespace YamaEngine.Bricks.Physics
             Restitution = 0.2f;
             Priority = 0;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1068,7 +1053,6 @@ namespace YamaEngine.Bricks.Physics
             Restitution = 0.2f;
             Priority = 0;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1161,7 +1145,6 @@ namespace YamaEngine.Bricks.Physics
             Priority = 0;
             Stiffness = 100f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1254,7 +1237,6 @@ namespace YamaEngine.Bricks.Physics
             Threshold = 0.01f;
             Tag = "";
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1347,7 +1329,6 @@ namespace YamaEngine.Bricks.Physics
             Restitution = 0.2f;
             Priority = 0;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1440,7 +1421,6 @@ namespace YamaEngine.Bricks.Physics
             Tag = "";
             Friction = 0.5f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1533,7 +1513,6 @@ namespace YamaEngine.Bricks.Physics
             Stiffness = 100f;
             Threshold = 0.01f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1609,8 +1588,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>固定步序号（单位 -，范围 0..1048576）。</summary>
         public int StepIndex = 0;
 
@@ -1626,7 +1604,6 @@ namespace YamaEngine.Bricks.Physics
             Friction = 0.5f;
             Enabled = true;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1691,8 +1668,7 @@ namespace YamaEngine.Bricks.Physics
     /// <summary>Friction · 增量更新：只处理变更集，避免全量遍历。</summary>
     public sealed class BkPhyFrictionIncremental : BrickComponent
     {
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -1718,7 +1694,6 @@ namespace YamaEngine.Bricks.Physics
             Iterations = 8;
             Version = 1;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1787,8 +1762,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -1810,7 +1784,6 @@ namespace YamaEngine.Bricks.Physics
             Substeps = 2;
             Mass = 1f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1895,8 +1868,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -1916,7 +1888,6 @@ namespace YamaEngine.Bricks.Physics
             Damping = 0.1f;
             Substeps = 2;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1989,8 +1960,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>内联预算（单位 ticks，范围 0..65535）。</summary>
@@ -2008,7 +1978,6 @@ namespace YamaEngine.Bricks.Physics
             Enabled = true;
             Damping = 0.1f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2100,7 +2069,6 @@ namespace YamaEngine.Bricks.Physics
             Threshold = 0.01f;
             Tag = "";
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2193,7 +2161,6 @@ namespace YamaEngine.Bricks.Physics
             Threshold = 0.01f;
             Tag = "";
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2286,7 +2253,6 @@ namespace YamaEngine.Bricks.Physics
             Threshold = 0.01f;
             Tag = "";
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2358,8 +2324,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -2379,7 +2344,6 @@ namespace YamaEngine.Bricks.Physics
             Damping = 0.1f;
             Substeps = 2;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2471,7 +2435,6 @@ namespace YamaEngine.Bricks.Physics
             Version = 1;
             Restitution = 0.2f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2541,8 +2504,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -2564,7 +2526,6 @@ namespace YamaEngine.Bricks.Physics
             Substeps = 2;
             Mass = 1f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2656,7 +2617,6 @@ namespace YamaEngine.Bricks.Physics
             Tag = "";
             Friction = 0.5f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2722,8 +2682,7 @@ namespace YamaEngine.Bricks.Physics
     /// <summary>Restitution · 强校验：逐字段范围与一致性校验，用于编辑器与调试构建。</summary>
     public sealed class BkPhyRestitutionVerified : BrickComponent
     {
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -2749,7 +2708,6 @@ namespace YamaEngine.Bricks.Physics
             Iterations = 8;
             Version = 1;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2836,8 +2794,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>压缩标志位（单位 -，范围 0..65535）。</summary>
@@ -2855,7 +2812,6 @@ namespace YamaEngine.Bricks.Physics
             Enabled = true;
             Damping = 0.1f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2926,8 +2882,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -2947,7 +2902,6 @@ namespace YamaEngine.Bricks.Physics
             Damping = 0.1f;
             Substeps = 2;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3012,8 +2966,7 @@ namespace YamaEngine.Bricks.Physics
     /// <summary>Mass · 池化复用：实例由 BrickPool 复用，避免逐帧托管分配。</summary>
     public sealed class BkPhyMassPooled : BrickComponent
     {
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -3039,7 +2992,6 @@ namespace YamaEngine.Bricks.Physics
             Iterations = 8;
             Version = 1;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3108,8 +3060,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -3131,7 +3082,6 @@ namespace YamaEngine.Bricks.Physics
             Substeps = 2;
             Mass = 1f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3223,7 +3173,6 @@ namespace YamaEngine.Bricks.Physics
             Version = 1;
             Restitution = 0.2f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3291,8 +3240,7 @@ namespace YamaEngine.Bricks.Physics
     {
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -3316,7 +3264,6 @@ namespace YamaEngine.Bricks.Physics
             Mass = 1f;
             Iterations = 8;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3408,7 +3355,6 @@ namespace YamaEngine.Bricks.Physics
             Version = 1;
             Restitution = 0.2f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3501,7 +3447,6 @@ namespace YamaEngine.Bricks.Physics
             Version = 1;
             Restitution = 0.2f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3594,7 +3539,6 @@ namespace YamaEngine.Bricks.Physics
             Tag = "";
             Friction = 0.5f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3664,8 +3608,7 @@ namespace YamaEngine.Bricks.Physics
         public string Tag = "";
         /// <summary>摩擦系数（单位 -，范围 0f..2f）。</summary>
         public float Friction = 0.5f;
-        /// <summary>参与求解（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>阻尼（单位 -，范围 0f..1f）。</summary>
         public float Damping = 0.1f;
         /// <summary>子步数（单位 count，范围 1..64）。</summary>
@@ -3687,7 +3630,6 @@ namespace YamaEngine.Bricks.Physics
             Substeps = 2;
             Mass = 1f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()

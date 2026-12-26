@@ -14,8 +14,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -35,7 +34,6 @@ namespace YamaEngine.Bricks.World
             Seed = 0;
             Budget = 16;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -106,8 +104,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -127,7 +124,6 @@ namespace YamaEngine.Bricks.World
             Seed = 0;
             Budget = 16;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -219,7 +215,6 @@ namespace YamaEngine.Bricks.World
             Size = 64f;
             Radius = 128f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -293,8 +288,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>批大小（单位 count，范围 1..65535）。</summary>
@@ -312,7 +306,6 @@ namespace YamaEngine.Bricks.World
             Enabled = true;
             Seed = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -377,8 +370,7 @@ namespace YamaEngine.Bricks.World
     /// <summary>TimeOfDay · 缓存结果：缓存派生值，仅在脏标记变化时重算。</summary>
     public sealed class BkWorTimeOfDayCached : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -404,7 +396,6 @@ namespace YamaEngine.Bricks.World
             Priority = 0;
             Version = 1;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -471,8 +462,7 @@ namespace YamaEngine.Bricks.World
     {
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -496,7 +486,6 @@ namespace YamaEngine.Bricks.World
             Level = 0;
             Priority = 0;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -588,7 +577,6 @@ namespace YamaEngine.Bricks.World
             Version = 1;
             Density = 0.5f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -681,7 +669,6 @@ namespace YamaEngine.Bricks.World
             Density = 0.5f;
             Quality = 2;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -757,8 +744,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>脏位掩码（单位 -，范围 0..1048576）。</summary>
         public int DirtyMask = 0;
 
@@ -774,7 +760,6 @@ namespace YamaEngine.Bricks.World
             Height = 0f;
             Enabled = true;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -866,7 +851,6 @@ namespace YamaEngine.Bricks.World
             Density = 0.5f;
             Quality = 2;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -946,8 +930,7 @@ namespace YamaEngine.Bricks.World
     /// <summary>Terrain · 紧凑布局：字段裁剪为最小集，适合海量实体的内存敏感场景。</summary>
     public sealed class BkWorTerrainCompact : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -973,7 +956,6 @@ namespace YamaEngine.Bricks.World
             Priority = 0;
             Version = 1;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1042,8 +1024,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -1065,7 +1046,6 @@ namespace YamaEngine.Bricks.World
             Budget = 16;
             Level = 0;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1157,7 +1137,6 @@ namespace YamaEngine.Bricks.World
             Tag = "";
             Height = 0f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1233,8 +1212,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>批大小（单位 count，范围 1..65535）。</summary>
         public int BatchSize = 64;
 
@@ -1250,7 +1228,6 @@ namespace YamaEngine.Bricks.World
             Height = 0f;
             Enabled = true;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1325,8 +1302,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>缓存版本（单位 -，范围 0..65535）。</summary>
         public int CacheVersion = 0;
 
@@ -1342,7 +1318,6 @@ namespace YamaEngine.Bricks.World
             Height = 0f;
             Enabled = true;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1434,7 +1409,6 @@ namespace YamaEngine.Bricks.World
             Size = 64f;
             Radius = 128f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1527,7 +1501,6 @@ namespace YamaEngine.Bricks.World
             Quality = 2;
             Size = 64f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1599,8 +1572,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -1620,7 +1592,6 @@ namespace YamaEngine.Bricks.World
             Seed = 0;
             Budget = 16;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1689,8 +1660,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -1712,7 +1682,6 @@ namespace YamaEngine.Bricks.World
             Budget = 16;
             Level = 0;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1781,8 +1750,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -1804,7 +1772,6 @@ namespace YamaEngine.Bricks.World
             Budget = 16;
             Level = 0;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1893,8 +1860,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>压缩标志位（单位 -，范围 0..65535）。</summary>
         public int PackFlags = 0;
 
@@ -1910,7 +1876,6 @@ namespace YamaEngine.Bricks.World
             Height = 0f;
             Enabled = true;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2002,7 +1967,6 @@ namespace YamaEngine.Bricks.World
             Version = 1;
             Density = 0.5f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2074,8 +2038,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -2095,7 +2058,6 @@ namespace YamaEngine.Bricks.World
             Seed = 0;
             Budget = 16;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2187,7 +2149,6 @@ namespace YamaEngine.Bricks.World
             Size = 64f;
             Radius = 128f;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2280,7 +2241,6 @@ namespace YamaEngine.Bricks.World
             Radius = 128f;
             Tag = "";
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2354,8 +2314,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>块大小（单位 bytes，范围 0..1048576）。</summary>
@@ -2373,7 +2332,6 @@ namespace YamaEngine.Bricks.World
             Enabled = true;
             Seed = 0;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2442,8 +2400,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -2465,7 +2422,6 @@ namespace YamaEngine.Bricks.World
             Budget = 16;
             Level = 0;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2557,7 +2513,6 @@ namespace YamaEngine.Bricks.World
             Size = 64f;
             Radius = 128f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2631,8 +2586,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>脏位掩码（单位 -，范围 0..1048576）。</summary>
@@ -2650,7 +2604,6 @@ namespace YamaEngine.Bricks.World
             Enabled = true;
             Seed = 0;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2742,7 +2695,6 @@ namespace YamaEngine.Bricks.World
             Density = 0.5f;
             Quality = 2;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2824,8 +2776,7 @@ namespace YamaEngine.Bricks.World
     {
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -2849,7 +2800,6 @@ namespace YamaEngine.Bricks.World
             Level = 0;
             Priority = 0;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2918,8 +2868,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -2941,7 +2890,6 @@ namespace YamaEngine.Bricks.World
             Budget = 16;
             Level = 0;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3033,7 +2981,6 @@ namespace YamaEngine.Bricks.World
             Version = 1;
             Density = 0.5f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3103,8 +3050,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -3126,7 +3072,6 @@ namespace YamaEngine.Bricks.World
             Budget = 16;
             Level = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3195,8 +3140,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -3218,7 +3162,6 @@ namespace YamaEngine.Bricks.World
             Budget = 16;
             Level = 0;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3291,8 +3234,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>块大小（单位 bytes，范围 0..1048576）。</summary>
@@ -3310,7 +3252,6 @@ namespace YamaEngine.Bricks.World
             Enabled = true;
             Seed = 0;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3402,7 +3343,6 @@ namespace YamaEngine.Bricks.World
             Quality = 2;
             Size = 64f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3478,8 +3418,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>固定步序号（单位 -，范围 0..1048576）。</summary>
         public int StepIndex = 0;
 
@@ -3495,7 +3434,6 @@ namespace YamaEngine.Bricks.World
             Height = 0f;
             Enabled = true;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3564,8 +3502,7 @@ namespace YamaEngine.Bricks.World
         public string Tag = "";
         /// <summary>高度（单位 m，范围 -1e6f..1e6f）。</summary>
         public float Height = 0f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -3587,7 +3524,6 @@ namespace YamaEngine.Bricks.World
             Budget = 16;
             Level = 0;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3652,8 +3588,7 @@ namespace YamaEngine.Bricks.World
     /// <summary>Water · 强校验：逐字段范围与一致性校验，用于编辑器与调试构建。</summary>
     public sealed class BkWorWaterVerified : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>生成种子（单位 -，范围 0..1073741824）。</summary>
         public int Seed = 0;
         /// <summary>每帧加载预算（单位 count，范围 1..65535）。</summary>
@@ -3679,7 +3614,6 @@ namespace YamaEngine.Bricks.World
             Priority = 0;
             Version = 1;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()

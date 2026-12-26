@@ -35,7 +35,6 @@ namespace YamaEngine.Bricks.Animation
             Version = 1;
             Duration = 1f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -128,7 +127,6 @@ namespace YamaEngine.Bricks.Animation
             Frame = 0;
             Tag = "";
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -197,8 +195,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>影响系数（单位 -，范围 0f..1f）。</summary>
@@ -220,7 +217,6 @@ namespace YamaEngine.Bricks.Animation
             Influence = 1f;
             Layer = 0;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -312,7 +308,6 @@ namespace YamaEngine.Bricks.Animation
             Frame = 0;
             Tag = "";
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -404,7 +399,6 @@ namespace YamaEngine.Bricks.Animation
             Frame = 0;
             Tag = "";
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -477,8 +471,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>块大小（单位 bytes，范围 0..1048576）。</summary>
@@ -496,7 +489,6 @@ namespace YamaEngine.Bricks.Animation
             Enabled = true;
             Speed = 1f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -588,7 +580,6 @@ namespace YamaEngine.Bricks.Animation
             Frame = 0;
             Tag = "";
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -655,8 +646,7 @@ namespace YamaEngine.Bricks.Animation
     {
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>影响系数（单位 -，范围 0f..1f）。</summary>
@@ -680,7 +670,6 @@ namespace YamaEngine.Bricks.Animation
             Layer = 0;
             Priority = 0;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -772,7 +761,6 @@ namespace YamaEngine.Bricks.Animation
             Weight = 1f;
             Frame = 0;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -843,8 +831,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>影响系数（单位 -，范围 0f..1f）。</summary>
@@ -864,7 +851,6 @@ namespace YamaEngine.Bricks.Animation
             Speed = 1f;
             Influence = 1f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -970,7 +956,6 @@ namespace YamaEngine.Bricks.Animation
             Loop = true;
             Weight = 1f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1062,7 +1047,6 @@ namespace YamaEngine.Bricks.Animation
             Tag = "";
             Blend = 0.2f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1137,8 +1121,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>池编号（单位 -，范围 0..4096）。</summary>
         public int PoolId = 0;
 
@@ -1154,7 +1137,6 @@ namespace YamaEngine.Bricks.Animation
             Blend = 0.2f;
             Enabled = true;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1245,7 +1227,6 @@ namespace YamaEngine.Bricks.Animation
             Frame = 0;
             Tag = "";
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1337,7 +1318,6 @@ namespace YamaEngine.Bricks.Animation
             Version = 1;
             Duration = 1f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1430,7 +1410,6 @@ namespace YamaEngine.Bricks.Animation
             Tag = "";
             Blend = 0.2f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1522,7 +1501,6 @@ namespace YamaEngine.Bricks.Animation
             Tag = "";
             Blend = 0.2f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1614,7 +1592,6 @@ namespace YamaEngine.Bricks.Animation
             Version = 1;
             Duration = 1f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1690,8 +1667,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>脏位掩码（单位 -，范围 0..1048576）。</summary>
         public int DirtyMask = 0;
 
@@ -1707,7 +1683,6 @@ namespace YamaEngine.Bricks.Animation
             Blend = 0.2f;
             Enabled = true;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1771,8 +1746,7 @@ namespace YamaEngine.Bricks.Animation
     /// <summary>Fade · 强校验：逐字段范围与一致性校验，用于编辑器与调试构建。</summary>
     public sealed class BkAniFadeVerified : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>影响系数（单位 -，范围 0f..1f）。</summary>
@@ -1798,7 +1772,6 @@ namespace YamaEngine.Bricks.Animation
             Priority = 0;
             Version = 1;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1879,8 +1852,7 @@ namespace YamaEngine.Bricks.Animation
     {
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>影响系数（单位 -，范围 0f..1f）。</summary>
@@ -1904,7 +1876,6 @@ namespace YamaEngine.Bricks.Animation
             Layer = 0;
             Priority = 0;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1979,8 +1950,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>内联预算（单位 ticks，范围 0..65535）。</summary>
         public int InlineBudget = 8;
 
@@ -1996,7 +1966,6 @@ namespace YamaEngine.Bricks.Animation
             Blend = 0.2f;
             Enabled = true;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2066,8 +2035,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>影响系数（单位 -，范围 0f..1f）。</summary>
@@ -2087,7 +2055,6 @@ namespace YamaEngine.Bricks.Animation
             Speed = 1f;
             Influence = 1f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2156,8 +2123,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>影响系数（单位 -，范围 0f..1f）。</summary>
@@ -2179,7 +2145,6 @@ namespace YamaEngine.Bricks.Animation
             Influence = 1f;
             Layer = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2271,7 +2236,6 @@ namespace YamaEngine.Bricks.Animation
             Duration = 1f;
             Loop = true;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2340,8 +2304,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>影响系数（单位 -，范围 0f..1f）。</summary>
@@ -2363,7 +2326,6 @@ namespace YamaEngine.Bricks.Animation
             Influence = 1f;
             Layer = 0;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2455,7 +2417,6 @@ namespace YamaEngine.Bricks.Animation
             Loop = true;
             Weight = 1f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2530,8 +2491,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>固定步序号（单位 -，范围 0..1048576）。</summary>
         public int StepIndex = 0;
 
@@ -2547,7 +2507,6 @@ namespace YamaEngine.Bricks.Animation
             Blend = 0.2f;
             Enabled = true;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2638,7 +2597,6 @@ namespace YamaEngine.Bricks.Animation
             Frame = 0;
             Tag = "";
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2730,7 +2688,6 @@ namespace YamaEngine.Bricks.Animation
             Duration = 1f;
             Loop = true;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2836,7 +2793,6 @@ namespace YamaEngine.Bricks.Animation
             Frame = 0;
             Tag = "";
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2907,8 +2863,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>影响系数（单位 -，范围 0f..1f）。</summary>
@@ -2928,7 +2883,6 @@ namespace YamaEngine.Bricks.Animation
             Speed = 1f;
             Influence = 1f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3003,8 +2957,7 @@ namespace YamaEngine.Bricks.Animation
         public string Tag = "";
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>池编号（单位 -，范围 0..4096）。</summary>
         public int PoolId = 0;
 
@@ -3020,7 +2973,6 @@ namespace YamaEngine.Bricks.Animation
             Blend = 0.2f;
             Enabled = true;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3111,7 +3063,6 @@ namespace YamaEngine.Bricks.Animation
             Duration = 1f;
             Loop = true;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3203,7 +3154,6 @@ namespace YamaEngine.Bricks.Animation
             Weight = 1f;
             Frame = 0;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3295,7 +3245,6 @@ namespace YamaEngine.Bricks.Animation
             Loop = true;
             Weight = 1f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3387,7 +3336,6 @@ namespace YamaEngine.Bricks.Animation
             Weight = 1f;
             Frame = 0;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3454,8 +3402,7 @@ namespace YamaEngine.Bricks.Animation
     {
         /// <summary>过渡时长（单位 s，范围 0f..10f）。</summary>
         public float Blend = 0.2f;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>影响系数（单位 -，范围 0f..1f）。</summary>
@@ -3479,7 +3426,6 @@ namespace YamaEngine.Bricks.Animation
             Layer = 0;
             Priority = 0;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3544,8 +3490,7 @@ namespace YamaEngine.Bricks.Animation
     /// <summary>Rig · 增量更新：只处理变更集，避免全量遍历。</summary>
     public sealed class BkAniRigIncremental : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>播放速度（单位 x，范围 0f..16f）。</summary>
         public float Speed = 1f;
         /// <summary>影响系数（单位 -，范围 0f..1f）。</summary>
@@ -3571,7 +3516,6 @@ namespace YamaEngine.Bricks.Animation
             Priority = 0;
             Version = 1;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3663,7 +3607,6 @@ namespace YamaEngine.Bricks.Animation
             Weight = 1f;
             Frame = 0;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()

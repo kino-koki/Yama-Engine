@@ -718,8 +718,16 @@ def gen_component(c):
           f'    public sealed class {n} : BrickComponent',
           '    {']
     for f in fs:
-        L.append(f'        /// <summary>{f["hint"]}（单位 {f["unit"]}，范围 {f["min"]}..{f["max"]}）。</summary>')
-        L.append(f'        public {f["type"]} {f["name"]} = {cs_default(f)};')
+        if f['name'] == 'Enabled':
+            # 基类 BrickComponent 已有 Enabled { get; set; }；若再声明同名字段，
+            # 会隐藏基类属性并造成双存储：ResetToDefault/Clone/Serialize 写的是子类
+            # 字段，而 BrickEntity 通过基类引用读的是基类属性，"参与决策"开关失效。
+            # 规格里保留 Enabled 作为登记字段，但代码复用基类属性，不重新声明。
+            # 不输出悬空的 /// <summary>，避免 XML 注释未落在语言元素上的噪声。
+            L.append('        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）')
+        else:
+            L.append(f'        /// <summary>{f["hint"]}（单位 {f["unit"]}，范围 {f["min"]}..{f["max"]}）。</summary>')
+            L.append(f'        public {f["type"]} {f["name"]} = {cs_default(f)};')
     L += ['',
           f'        public override string ComponentKind => "{n}";',
           f'        public override BrickCost EstimateCost() => new BrickCost({cost["ticks"]}, {cost["managed"]}, {cost["alloc"]});',
@@ -727,9 +735,9 @@ def gen_component(c):
           '        public override void ResetToDefault()',
           '        {']
     for f in fs:
+        # Enabled 已在上述循环里通过基类属性复位，不再重复追加一次赋值。
         L.append(f'            {f["name"]} = {cs_default(f)};')
-    L += ['            Enabled = true;',
-          '        }', '',
+    L += ['        }', '',
           '        public override BrickComponent Clone()',
           '        {',
           f'            var copy = new {n}();']

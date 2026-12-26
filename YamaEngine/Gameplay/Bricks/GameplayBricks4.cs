@@ -35,7 +35,6 @@ namespace YamaEngine.Bricks.Gameplay
             Amount = 1f;
             Priority = 0;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -128,7 +127,6 @@ namespace YamaEngine.Bricks.Gameplay
             Seed = 0;
             Cooldown = 0f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -221,7 +219,6 @@ namespace YamaEngine.Bricks.Gameplay
             Seed = 0;
             Cooldown = 0f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -287,8 +284,7 @@ namespace YamaEngine.Bricks.Gameplay
     /// <summary>Cooldown · 批处理：按批合并更新，摊薄每实体调度开销。</summary>
     public sealed class BkGamCooldownBatched : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>概率（单位 -，范围 0f..1f）。</summary>
@@ -314,7 +310,6 @@ namespace YamaEngine.Bricks.Gameplay
             Threshold = 0.5f;
             Seed = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -406,7 +401,6 @@ namespace YamaEngine.Bricks.Gameplay
             Amount = 1f;
             Priority = 0;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -499,7 +493,6 @@ namespace YamaEngine.Bricks.Gameplay
             Seed = 0;
             Cooldown = 0f;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -565,8 +558,7 @@ namespace YamaEngine.Bricks.Gameplay
     /// <summary>Cooldown · 共享配置：多实体共享同一份只读配置，降低内存占用。</summary>
     public sealed class BkGamCooldownShared : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>概率（单位 -，范围 0f..1f）。</summary>
@@ -592,7 +584,6 @@ namespace YamaEngine.Bricks.Gameplay
             Threshold = 0.5f;
             Seed = 0;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -667,8 +658,7 @@ namespace YamaEngine.Bricks.Gameplay
         public int Version = 1;
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>固定步序号（单位 -，范围 0..1048576）。</summary>
         public int StepIndex = 0;
 
@@ -684,7 +674,6 @@ namespace YamaEngine.Bricks.Gameplay
             Capacity = 16;
             Enabled = true;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -755,8 +744,7 @@ namespace YamaEngine.Bricks.Gameplay
         public int Version = 1;
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>概率（单位 -，范围 0f..1f）。</summary>
@@ -776,7 +764,6 @@ namespace YamaEngine.Bricks.Gameplay
             Duration = 1f;
             Chance = 1f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -868,7 +855,6 @@ namespace YamaEngine.Bricks.Gameplay
             Amount = 1f;
             Priority = 0;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -975,7 +961,6 @@ namespace YamaEngine.Bricks.Gameplay
             Seed = 0;
             Cooldown = 0f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1068,7 +1053,6 @@ namespace YamaEngine.Bricks.Gameplay
             Cooldown = 0f;
             Stacks = 1;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1161,7 +1145,6 @@ namespace YamaEngine.Bricks.Gameplay
             Seed = 0;
             Cooldown = 0f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1254,7 +1237,6 @@ namespace YamaEngine.Bricks.Gameplay
             Version = 1;
             Capacity = 16;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1347,7 +1329,6 @@ namespace YamaEngine.Bricks.Gameplay
             Stacks = 1;
             Amount = 1f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1423,8 +1404,7 @@ namespace YamaEngine.Bricks.Gameplay
         public int Version = 1;
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>块大小（单位 bytes，范围 0..1048576）。</summary>
         public int ChunkBytes = 4096;
 
@@ -1440,7 +1420,6 @@ namespace YamaEngine.Bricks.Gameplay
             Capacity = 16;
             Enabled = true;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1513,8 +1492,7 @@ namespace YamaEngine.Bricks.Gameplay
         public int Version = 1;
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>共享引用数（单位 -，范围 0..1048576）。</summary>
@@ -1532,7 +1510,6 @@ namespace YamaEngine.Bricks.Gameplay
             Enabled = true;
             Duration = 1f;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1624,7 +1601,6 @@ namespace YamaEngine.Bricks.Gameplay
             Amount = 1f;
             Priority = 0;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1696,8 +1672,7 @@ namespace YamaEngine.Bricks.Gameplay
         public int Version = 1;
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>概率（单位 -，范围 0f..1f）。</summary>
@@ -1717,7 +1692,6 @@ namespace YamaEngine.Bricks.Gameplay
             Duration = 1f;
             Chance = 1f;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1809,7 +1783,6 @@ namespace YamaEngine.Bricks.Gameplay
             Seed = 0;
             Cooldown = 0f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -1916,7 +1889,6 @@ namespace YamaEngine.Bricks.Gameplay
             Stacks = 1;
             Amount = 1f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2009,7 +1981,6 @@ namespace YamaEngine.Bricks.Gameplay
             Priority = 0;
             Version = 1;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2077,8 +2048,7 @@ namespace YamaEngine.Bricks.Gameplay
     {
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>概率（单位 -，范围 0f..1f）。</summary>
@@ -2102,7 +2072,6 @@ namespace YamaEngine.Bricks.Gameplay
             Tag = "";
             Threshold = 0.5f;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2167,8 +2136,7 @@ namespace YamaEngine.Bricks.Gameplay
     /// <summary>Loot · 批处理：按批合并更新，摊薄每实体调度开销。</summary>
     public sealed class BkGamLootBatched : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>概率（单位 -，范围 0f..1f）。</summary>
@@ -2194,7 +2162,6 @@ namespace YamaEngine.Bricks.Gameplay
             Threshold = 0.5f;
             Seed = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2267,8 +2234,7 @@ namespace YamaEngine.Bricks.Gameplay
         public int Version = 1;
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>缓存版本（单位 -，范围 0..65535）。</summary>
@@ -2286,7 +2252,6 @@ namespace YamaEngine.Bricks.Gameplay
             Enabled = true;
             Duration = 1f;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2361,8 +2326,7 @@ namespace YamaEngine.Bricks.Gameplay
         public int Version = 1;
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>块大小（单位 bytes，范围 0..1048576）。</summary>
         public int ChunkBytes = 4096;
 
@@ -2378,7 +2342,6 @@ namespace YamaEngine.Bricks.Gameplay
             Capacity = 16;
             Enabled = true;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2470,7 +2433,6 @@ namespace YamaEngine.Bricks.Gameplay
             Amount = 1f;
             Priority = 0;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2544,8 +2506,7 @@ namespace YamaEngine.Bricks.Gameplay
         public int Version = 1;
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>固定步序号（单位 -，范围 0..1048576）。</summary>
@@ -2563,7 +2524,6 @@ namespace YamaEngine.Bricks.Gameplay
             Enabled = true;
             Duration = 1f;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2655,7 +2615,6 @@ namespace YamaEngine.Bricks.Gameplay
             Priority = 0;
             Version = 1;
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2729,8 +2688,7 @@ namespace YamaEngine.Bricks.Gameplay
         public int Version = 1;
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>字段校验和（单位 -，范围 0..1073741824）。</summary>
@@ -2748,7 +2706,6 @@ namespace YamaEngine.Bricks.Gameplay
             Enabled = true;
             Duration = 1f;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2833,8 +2790,7 @@ namespace YamaEngine.Bricks.Gameplay
         public int Version = 1;
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>概率（单位 -，范围 0f..1f）。</summary>
@@ -2854,7 +2810,6 @@ namespace YamaEngine.Bricks.Gameplay
             Duration = 1f;
             Chance = 1f;
             PackFlags = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -2946,7 +2901,6 @@ namespace YamaEngine.Bricks.Gameplay
             Seed = 0;
             Cooldown = 0f;
             InlineBudget = 8;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3039,7 +2993,6 @@ namespace YamaEngine.Bricks.Gameplay
             Priority = 0;
             Version = 1;
             PoolId = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3105,8 +3058,7 @@ namespace YamaEngine.Bricks.Gameplay
     /// <summary>Dialogue · 批处理：按批合并更新，摊薄每实体调度开销。</summary>
     public sealed class BkGamDialogueBatched : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>概率（单位 -，范围 0f..1f）。</summary>
@@ -3132,7 +3084,6 @@ namespace YamaEngine.Bricks.Gameplay
             Threshold = 0.5f;
             Seed = 0;
             BatchSize = 64;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3224,7 +3175,6 @@ namespace YamaEngine.Bricks.Gameplay
             Version = 1;
             Capacity = 16;
             CacheVersion = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3317,7 +3267,6 @@ namespace YamaEngine.Bricks.Gameplay
             Version = 1;
             Capacity = 16;
             ChunkBytes = 4096;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3383,8 +3332,7 @@ namespace YamaEngine.Bricks.Gameplay
     /// <summary>Dialogue · 共享配置：多实体共享同一份只读配置，降低内存占用。</summary>
     public sealed class BkGamDialogueShared : BrickComponent
     {
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>概率（单位 -，范围 0f..1f）。</summary>
@@ -3410,7 +3358,6 @@ namespace YamaEngine.Bricks.Gameplay
             Threshold = 0.5f;
             Seed = 0;
             RefCount = 1;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3502,7 +3449,6 @@ namespace YamaEngine.Bricks.Gameplay
             Cooldown = 0f;
             Stacks = 1;
             StepIndex = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3572,8 +3518,7 @@ namespace YamaEngine.Bricks.Gameplay
         public int Version = 1;
         /// <summary>容量上限（单位 count，范围 1..1048576）。</summary>
         public int Capacity = 16;
-        /// <summary>启用（单位 -，范围 0..0）。</summary>
-        public bool Enabled = true;
+        // Enabled 复用基类 BrickComponent.Enabled 属性（避免隐藏与双存储）
         /// <summary>持续时间（单位 s，范围 0f..86400f）。</summary>
         public float Duration = 1f;
         /// <summary>概率（单位 -，范围 0f..1f）。</summary>
@@ -3595,7 +3540,6 @@ namespace YamaEngine.Bricks.Gameplay
             Chance = 1f;
             Tag = "";
             DirtyMask = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()
@@ -3687,7 +3631,6 @@ namespace YamaEngine.Bricks.Gameplay
             Version = 1;
             Capacity = 16;
             Checksum = 0;
-            Enabled = true;
         }
 
         public override BrickComponent Clone()

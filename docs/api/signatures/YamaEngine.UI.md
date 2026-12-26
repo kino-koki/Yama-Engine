@@ -57,8 +57,8 @@
 | `AdvancedUIAnimationTimeline` | `AdvancedUIAnimationTimeline` | `AdvancedUIAnimationTimeline(bool loop = false)` | `YamaEngine/UI/AdvancedRuntimeUI.cs` | 334 |
 | `AdvancedUIRect` | `AdvancedUIRect` | `AdvancedUIRect(float x, float y, float width, float height)` | `YamaEngine/UI/AdvancedRuntimeUI.cs` | 14 |
 | `Alignment` | `Alignment` | `Alignment(float h, float v)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 200 |
-| `Alignment` | `ChildAlignment` | `ChildAlignment Alignment` | `YamaEngine/UI/WidgetPanels.cs` | 110 |
-| `Alignment` | `ChildAlignment` | `ChildAlignment Alignment` | `YamaEngine/UI/WidgetPanels.cs` | 209 |
+| `Alignment` | `ChildAlignment` | `new ChildAlignment Alignment` | `YamaEngine/UI/WidgetPanels.cs` | 110 |
+| `Alignment` | `ChildAlignment` | `new ChildAlignment Alignment` | `YamaEngine/UI/WidgetPanels.cs` | 209 |
 | `Alignment` | `Widget` | `Alignment Alignment = Alignment.TopLeft` | `YamaEngine/UI/UmgWidgetSystem.cs` | 429 |
 | `Alignment` | `WidgetBase` | `Alignment Alignment` | `YamaEngine/UI/WidgetBase.cs` | 157 |
 | `Alive` | `Particle2D` | `bool Alive` | `YamaEngine/UI/CPUParticles2D.cs` | 41 |
@@ -316,7 +316,7 @@
 | `ComputeDragTarget` | `Camera2D` | `Vector2 ComputeDragTarget()` | `YamaEngine/UI/Sprite2D.cs` | 398 |
 | `Constraint` | `GridLayoutGroup` | `UIGridConstraint Constraint = UIGridConstraint.FixedColumnCount` | `YamaEngine/UI/UILayoutReal.cs` | 859 |
 | `ConstraintCount` | `GridLayoutGroup` | `int ConstraintCount = 4` | `YamaEngine/UI/UILayoutReal.cs` | 862 |
-| `Construct` | `UserWidget` | `virtual void Construct()` | `YamaEngine/UI/WidgetControls.cs` | 1393 |
+| `Construct` | `UserWidget` | `new virtual void Construct()` | `YamaEngine/UI/WidgetControls.cs` | 1393 |
 | `Construct` | `WidgetBase` | `void Construct()` | `YamaEngine/UI/WidgetBase.cs` | 221 |
 | `ContactNormals` | `RigidBody2D` | `IReadOnlyList<Vector2> ContactNormals` | `YamaEngine/UI/RigidBody2D.cs` | 52 |
 | `Contains` | `Rectangle` | `bool Contains(Vector2 point)` | `YamaEngine/UI/WidgetBase.cs` | 538 |
@@ -970,7 +970,7 @@
 | `OnFocusGained` | `EditableTextBox` | `override void OnFocusGained()` | `YamaEngine/UI/WidgetControls.cs` | 625 |
 | `OnFocusGained` | `WidgetBase` | `virtual void OnFocusGained()` | `YamaEngine/UI/WidgetBase.cs` | 462 |
 | `OnFocusLost` | `EditableTextBox` | `override void OnFocusLost()` | `YamaEngine/UI/WidgetControls.cs` | 632 |
-| `OnFocusLost` | `TextBox` | `event Action<TextBox>? OnFocusGained, OnFocusLost` | `YamaEngine/UI/TextBox.cs` | 38 |
+| `OnFocusLost` | `TextBox` | `new event Action<TextBox>? OnFocusGained, OnFocusLost` | `YamaEngine/UI/TextBox.cs` | 38 |
 | `OnFocusLost` | `WidgetBase` | `virtual void OnFocusLost()` | `YamaEngine/UI/WidgetBase.cs` | 466 |
 | `OnHovered` | `Button` | `event Action<Button> OnHovered` | `YamaEngine/UI/WidgetControls.cs` | 232 |
 | `OnInitialize` | `UserWidget` | `override void OnInitialize()` | `YamaEngine/UI/WidgetControls.cs` | 1417 |
@@ -1504,7 +1504,7 @@
 | `Timestamp` | `WidgetEventArgs` | `float Timestamp` | `YamaEngine/UI/UmgWidgetSystem.cs` | 237 |
 | `Tint` | `DrawImageCmd` | `Color Tint` | `YamaEngine/UI/CanvasRenderer.cs` | 99 |
 | `Tint` | `Sprite2D` | `Vector4 Tint` | `YamaEngine/UI/Sprite2D.cs` | 42 |
-| `TintColor` | `Image` | `Color TintColor` | `YamaEngine/UI/WidgetControls.cs` | 136 |
+| `TintColor` | `Image` | `new Color TintColor` | `YamaEngine/UI/WidgetControls.cs` | 136 |
 | `TintColor` | `SlateBrush` | `Color TintColor = Color.White` | `YamaEngine/UI/UmgWidgetSystem.cs` | 74 |
 | `TintColor` | `WidgetBase` | `Color TintColor` | `YamaEngine/UI/WidgetBase.cs` | 163 |
 | `To` | `AnimationTrack` | `float To` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1292 |
