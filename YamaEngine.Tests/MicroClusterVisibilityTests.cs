@@ -189,4 +189,81 @@ public sealed class MicroClusterVisibilityTests
         vis.PopulateCullResult(result);
         AssertEqual(3, result.Count, "剔除结果应含 3 个图元。");
     }
+
+    // ════════════════════════════════════════════════════════════
+    //  测试盲区回归：自动 ID 与显式 ID 冲突 / 移除后可见状态残留
+    // ════════════════════════════════════════════════════════════
+
+    /// <summary>自动分配的 ID 不得撞上已显式注册的小 ID 并覆盖字典。</summary>
+    public static void TestAutoIdSkipsExplicitIds()
+    {
+        var vis = new MicroClusterVisibility(null);
+        var explicitOne = MakeCluster(1, new Vector3(0, 0, 0), 1f);
+        var auto = MakeCluster(0, new Vector3(2, 0, 0), 1f);
+        vis.RegisterCluster(explicitOne);
+        vis.RegisterCluster(auto);
+
+        AssertEqual(2, vis.TotalClusterCount, "应注册 2 个聚类。");
+        AssertTrue(vis.GetCluster(1) == explicitOne, "显式 id=1 的聚类不应被自动分配覆盖。");
+        AssertTrue(auto.ClusterId != 1, "自动分配应跳过已占用的 1。");
+        AssertTrue(vis.GetCluster(auto.ClusterId) == auto, "自动分配的聚类应可通过新 ID 查询。");
+        AssertTrue(vis.GetCluster(1) != auto, "字典不应指向后注册的聚类。");
+    }
+
+    /// <summary>显式大 ID 之后连续自动分配，均不得冲突。</summary>
+    public static void TestAutoIdAfterHighExplicitId()
+    {
+        var vis = new MicroClusterVisibility(null);
+        var high = MakeCluster(400, new Vector3(0, 0, 0), 1f);
+        vis.RegisterCluster(high);
+        var a = MakeCluster(0, new Vector3(2, 0, 0), 1f);
+        var b = MakeCluster(0, new Vector3(4, 0, 0), 1f);
+        vis.RegisterCluster(a);
+        vis.RegisterCluster(b);
+
+        AssertEqual(3, vis.TotalClusterCount, "应注册 3 个聚类。");
+        AssertTrue(vis.GetCluster(400) == high, "显式大 ID 应保持可查。");
+        AssertTrue(a.ClusterId != 400 && b.ClusterId != 400, "自动 ID 不应占用 400。");
+        AssertTrue(a.ClusterId != b.ClusterId, "连续自动分配应互不相同。");
+        AssertTrue(vis.GetCluster(a.ClusterId) == a && vis.GetCluster(b.ClusterId) == b,
+            "自动分配的聚类都应可通过各自 ID 查询。");
+    }
+
+    /// <summary>重复显式 ID 应被重新分配，且不得覆盖先注册者。</summary>
+    public static void TestDuplicateExplicitIdGetsUniqueId()
+    {
+        var vis = new MicroClusterVisibility(null);
+        var first = MakeCluster(7, new Vector3(0, 0, 0), 1f);
+        var second = MakeCluster(7, new Vector3(2, 0, 0), 1f);
+        vis.RegisterCluster(first);
+        vis.RegisterCluster(second);
+
+        AssertEqual(7, first.ClusterId, "先注册者应保留原 ID。");
+        AssertTrue(second.ClusterId != 7, "重复显式 ID 应被重新分配。");
+        AssertEqual(2, vis.TotalClusterCount, "两个聚类都应保留。");
+        AssertTrue(vis.GetCluster(7) == first, "字典中 7 仍应指向先注册者。");
+        AssertTrue(vis.GetCluster(second.ClusterId) == second, "重分配者应可通过新 ID 查询。");
+    }
+
+    /// <summary>移除当前帧可见的聚类后，可见集合与剔除结果必须同步收敛。</summary>
+    public static void TestRemoveClusterClearsVisibleState()
+    {
+        var vis = new MicroClusterVisibility(null);
+        vis.RegisterCluster(MakeCluster(1, new Vector3(0, 0, 0), 1f));
+        vis.RegisterCluster(MakeCluster(2, new Vector3(-1, 0, 0), 1f));
+        vis.UpdateVisibility(View, Proj, MakeFrustum());
+        AssertEqual(2, vis.VisibleClusterCount, "前置: 两个聚类都应可见。");
+
+        AssertTrue(vis.RemoveCluster(1), "移除应成功。");
+        AssertTrue(!vis.IsClusterVisible(1), "已删除聚类不应仍报告可见。");
+        AssertTrue(!vis.IsVisible(1), "IsVisible 也应同步。");
+        AssertEqual(1, vis.VisibleClusterCount, "可见数应降为 1。");
+        foreach (var id in vis.VisibleClusterIds)
+            AssertTrue(id != 1, "可见 ID 列表不应残留已删除聚类。");
+
+        var result = new SceneCullResult();
+        vis.PopulateCullResult(result);
+        AssertEqual(1, result.Count, "剔除结果不应含已删除聚类。");
+        AssertEqual(2u, result.VisiblePrimitives[0], "剔除结果应只含保留的聚类。");
+    }
 }

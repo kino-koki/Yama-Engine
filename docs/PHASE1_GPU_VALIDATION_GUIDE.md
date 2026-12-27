@@ -62,9 +62,28 @@
 | 渲染驱动闭环 | ✅ 已接通 | `EngineApplication` 主循环：Reset→RenderScene(PBR+阴影)→粒子→UI→Execute→Present；`SceneRendererReal` 已接入 ShadowMap+PostProcess(Bloom/Tonemap)+粒子 |
 | 后处理注入 | ✅ 已注入 | `EditorViewport.SetPostProcessSystem`（822 行） |
 | 高级特性（ReSTIR/SVGF/PathTracer） | ⚠️ 真实实现**未接入主管线** | `ReSTIRPipeline`/`SVGFPipeline`/`PathTracer` 完整，但 `SceneRendererReal` 未调用 |
-| MicroCluster 可见性 | ❌ 桩实现 | `MicroClusterVisibility.BeginFrame/EndFrame` 空方法；已实例化+订阅但无功能 |
+| MicroCluster 可见性 | ⚠️ CPU 管线已落地，GPU 侧待真机 | 见下方「§4 更新」；`BeginFrame` 已实现帧重置，`UpdateVisibility` 已实现确定性视锥剔除 + LOD 选择；`EndFrame` 仍为统计占位，`RenderClusterToVisibility` 仍为空 |
 
 ---
+
+### §4 更新（2026-12-27）：MicroCluster 结论与实现对齐
+
+上表中「`BeginFrame/EndFrame` 空方法；已实例化+订阅但无功能」是 2026-11-02 的静态结论，
+**已与当前实现漂移**，此处更正以免真机验证时按错误前提排查：
+
+| 部位 | 当前状态 |
+|---|---|
+| `MicroClusterVisibility.BeginFrame` | 已实现：`_frameIndex++`、清空可见集合/集合副本、清零视锥剔除计数，由 `OnSceneBeginFrame` 驱动 |
+| `UpdateVisibility` | 已实现：Gribb-Hartmann 六平面提取 + AABB 视锥剔除 + 投影像素 LOD 选择，纯 CPU 确定性 |
+| `PopulateCullResult` / `HandleStreamingRequest` | 已实现：剔除结果填充与 LOD 页流式加载/卸载 |
+| `RenderClusters` / `BuildVisibilityTexture` | 已接通可见性纹理创建、清屏与逐簇视锥复核 |
+| `EndFrame` | 仍为**统计占位**（无帧统计写入），不影响 CPU 剔除正确性 |
+| `RenderClusterToVisibility` | 仍为**空方法**，硬件实例化绘制由渲染管线以 `ClusterBuffer` + `VisibleClusterBuffer` 驱动 |
+
+因此真机侧 §3 的出图检查仍是判定「可见性缓冲 / Mesh Shader 路径是否真正生效」的唯一依据；
+CPU 侧结论可由 `YamaEngine.Tests/MicroClusterVisibilityTests.cs` 的纯 CPU 套件回归，
+**不能用 CPU 套件绿灯替代真机出图**。本轮同时修正了两处 CPU 状态缺陷：自动分配 ID
+与显式 ID 冲突时静默覆盖字典、`RemoveCluster` 未同步清理当前帧可见集合。
 
 ## 5. 反馈路径
 
