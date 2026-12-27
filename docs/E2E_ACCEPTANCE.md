@@ -99,10 +99,18 @@ F5 运行 → 在运行中的场景里拖动一个物体 → 停止 → 重开�
 
 ### S12 跨平台导出
 ```
-YamaCLI build --platform windows|linux|web|android|ios
+yama export <项目路径> --platform windows|linux|macos|web|android|ios [--out <目录>]
 ```
 期望：每个目标产「运行时 + 资源 + 清单」模板，干净机器解压即运行。
-当前阻塞：仅 5 个适配层，无 macOS / iOS / Web / 导出模板 / 签名流程，见 `PLATFORM_MATRIX.md`。
+
+当前状态（2026-12-27，PR #180 已合入，云端 `Build & Verify` 绿灯）：
+`YamaCLI/ExportCommand.cs` 已把 S12 的 CLI 落点从文档契约推进为可编译、可调用的入口，
+按 `Templates/Export/<平台>/template.json`（6 平台齐备）产出「资源 + 逐文件 SHA256 清单 +
+平台契约」包；manifest 的 `runtimeReady` 固定 `false`，**不谎报为可运行发行包**。
+
+仍缺（S12 终态验收的前置）：真机编译 `YamaRuntime` 与各平台运行时二进制、
+`requiredNative` 落地、签名 / 商店分发，以及「干净机器解压即运行」的实测，
+见 `PLATFORM_MATRIX.md` 与 `docs/GODOT3_PARITY_PLAN.md` 的 M4。
 
 ---
 

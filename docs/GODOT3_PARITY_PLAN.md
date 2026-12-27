@@ -1,0 +1,77 @@
+# Godot 3 级能力接手路线（可执行验收版）
+
+> 本文不是又一份能力矩阵：`GODOT3_CAPABILITY_MATRIX.md`（81 项）、`capability_matrix.csv`、
+> `E2E_ACCEPTANCE.md`（S0–S12）已经把「还差什么」说清楚了。本文只回答两件事：
+> **按什么顺序做**，以及**每一步凭什么算做完**。
+>
+> 口径：静态证据 ≠ 运行时等价。行数、登记数、typeof 条目一律不作为通过标准，
+> 只认可复现的命令、产物与实测数据。
+
+## 当前起点（2026-12-27）
+
+| 项 | 事实 |
+|---|---|
+| 工程基线 | `Build & Verify` 云端 600+ 次运行，Windows + .NET 10，`-warnaserror` 三工程 + xUnit + smoke 60 |
+| 已知口径 | 「0 错误 0 警告」是 `Directory.Build.props` 显式抑制后口径（现存 40 类 NoWarn） |
+| 已有能力面 | 基础渲染闭环真机验证；GJK/EPA/SAT、NavMesh、DSP、Archetype ECS 等算法层真实手写 |
+| 已落地增量 | `yama export --platform`（PR #180），S12 的 CLI 落点，`runtimeReady=false` 诚实标注 |
+| 最大缺口 | 主管线未接 ReSTIR/SVGF/PathTracer、零公开出图与帧时间基线、编辑器/脚本/导出未过 S3–S12 |
+
+## 里程碑与验收
+
+### M0 · 工程基线守住（已达成，须持续守住）
+
+- 验收：`build.yml` 三 build 全绿 + `dotnet test` + `yama smoke 60`。
+- 纪律：新增 C# 一律走 PR 让云端 CI 编译验证后再合入 main；**不在无 SDK 环境直推未编译代码**。
+- 反向约束：不再以「清掉一批 CS0169/CS0108」当作阶段性成果，除非它暴露并修复了真实功能缺陷。
+
+### M1 · 把可判定项从真机挪进无头 CI（进行中，本环境可推进）
+
+目标：让 S11/S12 中「契约、清单、可复现性」部分不再依赖 Windows/GPU 就能被门禁判定。
+
+- 已完成：`yama export` + 逐文件 SHA256 清单 + 6 平台契约模板。
+- 下一步：`yama cook`（资产烘焙产物的确定性 hash 与依赖图重烘焙）、`yama scene`（场景序列化 roundtrip 断言），
+  以及把导出包的可复现核对做成 Python 静态验收脚本，放入 `ci/` gate 副本。
+- 通过标准：同一输入两次运行产出完全一致的 manifest；每个平台契约的
+  `formatVersion`/`platform`/`resourceRoot`/`startupScene` 可被机器校验；破坏任一文件后校验失败。
+- 所需权限：启用 `ci/` 下的静态 gate 副本需要**带 `workflow` scope 的令牌**或在网页端移动文件，
+  当前经典 PAT 只有 `repo`，这是已知硬限制，不绕、不谎报。
+
+### M2 · 主管线接线（核心，需 Windows + .NET 10 + Vulkan GPU）
+
+目标：把「算法原型」变成「出图」。
+
+- 入口：`YamaEngine/Rendering/SceneRendererReal.cs` 与
+  `PathTracer.cs` / `ReSTIRDirectIllumination.cs` / `SVGFDenoiser.cs`，
+  已有 `docs/UNWIRED_SURFACE_LEDGER.md` 登记 B1/B2 两个具体落点。
+- 通过标准：默认开关可复现地跑出至少一张 PBR 帧截图 + 一份帧时间/显存基线，
+  归档到 `docs/GPU_VALIDATION.md`；`0xC0000005` 有 minidump 与根因定位，而非仅托管异常兜底。
+- 这一步是「从原型到引擎」的分水岭，也是当前最久没动的一项。**除真机外无替代路径**。
+
+### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
+
+- 对应 S3–S10：项目→场景→保存→重启 roundtrip、场景热编辑语义、挂脚本运行、
+  热重载状态迁移、调试器断点/单步/变量、远端检查器与实时摄像机复制。
+- 通过标准：逐条按 `E2E_ACCEPTANCE.md` 的命令执行并归档输出；任一红即不算达成。
+- 前置：`EDITOR_WIRING.md` E1–E9 的接线核验、`BUILD_DECISIONS.md` D1 热重载双轨收敛。
+
+### M4 · 导出矩阵与生态（需真机编译 + 签名环境）
+
+- 对应 S11/S12 终态：6 平台 `runtimeBinary` 真编译、`requiredNative` 落地、
+  干净机器解压即运行、签名 / 商店分发、外部 PR 与签名 tag。
+- 通过标准：每个平台出一份真实可运行包 + 干净机器启动记录；`capability_matrix.csv` G3-081
+  从 `缺失` 变为有外部验证证据。
+
+## 判定规则
+
+- M0 绿 + M1 脚本化验收通过 = 工程与契约层可信，**不等于**达到 Godot 3 能力。
+- **M2–M4 任一条未过，不宣称「达到 Godot 3 级别」**。
+- 每一步都要求：可复现命令 → 真实产物 → 归档证据；缺任一环视为未完成。
+
+## 环境/权限清单（诚实列出）
+
+| 缺什么 | 影响 | 谁能补 |
+|---|---|---|
+| 本地无 .NET SDK / Windows / GPU | 无法本地编译验证 C#，只能靠云端 CI 与真机 | PR + GitHub Actions 已覆盖编译；真机项仍需本人执行 |
+| PAT 仅 `repo` scope | 无法写入 `.github/workflows/`，静态 gate 副本未生效 | 换带 `workflow` scope 的令牌，或网页端移动 `ci/*.yml` |
+| MITNC-1.0 非 OSI 开源 + 定向排除条款 | 限制企业采用与外部贡献 | 生态目标明确后再评估许可证调整 |

@@ -5,6 +5,18 @@
 
 ## [Unreleased]
 
+### 功能增量：YamaCLI 平台导出契约包（Godot 3 级 S12 落点）
+
+- 新增 `yama export <项目> --platform <平台> [--out <目录>]`（`YamaCLI/ExportCommand.cs`）：
+  读取 `Templates/Export/<平台>/template.json`，产出资源 + 逐文件 SHA256 清单 + 平台契约的
+  可复现导出包；`Program.cs` 同步接入命令分派与帮助。不新增 NuGet 依赖，仅用 BCL。
+- `runtimeReady=false` 明确口径：产出的是契约包，不是可运行发行包；S12 的
+  「干净机器解压即运行」仍需真机编译运行时后验收。
+- 云端证据：PR #180 的 `Build + Test + Smoke (.NET 10 / Windows)` 绿灯
+  （`-warnaserror` 构建 + xUnit + smoke 60），合并提交 `964d70bd`。
+- 与既有 NoWarn 清尾批次不同，本条**新增能力面**：把 E2E S12 的 CLI 落点从
+  文档契约推进为可编译、可调用、可被 CI 回归的入口。
+
 ### 第 10 批：真接回缓存失效、停止为消警告批量生成诊断（第 31 节）
 
 - run 596 的 10 条 CS0169 中，`EntityQueryCache.cs` 暴露出**整段被注释掉的缓存失效实现**
