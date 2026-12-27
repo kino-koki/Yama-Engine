@@ -95,17 +95,86 @@ def line_of(text, pos):
     return text[:pos].count("\n") + 1
 
 
+def mask_noncode(text):
+    """C# 词法近似：把注释与字符串/字符字面量替换为等长空格（保留换行与位置）。
+
+    旧 `code_only` 只按行切 `//`，实测有三类失真（本轮反例复现）：
+      1. `/* hook.Render(...); */` 等块注释里的假调用被当成真实接线 → 虚假升级；
+      2. `"http://x"` 里的 `//` 把同行后面的真实代码截掉 → 假回退；
+      3. 注释里的 `}` 让 method_body 花括号配对提前闭合 → 假回退。
+    这里同时处理 `//`、`/* */`、普通字符串、逐字字符串 `@"..."`（`""` 转义）、
+    字符字面量；`$"..."` / `$@"..."` 的引号部分同样被识别（前缀字符留着不影响判据）。
+    等长空格保证 clean 与原文位置一一对应，可在 clean 上定位、回切原文。
+    """
+    out = list(text)
+    n = len(text)
+
+    def blank(a, b):
+        for k in range(a, b):
+            if out[k] not in "\r\n":
+                out[k] = " "
+
+    i = 0
+    while i < n:
+        c = text[i]
+        if c == "/" and i + 1 < n and text[i + 1] == "/":
+            j = text.find("\n", i)
+            j = n if j < 0 else j
+            blank(i, j)
+            i = j
+        elif c == "/" and i + 1 < n and text[i + 1] == "*":
+            j = text.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+            blank(i, j)
+            i = j
+        elif c == "@" and i + 1 < n and text[i + 1] == '"':
+            j = i + 2
+            while j < n:
+                if text[j] == '"':
+                    if j + 1 < n and text[j + 1] == '"':
+                        j += 2
+                        continue
+                    j += 1
+                    break
+                j += 1
+            blank(i, j)
+            i = j
+        elif c == '"' or c == "'":
+            quote = c
+            j = i + 1
+            while j < n:
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == quote:
+                    j += 1
+                    break
+                if text[j] == "\n":
+                    break
+                j += 1
+            blank(i, j)
+            i = j
+        else:
+            i += 1
+    return "".join(out)
+
+
 def method_body(text, signature_regex):
-    """按花括号配对提取方法体；返回 (起始行, 结束行, 方法体文本) 或 None。"""
-    m = re.search(signature_regex, text, re.M)
+    """按花括号配对提取方法体；返回 (起始行, 结束行, 方法体文本) 或 None。
+
+    在 mask_noncode 后的 clean 文本上做签名匹配与花括号配对，避免注释里的
+    `}` / 假签名干扰；返回原文切片（含注释），由 code_only 负责屏蔽。
+    """
+    clean = mask_noncode(text)
+    m = re.search(signature_regex, clean, re.M)
     if not m:
         return None
-    open_pos = text.find("{", m.end())
+    open_pos = clean.find("{", m.end())
     if open_pos < 0:
         return None
     depth, i = 0, open_pos
-    while i < len(text):
-        c = text[i]
+    while i < len(clean):
+        c = clean[i]
         if c == "{":
             depth += 1
         elif c == "}":
@@ -117,19 +186,18 @@ def method_body(text, signature_regex):
 
 
 def code_only(text):
-    """剔除 // 行注释，避免把注释掉的代码当成真实调用点（反例实测过）。"""
-    return "\n".join(line.split("//", 1)[0] for line in text.splitlines())
+    """屏蔽注释与字符串字面量，只留可判定的代码（等长空格，位置不变）。"""
+    return mask_noncode(text)
 
 
 def evidence(texts, pattern, limit=4):
-    """返回 [(文件:行, 行文本)]，按文件排序，排除注释行。"""
+    """返回 [(文件:行, 行文本)]，按文件排序；在 clean 文本上匹配以排除注释/字符串。"""
     rx = re.compile(pattern)
     hits = []
     for rel, t in sorted(texts.items()):
-        for m in rx.finditer(t):
+        clean = mask_noncode(t)
+        for m in rx.finditer(clean):
             line = t[t.rfind("\n", 0, m.start()) + 1:t.find("\n", m.end())].strip()
-            if line.startswith(("//", "///", "*", "/*")):
-                continue
             hits.append((f"{rel}:{line_of(t, m.start())}", line[:140]))
             if len(hits) >= limit:
                 return hits
@@ -289,11 +357,64 @@ def write_doc(report):
     DOC.write_text("\n".join(lines), encoding="utf-8")
 
 
+def self_test():
+    """词法级接线判据回归：用构造片段验证放行与拦截，不读仓库文件。"""
+    import re as _re
+    hook = _re.compile(r"\b(?:ptHook|hook|_pathTracer|PathTracerHook)\s*[!?]*\.\s*Render\s*\(")
+    cases = []
+
+    def case(name, text, want):
+        got = bool(hook.search(code_only(text)))
+        cases.append(got == want)
+        print(f"  [{'PASS' if got == want else 'FAIL'}] {name} (判为接线={got}, 期望={want})")
+
+    case("真实调用 → 接线", "            hook.Render(cmd, view, proj, dt);\n", True)
+    case("// 行注释掉 → 不接线", "            // hook.Render(cmd, view, proj, dt);\n", False)
+    case("/* */ 行内块注释 → 不接线", "            /* hook.Render(cmd, view, proj, dt); */\n", False)
+    case("逐行 * 风格块注释 → 不接线",
+         "            /*\n             * hook.Render(cmd, view, proj, dt);\n             */\n", False)
+    case("跨行块注释含调用 → 不接线",
+         "            /* begin\n               hook.Render(cmd, view, proj, dt);\n               end */\n", False)
+    case("字符串里的假调用 → 不接线",
+         '            var s = "hook.Render(cmd);";\n', False)
+    case("字符串里的 // 不误截后续真实调用 → 接线",
+         '            var s = "http://x"; hook.Render(cmd, view, proj, dt);\n', True)
+    case("逐字字符串里的假调用 → 不接线",
+         '            var s = @"hook.Render(cmd);";\n', False)
+    case("逐字字符串里的 // 不误截 → 接线",
+         '            var s = @"http://x"; hook.Render(cmd);\n', True)
+    case("字符字面量里的引号不破坏后续 → 接线",
+         "            var q = '/'; hook.Render(cmd);\n", True)
+
+    # method_body：注释里的 } 不得提前闭合配对
+    src = ("public void RenderScene(RHICommandList cmd, object outputRTV)\n"
+           "{\n    /* } 注释里的右括号 */\n    hook.Render(cmd);\n}\n")
+    mb = method_body(src, r"public\s+void\s+RenderScene\s*\([^)]*outputRTV[^)]*\)")
+    ok = mb is not None and bool(hook.search(code_only(mb[2])))
+    cases.append(ok)
+    print(f"  [{'PASS' if ok else 'FAIL'}] method_body 不被注释里的 }} 截断")
+
+    # evidence：注释/字符串里的假证据不得入选
+    ev = evidence({"a.cs": "// hook.Render(cmd);\nvar s = \"hook.Render(cmd);\";\n"},
+                  r"hook\.Render\s*\(")
+    ok = not ev
+    cases.append(ok)
+    print(f"  [{'PASS' if ok else 'FAIL'}] evidence 排除注释/字符串里的假证据 ({len(ev)} 条)")
+
+    good, total = sum(cases), len(cases)
+    print(f"pipeline_wiring_gate --self-test: {'PASS' if good == total else 'FAIL'} ({good}/{total} cases)")
+    return 0 if good == total else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description="主管线接线层级门禁")
     ap.add_argument("--gate", action="store_true", help="叠加基线收敛门禁（级别只升不降）")
     ap.add_argument("--init-baseline", action="store_true", help="显式登记当前级别为基线")
+    ap.add_argument("--self-test", action="store_true", help="词法级接线判据回归（12 例）")
     a = ap.parse_args()
+
+    if a.self_test:
+        return self_test()
 
     report = measure(cs_texts())
     REPORT.parent.mkdir(exist_ok=True)

@@ -43,6 +43,10 @@ jobs:
       - name: Pipeline wiring level gate
         run: python3 scripts/pipeline_wiring_gate.py --gate
 
+      # 词法级接线判据回归：块注释/字符串里的假调用不得冒充 L3 接线（12 例）。
+      - name: Pipeline wiring lexer gate (self-test)
+        run: python3 scripts/pipeline_wiring_gate.py --self-test
+
       - name: GPU validation evidence verifier (self-test)
         run: python3 scripts/gpu_validation_capture.py --self-test
 
