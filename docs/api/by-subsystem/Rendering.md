@@ -11,7 +11,7 @@
 | 类型声明 | 1165 |
 | 公开/受保护成员 | 9316 |
 | 带 XML/行注释的类型 | 762 |
-| 源码行数（含注释与空行） | 99160 |
+| 源码行数（含注释与空行） | 99159 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -5782,7 +5782,7 @@
 
 ### 源文件 `YamaEngine/Rendering/FoliageRenderingSystem.cs`
 
-该文件 3080 行；下列 40 个类型声明。
+该文件 3079 行；下列 40 个类型声明。
 文件级 using（9）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`, `YamaEngine.Core`, `YamaEngine.RHI`, `YamaEngine.Shaders`, `YamaEngine.World`
 
 #### `YamaEngine.Rendering.FoliageConstants`
@@ -6168,13 +6168,13 @@
 | --- | ---: | --- |
 | `FoliageCuller(FoliageRenderConfig config)` | 1126 |  |
 | `void Cull(` | 1132 | summary>剔除不可见实例，输出每个 LOD 的可见实例列表。</summary> |
-| `static FoliageLODLevel DetermineLOD(float dist, Vector4 lodDistances)` | 1200 |  |
-| `static IndirectDrawArgs ComputeDrawArgs(RHIMesh mesh, int instanceCount)` | 1210 | summary>计算 indirect draw 参数。</summary> |
+| `static FoliageLODLevel DetermineLOD(float dist, Vector4 lodDistances)` | 1199 |  |
+| `static IndirectDrawArgs ComputeDrawArgs(RHIMesh mesh, int instanceCount)` | 1209 | summary>计算 indirect draw 参数。</summary> |
 
 #### `YamaEngine.Rendering.SeasonSystem`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1228`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1227`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Rendering`
@@ -6182,38 +6182,38 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Season CurrentSeason` | 1236 | summary>当前季节。</summary> |
-| `Season TargetSeason` | 1239 | summary>目标季节。</summary> |
-| `float TransitionProgress` | 1242 | summary>过渡进度（0~1）。</summary> |
-| `void SetSeason(Season season, bool instant = false)` | 1245 | summary>设置季节（带过渡动画）。</summary> |
-| `void Update(float dt)` | 1261 | summary>更新（每帧调用）。</summary> |
-| `Vector4 GetSeasonTint(FoliageTypeDesc typeDesc)` | 1274 | summary>获取季节颜色乘数。</summary> |
-| `float GetLeafFallIntensity()` | 1287 | summary>获取落叶强度（秋天最强）。</summary> |
-| `float GetSnowIntensity()` | 1300 | summary>获取积雪强度（冬天最强）。</summary> |
-| `Vector3 GetSnowColor()` | 1313 | summary>获取积雪颜色。</summary> |
+| `Season CurrentSeason` | 1235 | summary>当前季节。</summary> |
+| `Season TargetSeason` | 1238 | summary>目标季节。</summary> |
+| `float TransitionProgress` | 1241 | summary>过渡进度（0~1）。</summary> |
+| `void SetSeason(Season season, bool instant = false)` | 1244 | summary>设置季节（带过渡动画）。</summary> |
+| `void Update(float dt)` | 1260 | summary>更新（每帧调用）。</summary> |
+| `Vector4 GetSeasonTint(FoliageTypeDesc typeDesc)` | 1273 | summary>获取季节颜色乘数。</summary> |
+| `float GetLeafFallIntensity()` | 1286 | summary>获取落叶强度（秋天最强）。</summary> |
+| `float GetSnowIntensity()` | 1299 | summary>获取积雪强度（冬天最强）。</summary> |
+| `Vector3 GetSnowColor()` | 1312 | summary>获取积雪颜色。</summary> |
 
 #### `YamaEngine.Rendering.FoliageInteractionPoint`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1326`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1325`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 1329 | summary>世界位置。</summary> |
-| `float Radius` | 1331 | summary>影响半径。</summary> |
-| `float Strength` | 1333 | summary>影响强度（0~1，1=完全压扁）。</summary> |
-| `Vector3 Velocity` | 1335 | summary>速度（用于动态弯曲方向）。</summary> |
-| `float Lifetime` | 1337 | summary>生命周期（秒，-1=永久）。</summary> |
-| `float Age` | 1339 | summary>已存在时间。</summary> |
-| `int Active` | 1341 | summary>是否激活。</summary> |
+| `Vector3 Position` | 1328 | summary>世界位置。</summary> |
+| `float Radius` | 1330 | summary>影响半径。</summary> |
+| `float Strength` | 1332 | summary>影响强度（0~1，1=完全压扁）。</summary> |
+| `Vector3 Velocity` | 1334 | summary>速度（用于动态弯曲方向）。</summary> |
+| `float Lifetime` | 1336 | summary>生命周期（秒，-1=永久）。</summary> |
+| `float Age` | 1338 | summary>已存在时间。</summary> |
+| `int Active` | 1340 | summary>是否激活。</summary> |
 
 #### `YamaEngine.Rendering.FoliageInteractionSystem`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1345`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1344`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Rendering`
@@ -6221,20 +6221,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int MaxPoints` | 1355 | summary>最大交互点数。</summary> |
-| `FoliageInteractionSystem(RHIDevice device, FoliageRenderConfig config)` | 1357 |  |
-| `void Initialize()` | 1364 | summary>初始化。</summary> |
-| `void AddPoint(Vector3 position, float radius, float strength, Vector3 velocity, float lifetime = -1)` | 1385 | summary>添加交互点。</summary> |
-| `void Update(float dt)` | 1422 | summary>更新（每帧调用）。</summary> |
-| `RHIBuffer? GetInteractionBuffer()` | 1457 | summary>获取交互缓冲区（GPU）。</summary> |
-| `RHITexture? GetInteractionMap()` | 1460 | summary>获取交互贴图（GPU）。</summary> |
-| `static Vector3 ComputeBendOffset(` | 1463 | summary>计算某个位置受交互影响的弯曲量（CPU 端参考实现）。</summary> |
-| `void Dispose()` | 1497 |  |
+| `int MaxPoints` | 1354 | summary>最大交互点数。</summary> |
+| `FoliageInteractionSystem(RHIDevice device, FoliageRenderConfig config)` | 1356 |  |
+| `void Initialize()` | 1363 | summary>初始化。</summary> |
+| `void AddPoint(Vector3 position, float radius, float strength, Vector3 velocity, float lifetime = -1)` | 1384 | summary>添加交互点。</summary> |
+| `void Update(float dt)` | 1421 | summary>更新（每帧调用）。</summary> |
+| `RHIBuffer? GetInteractionBuffer()` | 1456 | summary>获取交互缓冲区（GPU）。</summary> |
+| `RHITexture? GetInteractionMap()` | 1459 | summary>获取交互贴图（GPU）。</summary> |
+| `static Vector3 ComputeBendOffset(` | 1462 | summary>计算某个位置受交互影响的弯曲量（CPU 端参考实现）。</summary> |
+| `void Dispose()` | 1496 |  |
 
 #### `YamaEngine.Rendering.TreeRenderer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1518`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1517`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
@@ -6242,38 +6242,38 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `TreeRenderer(RHIDevice device, FoliageRenderConfig config)` | 1533 |  |
-| `void Initialize()` | 1541 | summary>初始化。</summary> |
-| `void RegisterType(FoliageTypeDesc typeDesc)` | 1645 | summary>注册植被类型。</summary> |
-| `void BakeImposter(int typeId, ImposterBakeRequest request)` | 1655 | summary>烘焙 impostor。</summary> |
-| `void UpdateImposterBaking()` | 1669 | summary>更新 impostor 烘焙进度。</summary> |
-| `void Render(` | 1675 | summary>渲染所有树木。</summary> |
-| `void Dispose()` | 1742 |  |
+| `TreeRenderer(RHIDevice device, FoliageRenderConfig config)` | 1532 |  |
+| `void Initialize()` | 1540 | summary>初始化。</summary> |
+| `void RegisterType(FoliageTypeDesc typeDesc)` | 1644 | summary>注册植被类型。</summary> |
+| `void BakeImposter(int typeId, ImposterBakeRequest request)` | 1654 | summary>烘焙 impostor。</summary> |
+| `void UpdateImposterBaking()` | 1668 | summary>更新 impostor 烘焙进度。</summary> |
+| `void Render(` | 1674 | summary>渲染所有树木。</summary> |
+| `void Dispose()` | 1741 |  |
 
 #### `YamaEngine.Rendering.LeafParticle`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1764`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1763`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 1766 |  |
-| `Vector3 Velocity` | 1767 |  |
-| `Vector3 Rotation` | 1768 |  |
-| `Vector3 AngularVelocity` | 1769 |  |
-| `float Size` | 1770 |  |
-| `float Lifetime` | 1771 |  |
-| `float Age` | 1772 |  |
-| `uint Seed` | 1773 |  |
-| `int Active` | 1774 |  |
+| `Vector3 Position` | 1765 |  |
+| `Vector3 Velocity` | 1766 |  |
+| `Vector3 Rotation` | 1767 |  |
+| `Vector3 AngularVelocity` | 1768 |  |
+| `float Size` | 1769 |  |
+| `float Lifetime` | 1770 |  |
+| `float Age` | 1771 |  |
+| `uint Seed` | 1772 |  |
+| `int Active` | 1773 |  |
 
 #### `YamaEngine.Rendering.LeafFallSystem`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1778`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1777`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Rendering`
@@ -6281,19 +6281,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int MaxLeaves` | 1788 | summary>最大粒子数。</summary> |
-| `int ActiveCount` | 1791 | summary>当前活动粒子数。</summary> |
-| `LeafFallSystem(RHIDevice device, SeasonSystem season)` | 1793 |  |
-| `void Initialize()` | 1800 | summary>初始化。</summary> |
-| `void SpawnLeaves(Vector3 center, float radius, int count, Season season)` | 1820 | summary>生成落叶。</summary> |
-| `void Update(float dt, Vector3 windDir, float windStrength)` | 1881 | summary>更新（每帧调用）。</summary> |
-| `void Render(RHICommandList cmdList, Matrix4x4 viewProj)` | 1927 | summary>渲染落叶。</summary> |
-| `void Dispose()` | 1933 |  |
+| `int MaxLeaves` | 1787 | summary>最大粒子数。</summary> |
+| `int ActiveCount` | 1790 | summary>当前活动粒子数。</summary> |
+| `LeafFallSystem(RHIDevice device, SeasonSystem season)` | 1792 |  |
+| `void Initialize()` | 1799 | summary>初始化。</summary> |
+| `void SpawnLeaves(Vector3 center, float radius, int count, Season season)` | 1819 | summary>生成落叶。</summary> |
+| `void Update(float dt, Vector3 windDir, float windStrength)` | 1880 | summary>更新（每帧调用）。</summary> |
+| `void Render(RHICommandList cmdList, Matrix4x4 viewProj)` | 1926 | summary>渲染落叶。</summary> |
+| `void Dispose()` | 1932 |  |
 
 #### `YamaEngine.Rendering.FoliageSSS`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1948`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:1947`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
@@ -6301,14 +6301,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static Vector3 ComputeTransmittance(` | 1958 | summary>计算树叶透光（简化版 SSS）。</summary> |
-| `static float WrapLighting(float NdotL, float wrapFactor)` | 1978 |  |
-| `static Vector3 ComputeTwoSidedLighting(` | 1984 | summary>计算双面光照。</summary> |
+| `static Vector3 ComputeTransmittance(` | 1957 | summary>计算树叶透光（简化版 SSS）。</summary> |
+| `static float WrapLighting(float NdotL, float wrapFactor)` | 1977 |  |
+| `static Vector3 ComputeTwoSidedLighting(` | 1983 | summary>计算双面光照。</summary> |
 
 #### `YamaEngine.Rendering.FoliageAlphaTest`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2012`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2011`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
@@ -6316,14 +6316,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static float AlphaHash(Vector2 uv, float scale)` | 2016 |  |
-| `static float AlphaToCoverage(float alpha, float alphaCutoff, int sampleCount)` | 2033 |  |
-| `static float SharpenAlphaAtMip(float alpha, int mipLevel, float sharpness)` | 2043 |  |
+| `static float AlphaHash(Vector2 uv, float scale)` | 2015 |  |
+| `static float AlphaToCoverage(float alpha, float alphaCutoff, int sampleCount)` | 2032 |  |
+| `static float SharpenAlphaAtMip(float alpha, int mipLevel, float sharpness)` | 2042 |  |
 
 #### `YamaEngine.Rendering.FoliageShadowRenderer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2059`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2058`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Rendering`
@@ -6331,15 +6331,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `FoliageShadowRenderer(RHIDevice device, FoliageRenderConfig config)` | 2067 |  |
-| `void Initialize()` | 2074 | summary>初始化。</summary> |
-| `void RenderToShadowMap(` | 2116 | summary>渲染植被到阴影图。</summary> |
-| `void Dispose()` | 2135 |  |
+| `FoliageShadowRenderer(RHIDevice device, FoliageRenderConfig config)` | 2066 |  |
+| `void Initialize()` | 2073 | summary>初始化。</summary> |
+| `void RenderToShadowMap(` | 2115 | summary>渲染植被到阴影图。</summary> |
+| `void Dispose()` | 2134 |  |
 
 #### `YamaEngine.Rendering.FoliageDistributionParams`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2150`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2149`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Rendering`
@@ -6347,22 +6347,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float MinHeight = 0` | 2153 | summary>最小高度（米）。</summary> |
-| `float MaxHeight = 1000` | 2155 | summary>最大高度（米）。</summary> |
-| `float MinSlope = 0` | 2157 | summary>最小坡度（度）。</summary> |
-| `float MaxSlope = 60` | 2159 | summary>最大坡度（度）。</summary> |
-| `float BaseDensity = 0.01f` | 2161 | summary>基础密度（实例/平方米）。</summary> |
-| `float DensityMapScale = 1.0f` | 2163 | summary>密度图缩放。</summary> |
-| `float JitterRadius = 0.5f` | 2165 | summary>随机抖动半径（米）。</summary> |
-| `float MinScale = 0.8f` | 2167 | summary>缩放下限。</summary> |
-| `float MaxScale = 1.2f` | 2169 | summary>缩放上限。</summary> |
-| `float ClusterStrength = 0.5f` | 2171 | summary>集群强度（0=均匀，1=强集群）。</summary> |
-| `float ClusterRadius = 10.0f` | 2173 | summary>集群半径（米）。</summary> |
+| `float MinHeight = 0` | 2152 | summary>最小高度（米）。</summary> |
+| `float MaxHeight = 1000` | 2154 | summary>最大高度（米）。</summary> |
+| `float MinSlope = 0` | 2156 | summary>最小坡度（度）。</summary> |
+| `float MaxSlope = 60` | 2158 | summary>最大坡度（度）。</summary> |
+| `float BaseDensity = 0.01f` | 2160 | summary>基础密度（实例/平方米）。</summary> |
+| `float DensityMapScale = 1.0f` | 2162 | summary>密度图缩放。</summary> |
+| `float JitterRadius = 0.5f` | 2164 | summary>随机抖动半径（米）。</summary> |
+| `float MinScale = 0.8f` | 2166 | summary>缩放下限。</summary> |
+| `float MaxScale = 1.2f` | 2168 | summary>缩放上限。</summary> |
+| `float ClusterStrength = 0.5f` | 2170 | summary>集群强度（0=均匀，1=强集群）。</summary> |
+| `float ClusterRadius = 10.0f` | 2172 | summary>集群半径（米）。</summary> |
 
 #### `YamaEngine.Rendering.FoliageDistributor`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2177`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2176`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.Rendering`
@@ -6370,12 +6370,12 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static FoliageInstance[] Generate(` | 2180 | summary>生成植被实例。</summary> |
+| `static FoliageInstance[] Generate(` | 2179 | summary>生成植被实例。</summary> |
 
 #### `YamaEngine.Rendering.FoliageGI`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2276`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2275`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Rendering`
@@ -6383,17 +6383,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int ProbeResolution` | 2285 | summary>GI 探针分辨率。</summary> |
-| `FoliageGI(RHIDevice device, FoliageRenderConfig config)` | 2287 |  |
-| `void Initialize()` | 2294 | summary>初始化。</summary> |
-| `Vector3 ComputeDoubleSidedGI(` | 2315 | summary>计算双面 GI 贡献。</summary> |
-| `void UpdateProbes(RHICommandList cmdList, RHITexture depthBuffer, RHITexture normalBuffer)` | 2327 | summary>更新 GI 探针（每帧或低频更新）。</summary> |
-| `void Dispose()` | 2333 |  |
+| `int ProbeResolution` | 2284 | summary>GI 探针分辨率。</summary> |
+| `FoliageGI(RHIDevice device, FoliageRenderConfig config)` | 2286 |  |
+| `void Initialize()` | 2293 | summary>初始化。</summary> |
+| `Vector3 ComputeDoubleSidedGI(` | 2314 | summary>计算双面 GI 贡献。</summary> |
+| `void UpdateProbes(RHICommandList cmdList, RHITexture depthBuffer, RHITexture normalBuffer)` | 2326 | summary>更新 GI 探针（每帧或低频更新）。</summary> |
+| `void Dispose()` | 2332 |  |
 
 #### `YamaEngine.Rendering.FoliageRenderPipeline`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2348`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2347`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Rendering`
@@ -6401,23 +6401,23 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float FrameTime` | 2364 | summary>帧时间。</summary> |
-| `int VisibleInstanceCount` | 2367 | summary>可见实例数。</summary> |
-| `FoliageRenderPipeline(RHIDevice device, FoliageRenderConfig? config = null)` | 2369 |  |
-| `void Initialize()` | 2386 | summary>初始化所有子系统。</summary> |
-| `void Update(float dt, Vector3 cameraPos, Vector3 cameraDir)` | 2397 | summary>更新（每帧调用）。</summary> |
-| `void Render(` | 2423 | summary>渲染。</summary> |
-| `void SetSeason(Season season, bool instant = false)` | 2454 | summary>设置季节。</summary> |
-| `void AddInteractionPoint(Vector3 position, float radius, float strength, Vector3 velocity)` | 2460 | summary>添加交互点（角色踩踏）。</summary> |
-| `void BakeImposter(int typeId, ImposterBakeRequest? request = null)` | 2467 | summary>烘焙某个类型的 impostor。</summary> |
-| `void GenerateGrass(` | 2474 | summary>生成草地。</summary> |
-| `void GenerateFoliage(` | 2484 | summary>生成植被分布。</summary> |
-| `void Dispose()` | 2501 |  |
+| `float FrameTime` | 2363 | summary>帧时间。</summary> |
+| `int VisibleInstanceCount` | 2366 | summary>可见实例数。</summary> |
+| `FoliageRenderPipeline(RHIDevice device, FoliageRenderConfig? config = null)` | 2368 |  |
+| `void Initialize()` | 2385 | summary>初始化所有子系统。</summary> |
+| `void Update(float dt, Vector3 cameraPos, Vector3 cameraDir)` | 2396 | summary>更新（每帧调用）。</summary> |
+| `void Render(` | 2422 | summary>渲染。</summary> |
+| `void SetSeason(Season season, bool instant = false)` | 2453 | summary>设置季节。</summary> |
+| `void AddInteractionPoint(Vector3 position, float radius, float strength, Vector3 velocity)` | 2459 | summary>添加交互点（角色踩踏）。</summary> |
+| `void BakeImposter(int typeId, ImposterBakeRequest? request = null)` | 2466 | summary>烘焙某个类型的 impostor。</summary> |
+| `void GenerateGrass(` | 2473 | summary>生成草地。</summary> |
+| `void GenerateFoliage(` | 2483 | summary>生成植被分布。</summary> |
+| `void Dispose()` | 2500 |  |
 
 #### `YamaEngine.Rendering.FoliageShaders`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2520`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2519`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Rendering`
@@ -6425,17 +6425,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string GrassVS =` | 2523 | summary>草地顶点着色器（HLSL）。</summary> |
-| `const string GrassPS =` | 2611 | summary>草地像素着色器（HLSL）。</summary> |
-| `const string ImpostorVS =` | 2671 | summary>Impostor 顶点着色器（HLSL）。</summary> |
-| `const string ImpostorPS =` | 2748 | summary>Impostor 像素着色器（HLSL）。</summary> |
-| `const string WindFieldCS =` | 2776 | summary>风力 Compute Shader（更新风力场）。</summary> |
-| `const string FoliageCullCS =` | 2824 | summary>实例剔除 Compute Shader。</summary> |
+| `const string GrassVS =` | 2522 | summary>草地顶点着色器（HLSL）。</summary> |
+| `const string GrassPS =` | 2610 | summary>草地像素着色器（HLSL）。</summary> |
+| `const string ImpostorVS =` | 2670 | summary>Impostor 顶点着色器（HLSL）。</summary> |
+| `const string ImpostorPS =` | 2747 | summary>Impostor 像素着色器（HLSL）。</summary> |
+| `const string WindFieldCS =` | 2775 | summary>风力 Compute Shader（更新风力场）。</summary> |
+| `const string FoliageCullCS =` | 2823 | summary>实例剔除 Compute Shader。</summary> |
 
 #### `YamaEngine.Rendering.FoliageDebugVisualizer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2926`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2925`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
@@ -6443,14 +6443,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `FoliageDebugVisualizer(FoliageRenderPipeline pipeline)` | 2930 |  |
-| `string GetDebugInfo()` | 2936 | summary>获取调试信息字符串。</summary> |
-| `Dictionary<FoliageLODLevel, int> GetLODDistribution()` | 2947 | summary>获取 LOD 分布。</summary> |
+| `FoliageDebugVisualizer(FoliageRenderPipeline pipeline)` | 2929 |  |
+| `string GetDebugInfo()` | 2935 | summary>获取调试信息字符串。</summary> |
+| `Dictionary<FoliageLODLevel, int> GetLODDistribution()` | 2946 | summary>获取 LOD 分布。</summary> |
 
 #### `YamaEngine.Rendering.FoliageUtils`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2965`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:2964`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Rendering`
@@ -6458,16 +6458,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static (Vector3 min, Vector3 max) ComputeAABB(FoliageInstance instance, Vector3 meshHalfExtents)` | 2968 | summary>计算植被的 AABB。</summary> |
-| `static Matrix4x4 ComputeWorldMatrix(FoliageInstance instance)` | 2977 | summary>计算植被的世界矩阵。</summary> |
-| `static Matrix4x4 ComputeBillboardMatrix(Vector3 position, Vector3 cameraPos, float scale)` | 2985 | summary>计算 billboard 朝向相机的世界矩阵。</summary> |
-| `static float ComputeFogFactor(float dist, float fogStart, float fogEnd)` | 3004 |  |
-| `static float ComputeDistanceFade(float dist, float fadeStart, float fadeEnd)` | 3011 |  |
+| `static (Vector3 min, Vector3 max) ComputeAABB(FoliageInstance instance, Vector3 meshHalfExtents)` | 2967 | summary>计算植被的 AABB。</summary> |
+| `static Matrix4x4 ComputeWorldMatrix(FoliageInstance instance)` | 2976 | summary>计算植被的世界矩阵。</summary> |
+| `static Matrix4x4 ComputeBillboardMatrix(Vector3 position, Vector3 cameraPos, float scale)` | 2984 | summary>计算 billboard 朝向相机的世界矩阵。</summary> |
+| `static float ComputeFogFactor(float dist, float fogStart, float fogEnd)` | 3003 |  |
+| `static float ComputeDistanceFade(float dist, float fadeStart, float fadeEnd)` | 3010 |  |
 
 #### `YamaEngine.Rendering.FoliageTypeManager`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:3022`
+- 声明位置：`YamaEngine/Rendering/FoliageRenderingSystem.cs:3021`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
@@ -6475,13 +6475,13 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int RegisterType(FoliageType type, string name, RHIMesh? lod0Mesh = null)` | 3028 | summary>注册新类型。</summary> |
-| `FoliageTypeDesc? GetType(int id)` | 3044 | summary>获取类型。</summary> |
-| `IReadOnlyDictionary<int, FoliageTypeDesc> GetAllTypes()` | 3050 | summary>获取所有类型。</summary> |
-| `bool RemoveType(int id)` | 3053 | summary>移除类型。</summary> |
-| `void SetLODMesh(int typeId, int lod, RHIMesh mesh)` | 3059 | summary>设置 LOD mesh。</summary> |
-| `void SetLODDistances(int typeId, float lod0To1, float lod1To2, float lod2To3, float lod3ToCull)` | 3071 | summary>设置 LOD 距离。</summary> |
-| `int Count` | 3078 | summary>类型数量。</summary> |
+| `int RegisterType(FoliageType type, string name, RHIMesh? lod0Mesh = null)` | 3027 | summary>注册新类型。</summary> |
+| `FoliageTypeDesc? GetType(int id)` | 3043 | summary>获取类型。</summary> |
+| `IReadOnlyDictionary<int, FoliageTypeDesc> GetAllTypes()` | 3049 | summary>获取所有类型。</summary> |
+| `bool RemoveType(int id)` | 3052 | summary>移除类型。</summary> |
+| `void SetLODMesh(int typeId, int lod, RHIMesh mesh)` | 3058 | summary>设置 LOD mesh。</summary> |
+| `void SetLODDistances(int typeId, float lod0To1, float lod1To2, float lod2To3, float lod3ToCull)` | 3070 | summary>设置 LOD 距离。</summary> |
+| `int Count` | 3077 | summary>类型数量。</summary> |
 
 ### 源文件 `YamaEngine/Rendering/ForwardRenderer.cs`
 

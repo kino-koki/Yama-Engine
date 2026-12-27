@@ -1165,12 +1165,11 @@ namespace YamaEngine.Rendering
                     ndc.Z < -1.2f || ndc.Z > 1.2f)
                     continue;
 
-                // HZB 遮挡剔除（可选）
-                // NOTE: 实际实现需要采样 HZB mip chain
-                // if (_config.EnableHZBOcclusion && hzbTexture != null)
-                // {
-                //     if (IsOccluded(worldPos, dist, hzbTexture)) continue;
-                // }
+                // HZB 遮挡剔除未接线（不保留"注释掉的实现"以免误读为已有能力）：
+                // 本方法的 hzbTexture 参数、配置 EnableHZBOcclusion（默认 true）均已就位，
+                // 但 IsOccluded 从未定义、参数与本配置在方法内零读取。接回需要实现
+                // HZB mip chain 采样并用真机 GPU 验证出图/遮挡正确性。
+                // 登记：docs/UNWIRED_SURFACE_LEDGER.md 第 17 批（收官静态扫描）。
 
                 // 确定 LOD
                 FoliageLODLevel lod = DetermineLOD(dist, lodDistances);

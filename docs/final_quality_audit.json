@@ -4,12 +4,12 @@
    "exec": 500,
    "features": 82,
    "groups": 18,
-   "files": 16
+   "files": 18
   },
-  "sample_size": 617,
+  "sample_size": 619,
   "sample_ratio": "全量 (--full)",
   "mode": "full",
-  "checks_total": 4218,
+  "checks_total": 4224,
   "bad_units": 0,
   "bad_rate": 0.0,
   "threshold": 0.1,
@@ -7210,7 +7210,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine.Tests/CoroutineTests.cs",
+   "unit": "file:YamaEngine/Diagnostics/CapabilityParityMatrix.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7218,7 +7218,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine.Tests/DataTableDepthTests.cs",
+   "unit": "file:YamaEngine/Rendering/FoliageRenderingSystem.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7226,7 +7226,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine.Tests/ImporterDepthTests.cs",
+   "unit": "file:docs/CAPABILITY_PARITY_MATRIX.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7282,7 +7282,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Tests.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.Rendering.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7290,7 +7290,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-subsystem/YamaEngine.Tests.md",
+   "unit": "file:docs/api/by-subsystem/Rendering.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7298,7 +7298,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.Tests.md",
+   "unit": "file:docs/api/signatures/YamaEngine.Rendering.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7306,7 +7306,23 @@
    }
   },
   {
-   "unit": "file:docs/deep-dive/YamaEngine.Tests.md",
+   "unit": "file:docs/capability_parity_matrix.json",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/Rendering.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/effective_code_ledger.csv",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,

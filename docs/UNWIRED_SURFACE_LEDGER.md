@@ -323,3 +323,57 @@ run 614 的 8 条 failure 注解实际是 **4 条唯一警告各重复 2 次**�
 含 3 处真实功能/语义接回（查询缓存失效、OnAssetUpdated 事件、TestRow 双存储消除）。
 本批 ann 总数 9（低于上限 11）且出现重复注解，但**不据此推断剩余总量**；
 日志正文 403 与 10 条/run 上限仍是硬约束，继续按 run 推进，不提前宣告清零。
+
+## 第 17 批（run 615）：4 类 NoWarn 清尾收官 + 假实现注释静态排查
+
+### 收官证据：CI 不再产生失败注解
+
+run 615（`994aa05`，第 16 批落地后）的 `Build + Test + Smoke (.NET 10 / Windows)`
+check-run 只有 **1 条 Node.js 20 弃用 warning，0 条 failure 注解**，且
+Build `-warnaserror` / dotnet test / Headless Smoke 全 success。
+即：此前移除的 4 类 NoWarn（CS0219 / CS0169 / CS0414 / CS0108）对应的
+**生成式存量警告，在 CI 实际编译面内已清完**，不再是"靠抑制维持的绿灯"。
+
+口径限定（不夸大）：这只覆盖 CI 构建的 3 个托管项目（YamaEngine、
+YamaEngine.Tests、YamaCLI）；`Directory.Build.props` 仍有 40 类 NoWarn，
+各自是另外的工程理由（见下），编辑器 / C++ 桥接 / sln 外工程不在门禁内。
+
+### 静态排查：注释掉的实现
+
+对 `YamaEngine/**/*.cs` 做两轮扫描：连续 >=3 行注释块 **253 处**；
+去掉 `//` 后仍像 C# 语句的连续块（>=2 行）**73 处**。逐类判读结论：
+绝大多数是**文件头用法示例、算法公式推导、GLSL/着色器布局说明、带 `...` 的伪代码**，
+不是被注释掉的真实实现，不需要改动。
+
+唯一确证的"假实现"：`Rendering/FoliageRenderingSystem.cs` 的 `CullInstances`。
+
+| 项 | 状态 |
+| --- | --- |
+| 方法参数 `RHITexture? hzbTexture` | 已就位，方法内除注释外零读取 |
+| 配置 `EnableHZBOcclusion`（默认 true，4 档预设均设置） | 全仓无真实读取 |
+| `if (_config.EnableHZBOcclusion && hzbTexture != null) { if (IsOccluded(...)) continue; }` | 整段被注释，`IsOccluded` 从未定义 |
+
+处置：**删除这段注释掉的假实现**，替换为显式未接线说明（参数/配置已就位、
+采样未实现、需真机 GPU 验证），零行为变化。保留签名不动，避免影响 3 处调用方。
+接回 HZB mip chain 属真机 GPU 主管线工作，登记在此，不猜修。
+
+### 剩余 40 类 NoWarn 的分类边界（不擅自再开清尾线）
+
+| 组 | 类别 | 量级 / 理由 |
+| --- | --- | --- |
+| 可空性存量 | CS8600-8622、CS8625/8629/8634/8669/8670/8714/8765/8767、CS8500/8073/8321（21 类） | 2026-11-15 全量探测 2928 条（CS8618 占 1290），需子系统接入 Nullable 后逐项消除，属路线图 |
+| 占位成员 | CS0649 / CS0067 / CS0417 | 预留 API 面与事件 stub，待子系统接入 |
+| 继承与命名 | CS0109 / CS0114 / CS1717 | 基类 API 稳定性；**CS1717 正由并发 PR #184 (`fix/quality-nowarn-cs1717`) 真修唯一自赋值并拆除抑制**，不抢改 |
+| 其他已确认非缺陷 | CS0465 / 0628 / 0675 / 0472 / 0420 | 已逐项确认 |
+| Silk.NET 互操作 | CS9191 / 9192 / 9193 | native 指针 / ref-in 惯用法 |
+| 废弃 API | SYSLIB0014 | FTP 部署用 FtpWebRequest，.NET 无替代 |
+
+并发 PR #184 的 CI（run 616/617）在收官时仍 in_progress，未纳入本台账结论。
+
+## 进度口径（收官）
+
+**17 批 / 148 条唯一实证警告**处置完毕（第 17 批为收官验证与静态排查，无新警告）；
+另修 2 条自引入编译错误；3 处真实功能/语义接回（查询缓存失效、OnAssetUpdated 事件、
+TestRow 双存储消除）；60+ 项未接线缺口逐项登记。
+「4 类生成式 NoWarn 存量」这条清尾线到此结束；剩余为真机 GPU 主管线、
+0xC0000005 根因、性能与出图基线、workflow 落地，以及上表各组 NoWarn 的路线图级工作。

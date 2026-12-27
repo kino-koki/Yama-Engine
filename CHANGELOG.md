@@ -27,6 +27,19 @@
 - 口径：0 命中不等于编译器保证 0 警告，最终以 `-warnaserror` 云端实测为准；
   `ci/` 副本启用仍需带 `workflow` scope 的令牌或网页端移入 `.github/workflows/`。
 
+### 第 17 批：4 类 NoWarn 清尾收官（第 38 节）
+
+- run 615 的 CI check-run 仅 1 条 Node.js 20 弃用 warning、0 条 failure 注解，
+  Build `-warnaserror` / dotnet test / Headless Smoke 全绿：移除的
+  CS0219 / CS0169 / CS0414 / CS0108 四类生成式存量在 CI 编译面内清完。
+  限定口径：只覆盖 3 个托管项目，剩余 40 类 NoWarn 各有工程理由（分类见
+  `docs/UNWIRED_SURFACE_LEDGER.md` 第 17 批），CS1717 由并发 PR #184 处理。
+- 静态排查 253 处注释块 / 73 处疑似语句块，确认绝大多数为用法示例、公式与伪代码；
+  唯一假实现 `FoliageRenderingSystem.CullInstances` 的 HZB 遮挡剔除（配置默认开启、
+  `IsOccluded` 从未定义）改为显式未接线说明，零行为变化、需真机 GPU 才能接回。
+- 累计 17 批 / 148 条唯一实证警告处置 + 2 条自引入编译错误修复 + 3 处真实接回；
+  本条清尾线结束，剩余为真机 GPU 主管线、0xC0000005、性能与出图基线、workflow 落地。
+
 ### 第 16 批：测试工程与 TestRow 双存储消除（第 37 节）
 
 - run 614 的 8 条注解去重后为 4 条唯一警告（各重复 2 次），本批起按唯一警告计进度；
@@ -311,7 +324,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856362 行 / 广口径(A+T) = 869712 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856361 行 / 广口径(A+T) = 869711 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

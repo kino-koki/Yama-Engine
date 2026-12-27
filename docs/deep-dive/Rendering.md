@@ -10,7 +10,7 @@
 | C# 文件 | 127 |
 | 类型声明 | 1165 |
 | 公开/受保护成员 | 9316 |
-| 源码行数 | 99160 |
+| 源码行数 | 99159 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 29 |
 | 平均成员/类型 | 8.0 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 3080 | 40 | 249 |
+| `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 3079 | 40 | 249 |
 | `YamaEngine/Rendering/RenderGraphV2.cs` | 2477 | 34 | 259 |
 | `YamaEngine/Rendering/ColorGradingSystem.cs` | 2465 | 29 | 194 |
 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2162 | 16 | 191 |
@@ -157,7 +157,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Rendering/FoliageRenderingSystem.cs` — 3080 行
+- `YamaEngine/Rendering/FoliageRenderingSystem.cs` — 3079 行
 - `YamaEngine/Rendering/RenderGraphV2.cs` — 2477 行
 - `YamaEngine/Rendering/ColorGradingSystem.cs` — 2465 行
 - `YamaEngine/Rendering/AtmosphereRenderer.cs` — 2162 行
@@ -539,23 +539,23 @@
 | `ImposterBaker` | `class` | 10 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 750 |
 | `FoliageTypeDesc` | `class` | 25 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1019 |
 | `FoliageCuller` | `class` | 4 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1122 |
-| `SeasonSystem` | `class` | 9 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1228 |
-| `FoliageInteractionPoint` | `struct` | 7 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1326 |
-| `FoliageInteractionSystem` | `class` | 9 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1345 |
-| `TreeRenderer` | `class` | 7 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1518 |
-| `LeafParticle` | `struct` | 9 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1764 |
-| `LeafFallSystem` | `class` | 8 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1778 |
-| `FoliageSSS` | `class` | 3 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1948 |
-| `FoliageAlphaTest` | `class` | 3 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2012 |
-| `FoliageShadowRenderer` | `class` | 4 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2059 |
-| `FoliageDistributionParams` | `class` | 11 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2150 |
-| `FoliageDistributor` | `class` | 1 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2177 |
-| `FoliageGI` | `class` | 6 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2276 |
-| `FoliageRenderPipeline` | `class` | 12 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2348 |
-| `FoliageShaders` | `class` | 6 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2520 |
-| `FoliageDebugVisualizer` | `class` | 3 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2926 |
-| `FoliageUtils` | `class` | 5 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2965 |
-| `FoliageTypeManager` | `class` | 7 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 3022 |
+| `SeasonSystem` | `class` | 9 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1227 |
+| `FoliageInteractionPoint` | `struct` | 7 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1325 |
+| `FoliageInteractionSystem` | `class` | 9 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1344 |
+| `TreeRenderer` | `class` | 7 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1517 |
+| `LeafParticle` | `struct` | 9 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1763 |
+| `LeafFallSystem` | `class` | 8 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1777 |
+| `FoliageSSS` | `class` | 3 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1947 |
+| `FoliageAlphaTest` | `class` | 3 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2011 |
+| `FoliageShadowRenderer` | `class` | 4 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2058 |
+| `FoliageDistributionParams` | `class` | 11 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2149 |
+| `FoliageDistributor` | `class` | 1 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2176 |
+| `FoliageGI` | `class` | 6 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2275 |
+| `FoliageRenderPipeline` | `class` | 12 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2347 |
+| `FoliageShaders` | `class` | 6 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2519 |
+| `FoliageDebugVisualizer` | `class` | 3 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2925 |
+| `FoliageUtils` | `class` | 5 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2964 |
+| `FoliageTypeManager` | `class` | 7 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 3021 |
 | `ForwardRendererSettings` | `class` | 15 | `YamaEngine/Rendering/ForwardRenderer.cs` | 30 |
 | `ForwardCascadesCB` | `struct` | 7 | `YamaEngine/Rendering/ForwardRenderer.cs` | 66 |
 | `ForwardClusterCB` | `struct` | 10 | `YamaEngine/Rendering/ForwardRenderer.cs` | 83 |

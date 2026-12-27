@@ -751,7 +751,7 @@ YamaEngine/Rendering/EditorPostProcess.cs,A,A1,A1a,258,1,1,0,0,0,0
 YamaEngine/Rendering/EfficientGIApproximation.cs,A,A1,A1a,874,8,3,0,0,0,0
 YamaEngine/Rendering/EyeRenderer.cs,A,A1,A1b,1307,15,2,1,1,0,0
 YamaEngine/Rendering/EyeRenderingSystem.cs,A,A1,A1b,317,7,2,1,1,0,0
-YamaEngine/Rendering/FoliageRenderingSystem.cs,A,A1,A1a,3080,40,3,0,0,0,1
+YamaEngine/Rendering/FoliageRenderingSystem.cs,A,A1,A1a,3079,40,3,0,0,0,1
 YamaEngine/Rendering/ForwardRenderer.cs,A,A1,A1a,898,7,1,0,0,0,0
 YamaEngine/Rendering/GPUDrivenPipeline.cs,A,A1,A1a,570,8,3,0,0,0,0
 YamaEngine/Rendering/GPUScene.cs,A,A1,A1a,558,7,2,0,0,1,0
