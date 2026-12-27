@@ -37,7 +37,7 @@
   - `驱动层: AdvancedLightingFrameSource.cs 的 Drive() 调用 _bridge.Execute`
 - L4 gpu_integrated: **MISS**
   - `RenderScene 主循环: Render(cmd`
-  - `缺 docs/GPU_VALIDATION.md（真机出图 + 帧时间基线）`
+  - `L4 证据未成立: 缺 docs/GPU_VALIDATION.md（真机出图 + 帧时间基线）`
 
 ### SVGF (`YamaEngine/Rendering/SVGFDenoiser.cs`)
 
@@ -55,7 +55,7 @@
   - `驱动层: AdvancedLightingFrameSource.cs 的 Drive() 调用 _bridge.Execute`
 - L4 gpu_integrated: **MISS**
   - `RenderScene 主循环: Render(cmd`
-  - `缺 docs/GPU_VALIDATION.md（真机出图 + 帧时间基线）`
+  - `L4 证据未成立: 缺 docs/GPU_VALIDATION.md（真机出图 + 帧时间基线）`
 
 ### PathTracer (`YamaEngine/Rendering/PathTracer.cs`)
 
@@ -74,14 +74,15 @@
   - `RenderScene 主循环: ptHook!.Render(`
 - L4 gpu_integrated: **MISS**
   - `RenderScene 主循环: Render(cmd`
-  - `缺 docs/GPU_VALIDATION.md（真机出图 + 帧时间基线）`
+  - `L4 证据未成立: 缺 docs/GPU_VALIDATION.md（真机出图 + 帧时间基线）`
 
 ## 口径
 
-- 帧数据源接口 `IAdvancedLightingFrameSource` 已登记：**True**；生产侧（非测试）实现存在：**False**；`IPathTracerRenderHook` 挂点接口已解耦：**True**（真实 PathTracer 实现：**True**）；`docs/GPU_VALIDATION.md` 真机证据存在：**False**。
+- 帧数据源接口 `IAdvancedLightingFrameSource` 已登记：**True**；生产侧（非测试）实现存在：**False**；`IPathTracerRenderHook` 挂点接口已解耦：**True**（真实 PathTracer 实现：**True**）；`docs/GPU_VALIDATION.md` 存在：**False**；经 `gpu_validation_capture --verify` 严格校验通过：**False**。
 - **L3 达成不等于默认路径会产出高级光照帧或出图**：ReSTIR/SVGF 的调用点需 `SetAdvancedLightingFrameSource` 显式登记数据源（当前无生产侧实现，需要真机 G-Buffer 回读）；PathTracer 的 2c 挂点需显式登记 `PathTracerHook`。两者默认均为 null，对应分支是显式 no-op。
 引擎不伪造 G-Buffer / 光源快照，也不会用合成数组冒充一帧渲染结果。挂点解耦成接口后，主循环调用路径可用 `FakePathTracerHook` 在纯 CPU 套件中回归，但**这不等于 GPU 出图已验证**。
 - L2 的 CPU 桥接层是**数组进、数组出**的算法链路，有 xUnit 回归覆盖，
 但不是 GPU 渲染管线的一部分；ReSTIR/SVGF 经驱动层执行，PathTracer 经主循环
 2c 挂点以真实 `cmd` / 相机矩阵 / `dt` 调用，三者都需外部显式登记才生效。
 - L3/L4 的达成必须由 `SceneRendererReal.RenderScene` 方法体内的真实调用证明（门禁会剔除注释，防止注释掉的代码冒充接线）；L4 还需真机出图与帧时间基线背书。本台账不把「有实现 / 有测试」等同于「接进了主管线」。
+- **L4 证据不是「文件存在」就算数**：`artifacts/gpu_validation.json` 必须经 `scripts/gpu_validation_capture.py --verify` 逐项校验（环境/出图 SHA256/≥30 帧实测序列/显存/崩溃根因/检查项），`docs/GPU_VALIDATION.md` 不得是模板或占位文本。待填模板在 `docs/GPU_VALIDATION_TEMPLATE.md`，不会被当作验收依据。
