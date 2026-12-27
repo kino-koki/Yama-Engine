@@ -184,3 +184,26 @@ run 597 的 10 条里 **8 条是 CS0414**（字段被赋值但值从未被读）
 第 11 批后累计 **11 批 / 109 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误），
 含 1 处真实功能接回（查询缓存失效）。注解上限 10 条/run，剩余总量仍不静态估计；
 继续按 run 推进，不提前宣告清零。
+
+## 第 12 批（run 601）：CS0414 第二批，多变量声明与空壳 API
+
+run 601 的 10 条全部 CS0414。按第 10/11 批口径：无低风险接回点，删除字段及全部
+赋值语句；删除后变成空壳的公共 API 保留并写明"未接线"，不伪装成有实现。
+涉及多变量声明时整行删除（同批被注解上限截断的变量也一并核对为零引用）。
+
+| 位置（run 601 行号） | 字段 | 剩余缺口（登记） |
+| --- | --- | --- |
+| `Network/RPCSystem.cs:527` | `RpcRegistry._isScanned` | ScanAssembly 写 true、Clear 写 false，从未读；扫描去重门控缺失。但 ScanAssembly 支持多程序集，不能简单加 early-return，需按程序集维度设计 |
+| `Physics/BroadphaseSystem.cs:956` | `UniformGrid._dimX/_dimY/_dimZ` | 三维网格维度整行零引用；稀疏 cell 已改走 `_sparseCells` 字典 |
+| `Audio/AudioSynthReal.cs:588` | `VCF._moogDelay1..4` | Moog 梯形滤波延迟级声明 + Reset 赋值链零读；实际滤波走 `_moogStage1..4` |
+| `Audio/AudioMixer.cs:91` | `StreamingAudioManager._bufferSizeSeconds/_preloadBuffers` | 流式音频缓冲秒数/预加载数未接 |
+| `Sequencer/CinemachineSystem.cs:954` | `CameraNoise._noiseSeed` | 构造写 0.5f，Evaluate 走无状态路径；保留空构造并注明未接线 |
+| `CodeEditing/CodeEditorView.cs:1484` | `TextEditorControl._cachedSegmentLine` | 与第 11 批 `_cachedSegments` 成对；InvalidateHighlighting 保留为空壳并注明 |
+| `Scripting/ScriptEngine.cs:355` | `_initialized` | Initialize() 只写标志；构造已建 Loader/Registry，无门控。Initialize 保留为空壳并注明 |
+| `Audio/AudioDecoderReal.cs:565` | `AudioStreamResampler._fractionalPosition` | 构造/Reset 两处写 0.0，从未读；重采样小数相位未接（当前走整数步进） |
+
+## 进度口径（更新）
+
+第 12 批后累计 **12 批 / 119 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误），
+含 1 处真实功能接回（查询缓存失效）。注解上限 10 条/run，剩余总量仍不静态估计；
+继续按 run 推进，不提前宣告清零。

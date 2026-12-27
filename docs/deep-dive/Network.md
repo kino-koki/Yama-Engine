@@ -10,7 +10,7 @@
 | C# 文件 | 26 |
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
-| 源码行数 | 26871 |
+| 源码行数 | 26868 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 17 |
 | 平均成员/类型 | 9.56 |
@@ -36,7 +36,7 @@
 | `YamaEngine/Network/NetworkSerializationReal.cs` | 1271 | 6 | 104 |
 | `YamaEngine/Network/PropertyReplicationSystem.cs` | 1120 | 14 | 127 |
 | `YamaEngine/Network/NetworkReplicationReal.cs` | 1100 | 10 | 57 |
-| `YamaEngine/Network/RPCSystem.cs` | 1066 | 11 | 91 |
+| `YamaEngine/Network/RPCSystem.cs` | 1063 | 11 | 91 |
 | `YamaEngine/Network/NetworkInterpolator.cs` | 994 | 8 | 59 |
 | `YamaEngine/Network/NetworkRPCReal.cs` | 944 | 5 | 52 |
 | `YamaEngine/Network/NetworkDebugSystem.cs` | 927 | 8 | 88 |
@@ -65,7 +65,7 @@
 - `YamaEngine/Network/NetworkSerializationReal.cs` — 1271 行
 - `YamaEngine/Network/PropertyReplicationSystem.cs` — 1120 行
 - `YamaEngine/Network/NetworkReplicationReal.cs` — 1100 行
-- `YamaEngine/Network/RPCSystem.cs` — 1066 行
+- `YamaEngine/Network/RPCSystem.cs` — 1063 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
 
@@ -297,9 +297,9 @@
 | `RpcConditionRegistry` | `class` | 4 | `YamaEngine/Network/RPCSystem.cs` | 427 |
 | `RpcCall` | `class` | 13 | `YamaEngine/Network/RPCSystem.cs` | 464 |
 | `RpcRegistry` | `class` | 11 | `YamaEngine/Network/RPCSystem.cs` | 518 |
-| `RpcDispatcher` | `class` | 18 | `YamaEngine/Network/RPCSystem.cs` | 643 |
-| `RpcCallStats` | `class` | 7 | `YamaEngine/Network/RPCSystem.cs` | 924 |
-| `NetworkRPC` | `class` | 12 | `YamaEngine/Network/RPCSystem.cs` | 972 |
+| `RpcDispatcher` | `class` | 18 | `YamaEngine/Network/RPCSystem.cs` | 640 |
+| `RpcCallStats` | `class` | 7 | `YamaEngine/Network/RPCSystem.cs` | 921 |
+| `NetworkRPC` | `class` | 12 | `YamaEngine/Network/RPCSystem.cs` | 969 |
 | `ReplicationConnectionView` | `class` | 5 | `YamaEngine/Network/ReplicationGraphReal.cs` | 27 |
 | `ReplicationInterestObject` | `class` | 6 | `YamaEngine/Network/ReplicationGraphReal.cs` | 50 |
 | `ReplicationGraphReal` | `class` | 18 | `YamaEngine/Network/ReplicationGraphReal.cs` | 74 |

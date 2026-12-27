@@ -11,7 +11,7 @@
 | 类型声明 | 224 |
 | 公开/受保护成员 | 1002 |
 | 带 XML/行注释的类型 | 130 |
-| 源码行数（含注释与空行） | 11028 |
+| 源码行数（含注释与空行） | 11030 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -1916,7 +1916,7 @@
 
 ### 源文件 `YamaEngine/Scripting/ScriptEngine.cs`
 
-该文件 914 行；下列 6 个类型声明。
+该文件 916 行；下列 6 个类型声明。
 文件级 using（14）：`Microsoft.CodeAnalysis`, `Microsoft.CodeAnalysis.CSharp`, `Microsoft.CodeAnalysis.Emit`, `Microsoft.CodeAnalysis.Text`, `System`, `System.Collections.Generic`, `System.Diagnostics`, `System.IO`, `System.Linq`, `System.Numerics`, `System.Reflection`, `System.Runtime.InteropServices`, `YamaEngine.Core`, `YamaEngine.ECS`
 
 #### `YamaEngine.Scripting.ScriptDiagnosticSeverity`
@@ -2040,22 +2040,22 @@
 | `ScriptEngine(EntityComponentSystem ecs, EngineSystems engine)` | 330 | summary> |
 | `ScriptEngine(ScriptBackend backend)` | 340 | summary>以便捷的后端枚举构造脚本引擎 (延迟绑定 ECS 与引擎系统)。</summary> |
 | `bool HotReloadEnabled` | 350 | summary>是否启用热重载。</summary> |
-| `void Initialize()` | 353 | summary>初始化脚本引擎。</summary> |
-| `void BindEngineAPIs(object hostEngine)` | 358 | summary>将宿主引擎 API 绑定到脚本运行时。</summary> |
-| `CompileResult Compile(ScriptSource source)` | 369 | summary> |
-| `CompileResult CompileSource(string source, string assemblyName = "YamaScripts",` | 520 | summary> |
-| `CompileResult CompileFiles(IEnumerable<string> filePaths,` | 529 | summary> |
-| `CompileResult CompileDirectory(string directory,` | 538 | summary> |
-| `CompileResult? HotReload()` | 551 | summary> |
-| `CompileResult? HotReloadFromDisk()` | 565 | summary> |
-| `void Update(float deltaTime)` | 604 | summary> |
-| `void FixedUpdate(float fixedDeltaTime)` | 613 | summary> |
-| `void LateUpdate(float deltaTime)` | 622 | summary> |
-| `IReadOnlyList<Type> GetScriptTypes()` | 630 | summary>Returns all script types discovered in the current assembly.</summary> |
-| `IReadOnlyList<string> GetScriptTypeNames()` | 636 | summary>Returns the names of all registered script types.</summary> |
-| `Type? FindScriptType(string typeName)` | 642 | summary>Finds a script type by name across loaded assemblies.</summary> |
-| `void InvalidateReferences()` | 653 | summary> |
-| `void Dispose()` | 899 | summary> |
+| `void Initialize()` | 353 | summary>初始化脚本引擎（构造已完成全部初始化，此处仅履行 API 契约）。</summary> |
+| `void BindEngineAPIs(object hostEngine)` | 360 | summary>将宿主引擎 API 绑定到脚本运行时。</summary> |
+| `CompileResult Compile(ScriptSource source)` | 371 | summary> |
+| `CompileResult CompileSource(string source, string assemblyName = "YamaScripts",` | 522 | summary> |
+| `CompileResult CompileFiles(IEnumerable<string> filePaths,` | 531 | summary> |
+| `CompileResult CompileDirectory(string directory,` | 540 | summary> |
+| `CompileResult? HotReload()` | 553 | summary> |
+| `CompileResult? HotReloadFromDisk()` | 567 | summary> |
+| `void Update(float deltaTime)` | 606 | summary> |
+| `void FixedUpdate(float fixedDeltaTime)` | 615 | summary> |
+| `void LateUpdate(float deltaTime)` | 624 | summary> |
+| `IReadOnlyList<Type> GetScriptTypes()` | 632 | summary>Returns all script types discovered in the current assembly.</summary> |
+| `IReadOnlyList<string> GetScriptTypeNames()` | 638 | summary>Returns the names of all registered script types.</summary> |
+| `Type? FindScriptType(string typeName)` | 644 | summary>Finds a script type by name across loaded assemblies.</summary> |
+| `void InvalidateReferences()` | 655 | summary> |
+| `void Dispose()` | 901 | summary> |
 
 ### 源文件 `YamaEngine/Scripting/ScriptEventBus.cs`
 

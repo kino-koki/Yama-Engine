@@ -30,7 +30,7 @@
 | [AI](by-subsystem/AI.md) | 34 | 595 | 4034 | 40079 |
 | [Animation](by-subsystem/Animation.md) | 40 | 374 | 2682 | 28386 |
 | [Assets](by-subsystem/Assets.md) | 34 | 295 | 1714 | 30586 |
-| [Audio](by-subsystem/Audio.md) | 40 | 389 | 2916 | 32482 |
+| [Audio](by-subsystem/Audio.md) | 40 | 389 | 2916 | 32476 |
 | [Build](by-subsystem/Build.md) | 14 | 136 | 909 | 13660 |
 | [Cel2D](by-subsystem/Cel2D.md) | 14 | 61 | 456 | 3876 |
 | [Character](by-subsystem/Character.md) | 6 | 49 | 359 | 2627 |
@@ -55,11 +55,11 @@
 | [Modeling](by-subsystem/Modeling.md) | 10 | 89 | 466 | 9783 |
 | [NPC](by-subsystem/NPC.md) | 25 | 118 | 701 | 6338 |
 | [NativeInterop](by-subsystem/NativeInterop.md) | 4 | 4 | 13 | 120 |
-| [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26871 |
+| [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26868 |
 | [Networking](by-subsystem/Networking.md) | 3 | 98 | 820 | 6976 |
 | [Packages](by-subsystem/Packages.md) | 2 | 18 | 111 | 856 |
 | [Particles](by-subsystem/Particles.md) | 16 | 266 | 1824 | 15670 |
-| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6325 | 67252 |
+| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6325 | 67251 |
 | [Platform](by-subsystem/Platform.md) | 7 | 47 | 839 | 5698 |
 | [Platforms](by-subsystem/Platforms.md) | 1 | 16 | 194 | 994 |
 | [PluginSystem](by-subsystem/PluginSystem.md) | 8 | 115 | 903 | 8070 |
@@ -72,8 +72,8 @@
 | [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9316 | 99160 |
 | [Runtime](by-subsystem/Runtime.md) | 13 | 100 | 641 | 10537 |
 | [Scenes](by-subsystem/Scenes.md) | 3 | 16 | 121 | 2245 |
-| [Scripting](by-subsystem/Scripting.md) | 23 | 224 | 1002 | 11028 |
-| [Sequencer](by-subsystem/Sequencer.md) | 6 | 93 | 764 | 6692 |
+| [Scripting](by-subsystem/Scripting.md) | 23 | 224 | 1002 | 11030 |
+| [Sequencer](by-subsystem/Sequencer.md) | 6 | 93 | 764 | 6694 |
 | [ShaderGraph](by-subsystem/ShaderGraph.md) | 6 | 249 | 895 | 8429 |
 | [Shaders](by-subsystem/Shaders.md) | 3 | 25 | 212 | 2763 |
 | [Skinning](by-subsystem/Skinning.md) | 3 | 7 | 44 | 403 |

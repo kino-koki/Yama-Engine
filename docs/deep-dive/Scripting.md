@@ -10,7 +10,7 @@
 | C# 文件 | 23 |
 | 类型声明 | 224 |
 | 公开/受保护成员 | 1002 |
-| 源码行数 | 11028 |
+| 源码行数 | 11030 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 28 |
 | 平均成员/类型 | 4.47 |
@@ -30,7 +30,7 @@
 | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 2662 | 54 | 252 |
 | `YamaEngine/Scripting/NodeScriptSystem.cs` | 1408 | 106 | 247 |
 | `YamaEngine/Scripting/ScriptRuntime.cs` | 1390 | 9 | 69 |
-| `YamaEngine/Scripting/ScriptEngine.cs` | 914 | 6 | 69 |
+| `YamaEngine/Scripting/ScriptEngine.cs` | 916 | 6 | 69 |
 | `YamaEngine/Scripting/ScriptHotReload.cs` | 876 | 8 | 58 |
 | `YamaEngine/Scripting/ScriptRegistry.cs` | 862 | 3 | 44 |
 | `YamaEngine/Scripting/ScriptComponent.cs` | 671 | 10 | 57 |
@@ -56,7 +56,7 @@
 - `YamaEngine/Scripting/VisualScriptingSystem.cs` — 2662 行
 - `YamaEngine/Scripting/NodeScriptSystem.cs` — 1408 行
 - `YamaEngine/Scripting/ScriptRuntime.cs` — 1390 行
-- `YamaEngine/Scripting/ScriptEngine.cs` — 914 行
+- `YamaEngine/Scripting/ScriptEngine.cs` — 916 行
 - `YamaEngine/Scripting/ScriptHotReload.cs` — 876 行
 - `YamaEngine/Scripting/ScriptRegistry.cs` — 862 行
 - `YamaEngine/Scripting/ScriptComponent.cs` — 671 行

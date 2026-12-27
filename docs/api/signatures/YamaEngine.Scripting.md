@@ -61,7 +61,7 @@
 | `Awake` | `ScriptComponent` | `virtual void Awake()` | `YamaEngine/Scripting/ScriptComponent.cs` | 479 |
 | `AxisName` | `OnAxisInputNode` | `string AxisName` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 597 |
 | `BinaryMathNode` | `BinaryMathNode` | `BinaryMathNode(string title)` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 556 |
-| `BindEngineAPIs` | `ScriptEngine` | `void BindEngineAPIs(object hostEngine)` | `YamaEngine/Scripting/ScriptEngine.cs` | 358 |
+| `BindEngineAPIs` | `ScriptEngine` | `void BindEngineAPIs(object hostEngine)` | `YamaEngine/Scripting/ScriptEngine.cs` | 360 |
 | `BindEntity` | `ScriptInstance` | `void BindEntity(int entityId, EntityComponentSystem? ecs)` | `YamaEngine/Scripting/ScriptRuntime.cs` | 481 |
 | `BindWorld` | `NodeScriptExecutor` | `void BindWorld(GameplayWorld? world)` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 1502 |
 | `BranchNode` | `BranchNode` | `BranchNode() : base("Branch")` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 654 |
@@ -115,12 +115,12 @@
 | `Compile` | `NodeScriptBytecodeCompiler` | `NodeScriptBytecode Compile(NodeScriptGraph graph)` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 966 |
 | `Compile` | `NodeScriptCompiler` | `CompiledNodeScript Compile(NodeScriptGraph graph)` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 1145 |
 | `Compile` | `ScriptCompiler` | `Assembly? Compile(ScriptSource source)` | `YamaEngine/Scripting/ScriptRuntime.cs` | 80 |
-| `Compile` | `ScriptEngine` | `CompileResult Compile(ScriptSource source)` | `YamaEngine/Scripting/ScriptEngine.cs` | 369 |
+| `Compile` | `ScriptEngine` | `CompileResult Compile(ScriptSource source)` | `YamaEngine/Scripting/ScriptEngine.cs` | 371 |
 | `CompileAndRegister` | `ScriptRuntimeManager` | `ScriptInstance? CompileAndRegister(ScriptSource source, string typeName, int entityId)` | `YamaEngine/Scripting/ScriptRuntime.cs` | 737 |
-| `CompileDirectory` | `ScriptEngine` | `CompileResult CompileDirectory(string directory,` | `YamaEngine/Scripting/ScriptEngine.cs` | 538 |
-| `CompileFiles` | `ScriptEngine` | `CompileResult CompileFiles(IEnumerable<string> filePaths,` | `YamaEngine/Scripting/ScriptEngine.cs` | 529 |
+| `CompileDirectory` | `ScriptEngine` | `CompileResult CompileDirectory(string directory,` | `YamaEngine/Scripting/ScriptEngine.cs` | 540 |
+| `CompileFiles` | `ScriptEngine` | `CompileResult CompileFiles(IEnumerable<string> filePaths,` | `YamaEngine/Scripting/ScriptEngine.cs` | 531 |
 | `CompileSource` | `ScriptCompiler` | `Assembly? CompileSource(string sourceCode, string assemblyName = "YamaScript", string filePath = "Script.cs")` | `YamaEngine/Scripting/ScriptRuntime.cs` | 249 |
-| `CompileSource` | `ScriptEngine` | `CompileResult CompileSource(string source, string assemblyName = "YamaScripts",` | `YamaEngine/Scripting/ScriptEngine.cs` | 520 |
+| `CompileSource` | `ScriptEngine` | `CompileResult CompileSource(string source, string assemblyName = "YamaScripts",` | `YamaEngine/Scripting/ScriptEngine.cs` | 522 |
 | `CompileTime` | `CompileResult` | `TimeSpan CompileTime` | `YamaEngine/Scripting/ScriptEngine.cs` | 212 |
 | `CompileVersion` | `ScriptEngine` | `int CompileVersion` | `YamaEngine/Scripting/ScriptEngine.cs` | 320 |
 | `CompileWithRoslyn` | `NodeScriptCompiler` | `static CompileResult? CompileWithRoslyn(NodeScriptAsset asset, ScriptEngine engine,` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 2365 |
@@ -175,7 +175,7 @@
 | `DisableHotReload` | `ScriptRuntimeManager` | `void DisableHotReload()` | `YamaEngine/Scripting/ScriptRuntime.cs` | 875 |
 | `Disconnect` | `NodeScriptGraph` | `bool Disconnect(Guid edgeId)` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 812 |
 | `Dispose` | `ScriptAssemblyLoader` | `void Dispose()` | `YamaEngine/Scripting/ScriptAssemblyLoader.cs` | 419 |
-| `Dispose` | `ScriptEngine` | `void Dispose()` | `YamaEngine/Scripting/ScriptEngine.cs` | 899 |
+| `Dispose` | `ScriptEngine` | `void Dispose()` | `YamaEngine/Scripting/ScriptEngine.cs` | 901 |
 | `Dispose` | `ScriptEventBus` | `void Dispose()` | `YamaEngine/Scripting/ScriptEventBus.cs` | 82 |
 | `Dispose` | `ScriptHotReload` | `void Dispose()` | `YamaEngine/Scripting/ScriptHotReload.cs` | 848 |
 | `Dispose` | `ScriptInstance` | `void Dispose()` | `YamaEngine/Scripting/ScriptRuntime.cs` | 615 |
@@ -314,11 +314,11 @@
 | `FindPin` | `NodeScriptGraph` | `NodeScriptPin? FindPin(Guid pinId)` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 404 |
 | `FindPin` | `NodeScriptNode` | `NodeScriptPin? FindPin(Guid pinId)` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 353 |
 | `FindScriptType` | `ScriptAssemblyLoader` | `Type? FindScriptType(string fullName)` | `YamaEngine/Scripting/ScriptAssemblyLoader.cs` | 362 |
-| `FindScriptType` | `ScriptEngine` | `Type? FindScriptType(string typeName)` | `YamaEngine/Scripting/ScriptEngine.cs` | 642 |
+| `FindScriptType` | `ScriptEngine` | `Type? FindScriptType(string typeName)` | `YamaEngine/Scripting/ScriptEngine.cs` | 644 |
 | `FindType` | `NodeScriptRuntime` | `static Type? FindType(string fullName)` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 2136 |
 | `FindVariable` | `NodeScriptGraph` | `NodeScriptVariable? FindVariable(string name)` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 817 |
 | `FixedUpdate` | `ScriptComponent` | `virtual void FixedUpdate(float fixedDeltaTime)` | `YamaEngine/Scripting/ScriptComponent.cs` | 497 |
-| `FixedUpdate` | `ScriptEngine` | `void FixedUpdate(float fixedDeltaTime)` | `YamaEngine/Scripting/ScriptEngine.cs` | 613 |
+| `FixedUpdate` | `ScriptEngine` | `void FixedUpdate(float fixedDeltaTime)` | `YamaEngine/Scripting/ScriptEngine.cs` | 615 |
 | `FixedUpdate` | `ScriptRegistry` | `void FixedUpdate(float fixedDeltaTime)` | `YamaEngine/Scripting/ScriptRegistry.cs` | 587 |
 | `FlipFlopNode` | `FlipFlopNode` | `FlipFlopNode()` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 513 |
 | `FollowExec` | `NodeScriptInterpreter` | `void FollowExec(NodeScriptExecutionContext ctx, NodeScriptNode node)` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 875 |
@@ -387,8 +387,8 @@
 | `GetScale` | `Transform` | `static Vector3 GetScale(int entity)` | `YamaEngine/Scripting/ScriptRuntime.cs` | 1171 |
 | `GetScript` | `ScriptComponent` | `ScriptComponent? GetScript(string typeName)` | `YamaEngine/Scripting/ScriptComponent.cs` | 448 |
 | `GetScript` | `ScriptRegistry` | `ScriptComponent? GetScript(int entityId, string typeName)` | `YamaEngine/Scripting/ScriptRegistry.cs` | 417 |
-| `GetScriptTypeNames` | `ScriptEngine` | `IReadOnlyList<string> GetScriptTypeNames()` | `YamaEngine/Scripting/ScriptEngine.cs` | 636 |
-| `GetScriptTypes` | `ScriptEngine` | `IReadOnlyList<Type> GetScriptTypes()` | `YamaEngine/Scripting/ScriptEngine.cs` | 630 |
+| `GetScriptTypeNames` | `ScriptEngine` | `IReadOnlyList<string> GetScriptTypeNames()` | `YamaEngine/Scripting/ScriptEngine.cs` | 638 |
+| `GetScriptTypes` | `ScriptEngine` | `IReadOnlyList<Type> GetScriptTypes()` | `YamaEngine/Scripting/ScriptEngine.cs` | 632 |
 | `GetScripts` | `ScriptComponent` | `IReadOnlyList<ScriptComponent> GetScripts()` | `YamaEngine/Scripting/ScriptComponent.cs` | 454 |
 | `GetScripts` | `ScriptRegistry` | `IReadOnlyList<ScriptComponent> GetScripts(int entityId)` | `YamaEngine/Scripting/ScriptRegistry.cs` | 431 |
 | `GetScriptsForEntity` | `ScriptRuntimeManager` | `List<ScriptInstance> GetScriptsForEntity(int entityId)` | `YamaEngine/Scripting/ScriptRuntime.cs` | 790 |
@@ -410,9 +410,9 @@
 | `HasBegun` | `NodeScriptComponent` | `bool HasBegun` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 1273 |
 | `HasExecPins` | `NodeScriptNode` | `virtual bool HasExecPins` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 334 |
 | `HasScript` | `ScriptRegistry` | `bool HasScript(int entityId, string typeName)` | `YamaEngine/Scripting/ScriptRegistry.cs` | 462 |
-| `HotReload` | `ScriptEngine` | `CompileResult? HotReload()` | `YamaEngine/Scripting/ScriptEngine.cs` | 551 |
+| `HotReload` | `ScriptEngine` | `CompileResult? HotReload()` | `YamaEngine/Scripting/ScriptEngine.cs` | 553 |
 | `HotReloadEnabled` | `ScriptEngine` | `bool HotReloadEnabled` | `YamaEngine/Scripting/ScriptEngine.cs` | 350 |
-| `HotReloadFromDisk` | `ScriptEngine` | `CompileResult? HotReloadFromDisk()` | `YamaEngine/Scripting/ScriptEngine.cs` | 565 |
+| `HotReloadFromDisk` | `ScriptEngine` | `CompileResult? HotReloadFromDisk()` | `YamaEngine/Scripting/ScriptEngine.cs` | 567 |
 | `IComponent` | `ScriptComponent` | `T GetComponent<T>() where T : struct, IComponent` | `YamaEngine/Scripting/ScriptComponent.cs` | 403 |
 | `IComponent` | `ScriptComponent` | `bool HasComponent<T>() where T : struct, IComponent` | `YamaEngine/Scripting/ScriptComponent.cs` | 409 |
 | `IComponent` | `ScriptComponent` | `T AddComponent<T>(T component) where T : struct, IComponent` | `YamaEngine/Scripting/ScriptComponent.cs` | 415 |
@@ -443,7 +443,7 @@
 | `InstructionCount` | `NodeScriptBytecode` | `int InstructionCount` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 952 |
 | `InstructionPointer` | `NodeScriptVM` | `int InstructionPointer` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 1068 |
 | `Interpreter` | `NodeScriptExecutionContext` | `NodeScriptInterpreter Interpreter = null!` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 289 |
-| `InvalidateReferences` | `ScriptEngine` | `void InvalidateReferences()` | `YamaEngine/Scripting/ScriptEngine.cs` | 653 |
+| `InvalidateReferences` | `ScriptEngine` | `void InvalidateReferences()` | `YamaEngine/Scripting/ScriptEngine.cs` | 655 |
 | `IsActive` | `NodeScriptInstance` | `bool IsActive` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 1843 |
 | `IsCompiled` | `ScriptEngine` | `bool IsCompiled` | `YamaEngine/Scripting/ScriptEngine.cs` | 314 |
 | `IsCompiling` | `ScriptHotReload` | `bool IsCompiling` | `YamaEngine/Scripting/ScriptHotReload.cs` | 206 |
@@ -492,7 +492,7 @@
 | `LastError` | `NodeScriptExecutor` | `string? LastError` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 1490 |
 | `LastSource` | `ScriptEngine` | `ScriptSource? LastSource` | `YamaEngine/Scripting/ScriptEngine.cs` | 323 |
 | `LateUpdate` | `ScriptComponent` | `virtual void LateUpdate(float deltaTime)` | `YamaEngine/Scripting/ScriptComponent.cs` | 500 |
-| `LateUpdate` | `ScriptEngine` | `void LateUpdate(float deltaTime)` | `YamaEngine/Scripting/ScriptEngine.cs` | 622 |
+| `LateUpdate` | `ScriptEngine` | `void LateUpdate(float deltaTime)` | `YamaEngine/Scripting/ScriptEngine.cs` | 624 |
 | `LateUpdate` | `ScriptRegistry` | `void LateUpdate(float deltaTime)` | `YamaEngine/Scripting/ScriptRegistry.cs` | 605 |
 | `Line` | `ScriptDiagnostic` | `int Line` | `YamaEngine/Scripting/ScriptEngine.cs` | 42 |
 | `Link` | `NodeScriptGraph` | `NodeScriptLink? Link(Guid sourcePinId, Guid targetPinId)` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 417 |
@@ -815,7 +815,7 @@
 | `Update` | `NodeScriptExecutor` | `void Update(float dt)` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 1687 |
 | `Update` | `NodeScriptSystem` | `void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 1982 |
 | `Update` | `ScriptComponent` | `virtual void Update(float deltaTime)` | `YamaEngine/Scripting/ScriptComponent.cs` | 494 |
-| `Update` | `ScriptEngine` | `void Update(float deltaTime)` | `YamaEngine/Scripting/ScriptEngine.cs` | 604 |
+| `Update` | `ScriptEngine` | `void Update(float deltaTime)` | `YamaEngine/Scripting/ScriptEngine.cs` | 606 |
 | `Update` | `ScriptRegistry` | `void Update(float deltaTime)` | `YamaEngine/Scripting/ScriptRegistry.cs` | 550 |
 | `ValidateTopology` | `NodeScriptGraph` | `List<string> ValidateTopology()` | `YamaEngine/Scripting/NodeScriptSystem.cs` | 818 |
 | `VariableDefinitions` | `NodeScriptAsset` | `Dictionary<string, NodeScriptDataType> VariableDefinitions` | `YamaEngine/Scripting/VisualScriptingSystem.cs` | 1797 |

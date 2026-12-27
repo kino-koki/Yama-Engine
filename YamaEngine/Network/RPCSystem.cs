@@ -524,7 +524,6 @@ namespace YamaEngine.Network
         private readonly ConcurrentDictionary<Type, List<RpcMethodInfo>> _methodsByType
             = new ConcurrentDictionary<Type, List<RpcMethodInfo>>();
         private readonly object _scanLock = new object();
-        private bool _isScanned;
 
         /// <summary>已注册的方法总数。</summary>
         public int RegisteredCount => _methodsById.Count;
@@ -538,7 +537,6 @@ namespace YamaEngine.Network
                 {
                     ScanType(type);
                 }
-                _isScanned = true;
             }
         }
 
@@ -629,7 +627,6 @@ namespace YamaEngine.Network
             _methodsById.Clear();
             _methodsByFullName.Clear();
             _methodsByType.Clear();
-            _isScanned = false;
         }
     }
 

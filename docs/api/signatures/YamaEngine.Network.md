@@ -74,12 +74,12 @@
 | `Attribute` | `PropertyMetadata` | `ReplicatedAttribute Attribute = null!` | `YamaEngine/Network/NetworkReplicationReal.cs` | 361 |
 | `Attribute` | `RPCMethodEntry` | `required RpcAttribute Attribute` | `YamaEngine/Network/NetworkRPCReal.cs` | 66 |
 | `AvailableTokens` | `BandwidthThrottler` | `double AvailableTokens` | `YamaEngine/Network/NetworkTransportReal.cs` | 1566 |
-| `AverageBytes` | `RpcCallStats` | `double AverageBytes` | `YamaEngine/Network/RPCSystem.cs` | 940 |
+| `AverageBytes` | `RpcCallStats` | `double AverageBytes` | `YamaEngine/Network/RPCSystem.cs` | 937 |
 | `AverageDelay` | `JitterBuffer` | `float AverageDelay` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 665 |
 | `AverageDeltaSize` | `SyncStatistics` | `float AverageDeltaSize` | `YamaEngine/Network/NetworkSynchronizer.cs` | 147 |
 | `AverageFullSize` | `SyncStatistics` | `float AverageFullSize` | `YamaEngine/Network/NetworkSynchronizer.cs` | 144 |
 | `AverageLatencyMs` | `RPCStats` | `double AverageLatencyMs` | `YamaEngine/Network/NetworkRPCReal.cs` | 698 |
-| `AverageLatencyMs` | `RpcDispatcher` | `double AverageLatencyMs` | `YamaEngine/Network/RPCSystem.cs` | 668 |
+| `AverageLatencyMs` | `RpcDispatcher` | `double AverageLatencyMs` | `YamaEngine/Network/RPCSystem.cs` | 665 |
 | `AverageRTT` | `NetworkStats` | `float AverageRTT` | `YamaEngine/Network/NetworkDebugSystem.cs` | 56 |
 | `BanIP` | `NetworkManager` | `void BanIP(string ipAddress)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1673 |
 | `BandwidthLimitBps` | `SimulationConfig` | `float BandwidthLimitBps` | `YamaEngine/Network/NetworkDebugSystem.cs` | 336 |
@@ -112,7 +112,7 @@
 | `Buffer` | `NetworkWriter` | `byte[] Buffer` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 244 |
 | `Buffer` | `NetworkWriterReal` | `byte[] Buffer` | `YamaEngine/Network/NetworkWriterReal.cs` | 68 |
 | `BufferSize` | `InterpolationConfig` | `int BufferSize` | `YamaEngine/Network/NetworkInterpolator.cs` | 135 |
-| `BuildPayload` | `RpcDispatcher` | `byte[] BuildPayload(RpcMethodInfo methodInfo, object?[] args)` | `YamaEngine/Network/RPCSystem.cs` | 695 |
+| `BuildPayload` | `RpcDispatcher` | `byte[] BuildPayload(RpcMethodInfo methodInfo, object?[] args)` | `YamaEngine/Network/RPCSystem.cs` | 692 |
 | `BytePosition` | `BitPacker` | `int BytePosition` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 59 |
 | `BytePosition` | `BitWriter` | `int BytePosition` | `YamaEngine/Network/NetworkSerializationReal.cs` | 1027 |
 | `BytesReceived` | `ConnectionInfo` | `long BytesReceived` | `YamaEngine/Network/NetworkTransportLayer.cs` | 234 |
@@ -126,7 +126,7 @@
 | `CRC32` | `NetworkFrameHeader` | `uint CRC32` | `YamaEngine/Network/NetworkFramingReal.cs` | 115 |
 | `CalculateResult` | `SkillRatingSystem` | `(int newRatingA, int newRatingB) CalculateResult(int ratingA, int ratingB, float scoreA, float scoreB)` | `YamaEngine/Network/NetworkMatchmaking.cs` | 114 |
 | `CalculateSize` | `ReplayFrameData` | `void CalculateSize()` | `YamaEngine/Network/NetworkReplaySystem.cs` | 62 |
-| `CallCount` | `RpcCallStats` | `long CallCount` | `YamaEngine/Network/RPCSystem.cs` | 934 |
+| `CallCount` | `RpcCallStats` | `long CallCount` | `YamaEngine/Network/RPCSystem.cs` | 931 |
 | `Callback` | `RPCDispatcherReal` | `Action<object>? Callback` | `YamaEngine/Network/NetworkRPCReal.cs` | 294 |
 | `CallsReceived` | `RPCStats` | `long CallsReceived` | `YamaEngine/Network/NetworkRPCReal.cs` | 692 |
 | `CallsSent` | `RPCStats` | `long CallsSent` | `YamaEngine/Network/NetworkRPCReal.cs` | 691 |
@@ -171,7 +171,7 @@
 | `Clear` | `ReplicationGraphReal` | `void Clear()` | `YamaEngine/Network/ReplicationGraphReal.cs` | 228 |
 | `Clear` | `ReplicationPriorityQueue` | `void Clear()` | `YamaEngine/Network/NetworkReplicationReal.cs` | 694 |
 | `Clear` | `RollbackNetcodeReal` | `void Clear()` | `YamaEngine/Network/NetworkPredictionReal.cs` | 849 |
-| `Clear` | `RpcRegistry` | `void Clear()` | `YamaEngine/Network/RPCSystem.cs` | 627 |
+| `Clear` | `RpcRegistry` | `void Clear()` | `YamaEngine/Network/RPCSystem.cs` | 625 |
 | `Clear` | `TickBuffer` | `void Clear()` | `YamaEngine/Network/NetworkPredictionReal.cs` | 122 |
 | `ClearAll` | `DeltaSerializer` | `void ClearAll()` | `YamaEngine/Network/NetworkReplicationReal.cs` | 585 |
 | `ClearAll` | `NetworkInterpolator` | `void ClearAll()` | `YamaEngine/Network/NetworkInterpolator.cs` | 953 |
@@ -368,7 +368,7 @@
 | `DisconnectClient` | `NetworkManager` | `void DisconnectClient(int connectionId, string reason = "Disconnected")` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1644 |
 | `DisconnectClient` | `TCPTransportReal` | `void DisconnectClient()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1140 |
 | `DisconnectFromServer` | `NetworkManager` | `void DisconnectFromServer()` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1605 |
-| `Dispatcher` | `NetworkRPC` | `static RpcDispatcher Dispatcher` | `YamaEngine/Network/RPCSystem.cs` | 981 |
+| `Dispatcher` | `NetworkRPC` | `static RpcDispatcher Dispatcher` | `YamaEngine/Network/RPCSystem.cs` | 978 |
 | `DisplayName` | `LeaderboardEntry` | `int Rank; public string PlayerId, DisplayName` | `YamaEngine/Network/NetworkMatchmaking.cs` | 38 |
 | `DisplayName` | `RoomPlayer` | `string DisplayName` | `YamaEngine/Network/RoomSystem.cs` | 193 |
 | `Dispose` | `BitWriter` | `void Dispose()` | `YamaEngine/Network/NetworkSerializationReal.cs` | 1144 |
@@ -418,7 +418,7 @@
 | `Enum` | `BitUnpacker` | `T ReadEnum<T>(int maxValues) where T : Enum` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 235 |
 | `Error` | `LogEntry` | `void Error(string category, string message, int connId = 0)` | `YamaEngine/Network/NetworkDebugSystem.cs` | 236 |
 | `ErrorCallback` | `RPCDispatcherReal` | `Action<Exception>? ErrorCallback` | `YamaEngine/Network/NetworkRPCReal.cs` | 295 |
-| `ErrorCount` | `RpcCallStats` | `long ErrorCount` | `YamaEngine/Network/RPCSystem.cs` | 938 |
+| `ErrorCount` | `RpcCallStats` | `long ErrorCount` | `YamaEngine/Network/RPCSystem.cs` | 935 |
 | `EstimateObjectSize` | `PropertyMetadata` | `int EstimateObjectSize(object obj)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 462 |
 | `EstimateSize` | `NetworkValueSerializer` | `static int EstimateSize(Type type)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 196 |
 | `EstimateSize` | `ObjectSnapshot` | `int EstimateSize()` | `YamaEngine/Network/NetworkReplaySystem.cs` | 111 |
@@ -446,9 +446,9 @@
 | `Fast` | `InterpolationConfig` | `static InterpolationConfig Fast` | `YamaEngine/Network/NetworkInterpolator.cs` | 165 |
 | `FastForward` | `ReplayPlayer` | `void FastForward(float speed)` | `YamaEngine/Network/NetworkReplaySystem.cs` | 677 |
 | `Finalize` | `CRC32Utility` | `static uint Finalize(uint intermediateCRC)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 983 |
-| `FindByFullName` | `RpcRegistry` | `RpcMethodInfo? FindByFullName(string fullName)` | `YamaEngine/Network/RPCSystem.cs` | 612 |
+| `FindByFullName` | `RpcRegistry` | `RpcMethodInfo? FindByFullName(string fullName)` | `YamaEngine/Network/RPCSystem.cs` | 610 |
 | `FindById` | `NetworkObjectManager` | `NetworkObject? FindById(int networkId)` | `YamaEngine/Network/NetworkObjectSystem.cs` | 506 |
-| `FindById` | `RpcRegistry` | `RpcMethodInfo? FindById(uint methodId)` | `YamaEngine/Network/RPCSystem.cs` | 606 |
+| `FindById` | `RpcRegistry` | `RpcMethodInfo? FindById(uint methodId)` | `YamaEngine/Network/RPCSystem.cs` | 604 |
 | `FindByName` | `NetworkObjectManager` | `List<NetworkObject> FindByName(string name)` | `YamaEngine/Network/NetworkObjectSystem.cs` | 512 |
 | `FindByOwner` | `NetworkObjectManager` | `List<NetworkObject> FindByOwner(int connectionId)` | `YamaEngine/Network/NetworkObjectSystem.cs` | 549 |
 | `FindByTag` | `NetworkObjectManager` | `List<NetworkObject> FindByTag(string tag)` | `YamaEngine/Network/NetworkObjectSystem.cs` | 567 |
@@ -493,19 +493,19 @@
 | `Get` | `TickBuffer` | `T Get(int tick)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 99 |
 | `GetAckInfo` | `ReliableChannel` | `void GetAckInfo(out ushort ackSequence, out uint ackBitfield)` | `YamaEngine/Network/NetworkFramingReal.cs` | 852 |
 | `GetAll` | `NetworkObjectManager` | `IEnumerable<NetworkObject> GetAll()` | `YamaEngine/Network/NetworkObjectSystem.cs` | 573 |
-| `GetAllCallStats` | `RpcDispatcher` | `IEnumerable<KeyValuePair<string, RpcCallStats>> GetAllCallStats()` | `YamaEngine/Network/RPCSystem.cs` | 905 |
+| `GetAllCallStats` | `RpcDispatcher` | `IEnumerable<KeyValuePair<string, RpcCallStats>> GetAllCallStats()` | `YamaEngine/Network/RPCSystem.cs` | 902 |
 | `GetAllConnections` | `NetworkTransportLayer` | `List<ConnectionInfo> GetAllConnections()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2122 |
 | `GetAllKeys` | `RoomSettings` | `IEnumerable<string> GetAllKeys()` | `YamaEngine/Network/RoomSystem.cs` | 135 |
-| `GetAllMethods` | `RpcRegistry` | `IEnumerable<RpcMethodInfo> GetAllMethods()` | `YamaEngine/Network/RPCSystem.cs` | 624 |
+| `GetAllMethods` | `RpcRegistry` | `IEnumerable<RpcMethodInfo> GetAllMethods()` | `YamaEngine/Network/RPCSystem.cs` | 622 |
 | `GetAllObjects` | `NetworkReplicationSystem` | `List<INetworkObject> GetAllObjects()` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 915 |
 | `GetAllRooms` | `RoomManager` | `IEnumerable<Room> GetAllRooms()` | `YamaEngine/Network/RoomSystem.cs` | 774 |
-| `GetAllStats` | `NetworkRPC` | `static IEnumerable<KeyValuePair<string, RpcCallStats>> GetAllStats()` | `YamaEngine/Network/RPCSystem.cs` | 1058 |
+| `GetAllStats` | `NetworkRPC` | `static IEnumerable<KeyValuePair<string, RpcCallStats>> GetAllStats()` | `YamaEngine/Network/RPCSystem.cs` | 1055 |
 | `GetAllStats` | `RPCStats` | `Dictionary<uint, RPCStats> GetAllStats()` | `YamaEngine/Network/NetworkRPCReal.cs` | 715 |
 | `GetAroundPlayer` | `Leaderboard` | `LeaderboardEntry[] GetAroundPlayer(string playerId, int range = 10)` | `YamaEngine/Network/NetworkMatchmaking.cs` | 195 |
 | `GetAverageRelevantConnections` | `ReplicationGraphReal` | `float GetAverageRelevantConnections()` | `YamaEngine/Network/ReplicationGraphReal.cs` | 218 |
 | `GetBucket` | `SkillRatingSystem` | `SkillBucket GetBucket(int rating)` | `YamaEngine/Network/NetworkMatchmaking.cs` | 133 |
 | `GetBuffer` | `BitPacker` | `byte[] GetBuffer(int outByteCount)` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 71 |
-| `GetCallStats` | `RpcDispatcher` | `RpcCallStats? GetCallStats(string methodName)` | `YamaEngine/Network/RPCSystem.cs` | 899 |
+| `GetCallStats` | `RpcDispatcher` | `RpcCallStats? GetCallStats(string methodName)` | `YamaEngine/Network/RPCSystem.cs` | 896 |
 | `GetCheckpoints` | `ReplayViewer` | `List<ReplayCheckpoint> GetCheckpoints()` | `YamaEngine/Network/NetworkReplaySystem.cs` | 764 |
 | `GetClientAckTick` | `ServerReconciliation` | `int GetClientAckTick(int connectionId)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 408 |
 | `GetConnection` | `NetworkManager` | `NetworkConnection? GetConnection(int connectionId)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1714 |
@@ -537,7 +537,7 @@
 | `GetMetadata` | `PropertyMetadata` | `PropertyMetadata[] GetMetadata(Type type)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 419 |
 | `GetMethod` | `RPCRegistryReal` | `RPCMethodEntry? GetMethod(uint methodId)` | `YamaEngine/Network/NetworkRPCReal.cs` | 189 |
 | `GetMethod` | `RPCRegistryReal` | `RPCMethodEntry? GetMethod(string methodName)` | `YamaEngine/Network/NetworkRPCReal.cs` | 199 |
-| `GetMethodsForType` | `RpcRegistry` | `List<RpcMethodInfo> GetMethodsForType(Type type)` | `YamaEngine/Network/RPCSystem.cs` | 618 |
+| `GetMethodsForType` | `RpcRegistry` | `List<RpcMethodInfo> GetMethodsForType(Type type)` | `YamaEngine/Network/RPCSystem.cs` | 616 |
 | `GetMissingFragmentRequests` | `FragmentationManager` | `List<NetworkFrame> GetMissingFragmentRequests(long currentTicks)` | `YamaEngine/Network/NetworkFramingReal.cs` | 1336 |
 | `GetNextHeartbeatSequence` | `NetworkConnection` | `int GetNextHeartbeatSequence()` | `YamaEngine/Network/NetworkCoreSystem.cs` | 357 |
 | `GetObject` | `NetworkReplicationSystem` | `INetworkObject? GetObject(uint networkId)` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 900 |
@@ -575,7 +575,7 @@
 | `GetStatisticsReport` | `NetworkReplicationSystem` | `string GetStatisticsReport()` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 1879 |
 | `GetStatisticsReport` | `NetworkSynchronizer` | `string GetStatisticsReport()` | `YamaEngine/Network/NetworkSynchronizer.cs` | 1239 |
 | `GetStatisticsReport` | `NetworkTransportLayer` | `string GetStatisticsReport()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2236 |
-| `GetStats` | `NetworkRPC` | `static RpcCallStats? GetStats(string methodName)` | `YamaEngine/Network/RPCSystem.cs` | 1052 |
+| `GetStats` | `NetworkRPC` | `static RpcCallStats? GetStats(string methodName)` | `YamaEngine/Network/RPCSystem.cs` | 1049 |
 | `GetStats` | `RPCStats` | `RPCStats GetStats(uint methodId)` | `YamaEngine/Network/NetworkRPCReal.cs` | 704 |
 | `GetStats` | `ReliableChannel` | `(int sentCount, int receivedCount, int retransmitCount) GetStats()` | `YamaEngine/Network/NetworkFramingReal.cs` | 861 |
 | `GetTimelineInfo` | `ReplayViewer` | `string GetTimelineInfo()` | `YamaEngine/Network/NetworkReplaySystem.cs` | 755 |
@@ -1006,9 +1006,9 @@
 | `OnRollback` | `RollbackNetcode` | `event Action<int, int>? OnRollback` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 431 |
 | `OnRoomCreated` | `RoomManager` | `event Action<Room>? OnRoomCreated` | `YamaEngine/Network/RoomSystem.cs` | 554 |
 | `OnRoomDestroyed` | `RoomManager` | `event Action<Room>? OnRoomDestroyed` | `YamaEngine/Network/RoomSystem.cs` | 555 |
-| `OnRpcError` | `RpcDispatcher` | `event Action<string, string, Exception>? OnRpcError` | `YamaEngine/Network/RPCSystem.cs` | 674 |
-| `OnRpcInvoked` | `RpcDispatcher` | `event Action<string, RpcMethodInfo, object?[]>? OnRpcInvoked` | `YamaEngine/Network/RPCSystem.cs` | 672 |
-| `OnRpcReceived` | `RpcDispatcher` | `event Action<string, uint, int>? OnRpcReceived` | `YamaEngine/Network/RPCSystem.cs` | 673 |
+| `OnRpcError` | `RpcDispatcher` | `event Action<string, string, Exception>? OnRpcError` | `YamaEngine/Network/RPCSystem.cs` | 671 |
+| `OnRpcInvoked` | `RpcDispatcher` | `event Action<string, RpcMethodInfo, object?[]>? OnRpcInvoked` | `YamaEngine/Network/RPCSystem.cs` | 669 |
+| `OnRpcReceived` | `RpcDispatcher` | `event Action<string, uint, int>? OnRpcReceived` | `YamaEngine/Network/RPCSystem.cs` | 670 |
 | `OnServerSet` | `NetworkVariable` | `event Action<T>? OnServerSet` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 376 |
 | `OnServerStarted` | `NetworkManager` | `event Action? OnServerStarted` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1515 |
 | `OnServerState` | `ClientPredictorReal` | `bool OnServerState(int tick, TState serverState)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 323 |
@@ -1273,7 +1273,7 @@
 | `Receive` | `UDPTransport` | `List<TransportReceivedPacket> Receive()` | `YamaEngine/Network/NetworkCoreSystem.cs` | 498 |
 | `Receive` | `UDPTransportReal` | `void Receive(Action<IPEndPoint, byte[]> callback)` | `YamaEngine/Network/NetworkTransportReal.cs` | 253 |
 | `Receive` | `WebSocketTransport` | `List<TransportReceivedPacket> Receive()` | `YamaEngine/Network/NetworkCoreSystem.cs` | 864 |
-| `ReceiveAndExecute` | `RpcDispatcher` | `void ReceiveAndExecute(NetworkConnection sender, byte[] data, int length)` | `YamaEngine/Network/RPCSystem.cs` | 817 |
+| `ReceiveAndExecute` | `RpcDispatcher` | `void ReceiveAndExecute(NetworkConnection sender, byte[] data, int length)` | `YamaEngine/Network/RPCSystem.cs` | 814 |
 | `ReceiveBandwidthBps` | `NetworkStats` | `double ReceiveBandwidthBps` | `YamaEngine/Network/NetworkDebugSystem.cs` | 49 |
 | `ReceiveBuffer` | `UDPTransportReal` | `readonly Dictionary<TransportChannel, SortedDictionary<uint, byte[]>> ReceiveBuffer = new Dictionary<TransportChannel, SortedDictionary<uint, byte[]>>()` | `YamaEngine/Network/NetworkTransportReal.cs` | 175 |
 | `ReceiveBufferSize` | `NetworkConfig` | `int ReceiveBufferSize` | `YamaEngine/Network/NetworkCoreSystem.cs` | 167 |
@@ -1301,13 +1301,13 @@
 | `ReconnectDelay` | `NetworkConfig` | `float ReconnectDelay` | `YamaEngine/Network/NetworkCoreSystem.cs` | 194 |
 | `ReconnectTimeout` | `NetworkConfig` | `float ReconnectTimeout` | `YamaEngine/Network/NetworkCoreSystem.cs` | 147 |
 | `RecordAllPlayers` | `LagCompensatorReal` | `void RecordAllPlayers(int tick, Dictionary<ulong, PlayerSnapshot> players)` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 223 |
-| `RecordCall` | `RpcCallStats` | `void RecordCall(int bytes)` | `YamaEngine/Network/RPCSystem.cs` | 942 |
-| `RecordError` | `RpcCallStats` | `void RecordError()` | `YamaEngine/Network/RPCSystem.cs` | 948 |
+| `RecordCall` | `RpcCallStats` | `void RecordCall(int bytes)` | `YamaEngine/Network/RPCSystem.cs` | 939 |
+| `RecordError` | `RpcCallStats` | `void RecordError()` | `YamaEngine/Network/RPCSystem.cs` | 945 |
 | `RecordFrame` | `ReplayRecorder` | `void RecordFrame(float timestamp, float deltaTime,` | `YamaEngine/Network/NetworkReplaySystem.cs` | 509 |
 | `RecordFrequency` | `ReplayRecorder` | `int RecordFrequency` | `YamaEngine/Network/NetworkReplaySystem.cs` | 475 |
 | `RecordHeartbeat` | `NetworkConnection` | `void RecordHeartbeat(float rttMs)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 309 |
 | `RecordInput` | `ClientPredictorReal` | `void RecordInput(int tick, TInput input)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 258 |
-| `RecordLatency` | `RpcCallStats` | `void RecordLatency(double ms)` | `YamaEngine/Network/RPCSystem.cs` | 953 |
+| `RecordLatency` | `RpcCallStats` | `void RecordLatency(double ms)` | `YamaEngine/Network/RPCSystem.cs` | 950 |
 | `RecordMatch` | `Leaderboard` | `void RecordMatch(string playerId, bool won)` | `YamaEngine/Network/NetworkMatchmaking.cs` | 177 |
 | `RecordPacketLoss` | `NetworkStats` | `void RecordPacketLoss(int sentCount, int receivedCount)` | `YamaEngine/Network/NetworkDebugSystem.cs` | 119 |
 | `RecordPlayerState` | `LagCompensatorReal` | `void RecordPlayerState(int tick, ulong playerId, PlayerSnapshot snapshot)` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 202 |
@@ -1329,7 +1329,7 @@
 | `Register` | `NetworkInterpolator` | `ObjectInterpolator Register(uint objectId, InterpolationConfig config = null)` | `YamaEngine/Network/NetworkInterpolator.cs` | 828 |
 | `Register` | `NetworkObjectManager` | `void Register(NetworkObject obj)` | `YamaEngine/Network/NetworkObjectSystem.cs` | 452 |
 | `Register` | `RpcConditionRegistry` | `static void Register(string name, RpcCondition condition)` | `YamaEngine/Network/RPCSystem.cs` | 433 |
-| `Register` | `RpcRegistry` | `void Register(RpcMethodInfo methodInfo)` | `YamaEngine/Network/RPCSystem.cs` | 561 |
+| `Register` | `RpcRegistry` | `void Register(RpcMethodInfo methodInfo)` | `YamaEngine/Network/RPCSystem.cs` | 559 |
 | `RegisterFactory` | `NetworkSpawner` | `void RegisterFactory(string typeName, Func<NetworkObject> factory)` | `YamaEngine/Network/NetworkObjectSystem.cs` | 669 |
 | `RegisterMethod` | `RPCRegistryReal` | `uint RegisterMethod(MethodInfo method, object? target = null)` | `YamaEngine/Network/NetworkRPCReal.cs` | 112 |
 | `RegisterObject` | `NetworkObjectReplicator` | `void RegisterObject(ulong objectId, object obj)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 804 |
@@ -1338,8 +1338,8 @@
 | `RegisterPropertyCallback` | `NetworkReplicationSystem` | `void RegisterPropertyCallback(uint networkId, int propertyIndex, Action<object?> callback)` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 1019 |
 | `RegisterSteamId` | `SteamTransport` | `void RegisterSteamId(IPEndPoint endPoint, ulong steamId)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1174 |
 | `RegisterTarget` | `RPCRegistryReal` | `int RegisterTarget(object target)` | `YamaEngine/Network/NetworkRPCReal.cs` | 182 |
-| `RegisteredCount` | `RpcRegistry` | `int RegisteredCount` | `YamaEngine/Network/RPCSystem.cs` | 530 |
-| `Registry` | `NetworkRPC` | `static RpcRegistry Registry` | `YamaEngine/Network/RPCSystem.cs` | 978 |
+| `RegisteredCount` | `RpcRegistry` | `int RegisteredCount` | `YamaEngine/Network/RPCSystem.cs` | 529 |
+| `Registry` | `NetworkRPC` | `static RpcRegistry Registry` | `YamaEngine/Network/RPCSystem.cs` | 975 |
 | `RelevanceByDistance` | `NetworkObjectAttribute` | `bool RelevanceByDistance` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 81 |
 | `RelevanceByDistance` | `NetworkObjectMetadata` | `bool RelevanceByDistance` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 190 |
 | `RelevanceDistance` | `NetworkObjectAttribute` | `float RelevanceDistance` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 84 |
@@ -1410,9 +1410,9 @@
 | `Reset` | `UnreliableChannel` | `void Reset()` | `YamaEngine/Network/NetworkFramingReal.cs` | 969 |
 | `ResetBandwidth` | `ReplicationPriorityQueue` | `void ResetBandwidth()` | `YamaEngine/Network/NetworkReplicationReal.cs` | 688 |
 | `ResetBandwidthWindow` | `SimulationConfig` | `void ResetBandwidthWindow()` | `YamaEngine/Network/NetworkDebugSystem.cs` | 424 |
-| `ResetStats` | `NetworkRPC` | `static void ResetStats()` | `YamaEngine/Network/RPCSystem.cs` | 1064 |
+| `ResetStats` | `NetworkRPC` | `static void ResetStats()` | `YamaEngine/Network/RPCSystem.cs` | 1061 |
 | `ResetStats` | `RPCStats` | `void ResetStats()` | `YamaEngine/Network/NetworkRPCReal.cs` | 926 |
-| `ResetStats` | `RpcDispatcher` | `void ResetStats()` | `YamaEngine/Network/RPCSystem.cs` | 911 |
+| `ResetStats` | `RpcDispatcher` | `void ResetStats()` | `YamaEngine/Network/RPCSystem.cs` | 908 |
 | `RestoreCurrent` | `LagCompensatorReal` | `void RestoreCurrent()` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 286 |
 | `RestoreSnapshot` | `NetworkSynchronizer` | `bool RestoreSnapshot(uint sequence)` | `YamaEngine/Network/NetworkSynchronizer.cs` | 1020 |
 | `ResumeGame` | `Room` | `void ResumeGame()` | `YamaEngine/Network/RoomSystem.cs` | 504 |
@@ -1457,7 +1457,7 @@
 | `RpcAttribute` | `RpcAttribute` | `RpcAttribute(string targetName)` | `YamaEngine/Network/RPCSystem.cs` | 103 |
 | `RpcCall` | `RpcCall` | `RpcCall(uint methodId, byte[] paramData, int paramLength)` | `YamaEngine/Network/RPCSystem.cs` | 502 |
 | `RpcCondition` | `RpcParameterSerializer` | `delegate bool RpcCondition(object context)` | `YamaEngine/Network/RPCSystem.cs` | 422 |
-| `RpcDispatcher` | `RpcDispatcher` | `RpcDispatcher(RpcRegistry registry)` | `YamaEngine/Network/RPCSystem.cs` | 686 |
+| `RpcDispatcher` | `RpcDispatcher` | `RpcDispatcher(RpcRegistry registry)` | `YamaEngine/Network/RPCSystem.cs` | 683 |
 | `RpcMethodInfo` | `RpcMethodInfo` | `RpcMethodInfo(MethodInfo methodInfo, RpcAttribute attr)` | `YamaEngine/Network/RPCSystem.cs` | 162 |
 | `SRTTMs` | `UDPTransportReal` | `double SRTTMs` | `YamaEngine/Network/NetworkTransportReal.cs` | 160 |
 | `Sample` | `NetworkProfilerBridge` | `void Sample(float rtt, float sendBw, float recvBw, float lossRate)` | `YamaEngine/Network/NetworkDebugSystem.cs` | 900 |
@@ -1472,10 +1472,10 @@
 | `Scale` | `ObjectSnapshot` | `Vector3 Scale` | `YamaEngine/Network/NetworkReplaySystem.cs` | 95 |
 | `Scale` | `ObjectState` | `System.Numerics.Vector3 Scale` | `YamaEngine/Network/NetworkSynchronizer.cs` | 87 |
 | `Scale` | `TimedSample` | `System.Numerics.Vector3 Scale` | `YamaEngine/Network/NetworkInterpolator.cs` | 86 |
-| `ScanAssembly` | `NetworkRPC` | `static void ScanAssembly(Assembly assembly)` | `YamaEngine/Network/RPCSystem.cs` | 986 |
-| `ScanAssembly` | `RpcRegistry` | `void ScanAssembly(Assembly assembly)` | `YamaEngine/Network/RPCSystem.cs` | 533 |
+| `ScanAssembly` | `NetworkRPC` | `static void ScanAssembly(Assembly assembly)` | `YamaEngine/Network/RPCSystem.cs` | 983 |
+| `ScanAssembly` | `RpcRegistry` | `void ScanAssembly(Assembly assembly)` | `YamaEngine/Network/RPCSystem.cs` | 532 |
 | `ScanType` | `RPCRegistryReal` | `int ScanType(Type type, object? target = null)` | `YamaEngine/Network/NetworkRPCReal.cs` | 156 |
-| `ScanType` | `RpcRegistry` | `void ScanType(Type type)` | `YamaEngine/Network/RPCSystem.cs` | 546 |
+| `ScanType` | `RpcRegistry` | `void ScanType(Type type)` | `YamaEngine/Network/RPCSystem.cs` | 544 |
 | `SearchRooms` | `RoomManager` | `List<Room> SearchRooms(` | `YamaEngine/Network/RoomSystem.cs` | 646 |
 | `Seek` | `BitReader` | `void Seek(int bitPosition)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 1266 |
 | `Sees` | `ReplicationConnectionView` | `bool Sees(Vector3 objectPosition, float objectRadius)` | `YamaEngine/Network/ReplicationGraphReal.cs` | 41 |
@@ -1502,8 +1502,8 @@
 | `SendReliable` | `UDPTransportReal` | `void SendReliable(IPEndPoint remote, byte[] data)` | `YamaEngine/Network/NetworkTransportReal.cs` | 550 |
 | `SendRpc` | `RPCDispatcherReal` | `void SendRpc(IPEndPoint target, uint methodId, params object[] args)` | `YamaEngine/Network/NetworkRPCReal.cs` | 350 |
 | `SendRpc` | `RPCDispatcherReal` | `void SendRpc(IPEndPoint target, string methodName, params object[] args)` | `YamaEngine/Network/NetworkRPCReal.cs` | 358 |
-| `SendRpc` | `RpcDispatcher` | `bool SendRpc(` | `YamaEngine/Network/RPCSystem.cs` | 708 |
-| `SendRpc` | `RpcDispatcher` | `bool SendRpc(` | `YamaEngine/Network/RPCSystem.cs` | 729 |
+| `SendRpc` | `RpcDispatcher` | `bool SendRpc(` | `YamaEngine/Network/RPCSystem.cs` | 705 |
+| `SendRpc` | `RpcDispatcher` | `bool SendRpc(` | `YamaEngine/Network/RPCSystem.cs` | 726 |
 | `SendSequenced` | `UDPTransportReal` | `void SendSequenced(IPEndPoint remote, byte[] data)` | `YamaEngine/Network/NetworkTransportReal.cs` | 588 |
 | `SendTime` | `RPCDispatcherReal` | `double SendTime` | `YamaEngine/Network/NetworkRPCReal.cs` | 296 |
 | `SendTime` | `RpcCall` | `DateTime SendTime` | `YamaEngine/Network/RPCSystem.cs` | 488 |
@@ -1687,7 +1687,7 @@
 | `Target` | `RpcCall` | `RpcTarget Target` | `YamaEngine/Network/RPCSystem.cs` | 482 |
 | `Target` | `RpcMethodInfo` | `RpcTarget Target` | `YamaEngine/Network/RPCSystem.cs` | 150 |
 | `TargetConnectionId` | `RpcCall` | `int TargetConnectionId` | `YamaEngine/Network/RPCSystem.cs` | 476 |
-| `TargetResolver` | `RpcDispatcher` | `Func<uint, object?>? TargetResolver` | `YamaEngine/Network/RPCSystem.cs` | 680 |
+| `TargetResolver` | `RpcDispatcher` | `Func<uint, object?>? TargetResolver` | `YamaEngine/Network/RPCSystem.cs` | 677 |
 | `TeamCount` | `RoomSettings` | `int TeamCount` | `YamaEngine/Network/RoomSystem.cs` | 106 |
 | `TeamId` | `RoomPlayer` | `int TeamId` | `YamaEngine/Network/RoomSystem.cs` | 199 |
 | `TeamSize` | `MatchConfig` | `int TeamSize = 0; public bool HasBots, AllowLateJoin` | `YamaEngine/Network/NetworkMatchmaking.cs` | 21 |
@@ -1734,24 +1734,24 @@
 | `ToggleCameraMode` | `ReplayViewer` | `void ToggleCameraMode()` | `YamaEngine/Network/NetworkReplaySystem.cs` | 770 |
 | `TotalBits` | `BitPacker` | `int TotalBits` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 62 |
 | `TotalBits` | `BitWriter` | `int TotalBits` | `YamaEngine/Network/NetworkSerializationReal.cs` | 1030 |
-| `TotalBytes` | `RpcCallStats` | `long TotalBytes` | `YamaEngine/Network/RPCSystem.cs` | 936 |
+| `TotalBytes` | `RpcCallStats` | `long TotalBytes` | `YamaEngine/Network/RPCSystem.cs` | 933 |
 | `TotalBytesReceived` | `NetworkTransportLayer` | `long TotalBytesReceived` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2190 |
 | `TotalBytesReceived` | `RPCDispatcherReal` | `long TotalBytesReceived` | `YamaEngine/Network/NetworkRPCReal.cs` | 324 |
-| `TotalBytesReceived` | `RpcDispatcher` | `long TotalBytesReceived` | `YamaEngine/Network/RPCSystem.cs` | 664 |
+| `TotalBytesReceived` | `RpcDispatcher` | `long TotalBytesReceived` | `YamaEngine/Network/RPCSystem.cs` | 661 |
 | `TotalBytesSent` | `NetworkObjectReplicator` | `long TotalBytesSent` | `YamaEngine/Network/NetworkReplicationReal.cs` | 790 |
 | `TotalBytesSent` | `NetworkTransportLayer` | `long TotalBytesSent` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2185 |
 | `TotalBytesSent` | `RPCDispatcherReal` | `long TotalBytesSent` | `YamaEngine/Network/NetworkRPCReal.cs` | 321 |
-| `TotalBytesSent` | `RpcDispatcher` | `long TotalBytesSent` | `YamaEngine/Network/RPCSystem.cs` | 662 |
+| `TotalBytesSent` | `RpcDispatcher` | `long TotalBytesSent` | `YamaEngine/Network/RPCSystem.cs` | 659 |
 | `TotalBytesSynced` | `NetworkReplicationSystem` | `long TotalBytesSynced` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 1874 |
 | `TotalCallsReceived` | `RPCDispatcherReal` | `long TotalCallsReceived` | `YamaEngine/Network/NetworkRPCReal.cs` | 318 |
-| `TotalCallsReceived` | `RpcDispatcher` | `long TotalCallsReceived` | `YamaEngine/Network/RPCSystem.cs` | 660 |
+| `TotalCallsReceived` | `RpcDispatcher` | `long TotalCallsReceived` | `YamaEngine/Network/RPCSystem.cs` | 657 |
 | `TotalCallsSent` | `RPCDispatcherReal` | `long TotalCallsSent` | `YamaEngine/Network/NetworkRPCReal.cs` | 315 |
-| `TotalCallsSent` | `RpcDispatcher` | `long TotalCallsSent` | `YamaEngine/Network/RPCSystem.cs` | 658 |
+| `TotalCallsSent` | `RpcDispatcher` | `long TotalCallsSent` | `YamaEngine/Network/RPCSystem.cs` | 655 |
 | `TotalCount` | `NetMessageQueue` | `int TotalCount` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1235 |
 | `TotalDataSize` | `ReplayHeader` | `long TotalDataSize` | `YamaEngine/Network/NetworkReplaySystem.cs` | 263 |
 | `TotalDestroyed` | `NetworkObjectManager` | `long TotalDestroyed` | `YamaEngine/Network/NetworkObjectSystem.cs` | 442 |
 | `TotalDuration` | `ReplayPlayer` | `float TotalDuration` | `YamaEngine/Network/NetworkReplaySystem.cs` | 588 |
-| `TotalErrors` | `RpcDispatcher` | `long TotalErrors` | `YamaEngine/Network/RPCSystem.cs` | 666 |
+| `TotalErrors` | `RpcDispatcher` | `long TotalErrors` | `YamaEngine/Network/RPCSystem.cs` | 663 |
 | `TotalEstimatedSize` | `DeltaPropertyReplicator` | `int TotalEstimatedSize` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 831 |
 | `TotalFragments` | `FragmentSendInfo` | `ushort TotalFragments` | `YamaEngine/Network/NetworkFramingReal.cs` | 1094 |
 | `TotalFragments` | `MessageFragmenter` | `int TotalFragments` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 722 |
@@ -1814,10 +1814,10 @@
 | `Unregister` | `NetworkObjectManager` | `void Unregister(NetworkObject obj)` | `YamaEngine/Network/NetworkObjectSystem.cs` | 486 |
 | `Unregister` | `RpcConditionRegistry` | `static void Unregister(string name)` | `YamaEngine/Network/RPCSystem.cs` | 439 |
 | `UnregisterFactory` | `NetworkSpawner` | `void UnregisterFactory(string typeName)` | `YamaEngine/Network/NetworkObjectSystem.cs` | 675 |
-| `UnregisterMethod` | `RpcRegistry` | `void UnregisterMethod(string fullName)` | `YamaEngine/Network/RPCSystem.cs` | 593 |
+| `UnregisterMethod` | `RpcRegistry` | `void UnregisterMethod(string fullName)` | `YamaEngine/Network/RPCSystem.cs` | 591 |
 | `UnregisterObject` | `NetworkObjectReplicator` | `void UnregisterObject(ulong objectId)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 817 |
 | `UnregisterPlayer` | `LagCompensatorReal` | `void UnregisterPlayer(ulong playerId)` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 171 |
-| `UnregisterType` | `RpcRegistry` | `void UnregisterType(Type type)` | `YamaEngine/Network/RPCSystem.cs` | 580 |
+| `UnregisterType` | `RpcRegistry` | `void UnregisterType(Type type)` | `YamaEngine/Network/RPCSystem.cs` | 578 |
 | `Update` | `NetworkConsole` | `void Update(float deltaTime)` | `YamaEngine/Network/NetworkDebugSystem.cs` | 689 |
 | `Update` | `NetworkManager` | `void Update(float deltaTime)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1785 |
 | `Update` | `NetworkObject` | `virtual void Update(float deltaTime)` | `YamaEngine/Network/NetworkObjectSystem.cs` | 351 |
@@ -1981,12 +1981,12 @@
 | `WriteVector4` | `NetworkSerializationWriter` | `void WriteVector4(Vector4 v)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 254 |
 | `WriteVector4` | `NetworkWriter` | `void WriteVector4(System.Numerics.Vector4 value)` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 359 |
 | `WriteVector4` | `NetworkWriterReal` | `void WriteVector4(Vector4 v)` | `YamaEngine/Network/NetworkWriterReal.cs` | 279 |
-| `args` | `NetworkRPC` | `static void Send<T>(T target, string methodName, params object?[] args)` | `YamaEngine/Network/RPCSystem.cs` | 998 |
-| `args` | `NetworkRPC` | `static void ServerRpc<T>(T target, string methodName, params object?[] args)` | `YamaEngine/Network/RPCSystem.cs` | 1015 |
-| `args` | `NetworkRPC` | `static void MulticastRpc<T>(T target, string methodName, params object?[] args)` | `YamaEngine/Network/RPCSystem.cs` | 1038 |
-| `args` | `NetworkRPC` | `static void UnreliableRpc<T>(T target, string methodName, params object?[] args)` | `YamaEngine/Network/RPCSystem.cs` | 1046 |
-| `client` | `NetworkRPC` | `static void ClientRpc<T>(T target, string methodName, NetworkConnection client,` | `YamaEngine/Network/RPCSystem.cs` | 1023 |
-| `delivery` | `NetworkRPC` | `static void Send<T>(T target, string methodName, RpcDelivery delivery,` | `YamaEngine/Network/RPCSystem.cs` | 1006 |
+| `args` | `NetworkRPC` | `static void Send<T>(T target, string methodName, params object?[] args)` | `YamaEngine/Network/RPCSystem.cs` | 995 |
+| `args` | `NetworkRPC` | `static void ServerRpc<T>(T target, string methodName, params object?[] args)` | `YamaEngine/Network/RPCSystem.cs` | 1012 |
+| `args` | `NetworkRPC` | `static void MulticastRpc<T>(T target, string methodName, params object?[] args)` | `YamaEngine/Network/RPCSystem.cs` | 1035 |
+| `args` | `NetworkRPC` | `static void UnreliableRpc<T>(T target, string methodName, params object?[] args)` | `YamaEngine/Network/RPCSystem.cs` | 1043 |
+| `client` | `NetworkRPC` | `static void ClientRpc<T>(T target, string methodName, NetworkConnection client,` | `YamaEngine/Network/RPCSystem.cs` | 1020 |
+| `delivery` | `NetworkRPC` | `static void Send<T>(T target, string methodName, RpcDelivery delivery,` | `YamaEngine/Network/RPCSystem.cs` | 1003 |
 | `key` | `RoomSettings` | `T? Get<T>(string key)` | `YamaEngine/Network/RoomSystem.cs` | 115 |
 | `new` | `LeaderboardEntry` | `Dictionary<string, int> Stats = new()` | `YamaEngine/Network/NetworkMatchmaking.cs` | 41 |
 | `new` | `NetworkReplicationSystem` | `void RegisterType<T>() where T : INetworkObject, new()` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 698 |

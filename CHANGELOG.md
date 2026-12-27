@@ -20,6 +20,13 @@
 - 口径：`Cooked/` 产物含时间戳与签名，不纳入确定性清单；scene 只做字段级 roundtrip，
   不含编辑器 UI / GPU；S3/S11 终态仍需真机；静态 gate 副本需带 `workflow` scope 的令牌启用。
 
+### 第 12 批：CS0414 第二批与空壳 API 诚实化（第 33 节）
+
+- run 601 的 10 条全为 CS0414；删除字段及全部赋值语句、多变量声明整行删，
+  3 个变成空壳的公共 API 保留并注明"未接线"，不伪装成有实现。
+  逐项缺口登记 `docs/UNWIRED_SURFACE_LEDGER.md` 第 12 批表。
+- 累计 12 批 / 119 条实证警告处置 + 1 条编译错误修复；本轮未新增能力面。
+
 ### 功能增量：YamaCLI 平台导出契约包（Godot 3 级 S12 落点）
 
 - 新增 `yama export <项目> --platform <平台> [--out <目录>]`（`YamaCLI/ExportCommand.cs`）：
@@ -212,7 +219,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856398 行 / 广口径(A+T) = 869748 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856393 行 / 广口径(A+T) = 869743 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

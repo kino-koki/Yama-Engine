@@ -11,7 +11,7 @@
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
 | 带 XML/行注释的类型 | 192 |
-| 源码行数（含注释与空行） | 26871 |
+| 源码行数（含注释与空行） | 26868 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -4028,7 +4028,7 @@
 
 ### 源文件 `YamaEngine/Network/RPCSystem.cs`
 
-该文件 1066 行；下列 11 个类型声明。
+该文件 1063 行；下列 11 个类型声明。
 文件级 using（10）：`System`, `System.Collections.Concurrent`, `System.Collections.Generic`, `System.Diagnostics`, `System.IO`, `System.Linq`, `System.Numerics`, `System.Reflection`, `System.Text`, `System.Threading`
 
 #### `YamaEngine.Network.RpcTarget`
@@ -4162,22 +4162,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int RegisteredCount` | 530 | summary>已注册的方法总数。</summary> |
-| `void ScanAssembly(Assembly assembly)` | 533 | summary>扫描程序集, 注册所有标记了 [Rpc] 的方法。</summary> |
-| `void ScanType(Type type)` | 546 | summary>扫描单个类型的 RPC 方法。</summary> |
-| `void Register(RpcMethodInfo methodInfo)` | 561 | summary>注册一个 RPC 方法。</summary> |
-| `void UnregisterType(Type type)` | 580 | summary>反注册指定类型的所有 RPC 方法。</summary> |
-| `void UnregisterMethod(string fullName)` | 593 | summary>反注册指定方法。</summary> |
-| `RpcMethodInfo? FindById(uint methodId)` | 606 | summary>根据方法 ID 查找 RPC 信息。</summary> |
-| `RpcMethodInfo? FindByFullName(string fullName)` | 612 | summary>根据完整名称查找 RPC 信息。</summary> |
-| `List<RpcMethodInfo> GetMethodsForType(Type type)` | 618 | summary>获取指定类型的所有 RPC 方法。</summary> |
-| `IEnumerable<RpcMethodInfo> GetAllMethods()` | 624 | summary>获取所有已注册的 RPC 方法。</summary> |
-| `void Clear()` | 627 | summary>清空所有注册。</summary> |
+| `int RegisteredCount` | 529 | summary>已注册的方法总数。</summary> |
+| `void ScanAssembly(Assembly assembly)` | 532 | summary>扫描程序集, 注册所有标记了 [Rpc] 的方法。</summary> |
+| `void ScanType(Type type)` | 544 | summary>扫描单个类型的 RPC 方法。</summary> |
+| `void Register(RpcMethodInfo methodInfo)` | 559 | summary>注册一个 RPC 方法。</summary> |
+| `void UnregisterType(Type type)` | 578 | summary>反注册指定类型的所有 RPC 方法。</summary> |
+| `void UnregisterMethod(string fullName)` | 591 | summary>反注册指定方法。</summary> |
+| `RpcMethodInfo? FindById(uint methodId)` | 604 | summary>根据方法 ID 查找 RPC 信息。</summary> |
+| `RpcMethodInfo? FindByFullName(string fullName)` | 610 | summary>根据完整名称查找 RPC 信息。</summary> |
+| `List<RpcMethodInfo> GetMethodsForType(Type type)` | 616 | summary>获取指定类型的所有 RPC 方法。</summary> |
+| `IEnumerable<RpcMethodInfo> GetAllMethods()` | 622 | summary>获取所有已注册的 RPC 方法。</summary> |
+| `void Clear()` | 625 | summary>清空所有注册。</summary> |
 
 #### `YamaEngine.Network.RpcDispatcher`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/RPCSystem.cs:643`
+- 声明位置：`YamaEngine/Network/RPCSystem.cs:640`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：18
 - 命名空间：`YamaEngine.Network`
@@ -4185,29 +4185,29 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `long TotalCallsSent` | 658 | summary>已发送的 RPC 调用总数。</summary> |
-| `long TotalCallsReceived` | 660 | summary>已接收的 RPC 调用总数。</summary> |
-| `long TotalBytesSent` | 662 | summary>已发送的 RPC 字节总数。</summary> |
-| `long TotalBytesReceived` | 664 | summary>已接收的 RPC 字节总数。</summary> |
-| `long TotalErrors` | 666 | summary>RPC 错误总数。</summary> |
-| `double AverageLatencyMs` | 668 | summary>RPC 平均延迟 (毫秒)。</summary> |
-| `event Action<string, RpcMethodInfo, object?[]>? OnRpcInvoked` | 672 | summary>RPC 调用事件 (调试)。</summary> |
-| `event Action<string, uint, int>? OnRpcReceived` | 673 |  |
-| `event Action<string, string, Exception>? OnRpcError` | 674 |  |
-| `Func<uint, object?>? TargetResolver` | 680 | summary> |
-| `RpcDispatcher(RpcRegistry registry)` | 686 |  |
-| `byte[] BuildPayload(RpcMethodInfo methodInfo, object?[] args)` | 695 | summary> |
-| `bool SendRpc(` | 708 | summary> |
-| `bool SendRpc(` | 729 | summary>发送 RPC 调用 (使用已知的 RpcMethodInfo)。</summary> |
-| `void ReceiveAndExecute(NetworkConnection sender, byte[] data, int length)` | 817 | summary> |
-| `RpcCallStats? GetCallStats(string methodName)` | 899 | summary>获取指定方法的调用统计。</summary> |
-| `IEnumerable<KeyValuePair<string, RpcCallStats>> GetAllCallStats()` | 905 | summary>获取所有方法的调用统计。</summary> |
-| `void ResetStats()` | 911 | summary>重置所有统计。</summary> |
+| `long TotalCallsSent` | 655 | summary>已发送的 RPC 调用总数。</summary> |
+| `long TotalCallsReceived` | 657 | summary>已接收的 RPC 调用总数。</summary> |
+| `long TotalBytesSent` | 659 | summary>已发送的 RPC 字节总数。</summary> |
+| `long TotalBytesReceived` | 661 | summary>已接收的 RPC 字节总数。</summary> |
+| `long TotalErrors` | 663 | summary>RPC 错误总数。</summary> |
+| `double AverageLatencyMs` | 665 | summary>RPC 平均延迟 (毫秒)。</summary> |
+| `event Action<string, RpcMethodInfo, object?[]>? OnRpcInvoked` | 669 | summary>RPC 调用事件 (调试)。</summary> |
+| `event Action<string, uint, int>? OnRpcReceived` | 670 |  |
+| `event Action<string, string, Exception>? OnRpcError` | 671 |  |
+| `Func<uint, object?>? TargetResolver` | 677 | summary> |
+| `RpcDispatcher(RpcRegistry registry)` | 683 |  |
+| `byte[] BuildPayload(RpcMethodInfo methodInfo, object?[] args)` | 692 | summary> |
+| `bool SendRpc(` | 705 | summary> |
+| `bool SendRpc(` | 726 | summary>发送 RPC 调用 (使用已知的 RpcMethodInfo)。</summary> |
+| `void ReceiveAndExecute(NetworkConnection sender, byte[] data, int length)` | 814 | summary> |
+| `RpcCallStats? GetCallStats(string methodName)` | 896 | summary>获取指定方法的调用统计。</summary> |
+| `IEnumerable<KeyValuePair<string, RpcCallStats>> GetAllCallStats()` | 902 | summary>获取所有方法的调用统计。</summary> |
+| `void ResetStats()` | 908 | summary>重置所有统计。</summary> |
 
 #### `YamaEngine.Network.RpcCallStats`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/RPCSystem.cs:924`
+- 声明位置：`YamaEngine/Network/RPCSystem.cs:921`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Network`
@@ -4215,18 +4215,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `long CallCount` | 934 | summary>调用次数。</summary> |
-| `long TotalBytes` | 936 | summary>总字节数。</summary> |
-| `long ErrorCount` | 938 | summary>错误次数。</summary> |
-| `double AverageBytes` | 940 | summary>平均字节数。</summary> |
-| `void RecordCall(int bytes)` | 942 |  |
-| `void RecordError()` | 948 |  |
-| `void RecordLatency(double ms)` | 953 |  |
+| `long CallCount` | 931 | summary>调用次数。</summary> |
+| `long TotalBytes` | 933 | summary>总字节数。</summary> |
+| `long ErrorCount` | 935 | summary>错误次数。</summary> |
+| `double AverageBytes` | 937 | summary>平均字节数。</summary> |
+| `void RecordCall(int bytes)` | 939 |  |
+| `void RecordError()` | 945 |  |
+| `void RecordLatency(double ms)` | 950 |  |
 
 #### `YamaEngine.Network.NetworkRPC`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Network/RPCSystem.cs:972`
+- 声明位置：`YamaEngine/Network/RPCSystem.cs:969`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Network`
@@ -4234,18 +4234,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static RpcRegistry Registry` | 978 | summary>RPC 注册表 (延迟初始化)。</summary> |
-| `static RpcDispatcher Dispatcher` | 981 | summary>RPC 调度器 (延迟初始化)。</summary> |
-| `static void ScanAssembly(Assembly assembly)` | 986 | summary> |
-| `static void Send<T>(T target, string methodName, params object?[] args)` | 998 | summary> |
-| `static void Send<T>(T target, string methodName, RpcDelivery delivery,` | 1006 | summary> |
-| `static void ServerRpc<T>(T target, string methodName, params object?[] args)` | 1015 | summary> |
-| `static void ClientRpc<T>(T target, string methodName, NetworkConnection client,` | 1023 | summary> |
-| `static void MulticastRpc<T>(T target, string methodName, params object?[] args)` | 1038 | summary> |
-| `static void UnreliableRpc<T>(T target, string methodName, params object?[] args)` | 1046 | summary> |
-| `static RpcCallStats? GetStats(string methodName)` | 1052 | summary>获取 RPC 调用统计。</summary> |
-| `static IEnumerable<KeyValuePair<string, RpcCallStats>> GetAllStats()` | 1058 | summary>获取所有 RPC 统计。</summary> |
-| `static void ResetStats()` | 1064 | summary>重置所有 RPC 统计。</summary> |
+| `static RpcRegistry Registry` | 975 | summary>RPC 注册表 (延迟初始化)。</summary> |
+| `static RpcDispatcher Dispatcher` | 978 | summary>RPC 调度器 (延迟初始化)。</summary> |
+| `static void ScanAssembly(Assembly assembly)` | 983 | summary> |
+| `static void Send<T>(T target, string methodName, params object?[] args)` | 995 | summary> |
+| `static void Send<T>(T target, string methodName, RpcDelivery delivery,` | 1003 | summary> |
+| `static void ServerRpc<T>(T target, string methodName, params object?[] args)` | 1012 | summary> |
+| `static void ClientRpc<T>(T target, string methodName, NetworkConnection client,` | 1020 | summary> |
+| `static void MulticastRpc<T>(T target, string methodName, params object?[] args)` | 1035 | summary> |
+| `static void UnreliableRpc<T>(T target, string methodName, params object?[] args)` | 1043 | summary> |
+| `static RpcCallStats? GetStats(string methodName)` | 1049 | summary>获取 RPC 调用统计。</summary> |
+| `static IEnumerable<KeyValuePair<string, RpcCallStats>> GetAllStats()` | 1055 | summary>获取所有 RPC 统计。</summary> |
+| `static void ResetStats()` | 1061 | summary>重置所有 RPC 统计。</summary> |
 
 ### 源文件 `YamaEngine/Network/ReplicationGraphReal.cs`
 

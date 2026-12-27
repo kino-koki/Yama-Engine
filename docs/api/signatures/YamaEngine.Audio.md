@@ -30,7 +30,7 @@
 | `Acquire` | `AudioBufferPool` | `float[] Acquire(int minSize)` | `YamaEngine/Audio/AudioCoreSystem.cs` | 556 |
 | `Action` | `TimelineEvent` | `Action<double>? Action` | `YamaEngine/Audio/AudioSyncSystem.cs` | 366 |
 | `ActiveFactor` | `AudioReverbZone` | `float ActiveFactor` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 425 |
-| `ActiveGrainCount` | `GranularSynth` | `int ActiveGrainCount` | `YamaEngine/Audio/AudioSynthReal.cs` | 1156 |
+| `ActiveGrainCount` | `GranularSynth` | `int ActiveGrainCount` | `YamaEngine/Audio/AudioSynthReal.cs` | 1154 |
 | `ActiveInstanceCount` | `AdvancedAudioBus` | `int ActiveInstanceCount` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 725 |
 | `ActiveInstanceCount` | `AdvancedAudioEngine` | `int ActiveInstanceCount` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1596 |
 | `ActiveInstanceCount` | `AudioEventManager` | `int ActiveInstanceCount` | `YamaEngine/Audio/AudioEventSystem.cs` | 857 |
@@ -39,10 +39,10 @@
 | `ActiveMixCount` | `SoundMixManager` | `int ActiveMixCount` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 652 |
 | `ActiveMixState` | `ActiveMixState` | `ActiveMixState(SoundMix mix)` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 643 |
 | `ActiveStreamCount` | `AudioStreamingManager` | `int ActiveStreamCount` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 519 |
-| `ActiveStreams` | `StreamingAudioManager` | `int ActiveStreams` | `YamaEngine/Audio/AudioMixer.cs` | 95 |
+| `ActiveStreams` | `StreamingAudioManager` | `int ActiveStreams` | `YamaEngine/Audio/AudioMixer.cs` | 94 |
 | `ActiveVoiceCount` | `AudioBus` | `int ActiveVoiceCount` | `YamaEngine/Audio/AudioMixerSystem.cs` | 105 |
 | `ActiveVoiceCount` | `AudioEngine` | `int ActiveVoiceCount` | `YamaEngine/Audio/AudioCoreSystem.cs` | 680 |
-| `ActiveVoiceCount` | `Synthesizer` | `int ActiveVoiceCount` | `YamaEngine/Audio/AudioSynthReal.cs` | 875 |
+| `ActiveVoiceCount` | `Synthesizer` | `int ActiveVoiceCount` | `YamaEngine/Audio/AudioSynthReal.cs` | 873 |
 | `ActiveVoices` | `AudioSourceInstance` | `int ActiveVoices` | `YamaEngine/Audio/AudioMixer.cs` | 39 |
 | `Add` | `AudioEffectChain` | `void Add(AudioEffect effect)` | `YamaEngine/Audio/AudioEffectSystem.cs` | 1051 |
 | `AddAuxSend` | `AdvancedAudioBus` | `void AddAuxSend(Guid targetBusId, float sendAmount)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 785 |
@@ -83,7 +83,7 @@
 | `Album` | `VorbisInfo` | `string Album` | `YamaEngine/Audio/VorbisDecoder.cs` | 48 |
 | `AlgorithmicReverb` | `AlgorithmicReverb` | `AlgorithmicReverb(double sampleRate = 44100.0)` | `YamaEngine/Audio/AudioSpatialReal.cs` | 713 |
 | `AllClasses` | `SoundClassTree` | `IEnumerable<SoundClass> AllClasses` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 595 |
-| `AllNotesOff` | `Synthesizer` | `void AllNotesOff()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1038 |
+| `AllNotesOff` | `Synthesizer` | `void AllNotesOff()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1036 |
 | `AllpassFilter` | `AllpassFilter` | `AllpassFilter(int delaySamples, double feedback = 0.5)` | `YamaEngine/Audio/AudioDSPReal.cs` | 615 |
 | `Ambient` | `AudioBus` | `static AudioBus Ambient` | `YamaEngine/Audio/AudioMixerSystem.cs` | 64 |
 | `AmbientBus` | `AdvancedAudioEngine` | `AdvancedAudioBus? AmbientBus` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1592 |
@@ -110,7 +110,7 @@
 | `ApplyGain` | `AudioBuffer` | `void ApplyGain(float gain)` | `YamaEngine/Audio/AudioDSPReal.cs` | 215 |
 | `ApplyHighPass` | `AudioDSP` | `static float[] ApplyHighPass(float[] buf, float cutoff, float sampleRate)` | `YamaEngine/Audio/AudioDSP.cs` | 57 |
 | `ApplyLowPass` | `AudioDSP` | `static float[] ApplyLowPass(float[] buf, float cutoff, float sampleRate)` | `YamaEngine/Audio/AudioDSP.cs` | 49 |
-| `ApplyPatch` | `Synthesizer` | `void ApplyPatch(SynthPatch patch)` | `YamaEngine/Audio/AudioSynthReal.cs` | 942 |
+| `ApplyPatch` | `Synthesizer` | `void ApplyPatch(SynthPatch patch)` | `YamaEngine/Audio/AudioSynthReal.cs` | 940 |
 | `ApplyReverb` | `AudioDSP` | `static float[] ApplyReverb(float[] buf, float decay, float delay, float sampleRate)` | `YamaEngine/Audio/AudioDSP.cs` | 65 |
 | `ApplyWindow` | `FFT` | `static void ApplyWindow(double[] buffer, double[] window)` | `YamaEngine/Audio/AudioDSPReal.cs` | 954 |
 | `ApplyWindow` | `FFT` | `static void ApplyWindow(float[] buffer, double[] window)` | `YamaEngine/Audio/AudioDSPReal.cs` | 961 |
@@ -119,7 +119,7 @@
 | `AttachToBus` | `AudioAnalysisPipeline` | `void AttachToBus(AudioBus bus, AudioSystem system)` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1331 |
 | `AttachToInstance` | `AudioAnalysisPipeline` | `void AttachToInstance(AudioInstance instance, AudioSystem system)` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1319 |
 | `Attack` | `CompressorEffect` | `float Attack = 0.01f` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 457 |
-| `Attack` | `SynthPatch` | `double Attack` | `YamaEngine/Audio/AudioSynthReal.cs` | 833 |
+| `Attack` | `SynthPatch` | `double Attack` | `YamaEngine/Audio/AudioSynthReal.cs` | 831 |
 | `AttackGain` | `TransientDesigner` | `double AttackGain` | `YamaEngine/Audio/AudioDSPReal.cs` | 1651 |
 | `AttackTime` | `ADSR_Envelope` | `double AttackTime` | `YamaEngine/Audio/AudioSynthReal.cs` | 277 |
 | `AttackTime` | `AudioCompressor` | `float AttackTime` | `YamaEngine/Audio/AudioEffectSystem.cs` | 326 |
@@ -178,7 +178,7 @@
 | `AudioReverbZone` | `AudioReverbZone` | `AudioReverbZone()` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 470 |
 | `AudioSendReturn` | `AudioSendReturn` | `AudioSendReturn(string targetBusName, double sendLevel = 0.0,` | `YamaEngine/Audio/AudioMixerReal.cs` | 56 |
 | `AudioSourceConfig` | `AudioSourceConfig` | `AudioSourceConfig()` | `YamaEngine/Audio/AudioMixer.cs` | 31 |
-| `AudioStreamResampler` | `AudioStreamResampler` | `AudioStreamResampler(double inputSampleRate, double outputSampleRate,` | `YamaEngine/Audio/AudioDecoderReal.cs` | 572 |
+| `AudioStreamResampler` | `AudioStreamResampler` | `AudioStreamResampler(double inputSampleRate, double outputSampleRate,` | `YamaEngine/Audio/AudioDecoderReal.cs` | 571 |
 | `AudioSwitch` | `AudioSwitch` | `AudioSwitch(string name = "")` | `YamaEngine/Audio/AudioEventSystem.cs` | 239 |
 | `AudioSystem` | `AudioAnalyzerSystem` | `AudioSystem? AudioSystem` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1584 |
 | `AudioSystem` | `AudioSystem` | `AudioSystem()` | `YamaEngine/Audio/AudioSystem.cs` | 120 |
@@ -215,7 +215,7 @@
 | `BankLoadCallback` | `AudioBankReference` | `delegate void BankLoadCallback(AudioBank bank, bool success)` | `YamaEngine/Audio/AudioBankSystem.cs` | 407 |
 | `BankName` | `AudioEvent` | `string BankName` | `YamaEngine/Audio/AudioEventSystem.cs` | 490 |
 | `BankName` | `SoundDefinition` | `string BankName` | `YamaEngine/Audio/AudioBankSystem.cs` | 121 |
-| `BaseCutoff` | `FilterMode` | `double BaseCutoff` | `YamaEngine/Audio/AudioSynthReal.cs` | 590 |
+| `BaseCutoff` | `FilterMode` | `double BaseCutoff` | `YamaEngine/Audio/AudioSynthReal.cs` | 589 |
 | `BaseDelay` | `AudioChorus` | `float BaseDelay` | `YamaEngine/Audio/AudioEffectSystem.cs` | 679 |
 | `BaseDelay` | `AudioFlanger` | `float BaseDelay` | `YamaEngine/Audio/AudioEffectSystem.cs` | 752 |
 | `BeatCallback` | `AudioSyncMarker` | `delegate void BeatCallback(int beat, int bar, double timePosition)` | `YamaEngine/Audio/AudioSyncSystem.cs` | 110 |
@@ -229,7 +229,7 @@
 | `BindECS` | `AdvancedAudioEngine` | `void BindECS(EntityComponentSystem ecs)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1815 |
 | `BiquadEffectAdapter` | `BiquadEffectAdapter` | `BiquadEffectAdapter(BiquadType type, double frequency, double q, double gainDb, int channels, double sampleRate)` | `YamaEngine/Audio/AudioMixerReal.cs` | 815 |
 | `BiquadFilter` | `BiquadFilter` | `BiquadFilter(double sampleRate = 44100.0)` | `YamaEngine/Audio/AudioDSPReal.cs` | 280 |
-| `BiquadFilterType` | `FilterMode` | `BiquadType BiquadFilterType` | `YamaEngine/Audio/AudioSynthReal.cs` | 595 |
+| `BiquadFilterType` | `FilterMode` | `BiquadType BiquadFilterType` | `YamaEngine/Audio/AudioSynthReal.cs` | 594 |
 | `BitDepth` | `AudioDevice` | `int BitDepth` | `YamaEngine/Audio/AudioCoreSystem.cs` | 59 |
 | `BitDepth` | `AudioDistortion` | `int BitDepth` | `YamaEngine/Audio/AudioEffectSystem.cs` | 901 |
 | `BitPosition` | `FlacInfo` | `int BitPosition` | `YamaEngine/Audio/FlacDecoder.cs` | 171 |
@@ -356,7 +356,7 @@
 | `Clear` | `DSPChain` | `void Clear()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 669 |
 | `Clear` | `RingBuffer` | `void Clear()` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 130 |
 | `Clear` | `SoftwareAudioBackend` | `void Clear()` | `YamaEngine/Audio/SoftwareAudioBackend.cs` | 70 |
-| `Clear` | `VoiceChatManager` | `void Clear()` | `YamaEngine/Audio/AudioMixer.cs` | 152 |
+| `Clear` | `VoiceChatManager` | `void Clear()` | `YamaEngine/Audio/AudioMixer.cs` | 151 |
 | `ClearAllMixes` | `SoundMixManager` | `void ClearAllMixes()` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 669 |
 | `ClearByType` | `AudioSyncCallbackManager` | `void ClearByType(SyncCallbackType type)` | `YamaEngine/Audio/AudioSyncSystem.cs` | 556 |
 | `ClearCache` | `IRLoader` | `void ClearCache()` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 299 |
@@ -452,7 +452,7 @@
 | `CurrentFrame` | `AudioVoice` | `int CurrentFrame` | `YamaEngine/Audio/AudioCoreSystem.cs` | 115 |
 | `CurrentGainReduction` | `Compressor` | `double CurrentGainReduction` | `YamaEngine/Audio/AudioDSPReal.cs` | 1242 |
 | `CurrentHRTF` | `HRTFConvolver` | `HRTFData CurrentHRTF` | `YamaEngine/Audio/AudioSpatialReal.cs` | 39 |
-| `CurrentPatch` | `Synthesizer` | `SynthPatch CurrentPatch` | `YamaEngine/Audio/AudioSynthReal.cs` | 884 |
+| `CurrentPatch` | `Synthesizer` | `SynthPatch CurrentPatch` | `YamaEngine/Audio/AudioSynthReal.cs` | 882 |
 | `CurrentPitch` | `AudioSourceInstance` | `float PlaybackTime, CurrentVolume, CurrentPitch` | `YamaEngine/Audio/AudioMixer.cs` | 37 |
 | `CurrentPosition` | `AudioStream` | `float CurrentPosition` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 167 |
 | `CurrentPreset` | `AudioReverbZoneManager` | `AudioReverbPreset CurrentPreset` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 744 |
@@ -467,11 +467,11 @@
 | `CurvePoint` | `CurvePoint` | `CurvePoint(float x, float y)` | `YamaEngine/Audio/AudioEventSystem.cs` | 137 |
 | `CustomCurve` | `Audio3DSettings` | `AudioParameterCurve? CustomCurve` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 85 |
 | `CustomCurve` | `DistanceAttenuation` | `List<(double distance, double gain)> CustomCurve` | `YamaEngine/Audio/AudioSpatialReal.cs` | 227 |
-| `Cutoff` | `SynthPatch` | `double Cutoff` | `YamaEngine/Audio/AudioSynthReal.cs` | 837 |
+| `Cutoff` | `SynthPatch` | `double Cutoff` | `YamaEngine/Audio/AudioSynthReal.cs` | 835 |
 | `CutoffFrequency` | `AudioFilter` | `float CutoffFrequency` | `YamaEngine/Audio/AudioEffectSystem.cs` | 103 |
 | `CutoffHz` | `BeatDetector` | `float CutoffHz = 150f` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 389 |
-| `CutoffModAmount` | `FilterMode` | `double CutoffModAmount` | `YamaEngine/Audio/AudioSynthReal.cs` | 592 |
-| `CutoffModAmount` | `SynthPatch` | `double CutoffModAmount` | `YamaEngine/Audio/AudioSynthReal.cs` | 839 |
+| `CutoffModAmount` | `FilterMode` | `double CutoffModAmount` | `YamaEngine/Audio/AudioSynthReal.cs` | 591 |
+| `CutoffModAmount` | `SynthPatch` | `double CutoffModAmount` | `YamaEngine/Audio/AudioSynthReal.cs` | 837 |
 | `Damping` | `AlgorithmicReverb` | `double Damping` | `YamaEngine/Audio/AudioSpatialReal.cs` | 708 |
 | `Damping` | `CombFilter` | `double Damping` | `YamaEngine/Audio/AudioDSPReal.cs` | 667 |
 | `Damping` | `ReverbEffect` | `float Damping = 0.5f` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 218 |
@@ -485,7 +485,7 @@
 | `DbToLinear` | `AudioOcclusionCalculator` | `static float DbToLinear(float db)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1222 |
 | `DbToLinear` | `LevelMeter` | `static double DbToLinear(double db)` | `YamaEngine/Audio/AudioMixerReal.cs` | 270 |
 | `Deallocate` | `AudioMemoryPool` | `void Deallocate(long bytes)` | `YamaEngine/Audio/AudioBankSystem.cs` | 176 |
-| `Decay` | `SynthPatch` | `double Decay` | `YamaEngine/Audio/AudioSynthReal.cs` | 834 |
+| `Decay` | `SynthPatch` | `double Decay` | `YamaEngine/Audio/AudioSynthReal.cs` | 832 |
 | `DecayTime` | `ADSR_Envelope` | `double DecayTime` | `YamaEngine/Audio/AudioSynthReal.cs` | 278 |
 | `DecayTime` | `AudioReverb` | `float DecayTime` | `YamaEngine/Audio/AudioEffectSystem.cs` | 475 |
 | `DecayTime` | `AudioReverbPreset` | `float DecayTime` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 294 |
@@ -535,8 +535,8 @@
 | `Detach` | `AudioAnalysisPipeline` | `void Detach()` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1341 |
 | `DetectPitch` | `PitchDetector` | `float DetectPitch(float[] samples, int sampleRate)` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 634 |
 | `Detune` | `Oscillator` | `double Detune` | `YamaEngine/Audio/AudioSynthReal.cs` | 66 |
-| `Detune` | `SynthPatch` | `double Detune` | `YamaEngine/Audio/AudioSynthReal.cs` | 843 |
-| `Detune` | `SynthVoice` | `double Detune` | `YamaEngine/Audio/AudioSynthReal.cs` | 711 |
+| `Detune` | `SynthPatch` | `double Detune` | `YamaEngine/Audio/AudioSynthReal.cs` | 841 |
+| `Detune` | `SynthVoice` | `double Detune` | `YamaEngine/Audio/AudioSynthReal.cs` | 709 |
 | `DeviceId` | `AudioDevice` | `string DeviceId` | `YamaEngine/Audio/AudioCoreSystem.cs` | 50 |
 | `DeviceName` | `AudioDevice` | `string DeviceName` | `YamaEngine/Audio/AudioCoreSystem.cs` | 53 |
 | `DeviceVolume` | `MasterBus` | `float DeviceVolume` | `YamaEngine/Audio/AudioMixerSystem.cs` | 255 |
@@ -639,7 +639,7 @@
 | `Enabled` | `IRMixEntry` | `bool Enabled` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 327 |
 | `Enabled` | `ReverbEffectAdapter` | `bool Enabled` | `YamaEngine/Audio/AudioMixerReal.cs` | 896 |
 | `Encoding` | `AudioFormatDescriptor` | `AudioSampleFormat Encoding` | `YamaEngine/Audio/AudioDSPReal.cs` | 39 |
-| `EnqueueRemoteFrame` | `VoiceChatManager` | `void EnqueueRemoteFrame(short[] frame)` | `YamaEngine/Audio/AudioMixer.cs` | 144 |
+| `EnqueueRemoteFrame` | `VoiceChatManager` | `void EnqueueRemoteFrame(short[] frame)` | `YamaEngine/Audio/AudioMixer.cs` | 143 |
 | `EntityId` | `InstanceSpatialState` | `int EntityId = -1` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 889 |
 | `Entries` | `AudioCue` | `List<AudioCueEntry> Entries` | `YamaEngine/Audio/AudioEventSystem.cs` | 304 |
 | `Entries` | `MultiIRMixer` | `List<IRMixEntry> Entries` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 334 |
@@ -648,9 +648,9 @@
 | `EnumerateDevices` | `CoreAudioBackend` | `List<AudioDevice> EnumerateDevices()` | `YamaEngine/Audio/AudioCoreSystem.cs` | 388 |
 | `EnumerateDevices` | `OpenALBackend` | `List<AudioDevice> EnumerateDevices()` | `YamaEngine/Audio/AudioCoreSystem.cs` | 273 |
 | `EnumerateDevices` | `XAudio2Backend` | `List<AudioDevice> EnumerateDevices()` | `YamaEngine/Audio/AudioCoreSystem.cs` | 289 |
-| `EnvModAmount` | `FilterMode` | `double EnvModAmount` | `YamaEngine/Audio/AudioSynthReal.cs` | 593 |
-| `EnvModAmount` | `SynthPatch` | `double EnvModAmount` | `YamaEngine/Audio/AudioSynthReal.cs` | 840 |
-| `Envelope` | `SynthVoice` | `ADSR_Envelope Envelope` | `YamaEngine/Audio/AudioSynthReal.cs` | 705 |
+| `EnvModAmount` | `FilterMode` | `double EnvModAmount` | `YamaEngine/Audio/AudioSynthReal.cs` | 592 |
+| `EnvModAmount` | `SynthPatch` | `double EnvModAmount` | `YamaEngine/Audio/AudioSynthReal.cs` | 838 |
+| `Envelope` | `SynthVoice` | `ADSR_Envelope Envelope` | `YamaEngine/Audio/AudioSynthReal.cs` | 703 |
 | `Eos` | `VorbisInfo` | `bool Eos` | `YamaEngine/Audio/VorbisDecoder.cs` | 126 |
 | `EqualizerEffect` | `EQFilterType` | `EqualizerEffect()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 342 |
 | `Equals` | `SMPTETimeCode` | `bool Equals(SMPTETimeCode other)` | `YamaEngine/Audio/AudioSyncSystem.cs` | 699 |
@@ -733,7 +733,7 @@
 | `FileStreamAudio` | `FileStreamAudio` | `FileStreamAudio(string filePath)` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 215 |
 | `Filter` | `EQBand` | `AudioFilter Filter` | `YamaEngine/Audio/AudioEffectSystem.cs` | 256 |
 | `Filter` | `SyncCallbackEntry` | `string? Filter` | `YamaEngine/Audio/AudioSyncSystem.cs` | 501 |
-| `Filter` | `SynthVoice` | `VCF Filter` | `YamaEngine/Audio/AudioSynthReal.cs` | 706 |
+| `Filter` | `SynthVoice` | `VCF Filter` | `YamaEngine/Audio/AudioSynthReal.cs` | 704 |
 | `FilterFreq` | `AudioSourceInstance` | `AudioFilterType Filter; public float FilterFreq = 22000, FilterQ = 0.707f` | `YamaEngine/Audio/AudioMixer.cs` | 41 |
 | `FinalLeft` | `SpatializationResult` | `float FinalLeft` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 649 |
 | `FinalRight` | `SpatializationResult` | `float FinalRight` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 650 |
@@ -813,7 +813,7 @@
 | `GetClip` | `AdvancedAudioEngine` | `AudioClip? GetClip(Guid id)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1839 |
 | `GetClip` | `AudioSystem` | `AudioClip? GetClip(string name)` | `YamaEngine/Audio/AudioSystem.cs` | 157 |
 | `GetClip` | `AudioSystem` | `AudioClip? GetClip(Guid id)` | `YamaEngine/Audio/AudioSystem.cs` | 162 |
-| `GetClip` | `StreamingAudioManager` | `AudioClipData? GetClip(string name)` | `YamaEngine/Audio/AudioMixer.cs` | 104 |
+| `GetClip` | `StreamingAudioManager` | `AudioClipData? GetClip(string name)` | `YamaEngine/Audio/AudioMixer.cs` | 103 |
 | `GetClipByName` | `AdvancedAudioEngine` | `AudioClip? GetClipByName(string name)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1840 |
 | `GetCurrentCue` | `AudioEventInstance` | `AudioCue? GetCurrentCue()` | `YamaEngine/Audio/AudioEventSystem.cs` | 697 |
 | `GetCurrentPitch` | `DopplerEffectReal` | `double GetCurrentPitch()` | `YamaEngine/Audio/AudioSpatialReal.cs` | 370 |
@@ -841,7 +841,7 @@
 | `GetMasterPeakDb` | `AudioMixerReal` | `double GetMasterPeakDb()` | `YamaEngine/Audio/AudioMixerReal.cs` | 761 |
 | `GetMemoryPool` | `AudioBankManager` | `AudioMemoryPool? GetMemoryPool(int poolId)` | `YamaEngine/Audio/AudioBankSystem.cs` | 579 |
 | `GetNextEvent` | `AudioTimeline` | `TimelineEvent? GetNextEvent(double afterTime)` | `YamaEngine/Audio/AudioSyncSystem.cs` | 468 |
-| `GetNextFrame` | `VoiceChatManager` | `short[] GetNextFrame()` | `YamaEngine/Audio/AudioMixer.cs` | 146 |
+| `GetNextFrame` | `VoiceChatManager` | `short[] GetNextFrame()` | `YamaEngine/Audio/AudioMixer.cs` | 145 |
 | `GetNormalizedSpectrum` | `AudioAnalysisDebugger` | `float[] GetNormalizedSpectrum(AudioAnalysisSnapshot snapshot, int maxBins)` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1663 |
 | `GetOutput` | `AudioMixerBus` | `float[] GetOutput(int numFrames)` | `YamaEngine/Audio/AudioMixerReal.cs` | 391 |
 | `GetPanGains` | `PanLaw` | `(double leftGain, double rightGain) GetPanGains()` | `YamaEngine/Audio/AudioMixerReal.cs` | 459 |
@@ -866,11 +866,11 @@
 | `GlobalChannels` | `AudioEngine` | `int GlobalChannels` | `YamaEngine/Audio/AudioCoreSystem.cs` | 693 |
 | `GlobalMemoryLimit` | `AudioBankManager` | `long GlobalMemoryLimit` | `YamaEngine/Audio/AudioBankSystem.cs` | 425 |
 | `GlobalSampleRate` | `AudioEngine` | `int GlobalSampleRate` | `YamaEngine/Audio/AudioCoreSystem.cs` | 690 |
-| `Grain` | `Grain` | `Grain()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1112 |
-| `GrainRateHz` | `GranularSynth` | `double GrainRateHz` | `YamaEngine/Audio/AudioSynthReal.cs` | 1147 |
-| `GrainSizeMs` | `GranularSynth` | `double GrainSizeMs` | `YamaEngine/Audio/AudioSynthReal.cs` | 1146 |
-| `GrainWindowType` | `GranularSynth` | `WindowType GrainWindowType` | `YamaEngine/Audio/AudioSynthReal.cs` | 1153 |
-| `GranularSynth` | `GranularSynth` | `GranularSynth(int maxGrains = 64, int sampleRate = 44100)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1158 |
+| `Grain` | `Grain` | `Grain()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1110 |
+| `GrainRateHz` | `GranularSynth` | `double GrainRateHz` | `YamaEngine/Audio/AudioSynthReal.cs` | 1145 |
+| `GrainSizeMs` | `GranularSynth` | `double GrainSizeMs` | `YamaEngine/Audio/AudioSynthReal.cs` | 1144 |
+| `GrainWindowType` | `GranularSynth` | `WindowType GrainWindowType` | `YamaEngine/Audio/AudioSynthReal.cs` | 1151 |
+| `GranularSynth` | `GranularSynth` | `GranularSynth(int maxGrains = 64, int sampleRate = 44100)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1156 |
 | `Granule` | `VorbisInfo` | `long Granule = -1` | `YamaEngine/Audio/VorbisDecoder.cs` | 125 |
 | `Group` | `ConcurrencyEntry` | `string Group` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 767 |
 | `GroupBook` | `VorbisCodebook` | `int Begin, End, Grouping, Partitions, GroupBook` | `YamaEngine/Audio/VorbisDecoder.cs` | 1139 |
@@ -948,7 +948,7 @@
 | `Input` | `ModulatorNode` | `SoundCueNode? Input` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1227 |
 | `InputChannels` | `AudioMixerChannel` | `int InputChannels` | `YamaEngine/Audio/AudioMixerReal.cs` | 428 |
 | `InputGainDb` | `AudioLimiter` | `float InputGainDb` | `YamaEngine/Audio/AudioEffectSystem.cs` | 421 |
-| `InputSampleRate` | `AudioStreamResampler` | `double InputSampleRate` | `YamaEngine/Audio/AudioDecoderReal.cs` | 567 |
+| `InputSampleRate` | `AudioStreamResampler` | `double InputSampleRate` | `YamaEngine/Audio/AudioDecoderReal.cs` | 566 |
 | `InputSource` | `AudioMixerChannel` | `Func<int, int, float[]> InputSource` | `YamaEngine/Audio/AudioMixerReal.cs` | 427 |
 | `InsertNode` | `DSPChain` | `void InsertNode(int index, DSPNode node)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 666 |
 | `InsertPoint` | `AudioBusEffectSlot` | `EffectInsertPoint InsertPoint` | `YamaEngine/Audio/AudioMixerSystem.cs` | 36 |
@@ -972,14 +972,14 @@
 | `IsActive` | `ADSR_Envelope` | `bool IsActive` | `YamaEngine/Audio/AudioSynthReal.cs` | 283 |
 | `IsActive` | `AudioListener` | `bool IsActive` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 156 |
 | `IsActive` | `FadeCurve` | `bool IsActive` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1366 |
-| `IsActive` | `Grain` | `bool IsActive` | `YamaEngine/Audio/AudioSynthReal.cs` | 1110 |
-| `IsActive` | `SynthVoice` | `bool IsActive` | `YamaEngine/Audio/AudioSynthReal.cs` | 710 |
-| `IsActive` | `VoiceChatManager` | `bool IsActive` | `YamaEngine/Audio/AudioMixer.cs` | 124 |
+| `IsActive` | `Grain` | `bool IsActive` | `YamaEngine/Audio/AudioSynthReal.cs` | 1108 |
+| `IsActive` | `SynthVoice` | `bool IsActive` | `YamaEngine/Audio/AudioSynthReal.cs` | 708 |
+| `IsActive` | `VoiceChatManager` | `bool IsActive` | `YamaEngine/Audio/AudioMixer.cs` | 123 |
 | `IsBackendInitialized` | `AdvancedAudioEngine` | `bool IsBackendInitialized` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1534 |
 | `IsBuiltIn` | `ImpulseResponse` | `bool IsBuiltIn` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 79 |
 | `IsCompleted` | `StreamDecodeTask` | `bool IsCompleted` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 495 |
 | `IsCrossfading` | `SeamlessLoop` | `bool IsCrossfading` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 673 |
-| `IsDeafened` | `VoiceChatManager` | `bool IsDeafened` | `YamaEngine/Audio/AudioMixer.cs` | 126 |
+| `IsDeafened` | `VoiceChatManager` | `bool IsDeafened` | `YamaEngine/Audio/AudioMixer.cs` | 125 |
 | `IsDefault` | `AudioDevice` | `bool IsDefault` | `YamaEngine/Audio/AudioCoreSystem.cs` | 71 |
 | `IsDisposed` | `AudioEventInstance` | `bool IsDisposed` | `YamaEngine/Audio/AudioEventSystem.cs` | 576 |
 | `IsDucking` | `AudioDucker` | `bool IsDucking` | `YamaEngine/Audio/AudioMixerSystem.cs` | 488 |
@@ -1006,7 +1006,7 @@
 | `IsLooping` | `FMODAudioInstance` | `bool IsLooping` | `YamaEngine/Audio/FMODAudioSystem.cs` | 173 |
 | `IsLooping` | `StreamingAudioSource` | `bool IsLooping` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1292 |
 | `IsMuted` | `FMODBus` | `bool IsMuted` | `YamaEngine/Audio/FMODAudioSystem.cs` | 205 |
-| `IsMuted` | `VoiceChatManager` | `bool IsMuted` | `YamaEngine/Audio/AudioMixer.cs` | 125 |
+| `IsMuted` | `VoiceChatManager` | `bool IsMuted` | `YamaEngine/Audio/AudioMixer.cs` | 124 |
 | `IsNativeLibraryAvailable` | `OpenALSoftBackend` | `bool IsNativeLibraryAvailable` | `YamaEngine/Audio/OpenALSoftBackend.cs` | 77 |
 | `IsObstructed` | `AudioObstruction` | `bool IsObstructed` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 200 |
 | `IsOnset` | `OnsetDetector` | `bool IsOnset` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 548 |
@@ -1049,12 +1049,12 @@
 | `LeftGain` | `SpatializationResult` | `float LeftGain` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 631 |
 | `LeftIR` | `HRTFData` | `float[,,] LeftIR` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 65 |
 | `LeftLevel` | `AudioBus` | `float LeftLevel` | `YamaEngine/Audio/AudioMixerSystem.cs` | 108 |
-| `Length` | `Grain` | `int Length` | `YamaEngine/Audio/AudioSynthReal.cs` | 1104 |
+| `Length` | `Grain` | `int Length` | `YamaEngine/Audio/AudioSynthReal.cs` | 1102 |
 | `Length` | `ImpulseResponse` | `int Length` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 70 |
 | `LengthList` | `VorbisCodebook` | `int[] LengthList` | `YamaEngine/Audio/VorbisDecoder.cs` | 336 |
 | `LevelMeter` | `LevelMeter` | `LevelMeter(double sampleRate = 44100.0)` | `YamaEngine/Audio/AudioMixerReal.cs` | 108 |
-| `LfoDepth` | `SynthPatch` | `double LfoDepth` | `YamaEngine/Audio/AudioSynthReal.cs` | 842 |
-| `LfoFrequency` | `SynthPatch` | `double LfoFrequency` | `YamaEngine/Audio/AudioSynthReal.cs` | 841 |
+| `LfoDepth` | `SynthPatch` | `double LfoDepth` | `YamaEngine/Audio/AudioSynthReal.cs` | 840 |
+| `LfoFrequency` | `SynthPatch` | `double LfoFrequency` | `YamaEngine/Audio/AudioSynthReal.cs` | 839 |
 | `Limiter` | `LimitMode` | `Limiter(double sampleRate = 44100.0)` | `YamaEngine/Audio/AudioDSPReal.cs` | 1468 |
 | `LinearMode` | `ADSR_Envelope` | `bool LinearMode` | `YamaEngine/Audio/AudioSynthReal.cs` | 285 |
 | `LinearToDb` | `AudioOcclusionCalculator` | `static float LinearToDb(float linear)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1225 |
@@ -1083,10 +1083,10 @@
 | `LoadFromRaw` | `IRLoader` | `ImpulseResponse LoadFromRaw(float[] data, int sampleRate, string name = "CustomIR")` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 206 |
 | `LoadFromWAV` | `IRLoader` | `ImpulseResponse LoadFromWAV(string filePath, string name = "")` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 185 |
 | `LoadImpulseResponse` | `ConvolutionReverb` | `void LoadImpulseResponse(float[] ir)` | `YamaEngine/Audio/AudioSpatialReal.cs` | 559 |
-| `LoadPatch` | `Synthesizer` | `void LoadPatch(string name)` | `YamaEngine/Audio/AudioSynthReal.cs` | 963 |
+| `LoadPatch` | `Synthesizer` | `void LoadPatch(string name)` | `YamaEngine/Audio/AudioSynthReal.cs` | 961 |
 | `LoadSnapshot` | `AudioMixer` | `bool LoadSnapshot(string name)` | `YamaEngine/Audio/AudioMixerSystem.cs` | 692 |
 | `LoadSound` | `AudioMemoryPool` | `bool LoadSound(SoundDefinition sound)` | `YamaEngine/Audio/AudioBankSystem.cs` | 182 |
-| `LoadSource` | `GranularSynth` | `void LoadSource(float[] audio, int sampleRate, int channels = 1)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1180 |
+| `LoadSource` | `GranularSynth` | `void LoadSource(float[] audio, int sampleRate, int channels = 1)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1178 |
 | `LoadState` | `AudioBank` | `AudioBankLoadState LoadState` | `YamaEngine/Audio/AudioBankSystem.cs` | 338 |
 | `LoadTimeSeconds` | `AudioBank` | `float LoadTimeSeconds` | `YamaEngine/Audio/AudioBankSystem.cs` | 359 |
 | `LoadType` | `SoundDefinition` | `AudioLoadType LoadType` | `YamaEngine/Audio/AudioBankSystem.cs` | 85 |
@@ -1170,7 +1170,7 @@
 | `MaxDistance` | `FMODAudioClip` | `float MaxDistance` | `YamaEngine/Audio/FMODAudioSystem.cs` | 148 |
 | `MaxFrameSize` | `FlacInfo` | `int MaxFrameSize` | `YamaEngine/Audio/FlacDecoder.cs` | 46 |
 | `MaxFrequency` | `PitchDetector` | `float MaxFrequency = 2000f` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 620 |
-| `MaxGrains` | `GranularSynth` | `int MaxGrains` | `YamaEngine/Audio/AudioSynthReal.cs` | 1155 |
+| `MaxGrains` | `GranularSynth` | `int MaxGrains` | `YamaEngine/Audio/AudioSynthReal.cs` | 1153 |
 | `MaxInstances` | `AdvancedAudioEngine` | `int MaxInstances = 256` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1528 |
 | `MaxInstances` | `AudioEvent` | `int MaxInstances` | `YamaEngine/Audio/AudioEventSystem.cs` | 463 |
 | `MaxPaths` | `AudioPropagation` | `int MaxPaths` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 548 |
@@ -1178,7 +1178,7 @@
 | `MaxRayDistance` | `AudioOcclusionSystem` | `float MaxRayDistance` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 233 |
 | `MaxReflections` | `AudioPropagation` | `int MaxReflections` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 542 |
 | `MaxValue` | `AudioEventParameter` | `float MaxValue` | `YamaEngine/Audio/AudioEventSystem.cs` | 90 |
-| `MaxVoices` | `Synthesizer` | `int MaxVoices` | `YamaEngine/Audio/AudioSynthReal.cs` | 874 |
+| `MaxVoices` | `Synthesizer` | `int MaxVoices` | `YamaEngine/Audio/AudioSynthReal.cs` | 872 |
 | `MdctBackward` | `MdctLookup` | `void MdctBackward(MdctLookup init, float[] input, int inOff, float[] output, int outOff)` | `YamaEngine/Audio/VorbisDecoder.cs` | 1747 |
 | `MdctBitreverse` | `MdctLookup` | `static void MdctBitreverse(MdctLookup init, float[] x, int xOff)` | `YamaEngine/Audio/VorbisDecoder.cs` | 1694 |
 | `MdctButterflies` | `MdctLookup` | `static void MdctButterflies(MdctLookup init, float[] x, int xOff, int points)` | `YamaEngine/Audio/VorbisDecoder.cs` | 1674 |
@@ -1189,7 +1189,7 @@
 | `MetalPipe` | `AudioReverbPreset` | `static AudioReverbPreset MetalPipe` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 365 |
 | `Meter` | `AudioMixerBus` | `LevelMeter Meter` | `YamaEngine/Audio/AudioMixerReal.cs` | 303 |
 | `Meter` | `AudioMixerChannel` | `LevelMeter Meter` | `YamaEngine/Audio/AudioMixerReal.cs` | 423 |
-| `MicVolume` | `VoiceChatManager` | `float MicVolume` | `YamaEngine/Audio/AudioMixer.cs` | 127 |
+| `MicVolume` | `VoiceChatManager` | `float MicVolume` | `YamaEngine/Audio/AudioMixer.cs` | 126 |
 | `MinBPM` | `BeatDetector` | `float MinBPM = 60f` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 380 |
 | `MinBlockSize` | `FlacInfo` | `int MinBlockSize` | `YamaEngine/Audio/FlacDecoder.cs` | 43 |
 | `MinCutoff` | `AudioOcclusion` | `double MinCutoff` | `YamaEngine/Audio/AudioSpatialReal.cs` | 457 |
@@ -1221,10 +1221,10 @@
 | `Mixer` | `AdvancedAudioEngine` | `AdvancedAudioMixer Mixer` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1546 |
 | `Mixer` | `AudioBusGroup` | `AudioMixer Mixer` | `YamaEngine/Audio/AudioMixerSystem.cs` | 325 |
 | `MixerNode` | `MixerNode` | `MixerNode()` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1289 |
-| `ModLFO` | `SynthVoice` | `LFO ModLFO` | `YamaEngine/Audio/AudioSynthReal.cs` | 707 |
+| `ModLFO` | `SynthVoice` | `LFO ModLFO` | `YamaEngine/Audio/AudioSynthReal.cs` | 705 |
 | `Mode` | `AudioEffectChain` | `EffectChainMode Mode` | `YamaEngine/Audio/AudioEffectSystem.cs` | 1023 |
 | `Mode` | `Compressor` | `DetectionMode Mode` | `YamaEngine/Audio/AudioDSPReal.cs` | 1241 |
-| `Mode` | `FilterMode` | `FilterMode Mode` | `YamaEngine/Audio/AudioSynthReal.cs` | 594 |
+| `Mode` | `FilterMode` | `FilterMode Mode` | `YamaEngine/Audio/AudioSynthReal.cs` | 593 |
 | `Mode` | `LimitMode` | `LimitMode Mode` | `YamaEngine/Audio/AudioDSPReal.cs` | 1466 |
 | `Model` | `DistanceAttenuation` | `AttenuationModel Model` | `YamaEngine/Audio/AudioSpatialReal.cs` | 221 |
 | `ModulatorNode` | `ModulatorNode` | `ModulatorNode(SoundCueNode? input = null)` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1231 |
@@ -1282,7 +1282,7 @@
 | `Name` | `SoundCue` | `string Name = "SoundCue"` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1308 |
 | `Name` | `SoundDefinition` | `string Name` | `YamaEngine/Audio/AudioBankSystem.cs` | 76 |
 | `Name` | `SoundMix` | `string Name = "SoundMix"` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 622 |
-| `Name` | `SynthPatch` | `string Name` | `YamaEngine/Audio/AudioSynthReal.cs` | 831 |
+| `Name` | `SynthPatch` | `string Name` | `YamaEngine/Audio/AudioSynthReal.cs` | 829 |
 | `NetworkStreamAudio` | `NetworkStreamAudio` | `NetworkStreamAudio(string url)` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 334 |
 | `NewGuid` | `AdvancedAudioBus` | `Guid Id = Guid.NewGuid()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 706 |
 | `NewGuid` | `AdvancedAudioInstance` | `Guid Id = Guid.NewGuid()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 2741 |
@@ -1294,14 +1294,14 @@
 | `Normalize` | `AudioDSP` | `static float[] Normalize(float[] buf)` | `YamaEngine/Audio/AudioDSP.cs` | 139 |
 | `Normalize` | `IREditor` | `static ImpulseResponse Normalize(ImpulseResponse ir, float targetLevel = 1f)` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 480 |
 | `Normalize` | `ImpulseResponse` | `void Normalize(float targetLevel = 1f)` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 130 |
-| `NoteNumber` | `SynthVoice` | `int NoteNumber` | `YamaEngine/Audio/AudioSynthReal.cs` | 708 |
+| `NoteNumber` | `SynthVoice` | `int NoteNumber` | `YamaEngine/Audio/AudioSynthReal.cs` | 706 |
 | `NoteOff` | `ADSR_Envelope` | `void NoteOff()` | `YamaEngine/Audio/AudioSynthReal.cs` | 323 |
-| `NoteOff` | `SynthVoice` | `void NoteOff()` | `YamaEngine/Audio/AudioSynthReal.cs` | 760 |
-| `NoteOff` | `Synthesizer` | `void NoteOff(int noteNumber)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1024 |
+| `NoteOff` | `SynthVoice` | `void NoteOff()` | `YamaEngine/Audio/AudioSynthReal.cs` | 758 |
+| `NoteOff` | `Synthesizer` | `void NoteOff(int noteNumber)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1022 |
 | `NoteOn` | `ADSR_Envelope` | `void NoteOn()` | `YamaEngine/Audio/AudioSynthReal.cs` | 311 |
-| `NoteOn` | `SynthVoice` | `void NoteOn(int noteNumber, double velocity = 1.0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 748 |
-| `NoteOn` | `Synthesizer` | `void NoteOn(int noteNumber, double velocity = 1.0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 972 |
-| `NoteToFrequency` | `SynthVoice` | `static double NoteToFrequency(int noteNumber, double detuneCents = 0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 740 |
+| `NoteOn` | `SynthVoice` | `void NoteOn(int noteNumber, double velocity = 1.0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 746 |
+| `NoteOn` | `Synthesizer` | `void NoteOn(int noteNumber, double velocity = 1.0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 970 |
+| `NoteToFrequency` | `SynthVoice` | `static double NoteToFrequency(int noteNumber, double detuneCents = 0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 738 |
 | `NumBooks` | `VorbisCodebook` | `int Order, Rate, BarkMap, AmpBits, AmpDb, NumBooks` | `YamaEngine/Audio/VorbisDecoder.cs` | 737 |
 | `NumFrames` | `Mp3Info` | `long NumFrames` | `YamaEngine/Audio/Mp3Decoder.cs` | 56 |
 | `NumSamples` | `Mp3Info` | `long NumSamples` | `YamaEngine/Audio/Mp3Decoder.cs` | 57 |
@@ -1359,8 +1359,8 @@
 | `Open` | `MemoryStreamAudio` | `override bool Open()` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 424 |
 | `Open` | `NetworkStreamAudio` | `override bool Open()` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 340 |
 | `OpenStream` | `AudioStreamingManager` | `AudioStream? OpenStream(AudioStream stream)` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 528 |
-| `Osc` | `SynthVoice` | `Oscillator Osc` | `YamaEngine/Audio/AudioSynthReal.cs` | 704 |
-| `OscType` | `SynthPatch` | `OscillatorType OscType` | `YamaEngine/Audio/AudioSynthReal.cs` | 832 |
+| `Osc` | `SynthVoice` | `Oscillator Osc` | `YamaEngine/Audio/AudioSynthReal.cs` | 702 |
+| `OscType` | `SynthPatch` | `OscillatorType OscType` | `YamaEngine/Audio/AudioSynthReal.cs` | 830 |
 | `Oscillator` | `Oscillator` | `Oscillator(double sampleRate = 44100.0, OscillatorType type = OscillatorType.Sine,` | `YamaEngine/Audio/AudioSynthReal.cs` | 80 |
 | `OuterAngle` | `ConeSettings` | `float OuterAngle` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 187 |
 | `OuterConeAngle` | `Audio3DSettings` | `float OuterConeAngle` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 79 |
@@ -1375,18 +1375,18 @@
 | `OutputChannels` | `AudioMixerReal` | `int OutputChannels` | `YamaEngine/Audio/AudioMixerReal.cs` | 580 |
 | `OutputMax` | `AudioParameterCurve` | `float OutputMax` | `YamaEngine/Audio/AudioEventSystem.cs` | 160 |
 | `OutputMin` | `AudioParameterCurve` | `float OutputMin` | `YamaEngine/Audio/AudioEventSystem.cs` | 157 |
-| `OutputSampleRate` | `AudioStreamResampler` | `double OutputSampleRate` | `YamaEngine/Audio/AudioDecoderReal.cs` | 568 |
-| `Overlap` | `GranularSynth` | `double Overlap` | `YamaEngine/Audio/AudioSynthReal.cs` | 1152 |
+| `OutputSampleRate` | `AudioStreamResampler` | `double OutputSampleRate` | `YamaEngine/Audio/AudioDecoderReal.cs` | 567 |
+| `Overlap` | `GranularSynth` | `double Overlap` | `YamaEngine/Audio/AudioSynthReal.cs` | 1150 |
 | `PPQN` | `MIDISync` | `const int PPQN = 24` | `YamaEngine/Audio/AudioSyncSystem.cs` | 573 |
 | `Pan` | `AdvancedAudioBus` | `float Pan` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 714 |
 | `Pan` | `AudioBus` | `float Pan` | `YamaEngine/Audio/AudioMixerSystem.cs` | 81 |
 | `Pan` | `AudioInstance` | `float Pan` | `YamaEngine/Audio/AudioSystem.cs` | 56 |
 | `Pan` | `AudioMixerChannel` | `double Pan` | `YamaEngine/Audio/AudioMixerReal.cs` | 418 |
 | `Pan` | `FMODAudioInstance` | `float Pan` | `YamaEngine/Audio/FMODAudioSystem.cs` | 174 |
-| `Pan` | `Grain` | `double Pan` | `YamaEngine/Audio/AudioSynthReal.cs` | 1106 |
+| `Pan` | `Grain` | `double Pan` | `YamaEngine/Audio/AudioSynthReal.cs` | 1104 |
 | `Pan` | `SpatializationResult` | `float Pan` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 616 |
 | `PanMode` | `PanLaw` | `PanLaw PanMode` | `YamaEngine/Audio/AudioMixerReal.cs` | 435 |
-| `PanRandom` | `GranularSynth` | `double PanRandom` | `YamaEngine/Audio/AudioSynthReal.cs` | 1151 |
+| `PanRandom` | `GranularSynth` | `double PanRandom` | `YamaEngine/Audio/AudioSynthReal.cs` | 1149 |
 | `ParameterId` | `AudioEventParameter` | `string ParameterId` | `YamaEngine/Audio/AudioEventSystem.cs` | 81 |
 | `ParameterRefs` | `AudioBank` | `List<string> ParameterRefs` | `YamaEngine/Audio/AudioBankSystem.cs` | 347 |
 | `Parameters` | `AudioEvent` | `List<AudioEventParameter> Parameters` | `YamaEngine/Audio/AudioEventSystem.cs` | 481 |
@@ -1398,7 +1398,7 @@
 | `Partitions` | `VorbisCodebook` | `int Partitions` | `YamaEngine/Audio/VorbisDecoder.cs` | 740 |
 | `Partvals` | `VorbisCodebook` | `int Partvals` | `YamaEngine/Audio/VorbisDecoder.cs` | 1142 |
 | `PassiveVolumeMix` | `SoundClass` | `float PassiveVolumeMix = 0f` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 475 |
-| `Patches` | `Synthesizer` | `IReadOnlyDictionary<string, SynthPatch> Patches` | `YamaEngine/Audio/AudioSynthReal.cs` | 885 |
+| `Patches` | `Synthesizer` | `IReadOnlyDictionary<string, SynthPatch> Patches` | `YamaEngine/Audio/AudioSynthReal.cs` | 883 |
 | `Path` | `FMODAudioClip` | `string Path` | `YamaEngine/Audio/FMODAudioSystem.cs` | 143 |
 | `Path` | `FMODBus` | `string Path` | `YamaEngine/Audio/FMODAudioSystem.cs` | 201 |
 | `PathPoints` | `AudioPropagationPath` | `List<Vector3> PathPoints` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 523 |
@@ -1426,7 +1426,7 @@
 | `PeakLevelDb` | `LevelMeter` | `double PeakLevelDb` | `YamaEngine/Audio/AudioMixerReal.cs` | 102 |
 | `PeakR` | `VUMeter` | `float PeakR` | `YamaEngine/Audio/AudioMixerSystem.cs` | 569 |
 | `Peaks` | `SpectrumAnalyzer` | `List<(double freq, double mag)> Peaks` | `YamaEngine/Audio/AudioDSPReal.cs` | 1020 |
-| `PendingFrames` | `VoiceChatManager` | `int PendingFrames` | `YamaEngine/Audio/AudioMixer.cs` | 151 |
+| `PendingFrames` | `VoiceChatManager` | `int PendingFrames` | `YamaEngine/Audio/AudioMixer.cs` | 150 |
 | `PerformVirtualization` | `AudioBankManager` | `void PerformVirtualization()` | `YamaEngine/Audio/AudioBankSystem.cs` | 610 |
 | `Phase` | `BeatDetector` | `float Phase` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 398 |
 | `Phase` | `Oscillator` | `double Phase` | `YamaEngine/Audio/AudioSynthReal.cs` | 76 |
@@ -1444,8 +1444,8 @@
 | `Pitch` | `AudioSource` | `float Pitch = 1.0f` | `YamaEngine/Audio/AudioSource.cs` | 19 |
 | `Pitch` | `AudioVoice` | `float Pitch` | `YamaEngine/Audio/AudioCoreSystem.cs` | 109 |
 | `Pitch` | `FMODAudioInstance` | `float Pitch` | `YamaEngine/Audio/FMODAudioSystem.cs` | 171 |
-| `Pitch` | `Grain` | `double Pitch` | `YamaEngine/Audio/AudioSynthReal.cs` | 1105 |
-| `Pitch` | `GranularSynth` | `double Pitch` | `YamaEngine/Audio/AudioSynthReal.cs` | 1148 |
+| `Pitch` | `Grain` | `double Pitch` | `YamaEngine/Audio/AudioSynthReal.cs` | 1103 |
+| `Pitch` | `GranularSynth` | `double Pitch` | `YamaEngine/Audio/AudioSynthReal.cs` | 1146 |
 | `Pitch` | `SoundClass` | `float Pitch = 1f` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 470 |
 | `Pitch` | `SoundClassEntry` | `float Pitch = 1f` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1003 |
 | `Pitch` | `SoundCueResult` | `float Pitch = 1f` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1158 |
@@ -1455,7 +1455,7 @@
 | `PitchDetector` | `AudioAnalysisPipeline` | `PitchDetector PitchDetector` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1295 |
 | `PitchFactor` | `SpatializationResult` | `float PitchFactor` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 614 |
 | `PitchModulation` | `ModulatorNode` | `float PitchModulation = 0f` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1229 |
-| `PitchRandom` | `GranularSynth` | `double PitchRandom` | `YamaEngine/Audio/AudioSynthReal.cs` | 1149 |
+| `PitchRandom` | `GranularSynth` | `double PitchRandom` | `YamaEngine/Audio/AudioSynthReal.cs` | 1147 |
 | `PitchRatio` | `AudioPitchShifter` | `float PitchRatio` | `YamaEngine/Audio/AudioEffectSystem.cs` | 957 |
 | `PitchShiftSemitones` | `AudioPitchShifter` | `float PitchShiftSemitones` | `YamaEngine/Audio/AudioEffectSystem.cs` | 954 |
 | `Play` | `AudioEventInstance` | `void Play()` | `YamaEngine/Audio/AudioEventSystem.cs` | 618 |
@@ -1479,7 +1479,7 @@
 | `PlayWithFadeIn` | `AdvancedAudioEngine` | `AdvancedAudioInstance? PlayWithFadeIn(AudioClip clip, Vector3 position,` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1988 |
 | `PlaybackMode` | `AudioCue` | `AudioEventPlaybackMode PlaybackMode` | `YamaEngine/Audio/AudioEventSystem.cs` | 307 |
 | `PlaybackMode` | `AudioEvent` | `AudioEventPlaybackMode PlaybackMode` | `YamaEngine/Audio/AudioEventSystem.cs` | 475 |
-| `PlaybackSpeed` | `GranularSynth` | `double PlaybackSpeed` | `YamaEngine/Audio/AudioSynthReal.cs` | 1154 |
+| `PlaybackSpeed` | `GranularSynth` | `double PlaybackSpeed` | `YamaEngine/Audio/AudioSynthReal.cs` | 1152 |
 | `PlaybackTime` | `AdvancedAudioInstance` | `float PlaybackTime` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 2747 |
 | `PlaybackTime` | `AudioInstance` | `float PlaybackTime` | `YamaEngine/Audio/AudioSystem.cs` | 57 |
 | `PlaybackTime` | `StreamingAudioSource` | `float PlaybackTime` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1293 |
@@ -1500,10 +1500,10 @@
 | `Position` | `ConcurrencyEntry` | `Vector3 Position` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 764 |
 | `Position` | `FMODAudioInstance` | `Vector3 Position` | `YamaEngine/Audio/FMODAudioSystem.cs` | 168 |
 | `Position` | `FMOD_3D_ATTRIBUTES` | `Vector3 Position` | `YamaEngine/Audio/FMODAudioSystem.cs` | 134 |
-| `Position` | `Grain` | `int Position` | `YamaEngine/Audio/AudioSynthReal.cs` | 1103 |
+| `Position` | `Grain` | `int Position` | `YamaEngine/Audio/AudioSynthReal.cs` | 1101 |
 | `Position` | `InstanceSpatialState` | `Vector3 Position` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 890 |
 | `Position` | `ReflectionSurface` | `Vector3 Position` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1235 |
-| `PositionRandom` | `GranularSynth` | `double PositionRandom` | `YamaEngine/Audio/AudioSynthReal.cs` | 1150 |
+| `PositionRandom` | `GranularSynth` | `double PositionRandom` | `YamaEngine/Audio/AudioSynthReal.cs` | 1148 |
 | `PostEffects` | `AudioBus` | `List<AudioBusEffectSlot> PostEffects` | `YamaEngine/Audio/AudioMixerSystem.cs` | 102 |
 | `Postlist` | `VorbisCodebook` | `int[] Postlist` | `YamaEngine/Audio/VorbisDecoder.cs` | 745 |
 | `PowerSpectrum` | `FFT` | `static double[] PowerSpectrum(double[] real, double[] imag)` | `YamaEngine/Audio/AudioDSPReal.cs` | 899 |
@@ -1563,10 +1563,10 @@
 | `Process` | `DelayEffect` | `override float Process(float input)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 542 |
 | `Process` | `EQFilterType` | `override float Process(float input)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 426 |
 | `Process` | `Expander` | `double Process(double sample)` | `YamaEngine/Audio/AudioDSPReal.cs` | 1414 |
-| `Process` | `FilterMode` | `double Process(double input, double lfoValue = 0, double envValue = 0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 621 |
-| `Process` | `GranularSynth` | `(double left, double right) Process()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1232 |
-| `Process` | `GranularSynth` | `void Process(float[] outputLeft, float[] outputRight, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1309 |
-| `Process` | `GranularSynth` | `void Process(float[] output, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1319 |
+| `Process` | `FilterMode` | `double Process(double input, double lfoValue = 0, double envValue = 0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 620 |
+| `Process` | `GranularSynth` | `(double left, double right) Process()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1230 |
+| `Process` | `GranularSynth` | `void Process(float[] outputLeft, float[] outputRight, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1307 |
+| `Process` | `GranularSynth` | `void Process(float[] output, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1317 |
 | `Process` | `HRTFConvolver` | `void Process(float[] input, float[] leftOutput, float[] rightOutput)` | `YamaEngine/Audio/AudioSpatialReal.cs` | 121 |
 | `Process` | `LFO` | `double Process()` | `YamaEngine/Audio/AudioSynthReal.cs` | 493 |
 | `Process` | `LFO` | `void Process(float[] buffer, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 549 |
@@ -1584,11 +1584,11 @@
 | `Process` | `ReverbEffect` | `override float Process(float input)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 276 |
 | `Process` | `ReverbEffectAdapter` | `void Process(float[] buffer, int channels)` | `YamaEngine/Audio/AudioMixerReal.cs` | 911 |
 | `Process` | `SpatialAudioProcessor` | `void Process(float[] input, float[] outputLeft, float[] outputRight, double dt)` | `YamaEngine/Audio/AudioSpatialReal.cs` | 1066 |
-| `Process` | `SynthVoice` | `double Process()` | `YamaEngine/Audio/AudioSynthReal.cs` | 768 |
-| `Process` | `SynthVoice` | `void Process(float[] buffer, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 798 |
-| `Process` | `Synthesizer` | `double Process()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1047 |
-| `Process` | `Synthesizer` | `void Process(float[] outputLeft, float[] outputRight, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1063 |
-| `Process` | `Synthesizer` | `void Process(float[] output, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1073 |
+| `Process` | `SynthVoice` | `double Process()` | `YamaEngine/Audio/AudioSynthReal.cs` | 766 |
+| `Process` | `SynthVoice` | `void Process(float[] buffer, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 796 |
+| `Process` | `Synthesizer` | `double Process()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1045 |
+| `Process` | `Synthesizer` | `void Process(float[] outputLeft, float[] outputRight, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1061 |
+| `Process` | `Synthesizer` | `void Process(float[] output, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1071 |
 | `Process` | `TransientDesigner` | `double Process(double sample)` | `YamaEngine/Audio/AudioDSPReal.cs` | 1666 |
 | `ProcessBuffer` | `AdvancedAudioBus` | `void ProcessBuffer(float[] buffer, int channels)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 740 |
 | `ProcessBuffer` | `AirAbsorption` | `void ProcessBuffer(float[] buffer)` | `YamaEngine/Audio/AudioSpatialReal.cs` | 435 |
@@ -1603,7 +1603,7 @@
 | `ProcessBuffer` | `DSPChain` | `void ProcessBuffer(float[] buffer, int channels)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 686 |
 | `ProcessBuffer` | `DSPNode` | `virtual void ProcessBuffer(float[] buffer, int channels)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 195 |
 | `ProcessBuffer` | `Expander` | `void ProcessBuffer(float[] buffer)` | `YamaEngine/Audio/AudioDSPReal.cs` | 1437 |
-| `ProcessBuffer` | `FilterMode` | `void ProcessBuffer(float[] buffer, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 680 |
+| `ProcessBuffer` | `FilterMode` | `void ProcessBuffer(float[] buffer, int count)` | `YamaEngine/Audio/AudioSynthReal.cs` | 679 |
 | `ProcessBuffer` | `LimitMode` | `void ProcessBuffer(float[] buffer)` | `YamaEngine/Audio/AudioDSPReal.cs` | 1531 |
 | `ProcessBuffer` | `MovingAverageFilter` | `void ProcessBuffer(float[] buffer)` | `YamaEngine/Audio/AudioDSPReal.cs` | 735 |
 | `ProcessBuffer` | `NoiseGate` | `void ProcessBuffer(float[] buffer)` | `YamaEngine/Audio/AudioDSPReal.cs` | 1620 |
@@ -1613,7 +1613,7 @@
 | `ProcessGraph` | `AudioBusGraph` | `void ProcessGraph(float[] outputBuffer, int channels)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 901 |
 | `ProcessHighPass` | `LinkwitzRileyFilter` | `double ProcessHighPass(double sample, BiquadFilter highpass1, BiquadFilter highpass2)` | `YamaEngine/Audio/AudioDSPReal.cs` | 579 |
 | `ProcessLowPass` | `LinkwitzRileyFilter` | `double ProcessLowPass(double sample)` | `YamaEngine/Audio/AudioDSPReal.cs` | 573 |
-| `ProcessMicInput` | `VoiceChatManager` | `short[] ProcessMicInput(short[] rawInput)` | `YamaEngine/Audio/AudioMixer.cs` | 130 |
+| `ProcessMicInput` | `VoiceChatManager` | `short[] ProcessMicInput(short[] rawInput)` | `YamaEngine/Audio/AudioMixer.cs` | 129 |
 | `ProcessMix` | `AudioMixer` | `void ProcessMix(float[] outputBuffer, int channels, int sampleRate)` | `YamaEngine/Audio/AudioMixerSystem.cs` | 752 |
 | `ProcessStereo` | `AlgorithmicReverb` | `void ProcessStereo(float[] inputLeft, float[] inputRight,` | `YamaEngine/Audio/AudioSpatialReal.cs` | 799 |
 | `Progress` | `AudioVoice` | `float Progress` | `YamaEngine/Audio/AudioCoreSystem.cs` | 121 |
@@ -1627,7 +1627,7 @@
 | `Q` | `EQBand` | `float Q = 1f` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 330 |
 | `QDelta` | `VorbisCodebook` | `long QMin, QDelta` | `YamaEngine/Audio/VorbisDecoder.cs` | 338 |
 | `QSequenceP` | `VorbisCodebook` | `int QQuant, QSequenceP` | `YamaEngine/Audio/VorbisDecoder.cs` | 339 |
-| `Quality` | `AudioStreamResampler` | `ResampleQuality Quality` | `YamaEngine/Audio/AudioDecoderReal.cs` | 570 |
+| `Quality` | `AudioStreamResampler` | `ResampleQuality Quality` | `YamaEngine/Audio/AudioDecoderReal.cs` | 569 |
 | `QuantList` | `VorbisCodebook` | `int[] QuantList` | `YamaEngine/Audio/VorbisDecoder.cs` | 340 |
 | `QuantQ` | `VorbisCodebook` | `int Posts, QuantQ` | `YamaEngine/Audio/VorbisDecoder.cs` | 747 |
 | `RMS` | `AudioDSP` | `static float RMS(float[] buf)` | `YamaEngine/Audio/AudioDSP.cs` | 167 |
@@ -1643,7 +1643,7 @@
 | `Rate` | `AudioPhaser` | `float Rate` | `YamaEngine/Audio/AudioEffectSystem.cs` | 814 |
 | `Rate` | `ChorusEffect` | `float Rate = 1.5f` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 573 |
 | `Ratio` | `AudioCompressor` | `float Ratio` | `YamaEngine/Audio/AudioEffectSystem.cs` | 323 |
-| `Ratio` | `AudioStreamResampler` | `double Ratio` | `YamaEngine/Audio/AudioDecoderReal.cs` | 569 |
+| `Ratio` | `AudioStreamResampler` | `double Ratio` | `YamaEngine/Audio/AudioDecoderReal.cs` | 568 |
 | `Ratio` | `Compressor` | `double Ratio` | `YamaEngine/Audio/AudioDSPReal.cs` | 1236 |
 | `Ratio` | `CompressorEffect` | `float Ratio = 4f` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 455 |
 | `Ratio` | `Expander` | `double Ratio` | `YamaEngine/Audio/AudioDSPReal.cs` | 1384 |
@@ -1659,7 +1659,7 @@
 | `ReadBitsSigned` | `FlacInfo` | `int ReadBitsSigned(int n)` | `YamaEngine/Audio/FlacDecoder.cs` | 203 |
 | `ReadBitsSigned` | `VorbisInfo` | `int ReadBitsSigned(int n)` | `YamaEngine/Audio/VorbisDecoder.cs` | 297 |
 | `ReadFrame` | `AudioBuffer` | `int ReadFrame(float[] outputInterleaved, int maxFrames)` | `YamaEngine/Audio/AudioDSPReal.cs` | 140 |
-| `ReadPosition` | `Grain` | `int ReadPosition` | `YamaEngine/Audio/AudioSynthReal.cs` | 1109 |
+| `ReadPosition` | `Grain` | `int ReadPosition` | `YamaEngine/Audio/AudioSynthReal.cs` | 1107 |
 | `ReadRice` | `FlacInfo` | `int ReadRice(int k)` | `YamaEngine/Audio/FlacDecoder.cs` | 215 |
 | `ReadSamples` | `AudioSource` | `bool ReadSamples(float[] outputBuffer, int frames, int channels)` | `YamaEngine/Audio/AudioSource.cs` | 30 |
 | `ReadSamples` | `AudioStream` | `abstract int ReadSamples(float[] buffer, int offset, int count)` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 174 |
@@ -1684,13 +1684,13 @@
 | `RegisterEvent` | `AudioEventManager` | `void RegisterEvent(AudioEvent audioEvent)` | `YamaEngine/Audio/AudioEventSystem.cs` | 778 |
 | `RegisterInstance` | `SoundConcurrencyManager` | `void RegisterInstance(AudioInstance inst, SoundConcurrency concurrency,` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 790 |
 | `RegisterSettings` | `SoundConcurrencyManager` | `void RegisterSettings(SoundConcurrency concurrency)` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 782 |
-| `RegisterStreamingClip` | `StreamingAudioManager` | `void RegisterStreamingClip(string name, string filePath, float duration, int channels = 2)` | `YamaEngine/Audio/AudioMixer.cs` | 98 |
+| `RegisterStreamingClip` | `StreamingAudioManager` | `void RegisterStreamingClip(string name, string filePath, float duration, int channels = 2)` | `YamaEngine/Audio/AudioMixer.cs` | 97 |
 | `RegisterSwitch` | `AudioEventManager` | `void RegisterSwitch(AudioSwitch audioSwitch)` | `YamaEngine/Audio/AudioEventSystem.cs` | 784 |
 | `RegisterTime` | `InstanceSpatialState` | `DateTime RegisterTime` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 879 |
 | `Release` | `AudioBankReference` | `void Release()` | `YamaEngine/Audio/AudioBankSystem.cs` | 399 |
 | `Release` | `AudioBufferPool` | `void Release(float[] buffer)` | `YamaEngine/Audio/AudioCoreSystem.cs` | 559 |
 | `Release` | `CompressorEffect` | `float Release = 0.1f` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 459 |
-| `Release` | `SynthPatch` | `double Release` | `YamaEngine/Audio/AudioSynthReal.cs` | 836 |
+| `Release` | `SynthPatch` | `double Release` | `YamaEngine/Audio/AudioSynthReal.cs` | 834 |
 | `ReleaseBank` | `AudioBankManager` | `void ReleaseBank(string bankName)` | `YamaEngine/Audio/AudioBankSystem.cs` | 556 |
 | `ReleaseGain` | `TransientDesigner` | `double ReleaseGain` | `YamaEngine/Audio/AudioDSPReal.cs` | 1652 |
 | `ReleaseTime` | `ADSR_Envelope` | `double ReleaseTime` | `YamaEngine/Audio/AudioSynthReal.cs` | 280 |
@@ -1714,8 +1714,8 @@
 | `Rent` | `AudioBufferPool` | `float[] Rent(int minSize)` | `YamaEngine/Audio/AudioCoreSystem.cs` | 577 |
 | `RequestBank` | `AudioBankManager` | `AudioBankReference? RequestBank(string bankName)` | `YamaEngine/Audio/AudioBankSystem.cs` | 542 |
 | `Resample` | `AudioDSP` | `static float[] Resample(float[] buf, int originalRate, int targetRate)` | `YamaEngine/Audio/AudioDSP.cs` | 153 |
-| `Resample` | `AudioStreamResampler` | `float[] Resample(float[] input, int channels = 1)` | `YamaEngine/Audio/AudioDecoderReal.cs` | 625 |
-| `ResampleBlock` | `AudioStreamResampler` | `int ResampleBlock(float[] input, int inputFrames, float[] output, int channels)` | `YamaEngine/Audio/AudioDecoderReal.cs` | 777 |
+| `Resample` | `AudioStreamResampler` | `float[] Resample(float[] input, int channels = 1)` | `YamaEngine/Audio/AudioDecoderReal.cs` | 623 |
+| `ResampleBlock` | `AudioStreamResampler` | `int ResampleBlock(float[] input, int inputFrames, float[] output, int channels)` | `YamaEngine/Audio/AudioDecoderReal.cs` | 775 |
 | `Reset` | `ADSR_Envelope` | `void Reset()` | `YamaEngine/Audio/AudioSynthReal.cs` | 420 |
 | `Reset` | `AirAbsorption` | `void Reset()` | `YamaEngine/Audio/AudioSpatialReal.cs` | 440 |
 | `Reset` | `AlgorithmicReverb` | `void Reset()` | `YamaEngine/Audio/AudioSpatialReal.cs` | 847 |
@@ -1741,7 +1741,7 @@
 | `Reset` | `AudioPhaser` | `override void Reset()` | `YamaEngine/Audio/AudioEffectSystem.cs` | 867 |
 | `Reset` | `AudioPitchShifter` | `override void Reset()` | `YamaEngine/Audio/AudioEffectSystem.cs` | 998 |
 | `Reset` | `AudioReverb` | `override void Reset()` | `YamaEngine/Audio/AudioEffectSystem.cs` | 587 |
-| `Reset` | `AudioStreamResampler` | `void Reset()` | `YamaEngine/Audio/AudioDecoderReal.cs` | 807 |
+| `Reset` | `AudioStreamResampler` | `void Reset()` | `YamaEngine/Audio/AudioDecoderReal.cs` | 805 |
 | `Reset` | `AudioSyncMarker` | `void Reset()` | `YamaEngine/Audio/AudioSyncSystem.cs` | 99 |
 | `Reset` | `AudioTimeline` | `void Reset()` | `YamaEngine/Audio/AudioSyncSystem.cs` | 460 |
 | `Reset` | `BandAnalyzer` | `void Reset()` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 354 |
@@ -1761,9 +1761,9 @@
 | `Reset` | `EQFilterType` | `override void Reset()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 441 |
 | `Reset` | `Expander` | `void Reset()` | `YamaEngine/Audio/AudioDSPReal.cs` | 1443 |
 | `Reset` | `FadeCurve` | `void Reset()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1412 |
-| `Reset` | `FilterMode` | `void Reset()` | `YamaEngine/Audio/AudioSynthReal.cs` | 686 |
+| `Reset` | `FilterMode` | `void Reset()` | `YamaEngine/Audio/AudioSynthReal.cs` | 685 |
 | `Reset` | `FrameInfo` | `void Reset()` | `YamaEngine/Audio/Mp3Decoder.cs` | 342 |
-| `Reset` | `GranularSynth` | `void Reset()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1337 |
+| `Reset` | `GranularSynth` | `void Reset()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1335 |
 | `Reset` | `HRTFConvolver` | `void Reset()` | `YamaEngine/Audio/AudioSpatialReal.cs` | 199 |
 | `Reset` | `HRTFData` | `void Reset()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 159 |
 | `Reset` | `LFO` | `void Reset()` | `YamaEngine/Audio/AudioSynthReal.cs` | 555 |
@@ -1783,16 +1783,16 @@
 | `Reset` | `ReverbEffectAdapter` | `void Reset()` | `YamaEngine/Audio/AudioMixerReal.cs` | 942 |
 | `Reset` | `SpatialAudioProcessor` | `void Reset()` | `YamaEngine/Audio/AudioSpatialReal.cs` | 1146 |
 | `Reset` | `StreamingAudioSource` | `void Reset()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1345 |
-| `Reset` | `SynthVoice` | `void Reset()` | `YamaEngine/Audio/AudioSynthReal.cs` | 811 |
-| `Reset` | `Synthesizer` | `void Reset()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1086 |
+| `Reset` | `SynthVoice` | `void Reset()` | `YamaEngine/Audio/AudioSynthReal.cs` | 809 |
+| `Reset` | `Synthesizer` | `void Reset()` | `YamaEngine/Audio/AudioSynthReal.cs` | 1084 |
 | `Reset` | `TransientDesigner` | `void Reset()` | `YamaEngine/Audio/AudioDSPReal.cs` | 1718 |
 | `Reset` | `VUMeter` | `void Reset()` | `YamaEngine/Audio/AudioMixerSystem.cs` | 607 |
 | `Reset` | `VorbisInfo` | `void Reset()` | `YamaEngine/Audio/VorbisDecoder.cs` | 113 |
 | `ResetAdjusters` | `SoundClassTree` | `void ResetAdjusters()` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 586 |
 | `Residuesubmap` | `VorbisCodebook` | `int[] Floorsubmap, Residuesubmap` | `YamaEngine/Audio/VorbisDecoder.cs` | 1361 |
 | `Resolution` | `SoundConcurrency` | `ConcurrencyResolution Resolution = ConcurrencyResolution.StopOldest` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 756 |
-| `Resonance` | `FilterMode` | `double Resonance` | `YamaEngine/Audio/AudioSynthReal.cs` | 591 |
-| `Resonance` | `SynthPatch` | `double Resonance` | `YamaEngine/Audio/AudioSynthReal.cs` | 838 |
+| `Resonance` | `FilterMode` | `double Resonance` | `YamaEngine/Audio/AudioSynthReal.cs` | 590 |
+| `Resonance` | `SynthPatch` | `double Resonance` | `YamaEngine/Audio/AudioSynthReal.cs` | 836 |
 | `Resume` | `AdvancedAudioEngine` | `void Resume(Guid instanceId)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 2031 |
 | `Resume` | `AudioEventInstance` | `void Resume()` | `YamaEngine/Audio/AudioEventSystem.cs` | 658 |
 | `Resume` | `AudioSourceInstance` | `void Resume()` | `YamaEngine/Audio/AudioMixer.cs` | 48 |
@@ -1869,13 +1869,13 @@
 | `SampleRate` | `SoftwareAudioBackend` | `int SampleRate` | `YamaEngine/Audio/SoftwareAudioBackend.cs` | 34 |
 | `SampleRate` | `SpectrumAnalyzer` | `double SampleRate` | `YamaEngine/Audio/AudioDSPReal.cs` | 1013 |
 | `SampleRate` | `StreamingAudioSource` | `int SampleRate = 48000` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1290 |
-| `SampleRate` | `VoiceChatManager` | `int SampleRate` | `YamaEngine/Audio/AudioMixer.cs` | 128 |
+| `SampleRate` | `VoiceChatManager` | `int SampleRate` | `YamaEngine/Audio/AudioMixer.cs` | 127 |
 | `SampleRate` | `VorbisInfo` | `int SampleRate` | `YamaEngine/Audio/VorbisDecoder.cs` | 37 |
 | `SampleRate` | `WasapiAudioOutput` | `int SampleRate` | `YamaEngine/Audio/WasapiAudioOutput.cs` | 110 |
 | `SampleRate` | `WavInfo` | `int SampleRate` | `YamaEngine/Audio/AudioDecoderReal.cs` | 35 |
 | `Samples` | `AudioClipData` | `int Channels; public float[]? Samples` | `YamaEngine/Audio/AudioMixer.cs` | 13 |
 | `Samples` | `AudioSampleClip` | `float[] Samples = Array.Empty<float>()` | `YamaEngine/Audio/AudioSource.cs` | 92 |
-| `Samples` | `Grain` | `float[] Samples` | `YamaEngine/Audio/AudioSynthReal.cs` | 1102 |
+| `Samples` | `Grain` | `float[] Samples` | `YamaEngine/Audio/AudioSynthReal.cs` | 1100 |
 | `SamplesPerFrame` | `Mp3Info` | `int SamplesPerFrame` | `YamaEngine/Audio/Mp3Decoder.cs` | 55 |
 | `SaveSnapshot` | `AudioMixer` | `MixerSnapshot SaveSnapshot(string name)` | `YamaEngine/Audio/AudioMixerSystem.cs` | 683 |
 | `ScalefacCompress` | `FrameInfo` | `int Part23Length, BigValues, ScalefacCompress` | `YamaEngine/Audio/Mp3Decoder.cs` | 540 |
@@ -1938,7 +1938,7 @@
 | `SetParameters` | `OnePoleType` | `void SetParameters(double cutoff, OnePoleType type)` | `YamaEngine/Audio/AudioDSPReal.cs` | 483 |
 | `SetPhase` | `Oscillator` | `void SetPhase(double phase)` | `YamaEngine/Audio/AudioSynthReal.cs` | 235 |
 | `SetPitchAdjuster` | `SoundClassTree` | `void SetPitchAdjuster(string name, float adjuster)` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 563 |
-| `SetPlaybackPosition` | `GranularSynth` | `void SetPlaybackPosition(double position)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1331 |
+| `SetPlaybackPosition` | `GranularSynth` | `void SetPlaybackPosition(double position)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1329 |
 | `SetPosition` | `AudioBeatTracker` | `void SetPosition(double timeSeconds)` | `YamaEngine/Audio/AudioSyncSystem.cs` | 185 |
 | `SetPreDelay` | `AlgorithmicReverb` | `void SetPreDelay(double seconds)` | `YamaEngine/Audio/AudioSpatialReal.cs` | 764 |
 | `SetSample` | `AudioBuffer` | `void SetSample(int channel, int frame, float value)` | `YamaEngine/Audio/AudioDSPReal.cs` | 128 |
@@ -1949,14 +1949,14 @@
 | `SetSampleRate` | `Compressor` | `void SetSampleRate(double sampleRate)` | `YamaEngine/Audio/AudioDSPReal.cs` | 1262 |
 | `SetSampleRate` | `DSPChain` | `void SetSampleRate(int sampleRate)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 672 |
 | `SetSampleRate` | `DSPNode` | `virtual void SetSampleRate(int sampleRate)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 186 |
-| `SetSampleRate` | `FilterMode` | `void SetSampleRate(double sampleRate)` | `YamaEngine/Audio/AudioSynthReal.cs` | 610 |
+| `SetSampleRate` | `FilterMode` | `void SetSampleRate(double sampleRate)` | `YamaEngine/Audio/AudioSynthReal.cs` | 609 |
 | `SetSampleRate` | `LFO` | `void SetSampleRate(double sampleRate)` | `YamaEngine/Audio/AudioSynthReal.cs` | 485 |
 | `SetSampleRate` | `LevelMeter` | `void SetSampleRate(double sampleRate)` | `YamaEngine/Audio/AudioMixerReal.cs` | 134 |
 | `SetSampleRate` | `LinkwitzRileyFilter` | `void SetSampleRate(double sampleRate)` | `YamaEngine/Audio/AudioDSPReal.cs` | 584 |
 | `SetSampleRate` | `Oscillator` | `void SetSampleRate(double sampleRate)` | `YamaEngine/Audio/AudioSynthReal.cs` | 116 |
 | `SetSampleRate` | `ReverbEffect` | `override void SetSampleRate(int sampleRate)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 255 |
-| `SetSampleRate` | `SynthVoice` | `void SetSampleRate(double sampleRate)` | `YamaEngine/Audio/AudioSynthReal.cs` | 728 |
-| `SetSampleRate` | `Synthesizer` | `void SetSampleRate(double sampleRate)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1079 |
+| `SetSampleRate` | `SynthVoice` | `void SetSampleRate(double sampleRate)` | `YamaEngine/Audio/AudioSynthReal.cs` | 726 |
+| `SetSampleRate` | `Synthesizer` | `void SetSampleRate(double sampleRate)` | `YamaEngine/Audio/AudioSynthReal.cs` | 1077 |
 | `SetSolo` | `SoundClassTree` | `void SetSolo(string name, bool solo)` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 574 |
 | `SetSoundClassMuted` | `AdvancedAudioEngine` | `void SetSoundClassMuted(string soundClassName, bool muted)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 2231 |
 | `SetSoundClassPaused` | `AdvancedAudioEngine` | `void SetSoundClassPaused(string soundClassName, bool paused)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 2237 |
@@ -2101,7 +2101,7 @@
 | `StopInstance` | `FMODAudioSystem` | `void StopInstance(Guid instanceId, bool immediate = false)` | `YamaEngine/Audio/FMODAudioSystem.cs` | 441 |
 | `StopInstance` | `SoundAttenuationSystem` | `void StopInstance(Guid instanceId, float fadeOut = 0f)` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1657 |
 | `Stream` | `StreamDecodeTask` | `AudioStream? Stream` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 489 |
-| `StreamChunk` | `StreamingAudioManager` | `float[] StreamChunk(string name, int chunkIndex, int chunkSize)` | `YamaEngine/Audio/AudioMixer.cs` | 106 |
+| `StreamChunk` | `StreamingAudioManager` | `float[] StreamChunk(string name, int chunkIndex, int chunkSize)` | `YamaEngine/Audio/AudioMixer.cs` | 105 |
 | `StreamMd5` | `FlacDecoder` | `byte[] StreamMd5` | `YamaEngine/Audio/FlacDecoder.cs` | 32 |
 | `StreamingAudioSource` | `StreamingAudioSource` | `StreamingAudioSource(string filePath, float duration)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1303 |
 | `StreamingSourceCount` | `AdvancedAudioEngine` | `int StreamingSourceCount` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1598 |
@@ -2119,7 +2119,7 @@
 | `SubmittedBufferCount` | `SoftwareAudioBackend` | `long SubmittedBufferCount` | `YamaEngine/Audio/SoftwareAudioBackend.cs` | 40 |
 | `Surround51ToStereo` | `ChannelMapper` | `static void Surround51ToStereo(float[] fl, float[] fr, float[] fc, float[] lfe,` | `YamaEngine/Audio/AudioSpatialReal.cs` | 938 |
 | `Surround71ToStereo` | `ChannelMapper` | `static void Surround71ToStereo(float[] fl, float[] fr, float[] fc, float[] lfe,` | `YamaEngine/Audio/AudioSpatialReal.cs` | 959 |
-| `Sustain` | `SynthPatch` | `double Sustain` | `YamaEngine/Audio/AudioSynthReal.cs` | 835 |
+| `Sustain` | `SynthPatch` | `double Sustain` | `YamaEngine/Audio/AudioSynthReal.cs` | 833 |
 | `SustainLevel` | `ADSR_Envelope` | `double SustainLevel` | `YamaEngine/Audio/AudioSynthReal.cs` | 279 |
 | `SwitchDevice` | `AudioEngine` | `bool SwitchDevice(AudioDevice device)` | `YamaEngine/Audio/AudioCoreSystem.cs` | 774 |
 | `SwitchDevice` | `CoreAudioBackend` | `bool SwitchDevice(AudioDevice device)` | `YamaEngine/Audio/AudioCoreSystem.cs` | 398 |
@@ -2127,10 +2127,10 @@
 | `SwitchDevice` | `XAudio2Backend` | `bool SwitchDevice(AudioDevice device)` | `YamaEngine/Audio/AudioCoreSystem.cs` | 290 |
 | `SwitchId` | `AudioSwitch` | `string SwitchId` | `YamaEngine/Audio/AudioEventSystem.cs` | 228 |
 | `SyncClassVolumesToBuses` | `SoundAttenuationSystem` | `void SyncClassVolumesToBuses()` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1647 |
-| `SynthPatch` | `SynthPatch` | `SynthPatch()` | `YamaEngine/Audio/AudioSynthReal.cs` | 845 |
-| `SynthVoice` | `SynthVoice` | `SynthVoice(double sampleRate = 44100.0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 715 |
+| `SynthPatch` | `SynthPatch` | `SynthPatch()` | `YamaEngine/Audio/AudioSynthReal.cs` | 843 |
+| `SynthVoice` | `SynthVoice` | `SynthVoice(double sampleRate = 44100.0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 713 |
 | `SynthesizeRange` | `PcmSampleUtils` | `static float[] SynthesizeRange(float startTime, float volume, int sampleRate, int count)` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 223 |
-| `Synthesizer` | `Synthesizer` | `Synthesizer(int maxVoices = 16, double sampleRate = 44100.0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 887 |
+| `Synthesizer` | `Synthesizer` | `Synthesizer(int maxVoices = 16, double sampleRate = 44100.0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 885 |
 | `SystemVolume` | `MasterBus` | `float SystemVolume` | `YamaEngine/Audio/AudioMixerSystem.cs` | 258 |
 | `TableSelect` | `FrameInfo` | `readonly int[] TableSelect = new int[3]` | `YamaEngine/Audio/Mp3Decoder.cs` | 542 |
 | `TargetBufferSeconds` | `NetworkStreamAudio` | `float TargetBufferSeconds` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 329 |
@@ -2175,7 +2175,7 @@
 | `TotalRenderedSamples` | `SoftwareAudioBackend` | `long TotalRenderedSamples` | `YamaEngine/Audio/SoftwareAudioBackend.cs` | 43 |
 | `TotalSamples` | `FlacInfo` | `long TotalSamples` | `YamaEngine/Audio/FlacDecoder.cs` | 42 |
 | `TotalSamples` | `MemoryStreamAudio` | `int TotalSamples` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 408 |
-| `TotalStreamedBytes` | `StreamingAudioManager` | `long TotalStreamedBytes` | `YamaEngine/Audio/AudioMixer.cs` | 96 |
+| `TotalStreamedBytes` | `StreamingAudioManager` | `long TotalStreamedBytes` | `YamaEngine/Audio/AudioMixer.cs` | 95 |
 | `Track` | `Mp3Info` | `int Track` | `YamaEngine/Audio/Mp3Decoder.cs` | 63 |
 | `TransientDesigner` | `TransientDesigner` | `TransientDesigner(double sampleRate = 44100.0)` | `YamaEngine/Audio/AudioDSPReal.cs` | 1654 |
 | `TransitionDuration` | `MixerSnapshot` | `float TransitionDuration` | `YamaEngine/Audio/AudioMixerSystem.cs` | 403 |
@@ -2252,7 +2252,7 @@
 | `UsedBytes` | `AudioMemoryPool` | `long UsedBytes` | `YamaEngine/Audio/AudioBankSystem.cs` | 144 |
 | `UsedEntries` | `VorbisCodebook` | `int UsedEntries` | `YamaEngine/Audio/VorbisDecoder.cs` | 342 |
 | `UserData` | `AudioSyncMarker` | `Dictionary<string, string> UserData` | `YamaEngine/Audio/AudioSyncSystem.cs` | 83 |
-| `VCF` | `FilterMode` | `VCF(double sampleRate = 44100.0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 597 |
+| `VCF` | `FilterMode` | `VCF(double sampleRate = 44100.0)` | `YamaEngine/Audio/AudioSynthReal.cs` | 596 |
 | `Value` | `AudioBus` | `AudioBus Value` | `YamaEngine/Audio/AudioMixerSystem.cs` | 182 |
 | `Vector3` | `SoundAttenuationSettings` | `Vector3 ShapeExtents = new Vector3(100f, 100f, 100f)` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 221 |
 | `Vector3` | `SoundAttenuationSettings` | `Vector3 ConeForward = new Vector3(0f, 0f, -1f)` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 227 |
@@ -2265,7 +2265,7 @@
 | `Velocity` | `AudioVoice` | `Vector3 Velocity` | `YamaEngine/Audio/AudioCoreSystem.cs` | 127 |
 | `Velocity` | `FMODAudioInstance` | `Vector3 Velocity` | `YamaEngine/Audio/FMODAudioSystem.cs` | 169 |
 | `Velocity` | `FMOD_3D_ATTRIBUTES` | `Vector3 Velocity` | `YamaEngine/Audio/FMODAudioSystem.cs` | 135 |
-| `Velocity` | `SynthVoice` | `double Velocity` | `YamaEngine/Audio/AudioSynthReal.cs` | 709 |
+| `Velocity` | `SynthVoice` | `double Velocity` | `YamaEngine/Audio/AudioSynthReal.cs` | 707 |
 | `Vendor` | `VorbisInfo` | `string Vendor` | `YamaEngine/Audio/VorbisDecoder.cs` | 45 |
 | `Version` | `Mp3Info` | `MpegVersion Version` | `YamaEngine/Audio/Mp3Decoder.cs` | 49 |
 | `Virtualization` | `SoundAttenuationSystem` | `VoiceVirtualizationSystem Virtualization` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1381 |
@@ -2296,7 +2296,7 @@
 | `Volume` | `AudioVoice` | `float Volume` | `YamaEngine/Audio/AudioCoreSystem.cs` | 106 |
 | `Volume` | `FMODAudioInstance` | `float Volume` | `YamaEngine/Audio/FMODAudioSystem.cs` | 170 |
 | `Volume` | `FMODBus` | `float Volume` | `YamaEngine/Audio/FMODAudioSystem.cs` | 204 |
-| `Volume` | `Grain` | `double Volume` | `YamaEngine/Audio/AudioSynthReal.cs` | 1107 |
+| `Volume` | `Grain` | `double Volume` | `YamaEngine/Audio/AudioSynthReal.cs` | 1105 |
 | `Volume` | `SoundClass` | `float Volume = 1f` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 469 |
 | `Volume` | `SoundClassEntry` | `float Volume = 1f` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1001 |
 | `Volume` | `SoundCueResult` | `float Volume = 1f` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1157 |
@@ -2320,7 +2320,7 @@
 | `Width` | `AlgorithmicReverb` | `double Width` | `YamaEngine/Audio/AudioSpatialReal.cs` | 711 |
 | `Window` | `AudioAnalysisPipeline` | `WindowType Window = WindowType.Hann` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1278 |
 | `Window` | `AudioFingerprinter` | `WindowType Window = WindowType.Hann` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1150 |
-| `Window` | `Grain` | `double[] Window` | `YamaEngine/Audio/AudioSynthReal.cs` | 1108 |
+| `Window` | `Grain` | `double[] Window` | `YamaEngine/Audio/AudioSynthReal.cs` | 1106 |
 | `WorldToLocal` | `AudioListener` | `Vector3 WorldToLocal(Vector3 worldPos)` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 171 |
 | `Write` | `RingBuffer` | `int Write(float[] data, int offset, int count)` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 95 |
 | `Write` | `StreamingAudioSource` | `int Write(float[] input, int count)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1332 |

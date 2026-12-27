@@ -346,7 +346,7 @@
    "ret": "void",
    "name": "YamaEngine.Audio.Audio3DSpatializer.SetListener#0",
    "file": "YamaEngine/Audio/AudioMixer.cs",
-   "lines": 153,
+   "lines": 152,
    "domain": "Audio",
    "candidates": 10
   },
@@ -358,7 +358,7 @@
    "ret": "float",
    "name": "YamaEngine.Audio.Audio3DSpatializer.CalculateDoppler#1",
    "file": "YamaEngine/Audio/AudioMixer.cs",
-   "lines": 153,
+   "lines": 152,
    "domain": "Audio",
    "candidates": 10
   },
@@ -370,7 +370,7 @@
    "ret": "void",
    "name": "YamaEngine.Audio.StreamingAudioManager.RegisterStreamingClip#2",
    "file": "YamaEngine/Audio/AudioMixer.cs",
-   "lines": 153,
+   "lines": 152,
    "domain": "Audio",
    "candidates": 10
   },
@@ -382,7 +382,7 @@
    "ret": "float[]",
    "name": "YamaEngine.Audio.StreamingAudioManager.StreamChunk#3",
    "file": "YamaEngine/Audio/AudioMixer.cs",
-   "lines": 153,
+   "lines": 152,
    "domain": "Audio",
    "candidates": 10
   },
@@ -394,7 +394,7 @@
    "ret": "short[]",
    "name": "YamaEngine.Audio.VoiceChatManager.GetNextFrame#4",
    "file": "YamaEngine/Audio/AudioMixer.cs",
-   "lines": 153,
+   "lines": 152,
    "domain": "Audio",
    "candidates": 10
   },
@@ -406,7 +406,7 @@
    "ret": "bool",
    "name": "YamaEngine.Audio.AudioSourceInstance.IsFinished#5",
    "file": "YamaEngine/Audio/AudioMixer.cs",
-   "lines": 153,
+   "lines": 152,
    "domain": "Audio",
    "candidates": 10
   },
@@ -418,7 +418,7 @@
    "ret": "int",
    "name": "YamaEngine.Audio.StreamingAudioManager.ActiveStreams#6",
    "file": "YamaEngine/Audio/AudioMixer.cs",
-   "lines": 153,
+   "lines": 152,
    "domain": "Audio",
    "candidates": 10
   },

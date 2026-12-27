@@ -236,7 +236,7 @@ A2 的实现获得真实编译引用，但引用只来自 typeof / 按名装配�
   18 组均有执行证据。Godot 5.0 官方无具体时间表（最新稳定 4.8 / 4.9-dev1 开发中），
   矩阵以 4.x 功能面为可核对基准，**不宣称打平**；静态证据不等于运行时画质、性能或生产可用性。
 - 本轮改动全部在工作区，未提交、未推送；云端 CI 与 release 正文未改动。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856398 行 / 广口径(A+T) = 869748 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856393 行 / 广口径(A+T) = 869743 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ## 16. 多条目执行 / 分帧调度 / 功能点级台账（2026-12-25 / 本地扩展，未提交）
 
@@ -525,5 +525,13 @@ run 596 暴露 `EntityQueryCache.cs` 整段被注释的缓存失效实现与幻�
 run 597 出现 8 条 CS0414 + 2 条 CS0169，按第 10 批口径删除并逐项登记缺口于
 `docs/UNWIRED_SURFACE_LEDGER.md`；`PhysicsPipeline.Dispose()` 改为诚实的空契约。
 期间外部提交 `964d70b`（PR #180）已 fast-forward 合入。累计 11 批 / 109 条实证警告
+处置 + 1 条编译错误修复。边界不变：0xC0000005、性能与出图基线、workflow 落地
+仍是独立待办；剩余警告总量不静态估计。
+
+## 33. 第 12 批：空壳 API 诚实化（2026-12-27）
+
+run 601 再给 10 条 CS0414，删除字段、全部赋值与多变量声明整行；`CameraNoise()`、
+`InvalidateHighlighting()`、`Initialize()` 三个空壳 API 保留并注明未接线，不伪装实现。
+逐项缺口见 `docs/UNWIRED_SURFACE_LEDGER.md` 第 12 批表。累计 12 批 / 119 条实证警告
 处置 + 1 条编译错误修复。边界不变：0xC0000005、性能与出图基线、workflow 落地
 仍是独立待办；剩余警告总量不静态估计。

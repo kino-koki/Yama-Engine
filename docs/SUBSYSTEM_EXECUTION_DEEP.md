@@ -11,7 +11,7 @@
 - `im`：`new` 具体类型（显式安全构造或隐式无参构造）后调用 public 实例方法；
 - `ip`：`new` 具体类型后读取 public 实例属性，或 `default(struct)` 的 readonly 字段。
 
-- 新增覆盖 **73** 文件 / **39836** 行，共 **350** 条真实执行；
+- 新增覆盖 **73** 文件 / **39835** 行，共 **350** 条真实执行；
   候选未覆盖文件 91 个，其中 {'CI 实测诊断排除': 21, '无安全执行入口': 17, 'CI 全文件排除': 1}；每文件最多 12 条、ip 最多 2 条
 - 执行方式分布：{'sm': 38, 'im': 232, 'ip': 80}；覆盖子系统域 **26** 个
 
@@ -63,13 +63,13 @@
 | Assets | `YamaEngine/Assets/Importers/AnimationImporter.cs` | 1255 | ip | `YamaEngine.Assets.Importers.AnimationImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.AnimationImporterAdapter().SupportedExtensions` |
 | Assets | `YamaEngine/Assets/Importers/PLYImporter.cs` | 949 | ip | `YamaEngine.Assets.Importers.PLYImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.PLYImporterAdapter().SupportedExtensions` |
 | Assets | `YamaEngine/Assets/Importers/STLImporter.cs` | 619 | ip | `YamaEngine.Assets.Importers.STLImporterAdapter.SupportedExtensions` | `new global::YamaEngine.Assets.Importers.STLImporterAdapter().SupportedExtensions` |
-| Audio | `YamaEngine/Audio/AudioMixer.cs` | 153 | im | `YamaEngine.Audio.Audio3DSpatializer.SetListener` | `new global::YamaEngine.Audio.Audio3DSpatializer().SetListener(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)` |
-| Audio | `YamaEngine/Audio/AudioMixer.cs` | 153 | im | `YamaEngine.Audio.Audio3DSpatializer.CalculateDoppler` | `new global::YamaEngine.Audio.Audio3DSpatializer().CalculateDoppler(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, 1f)` |
-| Audio | `YamaEngine/Audio/AudioMixer.cs` | 153 | im | `YamaEngine.Audio.StreamingAudioManager.RegisterStreamingClip` | `new global::YamaEngine.Audio.StreamingAudioManager().RegisterStreamingClip("{}", "{}", 1f, 1)` |
-| Audio | `YamaEngine/Audio/AudioMixer.cs` | 153 | im | `YamaEngine.Audio.StreamingAudioManager.StreamChunk` | `new global::YamaEngine.Audio.StreamingAudioManager().StreamChunk("{}", 1, 1)` |
-| Audio | `YamaEngine/Audio/AudioMixer.cs` | 153 | im | `YamaEngine.Audio.VoiceChatManager.GetNextFrame` | `new global::YamaEngine.Audio.VoiceChatManager().GetNextFrame()` |
-| Audio | `YamaEngine/Audio/AudioMixer.cs` | 153 | ip | `YamaEngine.Audio.AudioSourceInstance.IsFinished` | `new global::YamaEngine.Audio.AudioSourceInstance().IsFinished` |
-| Audio | `YamaEngine/Audio/AudioMixer.cs` | 153 | ip | `YamaEngine.Audio.StreamingAudioManager.ActiveStreams` | `new global::YamaEngine.Audio.StreamingAudioManager().ActiveStreams` |
+| Audio | `YamaEngine/Audio/AudioMixer.cs` | 152 | im | `YamaEngine.Audio.Audio3DSpatializer.SetListener` | `new global::YamaEngine.Audio.Audio3DSpatializer().SetListener(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One)` |
+| Audio | `YamaEngine/Audio/AudioMixer.cs` | 152 | im | `YamaEngine.Audio.Audio3DSpatializer.CalculateDoppler` | `new global::YamaEngine.Audio.Audio3DSpatializer().CalculateDoppler(global::System.Numerics.Vector3.One, global::System.Numerics.Vector3.One, 1f)` |
+| Audio | `YamaEngine/Audio/AudioMixer.cs` | 152 | im | `YamaEngine.Audio.StreamingAudioManager.RegisterStreamingClip` | `new global::YamaEngine.Audio.StreamingAudioManager().RegisterStreamingClip("{}", "{}", 1f, 1)` |
+| Audio | `YamaEngine/Audio/AudioMixer.cs` | 152 | im | `YamaEngine.Audio.StreamingAudioManager.StreamChunk` | `new global::YamaEngine.Audio.StreamingAudioManager().StreamChunk("{}", 1, 1)` |
+| Audio | `YamaEngine/Audio/AudioMixer.cs` | 152 | im | `YamaEngine.Audio.VoiceChatManager.GetNextFrame` | `new global::YamaEngine.Audio.VoiceChatManager().GetNextFrame()` |
+| Audio | `YamaEngine/Audio/AudioMixer.cs` | 152 | ip | `YamaEngine.Audio.AudioSourceInstance.IsFinished` | `new global::YamaEngine.Audio.AudioSourceInstance().IsFinished` |
+| Audio | `YamaEngine/Audio/AudioMixer.cs` | 152 | ip | `YamaEngine.Audio.StreamingAudioManager.ActiveStreams` | `new global::YamaEngine.Audio.StreamingAudioManager().ActiveStreams` |
 | Audio | `YamaEngine/Audio/AudioSoundSystem.cs` | 550 | im | `YamaEngine.Audio.Middleware.MWDistanceCurve.AddPoint` | `new global::YamaEngine.Audio.Middleware.MWDistanceCurve(default(global::YamaEngine.Audio.Middleware.MWCurveType)).AddPoint(1f, 1f)` |
 | Audio | `YamaEngine/Audio/AudioSoundSystem.cs` | 550 | im | `YamaEngine.Audio.Middleware.MWDistanceCurve.Evaluate` | `new global::YamaEngine.Audio.Middleware.MWDistanceCurve(default(global::YamaEngine.Audio.Middleware.MWCurveType)).Evaluate(1f)` |
 | Audio | `YamaEngine/Audio/AudioSoundSystem.cs` | 550 | im | `YamaEngine.Audio.Middleware.MWConeSettings.CalculateConeFactor` | `new global::YamaEngine.Audio.Middleware.MWConeSettings().CalculateConeFactor(1f)` |

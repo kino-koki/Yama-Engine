@@ -11,7 +11,7 @@
 | 类型声明 | 93 |
 | 公开/受保护成员 | 764 |
 | 带 XML/行注释的类型 | 93 |
-| 源码行数（含注释与空行） | 6692 |
+| 源码行数（含注释与空行） | 6694 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -24,7 +24,7 @@
 
 ### 源文件 `YamaEngine/Sequencer/CinemachineSystem.cs`
 
-该文件 1300 行；下列 20 个类型声明。
+该文件 1302 行；下列 20 个类型声明。
 文件级 using（3）：`System`, `System.Collections.Generic`, `System.Numerics`
 
 #### `YamaEngine.Sequencer.VirtualCameraState`
@@ -335,13 +335,13 @@
 | `float RotationIntensity` | 942 | summary>旋转噪声强度（度）。</summary> |
 | `float Frequency` | 945 | summary>频率。</summary> |
 | `List<NoiseLayer> Layers` | 948 | summary>多频率叠加层。</summary> |
-| `CameraNoise()` | 956 |  |
-| `(Vector3 position, Quaternion rotation) Evaluate(float deltaTime)` | 959 | summary>评估噪声偏移。</summary> |
+| `CameraNoise()` | 954 | summary>简易 Perlin 噪声状态。</summary> |
+| `(Vector3 position, Quaternion rotation) Evaluate(float deltaTime)` | 961 | summary>评估噪声偏移。</summary> |
 
 #### `YamaEngine.Sequencer.NoiseLayer`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Sequencer/CinemachineSystem.cs:1011`
+- 声明位置：`YamaEngine/Sequencer/CinemachineSystem.cs:1013`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Sequencer`
@@ -349,14 +349,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float PositionIntensity` | 1014 | summary>位置强度。</summary> |
-| `float RotationIntensity` | 1017 | summary>旋转强度。</summary> |
-| `float FrequencyMultiplier` | 1020 | summary>频率倍率。</summary> |
+| `float PositionIntensity` | 1016 | summary>位置强度。</summary> |
+| `float RotationIntensity` | 1019 | summary>旋转强度。</summary> |
+| `float FrequencyMultiplier` | 1022 | summary>频率倍率。</summary> |
 
 #### `YamaEngine.Sequencer.ImpulseListener`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Sequencer/CinemachineSystem.cs:1030`
+- 声明位置：`YamaEngine/Sequencer/CinemachineSystem.cs:1032`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Sequencer`
@@ -364,22 +364,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Channel` | 1033 | summary>频道名称（空字符串=所有频道）。</summary> |
-| `bool IsEnabled` | 1036 | summary>是否启用。</summary> |
-| `float Gain` | 1039 | summary>冲量增益。</summary> |
-| `bool UseDecay` | 1042 | summary>衰减模式。</summary> |
-| `Vector3 CurrentPositionOffset` | 1048 | summary>当前总冲量偏移。</summary> |
-| `Quaternion CurrentRotationOffset` | 1049 |  |
-| `void ReceiveImpulse(CameraShake shake, string channel = "")` | 1052 | summary>接收冲量事件。</summary> |
-| `void Update(float deltaTime)` | 1067 | summary>每帧更新。</summary> |
-| `CameraShake Shake` | 1095 |  |
-| `float RemainingTime` | 1096 |  |
-| `float TotalTime` | 1097 |  |
+| `string Channel` | 1035 | summary>频道名称（空字符串=所有频道）。</summary> |
+| `bool IsEnabled` | 1038 | summary>是否启用。</summary> |
+| `float Gain` | 1041 | summary>冲量增益。</summary> |
+| `bool UseDecay` | 1044 | summary>衰减模式。</summary> |
+| `Vector3 CurrentPositionOffset` | 1050 | summary>当前总冲量偏移。</summary> |
+| `Quaternion CurrentRotationOffset` | 1051 |  |
+| `void ReceiveImpulse(CameraShake shake, string channel = "")` | 1054 | summary>接收冲量事件。</summary> |
+| `void Update(float deltaTime)` | 1069 | summary>每帧更新。</summary> |
+| `CameraShake Shake` | 1097 |  |
+| `float RemainingTime` | 1098 |  |
+| `float TotalTime` | 1099 |  |
 
 #### `YamaEngine.Sequencer.CinemachineBrain`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Sequencer/CinemachineSystem.cs:1109`
+- 声明位置：`YamaEngine/Sequencer/CinemachineSystem.cs:1111`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.Sequencer`
@@ -387,21 +387,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `VirtualCamera? ActiveCamera` | 1118 | summary>当前输出相机。</summary> |
-| `VirtualCamera? FallbackCamera` | 1121 | summary>默认回退相机。</summary> |
-| `ImpulseListener ImpulseListener` | 1124 | summary>冲量监听器。</summary> |
-| `bool IsUserOverride` | 1127 | summary>用户控制覆盖状态。</summary> |
-| `float UserOverrideRecoveryDelay` | 1130 | summary>用户覆盖恢复延迟（秒）。</summary> |
-| `Action<Vector3, Quaternion, float>? ApplyToOutputCamera` | 1139 | summary>输出相机更新回调。</summary> |
-| `event Action<VirtualCamera?, VirtualCamera?>? OnCameraSwitch` | 1142 | summary>相机切换事件。</summary> |
-| `IReadOnlyList<VirtualCamera> Cameras` | 1145 | summary>获取所有相机（只读）。</summary> |
-| `CinemachineBrain()` | 1147 |  |
-| `void AddCamera(VirtualCamera camera)` | 1150 | summary>注册虚拟相机。</summary> |
-| `bool RemoveCamera(VirtualCamera camera)` | 1158 | summary>移除虚拟相机。</summary> |
-| `void TriggerImpulse(CameraShake shake, string channel = "")` | 1170 | summary>触发冲量事件（震动）。</summary> |
-| `void BeginUserOverride()` | 1176 | summary>开始用户控制覆盖。</summary> |
-| `void EndUserOverride()` | 1185 | summary>结束用户控制覆盖，恢复之前的相机。</summary> |
-| `void Update(float deltaTime)` | 1193 | summary>每帧更新大脑。</summary> |
+| `VirtualCamera? ActiveCamera` | 1120 | summary>当前输出相机。</summary> |
+| `VirtualCamera? FallbackCamera` | 1123 | summary>默认回退相机。</summary> |
+| `ImpulseListener ImpulseListener` | 1126 | summary>冲量监听器。</summary> |
+| `bool IsUserOverride` | 1129 | summary>用户控制覆盖状态。</summary> |
+| `float UserOverrideRecoveryDelay` | 1132 | summary>用户覆盖恢复延迟（秒）。</summary> |
+| `Action<Vector3, Quaternion, float>? ApplyToOutputCamera` | 1141 | summary>输出相机更新回调。</summary> |
+| `event Action<VirtualCamera?, VirtualCamera?>? OnCameraSwitch` | 1144 | summary>相机切换事件。</summary> |
+| `IReadOnlyList<VirtualCamera> Cameras` | 1147 | summary>获取所有相机（只读）。</summary> |
+| `CinemachineBrain()` | 1149 |  |
+| `void AddCamera(VirtualCamera camera)` | 1152 | summary>注册虚拟相机。</summary> |
+| `bool RemoveCamera(VirtualCamera camera)` | 1160 | summary>移除虚拟相机。</summary> |
+| `void TriggerImpulse(CameraShake shake, string channel = "")` | 1172 | summary>触发冲量事件（震动）。</summary> |
+| `void BeginUserOverride()` | 1178 | summary>开始用户控制覆盖。</summary> |
+| `void EndUserOverride()` | 1187 | summary>结束用户控制覆盖，恢复之前的相机。</summary> |
+| `void Update(float deltaTime)` | 1195 | summary>每帧更新大脑。</summary> |
 
 ### 源文件 `YamaEngine/Sequencer/SequenceAssetSystem.cs`
 

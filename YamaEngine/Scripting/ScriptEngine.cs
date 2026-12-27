@@ -349,10 +349,12 @@ namespace YamaEngine.Scripting
         /// <summary>是否启用热重载。</summary>
         public bool HotReloadEnabled { get; set; }
 
-        /// <summary>初始化脚本引擎。</summary>
-        public void Initialize() { _initialized = true; }
-
-        private bool _initialized;
+        /// <summary>初始化脚本引擎（构造已完成全部初始化，此处仅履行 API 契约）。</summary>
+        public void Initialize()
+        {
+            // 旧版在此写初始化标志但从未被读；构造已建 Loader/Registry，
+            // 无额外初始化门控，登记于 docs/UNWIRED_SURFACE_LEDGER.md 第 12 批。
+        }
 
         /// <summary>将宿主引擎 API 绑定到脚本运行时。</summary>
         public void BindEngineAPIs(object hostEngine) { _boundHost = hostEngine; }

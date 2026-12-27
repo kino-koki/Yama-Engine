@@ -16,11 +16,11 @@
 | 成员名 | 所属类型 | 签名 | 源文件 | 行 |
 | --- | --- | --- | --- | ---: |
 | `ActivationFadeTime` | `ParticleSection` | `double ActivationFadeTime` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 714 |
-| `ActiveCamera` | `CinemachineBrain` | `VirtualCamera? ActiveCamera` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1118 |
+| `ActiveCamera` | `CinemachineBrain` | `VirtualCamera? ActiveCamera` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1120 |
 | `ActiveChildCamera` | `StateDrivenCamera` | `VirtualCamera? ActiveChildCamera` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 702 |
 | `ActiveInstanceCount` | `SequenceAssetRegistry` | `int ActiveInstanceCount` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 855 |
 | `AddBinding` | `Sequence` | `void AddBinding(SequencerBinding binding)` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 734 |
-| `AddCamera` | `CinemachineBrain` | `void AddCamera(VirtualCamera camera)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1150 |
+| `AddCamera` | `CinemachineBrain` | `void AddCamera(VirtualCamera camera)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1152 |
 | `AddColorKey` | `MaterialSection` | `void AddColorKey(double time, Vector4 color)` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 587 |
 | `AddCurve` | `CurveEditor` | `void AddCurve(SequenceCurve curve)` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 1017 |
 | `AddDependency` | `SequenceAsset` | `void AddDependency(string assetPath)` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 143 |
@@ -54,7 +54,7 @@
 | `AnimationWeight` | `AnimationSection` | `float AnimationWeight` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 156 |
 | `ApplyLoopMode` | `SequencerTime` | `static double ApplyLoopMode(double time, double duration, SequenceLoopMode loopMode)` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 129 |
 | `ApplyShot` | `CinematicShotSection` | `Action<CinematicShotSection, float>? ApplyShot` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 887 |
-| `ApplyToOutputCamera` | `CinemachineBrain` | `Action<Vector3, Quaternion, float>? ApplyToOutputCamera` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1139 |
+| `ApplyToOutputCamera` | `CinemachineBrain` | `Action<Vector3, Quaternion, float>? ApplyToOutputCamera` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1141 |
 | `ApplyTransform` | `TransformSection` | `Action<object?, Vector3, Quaternion, Vector3>? ApplyTransform` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 44 |
 | `ArriveTangent` | `CurveKeyframe` | `float ArriveTangent` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 145 |
 | `Asset` | `SequencePreview` | `SequenceAsset? Asset` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 644 |
@@ -74,7 +74,7 @@
 | `BakeFrameRate` | `SequenceExportConfig` | `double BakeFrameRate` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 484 |
 | `BakeToAnimation` | `SequenceExport` | `static List<Dictionary<string, object>> BakeToAnimation(` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 576 |
 | `BaseInstance` | `InteractiveSequence` | `SequenceInstance? BaseInstance` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 699 |
-| `BeginUserOverride` | `CinemachineBrain` | `void BeginUserOverride()` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1176 |
+| `BeginUserOverride` | `CinemachineBrain` | `void BeginUserOverride()` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1178 |
 | `BestCamera` | `ClearShotCamera` | `VirtualCamera? BestCamera` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 755 |
 | `Binding` | `SequenceTrack` | `SequencerBinding? Binding` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 439 |
 | `BindingOverrides` | `SequenceInstance` | `Dictionary<string, object> BindingOverrides` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 284 |
@@ -95,11 +95,11 @@
 | `CalculateBlendWeights` | `TrackBlendingSystem` | `static void CalculateBlendWeights(List<SequenceSection> overlappingSections, double time)` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 1093 |
 | `CalculateLength` | `CurveEvaluator` | `static float CalculateLength(SequenceCurve curve, double startTime, double endTime, int steps = 100)` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 750 |
 | `CameraName` | `CameraSection` | `string CameraName` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 308 |
-| `CameraNoise` | `CameraNoise` | `CameraNoise()` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 956 |
+| `CameraNoise` | `CameraNoise` | `CameraNoise()` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 954 |
 | `CameraReference` | `CameraSection` | `object? CameraReference` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 305 |
 | `CameraSection` | `CameraSection` | `CameraSection()` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 334 |
 | `CameraTrack` | `CameraTrack` | `CameraTrack()` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 378 |
-| `Cameras` | `CinemachineBrain` | `IReadOnlyList<VirtualCamera> Cameras` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1145 |
+| `Cameras` | `CinemachineBrain` | `IReadOnlyList<VirtualCamera> Cameras` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1147 |
 | `CanBlend` | `AnimationSection` | `override bool CanBlend` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 141 |
 | `CanBlend` | `CameraSection` | `override bool CanBlend` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 302 |
 | `CanBlend` | `CinematicShotSection` | `override bool CanBlend` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 848 |
@@ -109,10 +109,10 @@
 | `CanBlend` | `TransformSection` | `override bool CanBlend` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 24 |
 | `CandidateCameras` | `ClearShotCamera` | `List<VirtualCamera> CandidateCameras` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 749 |
 | `Category` | `SequenceTemplate` | `string Category` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 180 |
-| `Channel` | `ImpulseListener` | `string Channel` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1033 |
+| `Channel` | `ImpulseListener` | `string Channel` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1035 |
 | `ChoiceIndex` | `InteractionChoice` | `int ChoiceIndex` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 965 |
 | `Choices` | `InteractionPoint` | `List<InteractionChoice> Choices` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 919 |
-| `CinemachineBrain` | `CinemachineBrain` | `CinemachineBrain()` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1147 |
+| `CinemachineBrain` | `CinemachineBrain` | `CinemachineBrain()` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1149 |
 | `CinematicShotSection` | `CinematicShotSection` | `CinematicShotSection()` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 889 |
 | `CinematicShotTrack` | `CinematicShotTrack` | `CinematicShotTrack()` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 906 |
 | `Clamp` | `PlayRange` | `double Clamp(double time)` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 201 |
@@ -150,9 +150,9 @@
 | `CurrentInteraction` | `InteractiveSequence` | `InteractionPoint? CurrentInteraction` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 711 |
 | `CurrentOpacity` | `VisibilitySection` | `float CurrentOpacity` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 477 |
 | `CurrentPosition` | `VirtualCamera` | `Vector3 CurrentPosition` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 188 |
-| `CurrentPositionOffset` | `ImpulseListener` | `Vector3 CurrentPositionOffset` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1048 |
+| `CurrentPositionOffset` | `ImpulseListener` | `Vector3 CurrentPositionOffset` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1050 |
 | `CurrentRotation` | `VirtualCamera` | `Quaternion CurrentRotation` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 191 |
-| `CurrentRotationOffset` | `ImpulseListener` | `Quaternion CurrentRotationOffset` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1049 |
+| `CurrentRotationOffset` | `ImpulseListener` | `Quaternion CurrentRotationOffset` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1051 |
 | `CurrentState` | `SequenceDirector` | `SequenceState CurrentState` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 93 |
 | `CurrentState` | `StateDrivenCamera` | `string CurrentState` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 693 |
 | `CurrentTime` | `Sequence` | `double CurrentTime` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 600 |
@@ -207,14 +207,14 @@
 | `EndTime` | `PlayRange` | `double EndTime` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 168 |
 | `EndTime` | `SequenceExportConfig` | `double EndTime` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 478 |
 | `EndTime` | `SequenceSection` | `double EndTime` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 353 |
-| `EndUserOverride` | `CinemachineBrain` | `void EndUserOverride()` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1185 |
+| `EndUserOverride` | `CinemachineBrain` | `void EndUserOverride()` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1187 |
 | `EngineVersion` | `SequenceAsset` | `string EngineVersion` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 44 |
 | `Enqueue` | `SequenceDirector` | `void Enqueue(SequenceInstance instance, double crossFade = -1)` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 175 |
 | `Enqueue` | `SequenceQueue` | `void Enqueue(SequenceInstance instance, double crossFadeDuration = 0.5, int priority = 0)` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 411 |
 | `EnqueuedAt` | `QueueEntry` | `DateTime EnqueuedAt` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 515 |
 | `Evaluate` | `AnimationSection` | `override void Evaluate(double globalTime, object? context)` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 175 |
 | `Evaluate` | `AudioSection` | `override void Evaluate(double globalTime, object? context)` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 255 |
-| `Evaluate` | `CameraNoise` | `(Vector3 position, Quaternion rotation) Evaluate(float deltaTime)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 959 |
+| `Evaluate` | `CameraNoise` | `(Vector3 position, Quaternion rotation) Evaluate(float deltaTime)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 961 |
 | `Evaluate` | `CameraSection` | `override void Evaluate(double globalTime, object? context)` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 336 |
 | `Evaluate` | `CameraShake` | `(Vector3 position, Quaternion rotation) Evaluate(float deltaTime)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 875 |
 | `Evaluate` | `CinematicShotSection` | `override void Evaluate(double globalTime, object? context)` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 891 |
@@ -251,7 +251,7 @@
 | `FadeInTime` | `VisibilitySection` | `double FadeInTime` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 471 |
 | `FadeOutDuration` | `AudioSection` | `double FadeOutDuration` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 236 |
 | `FadeOutTime` | `VisibilitySection` | `double FadeOutTime` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 474 |
-| `FallbackCamera` | `CinemachineBrain` | `VirtualCamera? FallbackCamera` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1121 |
+| `FallbackCamera` | `CinemachineBrain` | `VirtualCamera? FallbackCamera` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1123 |
 | `FieldOfView` | `CameraSection` | `float FieldOfView` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 311 |
 | `FilePath` | `SequenceAsset` | `string FilePath` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 38 |
 | `FindAsset` | `SequenceAssetRegistry` | `SequenceAsset? FindAsset(Guid assetId)` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 782 |
@@ -279,8 +279,8 @@
 | `FreeLookCamera` | `FreeLookCamera` | `FreeLookCamera(string name, int priority = 10) : base(name, priority)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 440 |
 | `Frequency` | `CameraNoise` | `float Frequency` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 945 |
 | `Frequency` | `CameraShake` | `float Frequency` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 835 |
-| `FrequencyMultiplier` | `NoiseLayer` | `float FrequencyMultiplier` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1020 |
-| `Gain` | `ImpulseListener` | `float Gain` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1039 |
+| `FrequencyMultiplier` | `NoiseLayer` | `float FrequencyMultiplier` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1022 |
+| `Gain` | `ImpulseListener` | `float Gain` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1041 |
 | `GameplayTagSection` | `GameplayTagSection` | `GameplayTagSection()` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 783 |
 | `GameplayTagTrack` | `GameplayTagTrack` | `GameplayTagTrack()` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 813 |
 | `GenerateThumbnail` | `SequencePreview` | `byte[]? GenerateThumbnail()` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 669 |
@@ -319,7 +319,7 @@
 | `ImportCSV` | `SequenceCurve` | `void ImportCSV(string csv)` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 570 |
 | `ImportFromJSON` | `SequenceExport` | `static Sequence? ImportFromJSON(string json)` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 560 |
 | `ImportJSON` | `SequenceCurve` | `void ImportJSON(string json)` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 611 |
-| `ImpulseListener` | `CinemachineBrain` | `ImpulseListener ImpulseListener` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1124 |
+| `ImpulseListener` | `CinemachineBrain` | `ImpulseListener ImpulseListener` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1126 |
 | `IncludeAudio` | `SequenceExportConfig` | `bool IncludeAudio` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 481 |
 | `Initialize` | `SequenceInstance` | `void Initialize()` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 342 |
 | `Instance` | `QueueEntry` | `SequenceInstance Instance` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 512 |
@@ -347,7 +347,7 @@
 | `IsDirty` | `SequenceAsset` | `bool IsDirty` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 71 |
 | `IsEmpty` | `SequenceCurve` | `bool IsEmpty` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 266 |
 | `IsEmpty` | `SequenceQueue` | `bool IsEmpty` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 394 |
-| `IsEnabled` | `ImpulseListener` | `bool IsEnabled` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1036 |
+| `IsEnabled` | `ImpulseListener` | `bool IsEnabled` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1038 |
 | `IsEnabled` | `PlayRange` | `bool IsEnabled` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 177 |
 | `IsEnabled` | `SequenceSection` | `bool IsEnabled` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 371 |
 | `IsLocked` | `SequenceSection` | `bool IsLocked` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 374 |
@@ -360,7 +360,7 @@
 | `IsTangentBroken` | `CurveKeyframe` | `bool IsTangentBroken` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 99 |
 | `IsTimedOut` | `InteractionPoint` | `bool IsTimedOut` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 937 |
 | `IsTriggered` | `InteractionPoint` | `bool IsTriggered` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 928 |
-| `IsUserOverride` | `CinemachineBrain` | `bool IsUserOverride` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1127 |
+| `IsUserOverride` | `CinemachineBrain` | `bool IsUserOverride` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1129 |
 | `IsVisible` | `SequenceTrack` | `bool IsVisible` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 442 |
 | `JumpTo` | `SequencerController` | `void JumpTo(double time)` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 958 |
 | `JumpToEnd` | `SequencerController` | `void JumpToEnd()` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 981 |
@@ -422,7 +422,7 @@
 | `OnAssetUnregistered` | `SequenceAssetRegistry` | `event Action<SequenceAsset>? OnAssetUnregistered` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 751 |
 | `OnBeginPlay` | `SequenceTrack` | `virtual void OnBeginPlay()` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 568 |
 | `OnBranchSelected` | `SequenceBranch` | `event Action<int>? OnBranchSelected` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 545 |
-| `OnCameraSwitch` | `CinemachineBrain` | `event Action<VirtualCamera?, VirtualCamera?>? OnCameraSwitch` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1142 |
+| `OnCameraSwitch` | `CinemachineBrain` | `event Action<VirtualCamera?, VirtualCamera?>? OnCameraSwitch` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1144 |
 | `OnComplete` | `SequenceExportConfig` | `Action<bool, string>? OnComplete` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 490 |
 | `OnCompleted` | `Sequence` | `event Action? OnCompleted` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 642 |
 | `OnDequeued` | `SequenceQueue` | `event Action<SequenceInstance>? OnDequeued` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 406 |
@@ -512,7 +512,7 @@
 | `PositionAmplitude` | `CameraShake` | `Vector3 PositionAmplitude` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 838 |
 | `PositionDamping` | `FollowCamera` | `float PositionDamping` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 271 |
 | `PositionIntensity` | `CameraNoise` | `float PositionIntensity` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 939 |
-| `PositionIntensity` | `NoiseLayer` | `float PositionIntensity` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1014 |
+| `PositionIntensity` | `NoiseLayer` | `float PositionIntensity` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1016 |
 | `PositionKeys` | `TransformSection` | `List<(double time, Vector3 value)> PositionKeys` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 27 |
 | `PostExtrapolation` | `SequenceCurve` | `CurveExtrapolationMode PostExtrapolation` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 251 |
 | `PostProcessSettings` | `CameraSection` | `object? PostProcessSettings` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 320 |
@@ -529,13 +529,13 @@
 | `Queue` | `SequenceDirector` | `SequenceQueue Queue` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 99 |
 | `Radius` | `FreeLookRig` | `float Radius` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 463 |
 | `RandomSeed` | `CameraShake` | `int RandomSeed` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 847 |
-| `ReceiveImpulse` | `ImpulseListener` | `void ReceiveImpulse(CameraShake shake, string channel = "")` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1052 |
+| `ReceiveImpulse` | `ImpulseListener` | `void ReceiveImpulse(CameraShake shake, string channel = "")` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1054 |
 | `RecomputeAutoTangents` | `SequenceCurve` | `void RecomputeAutoTangents()` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 340 |
 | `RegisterAsset` | `SequenceAssetRegistry` | `void RegisterAsset(SequenceAsset asset)` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 763 |
 | `RegisterTemplate` | `SequenceAssetRegistry` | `void RegisterTemplate(SequenceTemplate template)` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 796 |
-| `RemainingTime` | `ImpulseListener` | `float RemainingTime` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1096 |
+| `RemainingTime` | `ImpulseListener` | `float RemainingTime` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1098 |
 | `Remove` | `SequenceQueue` | `bool Remove(SequenceInstance instance)` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 485 |
-| `RemoveCamera` | `CinemachineBrain` | `bool RemoveCamera(VirtualCamera camera)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1158 |
+| `RemoveCamera` | `CinemachineBrain` | `bool RemoveCamera(VirtualCamera camera)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1160 |
 | `RemoveCurve` | `CurveEditor` | `bool RemoveCurve(SequenceCurve curve)` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 1024 |
 | `RemoveDependency` | `SequenceAsset` | `void RemoveDependency(string assetPath)` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 150 |
 | `RemoveKeyframe` | `SequenceCurve` | `bool RemoveKeyframe(CurveKeyframe keyframe)` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 304 |
@@ -563,7 +563,7 @@
 | `RotationDamping` | `FollowCamera` | `float RotationDamping` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 274 |
 | `RotationDamping` | `LookAtCamera` | `float RotationDamping` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 350 |
 | `RotationIntensity` | `CameraNoise` | `float RotationIntensity` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 942 |
-| `RotationIntensity` | `NoiseLayer` | `float RotationIntensity` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1017 |
+| `RotationIntensity` | `NoiseLayer` | `float RotationIntensity` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1019 |
 | `RotationKeys` | `TransformSection` | `List<(double time, Quaternion value)> RotationKeys` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 30 |
 | `RuntimeResolver` | `SequencerBinding` | `Func<object?, object?>? RuntimeResolver` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 279 |
 | `Sample` | `CurveEvaluator` | `static List<(double time, float value)> Sample(SequenceCurve curve, double startTime, double endTime, int sampleCount)` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 711 |
@@ -625,7 +625,7 @@
 | `SetVisibility` | `VisibilitySection` | `Action<object?, bool>? SetVisibility` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 480 |
 | `SetVolume` | `AudioSection` | `Action<float>? SetVolume` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 251 |
 | `ShadowKeys` | `LightSection` | `List<(double time, float shadowStrength)> ShadowKeys` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 654 |
-| `Shake` | `ImpulseListener` | `CameraShake Shake` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1095 |
+| `Shake` | `ImpulseListener` | `CameraShake Shake` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1097 |
 | `Shake` | `VirtualCamera` | `CameraShake? Shake` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 203 |
 | `ShakeIntensity` | `CinematicShotSection` | `float ShakeIntensity` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 881 |
 | `ShotType` | `CinematicShotSection` | `CinematicShotType ShotType` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 851 |
@@ -712,7 +712,7 @@
 | `TogglePlayPause` | `SequencerController` | `void TogglePlayPause()` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 943 |
 | `ToggleTangentBroken` | `CurveEditor` | `void ToggleTangentBroken(Guid keyframeId)` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 1201 |
 | `TopRig` | `FreeLookCamera` | `FreeLookRig TopRig` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 416 |
-| `TotalTime` | `ImpulseListener` | `float TotalTime` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1097 |
+| `TotalTime` | `ImpulseListener` | `float TotalTime` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1099 |
 | `Track` | `SequencerBinding` | `SequenceTrack? Track` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 276 |
 | `TrackTypeName` | `AnimationTrack` | `override string TrackTypeName` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 209 |
 | `TrackTypeName` | `AudioTrack` | `override string TrackTypeName` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 291 |
@@ -734,15 +734,15 @@
 | `TransitionCurveType` | `CameraSection` | `string TransitionCurveType` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 326 |
 | `TransitionDuration` | `CinematicShotSection` | `double TransitionDuration` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 884 |
 | `TransitionTime` | `CameraSection` | `double TransitionTime` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 323 |
-| `TriggerImpulse` | `CinemachineBrain` | `void TriggerImpulse(CameraShake shake, string channel = "")` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1170 |
+| `TriggerImpulse` | `CinemachineBrain` | `void TriggerImpulse(CameraShake shake, string channel = "")` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1172 |
 | `TriggerTime` | `EventSection` | `double TriggerTime` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 395 |
 | `TriggerTime` | `InteractionPoint` | `double TriggerTime` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 907 |
 | `Type` | `SequencerBinding` | `BindingType Type` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 264 |
 | `TypeName` | `TemplateParameter` | `string TypeName` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 227 |
 | `UnregisterAsset` | `SequenceAssetRegistry` | `bool UnregisterAsset(Guid assetId)` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 771 |
 | `Update` | `CinemachineBlend` | `void Update(double deltaTime)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 125 |
-| `Update` | `CinemachineBrain` | `void Update(float deltaTime)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1193 |
-| `Update` | `ImpulseListener` | `void Update(float deltaTime)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1067 |
+| `Update` | `CinemachineBrain` | `void Update(float deltaTime)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1195 |
+| `Update` | `ImpulseListener` | `void Update(float deltaTime)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1069 |
 | `Update` | `InteractionPoint` | `void Update(double deltaTime)` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 943 |
 | `UpdateDurationFromTracks` | `Sequence` | `void UpdateDurationFromTracks()` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 819 |
 | `UpdatePreview` | `SequencePreview` | `void UpdatePreview(double deltaTime)` | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 693 |
@@ -755,11 +755,11 @@
 | `UpdateState` | `StateDrivenCamera` | `override void UpdateState(float deltaTime)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 723 |
 | `UpdateState` | `VirtualCamera` | `virtual void UpdateState(float deltaTime)` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 220 |
 | `UpdateSubtitleAlpha` | `SubtitleSection` | `Action<float>? UpdateSubtitleAlpha` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 969 |
-| `UseDecay` | `ImpulseListener` | `bool UseDecay` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1042 |
+| `UseDecay` | `ImpulseListener` | `bool UseDecay` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1044 |
 | `UseRelativeOffset` | `TransformSection` | `bool UseRelativeOffset` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 36 |
 | `UserData` | `BranchOption` | `object? UserData` | `YamaEngine/Sequencer/SequenceDirectorSystem.cs` | 682 |
 | `UserData` | `SequenceMarker` | `object? UserData` | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 238 |
-| `UserOverrideRecoveryDelay` | `CinemachineBrain` | `float UserOverrideRecoveryDelay` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1130 |
+| `UserOverrideRecoveryDelay` | `CinemachineBrain` | `float UserOverrideRecoveryDelay` | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1132 |
 | `Value` | `CurveKeyframe` | `float Value` | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 84 |
 | `VectorKeys` | `MaterialSection` | `List<(double time, Vector4 value)> VectorKeys` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 549 |
 | `VectorParamName` | `MaterialSection` | `string VectorParamName` | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 558 |

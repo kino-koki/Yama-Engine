@@ -210,9 +210,9 @@
 | `RpcConditionRegistry` | `class` | 4 | `YamaEngine/Network/RPCSystem.cs` | 427 |
 | `RpcCall` | `class` | 13 | `YamaEngine/Network/RPCSystem.cs` | 464 |
 | `RpcRegistry` | `class` | 11 | `YamaEngine/Network/RPCSystem.cs` | 518 |
-| `RpcDispatcher` | `class` | 18 | `YamaEngine/Network/RPCSystem.cs` | 643 |
-| `RpcCallStats` | `class` | 7 | `YamaEngine/Network/RPCSystem.cs` | 924 |
-| `NetworkRPC` | `class` | 12 | `YamaEngine/Network/RPCSystem.cs` | 972 |
+| `RpcDispatcher` | `class` | 18 | `YamaEngine/Network/RPCSystem.cs` | 640 |
+| `RpcCallStats` | `class` | 7 | `YamaEngine/Network/RPCSystem.cs` | 921 |
+| `NetworkRPC` | `class` | 12 | `YamaEngine/Network/RPCSystem.cs` | 969 |
 | `ReplicationConnectionView` | `class` | 5 | `YamaEngine/Network/ReplicationGraphReal.cs` | 27 |
 | `ReplicationInterestObject` | `class` | 6 | `YamaEngine/Network/ReplicationGraphReal.cs` | 50 |
 | `ReplicationGraphReal` | `class` | 18 | `YamaEngine/Network/ReplicationGraphReal.cs` | 74 |

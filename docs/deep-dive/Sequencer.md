@@ -10,7 +10,7 @@
 | C# 文件 | 6 |
 | 类型声明 | 93 |
 | 公开/受保护成员 | 764 |
-| 源码行数 | 6692 |
+| 源码行数 | 6694 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 5 |
 | 平均成员/类型 | 8.22 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Sequencer/CinemachineSystem.cs` | 1300 | 20 | 151 |
+| `YamaEngine/Sequencer/CinemachineSystem.cs` | 1302 | 20 | 151 |
 | `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` | 1262 | 8 | 84 |
 | `YamaEngine/Sequencer/SequenceTrackSystem.cs` | 1153 | 29 | 191 |
 | `YamaEngine/Sequencer/SequencerCoreSystem.cs` | 1144 | 12 | 137 |
@@ -36,7 +36,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Sequencer/CinemachineSystem.cs` — 1300 行
+- `YamaEngine/Sequencer/CinemachineSystem.cs` — 1302 行
 - `YamaEngine/Sequencer/SequenceCurveEditorSystem.cs` — 1262 行
 - `YamaEngine/Sequencer/SequenceTrackSystem.cs` — 1153 行
 - `YamaEngine/Sequencer/SequencerCoreSystem.cs` — 1144 行
@@ -83,9 +83,9 @@
 | `CameraShake` | `class` | 14 | `YamaEngine/Sequencer/CinemachineSystem.cs` | 826 |
 | `CameraNoiseType` | `enum` | 0 | `YamaEngine/Sequencer/CinemachineSystem.cs` | 923 |
 | `CameraNoise` | `class` | 7 | `YamaEngine/Sequencer/CinemachineSystem.cs` | 933 |
-| `NoiseLayer` | `class` | 3 | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1011 |
-| `ImpulseListener` | `class` | 11 | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1030 |
-| `CinemachineBrain` | `class` | 15 | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1109 |
+| `NoiseLayer` | `class` | 3 | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1013 |
+| `ImpulseListener` | `class` | 11 | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1032 |
+| `CinemachineBrain` | `class` | 15 | `YamaEngine/Sequencer/CinemachineSystem.cs` | 1111 |
 | `SequenceAsset` | `class` | 23 | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 29 |
 | `SequenceTemplate` | `class` | 9 | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 171 |
 | `TemplateParameter` | `class` | 9 | `YamaEngine/Sequencer/SequenceAssetSystem.cs` | 218 |

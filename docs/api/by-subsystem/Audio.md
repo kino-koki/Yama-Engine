@@ -11,7 +11,7 @@
 | 类型声明 | 389 |
 | 公开/受保护成员 | 2916 |
 | 带 XML/行注释的类型 | 329 |
-| 源码行数（含注释与空行） | 32482 |
+| 源码行数（含注释与空行） | 32476 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -2305,7 +2305,7 @@
 
 ### 源文件 `YamaEngine/Audio/AudioDecoderReal.cs`
 
-该文件 814 行；下列 5 个类型声明。
+该文件 811 行；下列 5 个类型声明。
 文件级 using（3）：`System`, `System.Collections.Generic`, `System.IO`
 
 #### `YamaEngine.Audio.WaveFormatTag`
@@ -2386,14 +2386,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `double InputSampleRate` | 567 |  |
-| `double OutputSampleRate` | 568 |  |
-| `double Ratio` | 569 |  |
-| `ResampleQuality Quality` | 570 |  |
-| `AudioStreamResampler(double inputSampleRate, double outputSampleRate,` | 572 |  |
-| `float[] Resample(float[] input, int channels = 1)` | 625 | summary> |
-| `int ResampleBlock(float[] input, int inputFrames, float[] output, int channels)` | 777 | summary> |
-| `void Reset()` | 807 |  |
+| `double InputSampleRate` | 566 |  |
+| `double OutputSampleRate` | 567 |  |
+| `double Ratio` | 568 |  |
+| `ResampleQuality Quality` | 569 |  |
+| `AudioStreamResampler(double inputSampleRate, double outputSampleRate,` | 571 |  |
+| `float[] Resample(float[] input, int channels = 1)` | 623 | summary> |
+| `int ResampleBlock(float[] input, int inputFrames, float[] output, int channels)` | 775 | summary> |
+| `void Reset()` | 805 |  |
 
 ### 源文件 `YamaEngine/Audio/AudioDemo.cs`
 
@@ -3731,7 +3731,7 @@
 
 ### 源文件 `YamaEngine/Audio/AudioMixer.cs`
 
-该文件 153 行；下列 12 个类型声明。
+该文件 152 行；下列 12 个类型声明。
 
 #### `YamaEngine.Audio.AudioBusType`
 
@@ -3866,32 +3866,32 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int ActiveStreams` | 95 |  |
-| `long TotalStreamedBytes` | 96 |  |
-| `void RegisterStreamingClip(string name, string filePath, float duration, int channels = 2)` | 98 |  |
-| `AudioClipData? GetClip(string name)` | 104 |  |
-| `float[] StreamChunk(string name, int chunkIndex, int chunkSize)` | 106 |  |
+| `int ActiveStreams` | 94 |  |
+| `long TotalStreamedBytes` | 95 |  |
+| `void RegisterStreamingClip(string name, string filePath, float duration, int channels = 2)` | 97 |  |
+| `AudioClipData? GetClip(string name)` | 103 |  |
+| `float[] StreamChunk(string name, int chunkIndex, int chunkSize)` | 105 |  |
 
 #### `YamaEngine.Audio.VoiceChatManager`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioMixer.cs:116`
+- 声明位置：`YamaEngine/Audio/AudioMixer.cs:115`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Audio`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool IsActive` | 124 |  |
-| `bool IsMuted` | 125 |  |
-| `bool IsDeafened` | 126 |  |
-| `float MicVolume` | 127 |  |
-| `int SampleRate` | 128 |  |
-| `short[] ProcessMicInput(short[] rawInput)` | 130 |  |
-| `void EnqueueRemoteFrame(short[] frame)` | 144 |  |
-| `short[] GetNextFrame()` | 146 |  |
-| `int PendingFrames` | 151 |  |
-| `void Clear()` | 152 |  |
+| `bool IsActive` | 123 |  |
+| `bool IsMuted` | 124 |  |
+| `bool IsDeafened` | 125 |  |
+| `float MicVolume` | 126 |  |
+| `int SampleRate` | 127 |  |
+| `short[] ProcessMicInput(short[] rawInput)` | 129 |  |
+| `void EnqueueRemoteFrame(short[] frame)` | 143 |  |
+| `short[] GetNextFrame()` | 145 |  |
+| `int PendingFrames` | 150 |  |
+| `void Clear()` | 151 |  |
 
 ### 源文件 `YamaEngine/Audio/AudioMixerReal.cs`
 
@@ -5602,7 +5602,7 @@
 
 ### 源文件 `YamaEngine/Audio/AudioSynthReal.cs`
 
-该文件 1344 行；下列 13 个类型声明。
+该文件 1342 行；下列 13 个类型声明。
 文件级 using（2）：`System`, `System.Collections.Generic`
 
 #### `YamaEngine.Audio.OscillatorType`
@@ -5726,22 +5726,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `double BaseCutoff` | 590 |  |
-| `double Resonance` | 591 |  |
-| `double CutoffModAmount` | 592 |  |
-| `double EnvModAmount` | 593 |  |
-| `FilterMode Mode` | 594 |  |
-| `BiquadType BiquadFilterType` | 595 |  |
-| `VCF(double sampleRate = 44100.0)` | 597 |  |
-| `void SetSampleRate(double sampleRate)` | 610 |  |
-| `double Process(double input, double lfoValue = 0, double envValue = 0)` | 621 | summary> |
-| `void ProcessBuffer(float[] buffer, int count)` | 680 |  |
-| `void Reset()` | 686 |  |
+| `double BaseCutoff` | 589 |  |
+| `double Resonance` | 590 |  |
+| `double CutoffModAmount` | 591 |  |
+| `double EnvModAmount` | 592 |  |
+| `FilterMode Mode` | 593 |  |
+| `BiquadType BiquadFilterType` | 594 |  |
+| `VCF(double sampleRate = 44100.0)` | 596 |  |
+| `void SetSampleRate(double sampleRate)` | 609 |  |
+| `double Process(double input, double lfoValue = 0, double envValue = 0)` | 620 | summary> |
+| `void ProcessBuffer(float[] buffer, int count)` | 679 |  |
+| `void Reset()` | 685 |  |
 
 #### `YamaEngine.Audio.SynthVoice`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSynthReal.cs:702`
+- 声明位置：`YamaEngine/Audio/AudioSynthReal.cs:700`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：16
 - 命名空间：`YamaEngine.Audio`
@@ -5749,27 +5749,27 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Oscillator Osc` | 704 |  |
-| `ADSR_Envelope Envelope` | 705 |  |
-| `VCF Filter` | 706 |  |
-| `LFO ModLFO` | 707 |  |
-| `int NoteNumber` | 708 |  |
-| `double Velocity` | 709 |  |
-| `bool IsActive` | 710 |  |
-| `double Detune` | 711 |  |
-| `SynthVoice(double sampleRate = 44100.0)` | 715 |  |
-| `void SetSampleRate(double sampleRate)` | 728 |  |
-| `static double NoteToFrequency(int noteNumber, double detuneCents = 0)` | 740 | summary> |
-| `void NoteOn(int noteNumber, double velocity = 1.0)` | 748 | summary> |
-| `void NoteOff()` | 760 | summary> |
-| `double Process()` | 768 | summary> |
-| `void Process(float[] buffer, int count)` | 798 | summary> |
-| `void Reset()` | 811 |  |
+| `Oscillator Osc` | 702 |  |
+| `ADSR_Envelope Envelope` | 703 |  |
+| `VCF Filter` | 704 |  |
+| `LFO ModLFO` | 705 |  |
+| `int NoteNumber` | 706 |  |
+| `double Velocity` | 707 |  |
+| `bool IsActive` | 708 |  |
+| `double Detune` | 709 |  |
+| `SynthVoice(double sampleRate = 44100.0)` | 713 |  |
+| `void SetSampleRate(double sampleRate)` | 726 |  |
+| `static double NoteToFrequency(int noteNumber, double detuneCents = 0)` | 738 | summary> |
+| `void NoteOn(int noteNumber, double velocity = 1.0)` | 746 | summary> |
+| `void NoteOff()` | 758 | summary> |
+| `double Process()` | 766 | summary> |
+| `void Process(float[] buffer, int count)` | 796 | summary> |
+| `void Reset()` | 809 |  |
 
 #### `YamaEngine.Audio.SynthPatch`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSynthReal.cs:829`
+- 声明位置：`YamaEngine/Audio/AudioSynthReal.cs:827`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：14
 - 命名空间：`YamaEngine.Audio`
@@ -5777,25 +5777,25 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 831 |  |
-| `OscillatorType OscType` | 832 |  |
-| `double Attack` | 833 |  |
-| `double Decay` | 834 |  |
-| `double Sustain` | 835 |  |
-| `double Release` | 836 |  |
-| `double Cutoff` | 837 |  |
-| `double Resonance` | 838 |  |
-| `double CutoffModAmount` | 839 |  |
-| `double EnvModAmount` | 840 |  |
-| `double LfoFrequency` | 841 |  |
-| `double LfoDepth` | 842 |  |
-| `double Detune` | 843 |  |
-| `SynthPatch()` | 845 |  |
+| `string Name` | 829 |  |
+| `OscillatorType OscType` | 830 |  |
+| `double Attack` | 831 |  |
+| `double Decay` | 832 |  |
+| `double Sustain` | 833 |  |
+| `double Release` | 834 |  |
+| `double Cutoff` | 835 |  |
+| `double Resonance` | 836 |  |
+| `double CutoffModAmount` | 837 |  |
+| `double EnvModAmount` | 838 |  |
+| `double LfoFrequency` | 839 |  |
+| `double LfoDepth` | 840 |  |
+| `double Detune` | 841 |  |
+| `SynthPatch()` | 843 |  |
 
 #### `YamaEngine.Audio.Synthesizer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSynthReal.cs:866`
+- 声明位置：`YamaEngine/Audio/AudioSynthReal.cs:864`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.Audio`
@@ -5803,26 +5803,26 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int MaxVoices` | 874 |  |
-| `int ActiveVoiceCount` | 875 |  |
-| `SynthPatch CurrentPatch` | 884 |  |
-| `IReadOnlyDictionary<string, SynthPatch> Patches` | 885 |  |
-| `Synthesizer(int maxVoices = 16, double sampleRate = 44100.0)` | 887 |  |
-| `void ApplyPatch(SynthPatch patch)` | 942 | summary> |
-| `void LoadPatch(string name)` | 963 |  |
-| `void NoteOn(int noteNumber, double velocity = 1.0)` | 972 | summary> |
-| `void NoteOff(int noteNumber)` | 1024 | summary> |
-| `void AllNotesOff()` | 1038 | summary> |
-| `double Process()` | 1047 | summary> |
-| `void Process(float[] outputLeft, float[] outputRight, int count)` | 1063 | summary> |
-| `void Process(float[] output, int count)` | 1073 |  |
-| `void SetSampleRate(double sampleRate)` | 1079 |  |
-| `void Reset()` | 1086 |  |
+| `int MaxVoices` | 872 |  |
+| `int ActiveVoiceCount` | 873 |  |
+| `SynthPatch CurrentPatch` | 882 |  |
+| `IReadOnlyDictionary<string, SynthPatch> Patches` | 883 |  |
+| `Synthesizer(int maxVoices = 16, double sampleRate = 44100.0)` | 885 |  |
+| `void ApplyPatch(SynthPatch patch)` | 940 | summary> |
+| `void LoadPatch(string name)` | 961 |  |
+| `void NoteOn(int noteNumber, double velocity = 1.0)` | 970 | summary> |
+| `void NoteOff(int noteNumber)` | 1022 | summary> |
+| `void AllNotesOff()` | 1036 | summary> |
+| `double Process()` | 1045 | summary> |
+| `void Process(float[] outputLeft, float[] outputRight, int count)` | 1061 | summary> |
+| `void Process(float[] output, int count)` | 1071 |  |
+| `void SetSampleRate(double sampleRate)` | 1077 |  |
+| `void Reset()` | 1084 |  |
 
 #### `YamaEngine.Audio.Grain`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSynthReal.cs:1100`
+- 声明位置：`YamaEngine/Audio/AudioSynthReal.cs:1098`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Audio`
@@ -5830,21 +5830,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float[] Samples` | 1102 |  |
-| `int Position` | 1103 |  |
-| `int Length` | 1104 |  |
-| `double Pitch` | 1105 |  |
-| `double Pan` | 1106 |  |
-| `double Volume` | 1107 |  |
-| `double[] Window` | 1108 |  |
-| `int ReadPosition` | 1109 |  |
-| `bool IsActive` | 1110 |  |
-| `Grain()` | 1112 |  |
+| `float[] Samples` | 1100 |  |
+| `int Position` | 1101 |  |
+| `int Length` | 1102 |  |
+| `double Pitch` | 1103 |  |
+| `double Pan` | 1104 |  |
+| `double Volume` | 1105 |  |
+| `double[] Window` | 1106 |  |
+| `int ReadPosition` | 1107 |  |
+| `bool IsActive` | 1108 |  |
+| `Grain()` | 1110 |  |
 
 #### `YamaEngine.Audio.GranularSynth`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSynthReal.cs:1124`
+- 声明位置：`YamaEngine/Audio/AudioSynthReal.cs:1122`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：18
 - 命名空间：`YamaEngine.Audio`
@@ -5852,24 +5852,24 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `double GrainSizeMs` | 1146 |  |
-| `double GrainRateHz` | 1147 |  |
-| `double Pitch` | 1148 |  |
-| `double PitchRandom` | 1149 |  |
-| `double PositionRandom` | 1150 |  |
-| `double PanRandom` | 1151 |  |
-| `double Overlap` | 1152 |  |
-| `WindowType GrainWindowType` | 1153 |  |
-| `double PlaybackSpeed` | 1154 |  |
-| `int MaxGrains` | 1155 |  |
-| `int ActiveGrainCount` | 1156 |  |
-| `GranularSynth(int maxGrains = 64, int sampleRate = 44100)` | 1158 |  |
-| `void LoadSource(float[] audio, int sampleRate, int channels = 1)` | 1180 | summary> |
-| `(double left, double right) Process()` | 1232 | summary> |
-| `void Process(float[] outputLeft, float[] outputRight, int count)` | 1309 | summary> |
-| `void Process(float[] output, int count)` | 1319 |  |
-| `void SetPlaybackPosition(double position)` | 1331 | summary> |
-| `void Reset()` | 1337 |  |
+| `double GrainSizeMs` | 1144 |  |
+| `double GrainRateHz` | 1145 |  |
+| `double Pitch` | 1146 |  |
+| `double PitchRandom` | 1147 |  |
+| `double PositionRandom` | 1148 |  |
+| `double PanRandom` | 1149 |  |
+| `double Overlap` | 1150 |  |
+| `WindowType GrainWindowType` | 1151 |  |
+| `double PlaybackSpeed` | 1152 |  |
+| `int MaxGrains` | 1153 |  |
+| `int ActiveGrainCount` | 1154 |  |
+| `GranularSynth(int maxGrains = 64, int sampleRate = 44100)` | 1156 |  |
+| `void LoadSource(float[] audio, int sampleRate, int channels = 1)` | 1178 | summary> |
+| `(double left, double right) Process()` | 1230 | summary> |
+| `void Process(float[] outputLeft, float[] outputRight, int count)` | 1307 | summary> |
+| `void Process(float[] output, int count)` | 1317 |  |
+| `void SetPlaybackPosition(double position)` | 1329 | summary> |
+| `void Reset()` | 1335 |  |
 
 ### 源文件 `YamaEngine/Audio/AudioSystem.cs`
 

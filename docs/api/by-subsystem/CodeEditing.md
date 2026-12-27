@@ -962,7 +962,7 @@
 | `void ReplaceCurrent()` | 1388 | summary>替换当前匹配。</summary> |
 | `int ReplaceAll()` | 1402 | summary>替换全部。</summary> |
 | `void FormatDocument(FormatterOptions? options = null)` | 1457 | summary>格式化当前文档。</summary> |
-| `void InvalidateHighlighting()` | 1487 | summary>使高亮缓存失效。</summary> |
+| `void InvalidateHighlighting()` | 1486 | summary>使高亮缓存失效。</summary> |
 | `IReadOnlyList<VisibleLineInfo> GetVisibleLines()` | 1493 | summary>获取可见行的渲染信息。</summary> |
 
 #### `YamaEngine.CodeEditing.CodeEditorViewModel`

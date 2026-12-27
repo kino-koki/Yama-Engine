@@ -601,7 +601,7 @@
 | `BoundsMax` | `TriangleMeshSubMesh` | `Vector3 BoundsMax` | `YamaEngine/Physics/CollisionBaker.cs` | 327 |
 | `BoundsMin` | `TriangleMeshSubMesh` | `Vector3 BoundsMin` | `YamaEngine/Physics/CollisionBaker.cs` | 324 |
 | `Box` | `BroadphaseSystem` | `AABB Box` | `YamaEngine/Physics/BroadphaseSystem.cs` | 873 |
-| `Box` | `BroadphaseSystem` | `AABB Box` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1063 |
+| `Box` | `BroadphaseSystem` | `AABB Box` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1062 |
 | `Box` | `ForceFieldShape` | `static ForceFieldShape Box(Vector3 center, Vector3 halfExtents)` | `YamaEngine/Physics/ForceFieldSystem.cs` | 134 |
 | `Box` | `PhysicsFieldVolume` | `static PhysicsFieldVolume Box(Vector3 center, Vector3 halfExtents,` | `YamaEngine/Physics/PhysicsField.cs` | 159 |
 | `Box` | `RigidColliderProxy` | `static RigidColliderProxy Box(Vector3 center, Quaternion rotation, Vector3 halfExtents, float inverseMass = 0f)` | `YamaEngine/Physics/SoftBodyPhysicsSystem.cs` | 87 |
@@ -645,7 +645,7 @@
 | `BroadphaseTimeMs` | `PipelineStats` | `double BroadphaseTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1358 |
 | `BubbleCount` | `EnhancedFluidStats` | `int BubbleCount` | `YamaEngine/Physics/EnhancedFluidSystem.cs` | 802 |
 | `BufferedEventCount` | `CollisionEventSystem` | `int BufferedEventCount` | `YamaEngine/Physics/UnityCollisionEventsSystem.cs` | 265 |
-| `Build` | `BroadphaseSystem` | `void Build(List<(int id, AABB box)> prims)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1082 |
+| `Build` | `BroadphaseSystem` | `void Build(List<(int id, AABB box)> prims)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1081 |
 | `Build` | `CompoundBuilder` | `CompoundShape Build()` | `YamaEngine/Physics/ShapeDatabase.cs` | 709 |
 | `Build` | `ConvexHullBuilder` | `int[] Build(Vector3[] inputVertices, int maxVertices = 0)` | `YamaEngine/Physics/CollisionBaker.cs` | 452 |
 | `Build` | `ConvexHullBuilder` | `void Build(Vector3[] inputVertices, out Vector3[] hullVertices, out int[] hullIndices, int maxVertices = 0)` | `YamaEngine/Physics/CollisionBaker.cs` | 491 |
@@ -773,8 +773,8 @@
 | `ChunkRestitution` | `DestructibleMaterial` | `float ChunkRestitution = 0.2f` | `YamaEngine/Physics/ClothDestructionSystem.cs` | 595 |
 | `Clear` | `BroadphaseSystem` | `void Clear()` | `YamaEngine/Physics/BroadphaseSystem.cs` | 484 |
 | `Clear` | `BroadphaseSystem` | `void Clear()` | `YamaEngine/Physics/BroadphaseSystem.cs` | 881 |
-| `Clear` | `BroadphaseSystem` | `void Clear()` | `YamaEngine/Physics/BroadphaseSystem.cs` | 966 |
-| `Clear` | `BroadphaseSystem` | `void Clear()` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1075 |
+| `Clear` | `BroadphaseSystem` | `void Clear()` | `YamaEngine/Physics/BroadphaseSystem.cs` | 965 |
+| `Clear` | `BroadphaseSystem` | `void Clear()` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1074 |
 | `Clear` | `CharacterControllerManager` | `void Clear()` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1669 |
 | `Clear` | `CharacterEventQueue` | `void Clear()` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2027 |
 | `Clear` | `CharacterStateHistory` | `void Clear()` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2375 |
@@ -2049,7 +2049,7 @@
 | `GetSpeedKmh` | `VehiclePhysicsSystem` | `float GetSpeedKmh()` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 460 |
 | `GetSprings` | `SoftBodySystem` | `IEnumerable<(Vector3 a, Vector3 b, SpringType type)> GetSprings()` | `YamaEngine/Physics/SoftBodySystem.cs` | 537 |
 | `GetStaticBodyCount` | `PhysXPhysicsSystem` | `int GetStaticBodyCount()` | `YamaEngine/Physics/PhysXIntegration.cs` | 494 |
-| `GetStats` | `BroadphaseSystem` | `string GetStats()` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1198 |
+| `GetStats` | `BroadphaseSystem` | `string GetStats()` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1197 |
 | `GetStats` | `BuoyancySystem` | `void GetStats(out int waterBodyCount, out int bodyCount, out int activeBodies,` | `YamaEngine/Physics/BuoyancySystem.cs` | 996 |
 | `GetStats` | `CharacterControllerSystem` | `void GetStats(out int sweeps, out int overlaps, out float updateTimeMs)` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1486 |
 | `GetStats` | `CollisionDispatcher` | `void GetStats(out int dispatches, out int cacheHits, out int cacheMisses,` | `YamaEngine/Physics/CollisionDispatcher.cs` | 1063 |
@@ -2365,7 +2365,7 @@
 | `InitializeGPU` | `ClothSimulator` | `void InitializeGPU(RHIDevice device)` | `YamaEngine/Physics/ClothDestructionSystem.cs` | 393 |
 | `Input` | `CharacterInputFrame` | `CharacterInput Input` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2388 |
 | `Input` | `SteeringSystem` | `float Input` | `YamaEngine/Physics/VehiclePhysics.cs` | 632 |
-| `Insert` | `BroadphaseSystem` | `void Insert(int bodyId, AABB box)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 970 |
+| `Insert` | `BroadphaseSystem` | `void Insert(int bodyId, AABB box)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 969 |
 | `Insert` | `DynamicAABBTree` | `int Insert(AABBShape aabb, object userData)` | `YamaEngine/Physics/BroadphaseReal.cs` | 76 |
 | `Insert` | `DynamicBVH` | `int Insert(int bodyId, AABB bounds)` | `YamaEngine/Physics/PhysicsSystem.cs` | 46 |
 | `Insert` | `ParticleSpatialGrid` | `void Insert(int particleIndex, Vector3 position)` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 442 |
@@ -2511,7 +2511,7 @@
 | `IsLayerEnabled` | `PhysicsDebugger` | `bool IsLayerEnabled(DebugRenderLayer layer)` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2101 |
 | `IsLeaf` | `BVHNode` | `bool IsLeaf` | `YamaEngine/Physics/CollisionBaker.cs` | 352 |
 | `IsLeaf` | `BroadphaseSystem` | `bool IsLeaf` | `YamaEngine/Physics/BroadphaseSystem.cs` | 445 |
-| `IsLeaf` | `BroadphaseSystem` | `bool IsLeaf` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1067 |
+| `IsLeaf` | `BroadphaseSystem` | `bool IsLeaf` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1066 |
 | `IsLeaf` | `DynamicTreeNode` | `bool IsLeaf` | `YamaEngine/Physics/BroadphaseReal.cs` | 37 |
 | `IsLeaf` | `FieldBVHNode` | `bool IsLeaf` | `YamaEngine/Physics/ForceFieldSystem.cs` | 401 |
 | `IsLedgeHanging` | `CharacterOutput` | `bool IsLedgeHanging` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 450 |
@@ -3639,8 +3639,8 @@
 | `QueryAABB` | `BroadphaseSystem` | `List<int> QueryAABB(Vector3 min, Vector3 max)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 313 |
 | `QueryAABB` | `BroadphaseSystem` | `void QueryAABB(AABB aabb, List<int> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 842 |
 | `QueryAABB` | `BroadphaseSystem` | `void QueryAABB(AABB aabb, List<int> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 937 |
-| `QueryAABB` | `BroadphaseSystem` | `void QueryAABB(AABB aabb, List<int> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1029 |
-| `QueryAABB` | `BroadphaseSystem` | `void QueryAABB(AABB aabb, List<int> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1178 |
+| `QueryAABB` | `BroadphaseSystem` | `void QueryAABB(AABB aabb, List<int> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1028 |
+| `QueryAABB` | `BroadphaseSystem` | `void QueryAABB(AABB aabb, List<int> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1177 |
 | `QueryAABB` | `FieldQuery` | `List<uint> QueryAABB(Vector3 min, Vector3 max)` | `YamaEngine/Physics/ForceFieldSystem.cs` | 520 |
 | `QueryAABB` | `SpatialHash` | `List<int> QueryAABB(Vector3 min, Vector3 max)` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1276 |
 | `QueryMultiple` | `DynamicAABBTree` | `void QueryMultiple(AABBShape[] aabbs, Action<int, object> callback)` | `YamaEngine/Physics/BroadphaseReal.cs` | 158 |
@@ -3650,8 +3650,8 @@
 | `QueryOverlapPairs` | `SpatialHashGrid` | `List<(int a, int b)> QueryOverlapPairs()` | `YamaEngine/Physics/BroadphaseReal.cs` | 849 |
 | `QueryPairs` | `BroadphaseSystem` | `void QueryPairs(List<CandidatePair> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 792 |
 | `QueryPairs` | `BroadphaseSystem` | `void QueryPairs(List<CandidatePair> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 915 |
-| `QueryPairs` | `BroadphaseSystem` | `void QueryPairs(List<CandidatePair> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1010 |
-| `QueryPairs` | `BroadphaseSystem` | `void QueryPairs(List<CandidatePair> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1150 |
+| `QueryPairs` | `BroadphaseSystem` | `void QueryPairs(List<CandidatePair> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1009 |
+| `QueryPairs` | `BroadphaseSystem` | `void QueryPairs(List<CandidatePair> results)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1149 |
 | `QueryRay` | `DynamicBVH` | `void QueryRay(Ray ray, List<int> r, float maxDist = float.MaxValue)` | `YamaEngine/Physics/PhysicsSystem.cs` | 86 |
 | `QueryShape` | `FieldQuery` | `List<uint> QueryShape(ForceFieldShape shape)` | `YamaEngine/Physics/ForceFieldSystem.cs` | 572 |
 | `QuerySphere` | `FieldQuery` | `List<uint> QuerySphere(Vector3 center, float radius)` | `YamaEngine/Physics/ForceFieldSystem.cs` | 549 |
@@ -3916,7 +3916,7 @@
 | `ReverseGear` | `VehiclePhysicsSystem` | `bool ReverseGear` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 150 |
 | `ReverseRatio` | `Drivetrain` | `float ReverseRatio = 3.0f` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 95 |
 | `Right` | `BroadphaseSystem` | `int Right` | `YamaEngine/Physics/BroadphaseSystem.cs` | 442 |
-| `Right` | `BroadphaseSystem` | `int Right` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1065 |
+| `Right` | `BroadphaseSystem` | `int Right` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1064 |
 | `Right` | `DynamicTreeNode` | `int Right` | `YamaEngine/Physics/BroadphaseReal.cs` | 31 |
 | `Right` | `FieldBVHNode` | `FieldBVHNode Right` | `YamaEngine/Physics/ForceFieldSystem.cs` | 399 |
 | `RightChild` | `BVHNode` | `int RightChild` | `YamaEngine/Physics/CollisionBaker.cs` | 343 |
@@ -4140,7 +4140,7 @@
 | `SetBodyState` | `PipelineStats` | `void SetBodyState(int index, Vector3 pos, Quaternion rot, Vector3 vel,` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1548 |
 | `SetBoneTransform` | `RagdollController` | `void SetBoneTransform(string boneName, PhysicsTransform transform)` | `YamaEngine/Physics/RagdollSystem.cs` | 719 |
 | `SetBrake` | `VehiclePhysicsSystem` | `void SetBrake(float brake)` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 419 |
-| `SetCellSize` | `BroadphaseSystem` | `void SetCellSize(Vector3 size)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 968 |
+| `SetCellSize` | `BroadphaseSystem` | `void SetCellSize(Vector3 size)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 967 |
 | `SetCollision` | `CollisionFilterMatrix` | `void SetCollision(int layerA, int layerB, bool collide)` | `YamaEngine/Physics/BroadphaseReal.cs` | 1009 |
 | `SetCollision` | `PhysicsLayerCollisionMatrix` | `void SetCollision(PhysicsLayer layerA, PhysicsLayer layerB, bool collide)` | `YamaEngine/Physics/UnityPhysicsLayerSystem.cs` | 310 |
 | `SetCollisionLayers` | `UnityCharacterController` | `void SetCollisionLayers(PhysicsLayer layer, uint layerMask)` | `YamaEngine/Physics/UnityCharacterController.cs` | 380 |
@@ -4923,7 +4923,7 @@
 | `Type` | `ZoneEffect` | `ZoneEffectType Type` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2108 |
 | `Types` | `ParticleData` | `ParticleType[] Types` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 205 |
 | `UV` | `DebugVertex` | `Vector2 UV` | `YamaEngine/Physics/PhysicsDebugger.cs` | 152 |
-| `UniformGrid` | `BroadphaseSystem` | `UniformGrid()` | `YamaEngine/Physics/BroadphaseSystem.cs` | 961 |
+| `UniformGrid` | `BroadphaseSystem` | `UniformGrid()` | `YamaEngine/Physics/BroadphaseSystem.cs` | 960 |
 | `UniformVectorField` | `UniformVectorField` | `UniformVectorField()` | `YamaEngine/Physics/PhysicsField.cs` | 550 |
 | `Union` | `AABB` | `static AABB Union(in AABB a, in AABB b)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 76 |
 | `Union` | `AABBShape` | `static AABBShape Union(AABBShape a, AABBShape b)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 1517 |
@@ -5475,7 +5475,7 @@
 | `全局湍流` | `GlobalWindConfig` | `float Turbulence;            // 全局湍流(0~1)` | `YamaEngine/Physics/WindFieldSystem.cs` | 323 |
 | `关联的两个体是否互碰` | `ConstraintDesc` | `bool EnableCollisionBetweenBodies;  // 关联的两个体是否互碰` | `YamaEngine/Physics/ConstraintSolver.cs` | 642 |
 | `内部时间` | `WaterBody` | `float CurrentTime;       // 内部时间(波浪相位)` | `YamaEngine/Physics/BuoyancySystem.cs` | 219 |
-| `内部节点` | `BroadphaseSystem` | `int Left;       // 内部节点` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1064 |
+| `内部节点` | `BroadphaseSystem` | `int Left;       // 内部节点` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1063 |
 | `内部节点的两个子节点` | `BroadphaseSystem` | `int Left;             // 内部节点的两个子节点` | `YamaEngine/Physics/BroadphaseSystem.cs` | 441 |
 | `凸包顶点` | `Fragment` | `Vector3[] Vertices;     // 凸包顶点` | `YamaEngine/Physics/DestructionSystem.cs` | 36 |
 | `刚度` | `VegetationWindData` | `float Stiffness;     // 刚度(越硬越不动)` | `YamaEngine/Physics/WindFieldSystem.cs` | 941 |
@@ -5490,7 +5490,7 @@
 | `压缩阻尼` | `SuspensionDamping` | `float Compression;   // 压缩阻尼` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 63 |
 | `原点到平面的有符号距离` | `ConvexHullBuilder` | `float Distance;       // 原点到平面的有符号距离` | `YamaEngine/Physics/CollisionBaker.cs` | 423 |
 | `发射锥角` | `ParticleEmitterConfig` | `float ConeAngle = 0.3f;          // 发射锥角(弧度)` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 138 |
-| `叶子节点` | `BroadphaseSystem` | `int BodyId;     // 叶子节点` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1066 |
+| `叶子节点` | `BroadphaseSystem` | `int BodyId;     // 叶子节点` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1065 |
 | `吃水深度` | `ShipConfig` | `float Draft;             // 吃水深度` | `YamaEngine/Physics/BuoyancySystem.cs` | 1029 |
 | `各种约束的额外轴参数` | `ConstraintData` | `Vector3 ExtraAxis;    // 各种约束的额外轴参数` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 176 |
 | `各轴有效质量的倒数` | `ConstraintSolver` | `float InvMass1;       // 各轴有效质量的倒数` | `YamaEngine/Physics/ConstraintSolver.cs` | 64 |

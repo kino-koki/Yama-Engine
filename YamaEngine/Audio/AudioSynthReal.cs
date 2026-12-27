@@ -585,7 +585,6 @@ namespace YamaEngine.Audio
 
         // Moog梯形滤波器状态(4级串联一阶低通+全局反馈)
         private double _moogStage1, _moogStage2, _moogStage3, _moogStage4;
-        private double _moogDelay1, _moogDelay2, _moogDelay3, _moogDelay4;
 
         public double BaseCutoff { get => _baseCutoff; set => _baseCutoff = value; }
         public double Resonance { get => _resonance; set => _resonance = Math.Max(0, Math.Min(1, value)); }
@@ -687,7 +686,6 @@ namespace YamaEngine.Audio
         {
             _biquad.Reset();
             _moogStage1 = _moogStage2 = _moogStage3 = _moogStage4 = 0;
-            _moogDelay1 = _moogDelay2 = _moogDelay3 = _moogDelay4 = 0;
         }
     }
 

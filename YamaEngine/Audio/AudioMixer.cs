@@ -88,7 +88,6 @@ public sealed class Audio3DSpatializer
 public sealed class StreamingAudioManager
 {
     private readonly Dictionary<string, AudioClipData> _streamingClips = new();
-    private int _bufferSizeSeconds = 4, _preloadBuffers = 2;
     private long _totalStreamedBytes;
     private int _activeStreams;
 

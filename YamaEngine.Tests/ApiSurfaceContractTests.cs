@@ -103,7 +103,7 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Audio.AudioSourceInstance"), "类型应存在: YamaEngine.Audio.AudioSourceInstance (YamaEngine/Audio/AudioMixer.cs:34)");
         AssertTrue(TypeExists("YamaEngine.Audio.Audio3DSpatializer"), "类型应存在: YamaEngine.Audio.Audio3DSpatializer (YamaEngine/Audio/AudioMixer.cs:56)");
         AssertTrue(TypeExists("YamaEngine.Audio.StreamingAudioManager"), "类型应存在: YamaEngine.Audio.StreamingAudioManager (YamaEngine/Audio/AudioMixer.cs:88)");
-        AssertTrue(TypeExists("YamaEngine.Audio.VoiceChatManager"), "类型应存在: YamaEngine.Audio.VoiceChatManager (YamaEngine/Audio/AudioMixer.cs:116)");
+        AssertTrue(TypeExists("YamaEngine.Audio.VoiceChatManager"), "类型应存在: YamaEngine.Audio.VoiceChatManager (YamaEngine/Audio/AudioMixer.cs:115)");
     }
 
     // 子系统 Core：23 个契约条目，源文件见各组声明位置。

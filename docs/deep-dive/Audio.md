@@ -10,7 +10,7 @@
 | C# 文件 | 40 |
 | 类型声明 | 389 |
 | 公开/受保护成员 | 2916 |
-| 源码行数 | 32482 |
+| 源码行数 | 32476 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 7.5 |
@@ -34,7 +34,7 @@
 | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1722 | 17 | 107 |
 | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1680 | 35 | 203 |
 | `YamaEngine/Audio/AudioEffectsSystem.cs` | 1420 | 26 | 119 |
-| `YamaEngine/Audio/AudioSynthReal.cs` | 1344 | 13 | 123 |
+| `YamaEngine/Audio/AudioSynthReal.cs` | 1342 | 13 | 123 |
 | `YamaEngine/Audio/AudioSpatialReal.cs` | 1158 | 10 | 79 |
 | `YamaEngine/Audio/AudioEffectSystem.cs` | 1129 | 19 | 122 |
 | `YamaEngine/Audio/AudioCoreSystem.cs` | 955 | 10 | 122 |
@@ -42,7 +42,7 @@
 | `YamaEngine/Audio/AudioEngineCore.cs` | 924 | 15 | 107 |
 | `YamaEngine/Audio/AudioEventSystem.cs` | 897 | 15 | 110 |
 | `YamaEngine/Audio/AudioBusSystem.cs` | 879 | 13 | 101 |
-| `YamaEngine/Audio/AudioDecoderReal.cs` | 814 | 5 | 30 |
+| `YamaEngine/Audio/AudioDecoderReal.cs` | 811 | 5 | 30 |
 | `YamaEngine/Audio/AudioMixerSystem.cs` | 800 | 12 | 106 |
 | `YamaEngine/Audio/AudioSpatialSystem.cs` | 785 | 16 | 122 |
 | `YamaEngine/Audio/AudioStreamingSystem.cs` | 772 | 12 | 80 |
@@ -62,7 +62,7 @@
 | `YamaEngine/Audio/OpenALSoftBackend.cs` | 191 | 1 | 8 |
 | `YamaEngine/Audio/MiniaudioBackend.cs` | 187 | 1 | 24 |
 | `YamaEngine/Audio/MetaSounds/MetaSoundTests.cs` | 178 | 1 | 6 |
-| `YamaEngine/Audio/AudioMixer.cs` | 153 | 12 | 46 |
+| `YamaEngine/Audio/AudioMixer.cs` | 152 | 12 | 46 |
 | `YamaEngine/Audio/SoftwareAudioBackend.cs` | 140 | 1 | 15 |
 | `YamaEngine/Audio/MetaSounds/MetaSoundPresets.cs` | 118 | 1 | 4 |
 | `YamaEngine/Audio/AudioSource.cs` | 97 | 2 | 13 |
@@ -77,7 +77,7 @@
 - `YamaEngine/Audio/AudioAnalyzerSystem.cs` — 1722 行
 - `YamaEngine/Audio/SoundAttenuationSystem.cs` — 1680 行
 - `YamaEngine/Audio/AudioEffectsSystem.cs` — 1420 行
-- `YamaEngine/Audio/AudioSynthReal.cs` — 1344 行
+- `YamaEngine/Audio/AudioSynthReal.cs` — 1342 行
 - `YamaEngine/Audio/AudioSpatialReal.cs` — 1158 行
 - `YamaEngine/Audio/AudioEffectSystem.cs` — 1129 行
 
@@ -321,7 +321,7 @@
 | `AudioSourceInstance` | `class` | 12 | `YamaEngine/Audio/AudioMixer.cs` | 34 |
 | `Audio3DSpatializer` | `class` | 3 | `YamaEngine/Audio/AudioMixer.cs` | 56 |
 | `StreamingAudioManager` | `class` | 5 | `YamaEngine/Audio/AudioMixer.cs` | 88 |
-| `VoiceChatManager` | `class` | 10 | `YamaEngine/Audio/AudioMixer.cs` | 116 |
+| `VoiceChatManager` | `class` | 10 | `YamaEngine/Audio/AudioMixer.cs` | 115 |
 | `IAudioEffect` | `interface` | 0 | `YamaEngine/Audio/AudioMixerReal.cs` | 21 |
 | `SendType` | `enum` | 0 | `YamaEngine/Audio/AudioMixerReal.cs` | 40 |
 | `AudioSendReturn` | `class` | 5 | `YamaEngine/Audio/AudioMixerReal.cs` | 49 |
@@ -420,11 +420,11 @@
 | `LFO` | `class` | 10 | `YamaEngine/Audio/AudioSynthReal.cs` | 448 |
 | `VCF` | `class` | 0 | `YamaEngine/Audio/AudioSynthReal.cs` | 573 |
 | `FilterMode` | `enum` | 11 | `YamaEngine/Audio/AudioSynthReal.cs` | 575 |
-| `SynthVoice` | `class` | 16 | `YamaEngine/Audio/AudioSynthReal.cs` | 702 |
-| `SynthPatch` | `class` | 14 | `YamaEngine/Audio/AudioSynthReal.cs` | 829 |
-| `Synthesizer` | `class` | 15 | `YamaEngine/Audio/AudioSynthReal.cs` | 866 |
-| `Grain` | `class` | 10 | `YamaEngine/Audio/AudioSynthReal.cs` | 1100 |
-| `GranularSynth` | `class` | 18 | `YamaEngine/Audio/AudioSynthReal.cs` | 1124 |
+| `SynthVoice` | `class` | 16 | `YamaEngine/Audio/AudioSynthReal.cs` | 700 |
+| `SynthPatch` | `class` | 14 | `YamaEngine/Audio/AudioSynthReal.cs` | 827 |
+| `Synthesizer` | `class` | 15 | `YamaEngine/Audio/AudioSynthReal.cs` | 864 |
+| `Grain` | `class` | 10 | `YamaEngine/Audio/AudioSynthReal.cs` | 1098 |
+| `GranularSynth` | `class` | 18 | `YamaEngine/Audio/AudioSynthReal.cs` | 1122 |
 | `AudioType` | `enum` | 0 | `YamaEngine/Audio/AudioSystem.cs` | 7 |
 | `AudioState` | `enum` | 0 | `YamaEngine/Audio/AudioSystem.cs` | 16 |
 | `AudioClip` | `class` | 13 | `YamaEngine/Audio/AudioSystem.cs` | 25 |

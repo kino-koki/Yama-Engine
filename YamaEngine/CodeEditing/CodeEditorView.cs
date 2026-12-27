@@ -1481,12 +1481,12 @@ namespace YamaEngine.CodeEditing
 
         // ── 渲染数据 ──────────────────────────────────────────────────────────────
 
-        private int _cachedSegmentLine = -1;
 
         /// <summary>使高亮缓存失效。</summary>
         public void InvalidateHighlighting()
         {
-            _cachedSegmentLine = -1;
+            // 高亮缓存未接线：无状态需要失效，保留 API 空壳。
+            // 登记于 docs/UNWIRED_SURFACE_LEDGER.md 第 12 批。
         }
 
         /// <summary>获取可见行的渲染信息。</summary>

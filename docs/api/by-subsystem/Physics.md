@@ -11,7 +11,7 @@
 | 类型声明 | 696 |
 | 公开/受保护成员 | 6325 |
 | 带 XML/行注释的类型 | 618 |
-| 源码行数（含注释与空行） | 67252 |
+| 源码行数（含注释与空行） | 67251 |
 | 涉及命名空间 | 6 |
 
 ---
@@ -601,7 +601,7 @@
 
 ### 源文件 `YamaEngine/Physics/BroadphaseSystem.cs`
 
-该文件 1203 行；下列 4 个类型声明。
+该文件 1202 行；下列 4 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`
 
 #### `YamaEngine.Physics.BroadphaseAlgorithm`
@@ -700,22 +700,22 @@
 | `void EndUpdate()` | 906 |  |
 | `void QueryPairs(List<CandidatePair> results)` | 915 |  |
 | `void QueryAABB(AABB aabb, List<int> results)` | 937 |  |
-| `UniformGrid()` | 961 |  |
-| `void Clear()` | 966 |  |
-| `void SetCellSize(Vector3 size)` | 968 |  |
-| `void Insert(int bodyId, AABB box)` | 970 |  |
-| `void QueryPairs(List<CandidatePair> results)` | 1010 |  |
-| `void QueryAABB(AABB aabb, List<int> results)` | 1029 |  |
-| `AABB Box` | 1063 |  |
-| `int Left;       // 内部节点` | 1064 |  |
-| `int Right` | 1065 |  |
-| `int BodyId;     // 叶子节点` | 1066 |  |
-| `bool IsLeaf` | 1067 |  |
-| `void Clear()` | 1075 |  |
-| `void Build(List<(int id, AABB box)> prims)` | 1082 |  |
-| `void QueryPairs(List<CandidatePair> results)` | 1150 |  |
-| `void QueryAABB(AABB aabb, List<int> results)` | 1178 |  |
-| `string GetStats()` | 1198 | summary>获取宽相位统计信息（调试用）。</summary> |
+| `UniformGrid()` | 960 |  |
+| `void Clear()` | 965 |  |
+| `void SetCellSize(Vector3 size)` | 967 |  |
+| `void Insert(int bodyId, AABB box)` | 969 |  |
+| `void QueryPairs(List<CandidatePair> results)` | 1009 |  |
+| `void QueryAABB(AABB aabb, List<int> results)` | 1028 |  |
+| `AABB Box` | 1062 |  |
+| `int Left;       // 内部节点` | 1063 |  |
+| `int Right` | 1064 |  |
+| `int BodyId;     // 叶子节点` | 1065 |  |
+| `bool IsLeaf` | 1066 |  |
+| `void Clear()` | 1074 |  |
+| `void Build(List<(int id, AABB box)> prims)` | 1081 |  |
+| `void QueryPairs(List<CandidatePair> results)` | 1149 |  |
+| `void QueryAABB(AABB aabb, List<int> results)` | 1177 |  |
+| `string GetStats()` | 1197 | summary>获取宽相位统计信息（调试用）。</summary> |
 
 ### 源文件 `YamaEngine/Physics/BuoyancySystem.cs`
 

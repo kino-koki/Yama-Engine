@@ -951,9 +951,11 @@ namespace YamaEngine.Sequencer
         private float _time;
 
         /// <summary>简易 Perlin 噪声状态。</summary>
-        private float _noiseSeed;
-
-        public CameraNoise() { _noiseSeed = 0.5f; }
+        public CameraNoise()
+        {
+            // 噪声种子状态未接线：Evaluate 当前走无状态路径，登记于
+            // docs/UNWIRED_SURFACE_LEDGER.md 第 12 批。
+        }
 
         /// <summary>评估噪声偏移。</summary>
         public (Vector3 position, Quaternion rotation) Evaluate(float deltaTime)

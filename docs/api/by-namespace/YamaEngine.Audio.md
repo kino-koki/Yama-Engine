@@ -159,7 +159,7 @@
 | `AudioSourceInstance` | `class` | 12 | `YamaEngine/Audio/AudioMixer.cs` | 34 |
 | `Audio3DSpatializer` | `class` | 3 | `YamaEngine/Audio/AudioMixer.cs` | 56 |
 | `StreamingAudioManager` | `class` | 5 | `YamaEngine/Audio/AudioMixer.cs` | 88 |
-| `VoiceChatManager` | `class` | 10 | `YamaEngine/Audio/AudioMixer.cs` | 116 |
+| `VoiceChatManager` | `class` | 10 | `YamaEngine/Audio/AudioMixer.cs` | 115 |
 | `IAudioEffect` | `interface` | 0 | `YamaEngine/Audio/AudioMixerReal.cs` | 21 |
 | `SendType` | `enum` | 0 | `YamaEngine/Audio/AudioMixerReal.cs` | 40 |
 | `AudioSendReturn` | `class` | 5 | `YamaEngine/Audio/AudioMixerReal.cs` | 49 |
@@ -247,11 +247,11 @@
 | `LFO` | `class` | 10 | `YamaEngine/Audio/AudioSynthReal.cs` | 448 |
 | `VCF` | `class` | 0 | `YamaEngine/Audio/AudioSynthReal.cs` | 573 |
 | `FilterMode` | `enum` | 11 | `YamaEngine/Audio/AudioSynthReal.cs` | 575 |
-| `SynthVoice` | `class` | 16 | `YamaEngine/Audio/AudioSynthReal.cs` | 702 |
-| `SynthPatch` | `class` | 14 | `YamaEngine/Audio/AudioSynthReal.cs` | 829 |
-| `Synthesizer` | `class` | 15 | `YamaEngine/Audio/AudioSynthReal.cs` | 866 |
-| `Grain` | `class` | 10 | `YamaEngine/Audio/AudioSynthReal.cs` | 1100 |
-| `GranularSynth` | `class` | 18 | `YamaEngine/Audio/AudioSynthReal.cs` | 1124 |
+| `SynthVoice` | `class` | 16 | `YamaEngine/Audio/AudioSynthReal.cs` | 700 |
+| `SynthPatch` | `class` | 14 | `YamaEngine/Audio/AudioSynthReal.cs` | 827 |
+| `Synthesizer` | `class` | 15 | `YamaEngine/Audio/AudioSynthReal.cs` | 864 |
+| `Grain` | `class` | 10 | `YamaEngine/Audio/AudioSynthReal.cs` | 1098 |
+| `GranularSynth` | `class` | 18 | `YamaEngine/Audio/AudioSynthReal.cs` | 1122 |
 | `AudioType` | `enum` | 0 | `YamaEngine/Audio/AudioSystem.cs` | 7 |
 | `AudioState` | `enum` | 0 | `YamaEngine/Audio/AudioSystem.cs` | 16 |
 | `AudioClip` | `class` | 13 | `YamaEngine/Audio/AudioSystem.cs` | 25 |

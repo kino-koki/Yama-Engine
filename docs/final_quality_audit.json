@@ -4,12 +4,12 @@
    "exec": 500,
    "features": 82,
    "groups": 18,
-   "files": 65
+   "files": 45
   },
-  "sample_size": 666,
+  "sample_size": 646,
   "sample_ratio": "全量 (--full)",
   "mode": "full",
-  "checks_total": 4365,
+  "checks_total": 4305,
   "bad_units": 0,
   "bad_rate": 0.0,
   "threshold": 0.1,
@@ -7210,7 +7210,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/AI/NavMeshQueryReal.cs",
+   "unit": "file:YamaEngine.Tests/ApiSurfaceContractTests.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7218,7 +7218,23 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Audio/VorbisDecoder.cs",
+   "unit": "file:YamaEngine/Audio/AudioDecoderReal.cs",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:YamaEngine/Audio/AudioMixer.cs",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:YamaEngine/Audio/AudioSynthReal.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7242,7 +7258,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Materials/MaterialGraph.cs",
+   "unit": "file:YamaEngine/Network/RPCSystem.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7250,7 +7266,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Network/NetworkTransportLayer.cs",
+   "unit": "file:YamaEngine/Physics/BroadphaseSystem.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7258,7 +7274,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Physics/PhysicsJobSystem.cs",
+   "unit": "file:YamaEngine/Scripting/ScriptEngine.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7266,31 +7282,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Rendering/EfficientGIApproximation.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/UI/TextBox.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/VFX/BeamTrailSystem.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/World/StreamingSystem.cs",
+   "unit": "file:YamaEngine/Sequencer/CinemachineSystem.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7311,6 +7303,14 @@
     "非空": true,
     "无代码级占位反模式": true,
     "文档数字与审计一致": true
+   }
+  },
+  {
+   "unit": "file:docs/FINAL_QUALITY_AUDIT.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
    }
   },
   {
@@ -7354,31 +7354,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaCLI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-namespace/YamaEngine.AI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-namespace/YamaEngine.CodeEditing.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Materials.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.Audio.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7394,31 +7370,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Physics.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Rendering.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-namespace/YamaEngine.VFX.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-subsystem/AI.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.Sequencer.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7442,14 +7394,6 @@
    }
   },
   {
-   "unit": "file:docs/api/by-subsystem/Materials.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
    "unit": "file:docs/api/by-subsystem/Network.md",
    "checks": {
     "非空": true,
@@ -7466,7 +7410,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-subsystem/Rendering.md",
+   "unit": "file:docs/api/by-subsystem/Scripting.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7474,47 +7418,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-subsystem/UI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-subsystem/VFX.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-subsystem/World.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-subsystem/YamaCLI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaCLI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.AI.md",
+   "unit": "file:docs/api/by-subsystem/Sequencer.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7538,14 +7442,6 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.Materials.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
    "unit": "file:docs/api/signatures/YamaEngine.Network.md",
    "checks": {
     "非空": true,
@@ -7562,7 +7458,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.Rendering.md",
+   "unit": "file:docs/api/signatures/YamaEngine.Scripting.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7570,23 +7466,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.UI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.VFX.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.World.md",
+   "unit": "file:docs/api/signatures/YamaEngine.Sequencer.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7602,31 +7482,7 @@
    }
   },
   {
-   "unit": "file:docs/deep-dive/AI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
    "unit": "file:docs/deep-dive/Audio.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/deep-dive/CodeEditing.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/deep-dive/Materials.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7650,7 +7506,7 @@
    }
   },
   {
-   "unit": "file:docs/deep-dive/Rendering.md",
+   "unit": "file:docs/deep-dive/Scripting.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7658,31 +7514,7 @@
    }
   },
   {
-   "unit": "file:docs/deep-dive/UI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/deep-dive/VFX.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/deep-dive/World.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/deep-dive/YamaCLI.md",
+   "unit": "file:docs/deep-dive/Sequencer.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7699,6 +7531,14 @@
   },
   {
    "unit": "file:docs/effective_code_ledger.csv",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/final_quality_audit.json",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,

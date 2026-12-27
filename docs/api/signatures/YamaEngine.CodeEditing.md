@@ -242,7 +242,7 @@
 | `InspectorNodeCount` | `YamaDebugViewModel` | `int InspectorNodeCount` | `YamaEngine/CodeEditing/YamaDebugViewModel.cs` | 154 |
 | `IntelliSense` | `CodeEditorViewModel` | `IntelliSenseProvider? IntelliSense` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1673 |
 | `IntelliSense` | `CodeEditorViewModelAdvanced` | `IntelliSenseProvider IntelliSense` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 162 |
-| `InvalidateHighlighting` | `TextEditorControl` | `void InvalidateHighlighting()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1487 |
+| `InvalidateHighlighting` | `TextEditorControl` | `void InvalidateHighlighting()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1486 |
 | `IsActive` | `SignatureHelp` | `bool IsActive` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 70 |
 | `IsCompletionActive` | `CodeEditorViewModelAdvanced` | `bool IsCompletionActive` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 113 |
 | `IsConditional` | `Breakpoint` | `bool IsConditional` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 45 |

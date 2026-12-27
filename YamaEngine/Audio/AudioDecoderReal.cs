@@ -562,7 +562,6 @@ namespace YamaEngine.Audio
 
         // 上一次样本(用于插值连续性)
         private readonly double[] _lastSamples;
-        private double _fractionalPosition;
 
         public double InputSampleRate => _inputSampleRate;
         public double OutputSampleRate => _outputSampleRate;
@@ -582,7 +581,6 @@ namespace YamaEngine.Audio
             _outputSampleRate = outputSampleRate;
             _ratio = outputSampleRate / inputSampleRate;
             _quality = quality;
-            _fractionalPosition = 0.0;
             _lastSamples = new double[SINC_FILTER_WIDTH];
 
             // 抗混叠低通滤波器(仅在降采样时需要)
@@ -806,7 +804,6 @@ namespace YamaEngine.Audio
 
         public void Reset()
         {
-            _fractionalPosition = 0.0;
             _antiAliasFilter.Reset();
             Array.Clear(_lastSamples, 0, _lastSamples.Length);
         }
