@@ -5,6 +5,43 @@
 
 ## [Unreleased]
 
+### 治理增量：报告型输出守卫 + 清单门禁解析精度修正（PR #197）
+
+- **A. SceneCommand 输出目录**：PR #196 修掉 `PrepareOutput` 跨命令误删后明确写了
+  「SceneCommand 不走 PrepareOutput（只覆盖写单个报告、不删目录），此差异**有意保留**」。
+  但「不删目录」不等于「不污染」：旧实现 `Directory.CreateDirectory(destination)`
+  后直接写 `scene-roundtrip.json`，`--out` 指向任意非空无关目录（如
+  `Templates/Basic3D`）就会往里塞报告文件；四个命令里三个有输出守卫、一个没有。
+  新增 `Cli.EnsureReportOutput(destination, expectedMarker)`：空目录允许、
+  非空且含 `scene-roundtrip.json` 允许覆盖写、非空且无标记**拒绝写入**；
+  **方法体不含任何 `Directory.Delete`**，补的是「不写无关目录」，
+  不是推翻上一轮「不引入数据丢失风险」的结论。
+- **B. test_inventory_gate 解析器错配 + orphanCalls 未纳管**：旧 `scan()` 按
+  「最近 class 声明」归属 Test* 方法，遇同文件**嵌套辅助类**
+  （`RpcEchoTarget` / `CounterComponent`）把后续 52 个 Test* 错配到嵌套类，
+  产生 **52 条假 orphanCalls**（登记了却解析不到声明）。
+  新增 `mask_code()` 屏蔽注释/字符串/字符字面量 + `find_close()` 大括号配对，
+  方法归属**包含它的最内层 class 块**；嵌套类块闭合后方法正确回到外层类。
+  同时把「已登记但无声明」集合哈希 `orphanHash` 纳入基线与 `--gate`，
+  报告/台账增加 `orphanCalls` 字段。
+- **基线显式重算**（`--init-baseline`），如实标注变化源于**解析精度提升**、
+  不是修平欠账：类 230 → 228（两个嵌套辅助类不再独立）、
+  声明用例 3451 不变、显式登记 1728 不变、历史欠账 1775 → **1723**、
+  无声明调用 52 → **0**。XunitAdapter 反射覆盖的用例数没有变化。
+- 回归：`cli_contract_gate.py` F 组 **86 → 95 项**（新增 EnsureReportOutput
+  token 断言、「方法体不得含 Directory.Delete」结构断言、SceneCommand marker
+  断言、5 例「不删目录」等价语义回归）；`test_inventory_gate.py --self-test`
+  **8 → 10 例**（嵌套辅助类归属 + 新增无声明调用拦截）。
+  三组真实镜像反例实测：SceneCommand 误用 PrepareOutput → 红灯并点名、
+  EnsureReportOutput 塞 `Directory.Delete` → 红灯、Program.cs 加
+  `GhostTests.TestGhost();` → 红灯；撤销后均恢复。
+- 云端证据：PR #197 的 `Build & Verify` 绿灯；本地完整 main 镜像 12 项检查全绿
+  （含 `cli_contract_gate` 95/95、`gpu_validation_capture --self-test` 18/18、
+  `test_inventory_gate --self-test` 10/10、`pipeline_wiring_gate --gate`）。
+- 口径：等价 Python 模拟**不是 C# 运行实测**，C# 侧由云端 `-warnaserror` 编译背书。
+  **不新增引擎能力、不改 GPU 路径、不启用任何 `ci/` 副本**；
+  L4 仍 MISS，云端生效守卫仍 0/9。
+
 ### 缺陷修复：CLI 参数解析与输出目录守卫的三处边界缺陷（PR #196）
 
 - **A. `TryParseOptions` 把参数名当值吞掉 / 缺值文案矛盾 / 重复参数静默覆盖**：
