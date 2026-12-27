@@ -46,6 +46,13 @@ jobs:
       - name: GPU validation evidence verifier (self-test)
         run: python3 scripts/gpu_validation_capture.py --self-test
 
+      # 云端门禁覆盖审计：正式 workflow vs ci/ 副本，不把副本存在算作云端生效。
+      - name: Gate coverage audit
+        run: python3 scripts/gate_coverage_audit.py --gate
+
+      - name: Gate coverage audit (self-test)
+        run: python3 scripts/gate_coverage_audit.py --self-test
+
       - name: Upload placeholder inventory
         if: always()
         uses: actions/upload-artifact@v4
@@ -57,4 +64,5 @@ jobs:
             artifacts/nowarn_probe.json
             artifacts/pipeline_wiring.json
             artifacts/gpu_validation.json
+            artifacts/gate_coverage.json
           if-no-files-found: ignore
