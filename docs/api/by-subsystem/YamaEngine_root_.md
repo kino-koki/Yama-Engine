@@ -11,7 +11,7 @@
 | 类型声明 | 29 |
 | 公开/受保护成员 | 182 |
 | 带 XML/行注释的类型 | 9 |
-| 源码行数（含注释与空行） | 2502 |
+| 源码行数（含注释与空行） | 2501 |
 | 涉及命名空间 | 10 |
 
 ---
@@ -33,7 +33,7 @@
 
 ### 源文件 `YamaEngine/EngineApplication.cs`
 
-该文件 1831 行；下列 2 个类型声明。
+该文件 1830 行；下列 2 个类型声明。
 文件级 using（22）：`System`, `System.IO`, `System.Linq`, `System.Numerics`, `YamaEngine.AI`, `YamaEngine.Animation`, `YamaEngine.Assets`, `YamaEngine.Assets.Importers`, `YamaEngine.Audio`, `YamaEngine.ECS`, `YamaEngine.Gameplay`, `YamaEngine.Input`, `YamaEngine.Modeling`, `YamaEngine.NPC.AiNpc`, `YamaEngine.Network`, `YamaEngine.Particles`, `YamaEngine.Physics`, `YamaEngine.Platform`, `YamaEngine.RHI`, `YamaEngine.Rendering`
 
 #### `YamaEngine.EngineApplication`
@@ -66,11 +66,11 @@
 | `int MaxFixedStepsPerFrame = 4` | 61 |  |
 | `bool IsGpuAvailable` | 83 | summary>是否成功初始化了真实 GPU 设备</summary> |
 | `AssetDatabase? AssetDatabase` | 101 |  |
-| `AppConfig Config` | 175 |  |
-| `EngineApplication(AppConfig? config = null)` | 181 |  |
-| `int Run()` | 197 | summary> |
-| `void LoadAndRenderImportedModel(string assetPath)` | 1173 | summary> |
-| `void Dispose()` | 1825 |  |
+| `AppConfig Config` | 174 |  |
+| `EngineApplication(AppConfig? config = null)` | 180 |  |
+| `int Run()` | 196 | summary> |
+| `void LoadAndRenderImportedModel(string assetPath)` | 1172 | summary> |
+| `void Dispose()` | 1824 |  |
 
 ### 源文件 `YamaEngine/EngineCompatTypes.cs`
 

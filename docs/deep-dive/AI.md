@@ -10,7 +10,7 @@
 | C# 文件 | 34 |
 | 类型声明 | 595 |
 | 公开/受保护成员 | 4034 |
-| 源码行数 | 40082 |
+| 源码行数 | 40080 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 17 |
 | 平均成员/类型 | 6.78 |
@@ -29,7 +29,7 @@
 | --- | ---: | ---: | ---: |
 | `YamaEngine/AI/NavMeshBakingReal.cs` | 2243 | 16 | 167 |
 | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 2073 | 15 | 178 |
-| `YamaEngine/AI/NavMeshQueryReal.cs` | 2066 | 20 | 153 |
+| `YamaEngine/AI/NavMeshQueryReal.cs` | 2065 | 20 | 153 |
 | `YamaEngine/AI/ZoneGraphSystem.cs` | 2050 | 17 | 153 |
 | `YamaEngine/AI/BehaviorTreeSystem.cs` | 2038 | 60 | 297 |
 | `YamaEngine/AI/StateTreeSystem.cs` | 2037 | 31 | 188 |
@@ -48,7 +48,7 @@
 | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 894 | 17 | 114 |
 | `YamaEngine/AI/PerceptionSystem.cs` | 894 | 19 | 136 |
 | `YamaEngine/AI/SteeringSystem.cs` | 869 | 22 | 114 |
-| `YamaEngine/AI/CrowdSimulationSystem.cs` | 857 | 11 | 77 |
+| `YamaEngine/AI/CrowdSimulationSystem.cs` | 856 | 11 | 77 |
 | `YamaEngine/AI/GOAPPlanner.cs` | 842 | 12 | 112 |
 | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 809 | 23 | 133 |
 | `YamaEngine/AI/SpatialReasoningSystem.cs` | 765 | 16 | 82 |
@@ -66,7 +66,7 @@
 
 - `YamaEngine/AI/NavMeshBakingReal.cs` — 2243 行
 - `YamaEngine/AI/AdvancedNavigationSystem.cs` — 2073 行
-- `YamaEngine/AI/NavMeshQueryReal.cs` — 2066 行
+- `YamaEngine/AI/NavMeshQueryReal.cs` — 2065 行
 - `YamaEngine/AI/ZoneGraphSystem.cs` — 2050 行
 - `YamaEngine/AI/BehaviorTreeSystem.cs` — 2038 行
 - `YamaEngine/AI/StateTreeSystem.cs` — 2037 行
@@ -273,12 +273,12 @@
 | `AgentGroup` | `class` | 6 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 78 |
 | `VelocityObstacle` | `struct` | 7 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 96 |
 | `ORCASolver` | `class` | 4 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 127 |
-| `CrowdSimulationSystem` | `class` | 24 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 372 |
-| `CrowdStats` | `struct` | 7 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 716 |
-| `CrowdSceneGenerator` | `class` | 3 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 734 |
-| `CrowdDebugData` | `class` | 7 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 795 |
-| `CrowdDebugger` | `class` | 1 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 816 |
-| `SpatialHashGridCrowdExtensions` | `class` | 2 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 836 |
+| `CrowdSimulationSystem` | `class` | 24 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 371 |
+| `CrowdStats` | `struct` | 7 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 715 |
+| `CrowdSceneGenerator` | `class` | 3 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 733 |
+| `CrowdDebugData` | `class` | 7 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 794 |
+| `CrowdDebugger` | `class` | 1 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 815 |
+| `SpatialHashGridCrowdExtensions` | `class` | 2 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 835 |
 | `EnhancedSenseChannel` | `enum` | 0 | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 29 |
 | `EnhancedPerceptionEvent` | `enum` | 0 | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 40 |
 | `EnhancedPerceptionTarget` | `class` | 12 | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 53 |
@@ -487,8 +487,8 @@
 | `NavDrawLink` | `class` | 2 | `YamaEngine/AI/NavMeshQueryReal.cs` | 369 |
 | `NavMesh` | `class` | 20 | `YamaEngine/AI/NavMeshQueryReal.cs` | 375 |
 | `NavMeshQuery` | `class` | 18 | `YamaEngine/AI/NavMeshQueryReal.cs` | 601 |
-| `PathOptimizer` | `class` | 4 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1776 |
-| `PathFollowing` | `class` | 15 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1976 |
+| `PathOptimizer` | `class` | 4 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1775 |
+| `PathFollowing` | `class` | 15 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1975 |
 | `NavAreaFlag` | `enum` | 0 | `YamaEngine/AI/NavigationMeshSystem.cs` | 38 |
 | `NavPathType` | `enum` | 0 | `YamaEngine/AI/NavigationMeshSystem.cs` | 54 |
 | `NavPathState` | `enum` | 0 | `YamaEngine/AI/NavigationMeshSystem.cs` | 65 |

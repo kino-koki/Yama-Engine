@@ -5,6 +5,16 @@
 
 ## [Unreleased]
 
+### 第 10 批：真接回缓存失效、停止为消警告批量生成诊断（第 31 节）
+
+- run 596 的 10 条 CS0169 中，`EntityQueryCache.cs` 暴露出**整段被注释掉的缓存失效实现**
+  与不存在的 `ArchetypeManager.Version` 幻影 API：补真实版本号（lock 内自增/读取），
+  `QueryCacheManager.Update()` 取消注释、真实执行两层 `InvalidateAll()`，
+  修复「原型集合变化后查询缓存仍返回旧结果」的功能缺陷。
+- 其余 9 条删除并逐项登记缺口（台账 C2）；明确调整口径：不再逐个加
+  `DescribeUnwiredSurface()` 诊断方法——继续那样做就是为消警告批量生成代码。
+- 累计 10 批 / 99 条云端实证警告处置 + 1 条编译错误修复；本轮未新增能力面。
+
 ### 第 9 批：台账预判被证实、自我引入红灯修复（第 30 节）
 
 - 第 8 批的裸 `Buffer.MemoryCopy` 被 `using Buffer = Silk.NET.Vulkan.Buffer;` 别名劫持，
@@ -165,7 +175,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856411 行 / 广口径(A+T) = 869761 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856409 行 / 广口径(A+T) = 869759 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

@@ -1,13 +1,13 @@
 # 签名倒排索引 · `YamaEngine.ECS`
 
-> 967 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 968 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 967 |
+| 签名条数 | 968 |
 | 不同成员名 | 549 |
 | 涉及类型 | 107 |
 
@@ -55,7 +55,7 @@
 | `Archetype` | `EntityRecord` | `ArchetypeReal Archetype` | `YamaEngine/ECS/EntityManagerReal.cs` | 75 |
 | `ArchetypeChunk` | `ArchetypeChunk` | `ArchetypeChunk(ArchetypeReal archetype)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 211 |
 | `ArchetypeChunkArray` | `ArchetypeChunkArray` | `ArchetypeChunkArray(ArchetypeChunk[] chunks)` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 534 |
-| `ArchetypeCount` | `ArchetypeManager` | `int ArchetypeCount` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 651 |
+| `ArchetypeCount` | `ArchetypeManager` | `int ArchetypeCount` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 652 |
 | `ArchetypeGraph` | `ArchetypeGraph` | `ArchetypeGraph(ArchetypeManager archetypeManager)` | `YamaEngine/ECS/ArchetypeGraph.cs` | 68 |
 | `ArchetypeHash` | `ArchetypeReal` | `readonly int ArchetypeHash` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 457 |
 | `ArchetypeManager` | `EntityManagerReal` | `ArchetypeManager ArchetypeManager` | `YamaEngine/ECS/EntityManagerReal.cs` | 124 |
@@ -216,7 +216,7 @@
 | `DestroyWorld` | `WorldSystemManager` | `bool DestroyWorld(WorldReal world)` | `YamaEngine/ECS/WorldManagementReal.cs` | 383 |
 | `Dispose` | `ArchetypeChunk` | `void Dispose()` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 431 |
 | `Dispose` | `ArchetypeGraph` | `void Dispose()` | `YamaEngine/ECS/ArchetypeGraph.cs` | 73 |
-| `Dispose` | `ArchetypeManager` | `void Dispose()` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 781 |
+| `Dispose` | `ArchetypeManager` | `void Dispose()` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 786 |
 | `Dispose` | `ArchetypeQuerySystem` | `void Dispose()` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 62 |
 | `Dispose` | `CommandBufferScope` | `void Dispose()` | `YamaEngine/ECS/EntityCommandBufferSystem.cs` | 620 |
 | `Dispose` | `ComponentBuffer` | `void Dispose()` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 519 |
@@ -229,7 +229,7 @@
 | `Dispose` | `FrameTimeProfiler` | `void Dispose()` | `YamaEngine/ECS/WorldTimeSystem.cs` | 688 |
 | `Dispose` | `LayeredQueryCache` | `void Dispose()` | `YamaEngine/ECS/EntityQueryCache.cs` | 473 |
 | `Dispose` | `NativeArray` | `void Dispose()` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 642 |
-| `Dispose` | `QueryCacheManager` | `void Dispose()` | `YamaEngine/ECS/EntityQueryCache.cs` | 546 |
+| `Dispose` | `QueryCacheManager` | `void Dispose()` | `YamaEngine/ECS/EntityQueryCache.cs` | 545 |
 | `Dispose` | `SystemGroupReal` | `void Dispose()` | `YamaEngine/ECS/SystemBaseReal.cs` | 614 |
 | `Dispose` | `SystemScheduler` | `void Dispose()` | `YamaEngine/ECS/SystemScheduler.cs` | 76 |
 | `Dispose` | `Timeline` | `void Dispose()` | `YamaEngine/ECS/WorldTimeSystem.cs` | 586 |
@@ -317,8 +317,8 @@
 | `Execute` | `ParallelSystemBase` | `abstract void Execute(Entity entity, ref T1 component1, ref T2 component2)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 1120 |
 | `Execute` | `ParallelSystemBase` | `abstract void Execute(Entity entity, ref T1 component1, ref T2 component2, ref T3 component3)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 1163 |
 | `ExecuteChanged` | `ChangeFilteredQuery` | `QueryResult ExecuteChanged()` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 638 |
-| `ExecuteQuery` | `QueryCacheManager` | `QueryResult ExecuteQuery(QueryDesc desc,` | `YamaEngine/ECS/EntityQueryCache.cs` | 530 |
-| `ExecuteQuery` | `QueryCacheManager` | `QueryResult ExecuteQuery(string layer, QueryDesc desc,` | `YamaEngine/ECS/EntityQueryCache.cs` | 539 |
+| `ExecuteQuery` | `QueryCacheManager` | `QueryResult ExecuteQuery(QueryDesc desc,` | `YamaEngine/ECS/EntityQueryCache.cs` | 529 |
+| `ExecuteQuery` | `QueryCacheManager` | `QueryResult ExecuteQuery(string layer, QueryDesc desc,` | `YamaEngine/ECS/EntityQueryCache.cs` | 538 |
 | `Expired` | `QueryCacheStats` | `long Expired` | `YamaEngine/ECS/EntityQueryCache.cs` | 329 |
 | `FOV` | `CameraComponent` | `float FOV` | `YamaEngine/ECS/EntityComponentSystem.cs` | 82 |
 | `FPS` | `WorldTimeSystem` | `float FPS` | `YamaEngine/ECS/WorldTimeSystem.cs` | 109 |
@@ -326,7 +326,7 @@
 | `FarPlane` | `CameraComponent` | `float FarPlane` | `YamaEngine/ECS/EntityComponentSystem.cs` | 84 |
 | `FieldOfView` | `CameraComponent` | `float FieldOfView` | `YamaEngine/ECS/EntityComponentSystem.cs` | 73 |
 | `FillColor` | `UIElementComponent` | `Vector4 FillColor` | `YamaEngine/ECS/UIComponents.cs` | 141 |
-| `FindMatchingArchetypes` | `ArchetypeManager` | `List<ArchetypeReal> FindMatchingArchetypes(int[] allTypes, int[] anyTypes, int[] noneTypes)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 745 |
+| `FindMatchingArchetypes` | `ArchetypeManager` | `List<ArchetypeReal> FindMatchingArchetypes(int[] allTypes, int[] anyTypes, int[] noneTypes)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 750 |
 | `FindPath` | `ArchetypeGraph` | `List<MigrationStep> FindPath(ArchetypeReal source, ArchetypeReal target)` | `YamaEngine/ECS/ArchetypeGraph.cs` | 277 |
 | `First` | `ComponentDataAccessor` | `ComponentDataAccessor<T1> First` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 146 |
 | `First` | `ComponentDataAccessor` | `ComponentDataAccessor<T1> First` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 169 |
@@ -368,10 +368,10 @@
 | `Get` | `ComponentType` | `static ComponentType Get(Type type)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 177 |
 | `Get` | `ComponentTypeRealCache` | `static ComponentTypeReal Get(Type type)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 75 |
 | `Get` | `DynamicComponentAccessor` | `object Get(int index)` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 433 |
-| `GetAddMigrationTarget` | `ArchetypeManager` | `ArchetypeReal GetAddMigrationTarget(ArchetypeReal source, ComponentTypeReal componentToAdd)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 682 |
+| `GetAddMigrationTarget` | `ArchetypeManager` | `ArchetypeReal GetAddMigrationTarget(ArchetypeReal source, ComponentTypeReal componentToAdd)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 687 |
 | `GetAddMultipleTarget` | `ArchetypeGraph` | `ArchetypeReal GetAddMultipleTarget(ArchetypeReal source, params ComponentTypeReal[] componentsToAdd)` | `YamaEngine/ECS/ArchetypeGraph.cs` | 238 |
 | `GetAddTarget` | `ArchetypeGraph` | `ArchetypeReal GetAddTarget(ArchetypeReal source, ComponentTypeReal componentToAdd)` | `YamaEngine/ECS/ArchetypeGraph.cs` | 114 |
-| `GetAllArchetypes` | `ArchetypeManager` | `IReadOnlyList<ArchetypeReal> GetAllArchetypes()` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 760 |
+| `GetAllArchetypes` | `ArchetypeManager` | `IReadOnlyList<ArchetypeReal> GetAllArchetypes()` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 765 |
 | `GetAllArchetypes` | `EntityManagerReal` | `IReadOnlyList<ArchetypeReal> GetAllArchetypes()` | `YamaEngine/ECS/EntityManagerReal.cs` | 576 |
 | `GetAllEntities` | `EntitySparseSet` | `ReadOnlySpan<EntityReal> GetAllEntities()` | `YamaEngine/ECS/EntitySparseSet.cs` | 201 |
 | `GetCacheStats` | `ArchetypeQuerySystem` | `string GetCacheStats()` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 278 |
@@ -412,16 +412,16 @@
 | `GetName` | `EntityManager` | `string GetName(Entity entity)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 464 |
 | `GetName` | `EntityManagerReal` | `string GetName(EntityReal entity)` | `YamaEngine/ECS/EntityManagerReal.cs` | 252 |
 | `GetOrAdd` | `EntityQueryCache` | `QueryResult GetOrAdd(QueryDesc desc, Func<QueryDesc, QueryResult> factory)` | `YamaEngine/ECS/EntityQueryCache.cs` | 172 |
-| `GetOrCreateArchetype` | `ArchetypeManager` | `ArchetypeReal GetOrCreateArchetype(IReadOnlyList<ComponentTypeReal> componentTypes)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 656 |
-| `GetOrCreateArchetype` | `ArchetypeManager` | `ArchetypeReal GetOrCreateArchetype(params ComponentTypeReal[] componentTypes)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 674 |
+| `GetOrCreateArchetype` | `ArchetypeManager` | `ArchetypeReal GetOrCreateArchetype(IReadOnlyList<ComponentTypeReal> componentTypes)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 660 |
+| `GetOrCreateArchetype` | `ArchetypeManager` | `ArchetypeReal GetOrCreateArchetype(params ComponentTypeReal[] componentTypes)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 679 |
 | `GetOrCreateQuery` | `WorldReal` | `EntityQueryReal GetOrCreateQuery(` | `YamaEngine/ECS/WorldManagementReal.cs` | 149 |
 | `GetQuery` | `World` | `EntityQuery GetQuery(ComponentType[] all = null, ComponentType[] any = null, ComponentType[] none = null)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 995 |
-| `GetRemoveMigrationTarget` | `ArchetypeManager` | `ArchetypeReal GetRemoveMigrationTarget(ArchetypeReal source, ComponentTypeReal componentToRemove)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 703 |
+| `GetRemoveMigrationTarget` | `ArchetypeManager` | `ArchetypeReal GetRemoveMigrationTarget(ArchetypeReal source, ComponentTypeReal componentToRemove)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 708 |
 | `GetRemoveMultipleTarget` | `ArchetypeGraph` | `ArchetypeReal GetRemoveMultipleTarget(ArchetypeReal source, params ComponentTypeReal[] componentsToRemove)` | `YamaEngine/ECS/ArchetypeGraph.cs` | 255 |
 | `GetRemoveTarget` | `ArchetypeGraph` | `ArchetypeReal GetRemoveTarget(ArchetypeReal source, ComponentTypeReal componentToRemove)` | `YamaEngine/ECS/ArchetypeGraph.cs` | 171 |
 | `GetRequiredQueries` | `SystemBaseReal` | `virtual Type[] GetRequiredQueries()` | `YamaEngine/ECS/SystemBaseReal.cs` | 429 |
 | `GetResult` | `BatchQueryExecutor` | `QueryResult GetResult(int index)` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 730 |
-| `GetSharedComponentIndices` | `ArchetypeManager` | `static List<int> GetSharedComponentIndices(ArchetypeReal a, ArchetypeReal b)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 769 |
+| `GetSharedComponentIndices` | `ArchetypeManager` | `static List<int> GetSharedComponentIndices(ArchetypeReal a, ArchetypeReal b)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 774 |
 | `GetSingletonEntity` | `ArchetypeQuerySystem` | `EntityReal GetSingletonEntity(QueryDesc desc)` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 166 |
 | `GetStats` | `EntityQueryCache` | `string GetStats()` | `YamaEngine/ECS/EntityQueryCache.cs` | 259 |
 | `GetStats` | `LayeredQueryCache` | `string GetStats()` | `YamaEngine/ECS/EntityQueryCache.cs` | 459 |
@@ -567,7 +567,7 @@
 | `MaxStepsPerFrame` | `FixedStepSimulationSystemGroup` | `int MaxStepsPerFrame` | `YamaEngine/ECS/ComponentSystemGroup.cs` | 323 |
 | `MaxValue` | `UIElementComponent` | `float MaxValue` | `YamaEngine/ECS/UIComponents.cs` | 139 |
 | `MeshId` | `MeshComponent` | `Guid MeshId` | `YamaEngine/ECS/EntityComponentSystem.cs` | 45 |
-| `MigrateEntity` | `ArchetypeManager` | `static int MigrateEntity(` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 732 |
+| `MigrateEntity` | `ArchetypeManager` | `static int MigrateEntity(` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 737 |
 | `MinFrameTime` | `FrameTimeProfiler` | `float MinFrameTime` | `YamaEngine/ECS/WorldTimeSystem.cs` | 615 |
 | `MinValue` | `UIElementComponent` | `float MinValue` | `YamaEngine/ECS/UIComponents.cs` | 138 |
 | `Misses` | `GraphStats` | `long Misses` | `YamaEngine/ECS/ArchetypeGraph.cs` | 468 |
@@ -857,6 +857,7 @@
 | `UpdateInGroupAttribute` | `UpdateInGroupAttribute` | `UpdateInGroupAttribute(Type groupType)` | `YamaEngine/ECS/SystemBaseReal.cs` | 344 |
 | `Value` | `T1Like` | `T Value` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 508 |
 | `Velocity` | `NavAgentComponent` | `Vector3 Velocity` | `YamaEngine/ECS/NavComponents.cs` | 38 |
+| `Version` | `ArchetypeManager` | `ulong Version` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 655 |
 | `Version` | `CacheEntryInfo` | `ulong Version` | `YamaEngine/ECS/EntityQueryCache.cs` | 377 |
 | `Version` | `EntityQueryCache` | `ulong Version` | `YamaEngine/ECS/EntityQueryCache.cs` | 306 |
 | `Version` | `EntityReal` | `readonly uint Version` | `YamaEngine/ECS/EntityManagerReal.cs` | 31 |

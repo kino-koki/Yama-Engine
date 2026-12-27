@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | 类型声明 | 130 |
-| 公开/受保护成员 | 967 |
+| 公开/受保护成员 | 968 |
 | 涉及源文件 | 19 |
 
 ---
@@ -20,7 +20,7 @@
 | `TypeSet` | `class` | 5 | `YamaEngine/ECS/ArchetypeECSReal.cs` | 131 |
 | `ArchetypeChunk` | `class` | 16 | `YamaEngine/ECS/ArchetypeECSReal.cs` | 183 |
 | `ArchetypeReal` | `class` | 15 | `YamaEngine/ECS/ArchetypeECSReal.cs` | 451 |
-| `ArchetypeManager` | `class` | 10 | `YamaEngine/ECS/ArchetypeECSReal.cs` | 637 |
+| `ArchetypeManager` | `class` | 11 | `YamaEngine/ECS/ArchetypeECSReal.cs` | 637 |
 | `ArchetypeGraph` | `class` | 18 | `YamaEngine/ECS/ArchetypeGraph.cs` | 33 |
 | `MigrationOp` | `enum` | 0 | `YamaEngine/ECS/ArchetypeGraph.cs` | 443 |
 | `MigrationStep` | `struct` | 3 | `YamaEngine/ECS/ArchetypeGraph.cs` | 450 |

@@ -10,7 +10,7 @@
 | C# 文件 | 31 |
 | 类型声明 | 230 |
 | 公开/受保护成员 | 1753 |
-| 源码行数 | 14484 |
+| 源码行数 | 14483 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 8 |
 | 平均成员/类型 | 7.62 |
@@ -29,7 +29,7 @@
 | --- | ---: | ---: | ---: |
 | `YamaEngine/UI/UmgWidgetSystem.cs` | 2032 | 51 | 395 |
 | `YamaEngine/UI/UIRendererReal.cs` | 1692 | 13 | 113 |
-| `YamaEngine/UI/WidgetControls.cs` | 1428 | 16 | 212 |
+| `YamaEngine/UI/WidgetControls.cs` | 1427 | 16 | 212 |
 | `YamaEngine/UI/UILayoutReal.cs` | 1157 | 14 | 103 |
 | `YamaEngine/UI/WidgetPanels.cs` | 927 | 16 | 80 |
 | `YamaEngine/UI/WidgetSystem.cs` | 682 | 3 | 56 |
@@ -63,7 +63,7 @@
 
 - `YamaEngine/UI/UmgWidgetSystem.cs` — 2032 行
 - `YamaEngine/UI/UIRendererReal.cs` — 1692 行
-- `YamaEngine/UI/WidgetControls.cs` — 1428 行
+- `YamaEngine/UI/WidgetControls.cs` — 1427 行
 - `YamaEngine/UI/UILayoutReal.cs` — 1157 行
 - `YamaEngine/UI/WidgetPanels.cs` — 927 行
 - `YamaEngine/UI/WidgetSystem.cs` — 682 行
@@ -303,13 +303,13 @@
 | `ImageButton` | `class` | 16 | `YamaEngine/UI/WidgetControls.cs` | 465 |
 | `TextCommitType` | `enum` | 0 | `YamaEngine/UI/WidgetControls.cs` | 537 |
 | `EditableTextBox` | `class` | 30 | `YamaEngine/UI/WidgetControls.cs` | 549 |
-| `Slider` | `class` | 18 | `YamaEngine/UI/WidgetControls.cs` | 844 |
-| `ProgressBar` | `class` | 15 | `YamaEngine/UI/WidgetControls.cs` | 968 |
-| `CheckBoxState` | `enum` | 0 | `YamaEngine/UI/WidgetControls.cs` | 1073 |
-| `CheckBox` | `class` | 16 | `YamaEngine/UI/WidgetControls.cs` | 1084 |
-| `ComboBox` | `class` | 18 | `YamaEngine/UI/WidgetControls.cs` | 1196 |
-| `Border` | `class` | 8 | `YamaEngine/UI/WidgetControls.cs` | 1325 |
-| `UserWidget` | `class` | 8 | `YamaEngine/UI/WidgetControls.cs` | 1389 |
+| `Slider` | `class` | 18 | `YamaEngine/UI/WidgetControls.cs` | 843 |
+| `ProgressBar` | `class` | 15 | `YamaEngine/UI/WidgetControls.cs` | 967 |
+| `CheckBoxState` | `enum` | 0 | `YamaEngine/UI/WidgetControls.cs` | 1072 |
+| `CheckBox` | `class` | 16 | `YamaEngine/UI/WidgetControls.cs` | 1083 |
+| `ComboBox` | `class` | 18 | `YamaEngine/UI/WidgetControls.cs` | 1195 |
+| `Border` | `class` | 8 | `YamaEngine/UI/WidgetControls.cs` | 1324 |
+| `UserWidget` | `class` | 8 | `YamaEngine/UI/WidgetControls.cs` | 1388 |
 | `CanvasPanel` | `class` | 0 | `YamaEngine/UI/WidgetPanels.cs` | 16 |
 | `SpaceMode` | `enum` | 5 | `YamaEngine/UI/WidgetPanels.cs` | 18 |
 | `HorizontalBox` | `class` | 1 | `YamaEngine/UI/WidgetPanels.cs` | 105 |

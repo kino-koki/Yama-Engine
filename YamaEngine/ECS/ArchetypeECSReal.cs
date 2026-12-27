@@ -646,9 +646,13 @@ namespace YamaEngine.ECS
         private readonly Dictionary<(TypeSet, int), ArchetypeReal> _removeMigrationMap = new();
 
         private readonly object _lock = new();
+        private ulong _version;
 
         /// <summary>当前已创建的原型数量。</summary>
         public int ArchetypeCount => _archetypeCache.Count;
+
+        /// <summary>原型集合版本号：每新建一个 archetype 递增，供查询缓存失效判定。</summary>
+        public ulong Version { get { lock (_lock) return _version; } }
 
         /// <summary>
         /// 根据组件类型集合获取或创建Archetype。
@@ -663,6 +667,7 @@ namespace YamaEngine.ECS
                     return archetype;
 
                 archetype = new ArchetypeReal(componentTypes);
+                _version++;
                 _archetypeCache[typeSet] = archetype;
                 return archetype;
             }

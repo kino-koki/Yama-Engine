@@ -10,7 +10,7 @@
 | C# 文件 | 40 |
 | 类型声明 | 389 |
 | 公开/受保护成员 | 2916 |
-| 源码行数 | 32487 |
+| 源码行数 | 32486 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 7.5 |
@@ -34,7 +34,7 @@
 | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1722 | 17 | 107 |
 | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1680 | 35 | 203 |
 | `YamaEngine/Audio/AudioEffectsSystem.cs` | 1420 | 26 | 119 |
-| `YamaEngine/Audio/AudioSynthReal.cs` | 1345 | 13 | 123 |
+| `YamaEngine/Audio/AudioSynthReal.cs` | 1344 | 13 | 123 |
 | `YamaEngine/Audio/AudioSpatialReal.cs` | 1158 | 10 | 79 |
 | `YamaEngine/Audio/AudioEffectSystem.cs` | 1129 | 19 | 122 |
 | `YamaEngine/Audio/AudioCoreSystem.cs` | 955 | 10 | 122 |
@@ -77,7 +77,7 @@
 - `YamaEngine/Audio/AudioAnalyzerSystem.cs` — 1722 行
 - `YamaEngine/Audio/SoundAttenuationSystem.cs` — 1680 行
 - `YamaEngine/Audio/AudioEffectsSystem.cs` — 1420 行
-- `YamaEngine/Audio/AudioSynthReal.cs` — 1345 行
+- `YamaEngine/Audio/AudioSynthReal.cs` — 1344 行
 - `YamaEngine/Audio/AudioSpatialReal.cs` — 1158 行
 - `YamaEngine/Audio/AudioEffectSystem.cs` — 1129 行
 
@@ -414,17 +414,17 @@
 | `SMPTEClock` | `class` | 8 | `YamaEngine/Audio/AudioSyncSystem.cs` | 717 |
 | `OscillatorType` | `enum` | 0 | `YamaEngine/Audio/AudioSynthReal.cs` | 21 |
 | `Oscillator` | `class` | 12 | `YamaEngine/Audio/AudioSynthReal.cs` | 45 |
-| `EnvelopeState` | `enum` | 0 | `YamaEngine/Audio/AudioSynthReal.cs` | 249 |
-| `ADSR_Envelope` | `class` | 17 | `YamaEngine/Audio/AudioSynthReal.cs` | 263 |
-| `LFOWaveform` | `enum` | 0 | `YamaEngine/Audio/AudioSynthReal.cs` | 436 |
-| `LFO` | `class` | 10 | `YamaEngine/Audio/AudioSynthReal.cs` | 449 |
-| `VCF` | `class` | 0 | `YamaEngine/Audio/AudioSynthReal.cs` | 574 |
-| `FilterMode` | `enum` | 11 | `YamaEngine/Audio/AudioSynthReal.cs` | 576 |
-| `SynthVoice` | `class` | 16 | `YamaEngine/Audio/AudioSynthReal.cs` | 703 |
-| `SynthPatch` | `class` | 14 | `YamaEngine/Audio/AudioSynthReal.cs` | 830 |
-| `Synthesizer` | `class` | 15 | `YamaEngine/Audio/AudioSynthReal.cs` | 867 |
-| `Grain` | `class` | 10 | `YamaEngine/Audio/AudioSynthReal.cs` | 1101 |
-| `GranularSynth` | `class` | 18 | `YamaEngine/Audio/AudioSynthReal.cs` | 1125 |
+| `EnvelopeState` | `enum` | 0 | `YamaEngine/Audio/AudioSynthReal.cs` | 248 |
+| `ADSR_Envelope` | `class` | 17 | `YamaEngine/Audio/AudioSynthReal.cs` | 262 |
+| `LFOWaveform` | `enum` | 0 | `YamaEngine/Audio/AudioSynthReal.cs` | 435 |
+| `LFO` | `class` | 10 | `YamaEngine/Audio/AudioSynthReal.cs` | 448 |
+| `VCF` | `class` | 0 | `YamaEngine/Audio/AudioSynthReal.cs` | 573 |
+| `FilterMode` | `enum` | 11 | `YamaEngine/Audio/AudioSynthReal.cs` | 575 |
+| `SynthVoice` | `class` | 16 | `YamaEngine/Audio/AudioSynthReal.cs` | 702 |
+| `SynthPatch` | `class` | 14 | `YamaEngine/Audio/AudioSynthReal.cs` | 829 |
+| `Synthesizer` | `class` | 15 | `YamaEngine/Audio/AudioSynthReal.cs` | 866 |
+| `Grain` | `class` | 10 | `YamaEngine/Audio/AudioSynthReal.cs` | 1100 |
+| `GranularSynth` | `class` | 18 | `YamaEngine/Audio/AudioSynthReal.cs` | 1124 |
 | `AudioType` | `enum` | 0 | `YamaEngine/Audio/AudioSystem.cs` | 7 |
 | `AudioState` | `enum` | 0 | `YamaEngine/Audio/AudioSystem.cs` | 16 |
 | `AudioClip` | `class` | 13 | `YamaEngine/Audio/AudioSystem.cs` | 25 |

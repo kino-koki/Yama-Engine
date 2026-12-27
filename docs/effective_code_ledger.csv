@@ -6,7 +6,7 @@ YamaEngine/AI/BehaviorTreeBuilder.cs,A,A1,A1a,174,11,1,0,0,0,2
 YamaEngine/AI/BehaviorTreeSystem.cs,A,A1,A1a,2038,60,36,0,1,4,0
 YamaEngine/AI/BehaviorTreeV2.cs,A,A1,A1a,1197,27,2,0,0,2,0
 YamaEngine/AI/CrowdSimulationReal.cs,A,A1,A1a,1290,10,4,0,0,3,0
-YamaEngine/AI/CrowdSimulationSystem.cs,A,A1,A1a,857,12,1,0,0,0,0
+YamaEngine/AI/CrowdSimulationSystem.cs,A,A1,A1a,856,12,1,0,0,0,0
 YamaEngine/AI/EnhancedPerceptionSystem.cs,A,A1,A1b,809,23,2,1,1,1,0
 YamaEngine/AI/EnvironmentQuerySystem.cs,A,A1,A1a,894,25,1,0,0,1,0
 YamaEngine/AI/FiniteStateMachineSystem.cs,A,A1,A1a,720,7,123,0,1,23,0
@@ -19,7 +19,7 @@ YamaEngine/AI/MassCrowdSystem.cs,A,A1,A1b,1797,28,2,1,1,1,0
 YamaEngine/AI/NavMeshBaker.cs,A,A1,A1a,1279,12,1,0,0,0,0
 YamaEngine/AI/NavMeshBakingReal.cs,A,A1,A1a,2243,16,48,0,0,1,0
 YamaEngine/AI/NavMeshGenerator.cs,A,A1,A1a,1715,8,13,0,0,1,0
-YamaEngine/AI/NavMeshQueryReal.cs,A,A1,A1a,2066,20,3,0,0,2,0
+YamaEngine/AI/NavMeshQueryReal.cs,A,A1,A1a,2065,20,3,0,0,2,0
 YamaEngine/AI/NavigationMeshSystem.cs,A,A1,A1a,689,13,3,0,0,3,0
 YamaEngine/AI/NavigationSystem.cs,A,A1,A1a,1670,15,15,0,0,2,1
 YamaEngine/AI/PathSmoother.cs,A,A2,A2,706,6,1,1,0,2,0
@@ -132,7 +132,7 @@ YamaEngine/Audio/AudioSpatialReal.cs,A,A1,A1a,1158,10,4,0,0,0,0
 YamaEngine/Audio/AudioSpatialSystem.cs,A,A1,A1a,785,16,3,0,0,0,1
 YamaEngine/Audio/AudioStreamingSystem.cs,A,A1,A1a,772,12,1,0,0,0,2
 YamaEngine/Audio/AudioSyncSystem.cs,A,A1,A1b,765,15,2,1,1,0,0
-YamaEngine/Audio/AudioSynthReal.cs,A,A1,A1a,1345,13,3,0,0,0,1
+YamaEngine/Audio/AudioSynthReal.cs,A,A1,A1a,1344,13,3,0,0,0,1
 YamaEngine/Audio/AudioSystem.cs,A,A1,A1a,421,6,9,0,0,0,0
 YamaEngine/Audio/FMODAudioSystem.cs,A,A1,A1b,589,7,2,1,1,0,0
 YamaEngine/Audio/FlacDecoder.cs,B,B,B,763,5,0,0,0,1,1
@@ -252,7 +252,7 @@ YamaEngine/Diagnostics/ProfilerReportSystem.cs,A,A1,A1a,652,6,1,0,0,0,0
 YamaEngine/Diagnostics/ProfilingSystem.cs,A,A1,A1a,1000,19,5,0,0,0,1
 YamaEngine/Diagnostics/SubsystemCapabilityProbe.cs,A,A2,A2,105,1,1,1,0,1,0
 YamaEngine/Diagnostics/SubsystemRegistry.cs,A,A2,A2,3440,1,1,1,0,1,0
-YamaEngine/ECS/ArchetypeECSReal.cs,A,A1,A1a,798,6,10,0,1,0,0
+YamaEngine/ECS/ArchetypeECSReal.cs,A,A1,A1a,803,6,10,0,1,0,0
 YamaEngine/ECS/ArchetypeGraph.cs,A,A1,A1b,480,5,2,1,1,0,0
 YamaEngine/ECS/ArchetypeQuerySystem.cs,A,A1,A1a,747,8,1,0,0,0,0
 YamaEngine/ECS/ComponentChunkIterator.cs,A,A1,A1b,792,7,2,1,1,0,0
@@ -262,7 +262,7 @@ YamaEngine/ECS/Components.cs,A,A1,A1a,123,3,2,0,0,0,1
 YamaEngine/ECS/EntityCommandBufferSystem.cs,C,C,C,661,10,0,0,0,0,1
 YamaEngine/ECS/EntityComponentSystem.cs,A,A1,A1a,1312,26,137,1,3,13,7
 YamaEngine/ECS/EntityManagerReal.cs,A,A1,A1a,622,4,8,0,0,1,1
-YamaEngine/ECS/EntityQueryCache.cs,C,C,C,554,6,0,0,0,0,1
+YamaEngine/ECS/EntityQueryCache.cs,C,C,C,553,6,0,0,0,0,1
 YamaEngine/ECS/EntitySparseSet.cs,A,A1,A1b,602,4,2,1,1,1,0
 YamaEngine/ECS/NavComponents.cs,C,C,C,103,4,0,0,0,0,1
 YamaEngine/ECS/ParticleComponents.cs,A,A1,A1a,86,2,3,0,0,0,0
@@ -326,7 +326,7 @@ YamaEngine/Editor/Panels/ToolbarPanel.cs,A,A1,A1a,216,3,2,0,0,0,0
 YamaEngine/Editor/Panels/UIEditorPanel.cs,A,A2,A2,505,1,1,1,0,0,0
 YamaEngine/Editor/PieIntegration.cs,C,C,C,584,4,0,0,0,0,1
 YamaEngine/Editor/UnifiedEditorModeSystem.cs,A,A1,A1a,293,4,1,0,0,0,0
-YamaEngine/EngineApplication.cs,A,A1,A1b,1831,2,2,1,1,1,0
+YamaEngine/EngineApplication.cs,A,A1,A1b,1830,2,2,1,1,1,0
 YamaEngine/EngineCompatTypes.cs,A,A1,A1a,223,8,33,0,1,2,2
 YamaEngine/EngineSubsystemScaffold.cs,A,A1,A1a,448,19,72,0,1,9,1
 YamaEngine/GameFramework/Actor.cs,C,C,C,393,2,0,0,0,0,1
@@ -504,7 +504,7 @@ YamaEngine/NPC/Runtime/NpcRuntimeScale.cs,A,A1,A1b,167,4,2,1,1,0,0
 YamaEngine/NPC/Runtime/NpcRuntimeScheduler.cs,A,A1,A1a,363,1,3,0,0,2,0
 YamaEngine/NPC/Runtime/SimulationCoordinator.cs,A,A1,A1b,302,6,2,1,1,1,0
 YamaEngine/Network/NetworkCoreSystem.cs,A,A1,A1a,1889,20,10,0,0,1,2
-YamaEngine/Network/NetworkDebugSystem.cs,C,C,C,928,8,0,0,0,0,1
+YamaEngine/Network/NetworkDebugSystem.cs,C,C,C,927,8,0,0,0,0,1
 YamaEngine/Network/NetworkFramingReal.cs,A,A1,A1a,1510,13,1,0,0,1,2
 YamaEngine/Network/NetworkInterpolator.cs,A,A1,A1b,994,8,2,1,1,0,0
 YamaEngine/Network/NetworkLagCompensationReal.cs,C,C,C,894,5,0,0,0,0,1
@@ -641,7 +641,7 @@ YamaEngine/Platform/HarmonyOSAdapter.cs,A,A1,A1a,622,6,1,0,0,0,0
 YamaEngine/Platform/LinuxAdapter.cs,C,C,C,831,9,0,0,0,0,1
 YamaEngine/Platform/PlatformAbstractionLayer.cs,A,A1,A1b,912,19,2,1,1,0,0
 YamaEngine/Platform/PlatformClock.cs,A,A1,A1a,232,1,1,0,0,0,0
-YamaEngine/Platform/SDL2Window.cs,A,A1,A1a,1779,3,1,0,0,0,1
+YamaEngine/Platform/SDL2Window.cs,A,A1,A1a,1778,3,1,0,0,0,1
 YamaEngine/Platform/Win32Window.cs,A,A1,A1a,535,5,1,0,0,0,0
 YamaEngine/Platforms/ConsoleSDKAbstraction.cs,A,A1,A1a,994,16,20,0,0,2,0
 YamaEngine/PluginSystem/ContentPatchSystem.cs,A,A1,A1b,806,7,2,1,1,0,0
@@ -755,11 +755,11 @@ YamaEngine/Rendering/FoliageRenderingSystem.cs,A,A1,A1a,3080,40,3,0,0,0,1
 YamaEngine/Rendering/ForwardRenderer.cs,A,A1,A1a,898,7,1,0,0,0,0
 YamaEngine/Rendering/GPUDrivenPipeline.cs,A,A1,A1a,570,8,3,0,0,0,0
 YamaEngine/Rendering/GPUScene.cs,A,A1,A1a,558,7,2,0,0,1,0
-YamaEngine/Rendering/GeometryBufferGenerator.cs,A,A1,A1a,925,17,24,0,0,1,0
+YamaEngine/Rendering/GeometryBufferGenerator.cs,A,A1,A1a,924,17,24,0,0,1,0
 YamaEngine/Rendering/GlobalIlluminationProbe.cs,A,A1,A1a,1255,16,1,0,0,2,0
 YamaEngine/Rendering/GpuDeferredPipeline.cs,A,A1,A1a,610,8,3,0,0,3,0
 YamaEngine/Rendering/GpuShaderCompiler.cs,A,A1,A1a,157,2,1,0,0,2,0
-YamaEngine/Rendering/HairRenderer.cs,C,C,C,1493,11,0,0,0,0,1
+YamaEngine/Rendering/HairRenderer.cs,C,C,C,1492,11,0,0,0,0,1
 YamaEngine/Rendering/HairRenderingSystem.cs,A,A1,A1b,837,14,2,1,1,0,0
 YamaEngine/Rendering/HybridLightingRenderer.cs,A,A1,A1a,702,10,4,0,0,0,0
 YamaEngine/Rendering/HybridShading.cs,A,A1,A1a,286,9,6,0,0,0,0
@@ -927,7 +927,7 @@ YamaEngine/UI/UIRendererReal.cs,A,A1,A1a,1692,14,2,0,0,0,0
 YamaEngine/UI/UmgWidgetSystem.cs,A,A1,A1a,2032,51,159,0,0,24,3
 YamaEngine/UI/WidgetAnimation.cs,A,A1,A1a,245,7,1,0,0,0,0
 YamaEngine/UI/WidgetBase.cs,A,A1,A1a,568,7,14,0,0,1,0
-YamaEngine/UI/WidgetControls.cs,A,A1,A1a,1428,16,53,0,0,4,0
+YamaEngine/UI/WidgetControls.cs,A,A1,A1a,1427,16,53,0,0,4,0
 YamaEngine/UI/WidgetPanels.cs,A,A1,A1a,927,14,11,0,1,0,0
 YamaEngine/UI/WidgetSystem.cs,A,A1,A1b,682,3,2,1,1,1,0
 YamaEngine/VFX/BeamTrailSystem.cs,C,C,C,857,13,0,0,0,0,1

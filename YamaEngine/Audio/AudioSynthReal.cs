@@ -51,7 +51,6 @@ namespace YamaEngine.Audio
         private OscillatorType _type;
         private double _pulseWidth; // 占空比(0~1)
         private readonly Random _random;
-        private double _lastWhiteNoise;
 
         // SuperSaw: 7个失谐锯齿波
         private readonly double[] _superSawPhases;

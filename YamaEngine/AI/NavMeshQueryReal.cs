@@ -610,7 +610,6 @@ namespace YamaEngine.AI
         private readonly BinaryMinHeap _openList;
         private int _nodeCount;
         private NavMeshPolyRef _lastPathStartRef;
-        private NavMeshPolyRef _lastPathEndRef;
 
         public NavMeshQuery(NavMesh navMesh)
         {

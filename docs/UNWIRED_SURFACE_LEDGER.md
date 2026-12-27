@@ -100,3 +100,52 @@ dotnet problem matcher 给出，逐条真修，不靠猜测。
 第 9 批后累计 **9 批 / 89 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误）。
 check-run 注解上限 10 条/run，剩余总量无法从本地静态分析可靠估计，继续按 run 推进；
 不静态估总数、不提前宣告清零。
+
+## 第 10 批（run 596）：真接回一处功能，并停止"为消警告批量加诊断"
+
+### 口径调整（重要）
+
+第 8/9 批对未接线字段用了「加 `DescribeUnwiredSurface()` 诊断」的办法。到第 10 批
+又出现 10 个同类字段，若继续逐个加诊断方法，就是在**为了消掉警告而批量生成代码**——
+恰恰是这轮任务要修的毛病。因此从本批起改为：
+
+- 能真接回的**接回真实逻辑**；
+- 纯冗余 / 未接线残留删除，缺口**逐项登记在本台账**（文件、行号、含义、剩余缺口），
+  而不是往引擎里塞没人调用的诊断方法；
+- 已经落地的第 8/9 批诊断方法保留，不推翻。
+
+显式登记 ≠ 掩盖：沉默的死字段变成可核对的台账条目，剩余 GPU 主管线工作照旧独立待办。
+
+### C1 真接回：`QueryCacheManager.Update()` 缓存失效
+
+`ECS/EntityQueryCache.cs:519-523` 原本把整套缓存失效逻辑**注释成死文本**，
+并自认「FIXME: 实际应该从 ArchetypeManager 获取版本号」——而 `ArchetypeManager`
+根本没有 `Version`，是典型的幻影 API + 注释掉的实现。
+
+本轮补齐：`ArchetypeManager` 增加 `_version`（`GetOrCreateArchetype` 新建原型时在
+`_lock` 内自增）与 `Version` 属性（lock 内读取）；`QueryCacheManager.Update()`
+取消注释、真实执行版本比对并调用两层 `InvalidateAll()`，`_lastArchetypeVersion`
+进入真实业务链。这是**功能修复**，不是消警告技巧：查询缓存在原型集合变化后现在会失效，
+此前会一直返回旧结果。
+
+### C2 其余 9 处：删除 + 台账登记
+
+| 位置（run 596 行号） | 字段 | 含义 / 剩余缺口 |
+| --- | --- | --- |
+| `AI/NavMeshQueryReal.cs:613` | `_lastPathEndRef` | 路径终点缓存状态；与在用的 `_lastPathStartRef` 成对，终点侧从未接线 |
+| `Rendering/GeometryBufferGenerator.cs:495` | `_fallbackPipeline` | GBuffer 回退管线未创建 |
+| `EngineApplication.cs:146` | `_frameIndex` | 帧内索引；帧计数已由 `_frameCount` 完整实现，纯重复 |
+| `Audio/AudioSynthReal.cs:54` | `_lastWhiteNoise` | 白噪声平滑状态未接（当前直接用 `_random`） |
+| `Network/NetworkDebugSystem.cs:88` | `_jitterSamples` | 抖动样本计数；与第 7 批 `_jitterAccum` 同组残留，遥测未接线 |
+| `Platform/SDL2Window.cs:994` | `_mouseButtonsDown` | SDL2 鼠标按键状态未接；触摸状态走 `_activeTouches` |
+| `UI/WidgetControls.cs:605` | `_repeatKey` | 按键重复；与第 8 批 `_repeatTimer` 同组残留，功能整体未实现 |
+| `AI/CrowdSimulationSystem.cs:133` | `_fallbackVelocity` | ORCA 求解失败时的回退速度未接（文档注释声称有） |
+| `Rendering/HairRenderer.cs:814` | `_tessellatePSO` | 头发曲面细分 GPU 管线未创建 |
+
+全部逐条确认在各自作用域内无其它引用（注释引用不算使用），删除零行为变化。
+
+## 进度口径（更新）
+
+第 10 批后累计 **10 批 / 99 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误），
+其中第 10 批含 1 处真实功能接回。注解上限 10 条/run，剩余总量仍不静态估计；
+继续按 run 推进，不提前宣告清零。

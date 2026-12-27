@@ -991,7 +991,6 @@ namespace YamaEngine.Platform
         // ────────────── 鼠标状态 ──────────────
         private int _mouseX, _mouseY;
         private int _mouseRelX, _mouseRelY;
-        private bool _mouseButtonsDown;
 
         // ────────────── 触摸状态 ──────────────
         private readonly Dictionary<long, TouchEventArgs> _activeTouches = new();

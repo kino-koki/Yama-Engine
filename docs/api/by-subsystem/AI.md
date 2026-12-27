@@ -11,7 +11,7 @@
 | 类型声明 | 595 |
 | 公开/受保护成员 | 4034 |
 | 带 XML/行注释的类型 | 526 |
-| 源码行数（含注释与空行） | 40082 |
+| 源码行数（含注释与空行） | 40080 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -2924,7 +2924,7 @@
 
 ### 源文件 `YamaEngine/AI/CrowdSimulationSystem.cs`
 
-该文件 857 行；下列 11 个类型声明。
+该文件 856 行；下列 11 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `YamaEngine.Physics`
 
 #### `YamaEngine.AI.CrowdAgentParams`
@@ -3015,15 +3015,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Solve(CrowdAgent agent, List<CrowdAgent> neighbors, List<CrowdObstacle> obstacles, float dt)` | 136 | summary>为单个 agent 计算 ORCA 速度。</summary> |
-| `Vector3 Point;     // 半平面上的一个点` | 357 |  |
-| `Vector3 Direction; // 半平面方向(法线转 90 度)` | 358 |  |
-| `bool IsFeasible(Vector3 v)` | 361 | summary>判断点是否在半平面可行侧。</summary> |
+| `Vector3 Solve(CrowdAgent agent, List<CrowdAgent> neighbors, List<CrowdObstacle> obstacles, float dt)` | 135 | summary>为单个 agent 计算 ORCA 速度。</summary> |
+| `Vector3 Point;     // 半平面上的一个点` | 356 |  |
+| `Vector3 Direction; // 半平面方向(法线转 90 度)` | 357 |  |
+| `bool IsFeasible(Vector3 v)` | 360 | summary>判断点是否在半平面可行侧。</summary> |
 
 #### `YamaEngine.AI.CrowdSimulationSystem`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:372`
+- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:371`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：24
 - 命名空间：`YamaEngine.AI`
@@ -3031,35 +3031,35 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float FixedTimeStep = 0.02f` | 382 | summary>仿真时间步长(秒)。0=用实际 dt。</summary> |
-| `int MaxIterations = 1` | 384 | summary>最大速度迭代次数(数值稳定用)。</summary> |
-| `bool EnableGroups = true` | 386 | summary>是否启用分组协同。</summary> |
-| `bool EnableAdaptiveSampling = true` | 388 | summary>是否启用自适应采样(远处 agent 降低更新频率)。</summary> |
-| `int AgentCount` | 389 |  |
-| `float LastUpdateTimeMs` | 392 |  |
-| `int ActiveAgents` | 393 |  |
-| `CrowdSimulationSystem()` | 395 |  |
-| `CrowdAgent AddAgent(int id, Vector3 position, CrowdAgentParams? parameters = null)` | 401 |  |
-| `bool RemoveAgent(int id)` | 412 |  |
-| `CrowdAgent? GetAgent(int id)` | 413 |  |
-| `IEnumerable<CrowdAgent> GetAllAgents()` | 414 |  |
-| `void SetAgentTarget(int agentId, Vector3 target)` | 417 | summary>设置代理目标。</summary> |
-| `void ClearAgentTarget(int agentId)` | 427 | summary>清空代理目标(停下)。</summary> |
-| `void SetAgentCorridor(int agentId, List<Vector3> corridor)` | 434 | summary>设置代理路径走廊(用 navmesh 寻路结果)。</summary> |
-| `void AddObstacle(Vector3 p1, Vector3 p2)` | 445 |  |
-| `void AddObstaclePolygon(List<Vector3> verts)` | 450 |  |
-| `void ClearObstacles()` | 460 |  |
-| `AgentGroup CreateGroup(int groupId)` | 466 |  |
-| `void AddToGroup(int agentId, int groupId)` | 473 |  |
-| `void Update(float dt)` | 487 | summary>每帧调用。dt 是实际帧时间。</summary> |
-| `List<CrowdAgent> QueryNearbyAgents(Vector3 pos, float radius)` | 667 | summary>查询某个位置附近的所有代理。</summary> |
-| `float QueryDensity(Vector3 pos, float radius)` | 683 | summary>查询某位置密度(单位面积代理数)。</summary> |
-| `CrowdStats GetStats()` | 691 | summary>获取统计信息(调试用)。</summary> |
+| `float FixedTimeStep = 0.02f` | 381 | summary>仿真时间步长(秒)。0=用实际 dt。</summary> |
+| `int MaxIterations = 1` | 383 | summary>最大速度迭代次数(数值稳定用)。</summary> |
+| `bool EnableGroups = true` | 385 | summary>是否启用分组协同。</summary> |
+| `bool EnableAdaptiveSampling = true` | 387 | summary>是否启用自适应采样(远处 agent 降低更新频率)。</summary> |
+| `int AgentCount` | 388 |  |
+| `float LastUpdateTimeMs` | 391 |  |
+| `int ActiveAgents` | 392 |  |
+| `CrowdSimulationSystem()` | 394 |  |
+| `CrowdAgent AddAgent(int id, Vector3 position, CrowdAgentParams? parameters = null)` | 400 |  |
+| `bool RemoveAgent(int id)` | 411 |  |
+| `CrowdAgent? GetAgent(int id)` | 412 |  |
+| `IEnumerable<CrowdAgent> GetAllAgents()` | 413 |  |
+| `void SetAgentTarget(int agentId, Vector3 target)` | 416 | summary>设置代理目标。</summary> |
+| `void ClearAgentTarget(int agentId)` | 426 | summary>清空代理目标(停下)。</summary> |
+| `void SetAgentCorridor(int agentId, List<Vector3> corridor)` | 433 | summary>设置代理路径走廊(用 navmesh 寻路结果)。</summary> |
+| `void AddObstacle(Vector3 p1, Vector3 p2)` | 444 |  |
+| `void AddObstaclePolygon(List<Vector3> verts)` | 449 |  |
+| `void ClearObstacles()` | 459 |  |
+| `AgentGroup CreateGroup(int groupId)` | 465 |  |
+| `void AddToGroup(int agentId, int groupId)` | 472 |  |
+| `void Update(float dt)` | 486 | summary>每帧调用。dt 是实际帧时间。</summary> |
+| `List<CrowdAgent> QueryNearbyAgents(Vector3 pos, float radius)` | 666 | summary>查询某个位置附近的所有代理。</summary> |
+| `float QueryDensity(Vector3 pos, float radius)` | 682 | summary>查询某位置密度(单位面积代理数)。</summary> |
+| `CrowdStats GetStats()` | 690 | summary>获取统计信息(调试用)。</summary> |
 
 #### `YamaEngine.AI.CrowdStats`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:716`
+- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:715`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.AI`
@@ -3067,18 +3067,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int AgentCount` | 718 |  |
-| `int ActiveAgents` | 719 |  |
-| `int MovingAgents` | 720 |  |
-| `int ObstacleCount` | 721 |  |
-| `int GroupCount` | 722 |  |
-| `float AverageSpeed` | 723 |  |
-| `float LastUpdateTimeMs` | 724 |  |
+| `int AgentCount` | 717 |  |
+| `int ActiveAgents` | 718 |  |
+| `int MovingAgents` | 719 |  |
+| `int ObstacleCount` | 720 |  |
+| `int GroupCount` | 721 |  |
+| `float AverageSpeed` | 722 |  |
+| `float LastUpdateTimeMs` | 723 |  |
 
 #### `YamaEngine.AI.CrowdSceneGenerator`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:734`
+- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:733`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.AI`
@@ -3086,14 +3086,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static void GenerateUniformGrid(CrowdSimulationSystem crowd, Vector3 min, Vector3 max,` | 737 | summary>在矩形区域内生成均匀分布的代理。</summary> |
-| `static void GenerateRing(CrowdSimulationSystem crowd, Vector3 center, float innerR, float outerR,` | 753 | summary>生成圆形分布(中间空)。</summary> |
-| `static void GenerateBidirectionalFlow(CrowdSimulationSystem crowd, Vector3 start1, Vector3 end1,` | 769 | summary>生成双向人流(模拟十字路口)。</summary> |
+| `static void GenerateUniformGrid(CrowdSimulationSystem crowd, Vector3 min, Vector3 max,` | 736 | summary>在矩形区域内生成均匀分布的代理。</summary> |
+| `static void GenerateRing(CrowdSimulationSystem crowd, Vector3 center, float innerR, float outerR,` | 752 | summary>生成圆形分布(中间空)。</summary> |
+| `static void GenerateBidirectionalFlow(CrowdSimulationSystem crowd, Vector3 start1, Vector3 end1,` | 768 | summary>生成双向人流(模拟十字路口)。</summary> |
 
 #### `YamaEngine.AI.CrowdDebugData`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:795`
+- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:794`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.AI`
@@ -3101,18 +3101,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `List<(Vector3 pos, float radius)> AgentCircles = new()` | 797 |  |
-| `List<(Vector3 from, Vector3 to)> VelocityLines = new()` | 798 |  |
-| `List<(Vector3 from, Vector3 to)> DesiredVelocityLines = new()` | 799 |  |
-| `List<(Vector3 p1, Vector3 p2)> Obstacles = new()` | 800 |  |
-| `List<(Vector3 pos, int count)> NeighborLinks = new()` | 801 |  |
-| `List<(Vector3 pos, float density)> DensityHeatmap = new()` | 802 |  |
-| `void Clear()` | 804 |  |
+| `List<(Vector3 pos, float radius)> AgentCircles = new()` | 796 |  |
+| `List<(Vector3 from, Vector3 to)> VelocityLines = new()` | 797 |  |
+| `List<(Vector3 from, Vector3 to)> DesiredVelocityLines = new()` | 798 |  |
+| `List<(Vector3 p1, Vector3 p2)> Obstacles = new()` | 799 |  |
+| `List<(Vector3 pos, int count)> NeighborLinks = new()` | 800 |  |
+| `List<(Vector3 pos, float density)> DensityHeatmap = new()` | 801 |  |
+| `void Clear()` | 803 |  |
 
 #### `YamaEngine.AI.CrowdDebugger`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:816`
+- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:815`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.AI`
@@ -3120,12 +3120,12 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static CrowdDebugData Collect(CrowdSimulationSystem crowd)` | 818 |  |
+| `static CrowdDebugData Collect(CrowdSimulationSystem crowd)` | 817 |  |
 
 #### `YamaEngine.AI.SpatialHashGridCrowdExtensions`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:836`
+- 声明位置：`YamaEngine/AI/CrowdSimulationSystem.cs:835`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.AI`
@@ -3133,8 +3133,8 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static void Insert(this SpatialHashGrid grid, Vector3 pos, int id)` | 839 | summary>把点代理按零半径包围盒插入网格。</summary> |
-| `static List<int> Query(this SpatialHashGrid grid, Vector3 center, float radius)` | 847 | summary>以中心点 + 半径查询候选代理（调用方需按精确距离再过滤）。</summary> |
+| `static void Insert(this SpatialHashGrid grid, Vector3 pos, int id)` | 838 | summary>把点代理按零半径包围盒插入网格。</summary> |
+| `static List<int> Query(this SpatialHashGrid grid, Vector3 center, float radius)` | 846 | summary>以中心点 + 半径查询候选代理（调用方需按精确距离再过滤）。</summary> |
 
 ### 源文件 `YamaEngine/AI/EnhancedPerceptionSystem.cs`
 
@@ -6671,7 +6671,7 @@
 
 ### 源文件 `YamaEngine/AI/NavMeshQueryReal.cs`
 
-该文件 2066 行；下列 20 个类型声明。
+该文件 2065 行；下列 20 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Text`
 
 #### `YamaEngine.AI.NavMeshHeader`
@@ -6995,65 +6995,65 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `NavMeshQuery(NavMesh navMesh)` | 615 |  |
-| `NavMeshQuery(NavMeshData data)` | 626 | summary>以原始导航数据构造查询器（AdvancedNavigationSystem 使用）。</summary> |
-| `NavMesh NavMesh` | 635 |  |
-| `bool FindPath(NavMeshPolyRef startRef, NavMeshPolyRef endRef,` | 645 | summary> |
-| `bool FindStraightPath(Vector3 startPos, Vector3 endPos,` | 976 | summary> |
-| `bool Raycast(NavMeshPolyRef startRef, Vector3 startPos, Vector3 endPos,` | 1163 | summary> |
-| `Vector3 MoveAlongSurface(NavMeshPolyRef startRef, Vector3 startPos,` | 1324 | summary> |
-| `bool FindNearestPoly(Vector3 point, Vector3 extents, NavMeshFilter filter,` | 1378 | summary> |
-| `int ProjectPoint(Vector3 point, out Vector3 projected)` | 1432 | summary>将点投影到最近多边形平面。返回最近多边形的多边形索引（0 表示失败）。</summary> |
-| `float FindDistanceToWall(Vector3 center, float maxRadius, out Vector3 hitPos, out Vector3 hitNormal)` | 1449 | summary>从某点沿最近多边形方向测量到墙的距离（返回实测距离）。</summary> |
-| `bool IsReachable(Vector3 start, Vector3 end)` | 1468 | summary>判断两点之间是否存在可达路径。</summary> |
-| `bool FindRandomPoint(out Vector3 point)` | 1483 | summary>返回一个可达的随机点。</summary> |
-| `int FindNearestPoly(Vector3 pos, out Vector3 closestPos, out bool posOverPoly)` | 1522 | summary>查找最近多边形（原始数据路径，AdvancedNavigationSystem 使用）。返回多边形索引（0=失败）。</summary> |
-| `NavPath FindPath(Vector3 start, Vector3 end, NavPathType type = NavPathType.StraightWithCorners)` | 1550 | summary>两点间简单寻路（原始路径，AdvancedNavigationSystem 使用）。返回路径点，未找到则返回空。</summary> |
-| `List<Vector3>? FindPath(Vector3 start, Vector3 end)` | 1558 |  |
-| `bool PointInPoly(Vector3 point, NavMeshPoly poly, NavMeshTile tile)` | 1635 | summary>点是否在多边形内 (凸/凹多边形都支持)</summary> |
-| `List<(NavMeshPolyRef, Vector3)> FindPolysAroundPoint(` | 1720 |  |
-| `List<NavMeshPolyRef> FindLocalNeighbourhood(` | 1761 |  |
+| `NavMeshQuery(NavMesh navMesh)` | 614 |  |
+| `NavMeshQuery(NavMeshData data)` | 625 | summary>以原始导航数据构造查询器（AdvancedNavigationSystem 使用）。</summary> |
+| `NavMesh NavMesh` | 634 |  |
+| `bool FindPath(NavMeshPolyRef startRef, NavMeshPolyRef endRef,` | 644 | summary> |
+| `bool FindStraightPath(Vector3 startPos, Vector3 endPos,` | 975 | summary> |
+| `bool Raycast(NavMeshPolyRef startRef, Vector3 startPos, Vector3 endPos,` | 1162 | summary> |
+| `Vector3 MoveAlongSurface(NavMeshPolyRef startRef, Vector3 startPos,` | 1323 | summary> |
+| `bool FindNearestPoly(Vector3 point, Vector3 extents, NavMeshFilter filter,` | 1377 | summary> |
+| `int ProjectPoint(Vector3 point, out Vector3 projected)` | 1431 | summary>将点投影到最近多边形平面。返回最近多边形的多边形索引（0 表示失败）。</summary> |
+| `float FindDistanceToWall(Vector3 center, float maxRadius, out Vector3 hitPos, out Vector3 hitNormal)` | 1448 | summary>从某点沿最近多边形方向测量到墙的距离（返回实测距离）。</summary> |
+| `bool IsReachable(Vector3 start, Vector3 end)` | 1467 | summary>判断两点之间是否存在可达路径。</summary> |
+| `bool FindRandomPoint(out Vector3 point)` | 1482 | summary>返回一个可达的随机点。</summary> |
+| `int FindNearestPoly(Vector3 pos, out Vector3 closestPos, out bool posOverPoly)` | 1521 | summary>查找最近多边形（原始数据路径，AdvancedNavigationSystem 使用）。返回多边形索引（0=失败）。</summary> |
+| `NavPath FindPath(Vector3 start, Vector3 end, NavPathType type = NavPathType.StraightWithCorners)` | 1549 | summary>两点间简单寻路（原始路径，AdvancedNavigationSystem 使用）。返回路径点，未找到则返回空。</summary> |
+| `List<Vector3>? FindPath(Vector3 start, Vector3 end)` | 1557 |  |
+| `bool PointInPoly(Vector3 point, NavMeshPoly poly, NavMeshTile tile)` | 1634 | summary>点是否在多边形内 (凸/凹多边形都支持)</summary> |
+| `List<(NavMeshPolyRef, Vector3)> FindPolysAroundPoint(` | 1719 |  |
+| `List<NavMeshPolyRef> FindLocalNeighbourhood(` | 1760 |  |
 
 #### `YamaEngine.AI.PathOptimizer`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/AI/NavMeshQueryReal.cs:1776`
+- 声明位置：`YamaEngine/AI/NavMeshQueryReal.cs:1775`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.AI`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `List<Vector3> SmoothBezier(List<Vector3> path, int subdivisions = 4)` | 1781 | summary> |
-| `List<Vector3> SmoothCatmullRom(List<Vector3> path, int subdivisions = 4)` | 1821 | summary> |
-| `List<Vector3> RoundCorners(List<Vector3> path, float radius, int segments = 8)` | 1865 | summary> |
-| `List<Vector3> AvoidObstacles(List<Vector3> path, List<(Vector3 pos, float radius)> obstacles, float margin = 0.5f)` | 1943 | summary> |
+| `List<Vector3> SmoothBezier(List<Vector3> path, int subdivisions = 4)` | 1780 | summary> |
+| `List<Vector3> SmoothCatmullRom(List<Vector3> path, int subdivisions = 4)` | 1820 | summary> |
+| `List<Vector3> RoundCorners(List<Vector3> path, float radius, int segments = 8)` | 1864 | summary> |
+| `List<Vector3> AvoidObstacles(List<Vector3> path, List<(Vector3 pos, float radius)> obstacles, float margin = 0.5f)` | 1942 | summary> |
 
 #### `YamaEngine.AI.PathFollowing`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/AI/NavMeshQueryReal.cs:1976`
+- 声明位置：`YamaEngine/AI/NavMeshQueryReal.cs:1975`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.AI`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `List<Vector3> Path` | 1978 |  |
-| `int CurrentWaypoint` | 1979 |  |
-| `float AcceptanceRadius` | 1980 |  |
-| `float SlowdownRadius` | 1981 |  |
-| `float MaxSpeed` | 1982 |  |
-| `float Offset` | 1983 |  |
-| `bool Waiting` | 1984 |  |
-| `bool HasPath` | 1986 |  |
-| `bool ReachedEnd` | 1987 |  |
-| `Vector3 CurrentTarget` | 1988 |  |
-| `Vector3 Update(Vector3 agentPos, float dt)` | 1991 | summary>路径跟随更新, 返回期望速度</summary> |
-| `void SetPath(List<Vector3> newPath)` | 2033 | summary>重置路径</summary> |
-| `void SetWaiting(bool wait)` | 2040 | summary>设置等待</summary> |
-| `float GetProgress()` | 2046 | summary>获取进度 (0-1)</summary> |
-| `float GetRemainingDistance(Vector3 agentPos)` | 2053 | summary>获取剩余距离</summary> |
+| `List<Vector3> Path` | 1977 |  |
+| `int CurrentWaypoint` | 1978 |  |
+| `float AcceptanceRadius` | 1979 |  |
+| `float SlowdownRadius` | 1980 |  |
+| `float MaxSpeed` | 1981 |  |
+| `float Offset` | 1982 |  |
+| `bool Waiting` | 1983 |  |
+| `bool HasPath` | 1985 |  |
+| `bool ReachedEnd` | 1986 |  |
+| `Vector3 CurrentTarget` | 1987 |  |
+| `Vector3 Update(Vector3 agentPos, float dt)` | 1990 | summary>路径跟随更新, 返回期望速度</summary> |
+| `void SetPath(List<Vector3> newPath)` | 2032 | summary>重置路径</summary> |
+| `void SetWaiting(bool wait)` | 2039 | summary>设置等待</summary> |
+| `float GetProgress()` | 2045 | summary>获取进度 (0-1)</summary> |
+| `float GetRemainingDistance(Vector3 agentPos)` | 2052 | summary>获取剩余距离</summary> |
 
 ### 源文件 `YamaEngine/AI/NavigationMeshSystem.cs`
 

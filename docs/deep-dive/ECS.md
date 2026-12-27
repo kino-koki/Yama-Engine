@@ -9,18 +9,18 @@
 | --- | --- |
 | C# 文件 | 19 |
 | 类型声明 | 130 |
-| 公开/受保护成员 | 967 |
-| 源码行数 | 10531 |
+| 公开/受保护成员 | 968 |
+| 源码行数 | 10535 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 13 |
-| 平均成员/类型 | 7.44 |
+| 平均成员/类型 | 7.45 |
 
 ---
 
 ## 结构画像
 
 本组共 130 个类型声明，类型形态分布：`class` 74、`struct` 41、`enum` 9、`interface` 6。
-公开/受保护成员 967 个，平均每个类型 7.44 个。
+公开/受保护成员 968 个，平均每个类型 7.45 个。
 命名空间分布：`YamaEngine.ECS` 130。
 
 ## 文件清单（按行数降序）
@@ -28,7 +28,7 @@
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
 | `YamaEngine/ECS/EntityComponentSystem.cs` | 1312 | 29 | 171 |
-| `YamaEngine/ECS/ArchetypeECSReal.cs` | 798 | 6 | 61 |
+| `YamaEngine/ECS/ArchetypeECSReal.cs` | 803 | 6 | 62 |
 | `YamaEngine/ECS/ComponentChunkIterator.cs` | 792 | 7 | 51 |
 | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 747 | 8 | 60 |
 | `YamaEngine/ECS/WorldTimeSystem.cs` | 693 | 4 | 69 |
@@ -37,7 +37,7 @@
 | `YamaEngine/ECS/SystemBaseReal.cs` | 643 | 10 | 40 |
 | `YamaEngine/ECS/EntityManagerReal.cs` | 622 | 4 | 51 |
 | `YamaEngine/ECS/EntitySparseSet.cs` | 602 | 4 | 40 |
-| `YamaEngine/ECS/EntityQueryCache.cs` | 554 | 5 | 55 |
+| `YamaEngine/ECS/EntityQueryCache.cs` | 553 | 5 | 55 |
 | `YamaEngine/ECS/ComponentDataAccessor.cs` | 526 | 12 | 79 |
 | `YamaEngine/ECS/WorldManagementReal.cs` | 511 | 3 | 43 |
 | `YamaEngine/ECS/ArchetypeGraph.cs` | 480 | 4 | 26 |
@@ -50,7 +50,7 @@
 ## 行数最高的十个文件
 
 - `YamaEngine/ECS/EntityComponentSystem.cs` — 1312 行
-- `YamaEngine/ECS/ArchetypeECSReal.cs` — 798 行
+- `YamaEngine/ECS/ArchetypeECSReal.cs` — 803 行
 - `YamaEngine/ECS/ComponentChunkIterator.cs` — 792 行
 - `YamaEngine/ECS/ArchetypeQuerySystem.cs` — 747 行
 - `YamaEngine/ECS/WorldTimeSystem.cs` — 693 行
@@ -97,7 +97,7 @@
 | `TypeSet` | `class` | 5 | `YamaEngine/ECS/ArchetypeECSReal.cs` | 131 |
 | `ArchetypeChunk` | `class` | 16 | `YamaEngine/ECS/ArchetypeECSReal.cs` | 183 |
 | `ArchetypeReal` | `class` | 15 | `YamaEngine/ECS/ArchetypeECSReal.cs` | 451 |
-| `ArchetypeManager` | `class` | 10 | `YamaEngine/ECS/ArchetypeECSReal.cs` | 637 |
+| `ArchetypeManager` | `class` | 11 | `YamaEngine/ECS/ArchetypeECSReal.cs` | 637 |
 | `ArchetypeGraph` | `class` | 18 | `YamaEngine/ECS/ArchetypeGraph.cs` | 33 |
 | `MigrationOp` | `enum` | 0 | `YamaEngine/ECS/ArchetypeGraph.cs` | 443 |
 | `MigrationStep` | `struct` | 3 | `YamaEngine/ECS/ArchetypeGraph.cs` | 450 |

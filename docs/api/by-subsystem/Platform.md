@@ -11,7 +11,7 @@
 | 类型声明 | 47 |
 | 公开/受保护成员 | 839 |
 | 带 XML/行注释的类型 | 42 |
-| 源码行数（含注释与空行） | 5699 |
+| 源码行数（含注释与空行） | 5698 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -948,7 +948,7 @@
 
 ### 源文件 `YamaEngine/Platform/SDL2Window.cs`
 
-该文件 1779 行；下列 3 个类型声明。
+该文件 1778 行；下列 3 个类型声明。
 文件级 using（3）：`System`, `System.Collections.Generic`, `System.Runtime.InteropServices`
 
 #### `YamaEngine.Platform.WindowPlatform`
@@ -1302,71 +1302,71 @@
 | `byte[] Buttons` | 967 |  |
 | `float[] AxisDeadzone` | 968 |  |
 | `GamepadState(IntPtr handle, string name, int axisCount)` | 970 |  |
-| `event EventHandler<TouchGestureEventArgs>? OnTouchGesture` | 1000 | summary>手势识别事件。</summary> |
-| `void Initialize()` | 1003 | summary>初始化输入子系统（手柄热插拔监听）。</summary> |
-| `void SetWindowSize(int width, int height)` | 1034 | summary>设置窗口尺寸（由 SDL2Window 在窗口创建/大小变化时调用）。</summary> |
-| `void Update(float currentTime)` | 1051 | summary>每帧更新输入状态。从 SDL2 事件队列中提取输入变化。</summary> |
-| `void HandleTouchEvent(TouchEventArgs e)` | 1104 | summary>处理触摸事件（由 SDL2Window 的事件循环调用）。</summary> |
-| `bool IsKeyDown(int scancode)` | 1124 | summary>获取指定键码的键盘状态。</summary> |
-| `bool IsKeyPressed(int scancode)` | 1131 | summary>指定键是否在当前帧刚被按下。</summary> |
-| `bool IsKeyReleased(int scancode)` | 1138 | summary>指定键是否在当前帧刚被释放。</summary> |
-| `(int X, int Y) GetMousePosition()` | 1146 | summary>获取鼠标绝对坐标。</summary> |
-| `(int DeltaX, int DeltaY) GetMouseDelta()` | 1149 | summary>获取鼠标相对移动量。</summary> |
-| `int GamepadCount` | 1153 | summary>获取已连接手柄数量。</summary> |
-| `string GetGamepadName(int index)` | 1156 | summary>获取指定手柄的名称。</summary> |
-| `float GetGamepadAxis(int gamepadIndex, int axis)` | 1160 | summary>获取手柄轴值（已应用死区校准），返回归一化值 [-1, 1]。</summary> |
-| `bool GetGamepadButton(int gamepadIndex, int button)` | 1168 | summary>获取手柄按钮状态。</summary> |
-| `void SetGamepadAxisDeadzone(int gamepadIndex, int axis, float deadzone)` | 1176 | summary>设置手柄轴死区（0.0 ~ 1.0）。</summary> |
-| `bool GamepadRumble(int gamepadIndex, ushort lowFreq, ushort highFreq, uint durationMs)` | 1184 | summary>手柄震动反馈。</summary> |
-| `int ActiveTouchCount` | 1192 | summary>获取当前活动的触摸手指数量。</summary> |
-| `void Dispose()` | 1208 |  |
-| `IntPtr Handle` | 1265 | summary>SDL2 原生窗口句柄。</summary> |
-| `IntPtr GLContext` | 1268 | summary>OpenGL 上下文句柄。</summary> |
-| `int Width` | 1271 | summary>窗口宽度（逻辑像素）。</summary> |
-| `int Height` | 1274 | summary>窗口高度（逻辑像素）。</summary> |
-| `int DrawableWidth` | 1277 | summary>可绘制区域宽度（考虑高 DPI 缩放后的物理像素）。</summary> |
-| `int DrawableHeight` | 1280 | summary>可绘制区域高度（考虑高 DPI 缩放后的物理像素）。</summary> |
-| `bool IsOpen` | 1283 | summary>窗口是否打开。</summary> |
-| `bool IsFullScreen` | 1286 | summary>是否全屏。</summary> |
-| `bool IsFocused` | 1289 | summary>是否拥有焦点。</summary> |
-| `float DpiScale` | 1292 | summary>DPI 缩放因子。</summary> |
-| `string Title` | 1295 | summary>窗口标题。</summary> |
-| `bool VSync` | 1307 | summary>垂直同步标志。</summary> |
-| `SDL2InputManager Input` | 1319 | summary>输入管理器。</summary> |
-| `event EventHandler<WindowResizeEventArgs>? OnResize` | 1324 |  |
-| `event EventHandler? OnClose` | 1325 |  |
-| `event EventHandler? OnFocusGained` | 1326 |  |
-| `event EventHandler? OnFocusLost` | 1327 |  |
-| `event EventHandler<KeyEventArgs>? OnKeyDown` | 1328 |  |
-| `event EventHandler<KeyEventArgs>? OnKeyUp` | 1329 |  |
-| `event EventHandler<MouseMoveEventArgs>? OnMouseMove` | 1330 |  |
-| `event EventHandler<MouseButtonEventArgs>? OnMouseDown` | 1331 |  |
-| `event EventHandler<MouseButtonEventArgs>? OnMouseUp` | 1332 |  |
-| `event EventHandler<MouseWheelEventArgs>? OnMouseWheel` | 1333 |  |
-| `event EventHandler<TouchEventArgs>? OnTouchDown` | 1334 |  |
-| `event EventHandler<TouchEventArgs>? OnTouchUp` | 1335 |  |
-| `event EventHandler<TouchEventArgs>? OnTouchMove` | 1336 |  |
-| `event EventHandler<DropFileEventArgs>? OnDropFile` | 1337 |  |
-| `SDL2Window() : this(DefaultWidth, DefaultHeight, "YamaEngine")` | 1344 | summary>创建 SDL2 跨平台窗口。</summary> |
-| `SDL2Window(int width, int height, string title)` | 1347 | summary>创建 SDL2 跨平台窗口，指定尺寸和标题。</summary> |
-| `void Create(bool useVulkan = false, bool fullScreen = false, bool highDpi = true)` | 1366 | summary> |
-| `void Destroy()` | 1451 | summary>销毁窗口。</summary> |
-| `bool CreateVulkanSurface(IntPtr vulkanInstance, out ulong surface)` | 1465 | summary>创建 Vulkan surface（需要 Vulkan 实例指针）。</summary> |
-| `string[] GetVulkanInstanceExtensions()` | 1476 | summary>获取 Vulkan 所需的实例扩展列表。</summary> |
-| `void ToggleFullScreen()` | 1500 | summary>切换全屏模式。</summary> |
-| `void SetSize(int width, int height)` | 1511 | summary>设置窗口尺寸。</summary> |
-| `void SetPosition(int x, int y)` | 1518 | summary>设置窗口位置。</summary> |
-| `void Minimize()` | 1525 | summary>最小化窗口。</summary> |
-| `void Maximize()` | 1532 | summary>最大化窗口。</summary> |
-| `void Restore()` | 1539 | summary>恢复窗口。</summary> |
-| `void Show()` | 1546 | summary>显示窗口。</summary> |
-| `void Hide()` | 1553 | summary>隐藏窗口。</summary> |
-| `void SetBordered(bool bordered)` | 1560 | summary>设置是否显示窗口边框。</summary> |
-| `void SwapBuffers()` | 1567 | summary>交换缓冲区（OpenGL 模式）。</summary> |
-| `bool PumpEvents()` | 1581 | summary> |
-| `static IReadOnlyList<SDL2Window> GetAllWindows()` | 1742 | summary>获取所有活跃窗口。</summary> |
-| `static void CloseAllWindows()` | 1745 | summary>关闭所有窗口。</summary> |
-| `void Dispose()` | 1756 |  |
+| `event EventHandler<TouchGestureEventArgs>? OnTouchGesture` | 999 | summary>手势识别事件。</summary> |
+| `void Initialize()` | 1002 | summary>初始化输入子系统（手柄热插拔监听）。</summary> |
+| `void SetWindowSize(int width, int height)` | 1033 | summary>设置窗口尺寸（由 SDL2Window 在窗口创建/大小变化时调用）。</summary> |
+| `void Update(float currentTime)` | 1050 | summary>每帧更新输入状态。从 SDL2 事件队列中提取输入变化。</summary> |
+| `void HandleTouchEvent(TouchEventArgs e)` | 1103 | summary>处理触摸事件（由 SDL2Window 的事件循环调用）。</summary> |
+| `bool IsKeyDown(int scancode)` | 1123 | summary>获取指定键码的键盘状态。</summary> |
+| `bool IsKeyPressed(int scancode)` | 1130 | summary>指定键是否在当前帧刚被按下。</summary> |
+| `bool IsKeyReleased(int scancode)` | 1137 | summary>指定键是否在当前帧刚被释放。</summary> |
+| `(int X, int Y) GetMousePosition()` | 1145 | summary>获取鼠标绝对坐标。</summary> |
+| `(int DeltaX, int DeltaY) GetMouseDelta()` | 1148 | summary>获取鼠标相对移动量。</summary> |
+| `int GamepadCount` | 1152 | summary>获取已连接手柄数量。</summary> |
+| `string GetGamepadName(int index)` | 1155 | summary>获取指定手柄的名称。</summary> |
+| `float GetGamepadAxis(int gamepadIndex, int axis)` | 1159 | summary>获取手柄轴值（已应用死区校准），返回归一化值 [-1, 1]。</summary> |
+| `bool GetGamepadButton(int gamepadIndex, int button)` | 1167 | summary>获取手柄按钮状态。</summary> |
+| `void SetGamepadAxisDeadzone(int gamepadIndex, int axis, float deadzone)` | 1175 | summary>设置手柄轴死区（0.0 ~ 1.0）。</summary> |
+| `bool GamepadRumble(int gamepadIndex, ushort lowFreq, ushort highFreq, uint durationMs)` | 1183 | summary>手柄震动反馈。</summary> |
+| `int ActiveTouchCount` | 1191 | summary>获取当前活动的触摸手指数量。</summary> |
+| `void Dispose()` | 1207 |  |
+| `IntPtr Handle` | 1264 | summary>SDL2 原生窗口句柄。</summary> |
+| `IntPtr GLContext` | 1267 | summary>OpenGL 上下文句柄。</summary> |
+| `int Width` | 1270 | summary>窗口宽度（逻辑像素）。</summary> |
+| `int Height` | 1273 | summary>窗口高度（逻辑像素）。</summary> |
+| `int DrawableWidth` | 1276 | summary>可绘制区域宽度（考虑高 DPI 缩放后的物理像素）。</summary> |
+| `int DrawableHeight` | 1279 | summary>可绘制区域高度（考虑高 DPI 缩放后的物理像素）。</summary> |
+| `bool IsOpen` | 1282 | summary>窗口是否打开。</summary> |
+| `bool IsFullScreen` | 1285 | summary>是否全屏。</summary> |
+| `bool IsFocused` | 1288 | summary>是否拥有焦点。</summary> |
+| `float DpiScale` | 1291 | summary>DPI 缩放因子。</summary> |
+| `string Title` | 1294 | summary>窗口标题。</summary> |
+| `bool VSync` | 1306 | summary>垂直同步标志。</summary> |
+| `SDL2InputManager Input` | 1318 | summary>输入管理器。</summary> |
+| `event EventHandler<WindowResizeEventArgs>? OnResize` | 1323 |  |
+| `event EventHandler? OnClose` | 1324 |  |
+| `event EventHandler? OnFocusGained` | 1325 |  |
+| `event EventHandler? OnFocusLost` | 1326 |  |
+| `event EventHandler<KeyEventArgs>? OnKeyDown` | 1327 |  |
+| `event EventHandler<KeyEventArgs>? OnKeyUp` | 1328 |  |
+| `event EventHandler<MouseMoveEventArgs>? OnMouseMove` | 1329 |  |
+| `event EventHandler<MouseButtonEventArgs>? OnMouseDown` | 1330 |  |
+| `event EventHandler<MouseButtonEventArgs>? OnMouseUp` | 1331 |  |
+| `event EventHandler<MouseWheelEventArgs>? OnMouseWheel` | 1332 |  |
+| `event EventHandler<TouchEventArgs>? OnTouchDown` | 1333 |  |
+| `event EventHandler<TouchEventArgs>? OnTouchUp` | 1334 |  |
+| `event EventHandler<TouchEventArgs>? OnTouchMove` | 1335 |  |
+| `event EventHandler<DropFileEventArgs>? OnDropFile` | 1336 |  |
+| `SDL2Window() : this(DefaultWidth, DefaultHeight, "YamaEngine")` | 1343 | summary>创建 SDL2 跨平台窗口。</summary> |
+| `SDL2Window(int width, int height, string title)` | 1346 | summary>创建 SDL2 跨平台窗口，指定尺寸和标题。</summary> |
+| `void Create(bool useVulkan = false, bool fullScreen = false, bool highDpi = true)` | 1365 | summary> |
+| `void Destroy()` | 1450 | summary>销毁窗口。</summary> |
+| `bool CreateVulkanSurface(IntPtr vulkanInstance, out ulong surface)` | 1464 | summary>创建 Vulkan surface（需要 Vulkan 实例指针）。</summary> |
+| `string[] GetVulkanInstanceExtensions()` | 1475 | summary>获取 Vulkan 所需的实例扩展列表。</summary> |
+| `void ToggleFullScreen()` | 1499 | summary>切换全屏模式。</summary> |
+| `void SetSize(int width, int height)` | 1510 | summary>设置窗口尺寸。</summary> |
+| `void SetPosition(int x, int y)` | 1517 | summary>设置窗口位置。</summary> |
+| `void Minimize()` | 1524 | summary>最小化窗口。</summary> |
+| `void Maximize()` | 1531 | summary>最大化窗口。</summary> |
+| `void Restore()` | 1538 | summary>恢复窗口。</summary> |
+| `void Show()` | 1545 | summary>显示窗口。</summary> |
+| `void Hide()` | 1552 | summary>隐藏窗口。</summary> |
+| `void SetBordered(bool bordered)` | 1559 | summary>设置是否显示窗口边框。</summary> |
+| `void SwapBuffers()` | 1566 | summary>交换缓冲区（OpenGL 模式）。</summary> |
+| `bool PumpEvents()` | 1580 | summary> |
+| `static IReadOnlyList<SDL2Window> GetAllWindows()` | 1741 | summary>获取所有活跃窗口。</summary> |
+| `static void CloseAllWindows()` | 1744 | summary>关闭所有窗口。</summary> |
+| `void Dispose()` | 1755 |  |
 
 ### 源文件 `YamaEngine/Platform/Win32Window.cs`
 

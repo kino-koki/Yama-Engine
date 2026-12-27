@@ -10,7 +10,7 @@
 | C# 文件 | 7 |
 | 类型声明 | 47 |
 | 公开/受保护成员 | 839 |
-| 源码行数 | 5699 |
+| 源码行数 | 5698 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 4 |
 | 平均成员/类型 | 17.85 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Platform/SDL2Window.cs` | 1779 | 3 | 382 |
+| `YamaEngine/Platform/SDL2Window.cs` | 1778 | 3 | 382 |
 | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 912 | 19 | 133 |
 | `YamaEngine/Platform/LinuxAdapter.cs` | 831 | 9 | 106 |
 | `YamaEngine/Platform/AndroidAdapter.cs` | 788 | 8 | 98 |
@@ -37,7 +37,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Platform/SDL2Window.cs` — 1779 行
+- `YamaEngine/Platform/SDL2Window.cs` — 1778 行
 - `YamaEngine/Platform/PlatformAbstractionLayer.cs` — 912 行
 - `YamaEngine/Platform/LinuxAdapter.cs` — 831 行
 - `YamaEngine/Platform/AndroidAdapter.cs` — 788 行

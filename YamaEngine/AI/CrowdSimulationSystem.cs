@@ -130,7 +130,6 @@ namespace YamaEngine.AI
         /// <summary>半平面集合(ORCA constraints)。</summary>
         private readonly List<HalfPlane> _orcaLines = new();
         /// <summary>失败时的 fallback 速度。</summary>
-        private Vector3 _fallbackVelocity;
 
         /// <summary>为单个 agent 计算 ORCA 速度。</summary>
         public Vector3 Solve(CrowdAgent agent, List<CrowdAgent> neighbors, List<CrowdObstacle> obstacles, float dt)

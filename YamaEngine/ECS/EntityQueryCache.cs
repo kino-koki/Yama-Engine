@@ -514,14 +514,13 @@ namespace YamaEngine.ECS
         /// </summary>
         public void Update()
         {
-            // FIXME: 实际应该从 ArchetypeManager 获取版本号
-            // var currentVersion = _archetypeManager.Version;
-            // if (currentVersion != _lastArchetypeVersion)
-            // {
-            //     _globalCache.InvalidateAll();
-            //     _layeredCache.InvalidateAll();
-            //     _lastArchetypeVersion = currentVersion;
-            // }
+            var currentVersion = _archetypeManager.Version;
+            if (currentVersion != _lastArchetypeVersion)
+            {
+                _globalCache.InvalidateAll();
+                _layeredCache.InvalidateAll();
+                _lastArchetypeVersion = currentVersion;
+            }
         }
 
         /// <summary>

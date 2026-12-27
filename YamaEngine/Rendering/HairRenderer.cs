@@ -811,7 +811,6 @@ namespace YamaEngine.Rendering
         private RHIDescriptorHandle _strandSRV;
 
         private RHIRootSignature? _rootSig;
-        private RHIPipelineState? _tessellatePSO;
         private RHIPipelineState? _renderPSO;
         private RHIPipelineState? _meshShaderPSO;
 

@@ -1,6 +1,6 @@
 # API 参考 · ECS
 
-> 源码目录 `ECS` 下 19 个 C# 文件、130 个类型声明、967 个公开/受保护成员签名。
+> 源码目录 `ECS` 下 19 个 C# 文件、130 个类型声明、968 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -9,9 +9,9 @@
 | --- | --- |
 | C# 文件 | 19 |
 | 类型声明 | 130 |
-| 公开/受保护成员 | 967 |
+| 公开/受保护成员 | 968 |
 | 带 XML/行注释的类型 | 94 |
-| 源码行数（含注释与空行） | 10531 |
+| 源码行数（含注释与空行） | 10535 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -24,7 +24,7 @@
 
 ### 源文件 `YamaEngine/ECS/ArchetypeECSReal.cs`
 
-该文件 798 行；下列 6 个类型声明。
+该文件 803 行；下列 6 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Linq`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`
 
 #### `YamaEngine.ECS.ComponentTypeReal`
@@ -143,22 +143,23 @@
 - 类别：`public partial class`
 - 声明位置：`YamaEngine/ECS/ArchetypeECSReal.cs:637`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：10
+- 公开/受保护成员：11
 - 命名空间：`YamaEngine.ECS`
 - 源码注释摘要：summary> / 原型管理器：管理所有Archetype的创建、查找、缓存和迁移路径。 / /summary>
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int ArchetypeCount` | 651 | summary>当前已创建的原型数量。</summary> |
-| `ArchetypeReal GetOrCreateArchetype(IReadOnlyList<ComponentTypeReal> componentTypes)` | 656 | summary> |
-| `ArchetypeReal GetOrCreateArchetype(params ComponentTypeReal[] componentTypes)` | 674 | summary> |
-| `ArchetypeReal GetAddMigrationTarget(ArchetypeReal source, ComponentTypeReal componentToAdd)` | 682 | summary> |
-| `ArchetypeReal GetRemoveMigrationTarget(ArchetypeReal source, ComponentTypeReal componentToRemove)` | 703 | summary> |
-| `static int MigrateEntity(` | 732 | summary> |
-| `List<ArchetypeReal> FindMatchingArchetypes(int[] allTypes, int[] anyTypes, int[] noneTypes)` | 745 | summary> |
-| `IReadOnlyList<ArchetypeReal> GetAllArchetypes()` | 760 | summary>获取所有已注册的Archetype。</summary> |
-| `static List<int> GetSharedComponentIndices(ArchetypeReal a, ArchetypeReal b)` | 769 | summary>获取两个原型之间的共有组件类型索引列表。</summary> |
-| `void Dispose()` | 781 | summary>清理所有原型和迁移缓存。</summary> |
+| `int ArchetypeCount` | 652 | summary>当前已创建的原型数量。</summary> |
+| `ulong Version` | 655 | summary>原型集合版本号：每新建一个 archetype 递增，供查询缓存失效判定。</summary> |
+| `ArchetypeReal GetOrCreateArchetype(IReadOnlyList<ComponentTypeReal> componentTypes)` | 660 | summary> |
+| `ArchetypeReal GetOrCreateArchetype(params ComponentTypeReal[] componentTypes)` | 679 | summary> |
+| `ArchetypeReal GetAddMigrationTarget(ArchetypeReal source, ComponentTypeReal componentToAdd)` | 687 | summary> |
+| `ArchetypeReal GetRemoveMigrationTarget(ArchetypeReal source, ComponentTypeReal componentToRemove)` | 708 | summary> |
+| `static int MigrateEntity(` | 737 | summary> |
+| `List<ArchetypeReal> FindMatchingArchetypes(int[] allTypes, int[] anyTypes, int[] noneTypes)` | 750 | summary> |
+| `IReadOnlyList<ArchetypeReal> GetAllArchetypes()` | 765 | summary>获取所有已注册的Archetype。</summary> |
+| `static List<int> GetSharedComponentIndices(ArchetypeReal a, ArchetypeReal b)` | 774 | summary>获取两个原型之间的共有组件类型索引列表。</summary> |
+| `void Dispose()` | 786 | summary>清理所有原型和迁移缓存。</summary> |
 
 ### 源文件 `YamaEngine/ECS/ArchetypeGraph.cs`
 
@@ -1717,7 +1718,7 @@
 
 ### 源文件 `YamaEngine/ECS/EntityQueryCache.cs`
 
-该文件 554 行；下列 5 个类型声明。
+该文件 553 行；下列 5 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Runtime.CompilerServices`, `System.Text`, `System.Threading`
 
 #### `YamaEngine.ECS.EntityQueryCache`
@@ -1831,9 +1832,9 @@
 | `LayeredQueryCache LayeredCache` | 503 | summary>分层缓存</summary> |
 | `QueryCacheManager(ArchetypeManager archetypeManager)` | 505 |  |
 | `void Update()` | 515 | summary> |
-| `QueryResult ExecuteQuery(QueryDesc desc,` | 530 | summary> |
-| `QueryResult ExecuteQuery(string layer, QueryDesc desc,` | 539 | summary> |
-| `void Dispose()` | 546 |  |
+| `QueryResult ExecuteQuery(QueryDesc desc,` | 529 | summary> |
+| `QueryResult ExecuteQuery(string layer, QueryDesc desc,` | 538 | summary> |
+| `void Dispose()` | 545 |  |
 
 ### 源文件 `YamaEngine/ECS/EntitySparseSet.cs`
 

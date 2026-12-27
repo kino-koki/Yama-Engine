@@ -10,7 +10,7 @@
 | C# 文件 | 3 |
 | 类型声明 | 29 |
 | 公开/受保护成员 | 182 |
-| 源码行数 | 2502 |
+| 源码行数 | 2501 |
 | 命名空间 | 10 |
 | 外部 using 命名空间 | 20 |
 | 平均成员/类型 | 6.28 |
@@ -27,13 +27,13 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/EngineApplication.cs` | 1831 | 2 | 16 |
+| `YamaEngine/EngineApplication.cs` | 1830 | 2 | 16 |
 | `YamaEngine/EngineSubsystemScaffold.cs` | 448 | 19 | 97 |
 | `YamaEngine/EngineCompatTypes.cs` | 223 | 8 | 69 |
 
 ## 行数最高的十个文件
 
-- `YamaEngine/EngineApplication.cs` — 1831 行
+- `YamaEngine/EngineApplication.cs` — 1830 行
 - `YamaEngine/EngineSubsystemScaffold.cs` — 448 行
 - `YamaEngine/EngineCompatTypes.cs` — 223 行
 

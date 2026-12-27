@@ -44,7 +44,7 @@
 | `Action` | `TouchActionType` | `TouchActionType Action` | `YamaEngine/Platform/AndroidAdapter.cs` | 178 |
 | `ActiveTouchCount` | `HarmonyOSInputAdapter` | `int ActiveTouchCount` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 885 |
 | `ActiveTouchCount` | `SDL2InputAdapter` | `int ActiveTouchCount` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 489 |
-| `ActiveTouchCount` | `TouchGestureType` | `int ActiveTouchCount` | `YamaEngine/Platform/SDL2Window.cs` | 1192 |
+| `ActiveTouchCount` | `TouchGestureType` | `int ActiveTouchCount` | `YamaEngine/Platform/SDL2Window.cs` | 1191 |
 | `AndroidVersion` | `GPUType` | `string AndroidVersion` | `YamaEngine/Platform/AndroidAdapter.cs` | 242 |
 | `AssetManagerPtr` | `AndroidFileSystemPaths` | `IntPtr AssetManagerPtr` | `YamaEngine/Platform/AndroidAdapter.cs` | 358 |
 | `Audio` | `HarmonyOSPlatformAdapter` | `IPlatformAudio Audio` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 789 |
@@ -103,12 +103,12 @@
 | `Clicks` | `SDLEvent` | `byte Clicks` | `YamaEngine/Platform/SDL2Window.cs` | 549 |
 | `Clicks` | `SDLEvent` | `byte Clicks` | `YamaEngine/Platform/SDL2Window.cs` | 684 |
 | `ClientMessage` | `LinuxNative` | `const int ClientMessage = 33` | `YamaEngine/Platform/LinuxAdapter.cs` | 65 |
-| `CloseAllWindows` | `TouchGestureType` | `static void CloseAllWindows()` | `YamaEngine/Platform/SDL2Window.cs` | 1745 |
+| `CloseAllWindows` | `TouchGestureType` | `static void CloseAllWindows()` | `YamaEngine/Platform/SDL2Window.cs` | 1744 |
 | `ConfigureNotify` | `LinuxNative` | `const int ConfigureNotify = 22` | `YamaEngine/Platform/LinuxAdapter.cs` | 67 |
 | `ConsumeFixedSteps` | `PlatformClock` | `int ConsumeFixedSteps()` | `YamaEngine/Platform/PlatformClock.cs` | 193 |
 | `Create` | `HarmonyOSWindowAdapter` | `void Create(string title, int width, int height, bool fullScreen = false)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 833 |
 | `Create` | `SDL2WindowAdapter` | `void Create(string title, int width, int height, bool fullScreen = false)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 402 |
-| `Create` | `TouchGestureType` | `void Create(bool useVulkan = false, bool fullScreen = false, bool highDpi = true)` | `YamaEngine/Platform/SDL2Window.cs` | 1366 |
+| `Create` | `TouchGestureType` | `void Create(bool useVulkan = false, bool fullScreen = false, bool highDpi = true)` | `YamaEngine/Platform/SDL2Window.cs` | 1365 |
 | `Create` | `Win32Window` | `void Create()` | `YamaEngine/Platform/Win32Window.cs` | 172 |
 | `CreatePlatform` | `PlatformFactory` | `static IPlatform CreatePlatform(` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 664 |
 | `CreatePlatform` | `PlatformFactory` | `static IPlatform CreatePlatform(` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 677 |
@@ -116,7 +116,7 @@
 | `CreateVulkanSurface` | `HarmonyOSAdapter` | `ulong CreateVulkanSurface(IntPtr vulkanInstance)` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 526 |
 | `CreateVulkanSurface` | `HarmonyOSWindowAdapter` | `bool CreateVulkanSurface(IntPtr vkInstance, out ulong surface)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 849 |
 | `CreateVulkanSurface` | `SDL2WindowAdapter` | `bool CreateVulkanSurface(IntPtr vulkanInstance, out ulong surface)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 428 |
-| `CreateVulkanSurface` | `TouchGestureType` | `bool CreateVulkanSurface(IntPtr vulkanInstance, out ulong surface)` | `YamaEngine/Platform/SDL2Window.cs` | 1465 |
+| `CreateVulkanSurface` | `TouchGestureType` | `bool CreateVulkanSurface(IntPtr vulkanInstance, out ulong surface)` | `YamaEngine/Platform/SDL2Window.cs` | 1464 |
 | `Current` | `PlatformFactory` | `static IPlatform Current` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 649 |
 | `CurrentPlatform` | `WindowPlatform` | `static WindowPlatform CurrentPlatform` | `YamaEngine/Platform/SDL2Window.cs` | 59 |
 | `CurrentY` | `TouchGestureType` | `float CurrentX, CurrentY` | `YamaEngine/Platform/SDL2Window.cs` | 909 |
@@ -133,7 +133,7 @@
 | `Destroy` | `HarmonyOSWindowAdapter` | `void Destroy()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 838 |
 | `Destroy` | `PlatformFactory` | `static void Destroy()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 758 |
 | `Destroy` | `SDL2WindowAdapter` | `void Destroy()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 408 |
-| `Destroy` | `TouchGestureType` | `void Destroy()` | `YamaEngine/Platform/SDL2Window.cs` | 1451 |
+| `Destroy` | `TouchGestureType` | `void Destroy()` | `YamaEngine/Platform/SDL2Window.cs` | 1450 |
 | `DestroyNotify` | `LinuxNative` | `const int DestroyNotify = 17` | `YamaEngine/Platform/LinuxAdapter.cs` | 77 |
 | `Detect` | `LinuxGPUInfo` | `static LinuxGPUInfo Detect()` | `YamaEngine/Platform/LinuxAdapter.cs` | 297 |
 | `DeviceCapabilities` | `HarmonyOSAdapter` | `HarmonyOSDeviceCapabilities DeviceCapabilities` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 305 |
@@ -152,19 +152,19 @@
 | `Dispose` | `SDL2InputAdapter` | `void Dispose()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 497 |
 | `Dispose` | `SDL2Platform` | `void Dispose()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 625 |
 | `Dispose` | `SDL2WindowAdapter` | `void Dispose()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 455 |
-| `Dispose` | `TouchGestureType` | `void Dispose()` | `YamaEngine/Platform/SDL2Window.cs` | 1208 |
-| `Dispose` | `TouchGestureType` | `void Dispose()` | `YamaEngine/Platform/SDL2Window.cs` | 1756 |
+| `Dispose` | `TouchGestureType` | `void Dispose()` | `YamaEngine/Platform/SDL2Window.cs` | 1207 |
+| `Dispose` | `TouchGestureType` | `void Dispose()` | `YamaEngine/Platform/SDL2Window.cs` | 1755 |
 | `Dispose` | `Win32Window` | `void Dispose()` | `YamaEngine/Platform/Win32Window.cs` | 393 |
 | `Distance` | `TouchGestureType` | `float Distance` | `YamaEngine/Platform/SDL2Window.cs` | 754 |
 | `DistanceTraveled` | `TouchGestureType` | `float DistanceTraveled` | `YamaEngine/Platform/SDL2Window.cs` | 911 |
 | `Distribution` | `LinuxAdapter` | `LinuxDistributionInfo Distribution` | `YamaEngine/Platform/LinuxAdapter.cs` | 459 |
 | `DpiScale` | `HarmonyOSWindowAdapter` | `float DpiScale` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 848 |
 | `DpiScale` | `SDL2WindowAdapter` | `float DpiScale` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 426 |
-| `DpiScale` | `TouchGestureType` | `float DpiScale` | `YamaEngine/Platform/SDL2Window.cs` | 1292 |
+| `DpiScale` | `TouchGestureType` | `float DpiScale` | `YamaEngine/Platform/SDL2Window.cs` | 1291 |
 | `DpiX` | `HarmonyOSDeviceCapabilities` | `int DpiX` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 202 |
 | `DpiY` | `HarmonyOSDeviceCapabilities` | `int DpiY` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 205 |
-| `DrawableHeight` | `TouchGestureType` | `int DrawableHeight` | `YamaEngine/Platform/SDL2Window.cs` | 1280 |
-| `DrawableWidth` | `TouchGestureType` | `int DrawableWidth` | `YamaEngine/Platform/SDL2Window.cs` | 1277 |
+| `DrawableHeight` | `TouchGestureType` | `int DrawableHeight` | `YamaEngine/Platform/SDL2Window.cs` | 1279 |
+| `DrawableWidth` | `TouchGestureType` | `int DrawableWidth` | `YamaEngine/Platform/SDL2Window.cs` | 1276 |
 | `DriverName` | `LinuxGPUInfo` | `string DriverName` | `YamaEngine/Platform/LinuxAdapter.cs` | 282 |
 | `DropFileEventArgs` | `SDLEvent` | `DropFileEventArgs(string path)` | `YamaEngine/Platform/SDL2Window.cs` | 722 |
 | `EndY` | `TouchGestureType` | `float EndX, EndY` | `YamaEngine/Platform/SDL2Window.cs` | 908 |
@@ -200,7 +200,7 @@
 | `FixedTimeStep` | `PlatformClock` | `float FixedTimeStep` | `YamaEngine/Platform/PlatformClock.cs` | 79 |
 | `FocusIn` | `LinuxNative` | `const int FocusIn = 9` | `YamaEngine/Platform/LinuxAdapter.cs` | 73 |
 | `FocusOut` | `LinuxNative` | `const int FocusOut = 10` | `YamaEngine/Platform/LinuxAdapter.cs` | 74 |
-| `GLContext` | `TouchGestureType` | `IntPtr GLContext` | `YamaEngine/Platform/SDL2Window.cs` | 1268 |
+| `GLContext` | `TouchGestureType` | `IntPtr GLContext` | `YamaEngine/Platform/SDL2Window.cs` | 1267 |
 | `GL_CONTEXT_MAJOR_VERSION` | `WindowPlatform` | `const int GL_CONTEXT_MAJOR_VERSION   = 0x0001` | `YamaEngine/Platform/SDL2Window.cs` | 390 |
 | `GL_CONTEXT_MINOR_VERSION` | `WindowPlatform` | `const int GL_CONTEXT_MINOR_VERSION   = 0x0002` | `YamaEngine/Platform/SDL2Window.cs` | 391 |
 | `GL_CONTEXT_PROFILE_CORE` | `WindowPlatform` | `const int GL_CONTEXT_PROFILE_CORE    = 0x0001` | `YamaEngine/Platform/SDL2Window.cs` | 393 |
@@ -212,14 +212,14 @@
 | `GPUVendor` | `AndroidDeviceInfo` | `string GPUVendor` | `YamaEngine/Platform/AndroidAdapter.cs` | 218 |
 | `GamepadCount` | `HarmonyOSInputAdapter` | `int GamepadCount` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 880 |
 | `GamepadCount` | `SDL2InputAdapter` | `int GamepadCount` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 484 |
-| `GamepadCount` | `TouchGestureType` | `int GamepadCount` | `YamaEngine/Platform/SDL2Window.cs` | 1153 |
+| `GamepadCount` | `TouchGestureType` | `int GamepadCount` | `YamaEngine/Platform/SDL2Window.cs` | 1152 |
 | `GamepadRumble` | `HarmonyOSInputAdapter` | `bool GamepadRumble(int gp, ushort lf, ushort hf, uint ms)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 883 |
 | `GamepadRumble` | `SDL2InputAdapter` | `bool GamepadRumble(int gp, ushort lf, ushort hf, uint ms)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 487 |
-| `GamepadRumble` | `TouchGestureType` | `bool GamepadRumble(int gamepadIndex, ushort lowFreq, ushort highFreq, uint durationMs)` | `YamaEngine/Platform/SDL2Window.cs` | 1184 |
+| `GamepadRumble` | `TouchGestureType` | `bool GamepadRumble(int gamepadIndex, ushort lowFreq, ushort highFreq, uint durationMs)` | `YamaEngine/Platform/SDL2Window.cs` | 1183 |
 | `GamepadState` | `TouchGestureType` | `GamepadState(IntPtr handle, string name, int axisCount)` | `YamaEngine/Platform/SDL2Window.cs` | 970 |
 | `GenericPlatformFileSystem` | `GenericPlatformFileSystem` | `GenericPlatformFileSystem(WindowPlatform platform)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 508 |
 | `Gesture` | `TouchGestureType` | `TouchGestureType Gesture` | `YamaEngine/Platform/SDL2Window.cs` | 751 |
-| `GetAllWindows` | `TouchGestureType` | `static IReadOnlyList<SDL2Window> GetAllWindows()` | `YamaEngine/Platform/SDL2Window.cs` | 1742 |
+| `GetAllWindows` | `TouchGestureType` | `static IReadOnlyList<SDL2Window> GetAllWindows()` | `YamaEngine/Platform/SDL2Window.cs` | 1741 |
 | `GetAppDataPath` | `BasePlatformFileSystem` | `virtual string GetAppDataPath()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 266 |
 | `GetAssetPath` | `AndroidFileSystemPaths` | `string GetAssetPath(string assetRelativePath)` | `YamaEngine/Platform/AndroidAdapter.cs` | 361 |
 | `GetAssetsDir` | `BasePlatformFileSystem` | `virtual string GetAssetsDir()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 293 |
@@ -242,21 +242,21 @@
 | `GetFilesPath` | `HarmonyOSFileSystemPaths` | `string GetFilesPath(string relativePath)` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 257 |
 | `GetGamepadAxis` | `HarmonyOSInputAdapter` | `float GetGamepadAxis(int gp, int axis)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 881 |
 | `GetGamepadAxis` | `SDL2InputAdapter` | `float GetGamepadAxis(int gamepadIndex, int axis)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 485 |
-| `GetGamepadAxis` | `TouchGestureType` | `float GetGamepadAxis(int gamepadIndex, int axis)` | `YamaEngine/Platform/SDL2Window.cs` | 1160 |
+| `GetGamepadAxis` | `TouchGestureType` | `float GetGamepadAxis(int gamepadIndex, int axis)` | `YamaEngine/Platform/SDL2Window.cs` | 1159 |
 | `GetGamepadButton` | `HarmonyOSInputAdapter` | `bool GetGamepadButton(int gp, int btn)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 882 |
 | `GetGamepadButton` | `SDL2InputAdapter` | `bool GetGamepadButton(int gamepadIndex, int button)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 486 |
-| `GetGamepadButton` | `TouchGestureType` | `bool GetGamepadButton(int gamepadIndex, int button)` | `YamaEngine/Platform/SDL2Window.cs` | 1168 |
-| `GetGamepadName` | `TouchGestureType` | `string GetGamepadName(int index)` | `YamaEngine/Platform/SDL2Window.cs` | 1156 |
+| `GetGamepadButton` | `TouchGestureType` | `bool GetGamepadButton(int gamepadIndex, int button)` | `YamaEngine/Platform/SDL2Window.cs` | 1167 |
+| `GetGamepadName` | `TouchGestureType` | `string GetGamepadName(int index)` | `YamaEngine/Platform/SDL2Window.cs` | 1155 |
 | `GetHandle` | `HarmonyOSWindowAdapter` | `IntPtr GetHandle()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 842 |
 | `GetHandle` | `SDL2WindowAdapter` | `IntPtr GetHandle()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 416 |
 | `GetInternalPath` | `AndroidFileSystemPaths` | `string GetInternalPath(string relativePath)` | `YamaEngine/Platform/AndroidAdapter.cs` | 364 |
 | `GetLogDir` | `BasePlatformFileSystem` | `virtual string GetLogDir()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 305 |
 | `GetMouseDelta` | `HarmonyOSInputAdapter` | `(int DeltaX, int DeltaY) GetMouseDelta()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 877 |
 | `GetMouseDelta` | `SDL2InputAdapter` | `(int DeltaX, int DeltaY) GetMouseDelta()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 481 |
-| `GetMouseDelta` | `TouchGestureType` | `(int DeltaX, int DeltaY) GetMouseDelta()` | `YamaEngine/Platform/SDL2Window.cs` | 1149 |
+| `GetMouseDelta` | `TouchGestureType` | `(int DeltaX, int DeltaY) GetMouseDelta()` | `YamaEngine/Platform/SDL2Window.cs` | 1148 |
 | `GetMousePosition` | `HarmonyOSInputAdapter` | `(int X, int Y) GetMousePosition()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 876 |
 | `GetMousePosition` | `SDL2InputAdapter` | `(int X, int Y) GetMousePosition()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 480 |
-| `GetMousePosition` | `TouchGestureType` | `(int X, int Y) GetMousePosition()` | `YamaEngine/Platform/SDL2Window.cs` | 1146 |
+| `GetMousePosition` | `TouchGestureType` | `(int X, int Y) GetMousePosition()` | `YamaEngine/Platform/SDL2Window.cs` | 1145 |
 | `GetRecommendedQualityLevel` | `GPUType` | `int GetRecommendedQualityLevel()` | `YamaEngine/Platform/AndroidAdapter.cs` | 289 |
 | `GetShaderDir` | `BasePlatformFileSystem` | `virtual string GetShaderDir()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 287 |
 | `GetSize` | `HarmonyOSWindowAdapter` | `(int Width, int Height) GetSize()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 839 |
@@ -264,12 +264,12 @@
 | `GetTempPath` | `BasePlatformFileSystem` | `virtual string GetTempPath()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 273 |
 | `GetTempPath` | `HarmonyOSFileSystemAdapter` | `override string GetTempPath()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 907 |
 | `GetVulkanConfig` | `LinuxAdapter` | `LinuxVulkanConfig GetVulkanConfig()` | `YamaEngine/Platform/LinuxAdapter.cs` | 740 |
-| `GetVulkanInstanceExtensions` | `TouchGestureType` | `string[] GetVulkanInstanceExtensions()` | `YamaEngine/Platform/SDL2Window.cs` | 1476 |
+| `GetVulkanInstanceExtensions` | `TouchGestureType` | `string[] GetVulkanInstanceExtensions()` | `YamaEngine/Platform/SDL2Window.cs` | 1475 |
 | `GetX11ScreenResolution` | `LinuxAdapter` | `(int Width, int Height) GetX11ScreenResolution()` | `YamaEngine/Platform/LinuxAdapter.cs` | 698 |
 | `Handle` | `TouchGestureType` | `IntPtr Handle` | `YamaEngine/Platform/SDL2Window.cs` | 964 |
-| `Handle` | `TouchGestureType` | `IntPtr Handle` | `YamaEngine/Platform/SDL2Window.cs` | 1265 |
+| `Handle` | `TouchGestureType` | `IntPtr Handle` | `YamaEngine/Platform/SDL2Window.cs` | 1264 |
 | `Handle` | `Win32Window` | `IntPtr Handle` | `YamaEngine/Platform/Win32Window.cs` | 94 |
-| `HandleTouchEvent` | `TouchGestureType` | `void HandleTouchEvent(TouchEventArgs e)` | `YamaEngine/Platform/SDL2Window.cs` | 1104 |
+| `HandleTouchEvent` | `TouchGestureType` | `void HandleTouchEvent(TouchEventArgs e)` | `YamaEngine/Platform/SDL2Window.cs` | 1103 |
 | `HarmonyOSFileSystemAdapter` | `HarmonyOSFileSystemAdapter` | `HarmonyOSFileSystemAdapter(HarmonyOSAdapter adapter)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 895 |
 | `HarmonyOSInputAdapter` | `HarmonyOSInputAdapter` | `HarmonyOSInputAdapter(HarmonyOSAdapter adapter)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 867 |
 | `HarmonyOSWindowAdapter` | `HarmonyOSWindowAdapter` | `HarmonyOSWindowAdapter(HarmonyOSAdapter adapter)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 831 |
@@ -277,9 +277,9 @@
 | `Height` | `AndroidAdapter` | `int Height` | `YamaEngine/Platform/AndroidAdapter.cs` | 435 |
 | `Height` | `HarmonyOSAdapter` | `int Height` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 302 |
 | `Height` | `SDLEvent` | `int Height` | `YamaEngine/Platform/SDL2Window.cs` | 646 |
-| `Height` | `TouchGestureType` | `int Height` | `YamaEngine/Platform/SDL2Window.cs` | 1274 |
+| `Height` | `TouchGestureType` | `int Height` | `YamaEngine/Platform/SDL2Window.cs` | 1273 |
 | `Height` | `Win32Window` | `int Height` | `YamaEngine/Platform/Win32Window.cs` | 100 |
-| `Hide` | `TouchGestureType` | `void Hide()` | `YamaEngine/Platform/SDL2Window.cs` | 1553 |
+| `Hide` | `TouchGestureType` | `void Hide()` | `YamaEngine/Platform/SDL2Window.cs` | 1552 |
 | `INIT_AUDIO` | `WindowPlatform` | `const uint INIT_AUDIO       = 0x00000010` | `YamaEngine/Platform/SDL2Window.cs` | 367 |
 | `INIT_EVENTS` | `WindowPlatform` | `const uint INIT_EVENTS      = 0x00000004` | `YamaEngine/Platform/SDL2Window.cs` | 370 |
 | `INIT_EVERYTHING` | `WindowPlatform` | `const uint INIT_EVERYTHING  = 0x0000FFFF` | `YamaEngine/Platform/SDL2Window.cs` | 373 |
@@ -299,10 +299,10 @@
 | `Initialize` | `LinuxAdapter` | `void Initialize()` | `YamaEngine/Platform/LinuxAdapter.cs` | 480 |
 | `Initialize` | `SDL2InputAdapter` | `void Initialize()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 473 |
 | `Initialize` | `SDL2Platform` | `void Initialize(int windowWidth, int windowHeight, string title = "YamaEngine", bool fullScreen = false)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 601 |
-| `Initialize` | `TouchGestureType` | `void Initialize()` | `YamaEngine/Platform/SDL2Window.cs` | 1003 |
+| `Initialize` | `TouchGestureType` | `void Initialize()` | `YamaEngine/Platform/SDL2Window.cs` | 1002 |
 | `Input` | `HarmonyOSPlatformAdapter` | `IPlatformInput Input` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 787 |
 | `Input` | `SDL2Platform` | `IPlatformInput Input` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 596 |
-| `Input` | `TouchGestureType` | `SDL2InputManager Input` | `YamaEngine/Platform/SDL2Window.cs` | 1319 |
+| `Input` | `TouchGestureType` | `SDL2InputManager Input` | `YamaEngine/Platform/SDL2Window.cs` | 1318 |
 | `InputDevices` | `LinuxAdapter` | `List<EvdevDeviceInfo> InputDevices` | `YamaEngine/Platform/LinuxAdapter.cs` | 465 |
 | `InternalDataPath` | `AndroidFileSystemPaths` | `string InternalDataPath` | `YamaEngine/Platform/AndroidAdapter.cs` | 337 |
 | `Is64Bit` | `GPUType` | `bool Is64Bit` | `YamaEngine/Platform/AndroidAdapter.cs` | 266 |
@@ -315,29 +315,29 @@
 | `IsEmbedded` | `WindowPlatform` | `static bool IsEmbedded` | `YamaEngine/Platform/SDL2Window.cs` | 112 |
 | `IsFocused` | `HarmonyOSWindowAdapter` | `bool IsFocused` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 847 |
 | `IsFocused` | `SDL2WindowAdapter` | `bool IsFocused` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 425 |
-| `IsFocused` | `TouchGestureType` | `bool IsFocused` | `YamaEngine/Platform/SDL2Window.cs` | 1289 |
+| `IsFocused` | `TouchGestureType` | `bool IsFocused` | `YamaEngine/Platform/SDL2Window.cs` | 1288 |
 | `IsForeground` | `AndroidAdapter` | `bool IsForeground` | `YamaEngine/Platform/AndroidAdapter.cs` | 426 |
-| `IsFullScreen` | `TouchGestureType` | `bool IsFullScreen` | `YamaEngine/Platform/SDL2Window.cs` | 1286 |
+| `IsFullScreen` | `TouchGestureType` | `bool IsFullScreen` | `YamaEngine/Platform/SDL2Window.cs` | 1285 |
 | `IsInitialized` | `AndroidAdapter` | `bool IsInitialized` | `YamaEngine/Platform/AndroidAdapter.cs` | 429 |
 | `IsInitialized` | `BasePlatformAudio` | `bool IsInitialized` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 376 |
 | `IsInitialized` | `HarmonyOSAdapter` | `bool IsInitialized` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 311 |
 | `IsInitialized` | `LinuxAdapter` | `bool IsInitialized` | `YamaEngine/Platform/LinuxAdapter.cs` | 468 |
 | `IsKeyDown` | `HarmonyOSInputAdapter` | `bool IsKeyDown(int scancode)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 872 |
 | `IsKeyDown` | `SDL2InputAdapter` | `bool IsKeyDown(int scancode)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 476 |
-| `IsKeyDown` | `TouchGestureType` | `bool IsKeyDown(int scancode)` | `YamaEngine/Platform/SDL2Window.cs` | 1124 |
+| `IsKeyDown` | `TouchGestureType` | `bool IsKeyDown(int scancode)` | `YamaEngine/Platform/SDL2Window.cs` | 1123 |
 | `IsKeyPressed` | `HarmonyOSInputAdapter` | `bool IsKeyPressed(int scancode)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 873 |
 | `IsKeyPressed` | `SDL2InputAdapter` | `bool IsKeyPressed(int scancode)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 477 |
-| `IsKeyPressed` | `TouchGestureType` | `bool IsKeyPressed(int scancode)` | `YamaEngine/Platform/SDL2Window.cs` | 1131 |
+| `IsKeyPressed` | `TouchGestureType` | `bool IsKeyPressed(int scancode)` | `YamaEngine/Platform/SDL2Window.cs` | 1130 |
 | `IsKeyReleased` | `HarmonyOSInputAdapter` | `bool IsKeyReleased(int scancode)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 874 |
 | `IsKeyReleased` | `SDL2InputAdapter` | `bool IsKeyReleased(int scancode)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 478 |
-| `IsKeyReleased` | `TouchGestureType` | `bool IsKeyReleased(int scancode)` | `YamaEngine/Platform/SDL2Window.cs` | 1138 |
+| `IsKeyReleased` | `TouchGestureType` | `bool IsKeyReleased(int scancode)` | `YamaEngine/Platform/SDL2Window.cs` | 1137 |
 | `IsKnown` | `LinuxDistributionInfo` | `bool IsKnown` | `YamaEngine/Platform/LinuxAdapter.cs` | 226 |
 | `IsMesa` | `LinuxGPUInfo` | `bool IsMesa` | `YamaEngine/Platform/LinuxAdapter.cs` | 373 |
 | `IsMobile` | `WindowPlatform` | `static bool IsMobile` | `YamaEngine/Platform/SDL2Window.cs` | 108 |
 | `IsNvidia` | `LinuxGPUInfo` | `bool IsNvidia` | `YamaEngine/Platform/LinuxAdapter.cs` | 376 |
 | `IsOpen` | `HarmonyOSWindowAdapter` | `bool IsOpen` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 846 |
 | `IsOpen` | `SDL2WindowAdapter` | `bool IsOpen` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 424 |
-| `IsOpen` | `TouchGestureType` | `bool IsOpen` | `YamaEngine/Platform/SDL2Window.cs` | 1283 |
+| `IsOpen` | `TouchGestureType` | `bool IsOpen` | `YamaEngine/Platform/SDL2Window.cs` | 1282 |
 | `IsOpen` | `Win32Window` | `bool IsOpen` | `YamaEngine/Platform/Win32Window.cs` | 103 |
 | `IsPathAccessible` | `BasePlatformFileSystem` | `virtual bool IsPathAccessible(string path, bool requireWrite = false)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 311 |
 | `IsPowerSaveMode` | `GPUType` | `bool IsPowerSaveMode` | `YamaEngine/Platform/AndroidAdapter.cs` | 269 |
@@ -378,9 +378,9 @@
 | `MaxTextureSize` | `DefaultPlatformCapabilities` | `int MaxTextureSize` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 555 |
 | `MaxTouchPoints` | `GPUType` | `int MaxTouchPoints` | `YamaEngine/Platform/AndroidAdapter.cs` | 272 |
 | `MaxTouchPoints` | `HarmonyOSDeviceCapabilities` | `int MaxTouchPoints` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 214 |
-| `Maximize` | `TouchGestureType` | `void Maximize()` | `YamaEngine/Platform/SDL2Window.cs` | 1532 |
+| `Maximize` | `TouchGestureType` | `void Maximize()` | `YamaEngine/Platform/SDL2Window.cs` | 1531 |
 | `MesaVersion` | `LinuxGPUInfo` | `string MesaVersion` | `YamaEngine/Platform/LinuxAdapter.cs` | 285 |
-| `Minimize` | `TouchGestureType` | `void Minimize()` | `YamaEngine/Platform/SDL2Window.cs` | 1525 |
+| `Minimize` | `TouchGestureType` | `void Minimize()` | `YamaEngine/Platform/SDL2Window.cs` | 1524 |
 | `Mod` | `SDLEvent` | `uint Mod` | `YamaEngine/Platform/SDL2Window.cs` | 523 |
 | `Model` | `GPUType` | `string Model` | `YamaEngine/Platform/AndroidAdapter.cs` | 236 |
 | `Model` | `HarmonyOSDeviceCapabilities` | `string Model` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 187 |
@@ -419,33 +419,33 @@
 | `OnArkTSInactive` | `HarmonyOSAdapter` | `void OnArkTSInactive()` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 586 |
 | `OnClose` | `HarmonyOSWindowAdapter` | `event EventHandler? OnClose` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 856 |
 | `OnClose` | `SDL2WindowAdapter` | `event EventHandler? OnClose` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 439 |
-| `OnClose` | `TouchGestureType` | `event EventHandler? OnClose` | `YamaEngine/Platform/SDL2Window.cs` | 1325 |
+| `OnClose` | `TouchGestureType` | `event EventHandler? OnClose` | `YamaEngine/Platform/SDL2Window.cs` | 1324 |
 | `OnClose` | `Win32Window` | `event Func<bool>? OnClose` | `YamaEngine/Platform/Win32Window.cs` | 132 |
 | `OnConfigurationChanged` | `AndroidAdapter` | `event EventHandler? OnConfigurationChanged` | `YamaEngine/Platform/AndroidAdapter.cs` | 448 |
 | `OnDestroy` | `AndroidAdapter` | `void OnDestroy()` | `YamaEngine/Platform/AndroidAdapter.cs` | 656 |
-| `OnDropFile` | `TouchGestureType` | `event EventHandler<DropFileEventArgs>? OnDropFile` | `YamaEngine/Platform/SDL2Window.cs` | 1337 |
+| `OnDropFile` | `TouchGestureType` | `event EventHandler<DropFileEventArgs>? OnDropFile` | `YamaEngine/Platform/SDL2Window.cs` | 1336 |
 | `OnFocusGained` | `HarmonyOSWindowAdapter` | `event EventHandler? OnFocusGained` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 857 |
 | `OnFocusGained` | `SDL2WindowAdapter` | `event EventHandler? OnFocusGained` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 444 |
-| `OnFocusGained` | `TouchGestureType` | `event EventHandler? OnFocusGained` | `YamaEngine/Platform/SDL2Window.cs` | 1326 |
+| `OnFocusGained` | `TouchGestureType` | `event EventHandler? OnFocusGained` | `YamaEngine/Platform/SDL2Window.cs` | 1325 |
 | `OnFocusLost` | `HarmonyOSWindowAdapter` | `event EventHandler? OnFocusLost` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 858 |
 | `OnFocusLost` | `SDL2WindowAdapter` | `event EventHandler? OnFocusLost` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 449 |
-| `OnFocusLost` | `TouchGestureType` | `event EventHandler? OnFocusLost` | `YamaEngine/Platform/SDL2Window.cs` | 1327 |
+| `OnFocusLost` | `TouchGestureType` | `event EventHandler? OnFocusLost` | `YamaEngine/Platform/SDL2Window.cs` | 1326 |
 | `OnGesture` | `TouchGestureType` | `event EventHandler<TouchGestureEventArgs>? OnGesture` | `YamaEngine/Platform/SDL2Window.cs` | 785 |
 | `OnInputDeviceAdded` | `LinuxAdapter` | `event EventHandler<EvdevDeviceInfo>? OnInputDeviceAdded` | `YamaEngine/Platform/LinuxAdapter.cs` | 472 |
 | `OnInputDeviceRemoved` | `LinuxAdapter` | `event EventHandler<EvdevDeviceInfo>? OnInputDeviceRemoved` | `YamaEngine/Platform/LinuxAdapter.cs` | 473 |
-| `OnKeyDown` | `TouchGestureType` | `event EventHandler<KeyEventArgs>? OnKeyDown` | `YamaEngine/Platform/SDL2Window.cs` | 1328 |
+| `OnKeyDown` | `TouchGestureType` | `event EventHandler<KeyEventArgs>? OnKeyDown` | `YamaEngine/Platform/SDL2Window.cs` | 1327 |
 | `OnKeyDown` | `Win32Window` | `event Action<int>? OnKeyDown` | `YamaEngine/Platform/Win32Window.cs` | 135 |
-| `OnKeyUp` | `TouchGestureType` | `event EventHandler<KeyEventArgs>? OnKeyUp` | `YamaEngine/Platform/SDL2Window.cs` | 1329 |
+| `OnKeyUp` | `TouchGestureType` | `event EventHandler<KeyEventArgs>? OnKeyUp` | `YamaEngine/Platform/SDL2Window.cs` | 1328 |
 | `OnKeyUp` | `Win32Window` | `event Action<int>? OnKeyUp` | `YamaEngine/Platform/Win32Window.cs` | 138 |
 | `OnLifecycleChanged` | `AndroidAdapter` | `event EventHandler<AndroidLifecycleState>? OnLifecycleChanged` | `YamaEngine/Platform/AndroidAdapter.cs` | 442 |
 | `OnLowMemory` | `AndroidAdapter` | `void OnLowMemory()` | `YamaEngine/Platform/AndroidAdapter.cs` | 667 |
-| `OnMouseDown` | `TouchGestureType` | `event EventHandler<MouseButtonEventArgs>? OnMouseDown` | `YamaEngine/Platform/SDL2Window.cs` | 1331 |
+| `OnMouseDown` | `TouchGestureType` | `event EventHandler<MouseButtonEventArgs>? OnMouseDown` | `YamaEngine/Platform/SDL2Window.cs` | 1330 |
 | `OnMouseDown` | `Win32Window` | `event Action<int>? OnMouseDown` | `YamaEngine/Platform/Win32Window.cs` | 144 |
-| `OnMouseMove` | `TouchGestureType` | `event EventHandler<MouseMoveEventArgs>? OnMouseMove` | `YamaEngine/Platform/SDL2Window.cs` | 1330 |
+| `OnMouseMove` | `TouchGestureType` | `event EventHandler<MouseMoveEventArgs>? OnMouseMove` | `YamaEngine/Platform/SDL2Window.cs` | 1329 |
 | `OnMouseMove` | `Win32Window` | `event Action<int, int>? OnMouseMove` | `YamaEngine/Platform/Win32Window.cs` | 141 |
-| `OnMouseUp` | `TouchGestureType` | `event EventHandler<MouseButtonEventArgs>? OnMouseUp` | `YamaEngine/Platform/SDL2Window.cs` | 1332 |
+| `OnMouseUp` | `TouchGestureType` | `event EventHandler<MouseButtonEventArgs>? OnMouseUp` | `YamaEngine/Platform/SDL2Window.cs` | 1331 |
 | `OnMouseUp` | `Win32Window` | `event Action<int>? OnMouseUp` | `YamaEngine/Platform/Win32Window.cs` | 147 |
-| `OnMouseWheel` | `TouchGestureType` | `event EventHandler<MouseWheelEventArgs>? OnMouseWheel` | `YamaEngine/Platform/SDL2Window.cs` | 1333 |
+| `OnMouseWheel` | `TouchGestureType` | `event EventHandler<MouseWheelEventArgs>? OnMouseWheel` | `YamaEngine/Platform/SDL2Window.cs` | 1332 |
 | `OnMouseWheel` | `Win32Window` | `event Action<int>? OnMouseWheel` | `YamaEngine/Platform/Win32Window.cs` | 150 |
 | `OnNativeWindowCreated` | `AndroidAdapter` | `void OnNativeWindowCreated(IntPtr nativeWindow)` | `YamaEngine/Platform/AndroidAdapter.cs` | 587 |
 | `OnNativeWindowDestroyed` | `AndroidAdapter` | `void OnNativeWindowDestroyed(IntPtr nativeWindow)` | `YamaEngine/Platform/AndroidAdapter.cs` | 608 |
@@ -455,20 +455,20 @@
 | `OnResize` | `HarmonyOSAdapter` | `event EventHandler<(int Width, int Height)>? OnResize` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 318 |
 | `OnResize` | `HarmonyOSWindowAdapter` | `event EventHandler<WindowResizeEventArgs>? OnResize` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 855 |
 | `OnResize` | `SDL2WindowAdapter` | `event EventHandler<WindowResizeEventArgs>? OnResize` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 434 |
-| `OnResize` | `TouchGestureType` | `event EventHandler<WindowResizeEventArgs>? OnResize` | `YamaEngine/Platform/SDL2Window.cs` | 1324 |
+| `OnResize` | `TouchGestureType` | `event EventHandler<WindowResizeEventArgs>? OnResize` | `YamaEngine/Platform/SDL2Window.cs` | 1323 |
 | `OnResize` | `Win32Window` | `event Action<int, int>? OnResize` | `YamaEngine/Platform/Win32Window.cs` | 129 |
 | `OnResume` | `AndroidAdapter` | `void OnResume()` | `YamaEngine/Platform/AndroidAdapter.cs` | 624 |
 | `OnStart` | `AndroidAdapter` | `void OnStart()` | `YamaEngine/Platform/AndroidAdapter.cs` | 614 |
 | `OnStop` | `AndroidAdapter` | `void OnStop()` | `YamaEngine/Platform/AndroidAdapter.cs` | 646 |
-| `OnTouchDown` | `TouchGestureType` | `event EventHandler<TouchEventArgs>? OnTouchDown` | `YamaEngine/Platform/SDL2Window.cs` | 1334 |
+| `OnTouchDown` | `TouchGestureType` | `event EventHandler<TouchEventArgs>? OnTouchDown` | `YamaEngine/Platform/SDL2Window.cs` | 1333 |
 | `OnTouchEvent` | `AndroidAdapter` | `event EventHandler<AndroidTouchEvent>? OnTouchEvent` | `YamaEngine/Platform/AndroidAdapter.cs` | 439 |
 | `OnTouchEvent` | `HarmonyOSAdapter` | `event EventHandler<HarmonyOSTouchEvent>? OnTouchEvent` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 315 |
 | `OnTouchEvent` | `TouchGestureType` | `void OnTouchEvent(TouchEventArgs e, float currentTime)` | `YamaEngine/Platform/SDL2Window.cs` | 791 |
 | `OnTouchGesture` | `HarmonyOSInputAdapter` | `event EventHandler<TouchGestureEventArgs>? OnTouchGesture` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 886 |
 | `OnTouchGesture` | `SDL2InputAdapter` | `event EventHandler<TouchGestureEventArgs>? OnTouchGesture` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 491 |
-| `OnTouchGesture` | `TouchGestureType` | `event EventHandler<TouchGestureEventArgs>? OnTouchGesture` | `YamaEngine/Platform/SDL2Window.cs` | 1000 |
-| `OnTouchMove` | `TouchGestureType` | `event EventHandler<TouchEventArgs>? OnTouchMove` | `YamaEngine/Platform/SDL2Window.cs` | 1336 |
-| `OnTouchUp` | `TouchGestureType` | `event EventHandler<TouchEventArgs>? OnTouchUp` | `YamaEngine/Platform/SDL2Window.cs` | 1335 |
+| `OnTouchGesture` | `TouchGestureType` | `event EventHandler<TouchGestureEventArgs>? OnTouchGesture` | `YamaEngine/Platform/SDL2Window.cs` | 999 |
+| `OnTouchMove` | `TouchGestureType` | `event EventHandler<TouchEventArgs>? OnTouchMove` | `YamaEngine/Platform/SDL2Window.cs` | 1335 |
+| `OnTouchUp` | `TouchGestureType` | `event EventHandler<TouchEventArgs>? OnTouchUp` | `YamaEngine/Platform/SDL2Window.cs` | 1334 |
 | `OptionalExtensions` | `LinuxVulkanConfig` | `List<string> OptionalExtensions` | `YamaEngine/Platform/LinuxAdapter.cs` | 829 |
 | `OptionalLayers` | `LinuxVulkanConfig` | `List<string> OptionalLayers` | `YamaEngine/Platform/LinuxAdapter.cs` | 823 |
 | `Padding` | `SDLEvent` | `byte Padding` | `YamaEngine/Platform/SDL2Window.cs` | 550 |
@@ -496,7 +496,7 @@
 | `ProductId` | `InputDeviceType` | `string ProductId` | `YamaEngine/Platform/LinuxAdapter.cs` | 417 |
 | `PumpEvents` | `HarmonyOSWindowAdapter` | `bool PumpEvents()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 843 |
 | `PumpEvents` | `SDL2WindowAdapter` | `bool PumpEvents()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 418 |
-| `PumpEvents` | `TouchGestureType` | `bool PumpEvents()` | `YamaEngine/Platform/SDL2Window.cs` | 1581 |
+| `PumpEvents` | `TouchGestureType` | `bool PumpEvents()` | `YamaEngine/Platform/SDL2Window.cs` | 1580 |
 | `PumpMessages` | `Win32Window` | `bool PumpMessages()` | `YamaEngine/Platform/Win32Window.cs` | 235 |
 | `PumpWaylandEvents` | `LinuxAdapter` | `int PumpWaylandEvents()` | `YamaEngine/Platform/LinuxAdapter.cs` | 725 |
 | `PumpX11Events` | `LinuxAdapter` | `bool PumpX11Events()` | `YamaEngine/Platform/LinuxAdapter.cs` | 713 |
@@ -517,11 +517,11 @@
 | `ResetAccumulator` | `PlatformClock` | `void ResetAccumulator()` | `YamaEngine/Platform/PlatformClock.cs` | 217 |
 | `ResetCache` | `WindowPlatform` | `static void ResetCache()` | `YamaEngine/Platform/SDL2Window.cs` | 117 |
 | `ResizeRequest` | `LinuxNative` | `const int ResizeRequest = 23` | `YamaEngine/Platform/LinuxAdapter.cs` | 66 |
-| `Restore` | `TouchGestureType` | `void Restore()` | `YamaEngine/Platform/SDL2Window.cs` | 1539 |
+| `Restore` | `TouchGestureType` | `void Restore()` | `YamaEngine/Platform/SDL2Window.cs` | 1538 |
 | `SDL2InputAdapter` | `SDL2InputAdapter` | `SDL2InputAdapter(SDL2InputManager input)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 471 |
 | `SDL2Platform` | `SDL2Platform` | `SDL2Platform(WindowPlatform platformType)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 585 |
-| `SDL2Window` | `TouchGestureType` | `SDL2Window() : this(DefaultWidth, DefaultHeight, "YamaEngine")` | `YamaEngine/Platform/SDL2Window.cs` | 1344 |
-| `SDL2Window` | `TouchGestureType` | `SDL2Window(int width, int height, string title)` | `YamaEngine/Platform/SDL2Window.cs` | 1347 |
+| `SDL2Window` | `TouchGestureType` | `SDL2Window() : this(DefaultWidth, DefaultHeight, "YamaEngine")` | `YamaEngine/Platform/SDL2Window.cs` | 1343 |
+| `SDL2Window` | `TouchGestureType` | `SDL2Window(int width, int height, string title)` | `YamaEngine/Platform/SDL2Window.cs` | 1346 |
 | `SDL2WindowAdapter` | `SDL2WindowAdapter` | `SDL2WindowAdapter(SDL2Window window)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 400 |
 | `SDL_CaptureMouse` | `WindowPlatform` | `static extern int SDL_CaptureMouse(int enabled)` | `YamaEngine/Platform/SDL2Window.cs` | 285 |
 | `SDL_CreateWindow` | `WindowPlatform` | `static extern IntPtr SDL_CreateWindow(` | `YamaEngine/Platform/SDL2Window.cs` | 161 |
@@ -611,22 +611,22 @@
 | `ScrollY` | `SDLEvent` | `int ScrollY` | `YamaEngine/Platform/SDL2Window.cs` | 696 |
 | `SdkVersion` | `GPUType` | `int SdkVersion` | `YamaEngine/Platform/AndroidAdapter.cs` | 239 |
 | `SelectionNotify` | `LinuxNative` | `const int SelectionNotify = 31` | `YamaEngine/Platform/LinuxAdapter.cs` | 79 |
-| `SetBordered` | `TouchGestureType` | `void SetBordered(bool bordered)` | `YamaEngine/Platform/SDL2Window.cs` | 1560 |
+| `SetBordered` | `TouchGestureType` | `void SetBordered(bool bordered)` | `YamaEngine/Platform/SDL2Window.cs` | 1559 |
 | `SetColorSpace` | `HarmonyOSAdapter` | `void SetColorSpace(int colorSpace)` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 550 |
-| `SetGamepadAxisDeadzone` | `TouchGestureType` | `void SetGamepadAxisDeadzone(int gamepadIndex, int axis, float deadzone)` | `YamaEngine/Platform/SDL2Window.cs` | 1176 |
+| `SetGamepadAxisDeadzone` | `TouchGestureType` | `void SetGamepadAxisDeadzone(int gamepadIndex, int axis, float deadzone)` | `YamaEngine/Platform/SDL2Window.cs` | 1175 |
 | `SetPermissions` | `LinuxAdapter` | `static bool SetPermissions(string path,` | `YamaEngine/Platform/LinuxAdapter.cs` | 680 |
-| `SetPosition` | `TouchGestureType` | `void SetPosition(int x, int y)` | `YamaEngine/Platform/SDL2Window.cs` | 1518 |
+| `SetPosition` | `TouchGestureType` | `void SetPosition(int x, int y)` | `YamaEngine/Platform/SDL2Window.cs` | 1517 |
 | `SetRelativeMouseMode` | `HarmonyOSInputAdapter` | `void SetRelativeMouseMode(bool enabled)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 878 |
 | `SetRelativeMouseMode` | `SDL2InputAdapter` | `void SetRelativeMouseMode(bool enabled)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 482 |
 | `SetSize` | `HarmonyOSWindowAdapter` | `void SetSize(int w, int h)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 845 |
 | `SetSize` | `SDL2WindowAdapter` | `void SetSize(int width, int height)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 422 |
-| `SetSize` | `TouchGestureType` | `void SetSize(int width, int height)` | `YamaEngine/Platform/SDL2Window.cs` | 1511 |
+| `SetSize` | `TouchGestureType` | `void SetSize(int width, int height)` | `YamaEngine/Platform/SDL2Window.cs` | 1510 |
 | `SetTitle` | `HarmonyOSWindowAdapter` | `void SetTitle(string title)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 841 |
 | `SetTitle` | `SDL2WindowAdapter` | `void SetTitle(string title)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 414 |
 | `SetWindowSize` | `HarmonyOSAdapter` | `void SetWindowSize(int width, int height)` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 540 |
 | `SetWindowSize` | `TouchGestureType` | `void SetWindowSize(int w, int h)` | `YamaEngine/Platform/SDL2Window.cs` | 788 |
-| `SetWindowSize` | `TouchGestureType` | `void SetWindowSize(int width, int height)` | `YamaEngine/Platform/SDL2Window.cs` | 1034 |
-| `Show` | `TouchGestureType` | `void Show()` | `YamaEngine/Platform/SDL2Window.cs` | 1546 |
+| `SetWindowSize` | `TouchGestureType` | `void SetWindowSize(int width, int height)` | `YamaEngine/Platform/SDL2Window.cs` | 1033 |
+| `Show` | `TouchGestureType` | `void Show()` | `YamaEngine/Platform/SDL2Window.cs` | 1545 |
 | `Size` | `TouchActionType` | `float Size` | `YamaEngine/Platform/AndroidAdapter.cs` | 193 |
 | `SmoothedFPS` | `PlatformClock` | `float SmoothedFPS` | `YamaEngine/Platform/PlatformClock.cs` | 76 |
 | `Source` | `TouchActionType` | `int Source` | `YamaEngine/Platform/AndroidAdapter.cs` | 202 |
@@ -646,7 +646,7 @@
 | `SupportsVulkan` | `GPUType` | `bool SupportsVulkan` | `YamaEngine/Platform/AndroidAdapter.cs` | 263 |
 | `SupportsVulkan` | `HarmonyOSDeviceCapabilities` | `bool SupportsVulkan` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 211 |
 | `SupportsVulkan` | `LinuxGPUInfo` | `bool SupportsVulkan` | `YamaEngine/Platform/LinuxAdapter.cs` | 294 |
-| `SwapBuffers` | `TouchGestureType` | `void SwapBuffers()` | `YamaEngine/Platform/SDL2Window.cs` | 1567 |
+| `SwapBuffers` | `TouchGestureType` | `void SwapBuffers()` | `YamaEngine/Platform/SDL2Window.cs` | 1566 |
 | `TEXTINPUT` | `WindowPlatform` | `const uint TEXTINPUT                = 0x303` | `YamaEngine/Platform/SDL2Window.cs` | 404 |
 | `TRUE` | `WindowPlatform` | `const int TRUE  = 1` | `YamaEngine/Platform/SDL2Window.cs` | 397 |
 | `TempDir` | `HarmonyOSFileSystemPaths` | `string TempDir` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 241 |
@@ -668,13 +668,13 @@
 | `TimestampNs` | `TouchAction` | `long TimestampNs` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 174 |
 | `TimestampNs` | `TouchActionType` | `long TimestampNs` | `YamaEngine/Platform/AndroidAdapter.cs` | 196 |
 | `TimestampToSecondsConstant` | `PlatformClock` | `static double TimestampToSecondsConstant` | `YamaEngine/Platform/PlatformClock.cs` | 230 |
-| `Title` | `TouchGestureType` | `string Title` | `YamaEngine/Platform/SDL2Window.cs` | 1295 |
+| `Title` | `TouchGestureType` | `string Title` | `YamaEngine/Platform/SDL2Window.cs` | 1294 |
 | `Title` | `Win32Window` | `string Title` | `YamaEngine/Platform/Win32Window.cs` | 106 |
 | `ToString` | `GPUType` | `override string ToString()` | `YamaEngine/Platform/AndroidAdapter.cs` | 319 |
 | `ToString` | `HarmonyOSDeviceCapabilities` | `override string ToString()` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 217 |
 | `ToggleFullScreen` | `HarmonyOSWindowAdapter` | `void ToggleFullScreen()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 844 |
 | `ToggleFullScreen` | `SDL2WindowAdapter` | `void ToggleFullScreen()` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 420 |
-| `ToggleFullScreen` | `TouchGestureType` | `void ToggleFullScreen()` | `YamaEngine/Platform/SDL2Window.cs` | 1500 |
+| `ToggleFullScreen` | `TouchGestureType` | `void ToggleFullScreen()` | `YamaEngine/Platform/SDL2Window.cs` | 1499 |
 | `TotalFrames` | `PlatformClock` | `long TotalFrames` | `YamaEngine/Platform/PlatformClock.cs` | 70 |
 | `TotalMemoryMB` | `GPUType` | `long TotalMemoryMB` | `YamaEngine/Platform/AndroidAdapter.cs` | 245 |
 | `TotalMemoryMB` | `HarmonyOSDeviceCapabilities` | `int TotalMemoryMB` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 193 |
@@ -704,11 +704,11 @@
 | `Update` | `HarmonyOSInputAdapter` | `void Update(float currentTime)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 870 |
 | `Update` | `SDL2InputAdapter` | `void Update(float currentTime)` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 474 |
 | `Update` | `TouchGestureType` | `void Update(float x, float y, float t)` | `YamaEngine/Platform/SDL2Window.cs` | 925 |
-| `Update` | `TouchGestureType` | `void Update(float currentTime)` | `YamaEngine/Platform/SDL2Window.cs` | 1051 |
+| `Update` | `TouchGestureType` | `void Update(float currentTime)` | `YamaEngine/Platform/SDL2Window.cs` | 1050 |
 | `UseFixedTimeStep` | `PlatformClock` | `bool UseFixedTimeStep` | `YamaEngine/Platform/PlatformClock.cs` | 86 |
 | `UserDataDir` | `AndroidFileSystemPaths` | `string UserDataDir` | `YamaEngine/Platform/AndroidAdapter.cs` | 355 |
 | `UserDataDir` | `HarmonyOSFileSystemPaths` | `string UserDataDir` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 247 |
-| `VSync` | `TouchGestureType` | `bool VSync` | `YamaEngine/Platform/SDL2Window.cs` | 1307 |
+| `VSync` | `TouchGestureType` | `bool VSync` | `YamaEngine/Platform/SDL2Window.cs` | 1306 |
 | `VSync` | `Win32Window` | `bool VSync` | `YamaEngine/Platform/Win32Window.cs` | 118 |
 | `Value` | `SDLEvent` | `short Value` | `YamaEngine/Platform/SDL2Window.cs` | 589 |
 | `Velocity` | `TouchGestureType` | `float Velocity` | `YamaEngine/Platform/SDL2Window.cs` | 755 |
@@ -762,7 +762,7 @@
 | `Width` | `AndroidAdapter` | `int Width` | `YamaEngine/Platform/AndroidAdapter.cs` | 432 |
 | `Width` | `HarmonyOSAdapter` | `int Width` | `YamaEngine/Platform/HarmonyOSAdapter.cs` | 299 |
 | `Width` | `SDLEvent` | `int Width` | `YamaEngine/Platform/SDL2Window.cs` | 645 |
-| `Width` | `TouchGestureType` | `int Width` | `YamaEngine/Platform/SDL2Window.cs` | 1271 |
+| `Width` | `TouchGestureType` | `int Width` | `YamaEngine/Platform/SDL2Window.cs` | 1270 |
 | `Width` | `Win32Window` | `int Width` | `YamaEngine/Platform/Win32Window.cs` | 97 |
 | `Win32Window` | `Win32Window` | `Win32Window(string title = "YamaEngine", int width = 1280, int height = 720)` | `YamaEngine/Platform/Win32Window.cs` | 156 |
 | `Window` | `HarmonyOSPlatformAdapter` | `IPlatformWindow Window` | `YamaEngine/Platform/PlatformAbstractionLayer.cs` | 786 |

@@ -30,7 +30,7 @@
 | `Clamp` | `MathHelper` | `static int Clamp(int v, int min, int max)` | `YamaEngine/Core/EngineFoundation.cs` | 39 |
 | `Clamp` | `MathHelper` | `static double Clamp(double v, double min, double max)` | `YamaEngine/Core/EngineFoundation.cs` | 41 |
 | `CollisionMask` | `BodyDescriptor` | `uint CollisionMask = 0xFFFFFFFF` | `YamaEngine/EngineCompatTypes.cs` | 132 |
-| `Config` | `AppConfig` | `AppConfig Config` | `YamaEngine/EngineApplication.cs` | 175 |
+| `Config` | `AppConfig` | `AppConfig Config` | `YamaEngine/EngineApplication.cs` | 174 |
 | `ConvexIndices` | `BodyDescriptor` | `uint[]? ConvexIndices` | `YamaEngine/EngineCompatTypes.cs` | 154 |
 | `ConvexVertices` | `BodyDescriptor` | `Vector3[]? ConvexVertices` | `YamaEngine/EngineCompatTypes.cs` | 153 |
 | `Cos` | `MathHelper` | `static float Cos(float v)` | `YamaEngine/Core/EngineFoundation.cs` | 81 |
@@ -38,11 +38,11 @@
 | `DegToRad` | `MathHelper` | `static float DegToRad(float degrees)` | `YamaEngine/Core/EngineFoundation.cs` | 69 |
 | `DeltaAngle` | `MathHelper` | `static float DeltaAngle(float current, float target)` | `YamaEngine/Core/EngineFoundation.cs` | 61 |
 | `Device` | `MaterialLibrary` | `RHIDevice? Device` | `YamaEngine/EngineSubsystemScaffold.cs` | 56 |
-| `Dispose` | `AppConfig` | `void Dispose()` | `YamaEngine/EngineApplication.cs` | 1825 |
+| `Dispose` | `AppConfig` | `void Dispose()` | `YamaEngine/EngineApplication.cs` | 1824 |
 | `Distance` | `MathHelper` | `static float Distance(Vector3 a, Vector3 b)` | `YamaEngine/Core/EngineFoundation.cs` | 74 |
 | `EnableDebugLayer` | `AppConfig` | `bool EnableDebugLayer = true` | `YamaEngine/EngineApplication.cs` | 58 |
 | `EnableFixedTimeStep` | `AppConfig` | `bool EnableFixedTimeStep = true` | `YamaEngine/EngineApplication.cs` | 59 |
-| `EngineApplication` | `AppConfig` | `EngineApplication(AppConfig? config = null)` | `YamaEngine/EngineApplication.cs` | 181 |
+| `EngineApplication` | `AppConfig` | `EngineApplication(AppConfig? config = null)` | `YamaEngine/EngineApplication.cs` | 180 |
 | `EntityId` | `BodyDescriptor` | `int EntityId` | `YamaEngine/EngineCompatTypes.cs` | 128 |
 | `Exp` | `MathHelper` | `static float Exp(float v)` | `YamaEngine/Core/EngineFoundation.cs` | 84 |
 | `FarClip` | `Camera` | `float FarClip` | `YamaEngine/EngineCompatTypes.cs` | 44 |
@@ -71,7 +71,7 @@
 | `Lerp` | `MathHelper` | `static double Lerp(double a, double b, double t)` | `YamaEngine/Core/EngineFoundation.cs` | 35 |
 | `Lerp` | `MathHelper` | `static Vector3 Lerp(Vector3 a, Vector3 b, float t)` | `YamaEngine/Core/EngineFoundation.cs` | 72 |
 | `LinearDamping` | `BodyDescriptor` | `float LinearDamping` | `YamaEngine/EngineCompatTypes.cs` | 137 |
-| `LoadAndRenderImportedModel` | `AppConfig` | `void LoadAndRenderImportedModel(string assetPath)` | `YamaEngine/EngineApplication.cs` | 1173 |
+| `LoadAndRenderImportedModel` | `AppConfig` | `void LoadAndRenderImportedModel(string assetPath)` | `YamaEngine/EngineApplication.cs` | 1172 |
 | `Log` | `MathHelper` | `static float Log(float v)` | `YamaEngine/Core/EngineFoundation.cs` | 85 |
 | `Mass` | `BodyDescriptor` | `float Mass = 1f` | `YamaEngine/EngineCompatTypes.cs` | 130 |
 | `Material` | `Material` | `Material(object materialId)` | `YamaEngine/EngineSubsystemScaffold.cs` | 141 |
@@ -108,7 +108,7 @@
 | `Rotation` | `BodyDescriptor` | `Quaternion Rotation = Quaternion.Identity` | `YamaEngine/EngineCompatTypes.cs` | 140 |
 | `Rotation` | `PhysicsRenderTarget` | `Quaternion Rotation` | `YamaEngine/EngineCompatTypes.cs` | 115 |
 | `Round` | `MathHelper` | `static float Round(float v)` | `YamaEngine/Core/EngineFoundation.cs` | 88 |
-| `Run` | `AppConfig` | `int Run()` | `YamaEngine/EngineApplication.cs` | 197 |
+| `Run` | `AppConfig` | `int Run()` | `YamaEngine/EngineApplication.cs` | 196 |
 | `Saturate` | `MathHelper` | `static float Saturate(float v)` | `YamaEngine/Core/EngineFoundation.cs` | 43 |
 | `Scale` | `PhysicsRenderTarget` | `Vector3 Scale = Vector3.One` | `YamaEngine/EngineCompatTypes.cs` | 101 |
 | `ScreenToWorldRay` | `Camera` | `(Vector3 Origin, Vector3 Direction) ScreenToWorldRay(float ndcX, float ndcY)` | `YamaEngine/EngineCompatTypes.cs` | 75 |

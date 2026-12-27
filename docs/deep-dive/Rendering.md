@@ -10,7 +10,7 @@
 | C# 文件 | 127 |
 | 类型声明 | 1165 |
 | 公开/受保护成员 | 9316 |
-| 源码行数 | 99165 |
+| 源码行数 | 99163 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 29 |
 | 平均成员/类型 | 8.0 |
@@ -39,7 +39,7 @@
 | `YamaEngine/Rendering/RayTracingReflections.cs` | 1563 | 25 | 163 |
 | `YamaEngine/Rendering/SceneRendererReal.cs` | 1544 | 2 | 40 |
 | `YamaEngine/Rendering/ShadowSystem.cs` | 1507 | 22 | 169 |
-| `YamaEngine/Rendering/HairRenderer.cs` | 1493 | 11 | 115 |
+| `YamaEngine/Rendering/HairRenderer.cs` | 1492 | 11 | 115 |
 | `YamaEngine/Rendering/WaterRenderer.cs` | 1476 | 20 | 210 |
 | `YamaEngine/Rendering/PostProcessStack.cs` | 1469 | 7 | 58 |
 | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 1395 | 21 | 166 |
@@ -68,7 +68,7 @@
 | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 960 | 13 | 89 |
 | `YamaEngine/Rendering/WorldShaders.cs` | 949 | 1 | 12 |
 | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 934 | 11 | 84 |
-| `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 925 | 17 | 115 |
+| `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 924 | 17 | 115 |
 | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 922 | 12 | 123 |
 | `YamaEngine/Rendering/VariableRateShading.cs` | 910 | 9 | 77 |
 | `YamaEngine/Rendering/ForwardRenderer.cs` | 898 | 7 | 76 |
@@ -591,10 +591,10 @@
 | `GeometryBufferDebugMode` | `enum` | 0 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 347 |
 | `GeometryBufferResources` | `class` | 13 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 369 |
 | `GeometryBufferPipelineCache` | `class` | 5 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 491 |
-| `GeometryBufferStats` | `struct` | 10 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 556 |
-| `GeometryBufferGenerator` | `class` | 9 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 574 |
-| `GeometryBufferReader` | `class` | 4 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 830 |
-| `GeometryBufferCompression` | `class` | 3 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 899 |
+| `GeometryBufferStats` | `struct` | 10 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 555 |
+| `GeometryBufferGenerator` | `class` | 9 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 573 |
+| `GeometryBufferReader` | `class` | 4 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 829 |
+| `GeometryBufferCompression` | `class` | 3 | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 898 |
 | `SHOrder` | `enum` | 0 | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 43 |
 | `SphericalHarmonics` | `class` | 7 | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 55 |
 | `GIProbe` | `struct` | 12 | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 157 |
@@ -628,10 +628,10 @@
 | `HairAsset` | `class` | 7 | `YamaEngine/Rendering/HairRenderer.cs` | 388 |
 | `HairPBDSimulator` | `class` | 4 | `YamaEngine/Rendering/HairRenderer.cs` | 477 |
 | `HairStrandRenderer` | `class` | 8 | `YamaEngine/Rendering/HairRenderer.cs` | 803 |
-| `ShellFurRenderer` | `class` | 3 | `YamaEngine/Rendering/HairRenderer.cs` | 1143 |
-| `HairRenderCB` | `struct` | 16 | `YamaEngine/Rendering/HairRenderer.cs` | 1337 |
-| `ShellFurCB` | `struct` | 10 | `YamaEngine/Rendering/HairRenderer.cs` | 1375 |
-| `HairRenderer` | `class` | 9 | `YamaEngine/Rendering/HairRenderer.cs` | 1405 |
+| `ShellFurRenderer` | `class` | 3 | `YamaEngine/Rendering/HairRenderer.cs` | 1142 |
+| `HairRenderCB` | `struct` | 16 | `YamaEngine/Rendering/HairRenderer.cs` | 1336 |
+| `ShellFurCB` | `struct` | 10 | `YamaEngine/Rendering/HairRenderer.cs` | 1374 |
+| `HairRenderer` | `class` | 9 | `YamaEngine/Rendering/HairRenderer.cs` | 1404 |
 | `HairShadingModel` | `enum` | 0 | `YamaEngine/Rendering/HairRenderingSystem.cs` | 34 |
 | `HairGeometryType` | `enum` | 0 | `YamaEngine/Rendering/HairRenderingSystem.cs` | 47 |
 | `HairRenderingConfig` | `class` | 23 | `YamaEngine/Rendering/HairRenderingSystem.cs` | 64 |

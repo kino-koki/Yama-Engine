@@ -1306,7 +1306,7 @@
    "ret": "void",
    "name": "YamaEngine.EngineApplication.Dispose#0",
    "file": "YamaEngine/EngineApplication.cs",
-   "lines": 1831,
+   "lines": 1830,
    "domain": "Root",
    "candidates": 3
   },
@@ -1318,7 +1318,7 @@
    "ret": "AssetDatabase?",
    "name": "YamaEngine.EngineApplication.AssetDatabase#1",
    "file": "YamaEngine/EngineApplication.cs",
-   "lines": 1831,
+   "lines": 1830,
    "domain": "Root",
    "candidates": 3
   },
@@ -1330,7 +1330,7 @@
    "ret": "AppConfig",
    "name": "YamaEngine.EngineApplication.Config#2",
    "file": "YamaEngine/EngineApplication.cs",
-   "lines": 1831,
+   "lines": 1830,
    "domain": "Root",
    "candidates": 3
   },

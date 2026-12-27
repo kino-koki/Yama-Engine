@@ -492,7 +492,6 @@ namespace YamaEngine.Rendering
     {
         private readonly RHIDevice _device;
         private readonly Dictionary<byte, RHIPipeline> _pipelineCache = new();
-        private RHIPipeline? _fallbackPipeline;
 
         public GeometryBufferPipelineCache(RHIDevice device)
         {

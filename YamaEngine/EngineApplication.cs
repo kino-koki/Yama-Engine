@@ -143,7 +143,6 @@ namespace YamaEngine
         // ──────────────────────────────────────────────────────────
 
         private ulong _frameCount;
-        private int _frameIndex;
         private const int FramesInFlight = 2;
         private bool _renderErrorReported;
         private bool _isRunning;
