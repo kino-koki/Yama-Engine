@@ -44,28 +44,34 @@ LEVEL_REQUIREMENT = [
     "L0: 实现文件中能反查到类型声明 `class X`",
     "L1: 实现之外有真实实例化 `new X(`，不只是类型声明",
     "L2: AdvancedLightingBridge / SceneRendererReal 暴露显式调用入口或挂点",
-    "L3: SceneRendererReal.RenderScene 主循环内逐帧驱动 ExecuteAdvancedLighting",
-    "L4: GPU command-list 级集成，并给出真机出图 + 帧时间基线",
+    "L3: SceneRendererReal.RenderScene 主循环内存在逐帧驱动调用点（DriveAdvancedLighting / ExecuteAdvancedLighting）",
+    "L4: GPU command-list 级集成 + docs/GPU_VALIDATION.md 的真机出图与帧时间基线",
 ]
 
+# 每条管线的 L3 判据不同：ReSTIR/SVGF 由共享驱动层逐帧执行，
+# PathTracer 需要主循环内出现挂点调用或 Render(cmd, ...) 才算进入渲染循环，
+# 不能因为「共享驱动层存在」就把它一起判成 L3（避免虚假升级）。
 PIPELINES = {
     "ReSTIR": {
         "decl_file": "YamaEngine/Rendering/ReSTIRDirectIllumination.cs",
         "type": "ReSTIRPipeline",
         "bridge_call": r"_restir\.(?:Execute|Resize|FrameIndex)",
         "exposed": "EnableAdvancedLighting",
+        "loop_pattern": r"\b(?:DriveAdvancedLighting|_advancedLightingDriver|ExecuteAdvancedLighting)\b",
     },
     "SVGF": {
         "decl_file": "YamaEngine/Rendering/SVGFDenoiser.cs",
         "type": "SVGFPipeline",
         "bridge_call": r"_svgf\.(?:Denoise|Reset)",
         "exposed": "ExecuteAdvancedLighting",
+        "loop_pattern": r"\b(?:DriveAdvancedLighting|_advancedLightingDriver|ExecuteAdvancedLighting)\b",
     },
     "PathTracer": {
         "decl_file": "YamaEngine/Rendering/PathTracer.cs",
         "type": "PathTracer",
         "bridge_call": r"PathTracerHook",
         "exposed": "PathTracerHook",
+        "loop_pattern": r"\b(?:PathTracerHook|_pathTracer|PathTracer\.Render)\b",
     },
 }
 
@@ -128,9 +134,20 @@ def measure(texts):
     main_body = main[2] if main else ""
     main_span = f"SceneRendererReal.cs:{main[0]}-{main[1]}" if main else "未找到"
 
+    # 是否存在生产侧（非测试）帧数据源实现：这是 L3 调用点能否真正产出帧的前提。
+    driver_file = "YamaEngine/Rendering/AdvancedLightingFrameSource.cs"
+    driver_text = texts.get(driver_file, "")
+    prod_source = any(
+        rel.startswith("YamaEngine/") and ": IAdvancedLightingFrameSource" in t
+        for rel, t in texts.items())
+
     out = {"formatVersion": 1, "kind": "yama-pipeline-wiring",
            "renderLoop": main_span, "scanScope": "YamaEngine + YamaEngine.Tests",
-           "levelNames": LEVEL_NAMES, "pipelines": {}}
+           "levelNames": LEVEL_NAMES,
+           "frameSourceInterface": "IAdvancedLightingFrameSource" in driver_text,
+           "productionFrameSource": prod_source,
+           "gpuValidationDoc": (ROOT / "docs" / "GPU_VALIDATION.md").is_file(),
+           "pipelines": {}}
     for name, cfg in PIPELINES.items():
         typ, decl = cfg["type"], cfg["decl_file"]
         steps = []
@@ -154,15 +171,20 @@ def measure(texts):
         steps.append({"level": 2, "pass": bool(e2),
                       "evidence": [f"{p}  {l}" for p, l in e2]})
 
-        # L3 主循环内逐帧驱动
-        e3 = list(re.finditer(r"\b(?:ExecuteAdvancedLighting|_advancedLighting|PathTracerHook)\b", main_body))
-        steps.append({"level": 3, "pass": bool(main) and bool(e3),
-                      "evidence": [f"RenderScene 主循环: {x.group(0)}" for x in e3[:4]]})
+        # L3 主循环内逐帧驱动调用点（按管线精确判定，不含共享驱动层的连带升级）
+        e3 = list(re.finditer(cfg["loop_pattern"], main_body))
+        ev3 = [f"RenderScene 主循环: {x.group(0)}" for x in e3[:4]]
+        if e3 and driver_text:
+            ev3.append("驱动层: AdvancedLightingFrameSource.cs 的 Drive() 调用 _bridge.Execute")
+        steps.append({"level": 3, "pass": bool(main) and bool(e3), "evidence": ev3})
 
-        # L4 GPU command-list 级集成
+        # L4 GPU command-list 级集成 + 真机出图/帧时间基线文档
         e4 = list(re.finditer(r"\b(?:PathTracerHook\??\.|pathTracer\??\.|_pathTracer\??\.)?Render\s*\(\s*cmd\b", main_body))
-        steps.append({"level": 4, "pass": bool(main) and bool(e4),
-                      "evidence": [f"RenderScene 主循环: {x.group(0)}" for x in e4[:4]]})
+        ev4 = [f"RenderScene 主循环: {x.group(0)}" for x in e4[:4]]
+        if not out["gpuValidationDoc"]:
+            ev4.append("缺 docs/GPU_VALIDATION.md（真机出图 + 帧时间基线）")
+        steps.append({"level": 4, "pass": bool(main) and bool(e4) and out["gpuValidationDoc"],
+                      "evidence": ev4})
 
         # 层级是累积的：从 L0 起连续通过，遇到第一个 MISS 即停。
         # 否则「L1 被删但 L2 桥接还在」会被误算成 L2 仍达成。
@@ -207,9 +229,16 @@ def write_doc(report):
     lines += [
         "## 口径",
         "",
-        "L2 的 CPU 桥接层是**数组进、数组出**的算法链路，有 xUnit 回归覆盖，",
+        f"- 帧数据源接口 `IAdvancedLightingFrameSource` 已登记：**{report['frameSourceInterface']}**；"
+        f"生产侧（非测试）实现存在：**{report['productionFrameSource']}**；"
+        f"`docs/GPU_VALIDATION.md` 真机证据存在：**{report['gpuValidationDoc']}**。",
+        "- **L3 达成不等于默认路径会产出高级光照帧**：主循环调用点由"
+        " `SetAdvancedLightingFrameSource` 显式登记数据源后才执行；当前无生产侧实现"
+        "（需要真机 G-Buffer 回读），未登记时 `DriveAdvancedLighting()` 是显式 no-op。",
+        "引擎不伪造 G-Buffer / 光源快照，也不会用合成数组冒充一帧渲染结果。",
+        "- L2 的 CPU 桥接层是**数组进、数组出**的算法链路，有 xUnit 回归覆盖，",
         "但不是 GPU 渲染管线的一部分；`PathTracerHook` 目前仅登记不自动调用。",
-        "L3/L4 的达成必须由 `SceneRendererReal.RenderScene` 方法体内的真实调用证明，",
+        "- L3/L4 的达成必须由 `SceneRendererReal.RenderScene` 方法体内的真实调用证明，",
         "且 L4 还需真机出图与帧时间基线背书。本台账不把「有实现 / 有测试」",
         "等同于「接进了主管线」。",
         "",

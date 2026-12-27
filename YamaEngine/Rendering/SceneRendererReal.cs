@@ -290,6 +290,37 @@ namespace YamaEngine.Rendering
         public AdvancedLightingResult? ExecuteAdvancedLighting(AdvancedLightingFrameInput input)
             => _advancedLighting?.Execute(input);
 
+        // ── 主循环驱动接缝（L3）：由外部帧数据源逐帧驱动，未提供时显式 no-op ──
+        private AdvancedLightingFrameDriver? _advancedLightingDriver;
+
+        /// <summary>最近一帧高级光照结果；未驱动时为 null。</summary>
+        public AdvancedLightingResult? LastAdvancedLightingResult => _advancedLightingDriver?.LastResult;
+
+        /// <summary>
+        /// 登记帧数据源以启用主循环逐帧驱动；传 null 关闭。
+        /// 引擎不伪造 G-Buffer 数据，无 source 时 RenderScene 不执行高级光照链。
+        /// </summary>
+        public void SetAdvancedLightingFrameSource(IAdvancedLightingFrameSource? source)
+        {
+            if (source is null)
+            {
+                _advancedLightingDriver = null;
+                return;
+            }
+            var bridge = _advancedLighting;
+            if (bridge is null)
+                throw new InvalidOperationException("请先调用 EnableAdvancedLighting 再登记帧数据源。");
+            _advancedLightingDriver = new AdvancedLightingFrameDriver(bridge);
+            _advancedLightingDriver.SetSource(source);
+        }
+
+        /// <summary>
+        /// 由 RenderScene 主循环每帧调用。无需 RHICommandList / GPU，
+        /// 可在纯 CPU 测试中直接驱动以回归「主循环接缝」的行为。
+        /// </summary>
+        public AdvancedLightingResult? DriveAdvancedLighting()
+            => _advancedLightingDriver?.Drive((int)_viewportWidth, (int)_viewportHeight);
+
         /// <summary>获取或加载纹理 SRV。缓存已加载的纹理 SRV，避免重复创建。</summary>
         private RHIDescriptorHandle GetOrLoadTextureSRV(string? textureAssetPath)
         {
@@ -1015,6 +1046,9 @@ namespace YamaEngine.Rendering
 
             // 2. 更新 FrameConstants 上传缓冲区
             UpdateFrameConstants(camera, scene);
+
+            // 2b. 高级光照主循环驱动：仅当外部登记真实帧数据源时执行（不伪造 G-Buffer）
+            DriveAdvancedLighting();
 
             // 3. 渲染 ShadowMap
             RenderShadowMap(cmd, scene);
