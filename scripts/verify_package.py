@@ -23,9 +23,29 @@ import tempfile
 import uuid
 
 PLATFORMS = {"windows", "linux", "macos", "web", "android", "ios"}
-EXPORT_MANIFEST, COOK_MANIFEST = "yama-export-manifest.json", "cook-manifest.json"
-EXPORT_KIND, COOK_KIND = "yama-export-contract-package", "yama-cook-manifest"
-GENERATED = {EXPORT_MANIFEST, COOK_MANIFEST, "scene-roundtrip.json"}
+EXPORT_MANIFEST, COOK_MANIFEST, MATRIX_MANIFEST = (
+    "yama-export-manifest.json", "cook-manifest.json", "platform-matrix.json")
+EXPORT_KIND, COOK_KIND, MATRIX_KIND = (
+    "yama-export-contract-package", "yama-cook-manifest", "yama-platform-matrix")
+GENERATED = {EXPORT_MANIFEST, COOK_MANIFEST, MATRIX_MANIFEST, "scene-roundtrip.json"}
+MATRIX_ROW_FIELDS = (
+    "platform", "targetPlatform", "displayName", "templateStatus", "renderer",
+    "runtimeBinary", "resourceRoot", "startupScene", "manifestPath", "fileCount", "totalBytes",
+    "defaultTextureFormat", "normalMapFormat", "hdrFormat", "defaultAudioCodec",
+    "defaultSampleRate", "supportsMicroCluster", "supportsMeshShaders",
+    "maxTextureResolution", "runtimeReady",
+)
+# 与 CookPlatformConfig 字段的对应关系（targetPlatform -> 引擎枚举名）
+MATRIX_CONFIG_FIELDS = {
+    "defaultTextureFormat": "DefaultTextureFormat",
+    "normalMapFormat": "NormalMapFormat",
+    "hdrFormat": "HdrFormat",
+    "defaultAudioCodec": "DefaultAudioCodec",
+    "defaultSampleRate": "DefaultSampleRate",
+    "supportsMicroCluster": "SupportsMicroCluster",
+    "supportsMeshShaders": "SupportsMeshShaders",
+    "maxTextureResolution": "MaxTextureResolution",
+}
 
 
 def sha256_size(path):
@@ -181,6 +201,69 @@ class Verifier:
         self.info(f"cook 包: {m.get('platform')} / {len(listed)} 文件 / "
                   f"图 {m.get('graphNodes')} 节点 {m.get('graphEdges')} 边")
 
+    def verify_matrix(self, pkg, expected_configs=None):
+        """`yama matrix` 的 platform-matrix.json 校验。
+
+        expected_configs 为 {CookTargetPlatform 枚举名: {引擎字段名: 值}}，由
+        cli_contract_gate 从 AssetCooker.cs 静态解析；传入时逐行核对每列配置值，
+        不传时只做结构与字段完整性校验（仍阻断，不降级为信息项）。
+        """
+        mp = pkg / MATRIX_MANIFEST
+        if not mp.is_file():
+            self.err(f"[MATRIX] 缺少 {MATRIX_MANIFEST}")
+            return
+        m = load_json(mp)
+        if m.get("kind") != MATRIX_KIND or m.get("formatVersion") != 1:
+            self.err("[MATRIX] kind/formatVersion 不符")
+        self.check_honesty(m, self)
+        rows = m.get("platforms")
+        if not isinstance(rows, list) or not rows:
+            self.err("[MATRIX] platforms 不是非空数组")
+            return
+        seen = set()
+        for i, row in enumerate(rows):
+            if not isinstance(row, dict):
+                self.err(f"[MATRIX] 第 {i} 行不是对象")
+                continue
+            missing = [k for k in MATRIX_ROW_FIELDS if k not in row]
+            if missing:
+                self.err(f"[MATRIX] 第 {i} 行缺字段 {missing}")
+            p = row.get("platform")
+            if p not in PLATFORMS:
+                self.err(f"[MATRIX] 第 {i} 行非法平台: {p}")
+            if p in seen:
+                self.err(f"[MATRIX] 重复平台: {p}")
+            seen.add(p)
+            if row.get("runtimeReady") is not False:
+                self.err(f"[MATRIX] {p} runtimeReady 必须为 false")
+            rel = row.get("manifestPath")
+            if isinstance(rel, str) and not (pkg / rel.replace("/", pathlib.os.sep)).is_file():
+                self.err(f"[MATRIX] {p} manifestPath 指向的子包清单不存在: {rel}")
+            if expected_configs is not None:
+                cfg = expected_configs.get(row.get("targetPlatform"))
+                if cfg is None:
+                    self.err(f"[MATRIX] {p} 的 targetPlatform 无对应引擎配置: {row.get('targetPlatform')}")
+                else:
+                    for col, engine_key in MATRIX_CONFIG_FIELDS.items():
+                        if engine_key in cfg and row.get(col) != cfg[engine_key]:
+                            self.err(f"[MATRIX] {p}.{col}={row.get(col)!r} 与引擎配置 "
+                                     f"{engine_key}={cfg[engine_key]!r} 不符")
+        if m.get("platformCount") != len(rows):
+            self.err(f"[MATRIX] platformCount={m.get('platformCount')} 与行数 {len(rows)} 不符")
+        if m.get("requestedPlatformCount") != len(PLATFORMS):
+            self.err(f"[MATRIX] requestedPlatformCount 应为 {len(PLATFORMS)}")
+        if m.get("failedCount") != 0:
+            self.err(f"[MATRIX] failedCount={m.get('failedCount')}（有平台导出失败）")
+        if m.get("totalFiles") != sum(r.get("fileCount", 0) for r in rows if isinstance(r, dict)):
+            self.err("[MATRIX] totalFiles 与逐行合计不符")
+        if m.get("totalBytes") != sum(r.get("totalBytes", 0) for r in rows if isinstance(r, dict)):
+            self.err("[MATRIX] totalBytes 与逐行合计不符")
+        # 总账目录下的每个 export-* 子包都应有对应行，且子包自身清单可验收
+        for sub in sorted(x for x in pkg.iterdir() if x.is_dir() and x.name.startswith("export-")):
+            if not any(isinstance(r, dict) and r.get("manifestPath", "").startswith(sub.name + "/") for r in rows):
+                self.err(f"[MATRIX] 存在未登记子包目录: {sub.name}")
+        self.info(f"matrix 报告: {len(rows)} 平台 / {m.get('totalFiles')} 文件登记")
+
     def report(self):
         for s in self.infos: print(f"  [info] {s}")
         for s in self.warns: print(f"  [warn] {s}")
@@ -268,7 +351,7 @@ def self_test():
 def main():
     ap = argparse.ArgumentParser(description="Yama 契约包静态验收")
     ap.add_argument("--package", help="待验收的导出包 / cook 包目录")
-    ap.add_argument("--kind", choices=["auto", "export", "cook"], default="auto")
+    ap.add_argument("--kind", choices=["auto", "export", "cook", "matrix"], default="auto")
     ap.add_argument("--project", help="cook 清单对应的源项目目录（用于逐文件核对）")
     ap.add_argument("--self-test", action="store_true", help="运行自测后退出")
     a = ap.parse_args()
@@ -282,14 +365,18 @@ def main():
         return 1
     kind = a.kind
     if kind == "auto":
-        kind = "export" if (pkg / EXPORT_MANIFEST).is_file() else (
-            "cook" if (pkg / COOK_MANIFEST).is_file() else None)
-        if kind is None:
-            print(f"[ERROR] 未找到 {EXPORT_MANIFEST} 或 {COOK_MANIFEST}")
+        for name, marker in (("export", EXPORT_MANIFEST), ("cook", COOK_MANIFEST),
+                             ("matrix", MATRIX_MANIFEST)):
+            if (pkg / marker).is_file():
+                kind = name
+                break
+        else:
+            print(f"[ERROR] 未找到 {EXPORT_MANIFEST} / {COOK_MANIFEST} / {MATRIX_MANIFEST}")
             return 1
     v = Verifier()
     try:
         if kind == "export": v.verify_export(pkg)
+        elif kind == "matrix": v.verify_matrix(pkg)
         else: v.verify_cook(pkg, a.project)
     except ValueError as e:
         v.err(str(e))

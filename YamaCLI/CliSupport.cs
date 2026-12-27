@@ -17,7 +17,7 @@ internal static class Cli
 
     private static readonly JsonSerializerOptions ManifestOptions = new() { WriteIndented = true };
     private static readonly string[] GeneratedMarkers =
-        { "yama-export-manifest.json", "cook-manifest.json", "scene-roundtrip.json" };
+        { "yama-export-manifest.json", "cook-manifest.json", "scene-roundtrip.json", "platform-matrix.json" };
     private const int BufferSize = 1 << 20;
 
     // ── 参数与平台 ──────────────────────────────────────────────────
