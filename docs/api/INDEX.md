@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| tracked C# 文件 | 1270 |
-| 类型声明 | 11435 |
-| 公开 / 受保护成员签名 | 106945 |
+| tracked C# 文件 | 1271 |
+| 类型声明 | 11436 |
+| 公开 / 受保护成员签名 | 106946 |
 | 命名空间 | 114 |
 | 源码子系统分组 | 64 |
 | 命名空间依赖边（去重） | 348 |
@@ -27,15 +27,15 @@
 
 | 子系统 | 文件数 | 类型数 | 成员签名数 | 源码行数 |
 | --- | ---: | ---: | ---: | ---: |
-| [AI](by-subsystem/AI.md) | 34 | 595 | 4034 | 40080 |
+| [AI](by-subsystem/AI.md) | 34 | 595 | 4034 | 40079 |
 | [Animation](by-subsystem/Animation.md) | 40 | 374 | 2682 | 28386 |
 | [Assets](by-subsystem/Assets.md) | 34 | 295 | 1714 | 30586 |
-| [Audio](by-subsystem/Audio.md) | 40 | 389 | 2916 | 32486 |
+| [Audio](by-subsystem/Audio.md) | 40 | 389 | 2916 | 32482 |
 | [Build](by-subsystem/Build.md) | 14 | 136 | 909 | 13660 |
 | [Cel2D](by-subsystem/Cel2D.md) | 14 | 61 | 456 | 3876 |
 | [Character](by-subsystem/Character.md) | 6 | 49 | 359 | 2627 |
 | [Cinematics](by-subsystem/Cinematics.md) | 2 | 46 | 345 | 3115 |
-| [CodeEditing](by-subsystem/CodeEditing.md) | 8 | 74 | 557 | 5589 |
+| [CodeEditing](by-subsystem/CodeEditing.md) | 8 | 74 | 557 | 5587 |
 | [Config](by-subsystem/Config.md) | 2 | 14 | 95 | 1036 |
 | [Core](by-subsystem/Core.md) | 24 | 185 | 1391 | 11401 |
 | [DCC](by-subsystem/DCC.md) | 7 | 61 | 388 | 5830 |
@@ -49,17 +49,17 @@
 | [Input](by-subsystem/Input.md) | 14 | 178 | 1448 | 13121 |
 | [Jobs](by-subsystem/Jobs.md) | 1 | 11 | 39 | 551 |
 | [Localization](by-subsystem/Localization.md) | 8 | 77 | 544 | 5965 |
-| [Materials](by-subsystem/Materials.md) | 8 | 98 | 697 | 8772 |
+| [Materials](by-subsystem/Materials.md) | 8 | 98 | 697 | 8771 |
 | [Memory](by-subsystem/Memory.md) | 3 | 29 | 222 | 2380 |
 | [MicroCluster](by-subsystem/MicroCluster.md) | 5 | 23 | 191 | 3816 |
 | [Modeling](by-subsystem/Modeling.md) | 10 | 89 | 466 | 9783 |
 | [NPC](by-subsystem/NPC.md) | 25 | 118 | 701 | 6338 |
 | [NativeInterop](by-subsystem/NativeInterop.md) | 4 | 4 | 13 | 120 |
-| [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26872 |
+| [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26871 |
 | [Networking](by-subsystem/Networking.md) | 3 | 98 | 820 | 6976 |
 | [Packages](by-subsystem/Packages.md) | 2 | 18 | 111 | 856 |
 | [Particles](by-subsystem/Particles.md) | 16 | 266 | 1824 | 15670 |
-| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6325 | 67253 |
+| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6325 | 67252 |
 | [Platform](by-subsystem/Platform.md) | 7 | 47 | 839 | 5698 |
 | [Platforms](by-subsystem/Platforms.md) | 1 | 16 | 194 | 994 |
 | [PluginSystem](by-subsystem/PluginSystem.md) | 8 | 115 | 903 | 8070 |
@@ -69,7 +69,7 @@
 | [Projects](by-subsystem/Projects.md) | 1 | 2 | 11 | 126 |
 | [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11049 |
 | [Reality](by-subsystem/Reality.md) | 45 | 80 | 688 | 7967 |
-| [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9316 | 99163 |
+| [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9316 | 99160 |
 | [Runtime](by-subsystem/Runtime.md) | 13 | 100 | 641 | 10537 |
 | [Scenes](by-subsystem/Scenes.md) | 3 | 16 | 121 | 2245 |
 | [Scripting](by-subsystem/Scripting.md) | 23 | 224 | 1002 | 11028 |
@@ -78,12 +78,12 @@
 | [Shaders](by-subsystem/Shaders.md) | 3 | 25 | 212 | 2763 |
 | [Skinning](by-subsystem/Skinning.md) | 3 | 7 | 44 | 403 |
 | [Testing](by-subsystem/Testing.md) | 16 | 57 | 230 | 2618 |
-| [UI](by-subsystem/UI.md) | 31 | 230 | 1753 | 14483 |
-| [VFX](by-subsystem/VFX.md) | 11 | 177 | 1509 | 9470 |
+| [UI](by-subsystem/UI.md) | 31 | 230 | 1753 | 14482 |
+| [VFX](by-subsystem/VFX.md) | 11 | 177 | 1509 | 9469 |
 | [VisualScript](by-subsystem/VisualScript.md) | 9 | 100 | 831 | 12580 |
 | [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2152 | 20821 |
-| [World](by-subsystem/World.md) | 8 | 142 | 1098 | 10793 |
-| [YamaCLI](by-subsystem/YamaCLI.md) | 1 | 1 | 1 | 242 |
+| [World](by-subsystem/World.md) | 8 | 142 | 1098 | 10792 |
+| [YamaCLI](by-subsystem/YamaCLI.md) | 2 | 2 | 2 | 482 |
 | [YamaCel2DSandbox](by-subsystem/YamaCel2DSandbox.md) | 4 | 4 | 4 | 537 |
 | [YamaEditor](by-subsystem/YamaEditor.md) | 20 | 49 | 328 | 6056 |
 | [YamaEngine(root)](by-subsystem/YamaEngine_root_.md) | 3 | 29 | 182 | 2501 |
@@ -100,7 +100,7 @@
 | `PhysDiag` | 3 | 3 |
 | `System.Numerics` | 2 | 5 |
 | `Vortice.D3DCompiler` | 5 | 12 |
-| `YamaCLI` | 1 | 1 |
+| `YamaCLI` | 2 | 2 |
 | `YamaCel2DSandbox` | 4 | 4 |
 | `YamaEditor` | 10 | 54 |
 | `YamaEditor.Controls` | 11 | 121 |

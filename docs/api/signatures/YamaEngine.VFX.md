@@ -31,7 +31,7 @@
 | `AdaptationSpeed` | `ExposureEffect` | `float AdaptationSpeed` | `YamaEngine/VFX/PostProcessSystem.cs` | 278 |
 | `AddBurst` | `BurstInfo` | `void AddBurst(float time, int count, float countVariance = 0, int cycleCount = 1, float cycleInterval = 0)` | `YamaEngine/VFX/ParticleSystem.cs` | 474 |
 | `AddConnection` | `ModuleOutputPin` | `void AddConnection(ModuleInputPin target)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 144 |
-| `AddControlPoint` | `SplineBeam` | `void AddControlPoint(Vector3 point)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 740 |
+| `AddControlPoint` | `SplineBeam` | `void AddControlPoint(Vector3 point)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 739 |
 | `AddCurve` | `CurveDataInterface` | `void AddCurve(string name, FloatCurve curve)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 531 |
 | `AddDamage` | `DamageIndicator` | `void AddDamage(Vector3 sourcePosition, float damageAmount, bool isCritical = false)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 89 |
 | `AddDependency` | `ModuleDependencyGraph` | `void AddDependency(ModuleDependency dep)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 204 |
@@ -49,7 +49,7 @@
 | `AddOutput` | `StackModule` | `ModuleOutputPin AddOutput(string name, PinDataType type, object? value = null)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 671 |
 | `AddParameter` | `StackParameterCollection` | `void AddParameter(StackParameter param)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 385 |
 | `AddPoint` | `TrailData` | `void AddPoint(Vector3 position, float width, Vector4 color, float life)` | `YamaEngine/VFX/ParticleSystem.cs` | 384 |
-| `AddPoint` | `TrailDataExtended` | `void AddPoint(Vector3 position, Vector4 color, float width)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 398 |
+| `AddPoint` | `TrailDataExtended` | `void AddPoint(Vector3 position, Vector4 color, float width)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 397 |
 | `AddVolume` | `WeatherSystem` | `void AddVolume(WeatherVolume volume)` | `YamaEngine/VFX/WeatherSystem.cs` | 633 |
 | `AdvanceTime` | `ScreenEffect` | `void AdvanceTime(float dt)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 51 |
 | `AffectAudio` | `SlowMotionEffect` | `bool AffectAudio` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 406 |
@@ -80,7 +80,7 @@
 | `AnimationSpeed` | `BeamComponent` | `float AnimationSpeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 68 |
 | `AnimationSpeed` | `FilmGrainEffect` | `float AnimationSpeed` | `YamaEngine/VFX/PostProcessSystem.cs` | 643 |
 | `AnimationSpeed` | `RadialBlurEffect` | `float AnimationSpeed` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 489 |
-| `AnimationTime` | `SplineBeam` | `float AnimationTime` | `YamaEngine/VFX/BeamTrailSystem.cs` | 731 |
+| `AnimationTime` | `SplineBeam` | `float AnimationTime` | `YamaEngine/VFX/BeamTrailSystem.cs` | 730 |
 | `ApplyProfile` | `PostProcessManager` | `void ApplyProfile(PostProcessProfile profile)` | `YamaEngine/VFX/PostProcessSystem.cs` | 1257 |
 | `ApplySRGB` | `ToneMappingEffect` | `bool ApplySRGB` | `YamaEngine/VFX/PostProcessSystem.cs` | 194 |
 | `ApplyWind` | `RainEffect` | `void ApplyWind(Vector3 windDirection, float windSpeed)` | `YamaEngine/VFX/WeatherSystem.cs` | 278 |
@@ -151,7 +151,7 @@
 | `ClearAll` | `DecalManager` | `void ClearAll()` | `YamaEngine/VFX/DecalSystem.cs` | 407 |
 | `Clone` | `PostProcessProfile` | `PostProcessProfile Clone()` | `YamaEngine/VFX/PostProcessSystem.cs` | 1066 |
 | `Clone` | `StackParameterCollection` | `StackParameterCollection Clone()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 427 |
-| `Closed` | `RibbonRenderer` | `bool Closed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 597 |
+| `Closed` | `RibbonRenderer` | `bool Closed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 596 |
 | `CloudCoverage` | `WeatherParameters` | `float CloudCoverage` | `YamaEngine/VFX/WeatherSystem.cs` | 76 |
 | `CollectActiveVolumes` | `PostProcessManager` | `void CollectActiveVolumes(Vector3 cameraPosition)` | `YamaEngine/VFX/PostProcessSystem.cs` | 1150 |
 | `CollisionHeight` | `CollisionModule` | `float CollisionHeight = 0.01f` | `YamaEngine/VFX/ParticleSystem.cs` | 855 |
@@ -161,30 +161,30 @@
 | `CollisionRadius` | `BeamComponent` | `float CollisionRadius` | `YamaEngine/VFX/BeamTrailSystem.cs` | 96 |
 | `CollisionRadius` | `CollisionModule` | `float CollisionRadius = 0.01f` | `YamaEngine/VFX/ParticleSystem.cs` | 854 |
 | `Color` | `BeamComponent` | `Vector4 Color` | `YamaEngine/VFX/BeamTrailSystem.cs` | 60 |
-| `Color` | `BeamPoint` | `Vector4 Color` | `YamaEngine/VFX/BeamTrailSystem.cs` | 841 |
+| `Color` | `BeamPoint` | `Vector4 Color` | `YamaEngine/VFX/BeamTrailSystem.cs` | 840 |
 | `Color` | `DamageIndicator` | `Vector4 Color` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 65 |
 | `Color` | `FogEffect` | `Vector3 Color` | `YamaEngine/VFX/WeatherSystem.cs` | 325 |
 | `Color` | `Particle` | `Vector4 Color` | `YamaEngine/VFX/ParticleSystem.cs` | 276 |
-| `Color` | `RibbonVertex` | `Vector4 Color` | `YamaEngine/VFX/BeamTrailSystem.cs` | 518 |
+| `Color` | `RibbonVertex` | `Vector4 Color` | `YamaEngine/VFX/BeamTrailSystem.cs` | 517 |
 | `Color` | `ScreenTransitionEffect` | `Vector4 Color` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 602 |
-| `Color` | `SplineBeam` | `Vector4 Color` | `YamaEngine/VFX/BeamTrailSystem.cs` | 711 |
+| `Color` | `SplineBeam` | `Vector4 Color` | `YamaEngine/VFX/BeamTrailSystem.cs` | 710 |
 | `Color` | `TrailPoint` | `Vector4 Color` | `YamaEngine/VFX/ParticleSystem.cs` | 362 |
 | `Color` | `VignetteEffect` | `Vector4 Color` | `YamaEngine/VFX/PostProcessSystem.cs` | 402 |
 | `ColorEnd` | `BeamComponent` | `Vector4 ColorEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 62 |
-| `ColorEnd` | `RibbonRenderer` | `Vector4 ColorEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 606 |
-| `ColorEnd` | `SplineBeam` | `Vector4 ColorEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 713 |
-| `ColorEnd` | `TrailDataExtended` | `Vector4 ColorEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 392 |
+| `ColorEnd` | `RibbonRenderer` | `Vector4 ColorEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 605 |
+| `ColorEnd` | `SplineBeam` | `Vector4 ColorEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 712 |
+| `ColorEnd` | `TrailDataExtended` | `Vector4 ColorEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 391 |
 | `ColorFromParticle` | `LightModule` | `bool ColorFromParticle = true` | `YamaEngine/VFX/ParticleSystem.cs` | 1068 |
 | `ColorFromParticle` | `TrailModule` | `bool ColorFromParticle = true` | `YamaEngine/VFX/ParticleSystem.cs` | 1105 |
 | `ColorGradingEffect` | `ColorGradingEffect` | `ColorGradingEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 334 |
 | `ColorLookupEffect` | `ColorLookupEffect` | `ColorLookupEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 901 |
 | `ColorMultiplier` | `ModuleData` | `Vector4 ColorMultiplier` | `YamaEngine/VFX/ParticleModules.cs` | 130 |
-| `ColorOverLifeEnd` | `TrailRenderer` | `Vector4 ColorOverLifeEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 541 |
-| `ColorOverLifeStart` | `TrailRenderer` | `Vector4 ColorOverLifeStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 540 |
+| `ColorOverLifeEnd` | `TrailRenderer` | `Vector4 ColorOverLifeEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 540 |
+| `ColorOverLifeStart` | `TrailRenderer` | `Vector4 ColorOverLifeStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 539 |
 | `ColorStart` | `BeamComponent` | `Vector4 ColorStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 61 |
-| `ColorStart` | `RibbonRenderer` | `Vector4 ColorStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 605 |
-| `ColorStart` | `SplineBeam` | `Vector4 ColorStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 712 |
-| `ColorStart` | `TrailDataExtended` | `Vector4 ColorStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 391 |
+| `ColorStart` | `RibbonRenderer` | `Vector4 ColorStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 604 |
+| `ColorStart` | `SplineBeam` | `Vector4 ColorStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 711 |
+| `ColorStart` | `TrailDataExtended` | `Vector4 ColorStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 390 |
 | `Columns` | `SubUVModule` | `int Columns = 4` | `YamaEngine/VFX/ParticleSystem.cs` | 1158 |
 | `Columns` | `TextureAtlas` | `int Columns = 4` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 111 |
 | `Compare` | `ParticleSortComparer` | `int Compare(int a, int b)` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 443 |
@@ -205,7 +205,7 @@
 | `Contrast` | `ColorGradingEffect` | `float Contrast` | `YamaEngine/VFX/PostProcessSystem.cs` | 330 |
 | `Contrast` | `ToneMappingEffect` | `float Contrast` | `YamaEngine/VFX/PostProcessSystem.cs` | 197 |
 | `Contribution` | `ColorLookupEffect` | `float Contribution` | `YamaEngine/VFX/PostProcessSystem.cs` | 896 |
-| `ControlPoints` | `SplineBeam` | `readonly List<Vector3> ControlPoints = new List<Vector3>()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 706 |
+| `ControlPoints` | `SplineBeam` | `readonly List<Vector3> ControlPoints = new List<Vector3>()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 705 |
 | `ConvertToLog` | `ColorLookupEffect` | `bool ConvertToLog` | `YamaEngine/VFX/PostProcessSystem.cs` | 899 |
 | `CornerRounding` | `FXAAEffect` | `float CornerRounding` | `YamaEngine/VFX/PostProcessSystem.cs` | 716 |
 | `Count` | `BurstInfo` | `int Count` | `YamaEngine/VFX/ParticleSystem.cs` | 457 |
@@ -389,7 +389,7 @@
 | `Evaluate` | `MinMaxCurve` | `float Evaluate(float t, float random)` | `YamaEngine/VFX/ParticleSystem.cs` | 147 |
 | `EvaluateLOD` | `ParticleLODSystem` | `ParticleLODLevel EvaluateLOD(float distance)` | `YamaEngine/VFX/ParticleSystem.cs` | 1440 |
 | `EvaluateOverLife` | `MinMaxColorCurve` | `Vector4 EvaluateOverLife(float lifeRatio, float random)` | `YamaEngine/VFX/ParticleSystem.cs` | 193 |
-| `EvaluateSpline` | `SplineBeam` | `Vector3 EvaluateSpline(float t)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 746 |
+| `EvaluateSpline` | `SplineBeam` | `Vector3 EvaluateSpline(float t)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 745 |
 | `EvaporationTime` | `WaterDroplet` | `float EvaporationTime` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 717 |
 | `EventModule` | `EventModule` | `EventModule()` | `YamaEngine/VFX/ParticleSystem.cs` | 1216 |
 | `Execute` | `PostProcessChain` | `void Execute(RenderTexture source, RenderTexture destination, PostProcessRenderContext context)` | `YamaEngine/VFX/PostProcessSystem.cs` | 964 |
@@ -404,7 +404,7 @@
 | `FOVOffset` | `ShakeParams` | `float FOVOffset` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 250 |
 | `FSREffect` | `FSRQualityPreset` | `FSREffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 813 |
 | `FXAAEffect` | `FXAAEffect` | `FXAAEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 719 |
-| `FaceCamera` | `TrailRenderer` | `bool FaceCamera` | `YamaEngine/VFX/BeamTrailSystem.cs` | 536 |
+| `FaceCamera` | `TrailRenderer` | `bool FaceCamera` | `YamaEngine/VFX/BeamTrailSystem.cs` | 535 |
 | `FacingMode` | `SpriteModule` | `SpriteFacingMode FacingMode = SpriteFacingMode.CameraFacing` | `YamaEngine/VFX/ParticleModules.cs` | 452 |
 | `FadeDuration` | `DamageIndicator` | `float FadeDuration` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 77 |
 | `FadeDuration` | `DecalComponent` | `float FadeDuration` | `YamaEngine/VFX/DecalSystem.cs` | 140 |
@@ -413,12 +413,12 @@
 | `FadeIn` | `AlphaModule` | `bool FadeIn` | `YamaEngine/VFX/ParticleSystem.cs` | 809 |
 | `FadeInDuration` | `AlphaModule` | `float FadeInDuration = 0.2f` | `YamaEngine/VFX/ParticleSystem.cs` | 810 |
 | `FadeInDuration` | `BeamComponent` | `float FadeInDuration` | `YamaEngine/VFX/BeamTrailSystem.cs` | 84 |
-| `FadeInDuration` | `SplineBeam` | `float FadeInDuration` | `YamaEngine/VFX/BeamTrailSystem.cs` | 734 |
+| `FadeInDuration` | `SplineBeam` | `float FadeInDuration` | `YamaEngine/VFX/BeamTrailSystem.cs` | 733 |
 | `FadeOut` | `AlphaModule` | `bool FadeOut` | `YamaEngine/VFX/ParticleSystem.cs` | 811 |
 | `FadeOut` | `ScreenFlashEffect` | `bool FadeOut` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 185 |
 | `FadeOutDuration` | `AlphaModule` | `float FadeOutDuration = 0.5f` | `YamaEngine/VFX/ParticleSystem.cs` | 812 |
 | `FadeOutDuration` | `BeamComponent` | `float FadeOutDuration` | `YamaEngine/VFX/BeamTrailSystem.cs` | 85 |
-| `FadeOutDuration` | `SplineBeam` | `float FadeOutDuration` | `YamaEngine/VFX/BeamTrailSystem.cs` | 735 |
+| `FadeOutDuration` | `SplineBeam` | `float FadeOutDuration` | `YamaEngine/VFX/BeamTrailSystem.cs` | 734 |
 | `FadePower` | `DecalMaterial` | `float FadePower` | `YamaEngine/VFX/DecalSystem.cs` | 82 |
 | `FadeScreenSize` | `DecalComponent` | `float FadeScreenSize` | `YamaEngine/VFX/DecalSystem.cs` | 138 |
 | `FadeSpeed` | `ScreenFlashEffect` | `float FadeSpeed` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 184 |
@@ -478,7 +478,7 @@
 | `GenerateCameraMotion` | `MotionVectorsEffect` | `bool GenerateCameraMotion` | `YamaEngine/VFX/PostProcessSystem.cs` | 564 |
 | `GenerateComputeShader` | `HLSLGenerator` | `string GenerateComputeShader(StackEmitter emitter, string csVersion = "5_0")` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 992 |
 | `GenerateComputeShaderForEmitter` | `FlowVFXStackSystem` | `string? GenerateComputeShaderForEmitter(string emitterId)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1493 |
-| `GenerateMesh` | `RibbonRenderer` | `void GenerateMesh(Vector3 start, Vector3 end, Vector3 up, float time)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 612 |
+| `GenerateMesh` | `RibbonRenderer` | `void GenerateMesh(Vector3 start, Vector3 end, Vector3 up, float time)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 611 |
 | `GenerateObjectMotion` | `MotionVectorsEffect` | `bool GenerateObjectMotion` | `YamaEngine/VFX/PostProcessSystem.cs` | 563 |
 | `GenerateParameterBuffer` | `HLSLGenerator` | `string GenerateParameterBuffer(StackParameterCollection parameters)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1387 |
 | `GenerateVertexShader` | `HLSLGenerator` | `string GenerateVertexShader(StackEmitter emitter, string vsVersion = "5_0")` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1028 |
@@ -486,7 +486,7 @@
 | `GetAliveIndices` | `ParticlePool` | `List<int> GetAliveIndices(List<int> buffer)` | `YamaEngine/VFX/ParticleSystem.cs` | 1643 |
 | `GetAllParameters` | `StackParameterCollection` | `IEnumerable<StackParameter> GetAllParameters()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 416 |
 | `GetAnimationOffset` | `BeamComponent` | `float GetAnimationOffset()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 128 |
-| `GetBeamPoints` | `SplineBeam` | `List<BeamPoint> GetBeamPoints()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 778 |
+| `GetBeamPoints` | `SplineBeam` | `List<BeamPoint> GetBeamPoints()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 777 |
 | `GetBentPoints` | `BeamComponent` | `List<Vector3> GetBentPoints(int segmentCount)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 146 |
 | `GetBurstCount` | `BurstInfo` | `int GetBurstCount(float systemTime)` | `YamaEngine/VFX/ParticleSystem.cs` | 487 |
 | `GetCameraOffset` | `ScreenEffectManager` | `Vector3 GetCameraOffset()` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 874 |
@@ -517,7 +517,7 @@
 | `GetFOVOffset` | `ScreenEffectManager` | `float GetFOVOffset()` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 877 |
 | `GetFloat` | `ModuleData` | `float GetFloat(string key)` | `YamaEngine/VFX/ParticleModules.cs` | 145 |
 | `GetIndicators` | `DamageIndicator` | `IReadOnlyList<DamageIndicator> GetIndicators()` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 124 |
-| `GetIndices` | `RibbonRenderer` | `IReadOnlyList<ushort> GetIndices()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 689 |
+| `GetIndices` | `RibbonRenderer` | `IReadOnlyList<ushort> GetIndices()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 688 |
 | `GetInitialVelocity` | `VelocityModule` | `Vector3 GetInitialVelocity(float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 633 |
 | `GetInput` | `StackModule` | `ModuleInputPin? GetInput(string name)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 685 |
 | `GetJitterOffset` | `TAAEffect` | `Vector2 GetJitterOffset()` | `YamaEngine/VFX/PostProcessSystem.cs` | 758 |
@@ -530,8 +530,8 @@
 | `GetParticleRef` | `ParticleSystem` | `ref Particle GetParticleRef(int index)` | `YamaEngine/VFX/ParticleSystem.cs` | 1970 |
 | `GetProgress` | `ScreenTransitionEffect` | `float GetProgress()` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 690 |
 | `GetProjectionMatrix` | `DecalComponent` | `Matrix4x4 GetProjectionMatrix()` | `YamaEngine/VFX/DecalSystem.cs` | 192 |
-| `GetRenderData` | `TrailRenderer` | `IReadOnlyList<RibbonVertex> GetRenderData(Vector3 cameraForward)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 564 |
-| `GetRibbonVertices` | `TrailDataExtended` | `void GetRibbonVertices(List<RibbonVertex> vertices, Vector3 cameraForward)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 455 |
+| `GetRenderData` | `TrailRenderer` | `IReadOnlyList<RibbonVertex> GetRenderData(Vector3 cameraForward)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 563 |
+| `GetRibbonVertices` | `TrailDataExtended` | `void GetRibbonVertices(List<RibbonVertex> vertices, Vector3 cameraForward)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 454 |
 | `GetScaledDeltaTime` | `SlowMotionEffect` | `float GetScaledDeltaTime(float dt)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 471 |
 | `GetSeasonFromProgress` | `SeasonParameters` | `static Season GetSeasonFromProgress(float yearProgress)` | `YamaEngine/VFX/WeatherSystem.cs` | 543 |
 | `GetSeasonTemperature` | `SeasonParameters` | `float GetSeasonTemperature()` | `YamaEngine/VFX/WeatherSystem.cs` | 531 |
@@ -547,7 +547,7 @@
 | `GetValue` | `ModuleInputPin` | `object? GetValue(StackParameterCollection parameters)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 108 |
 | `GetValue` | `ModuleOutputPin` | `object? GetValue(StackParameterCollection parameters)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 147 |
 | `GetVector` | `ModuleData` | `Vector3 GetVector(string key)` | `YamaEngine/VFX/ParticleModules.cs` | 147 |
-| `GetVertices` | `RibbonRenderer` | `IReadOnlyList<RibbonVertex> GetVertices()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 688 |
+| `GetVertices` | `RibbonRenderer` | `IReadOnlyList<RibbonVertex> GetVertices()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 687 |
 | `GetVisibleDecals` | `DecalManager` | `List<DecalComponent> GetVisibleDecals()` | `YamaEngine/VFX/DecalSystem.cs` | 389 |
 | `GetVisibleParticles` | `ParticleSystem` | `void GetVisibleParticles(Vector3 cameraPos, ref Matrix4x4 viewProj, List<int> visibleIndices)` | `YamaEngine/VFX/ParticleSystem.cs` | 1983 |
 | `GetVolumeWeather` | `WeatherSystem` | `WeatherParameters GetVolumeWeather(Vector3 position)` | `YamaEngine/VFX/WeatherSystem.cs` | 642 |
@@ -653,7 +653,7 @@
 | `Invert` | `VignetteEffect` | `bool Invert` | `YamaEngine/VFX/PostProcessSystem.cs` | 404 |
 | `IsActive` | `ScreenEffect` | `bool IsActive` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 31 |
 | `IsActive` | `TrailData` | `bool IsActive` | `YamaEngine/VFX/ParticleSystem.cs` | 373 |
-| `IsActive` | `TrailDataExtended` | `bool IsActive` | `YamaEngine/VFX/BeamTrailSystem.cs` | 386 |
+| `IsActive` | `TrailDataExtended` | `bool IsActive` | `YamaEngine/VFX/BeamTrailSystem.cs` | 385 |
 | `IsAlive` | `Particle` | `bool IsAlive` | `YamaEngine/VFX/ParticleSystem.cs` | 300 |
 | `IsAvailable` | `DLSSQualityPreset` | `bool IsAvailable` | `YamaEngine/VFX/PostProcessSystem.cs` | 848 |
 | `IsBound` | `StackDataInterface` | `bool IsBound` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 460 |
@@ -666,10 +666,10 @@
 | `IsEnabled` | `DecalComponent` | `bool IsEnabled` | `YamaEngine/VFX/DecalSystem.cs` | 112 |
 | `IsEnabled` | `ParticleEmitter` | `bool IsEnabled` | `YamaEngine/VFX/ParticleSystem.cs` | 1270 |
 | `IsEnabled` | `PostProcessVolume` | `bool IsEnabled` | `YamaEngine/VFX/PostProcessSystem.cs` | 108 |
-| `IsEnabled` | `RibbonRenderer` | `bool IsEnabled` | `YamaEngine/VFX/BeamTrailSystem.cs` | 587 |
-| `IsEnabled` | `SplineBeam` | `bool IsEnabled` | `YamaEngine/VFX/BeamTrailSystem.cs` | 702 |
+| `IsEnabled` | `RibbonRenderer` | `bool IsEnabled` | `YamaEngine/VFX/BeamTrailSystem.cs` | 586 |
+| `IsEnabled` | `SplineBeam` | `bool IsEnabled` | `YamaEngine/VFX/BeamTrailSystem.cs` | 701 |
 | `IsEnabled` | `StackEmitter` | `bool IsEnabled` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 766 |
-| `IsEnabled` | `TrailRenderer` | `bool IsEnabled` | `YamaEngine/VFX/BeamTrailSystem.cs` | 532 |
+| `IsEnabled` | `TrailRenderer` | `bool IsEnabled` | `YamaEngine/VFX/BeamTrailSystem.cs` | 531 |
 | `IsEnabled` | `WeatherVolume` | `bool IsEnabled` | `YamaEngine/VFX/WeatherSystem.cs` | 230 |
 | `IsExposed` | `StackParameter` | `bool IsExposed` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 344 |
 | `IsFinished` | `ScreenEffect` | `virtual bool IsFinished` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 49 |
@@ -692,7 +692,7 @@
 | `IsVisible` | `BeamComponent` | `bool IsVisible` | `YamaEngine/VFX/BeamTrailSystem.cs` | 48 |
 | `IsVisible` | `DecalComponent` | `bool IsVisible` | `YamaEngine/VFX/DecalSystem.cs` | 113 |
 | `IsVisible` | `ParticleCullingSystem` | `bool IsVisible(ref Particle particle, Vector3 cameraPos, ref Matrix4x4 viewProj)` | `YamaEngine/VFX/ParticleSystem.cs` | 1522 |
-| `IsVisible` | `SplineBeam` | `bool IsVisible` | `YamaEngine/VFX/BeamTrailSystem.cs` | 703 |
+| `IsVisible` | `SplineBeam` | `bool IsVisible` | `YamaEngine/VFX/BeamTrailSystem.cs` | 702 |
 | `JitterSpread` | `TAAEffect` | `float JitterSpread` | `YamaEngine/VFX/PostProcessSystem.cs` | 738 |
 | `KeyCount` | `ColorCurve` | `int KeyCount` | `YamaEngine/VFX/ParticleSystem.cs` | 236 |
 | `KeyCount` | `FloatCurve` | `int KeyCount` | `YamaEngine/VFX/ParticleSystem.cs` | 206 |
@@ -707,10 +707,10 @@
 | `LastFrameGPUTime` | `ParticleSystem` | `float LastFrameGPUTime` | `YamaEngine/VFX/ParticleSystem.cs` | 1708 |
 | `LastRenderedParticleCount` | `ParticleRenderer` | `int LastRenderedParticleCount` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 319 |
 | `LeafFallAmount` | `SeasonParameters` | `float LeafFallAmount` | `YamaEngine/VFX/WeatherSystem.cs` | 529 |
-| `Length` | `RibbonRenderer` | `float Length` | `YamaEngine/VFX/BeamTrailSystem.cs` | 594 |
+| `Length` | `RibbonRenderer` | `float Length` | `YamaEngine/VFX/BeamTrailSystem.cs` | 593 |
 | `LensDistortionEffect` | `LensDistortionEffect` | `LensDistortionEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 590 |
 | `LensFlareEffect` | `LensFlareEffect` | `LensFlareEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 621 |
-| `Lerp` | `MathHelperExt` | `static float Lerp(float a, float b, float t)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 853 |
+| `Lerp` | `MathHelperExt` | `static float Lerp(float a, float b, float t)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 852 |
 | `Lerp` | `WeatherParameters` | `static WeatherParameters Lerp(WeatherParameters a, WeatherParameters b, float t)` | `YamaEngine/VFX/WeatherSystem.cs` | 114 |
 | `Level` | `ParticleLOD` | `int Level` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 164 |
 | `Level` | `ParticleLODLevel` | `int Level` | `YamaEngine/VFX/ParticleSystem.cs` | 1416 |
@@ -722,7 +722,7 @@
 | `Lifetime` | `DecalComponent` | `float Lifetime` | `YamaEngine/VFX/DecalSystem.cs` | 141 |
 | `Lifetime` | `GPUEmitParameters` | `float Lifetime` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 252 |
 | `Lifetime` | `Particle` | `float Lifetime` | `YamaEngine/VFX/ParticleSystem.cs` | 291 |
-| `Lifetime` | `SplineBeam` | `float Lifetime` | `YamaEngine/VFX/BeamTrailSystem.cs` | 736 |
+| `Lifetime` | `SplineBeam` | `float Lifetime` | `YamaEngine/VFX/BeamTrailSystem.cs` | 735 |
 | `LifetimeMax` | `SpawnModule` | `float LifetimeMax = 2f` | `YamaEngine/VFX/ParticleModules.cs` | 196 |
 | `LifetimeMin` | `SpawnModule` | `float LifetimeMin = 1f` | `YamaEngine/VFX/ParticleModules.cs` | 194 |
 | `LifetimeModule` | `LifetimeModule` | `LifetimeModule(float minLife = 1f, float maxLife = 1f)` | `YamaEngine/VFX/ParticleSystem.cs` | 580 |
@@ -753,8 +753,8 @@
 | `MasterChain` | `PostProcessManager` | `PostProcessChain MasterChain` | `YamaEngine/VFX/PostProcessSystem.cs` | 1095 |
 | `Material` | `DecalComponent` | `DecalMaterial Material` | `YamaEngine/VFX/DecalSystem.cs` | 134 |
 | `Material` | `ParticleRenderer` | `object? Material` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 301 |
-| `Material` | `RibbonRenderer` | `string Material` | `YamaEngine/VFX/BeamTrailSystem.cs` | 588 |
-| `Material` | `TrailRenderer` | `string Material` | `YamaEngine/VFX/BeamTrailSystem.cs` | 533 |
+| `Material` | `RibbonRenderer` | `string Material` | `YamaEngine/VFX/BeamTrailSystem.cs` | 587 |
+| `Material` | `TrailRenderer` | `string Material` | `YamaEngine/VFX/BeamTrailSystem.cs` | 532 |
 | `MaterialAsset` | `DecalComponent` | `string MaterialAsset` | `YamaEngine/VFX/DecalSystem.cs` | 135 |
 | `MaterialAsset` | `ParticleEmitter` | `string MaterialAsset` | `YamaEngine/VFX/ParticleSystem.cs` | 1291 |
 | `Matrix` | `BoundingFrustum` | `Matrix4x4 Matrix` | `YamaEngine/VFX/ParticleSystem.cs` | 1469 |
@@ -848,12 +848,12 @@
 | `Name` | `ParticleModule` | `string Name = "Module"` | `YamaEngine/VFX/ParticleModules.cs` | 160 |
 | `Name` | `ParticleRenderer` | `string Name = "ParticleRenderer"` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 283 |
 | `Name` | `PostProcessVolume` | `string Name` | `YamaEngine/VFX/PostProcessSystem.cs` | 106 |
-| `Name` | `RibbonRenderer` | `string Name` | `YamaEngine/VFX/BeamTrailSystem.cs` | 586 |
-| `Name` | `SplineBeam` | `string Name` | `YamaEngine/VFX/BeamTrailSystem.cs` | 701 |
+| `Name` | `RibbonRenderer` | `string Name` | `YamaEngine/VFX/BeamTrailSystem.cs` | 585 |
+| `Name` | `SplineBeam` | `string Name` | `YamaEngine/VFX/BeamTrailSystem.cs` | 700 |
 | `Name` | `StackParameter` | `string Name` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 338 |
 | `Name` | `TextureAtlas` | `string Name = ""` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 105 |
 | `Name` | `TextureAtlasEntry` | `string Name = ""` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 143 |
-| `Name` | `TrailRenderer` | `string Name` | `YamaEngine/VFX/BeamTrailSystem.cs` | 531 |
+| `Name` | `TrailRenderer` | `string Name` | `YamaEngine/VFX/BeamTrailSystem.cs` | 530 |
 | `Name` | `WeatherVolume` | `string Name` | `YamaEngine/VFX/WeatherSystem.cs` | 228 |
 | `NativeResource` | `RenderTexture` | `object NativeResource` | `YamaEngine/VFX/PostProcessSystem.cs` | 72 |
 | `NearFocusEnd` | `DepthOfFieldEffect` | `float NearFocusEnd` | `YamaEngine/VFX/PostProcessSystem.cs` | 429 |
@@ -861,17 +861,17 @@
 | `NearTransitionWidth` | `DepthOfFieldEffect` | `float NearTransitionWidth` | `YamaEngine/VFX/PostProcessSystem.cs` | 438 |
 | `NeedsCountReadback` | `GPUParticleSystem` | `bool NeedsCountReadback` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 213 |
 | `NoiseFrequency` | `BeamComponent` | `float NoiseFrequency` | `YamaEngine/VFX/BeamTrailSystem.cs` | 80 |
-| `NoiseFrequency` | `SplineBeam` | `float NoiseFrequency` | `YamaEngine/VFX/BeamTrailSystem.cs` | 725 |
+| `NoiseFrequency` | `SplineBeam` | `float NoiseFrequency` | `YamaEngine/VFX/BeamTrailSystem.cs` | 724 |
 | `NoiseScale` | `HeatDistortionEffect` | `float NoiseScale` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 549 |
 | `NoiseScale` | `ScreenTransitionEffect` | `float NoiseScale` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 607 |
-| `NoiseSeed` | `SplineBeam` | `float NoiseSeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 727 |
+| `NoiseSeed` | `SplineBeam` | `float NoiseSeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 726 |
 | `NoiseSpeed` | `BeamComponent` | `float NoiseSpeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 81 |
 | `NoiseSpeed` | `HeatDistortionEffect` | `float NoiseSpeed` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 550 |
-| `NoiseSpeed` | `SplineBeam` | `float NoiseSpeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 726 |
+| `NoiseSpeed` | `SplineBeam` | `float NoiseSpeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 725 |
 | `NoiseStrength` | `BeamComponent` | `float NoiseStrength` | `YamaEngine/VFX/BeamTrailSystem.cs` | 79 |
-| `NoiseStrength` | `SplineBeam` | `float NoiseStrength` | `YamaEngine/VFX/BeamTrailSystem.cs` | 724 |
+| `NoiseStrength` | `SplineBeam` | `float NoiseStrength` | `YamaEngine/VFX/BeamTrailSystem.cs` | 723 |
 | `NoiseTexture` | `HeatDistortionEffect` | `string NoiseTexture` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 551 |
-| `Normal` | `RibbonVertex` | `Vector3 Normal` | `YamaEngine/VFX/BeamTrailSystem.cs` | 519 |
+| `Normal` | `RibbonVertex` | `Vector3 Normal` | `YamaEngine/VFX/BeamTrailSystem.cs` | 518 |
 | `NormalColor` | `DamageIndicator` | `Vector4 NormalColor` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 79 |
 | `NormalIntensity` | `DecalMaterial` | `float NormalIntensity` | `YamaEngine/VFX/DecalSystem.cs` | 73 |
 | `NormalTexture` | `DecalMaterial` | `string NormalTexture` | `YamaEngine/VFX/DecalSystem.cs` | 61 |
@@ -941,18 +941,18 @@
 | `PlaneHeight` | `ParticleEmitter` | `float PlaneHeight` | `YamaEngine/VFX/ParticleSystem.cs` | 1278 |
 | `PlaneWidth` | `ParticleEmitter` | `float PlaneWidth` | `YamaEngine/VFX/ParticleSystem.cs` | 1277 |
 | `Play` | `ParticleSystem` | `void Play()` | `YamaEngine/VFX/ParticleSystem.cs` | 1771 |
-| `PointCount` | `TrailDataExtended` | `int PointCount` | `YamaEngine/VFX/BeamTrailSystem.cs` | 385 |
+| `PointCount` | `TrailDataExtended` | `int PointCount` | `YamaEngine/VFX/BeamTrailSystem.cs` | 384 |
 | `PointLifetime` | `TrailDataExtended` | `float PointLifetime` | `YamaEngine/VFX/BeamTrailSystem.cs` | 380 |
 | `Points` | `TrailData` | `TrailPoint[] Points` | `YamaEngine/VFX/ParticleSystem.cs` | 369 |
 | `Pool` | `ParticleSystem` | `ParticlePool Pool` | `YamaEngine/VFX/ParticleSystem.cs` | 1693 |
 | `PoolCount` | `DecalManager` | `int PoolCount` | `YamaEngine/VFX/DecalSystem.cs` | 298 |
 | `Position` | `AttractorModule` | `Vector3 Position = Vector3.Zero` | `YamaEngine/VFX/ParticleModules.cs` | 580 |
-| `Position` | `BeamPoint` | `Vector3 Position` | `YamaEngine/VFX/BeamTrailSystem.cs` | 839 |
+| `Position` | `BeamPoint` | `Vector3 Position` | `YamaEngine/VFX/BeamTrailSystem.cs` | 838 |
 | `Position` | `DecalActor` | `Vector3 Position` | `YamaEngine/VFX/DecalSystem.cs` | 238 |
 | `Position` | `DecalComponent` | `Vector3 Position` | `YamaEngine/VFX/DecalSystem.cs` | 116 |
 | `Position` | `GPUEmitParameters` | `Vector3 Position` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 246 |
 | `Position` | `Particle` | `Vector3 Position` | `YamaEngine/VFX/ParticleSystem.cs` | 271 |
-| `Position` | `RibbonVertex` | `Vector3 Position` | `YamaEngine/VFX/BeamTrailSystem.cs` | 516 |
+| `Position` | `RibbonVertex` | `Vector3 Position` | `YamaEngine/VFX/BeamTrailSystem.cs` | 515 |
 | `Position` | `TrailPoint` | `Vector3 Position` | `YamaEngine/VFX/ParticleSystem.cs` | 360 |
 | `Position` | `WaterDroplet` | `Vector2 Position` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 702 |
 | `Position` | `WeatherVolume` | `Vector3 Position` | `YamaEngine/VFX/WeatherSystem.cs` | 233 |
@@ -978,8 +978,8 @@
 | `PulseIntensity` | `DamageIndicator` | `float PulseIntensity` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 67 |
 | `PulseInterval` | `BeamEmitter` | `float PulseInterval` | `YamaEngine/VFX/BeamTrailSystem.cs` | 242 |
 | `PulseSpeed` | `DamageIndicator` | `float PulseSpeed` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 66 |
-| `PulseSpeed` | `SplineBeam` | `float PulseSpeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 721 |
-| `PulsingWidth` | `SplineBeam` | `bool PulsingWidth` | `YamaEngine/VFX/BeamTrailSystem.cs` | 720 |
+| `PulseSpeed` | `SplineBeam` | `float PulseSpeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 720 |
+| `PulsingWidth` | `SplineBeam` | `bool PulsingWidth` | `YamaEngine/VFX/BeamTrailSystem.cs` | 719 |
 | `Quadratic` | `DragModule` | `bool Quadratic` | `YamaEngine/VFX/ParticleSystem.cs` | 746 |
 | `QuadraticDrag` | `DragModule` | `float QuadraticDrag` | `YamaEngine/VFX/ParticleSystem.cs` | 740 |
 | `Quality` | `SSAOEffect` | `int Quality` | `YamaEngine/VFX/PostProcessSystem.cs` | 505 |
@@ -1093,14 +1093,14 @@
 | `Reset` | `StackEmitter` | `void Reset()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 879 |
 | `Reset` | `StackParameter` | `void Reset()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 370 |
 | `Reset` | `TrailData` | `void Reset()` | `YamaEngine/VFX/ParticleSystem.cs` | 398 |
-| `Reset` | `TrailDataExtended` | `void Reset()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 445 |
+| `Reset` | `TrailDataExtended` | `void Reset()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 444 |
 | `Reset` | `TrailModule` | `override void Reset()` | `YamaEngine/VFX/ParticleSystem.cs` | 1148 |
 | `ResetAccumulation` | `SnowEffect` | `void ResetAccumulation()` | `YamaEngine/VFX/WeatherSystem.cs` | 317 |
 | `ResetAge` | `DecalComponent` | `void ResetAge()` | `YamaEngine/VFX/DecalSystem.cs` | 219 |
 | `ResetAll` | `StackParameterCollection` | `void ResetAll()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 419 |
 | `ResetStats` | `ParticleCullingSystem` | `void ResetStats()` | `YamaEngine/VFX/ParticleSystem.cs` | 1550 |
-| `ResetTrail` | `TrailRenderer` | `void ResetTrail()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 571 |
-| `ResetUpdateTimer` | `TrailDataExtended` | `void ResetUpdateTimer()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 442 |
+| `ResetTrail` | `TrailRenderer` | `void ResetTrail()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 570 |
+| `ResetUpdateTimer` | `TrailDataExtended` | `void ResetUpdateTimer()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 441 |
 | `Response` | `CollisionModule` | `VFXCollisionResponse Response = VFXCollisionResponse.Bounce` | `YamaEngine/VFX/ParticleSystem.cs` | 856 |
 | `Right` | `DecalComponent` | `Vector3 Right` | `YamaEngine/VFX/DecalSystem.cs` | 120 |
 | `RippleLifetime` | `RainEffect` | `float RippleLifetime` | `YamaEngine/VFX/WeatherSystem.cs` | 270 |
@@ -1150,12 +1150,12 @@
 | `ScreenTransitionEffect` | `ScreenTransitionEffect` | `ScreenTransitionEffect()` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 616 |
 | `ScreenWidth` | `PostProcessRenderContext` | `int ScreenWidth` | `YamaEngine/VFX/PostProcessSystem.cs` | 51 |
 | `ScrollSpeed` | `NoiseModule` | `float ScrollSpeed = 1f` | `YamaEngine/VFX/ParticleModules.cs` | 383 |
-| `ScrollSpeed` | `SplineBeam` | `float ScrollSpeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 730 |
+| `ScrollSpeed` | `SplineBeam` | `float ScrollSpeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 729 |
 | `Season` | `WeatherSystem` | `SeasonParameters Season` | `YamaEngine/VFX/WeatherSystem.cs` | 593 |
 | `SecondaryAxis` | `OrbitModule` | `Vector3 SecondaryAxis = Vector3.UnitX` | `YamaEngine/VFX/ParticleModules.cs` | 534 |
 | `SecondarySpeed` | `OrbitModule` | `float SecondarySpeed = 0.5f` | `YamaEngine/VFX/ParticleModules.cs` | 536 |
-| `Segments` | `RibbonRenderer` | `int Segments` | `YamaEngine/VFX/BeamTrailSystem.cs` | 595 |
-| `Segments` | `SplineBeam` | `int Segments` | `YamaEngine/VFX/BeamTrailSystem.cs` | 707 |
+| `Segments` | `RibbonRenderer` | `int Segments` | `YamaEngine/VFX/BeamTrailSystem.cs` | 594 |
+| `Segments` | `SplineBeam` | `int Segments` | `YamaEngine/VFX/BeamTrailSystem.cs` | 706 |
 | `SelectLOD` | `ParticleRenderer` | `int SelectLOD(float cameraDistance)` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 418 |
 | `SetActiveCount` | `ParticleEmitter` | `void SetActiveCount(int count)` | `YamaEngine/VFX/ParticleSystem.cs` | 1397 |
 | `SetArray` | `ArrayDataInterface` | `void SetArray(Array? array)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 488 |
@@ -1186,7 +1186,7 @@
 | `ShockwaveRadius` | `RadialBlurEffect` | `float ShockwaveRadius` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 491 |
 | `ShockwaveSpeed` | `RadialBlurEffect` | `float ShockwaveSpeed` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 493 |
 | `ShockwaveWidth` | `RadialBlurEffect` | `float ShockwaveWidth` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 492 |
-| `ShouldAddPoint` | `TrailDataExtended` | `bool ShouldAddPoint()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 440 |
+| `ShouldAddPoint` | `TrailDataExtended` | `bool ShouldAddPoint()` | `YamaEngine/VFX/BeamTrailSystem.cs` | 439 |
 | `Simulate` | `GPUParticleSystem` | `void Simulate(float deltaTime)` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 228 |
 | `SimulationSpace` | `ModuleData` | `ParticleSimulationSpace SimulationSpace` | `YamaEngine/VFX/ParticleModules.cs` | 138 |
 | `SimulationSpace` | `ParticleEmitter` | `ParticleSimulationSpace SimulationSpace` | `YamaEngine/VFX/ParticleSystem.cs` | 1284 |
@@ -1294,10 +1294,10 @@
 | `TemporalFilter` | `SSAOEffect` | `bool TemporalFilter` | `YamaEngine/VFX/PostProcessSystem.cs` | 508 |
 | `TemporalFilter` | `SSREffect` | `bool TemporalFilter` | `YamaEngine/VFX/PostProcessSystem.cs` | 538 |
 | `Texture` | `BeamComponent` | `string Texture` | `YamaEngine/VFX/BeamTrailSystem.cs` | 63 |
-| `Texture` | `RibbonRenderer` | `string Texture` | `YamaEngine/VFX/BeamTrailSystem.cs` | 589 |
-| `Texture` | `SplineBeam` | `string Texture` | `YamaEngine/VFX/BeamTrailSystem.cs` | 714 |
+| `Texture` | `RibbonRenderer` | `string Texture` | `YamaEngine/VFX/BeamTrailSystem.cs` | 588 |
+| `Texture` | `SplineBeam` | `string Texture` | `YamaEngine/VFX/BeamTrailSystem.cs` | 713 |
 | `Texture` | `TextureAtlas` | `object? Texture` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 117 |
-| `Texture` | `TrailRenderer` | `string Texture` | `YamaEngine/VFX/BeamTrailSystem.cs` | 534 |
+| `Texture` | `TrailRenderer` | `string Texture` | `YamaEngine/VFX/BeamTrailSystem.cs` | 533 |
 | `TextureDataInterface` | `TextureDataInterface` | `TextureDataInterface()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 572 |
 | `TextureTiling` | `RibbonModule` | `float TextureTiling = 1f` | `YamaEngine/VFX/ParticleModules.cs` | 483 |
 | `Thickness` | `SSAOEffect` | `float Thickness` | `YamaEngine/VFX/PostProcessSystem.cs` | 504 |
@@ -1326,7 +1326,7 @@
 | `TotalKilledThisFrame` | `ParticleSystem` | `int TotalKilledThisFrame` | `YamaEngine/VFX/ParticleSystem.cs` | 1707 |
 | `TotalSpawnedThisFrame` | `ParticleSystem` | `int TotalSpawnedThisFrame` | `YamaEngine/VFX/ParticleSystem.cs` | 1706 |
 | `TraceBehind` | `SSREffect` | `bool TraceBehind` | `YamaEngine/VFX/PostProcessSystem.cs` | 541 |
-| `Trail` | `TrailRenderer` | `TrailDataExtended Trail` | `YamaEngine/VFX/BeamTrailSystem.cs` | 546 |
+| `Trail` | `TrailRenderer` | `TrailDataExtended Trail` | `YamaEngine/VFX/BeamTrailSystem.cs` | 545 |
 | `TrailData` | `TrailData` | `TrailData(int maxPoints)` | `YamaEngine/VFX/ParticleSystem.cs` | 375 |
 | `TrailLifetime` | `TrailModule` | `float TrailLifetime = 0.5f` | `YamaEngine/VFX/ParticleSystem.cs` | 1106 |
 | `TrailModule` | `TrailModule` | `TrailModule()` | `YamaEngine/VFX/ParticleSystem.cs` | 1113 |
@@ -1355,8 +1355,8 @@
 | `Type` | `ScreenTransitionEffect` | `TransitionType Type` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 601 |
 | `Type` | `StackParameter` | `StackParameterType Type` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 340 |
 | `Type` | `WeatherParameters` | `WeatherType Type` | `YamaEngine/VFX/WeatherSystem.cs` | 69 |
-| `UV` | `BeamPoint` | `Vector2 UV` | `YamaEngine/VFX/BeamTrailSystem.cs` | 842 |
-| `UV` | `RibbonVertex` | `Vector2 UV` | `YamaEngine/VFX/BeamTrailSystem.cs` | 517 |
+| `UV` | `BeamPoint` | `Vector2 UV` | `YamaEngine/VFX/BeamTrailSystem.cs` | 841 |
+| `UV` | `RibbonVertex` | `Vector2 UV` | `YamaEngine/VFX/BeamTrailSystem.cs` | 516 |
 | `UVOffset` | `TextureAtlasEntry` | `Vector2 UVOffset` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 145 |
 | `UVScale` | `TextureAtlasEntry` | `Vector2 UVScale` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 147 |
 | `Unbind` | `ArrayDataInterface` | `override void Unbind()` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 505 |
@@ -1396,9 +1396,9 @@
 | `Update` | `SizeModule` | `override void Update(ref Particle particle, float deltaTime, ModuleData data)` | `YamaEngine/VFX/ParticleModules.cs` | 317 |
 | `Update` | `SlowMotionEffect` | `override void Update(float dt)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 436 |
 | `Update` | `SnowEffect` | `void Update(float dt, float intensity)` | `YamaEngine/VFX/WeatherSystem.cs` | 305 |
-| `Update` | `SplineBeam` | `void Update(float dt)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 820 |
-| `Update` | `TrailDataExtended` | `void Update(float dt)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 418 |
-| `Update` | `TrailRenderer` | `void Update(float dt, Vector3 currentPosition, Vector4 color, float width, Vector3 cameraForward)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 550 |
+| `Update` | `SplineBeam` | `void Update(float dt)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 819 |
+| `Update` | `TrailDataExtended` | `void Update(float dt)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 417 |
+| `Update` | `TrailRenderer` | `void Update(float dt, Vector3 currentPosition, Vector4 color, float width, Vector3 cameraForward)` | `YamaEngine/VFX/BeamTrailSystem.cs` | 549 |
 | `Update` | `WaterDroplet` | `override void Update(float dt)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 753 |
 | `Update` | `WeatherSystem` | `void Update(float dt, Vector3? cameraPosition = null)` | `YamaEngine/VFX/WeatherSystem.cs` | 660 |
 | `Update` | `WindSystem` | `void Update(float dt)` | `YamaEngine/VFX/WeatherSystem.cs` | 477 |
@@ -1425,7 +1425,7 @@
 | `UpdateParticle` | `VelocityModule` | `override void UpdateParticle(ref Particle particle, float dt, float randomSeed)` | `YamaEngine/VFX/ParticleSystem.cs` | 661 |
 | `UpdateParticles` | `ModulePipeline` | `void UpdateParticles(Particle[] particles, int count, float deltaTime)` | `YamaEngine/VFX/ParticleModules.cs` | 822 |
 | `UseBox` | `WeatherVolume` | `bool UseBox` | `YamaEngine/VFX/WeatherSystem.cs` | 236 |
-| `UseColorOverLife` | `TrailDataExtended` | `bool UseColorOverLife` | `YamaEngine/VFX/BeamTrailSystem.cs` | 394 |
+| `UseColorOverLife` | `TrailDataExtended` | `bool UseColorOverLife` | `YamaEngine/VFX/BeamTrailSystem.cs` | 393 |
 | `UseCurve` | `ColorModule` | `bool UseCurve = false` | `YamaEngine/VFX/ParticleModules.cs` | 241 |
 | `UseCurve` | `SizeModule` | `bool UseCurve = false` | `YamaEngine/VFX/ParticleModules.cs` | 299 |
 | `UseDepthNormals` | `SSAOEffect` | `bool UseDepthNormals` | `YamaEngine/VFX/PostProcessSystem.cs` | 506 |
@@ -1441,7 +1441,7 @@
 | `UseRandomRange` | `LifetimeModule` | `bool UseRandomRange` | `YamaEngine/VFX/ParticleSystem.cs` | 578 |
 | `UseSimplifiedShader` | `ParticleLOD` | `bool UseSimplifiedShader = false` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 170 |
 | `UseTextureArray` | `TextureAtlas` | `bool UseTextureArray = false` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 121 |
-| `UseWidthOverLife` | `TrailDataExtended` | `bool UseWidthOverLife` | `YamaEngine/VFX/BeamTrailSystem.cs` | 395 |
+| `UseWidthOverLife` | `TrailDataExtended` | `bool UseWidthOverLife` | `YamaEngine/VFX/BeamTrailSystem.cs` | 394 |
 | `UseWorldCollision` | `CollisionModule` | `bool UseWorldCollision` | `YamaEngine/VFX/ParticleSystem.cs` | 861 |
 | `Utilization` | `ParticlePool` | `float Utilization` | `YamaEngine/VFX/ParticleSystem.cs` | 1573 |
 | `Value` | `ModuleOutputPin` | `object? Value` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 138 |
@@ -1458,7 +1458,7 @@
 | `Velocity` | `WaterDroplet` | `float Velocity` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 707 |
 | `VelocityModule` | `VelocityModule` | `VelocityModule(float speed = 1f)` | `YamaEngine/VFX/ParticleSystem.cs` | 625 |
 | `Version` | `StackModule` | `int Version` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 634 |
-| `VertexCount` | `RibbonRenderer` | `int VertexCount` | `YamaEngine/VFX/BeamTrailSystem.cs` | 592 |
+| `VertexCount` | `RibbonRenderer` | `int VertexCount` | `YamaEngine/VFX/BeamTrailSystem.cs` | 591 |
 | `ViewProjection` | `PostProcessRenderContext` | `Matrix4x4 ViewProjection` | `YamaEngine/VFX/PostProcessSystem.cs` | 55 |
 | `VignetteBoost` | `SlowMotionEffect` | `float VignetteBoost` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 412 |
 | `VignetteEffect` | `VignetteEffect` | `VignetteEffect()` | `YamaEngine/VFX/PostProcessSystem.cs` | 407 |
@@ -1470,34 +1470,34 @@
 | `VolumetricFogScattering` | `FogEffect` | `float VolumetricFogScattering` | `YamaEngine/VFX/WeatherSystem.cs` | 333 |
 | `WaterDropletEffect` | `WaterDroplet` | `WaterDropletEffect()` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 724 |
 | `WaterDroplets` | `ScreenEffectManager` | `WaterDropletEffect WaterDroplets` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 828 |
-| `WaveAmplitude` | `RibbonRenderer` | `float WaveAmplitude` | `YamaEngine/VFX/BeamTrailSystem.cs` | 600 |
-| `WaveFrequency` | `RibbonRenderer` | `float WaveFrequency` | `YamaEngine/VFX/BeamTrailSystem.cs` | 601 |
-| `WaveSpeed` | `RibbonRenderer` | `float WaveSpeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 602 |
+| `WaveAmplitude` | `RibbonRenderer` | `float WaveAmplitude` | `YamaEngine/VFX/BeamTrailSystem.cs` | 599 |
+| `WaveFrequency` | `RibbonRenderer` | `float WaveFrequency` | `YamaEngine/VFX/BeamTrailSystem.cs` | 600 |
+| `WaveSpeed` | `RibbonRenderer` | `float WaveSpeed` | `YamaEngine/VFX/BeamTrailSystem.cs` | 601 |
 | `Weather` | `WeatherVolume` | `WeatherParameters Weather` | `YamaEngine/VFX/WeatherSystem.cs` | 239 |
 | `WhiteFlash` | `ScreenFlashEffect` | `void WhiteFlash(float intensity = 1f, float duration = 0.5f)` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 203 |
 | `Width` | `BeamComponent` | `float Width` | `YamaEngine/VFX/BeamTrailSystem.cs` | 57 |
-| `Width` | `BeamPoint` | `float Width` | `YamaEngine/VFX/BeamTrailSystem.cs` | 840 |
+| `Width` | `BeamPoint` | `float Width` | `YamaEngine/VFX/BeamTrailSystem.cs` | 839 |
 | `Width` | `RadialBlurEffect` | `float Width` | `YamaEngine/VFX/ScreenEffectSystem.cs` | 485 |
 | `Width` | `RenderTexture` | `int Width` | `YamaEngine/VFX/PostProcessSystem.cs` | 69 |
 | `Width` | `RibbonModule` | `float Width = 0.1f` | `YamaEngine/VFX/ParticleModules.cs` | 475 |
-| `Width` | `RibbonRenderer` | `float Width` | `YamaEngine/VFX/BeamTrailSystem.cs` | 593 |
-| `Width` | `SplineBeam` | `float Width` | `YamaEngine/VFX/BeamTrailSystem.cs` | 710 |
+| `Width` | `RibbonRenderer` | `float Width` | `YamaEngine/VFX/BeamTrailSystem.cs` | 592 |
+| `Width` | `SplineBeam` | `float Width` | `YamaEngine/VFX/BeamTrailSystem.cs` | 709 |
 | `Width` | `TextureAtlas` | `int Width = 512` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 107 |
 | `Width` | `TextureAtlasEntry` | `int Width` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 149 |
 | `Width` | `TrailPoint` | `float Width` | `YamaEngine/VFX/ParticleSystem.cs` | 361 |
 | `WidthEnd` | `BeamComponent` | `float WidthEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 59 |
-| `WidthEnd` | `SplineBeam` | `float WidthEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 719 |
-| `WidthEnd` | `TrailDataExtended` | `float WidthEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 390 |
-| `WidthMultiplier` | `TrailDataExtended` | `float WidthMultiplier` | `YamaEngine/VFX/BeamTrailSystem.cs` | 393 |
-| `WidthMultiplier` | `TrailRenderer` | `float WidthMultiplier` | `YamaEngine/VFX/BeamTrailSystem.cs` | 535 |
-| `WidthOverLength` | `SplineBeam` | `bool WidthOverLength` | `YamaEngine/VFX/BeamTrailSystem.cs` | 717 |
-| `WidthOverLifeEnd` | `TrailRenderer` | `float WidthOverLifeEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 543 |
-| `WidthOverLifeStart` | `TrailRenderer` | `float WidthOverLifeStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 542 |
+| `WidthEnd` | `SplineBeam` | `float WidthEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 718 |
+| `WidthEnd` | `TrailDataExtended` | `float WidthEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 389 |
+| `WidthMultiplier` | `TrailDataExtended` | `float WidthMultiplier` | `YamaEngine/VFX/BeamTrailSystem.cs` | 392 |
+| `WidthMultiplier` | `TrailRenderer` | `float WidthMultiplier` | `YamaEngine/VFX/BeamTrailSystem.cs` | 534 |
+| `WidthOverLength` | `SplineBeam` | `bool WidthOverLength` | `YamaEngine/VFX/BeamTrailSystem.cs` | 716 |
+| `WidthOverLifeEnd` | `TrailRenderer` | `float WidthOverLifeEnd` | `YamaEngine/VFX/BeamTrailSystem.cs` | 542 |
+| `WidthOverLifeStart` | `TrailRenderer` | `float WidthOverLifeStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 541 |
 | `WidthScale` | `RibbonModule` | `float WidthScale = 1f` | `YamaEngine/VFX/ParticleModules.cs` | 477 |
 | `WidthStart` | `BeamComponent` | `float WidthStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 58 |
-| `WidthStart` | `SplineBeam` | `float WidthStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 718 |
-| `WidthStart` | `TrailDataExtended` | `float WidthStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 389 |
-| `WidthTaper` | `RibbonRenderer` | `float WidthTaper` | `YamaEngine/VFX/BeamTrailSystem.cs` | 596 |
+| `WidthStart` | `SplineBeam` | `float WidthStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 717 |
+| `WidthStart` | `TrailDataExtended` | `float WidthStart` | `YamaEngine/VFX/BeamTrailSystem.cs` | 388 |
+| `WidthTaper` | `RibbonRenderer` | `float WidthTaper` | `YamaEngine/VFX/BeamTrailSystem.cs` | 595 |
 | `Wind` | `GPUSimParameters` | `Vector3 Wind` | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 265 |
 | `Wind` | `ModuleData` | `Vector3 Wind` | `YamaEngine/VFX/ParticleModules.cs` | 124 |
 | `Wind` | `WeatherSystem` | `WindSystem Wind` | `YamaEngine/VFX/WeatherSystem.cs` | 586 |
@@ -1512,7 +1512,7 @@
 | `WorldGravity` | `GravityModule` | `bool WorldGravity` | `YamaEngine/VFX/ParticleSystem.cs` | 716 |
 | `WorldPosition` | `ParticleSystem` | `Vector3 WorldPosition` | `YamaEngine/VFX/ParticleSystem.cs` | 1702 |
 | `WorldRotation` | `ParticleSystem` | `Quaternion WorldRotation` | `YamaEngine/VFX/ParticleSystem.cs` | 1703 |
-| `WorldSpaceTrail` | `TrailRenderer` | `bool WorldSpaceTrail` | `YamaEngine/VFX/BeamTrailSystem.cs` | 537 |
+| `WorldSpaceTrail` | `TrailRenderer` | `bool WorldSpaceTrail` | `YamaEngine/VFX/BeamTrailSystem.cs` | 536 |
 | `YearProgress` | `SeasonParameters` | `float YearProgress` | `YamaEngine/VFX/WeatherSystem.cs` | 517 |
 | `_updateTimer` | `TrailModule` | `float _updateTimer` | `YamaEngine/VFX/ParticleSystem.cs` | 1109 |
 | `name` | `StackParameterCollection` | `T GetParameterValue<T>(string name)` | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 398 |

@@ -7,36 +7,41 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 1 |
-| 类型声明 | 1 |
-| 公开/受保护成员 | 1 |
-| 源码行数 | 242 |
+| C# 文件 | 2 |
+| 类型声明 | 2 |
+| 公开/受保护成员 | 2 |
+| 源码行数 | 482 |
 | 命名空间 | 1 |
-| 外部 using 命名空间 | 4 |
+| 外部 using 命名空间 | 7 |
 | 平均成员/类型 | 1.0 |
 
 ---
 
 ## 结构画像
 
-本组共 1 个类型声明，类型形态分布：`class` 1。
-公开/受保护成员 1 个，平均每个类型 1.0 个。
-命名空间分布：`YamaCLI` 1。
+本组共 2 个类型声明，类型形态分布：`class` 2。
+公开/受保护成员 2 个，平均每个类型 1.0 个。
+命名空间分布：`YamaCLI` 2。
 
 ## 文件清单（按行数降序）
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaCLI/Program.cs` | 242 | 1 | 1 |
+| `YamaCLI/Program.cs` | 244 | 1 | 1 |
+| `YamaCLI/ExportCommand.cs` | 238 | 1 | 1 |
 
 ## 行数最高的十个文件
 
-- `YamaCLI/Program.cs` — 242 行
+- `YamaCLI/Program.cs` — 244 行
+- `YamaCLI/ExportCommand.cs` — 238 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
+| `System.Security.Cryptography` | 1 |
+| `System.Text.Json` | 1 |
+| `System.Text.Json.Nodes` | 1 |
 | `YamaEngine.Assets` | 1 |
 | `YamaEngine.Core` | 1 |
 | `YamaEngine.Projects` | 1 |
@@ -55,4 +60,5 @@
 
 | 类型 | 类别 | 成员数 | 源文件 | 行 |
 | --- | --- | ---: | --- | ---: |
+| `ExportCommand` | `class` | 1 | `YamaCLI/ExportCommand.cs` | 15 |
 | `Program` | `class` | 1 | `YamaCLI/Program.cs` | 12 |

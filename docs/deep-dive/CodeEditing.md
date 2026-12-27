@@ -10,7 +10,7 @@
 | C# 文件 | 8 |
 | 类型声明 | 74 |
 | 公开/受保护成员 | 557 |
-| 源码行数 | 5589 |
+| 源码行数 | 5587 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 17 |
 | 平均成员/类型 | 7.53 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/CodeEditing/CodeEditorView.cs` | 2164 | 15 | 206 |
+| `YamaEngine/CodeEditing/CodeEditorView.cs` | 2162 | 15 | 206 |
 | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 675 | 13 | 60 |
 | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 651 | 9 | 39 |
 | `YamaEngine/CodeEditing/CodeDebugger.cs` | 558 | 10 | 70 |
@@ -38,7 +38,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/CodeEditing/CodeEditorView.cs` — 2164 行
+- `YamaEngine/CodeEditing/CodeEditorView.cs` — 2162 行
 - `YamaEngine/CodeEditing/CodeEditorCore.cs` — 675 行
 - `YamaEngine/CodeEditing/IntelliSenseEngine.cs` — 651 行
 - `YamaEngine/CodeEditing/CodeDebugger.cs` — 558 行
@@ -137,7 +137,7 @@
 | `TextChangedEventArgs` | `class` | 3 | `YamaEngine/CodeEditing/CodeEditorView.cs` | 474 |
 | `RelayCommand` | `class` | 6 | `YamaEngine/CodeEditing/CodeEditorView.cs` | 486 |
 | `TextEditorControl` | `class` | 76 | `YamaEngine/CodeEditing/CodeEditorView.cs` | 518 |
-| `CodeEditorViewModel` | `class` | 56 | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1568 |
+| `CodeEditorViewModel` | `class` | 56 | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1566 |
 | `SearchStateData` | `class` | 9 | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 34 |
 | `CodeEditorViewModelAdvanced` | `class` | 37 | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 51 |
 | `TextEditorControlDescription` | `class` | 40 | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 359 |

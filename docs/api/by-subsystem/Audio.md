@@ -11,7 +11,7 @@
 | 类型声明 | 389 |
 | 公开/受保护成员 | 2916 |
 | 带 XML/行注释的类型 | 329 |
-| 源码行数（含注释与空行） | 32486 |
+| 源码行数（含注释与空行） | 32482 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -7302,7 +7302,7 @@
 
 ### 源文件 `YamaEngine/Audio/VorbisDecoder.cs`
 
-该文件 2389 行；下列 4 个类型声明。
+该文件 2385 行；下列 4 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.IO`, `System.Linq`, `System.Text`
 
 #### `YamaEngine.Audio.VorbisDecoder`
@@ -7422,9 +7422,9 @@
 | `static void MdctButterflies(MdctLookup init, float[] x, int xOff, int points)` | 1674 |  |
 | `static void MdctBitreverse(MdctLookup init, float[] x, int xOff)` | 1694 |  |
 | `void MdctBackward(MdctLookup init, float[] input, int inOff, float[] output, int outOff)` | 1747 |  |
-| `int BlockFlag, WindowType, TransformType, Mapping` | 2183 |  |
-| `static void IMDCT(double[] input, double[] output, int N)` | 2357 | summary> |
-| `static double[] VorbisWindow(int N)` | 2378 | summary> |
+| `int BlockFlag, WindowType, TransformType, Mapping` | 2179 |  |
+| `static void IMDCT(double[] input, double[] output, int N)` | 2353 | summary> |
+| `static double[] VorbisWindow(int N)` | 2374 | summary> |
 
 ### 源文件 `YamaEngine/Audio/WasapiAudioOutput.cs`
 

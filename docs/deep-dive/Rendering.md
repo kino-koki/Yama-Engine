@@ -10,7 +10,7 @@
 | C# 文件 | 127 |
 | 类型声明 | 1165 |
 | 公开/受保护成员 | 9316 |
-| 源码行数 | 99163 |
+| 源码行数 | 99160 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 29 |
 | 平均成员/类型 | 8.0 |
@@ -75,7 +75,7 @@
 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 895 | 12 | 76 |
 | `YamaEngine/Rendering/WorldIntegrationHelper.cs` | 889 | 4 | 26 |
 | `YamaEngine/Rendering/DecalRenderer.cs` | 883 | 11 | 94 |
-| `YamaEngine/Rendering/EfficientGIApproximation.cs` | 877 | 8 | 57 |
+| `YamaEngine/Rendering/EfficientGIApproximation.cs` | 874 | 8 | 57 |
 | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 861 | 8 | 84 |
 | `YamaEngine/Rendering/LensFlareSystem.cs` | 852 | 11 | 95 |
 | `YamaEngine/Rendering/PathTracer.cs` | 851 | 10 | 105 |
@@ -492,8 +492,8 @@
 | `LightweightLPV` | `class` | 9 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 410 |
 | `ScreenSpaceGI` | `class` | 4 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 515 |
 | `TemporalGIAccumulator` | `class` | 5 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 605 |
-| `GIQualityLevel` | `enum` | 0 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 672 |
-| `EfficientGIPipeline` | `class` | 12 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 689 |
+| `GIQualityLevel` | `enum` | 0 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 669 |
+| `EfficientGIPipeline` | `class` | 12 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 686 |
 | `EyeRegion` | `enum` | 0 | `YamaEngine/Rendering/EyeRenderer.cs` | 41 |
 | `EyeAnatomy` | `class` | 14 | `YamaEngine/Rendering/EyeRenderer.cs` | 65 |
 | `EyeComponent` | `struct` | 20 | `YamaEngine/Rendering/EyeRenderer.cs` | 119 |

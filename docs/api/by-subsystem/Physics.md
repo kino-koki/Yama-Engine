@@ -11,7 +11,7 @@
 | 类型声明 | 696 |
 | 公开/受保护成员 | 6325 |
 | 带 XML/行注释的类型 | 618 |
-| 源码行数（含注释与空行） | 67253 |
+| 源码行数（含注释与空行） | 67252 |
 | 涉及命名空间 | 6 |
 
 ---
@@ -7496,7 +7496,7 @@
 
 ### 源文件 `YamaEngine/Physics/PhysicsJobSystem.cs`
 
-该文件 1822 行；下列 28 个类型声明。
+该文件 1821 行；下列 28 个类型声明。
 文件级 using（8）：`System`, `System.Collections.Concurrent`, `System.Collections.Generic`, `System.Diagnostics`, `System.Linq`, `System.Numerics`, `System.Text`, `System.Threading`
 
 #### `YamaEngine.Physics.JobPriority`
@@ -7958,56 +7958,56 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Gravity = new(0, -9.81f, 0)` | 1347 |  |
-| `float LinearDamping = 0.01f` | 1348 |  |
-| `float AngularDamping = 0.05f` | 1349 |  |
-| `float LinearSleepThreshold = 0.05f` | 1350 |  |
-| `float AngularSleepThreshold = 0.1f` | 1351 |  |
-| `float SleepTime = 1f` | 1352 |  |
-| `float AabbMargin = 0.05f` | 1353 |  |
-| `int SolverIterations = 8` | 1354 |  |
+| `Vector3 Gravity = new(0, -9.81f, 0)` | 1345 |  |
+| `float LinearDamping = 0.01f` | 1346 |  |
+| `float AngularDamping = 0.05f` | 1347 |  |
+| `float LinearSleepThreshold = 0.05f` | 1348 |  |
+| `float AngularSleepThreshold = 0.1f` | 1349 |  |
+| `float SleepTime = 1f` | 1350 |  |
+| `float AabbMargin = 0.05f` | 1351 |  |
+| `int SolverIterations = 8` | 1352 |  |
 
 #### `YamaEngine.Physics.PipelineStats`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Physics/PhysicsJobSystem.cs:1357`
+- 声明位置：`YamaEngine/Physics/PhysicsJobSystem.cs:1355`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：26
 - 命名空间：`YamaEngine.Physics`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `double TotalTimeMs` | 1359 |  |
-| `double BroadphaseTimeMs` | 1360 |  |
-| `double NarrowphaseTimeMs` | 1361 |  |
-| `double SolverTimeMs` | 1362 |  |
-| `double IntegrateTimeMs` | 1363 |  |
-| `double SleepTimeMs` | 1364 |  |
-| `int BodyCount` | 1365 |  |
-| `int ContactCount` | 1366 |  |
-| `int SleepingCount` | 1367 |  |
-| `PipelineStats Stats` | 1369 |  |
-| `PhysicsPipeline(PhysicsJobSystem jobSystem)` | 1371 |  |
-| `void SetBodies(int count)` | 1377 | summary>设置body数据。</summary> |
-| `void Step(float dt)` | 1408 | summary>执行一次物理步进。</summary> |
-| `ReadOnlySpan<Vector3> Positions` | 1541 | summary>获取body数据(只读)。</summary> |
-| `ReadOnlySpan<Quaternion> Orientations` | 1542 |  |
-| `ReadOnlySpan<Vector3> Velocities` | 1543 |  |
-| `ReadOnlySpan<Vector3> AngularVelocities` | 1544 |  |
-| `ReadOnlySpan<Vector3> AabbMin` | 1545 |  |
-| `ReadOnlySpan<Vector3> AabbMax` | 1546 |  |
-| `ReadOnlySpan<bool> Sleeping` | 1547 |  |
-| `void SetBodyState(int index, Vector3 pos, Quaternion rot, Vector3 vel,` | 1550 | summary>设置body状态。</summary> |
-| `void ApplyForce(int index, Vector3 force)` | 1563 | summary>施加力。</summary> |
-| `void ApplyTorque(int index, Vector3 torque)` | 1570 | summary>施加扭矩。</summary> |
-| `void ClearForces()` | 1577 | summary>清空所有力和扭矩。</summary> |
-| `void WakeAll()` | 1587 | summary>唤醒所有body。</summary> |
-| `void Dispose()` | 1596 |  |
+| `double TotalTimeMs` | 1357 |  |
+| `double BroadphaseTimeMs` | 1358 |  |
+| `double NarrowphaseTimeMs` | 1359 |  |
+| `double SolverTimeMs` | 1360 |  |
+| `double IntegrateTimeMs` | 1361 |  |
+| `double SleepTimeMs` | 1362 |  |
+| `int BodyCount` | 1363 |  |
+| `int ContactCount` | 1364 |  |
+| `int SleepingCount` | 1365 |  |
+| `PipelineStats Stats` | 1367 |  |
+| `PhysicsPipeline(PhysicsJobSystem jobSystem)` | 1369 |  |
+| `void SetBodies(int count)` | 1375 | summary>设置body数据。</summary> |
+| `void Step(float dt)` | 1406 | summary>执行一次物理步进。</summary> |
+| `ReadOnlySpan<Vector3> Positions` | 1539 | summary>获取body数据(只读)。</summary> |
+| `ReadOnlySpan<Quaternion> Orientations` | 1540 |  |
+| `ReadOnlySpan<Vector3> Velocities` | 1541 |  |
+| `ReadOnlySpan<Vector3> AngularVelocities` | 1542 |  |
+| `ReadOnlySpan<Vector3> AabbMin` | 1543 |  |
+| `ReadOnlySpan<Vector3> AabbMax` | 1544 |  |
+| `ReadOnlySpan<bool> Sleeping` | 1545 |  |
+| `void SetBodyState(int index, Vector3 pos, Quaternion rot, Vector3 vel,` | 1548 | summary>设置body状态。</summary> |
+| `void ApplyForce(int index, Vector3 force)` | 1561 | summary>施加力。</summary> |
+| `void ApplyTorque(int index, Vector3 torque)` | 1568 | summary>施加扭矩。</summary> |
+| `void ClearForces()` | 1575 | summary>清空所有力和扭矩。</summary> |
+| `void WakeAll()` | 1585 | summary>唤醒所有body。</summary> |
+| `void Dispose()` | 1594 |  |
 
 #### `YamaEngine.Physics.ScheduleStrategy`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Physics/PhysicsJobSystem.cs:1607`
+- 声明位置：`YamaEngine/Physics/PhysicsJobSystem.cs:1606`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Physics`
@@ -8016,7 +8016,7 @@
 #### `YamaEngine.Physics.JobScheduler`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/PhysicsJobSystem.cs:1620`
+- 声明位置：`YamaEngine/Physics/PhysicsJobSystem.cs:1619`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Physics`
@@ -8024,15 +8024,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ScheduleStrategy Strategy` | 1626 |  |
-| `int TargetBatchSize` | 1632 |  |
-| `JobScheduler(PhysicsJobSystem system)` | 1638 |  |
-| `void ScheduleIslandIntegration(List<(int islandId, int bodyCount)> islands,` | 1644 | summary>调度一批岛屿积分任务。</summary> |
+| `ScheduleStrategy Strategy` | 1625 |  |
+| `int TargetBatchSize` | 1631 |  |
+| `JobScheduler(PhysicsJobSystem system)` | 1637 |  |
+| `void ScheduleIslandIntegration(List<(int islandId, int bodyCount)> islands,` | 1643 | summary>调度一批岛屿积分任务。</summary> |
 
 #### `YamaEngine.Physics.SimpleActionJob`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/PhysicsJobSystem.cs:1732`
+- 声明位置：`YamaEngine/Physics/PhysicsJobSystem.cs:1731`
 - 继承/泛型尾缀：`: IPhysicsJob`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Physics`
@@ -8040,15 +8040,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 1737 |  |
-| `JobPriority Priority` | 1738 |  |
-| `SimpleActionJob(string name, Action action)` | 1740 |  |
-| `void Execute()` | 1746 |  |
+| `string Name` | 1736 |  |
+| `JobPriority Priority` | 1737 |  |
+| `SimpleActionJob(string name, Action action)` | 1739 |  |
+| `void Execute()` | 1745 |  |
 
 #### `YamaEngine.Physics.JobSystemMonitor`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Physics/PhysicsJobSystem.cs:1754`
+- 声明位置：`YamaEngine/Physics/PhysicsJobSystem.cs:1753`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Physics`
@@ -8056,14 +8056,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `double CurrentUtilization` | 1762 |  |
-| `double AvgUtilization` | 1763 |  |
-| `double MaxUtilization` | 1764 |  |
-| `int PeakQueueLength` | 1765 |  |
-| `JobSystemMonitor(PhysicsJobSystem system)` | 1767 |  |
-| `void Update()` | 1774 | summary>每帧更新。</summary> |
-| `void Reset()` | 1800 | summary>重置。</summary> |
-| `double[] GetHistory()` | 1811 | summary>获取利用率历史(用于画图表)。</summary> |
+| `double CurrentUtilization` | 1761 |  |
+| `double AvgUtilization` | 1762 |  |
+| `double MaxUtilization` | 1763 |  |
+| `int PeakQueueLength` | 1764 |  |
+| `JobSystemMonitor(PhysicsJobSystem system)` | 1766 |  |
+| `void Update()` | 1773 | summary>每帧更新。</summary> |
+| `void Reset()` | 1799 | summary>重置。</summary> |
+| `double[] GetHistory()` | 1810 | summary>获取利用率历史(用于画图表)。</summary> |
 
 ### 源文件 `YamaEngine/Physics/PhysicsLayers.cs`
 

@@ -33,7 +33,7 @@
 | `AddConnection` | `ReplicationGraphReal` | `void AddConnection(IPEndPoint endpoint, Vector3 position, float viewRadius)` | `YamaEngine/Network/ReplicationGraphReal.cs` | 89 |
 | `AddEvent` | `ReplayFrameData` | `void AddEvent(ReplayEvent evt)` | `YamaEngine/Network/NetworkReplaySystem.cs` | 76 |
 | `AddEvent` | `ReplayRecorder` | `void AddEvent(ReplayEvent evt)` | `YamaEngine/Network/NetworkReplaySystem.cs` | 528 |
-| `AddFragment` | `FragmentAssembler` | `void AddFragment(int index, byte[] data)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2318 |
+| `AddFragment` | `FragmentAssembler` | `void AddFragment(int index, byte[] data)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2317 |
 | `AddFrame` | `ReplayHeader` | `void AddFrame(ReplayFrameData frame)` | `YamaEngine/Network/NetworkReplaySystem.cs` | 275 |
 | `AddInput` | `InputHistoryBuffer` | `void AddInput(InputState input)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 165 |
 | `AddPlayer` | `Room` | `bool AddPlayer(RoomPlayer player)` | `YamaEngine/Network/RoomSystem.cs` | 352 |
@@ -67,7 +67,7 @@
 | `AsSpan` | `BitWriter` | `ReadOnlySpan<byte> AsSpan()` | `YamaEngine/Network/NetworkSerializationReal.cs` | 1117 |
 | `AsSpan` | `NetworkSerializationWriter` | `ReadOnlySpan<byte> AsSpan()` | `YamaEngine/Network/NetworkSerializationReal.cs` | 68 |
 | `AsSpan` | `NetworkWriterReal` | `ReadOnlySpan<byte> AsSpan()` | `YamaEngine/Network/NetworkWriterReal.cs` | 71 |
-| `Assemble` | `FragmentAssembler` | `byte[]? Assemble()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2330 |
+| `Assemble` | `FragmentAssembler` | `byte[]? Assemble()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2329 |
 | `Attack` | `InputState` | `bool Attack` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 93 |
 | `Attribute` | `NetworkObjectMetadata` | `NetworkObjectAttribute Attribute` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 181 |
 | `Attribute` | `PropertyMetadata` | `NetworkPropertyAttribute Attribute` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 153 |
@@ -96,13 +96,13 @@
 | `BitUnpacker` | `BitUnpacker` | `BitUnpacker(byte[] data, int bitOffset)` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 195 |
 | `BitWriter` | `BitWriter` | `BitWriter(int initialCapacityBytes = 64)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 1032 |
 | `Broadcast` | `NetworkDriver` | `void Broadcast(byte[] data, int length)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1390 |
-| `Broadcast` | `NetworkTransportLayer` | `void Broadcast(byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 885 |
+| `Broadcast` | `NetworkTransportLayer` | `void Broadcast(byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 884 |
 | `Broadcast` | `SteamTransport` | `void Broadcast(byte[] data, int length)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1156 |
 | `Broadcast` | `TCPTransport` | `void Broadcast(byte[] data, int length)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 634 |
 | `Broadcast` | `TCPTransportReal` | `void Broadcast(byte[] data)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1248 |
 | `Broadcast` | `UDPTransport` | `void Broadcast(byte[] data, int length)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 485 |
 | `Broadcast` | `WebSocketTransport` | `void Broadcast(byte[] data, int length)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 851 |
-| `BroadcastExcept` | `NetworkTransportLayer` | `void BroadcastExcept(int excludeConnectionId, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 902 |
+| `BroadcastExcept` | `NetworkTransportLayer` | `void BroadcastExcept(int excludeConnectionId, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 901 |
 | `BroadcastRpc` | `RPCStats` | `void BroadcastRpc(uint methodId, object[]? args = null, IPEndPoint? excludeEndpoint = null)` | `YamaEngine/Network/NetworkRPCReal.cs` | 845 |
 | `BroadcastToAll` | `NetworkManager` | `void BroadcastToAll(byte[] data, int length)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1756 |
 | `BroadcastToAllExcept` | `NetworkManager` | `void BroadcastToAllExcept(int excludeConnectionId, byte[] data, int length)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1768 |
@@ -224,8 +224,8 @@
 | `CongestionWindow` | `ReliableChannel` | `int CongestionWindow` | `YamaEngine/Network/NetworkFramingReal.cs` | 460 |
 | `CongestionWindow` | `UDPTransportReal` | `int CongestionWindow` | `YamaEngine/Network/NetworkTransportReal.cs` | 154 |
 | `Connect` | `NetworkDriver` | `bool Connect(IPEndPoint remoteEndPoint)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1422 |
-| `Connect` | `NetworkTransportLayer` | `int Connect(string host, int port)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 626 |
-| `Connect` | `NetworkTransportLayer` | `int Connect(IPEndPoint endpoint)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 648 |
+| `Connect` | `NetworkTransportLayer` | `int Connect(string host, int port)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 625 |
+| `Connect` | `NetworkTransportLayer` | `int Connect(IPEndPoint endpoint)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 647 |
 | `Connect` | `SteamTransport` | `bool Connect(IPEndPoint remoteEndPoint)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1170 |
 | `Connect` | `TCPTransport` | `bool Connect(IPEndPoint remoteEndPoint)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 731 |
 | `Connect` | `UDPTransport` | `bool Connect(IPEndPoint remoteEndPoint)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 527 |
@@ -360,7 +360,7 @@
 | `Difference` | `NetworkTick` | `int Difference(NetworkTick other)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 53 |
 | `DirtyMask` | `DeltaPropertyReplicator` | `ulong DirtyMask` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 828 |
 | `Disconnect` | `NetworkDriver` | `void Disconnect(IPEndPoint remoteEndPoint)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1428 |
-| `Disconnect` | `NetworkTransportLayer` | `void Disconnect(int connectionId, string reason = "")` | `YamaEngine/Network/NetworkTransportLayer.cs` | 736 |
+| `Disconnect` | `NetworkTransportLayer` | `void Disconnect(int connectionId, string reason = "")` | `YamaEngine/Network/NetworkTransportLayer.cs` | 735 |
 | `Disconnect` | `SteamTransport` | `void Disconnect(IPEndPoint remoteEndPoint)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1171 |
 | `Disconnect` | `TCPTransport` | `void Disconnect(IPEndPoint remoteEndPoint)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 749 |
 | `Disconnect` | `UDPTransport` | `void Disconnect(IPEndPoint remoteEndPoint)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 542 |
@@ -381,8 +381,8 @@
 | `Dispose` | `NetworkSessionManager` | `void Dispose()` | `YamaEngine/Network/NetworkSessionManager.cs` | 266 |
 | `Dispose` | `NetworkSynchronizer` | `void Dispose()` | `YamaEngine/Network/NetworkSynchronizer.cs` | 1256 |
 | `Dispose` | `NetworkSynchronizer` | `virtual void Dispose(bool disposing)` | `YamaEngine/Network/NetworkSynchronizer.cs` | 1262 |
-| `Dispose` | `NetworkTransportLayer` | `void Dispose()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2271 |
-| `Dispose` | `NetworkTransportLayer` | `virtual void Dispose(bool disposing)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2277 |
+| `Dispose` | `NetworkTransportLayer` | `void Dispose()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2270 |
+| `Dispose` | `NetworkTransportLayer` | `virtual void Dispose(bool disposing)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2276 |
 | `Dispose` | `NetworkWriterReal` | `void Dispose()` | `YamaEngine/Network/NetworkWriterReal.cs` | 675 |
 | `Dispose` | `ObjectInterpolator` | `void Dispose()` | `YamaEngine/Network/NetworkInterpolator.cs` | 799 |
 | `Dispose` | `TCPTransportReal` | `void Dispose()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1396 |
@@ -462,7 +462,7 @@
 | `FlushBits` | `NetworkWriterReal` | `void FlushBits()` | `YamaEngine/Network/NetworkWriterReal.cs` | 393 |
 | `FollowTargetId` | `ReplayViewer` | `int FollowTargetId` | `YamaEngine/Network/NetworkReplaySystem.cs` | 738 |
 | `Fragment` | `MessageFragmenter` | `List<byte[]> Fragment(byte[] message, int length)` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 584 |
-| `FragmentAssembler` | `FragmentAssembler` | `FragmentAssembler(int totalFragments)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2305 |
+| `FragmentAssembler` | `FragmentAssembler` | `FragmentAssembler(int totalFragments)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2304 |
 | `FragmentData` | `FragmentSendInfo` | `byte[][] FragmentData` | `YamaEngine/Network/NetworkFramingReal.cs` | 1100 |
 | `FragmentData` | `ReassemblyBuffer` | `byte[][] FragmentData` | `YamaEngine/Network/NetworkFramingReal.cs` | 1121 |
 | `FragmentMessage` | `FragmentationManager` | `List<NetworkFrame> FragmentMessage(byte[] message, ChannelId channel)` | `YamaEngine/Network/NetworkFramingReal.cs` | 1188 |
@@ -494,7 +494,7 @@
 | `GetAckInfo` | `ReliableChannel` | `void GetAckInfo(out ushort ackSequence, out uint ackBitfield)` | `YamaEngine/Network/NetworkFramingReal.cs` | 852 |
 | `GetAll` | `NetworkObjectManager` | `IEnumerable<NetworkObject> GetAll()` | `YamaEngine/Network/NetworkObjectSystem.cs` | 573 |
 | `GetAllCallStats` | `RpcDispatcher` | `IEnumerable<KeyValuePair<string, RpcCallStats>> GetAllCallStats()` | `YamaEngine/Network/RPCSystem.cs` | 905 |
-| `GetAllConnections` | `NetworkTransportLayer` | `List<ConnectionInfo> GetAllConnections()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2123 |
+| `GetAllConnections` | `NetworkTransportLayer` | `List<ConnectionInfo> GetAllConnections()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2122 |
 | `GetAllKeys` | `RoomSettings` | `IEnumerable<string> GetAllKeys()` | `YamaEngine/Network/RoomSystem.cs` | 135 |
 | `GetAllMethods` | `RpcRegistry` | `IEnumerable<RpcMethodInfo> GetAllMethods()` | `YamaEngine/Network/RPCSystem.cs` | 624 |
 | `GetAllObjects` | `NetworkReplicationSystem` | `List<INetworkObject> GetAllObjects()` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 915 |
@@ -509,7 +509,7 @@
 | `GetCheckpoints` | `ReplayViewer` | `List<ReplayCheckpoint> GetCheckpoints()` | `YamaEngine/Network/NetworkReplaySystem.cs` | 764 |
 | `GetClientAckTick` | `ServerReconciliation` | `int GetClientAckTick(int connectionId)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 408 |
 | `GetConnection` | `NetworkManager` | `NetworkConnection? GetConnection(int connectionId)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1714 |
-| `GetConnection` | `NetworkTransportLayer` | `ConnectionInfo? GetConnection(int connectionId)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2108 |
+| `GetConnection` | `NetworkTransportLayer` | `ConnectionInfo? GetConnection(int connectionId)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2107 |
 | `GetConnection` | `ReplicationGraphReal` | `ReplicationConnectionView GetConnection(IPEndPoint endpoint)` | `YamaEngine/Network/ReplicationGraphReal.cs` | 118 |
 | `GetConnectionByEndpoint` | `NetworkManager` | `NetworkConnection? GetConnectionByEndpoint(IPEndPoint endPoint)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1723 |
 | `GetConnectionId` | `NetworkSessionManager` | `int GetConnectionId(string playerId)` | `YamaEngine/Network/NetworkSessionManager.cs` | 260 |
@@ -574,7 +574,7 @@
 | `GetStatisticsReport` | `NetworkInterpolator` | `string GetStatisticsReport()` | `YamaEngine/Network/NetworkInterpolator.cs` | 932 |
 | `GetStatisticsReport` | `NetworkReplicationSystem` | `string GetStatisticsReport()` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 1879 |
 | `GetStatisticsReport` | `NetworkSynchronizer` | `string GetStatisticsReport()` | `YamaEngine/Network/NetworkSynchronizer.cs` | 1239 |
-| `GetStatisticsReport` | `NetworkTransportLayer` | `string GetStatisticsReport()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2237 |
+| `GetStatisticsReport` | `NetworkTransportLayer` | `string GetStatisticsReport()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2236 |
 | `GetStats` | `NetworkRPC` | `static RpcCallStats? GetStats(string methodName)` | `YamaEngine/Network/RPCSystem.cs` | 1052 |
 | `GetStats` | `RPCStats` | `RPCStats GetStats(uint methodId)` | `YamaEngine/Network/NetworkRPCReal.cs` | 704 |
 | `GetStats` | `ReliableChannel` | `(int sentCount, int receivedCount, int retransmitCount) GetStats()` | `YamaEngine/Network/NetworkFramingReal.cs` | 861 |
@@ -649,7 +649,7 @@
 | `InterpolationDelay` | `InterpolationConfig` | `int InterpolationDelay` | `YamaEngine/Network/NetworkInterpolator.cs` | 126 |
 | `InterpolationSpeed` | `SmoothingMode` | `float InterpolationSpeed` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 562 |
 | `IsAutoGenerated` | `ReplayCheckpoint` | `bool IsAutoGenerated` | `YamaEngine/Network/NetworkReplaySystem.cs` | 164 |
-| `IsComplete` | `FragmentAssembler` | `bool IsComplete` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2328 |
+| `IsComplete` | `FragmentAssembler` | `bool IsComplete` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2327 |
 | `IsCompleted` | `RpcCall` | `bool IsCompleted` | `YamaEngine/Network/RPCSystem.cs` | 497 |
 | `IsConnected` | `TCPTransportReal` | `bool IsConnected` | `YamaEngine/Network/NetworkTransportReal.cs` | 1035 |
 | `IsConnected` | `UDPTransportReal` | `bool IsConnected` | `YamaEngine/Network/NetworkTransportReal.cs` | 172 |
@@ -690,7 +690,7 @@
 | `IsRewound` | `LagCompensatorReal` | `bool IsRewound` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 124 |
 | `IsRunning` | `NetworkDriver` | `bool IsRunning` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1333 |
 | `IsRunning` | `NetworkManager` | `bool IsRunning` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1488 |
-| `IsRunning` | `NetworkTransportLayer` | `bool IsRunning` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2222 |
+| `IsRunning` | `NetworkTransportLayer` | `bool IsRunning` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2221 |
 | `IsRunning` | `SteamTransport` | `bool IsRunning` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1134 |
 | `IsRunning` | `TCPTransport` | `bool IsRunning` | `YamaEngine/Network/NetworkCoreSystem.cs` | 564 |
 | `IsRunning` | `TCPTransportReal` | `bool IsRunning` | `YamaEngine/Network/NetworkTransportReal.cs` | 1040 |
@@ -700,7 +700,7 @@
 | `IsSent` | `RpcCall` | `bool IsSent` | `YamaEngine/Network/RPCSystem.cs` | 494 |
 | `IsServer` | `NetworkObjectBase` | `bool IsServer` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 132 |
 | `IsServer` | `NetworkSessionManager` | `bool IsServer` | `YamaEngine/Network/NetworkSessionManager.cs` | 58 |
-| `IsServer` | `NetworkTransportLayer` | `bool IsServer` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2227 |
+| `IsServer` | `NetworkTransportLayer` | `bool IsServer` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2226 |
 | `IsServerSide` | `WebSocketTransport` | `bool IsServerSide = true` | `YamaEngine/Network/NetworkCoreSystem.cs` | 816 |
 | `IsSpawned` | `NetworkObject` | `bool IsSpawned` | `YamaEngine/Network/NetworkObjectSystem.cs` | 127 |
 | `IsStatic` | `RPCMethodEntry` | `bool IsStatic` | `YamaEngine/Network/NetworkRPCReal.cs` | 72 |
@@ -778,7 +778,7 @@
 | `LobbyPlayer` | `LobbyPlayer` | `LobbyPlayer(string id, string name, LobbyPlayerRole role = LobbyPlayerRole.Client)` | `YamaEngine/Network/NetworkLobbySystem.cs` | 147 |
 | `LobbyRoom` | `LobbyRoom` | `LobbyRoom(string id, string name, string? password, int maxPlayers, string hostId)` | `YamaEngine/Network/NetworkLobbySystem.cs` | 222 |
 | `LocalConnection` | `NetworkManager` | `NetworkConnection? LocalConnection` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1735 |
-| `LocalEndpoint` | `NetworkTransportLayer` | `IPEndPoint LocalEndpoint` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2232 |
+| `LocalEndpoint` | `NetworkTransportLayer` | `IPEndPoint LocalEndpoint` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2231 |
 | `LocalPort` | `SteamTransport` | `int LocalPort` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1136 |
 | `LocalPort` | `TCPTransport` | `int LocalPort` | `YamaEngine/Network/NetworkCoreSystem.cs` | 566 |
 | `LocalPort` | `UDPTransport` | `int LocalPort` | `YamaEngine/Network/NetworkCoreSystem.cs` | 436 |
@@ -921,7 +921,7 @@
 | `NetworkToHost` | `NetworkByteOrder` | `static ushort NetworkToHost(ushort value)` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 775 |
 | `NetworkToHost` | `NetworkByteOrder` | `static int NetworkToHost(int value)` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 789 |
 | `NetworkToHost` | `NetworkByteOrder` | `static long NetworkToHost(long value)` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 803 |
-| `NetworkTransportLayer` | `NetworkTransportLayer` | `NetworkTransportLayer(TransportConfig? config = null)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 445 |
+| `NetworkTransportLayer` | `NetworkTransportLayer` | `NetworkTransportLayer(TransportConfig? config = null)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 444 |
 | `NetworkVarBool` | `NetworkVarBool` | `NetworkVarBool(bool defaultValue = false)` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 577 |
 | `NetworkVarFloat` | `NetworkVarFloat` | `NetworkVarFloat(float defaultValue = 0f, int precisionBits = 0)` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 474 |
 | `NetworkVarInt` | `NetworkVarInt` | `NetworkVarInt(int defaultValue = 0)` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 541 |
@@ -965,15 +965,15 @@
 | `OnComplete` | `RpcCall` | `Action<bool>? OnComplete` | `YamaEngine/Network/RPCSystem.cs` | 491 |
 | `OnConnect` | `TCPTransportReal` | `void OnConnect(Action<IPEndPoint> callback)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1369 |
 | `OnConnect` | `UDPTransportReal` | `void OnConnect(Action<IPEndPoint> callback)` | `YamaEngine/Network/NetworkTransportReal.cs` | 259 |
-| `OnConnected` | `NetworkTransportLayer` | `event EventHandler<ConnectionEventArgs>? OnConnected` | `YamaEngine/Network/NetworkTransportLayer.cs` | 428 |
+| `OnConnected` | `NetworkTransportLayer` | `event EventHandler<ConnectionEventArgs>? OnConnected` | `YamaEngine/Network/NetworkTransportLayer.cs` | 427 |
 | `OnConnectedToServer` | `NetworkManager` | `event Action? OnConnectedToServer` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1519 |
-| `OnConnectionTimedOut` | `NetworkTransportLayer` | `event EventHandler<ConnectionEventArgs>? OnConnectionTimedOut` | `YamaEngine/Network/NetworkTransportLayer.cs` | 437 |
+| `OnConnectionTimedOut` | `NetworkTransportLayer` | `event EventHandler<ConnectionEventArgs>? OnConnectionTimedOut` | `YamaEngine/Network/NetworkTransportLayer.cs` | 436 |
 | `OnCorrection` | `ClientPrediction` | `event Action<int, Vector3, Vector3, Vector3>? OnCorrection` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 309 |
 | `OnDestroyed` | `NetworkObject` | `event Action<NetworkObject, DestroyReason>? OnDestroyed` | `YamaEngine/Network/NetworkObjectSystem.cs` | 158 |
 | `OnDestroyed` | `NetworkSpawner` | `event Action<NetworkObject, DestroyReason>? OnDestroyed` | `YamaEngine/Network/NetworkObjectSystem.cs` | 656 |
 | `OnDisconnect` | `TCPTransportReal` | `void OnDisconnect(Action<IPEndPoint> callback)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1370 |
 | `OnDisconnect` | `UDPTransportReal` | `void OnDisconnect(Action<IPEndPoint> callback)` | `YamaEngine/Network/NetworkTransportReal.cs` | 262 |
-| `OnDisconnected` | `NetworkTransportLayer` | `event EventHandler<ConnectionEventArgs>? OnDisconnected` | `YamaEngine/Network/NetworkTransportLayer.cs` | 431 |
+| `OnDisconnected` | `NetworkTransportLayer` | `event EventHandler<ConnectionEventArgs>? OnDisconnected` | `YamaEngine/Network/NetworkTransportLayer.cs` | 430 |
 | `OnDisconnectedFromServer` | `NetworkManager` | `event Action? OnDisconnectedFromServer` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1521 |
 | `OnFramePlayed` | `ReplayPlayer` | `event Action<ReplayFrameData>? OnFramePlayed` | `YamaEngine/Network/NetworkReplaySystem.cs` | 594 |
 | `OnGameEnded` | `NetworkSessionManager` | `event Action<string>? OnGameEnded` | `YamaEngine/Network/NetworkSessionManager.cs` | 75 |
@@ -988,7 +988,7 @@
 | `OnObjectUnregistered` | `NetworkObjectManager` | `event Action<NetworkObject>? OnObjectUnregistered` | `YamaEngine/Network/NetworkObjectSystem.cs` | 447 |
 | `OnOwnershipChanged` | `NetworkObject` | `event Action<NetworkObject, int, int>? OnOwnershipChanged` | `YamaEngine/Network/NetworkObjectSystem.cs` | 161 |
 | `OnPacketReceived` | `NetworkDriver` | `event Action<TransportReceivedPacket>? OnPacketReceived` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1339 |
-| `OnPacketReceived` | `NetworkTransportLayer` | `event EventHandler<PacketReceivedEventArgs>? OnPacketReceived` | `YamaEngine/Network/NetworkTransportLayer.cs` | 434 |
+| `OnPacketReceived` | `NetworkTransportLayer` | `event EventHandler<PacketReceivedEventArgs>? OnPacketReceived` | `YamaEngine/Network/NetworkTransportLayer.cs` | 433 |
 | `OnPlaybackComplete` | `ReplayPlayer` | `event Action? OnPlaybackComplete` | `YamaEngine/Network/NetworkReplaySystem.cs` | 595 |
 | `OnPlaybackStarted` | `ReplayPlayer` | `event Action? OnPlaybackStarted` | `YamaEngine/Network/NetworkReplaySystem.cs` | 596 |
 | `OnPlayerJoined` | `Room` | `event Action<Room, RoomPlayer>? OnPlayerJoined` | `YamaEngine/Network/RoomSystem.cs` | 325 |
@@ -1069,7 +1069,7 @@
 | `PendingPacketCount` | `ReliableChannel` | `int PendingPacketCount` | `YamaEngine/Network/NetworkFramingReal.cs` | 466 |
 | `PendingReassemblyCount` | `FragmentationManager` | `int PendingReassemblyCount` | `YamaEngine/Network/NetworkFramingReal.cs` | 1176 |
 | `PendingRequestCount` | `RPCStats` | `int PendingRequestCount` | `YamaEngine/Network/NetworkRPCReal.cs` | 794 |
-| `PendingSendCount` | `NetworkTransportLayer` | `int PendingSendCount` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2147 |
+| `PendingSendCount` | `NetworkTransportLayer` | `int PendingSendCount` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2146 |
 | `Perfect` | `SimulationConfig` | `static readonly SimulationConfig Perfect = new SimulationConfig` | `YamaEngine/Network/NetworkDebugSystem.cs` | 354 |
 | `Play` | `ReplayPlayer` | `void Play()` | `YamaEngine/Network/NetworkReplaySystem.cs` | 623 |
 | `PlaybackSpeed` | `ReplayPlayer` | `float PlaybackSpeed` | `YamaEngine/Network/NetworkReplaySystem.cs` | 578 |
@@ -1278,7 +1278,7 @@
 | `ReceiveBuffer` | `UDPTransportReal` | `readonly Dictionary<TransportChannel, SortedDictionary<uint, byte[]>> ReceiveBuffer = new Dictionary<TransportChannel, SortedDictionary<uint, byte[]>>()` | `YamaEngine/Network/NetworkTransportReal.cs` | 175 |
 | `ReceiveBufferSize` | `NetworkConfig` | `int ReceiveBufferSize` | `YamaEngine/Network/NetworkCoreSystem.cs` | 167 |
 | `ReceiveBufferSize` | `TransportConfig` | `int ReceiveBufferSize` | `YamaEngine/Network/NetworkTransportLayer.cs` | 135 |
-| `ReceiveQueueCount` | `NetworkTransportLayer` | `int ReceiveQueueCount` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2142 |
+| `ReceiveQueueCount` | `NetworkTransportLayer` | `int ReceiveQueueCount` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2141 |
 | `ReceiveRateLimit` | `NetworkConfig` | `int ReceiveRateLimit` | `YamaEngine/Network/NetworkCoreSystem.cs` | 191 |
 | `ReceiveRateLimit` | `TransportConfig` | `int ReceiveRateLimit` | `YamaEngine/Network/NetworkTransportLayer.cs` | 177 |
 | `ReceiveReplication` | `NetworkObjectReplicator` | `void ReceiveReplication(NetworkReaderReal reader, System.Net.IPEndPoint connection)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 1053 |
@@ -1480,7 +1480,7 @@
 | `Seek` | `BitReader` | `void Seek(int bitPosition)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 1266 |
 | `Sees` | `ReplicationConnectionView` | `bool Sees(Vector3 objectPosition, float objectRadius)` | `YamaEngine/Network/ReplicationGraphReal.cs` | 41 |
 | `Send` | `NetworkDriver` | `bool Send(IPEndPoint endPoint, byte[] data, int length)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1375 |
-| `Send` | `NetworkTransportLayer` | `void Send(int connectionId, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 840 |
+| `Send` | `NetworkTransportLayer` | `void Send(int connectionId, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 839 |
 | `Send` | `ReliableChannel` | `void Send(byte[] data)` | `YamaEngine/Network/NetworkFramingReal.cs` | 480 |
 | `Send` | `SequencedChannel` | `void Send(byte[] data)` | `YamaEngine/Network/NetworkFramingReal.cs` | 1009 |
 | `Send` | `SteamTransport` | `bool Send(IPEndPoint endPoint, byte[] data, int length)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1144 |
@@ -1496,7 +1496,7 @@
 | `SendBufferSize` | `NetworkConfig` | `int SendBufferSize` | `YamaEngine/Network/NetworkCoreSystem.cs` | 164 |
 | `SendBufferSize` | `TransportConfig` | `int SendBufferSize` | `YamaEngine/Network/NetworkTransportLayer.cs` | 132 |
 | `SendChatMessage` | `Room` | `void SendChatMessage(int senderId, string senderName, string content,` | `YamaEngine/Network/RoomSystem.cs` | 509 |
-| `SendRate` | `NetworkTransportLayer` | `float SendRate` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2206 |
+| `SendRate` | `NetworkTransportLayer` | `float SendRate` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2205 |
 | `SendRateLimit` | `NetworkConfig` | `int SendRateLimit` | `YamaEngine/Network/NetworkCoreSystem.cs` | 188 |
 | `SendRateLimit` | `TransportConfig` | `int SendRateLimit` | `YamaEngine/Network/NetworkTransportLayer.cs` | 174 |
 | `SendReliable` | `UDPTransportReal` | `void SendReliable(IPEndPoint remote, byte[] data)` | `YamaEngine/Network/NetworkTransportReal.cs` | 550 |
@@ -1510,7 +1510,7 @@
 | `SendTime` | `UDPTransportReal` | `double SendTime` | `YamaEngine/Network/NetworkTransportReal.cs` | 183 |
 | `SendTimeTicks` | `SentPacketInfo` | `long SendTimeTicks` | `YamaEngine/Network/NetworkFramingReal.cs` | 355 |
 | `SendTo` | `NetworkManager` | `bool SendTo(int connectionId, byte[] data, int length)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1743 |
-| `SendTo` | `NetworkTransportLayer` | `void SendTo(IPEndPoint endpoint, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 874 |
+| `SendTo` | `NetworkTransportLayer` | `void SendTo(IPEndPoint endpoint, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 873 |
 | `SenderConnectionId` | `RpcCall` | `int SenderConnectionId` | `YamaEngine/Network/RPCSystem.cs` | 479 |
 | `SenderId` | `ChatMessage` | `int SenderId` | `YamaEngine/Network/RoomSystem.cs` | 243 |
 | `SenderName` | `ChatMessage` | `string SenderName` | `YamaEngine/Network/RoomSystem.cs` | 246 |
@@ -1575,8 +1575,8 @@
 | `SetServerMode` | `NetworkReplicationSystem` | `void SetServerMode(bool isServer)` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 746 |
 | `SetServerMode` | `NetworkSynchronizer` | `void SetServerMode(bool isServer)` | `YamaEngine/Network/NetworkSynchronizer.cs` | 324 |
 | `SetServerValue` | `NetworkVariable` | `void SetServerValue(T value)` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 408 |
-| `SetSimulateLatency` | `NetworkTransportLayer` | `void SetSimulateLatency(int latencyMs, int jitterMs = 0)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2174 |
-| `SetSimulateLossRate` | `NetworkTransportLayer` | `void SetSimulateLossRate(float rate)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2165 |
+| `SetSimulateLatency` | `NetworkTransportLayer` | `void SetSimulateLatency(int latencyMs, int jitterMs = 0)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2173 |
+| `SetSimulateLossRate` | `NetworkTransportLayer` | `void SetSimulateLossRate(float rate)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2164 |
 | `SetSpawnFactory` | `NetworkObjectReplicator` | `void SetSpawnFactory(Func<ulong, string, object> factory)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 839 |
 | `SetState` | `NetworkConnection` | `void SetState(ConnectionState newState)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 301 |
 | `SetStateConsumer` | `NetworkSynchronizer` | `void SetStateConsumer(Action<Dictionary<uint, ObjectState>> consumer)` | `YamaEngine/Network/NetworkSynchronizer.cs` | 316 |
@@ -1629,7 +1629,7 @@
 | `Start` | `TCPTransport` | `bool Start(int port)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 575 |
 | `Start` | `UDPTransport` | `bool Start(int port)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 441 |
 | `Start` | `WebSocketTransport` | `bool Start(int port)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 820 |
-| `StartClient` | `NetworkTransportLayer` | `void StartClient()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 503 |
+| `StartClient` | `NetworkTransportLayer` | `void StartClient()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 502 |
 | `StartClient` | `UDPTransportReal` | `void StartClient(string remoteHost, int remotePort)` | `YamaEngine/Network/NetworkTransportReal.cs` | 228 |
 | `StartClientAsync` | `TCPTransportReal` | `async Task StartClientAsync(string host, int port)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1115 |
 | `StartGame` | `NetworkLobbySystem` | `LobbyResult StartGame(string hostId, bool requireAllReady = false)` | `YamaEngine/Network/NetworkLobbySystem.cs` | 627 |
@@ -1639,7 +1639,7 @@
 | `StartProfiling` | `NetworkProfilerBridge` | `void StartProfiling()` | `YamaEngine/Network/NetworkDebugSystem.cs` | 886 |
 | `StartRecording` | `ReplayRecorder` | `void StartRecording(string replayName = "Replay")` | `YamaEngine/Network/NetworkReplaySystem.cs` | 487 |
 | `StartServer` | `NetworkManager` | `bool StartServer(int? port = null)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1530 |
-| `StartServer` | `NetworkTransportLayer` | `void StartServer()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 461 |
+| `StartServer` | `NetworkTransportLayer` | `void StartServer()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 460 |
 | `StartServer` | `TCPTransportReal` | `void StartServer(int port)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1054 |
 | `StartServer` | `UDPTransportReal` | `void StartServer(int port)` | `YamaEngine/Network/NetworkTransportReal.cs` | 213 |
 | `StartTime` | `ReplayRecorder` | `DateTime StartTime` | `YamaEngine/Network/NetworkReplaySystem.cs` | 472 |
@@ -1661,7 +1661,7 @@
 | `Stop` | `NetworkDriver` | `void Stop()` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1368 |
 | `Stop` | `NetworkReplicationSystem` | `void Stop()` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 779 |
 | `Stop` | `NetworkSynchronizer` | `void Stop()` | `YamaEngine/Network/NetworkSynchronizer.cs` | 350 |
-| `Stop` | `NetworkTransportLayer` | `void Stop()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 540 |
+| `Stop` | `NetworkTransportLayer` | `void Stop()` | `YamaEngine/Network/NetworkTransportLayer.cs` | 539 |
 | `Stop` | `ReplayPlayer` | `void Stop()` | `YamaEngine/Network/NetworkReplaySystem.cs` | 635 |
 | `Stop` | `SteamTransport` | `void Stop()` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1142 |
 | `Stop` | `TCPTransport` | `void Stop()` | `YamaEngine/Network/NetworkCoreSystem.cs` | 593 |
@@ -1735,11 +1735,11 @@
 | `TotalBits` | `BitPacker` | `int TotalBits` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 62 |
 | `TotalBits` | `BitWriter` | `int TotalBits` | `YamaEngine/Network/NetworkSerializationReal.cs` | 1030 |
 | `TotalBytes` | `RpcCallStats` | `long TotalBytes` | `YamaEngine/Network/RPCSystem.cs` | 936 |
-| `TotalBytesReceived` | `NetworkTransportLayer` | `long TotalBytesReceived` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2191 |
+| `TotalBytesReceived` | `NetworkTransportLayer` | `long TotalBytesReceived` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2190 |
 | `TotalBytesReceived` | `RPCDispatcherReal` | `long TotalBytesReceived` | `YamaEngine/Network/NetworkRPCReal.cs` | 324 |
 | `TotalBytesReceived` | `RpcDispatcher` | `long TotalBytesReceived` | `YamaEngine/Network/RPCSystem.cs` | 664 |
 | `TotalBytesSent` | `NetworkObjectReplicator` | `long TotalBytesSent` | `YamaEngine/Network/NetworkReplicationReal.cs` | 790 |
-| `TotalBytesSent` | `NetworkTransportLayer` | `long TotalBytesSent` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2186 |
+| `TotalBytesSent` | `NetworkTransportLayer` | `long TotalBytesSent` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2185 |
 | `TotalBytesSent` | `RPCDispatcherReal` | `long TotalBytesSent` | `YamaEngine/Network/NetworkRPCReal.cs` | 321 |
 | `TotalBytesSent` | `RpcDispatcher` | `long TotalBytesSent` | `YamaEngine/Network/RPCSystem.cs` | 662 |
 | `TotalBytesSynced` | `NetworkReplicationSystem` | `long TotalBytesSynced` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 1874 |
@@ -1764,8 +1764,8 @@
 | `TotalObjectsDespawned` | `NetworkReplicationSystem` | `long TotalObjectsDespawned` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 1872 |
 | `TotalObjectsSpawned` | `NetworkReplicationSystem` | `long TotalObjectsSpawned` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 1871 |
 | `TotalObjectsSynced` | `NetworkObjectReplicator` | `long TotalObjectsSynced` | `YamaEngine/Network/NetworkReplicationReal.cs` | 791 |
-| `TotalPacketsReceived` | `NetworkTransportLayer` | `long TotalPacketsReceived` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2201 |
-| `TotalPacketsSent` | `NetworkTransportLayer` | `long TotalPacketsSent` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2196 |
+| `TotalPacketsReceived` | `NetworkTransportLayer` | `long TotalPacketsReceived` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2200 |
+| `TotalPacketsSent` | `NetworkTransportLayer` | `long TotalPacketsSent` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2195 |
 | `TotalPooled` | `NetworkSpawner` | `long TotalPooled` | `YamaEngine/Network/NetworkObjectSystem.cs` | 649 |
 | `TotalPropertyUpdates` | `NetworkReplicationSystem` | `long TotalPropertyUpdates` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 1873 |
 | `TotalRecycled` | `NetworkSpawner` | `long TotalRecycled` | `YamaEngine/Network/NetworkObjectSystem.cs` | 651 |
@@ -1794,7 +1794,7 @@
 | `TryGetRewindState` | `LagCompensatorReal` | `bool TryGetRewindState(ulong playerId, out PlayerSnapshot snapshot)` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 294 |
 | `TryGetRoom` | `NetworkLobbySystem` | `bool TryGetRoom(string roomId, out LobbyRoom? room)` | `YamaEngine/Network/NetworkLobbySystem.cs` | 717 |
 | `TryGetState` | `RollbackNetcodeReal` | `bool TryGetState(int tick, out TGameState state)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 837 |
-| `TryReceive` | `NetworkTransportLayer` | `bool TryReceive(out NetworkPacket packet)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2134 |
+| `TryReceive` | `NetworkTransportLayer` | `bool TryReceive(out NetworkPacket packet)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2133 |
 | `TrySetTime` | `NetworkSimulatedTime` | `bool TrySetTime(float newTime)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 798 |
 | `Type` | `ChatMessage` | `ChatMessageType Type` | `YamaEngine/Network/RoomSystem.cs` | 240 |
 | `Type` | `NetworkObjectMetadata` | `Type Type` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 175 |

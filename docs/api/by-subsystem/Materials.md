@@ -11,7 +11,7 @@
 | 类型声明 | 98 |
 | 公开/受保护成员 | 697 |
 | 带 XML/行注释的类型 | 90 |
-| 源码行数（含注释与空行） | 8772 |
+| 源码行数（含注释与空行） | 8771 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -328,7 +328,7 @@
 
 ### 源文件 `YamaEngine/Materials/MaterialGraph.cs`
 
-该文件 1277 行；下列 12 个类型声明。
+该文件 1276 行；下列 12 个类型声明。
 文件级 using（10）：`System`, `System.Collections.Generic`, `System.IO`, `System.Linq`, `System.Numerics`, `System.Text`, `System.Text.Json`, `System.Text.Json.Serialization`, `YamaEngine.Assets`, `YamaEngine.Scripting`
 
 #### `YamaEngine.Materials.PinDataType`
@@ -378,28 +378,28 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Id` | 169 | summary>节点唯一标识 (GUID 格式)。</summary> |
-| `string Name` | 172 | summary>节点显示名称。</summary> |
-| `MaterialNodeType Type` | 175 | summary>节点类型。</summary> |
-| `Vector2 Position` | 178 | summary>节点在编辑器中的位置 (用于布局还原)。</summary> |
-| `bool Enabled` | 181 | summary>节点是否启用 (禁用的节点在求值和编译时被跳过)。</summary> |
-| `float FloatValue` | 184 | summary>标量常量值 (Constant 节点使用)。</summary> |
-| `Vector4 VectorValue` | 187 | summary>向量常量值 (ConstantColor 节点使用)。</summary> |
-| `bool BoolValue` | 190 | summary>布尔常量值 (ConstantBool 节点使用)。</summary> |
-| `string TexturePath` | 193 | summary>纹理资源路径 (TextureSample / NormalMap 节点使用)。</summary> |
-| `string CubeMapPath` | 196 | summary>立方体贴图资源路径。</summary> |
-| `int UVChannel` | 199 | summary>UV 通道索引 (TexCoord 节点使用，0~7)。</summary> |
-| `Dictionary<string, string> Properties` | 202 | summary>自定义属性字典 (用于扩展参数或关键字绑定)。</summary> |
-| `List<Pin> InputPins` | 205 | summary>输入引脚列表。</summary> |
-| `List<Pin> OutputPins` | 208 | summary>输出引脚列表。</summary> |
-| `MaterialNode InitializePins()` | 214 | summary> |
-| `Pin? GetInput(string name)` | 459 | summary>按名称获取输入引脚 (大小写不敏感)。</summary> |
-| `Pin? GetOutput(string name)` | 465 | summary>按名称获取输出引脚 (大小写不敏感)。</summary> |
+| `string Id` | 168 | summary>节点唯一标识 (GUID 格式)。</summary> |
+| `string Name` | 171 | summary>节点显示名称。</summary> |
+| `MaterialNodeType Type` | 174 | summary>节点类型。</summary> |
+| `Vector2 Position` | 177 | summary>节点在编辑器中的位置 (用于布局还原)。</summary> |
+| `bool Enabled` | 180 | summary>节点是否启用 (禁用的节点在求值和编译时被跳过)。</summary> |
+| `float FloatValue` | 183 | summary>标量常量值 (Constant 节点使用)。</summary> |
+| `Vector4 VectorValue` | 186 | summary>向量常量值 (ConstantColor 节点使用)。</summary> |
+| `bool BoolValue` | 189 | summary>布尔常量值 (ConstantBool 节点使用)。</summary> |
+| `string TexturePath` | 192 | summary>纹理资源路径 (TextureSample / NormalMap 节点使用)。</summary> |
+| `string CubeMapPath` | 195 | summary>立方体贴图资源路径。</summary> |
+| `int UVChannel` | 198 | summary>UV 通道索引 (TexCoord 节点使用，0~7)。</summary> |
+| `Dictionary<string, string> Properties` | 201 | summary>自定义属性字典 (用于扩展参数或关键字绑定)。</summary> |
+| `List<Pin> InputPins` | 204 | summary>输入引脚列表。</summary> |
+| `List<Pin> OutputPins` | 207 | summary>输出引脚列表。</summary> |
+| `MaterialNode InitializePins()` | 213 | summary> |
+| `Pin? GetInput(string name)` | 458 | summary>按名称获取输入引脚 (大小写不敏感)。</summary> |
+| `Pin? GetOutput(string name)` | 464 | summary>按名称获取输出引脚 (大小写不敏感)。</summary> |
 
 #### `YamaEngine.Materials.MaterialEdge`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:479`
+- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:478`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Materials`
@@ -407,16 +407,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Id` | 482 | summary>边唯一标识。</summary> |
-| `string FromNodeId` | 485 | summary>源节点 ID。</summary> |
-| `string FromPinId` | 488 | summary>源引脚 ID。</summary> |
-| `string ToNodeId` | 491 | summary>目标节点 ID。</summary> |
-| `string ToPinId` | 494 | summary>目标引脚 ID。</summary> |
+| `string Id` | 481 | summary>边唯一标识。</summary> |
+| `string FromNodeId` | 484 | summary>源节点 ID。</summary> |
+| `string FromPinId` | 487 | summary>源引脚 ID。</summary> |
+| `string ToNodeId` | 490 | summary>目标节点 ID。</summary> |
+| `string ToPinId` | 493 | summary>目标引脚 ID。</summary> |
 
 #### `YamaEngine.Materials.MaterialParameterType`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:504`
+- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:503`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Materials`
@@ -425,7 +425,7 @@
 #### `YamaEngine.Materials.MaterialParameterOverride`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:529`
+- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:528`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Materials`
@@ -433,16 +433,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string ParameterName` | 531 |  |
-| `MaterialParameterType OverrideType` | 532 |  |
-| `float FloatValue` | 533 |  |
-| `Vector4 VectorValue` | 534 |  |
-| `string TexturePath` | 535 |  |
+| `string ParameterName` | 530 |  |
+| `MaterialParameterType OverrideType` | 531 |  |
+| `float FloatValue` | 532 |  |
+| `Vector4 VectorValue` | 533 |  |
+| `string TexturePath` | 534 |  |
 
 #### `YamaEngine.Materials.MaterialGraph`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:547`
+- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:546`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：30
 - 命名空间：`YamaEngine.Materials`
@@ -450,41 +450,41 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Version` | 550 | summary>序列化版本。</summary> |
-| `string Guid` | 553 | summary>材质图唯一标识。</summary> |
-| `string Name` | 556 | summary>材质图名称。</summary> |
-| `List<MaterialNode> Nodes` | 559 | summary>节点列表。</summary> |
-| `List<MaterialEdge> Edges` | 562 | summary>连接(边)列表。</summary> |
-| `List<MaterialParameter> Parameters` | 565 | summary>材质参数列表 (编译后写入 cbuffer)。</summary> |
-| `List<ShaderKeyword> Keywords` | 568 | summary>静态关键字列表 (用于 shader variant 生成)。</summary> |
-| `MaterialBlendMode BlendMode` | 571 | summary>混合模式。</summary> |
-| `MaterialShadingModel ShadingModel` | 574 | summary>着色模型。</summary> |
-| `bool DoubleSided` | 577 | summary>双面渲染。</summary> |
-| `float OpacityMaskClipValue` | 580 | summary>Alpha 裁剪阈值 (Masked 模式)。</summary> |
-| `List<string> Includes` | 583 | summary>自定义 include 文件列表。</summary> |
-| `List<string> CustomDefines` | 586 | summary>自定义 defines 列表。</summary> |
-| `static MaterialGraph Create(string name)` | 598 | summary>创建空白材质图。</summary> |
-| `static MaterialGraph CreateDefaultPbr(string name)` | 607 | summary>创建默认 PBR 材质图。</summary> |
-| `MaterialNode AddNode(MaterialNodeType type, string name)` | 644 | summary>添加节点并初始化引脚。</summary> |
-| `bool RemoveNode(string nodeId)` | 658 | summary>移除节点及其所有连接。</summary> |
-| `MaterialEdge Connect(string fromNodeId, string fromPinId, string toNodeId, string toPinId)` | 668 | summary>添加连接。</summary> |
-| `MaterialEdge ConnectByPinName(string fromNodeId, string fromSocket, string toNodeId, string toSocket)` | 686 | summary>通过引脚名称添加连接(便捷方法)。</summary> |
-| `bool RemoveEdge(string edgeId)` | 702 | summary>移除连接。</summary> |
-| `MaterialEdge? GetIncomingConnection(string nodeId, string inputPinId)` | 708 | summary>获取连接到指定输入引脚的边。</summary> |
-| `List<MaterialEdge> GetOutgoingConnections(string nodeId, string outputPinId)` | 714 | summary>获取从指定输出引脚出发的所有边。</summary> |
-| `MaterialNode? GetMasterNode()` | 720 | summary>获取 PBR 主节点。</summary> |
-| `void CollectParameters()` | 726 | summary>收集图中所有参数节点的参数。</summary> |
-| `MaterialPreviewResult EvaluatePreview()` | 759 | summary>求值预览：从 PBR 主节点的 Metallic / Roughness 输入回溯常量值。</summary> |
-| `List<string> Validate()` | 798 | summary>校验材质图完整性，返回错误列表。</summary> |
-| `static int DimensionOf(PinDataType type)` | 881 | summary>获取数据类型的维度数。</summary> |
-| `List<MaterialNode> TopologicalSort()` | 902 | summary> |
-| `void Write(string path)` | 967 | summary>序列化到文件。</summary> |
-| `static MaterialGraph Read(string path)` | 999 | summary>从文件反序列化。</summary> |
+| `int Version` | 549 | summary>序列化版本。</summary> |
+| `string Guid` | 552 | summary>材质图唯一标识。</summary> |
+| `string Name` | 555 | summary>材质图名称。</summary> |
+| `List<MaterialNode> Nodes` | 558 | summary>节点列表。</summary> |
+| `List<MaterialEdge> Edges` | 561 | summary>连接(边)列表。</summary> |
+| `List<MaterialParameter> Parameters` | 564 | summary>材质参数列表 (编译后写入 cbuffer)。</summary> |
+| `List<ShaderKeyword> Keywords` | 567 | summary>静态关键字列表 (用于 shader variant 生成)。</summary> |
+| `MaterialBlendMode BlendMode` | 570 | summary>混合模式。</summary> |
+| `MaterialShadingModel ShadingModel` | 573 | summary>着色模型。</summary> |
+| `bool DoubleSided` | 576 | summary>双面渲染。</summary> |
+| `float OpacityMaskClipValue` | 579 | summary>Alpha 裁剪阈值 (Masked 模式)。</summary> |
+| `List<string> Includes` | 582 | summary>自定义 include 文件列表。</summary> |
+| `List<string> CustomDefines` | 585 | summary>自定义 defines 列表。</summary> |
+| `static MaterialGraph Create(string name)` | 597 | summary>创建空白材质图。</summary> |
+| `static MaterialGraph CreateDefaultPbr(string name)` | 606 | summary>创建默认 PBR 材质图。</summary> |
+| `MaterialNode AddNode(MaterialNodeType type, string name)` | 643 | summary>添加节点并初始化引脚。</summary> |
+| `bool RemoveNode(string nodeId)` | 657 | summary>移除节点及其所有连接。</summary> |
+| `MaterialEdge Connect(string fromNodeId, string fromPinId, string toNodeId, string toPinId)` | 667 | summary>添加连接。</summary> |
+| `MaterialEdge ConnectByPinName(string fromNodeId, string fromSocket, string toNodeId, string toSocket)` | 685 | summary>通过引脚名称添加连接(便捷方法)。</summary> |
+| `bool RemoveEdge(string edgeId)` | 701 | summary>移除连接。</summary> |
+| `MaterialEdge? GetIncomingConnection(string nodeId, string inputPinId)` | 707 | summary>获取连接到指定输入引脚的边。</summary> |
+| `List<MaterialEdge> GetOutgoingConnections(string nodeId, string outputPinId)` | 713 | summary>获取从指定输出引脚出发的所有边。</summary> |
+| `MaterialNode? GetMasterNode()` | 719 | summary>获取 PBR 主节点。</summary> |
+| `void CollectParameters()` | 725 | summary>收集图中所有参数节点的参数。</summary> |
+| `MaterialPreviewResult EvaluatePreview()` | 758 | summary>求值预览：从 PBR 主节点的 Metallic / Roughness 输入回溯常量值。</summary> |
+| `List<string> Validate()` | 797 | summary>校验材质图完整性，返回错误列表。</summary> |
+| `static int DimensionOf(PinDataType type)` | 880 | summary>获取数据类型的维度数。</summary> |
+| `List<MaterialNode> TopologicalSort()` | 901 | summary> |
+| `void Write(string path)` | 966 | summary>序列化到文件。</summary> |
+| `static MaterialGraph Read(string path)` | 998 | summary>从文件反序列化。</summary> |
 
 #### `YamaEngine.Materials.ShaderKeyword`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:1034`
+- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:1033`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Materials`
@@ -492,14 +492,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 1037 | summary>关键字名称 (用于 #define KW_XXX)。</summary> |
-| `string DisplayName` | 1040 | summary>关键字显示名称。</summary> |
-| `bool DefaultValue` | 1043 | summary>默认是否启用。</summary> |
+| `string Name` | 1036 | summary>关键字名称 (用于 #define KW_XXX)。</summary> |
+| `string DisplayName` | 1039 | summary>关键字显示名称。</summary> |
+| `bool DefaultValue` | 1042 | summary>默认是否启用。</summary> |
 
 #### `YamaEngine.Materials.struct`
 
 - 类别：`public readonly record`
-- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:1064`
+- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:1063`
 - 继承/泛型尾缀：`MaterialValue(float Float, Vector4 Vector, string TexturePath)`
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Materials`
@@ -507,18 +507,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `MaterialValue(float value) : this(value, new Vector4(value, value, value, value), string.Empty)` | 1066 |  |
-| `MaterialValue(Vector4 value) : this(value.X, value, string.Empty)` | 1067 |  |
-| `MaterialValue(string texturePath) : this(0f, Vector4.Zero, texturePath)` | 1068 |  |
-| `MaterialValue Add(MaterialValue other)` | 1070 |  |
-| `MaterialValue Subtract(MaterialValue other)` | 1075 |  |
-| `MaterialValue Multiply(MaterialValue other)` | 1080 |  |
-| `static MaterialValue Lerp(MaterialValue a, MaterialValue b, float t)` | 1085 |  |
+| `MaterialValue(float value) : this(value, new Vector4(value, value, value, value), string.Empty)` | 1065 |  |
+| `MaterialValue(Vector4 value) : this(value.X, value, string.Empty)` | 1066 |  |
+| `MaterialValue(string texturePath) : this(0f, Vector4.Zero, texturePath)` | 1067 |  |
+| `MaterialValue Add(MaterialValue other)` | 1069 |  |
+| `MaterialValue Subtract(MaterialValue other)` | 1074 |  |
+| `MaterialValue Multiply(MaterialValue other)` | 1079 |  |
+| `static MaterialValue Lerp(MaterialValue a, MaterialValue b, float t)` | 1084 |  |
 
 #### `YamaEngine.Materials.ShaderPreview`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:1102`
+- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:1101`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.Materials`
@@ -526,12 +526,12 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static PbrMaterial Evaluate(MaterialGraph graph)` | 1107 | summary> |
+| `static PbrMaterial Evaluate(MaterialGraph graph)` | 1106 | summary> |
 
 #### `YamaEngine.Materials.MaterialPreviewResult`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:1271`
+- 声明位置：`YamaEngine/Materials/MaterialGraph.cs:1270`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Materials`
@@ -539,9 +539,9 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Metallic` | 1273 |  |
-| `float Roughness` | 1274 |  |
-| `Vector4 BaseColor = new Vector4(0.8f, 0.8f, 0.8f, 1f)` | 1275 |  |
+| `float Metallic` | 1272 |  |
+| `float Roughness` | 1273 |  |
+| `Vector4 BaseColor = new Vector4(0.8f, 0.8f, 0.8f, 1f)` | 1274 |  |
 
 ### 源文件 `YamaEngine/Materials/MaterialLayeringSystem.cs`
 

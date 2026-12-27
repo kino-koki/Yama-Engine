@@ -11,7 +11,7 @@
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
 | 带 XML/行注释的类型 | 192 |
-| 源码行数（含注释与空行） | 26872 |
+| 源码行数（含注释与空行） | 26871 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -3292,7 +3292,7 @@
 
 ### 源文件 `YamaEngine/Network/NetworkTransportLayer.cs`
 
-该文件 2355 行；下列 10 个类型声明。
+该文件 2354 行；下列 10 个类型声明。
 文件级 using（7）：`System`, `System.Collections.Concurrent`, `System.Collections.Generic`, `System.Net`, `System.Net.Sockets`, `System.Threading`, `System.Threading.Tasks`
 
 #### `YamaEngine.Network.PacketPriority`
@@ -3467,44 +3467,44 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `event EventHandler<ConnectionEventArgs>? OnConnected` | 428 | summary>新连接建立时触发</summary> |
-| `event EventHandler<ConnectionEventArgs>? OnDisconnected` | 431 | summary>连接断开时触发</summary> |
-| `event EventHandler<PacketReceivedEventArgs>? OnPacketReceived` | 434 | summary>收到数据包时触发</summary> |
-| `event EventHandler<ConnectionEventArgs>? OnConnectionTimedOut` | 437 | summary>连接超时时触发</summary> |
-| `NetworkTransportLayer(TransportConfig? config = null)` | 445 | summary> |
-| `void StartServer()` | 461 | summary> |
-| `void StartClient()` | 503 | summary> |
-| `void Stop()` | 540 | summary> |
-| `int Connect(string host, int port)` | 626 | summary> |
-| `int Connect(IPEndPoint endpoint)` | 648 | summary> |
-| `void Disconnect(int connectionId, string reason = "")` | 736 | summary> |
-| `void Send(int connectionId, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | 840 | summary> |
-| `void SendTo(IPEndPoint endpoint, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | 874 | summary> |
-| `void Broadcast(byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | 885 | summary> |
-| `void BroadcastExcept(int excludeConnectionId, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | 902 | summary> |
-| `ConnectionInfo? GetConnection(int connectionId)` | 2108 | summary> |
-| `List<ConnectionInfo> GetAllConnections()` | 2123 | summary> |
-| `bool TryReceive(out NetworkPacket packet)` | 2134 | summary> |
-| `int ReceiveQueueCount` | 2142 | summary> |
-| `int PendingSendCount` | 2147 | summary> |
-| `void SetSimulateLossRate(float rate)` | 2165 | summary> |
-| `void SetSimulateLatency(int latencyMs, int jitterMs = 0)` | 2174 | summary> |
-| `long TotalBytesSent` | 2186 | summary> |
-| `long TotalBytesReceived` | 2191 | summary> |
-| `long TotalPacketsSent` | 2196 | summary> |
-| `long TotalPacketsReceived` | 2201 | summary> |
-| `float SendRate` | 2206 | summary> |
-| `bool IsRunning` | 2222 | summary> |
-| `bool IsServer` | 2227 | summary> |
-| `IPEndPoint LocalEndpoint` | 2232 | summary> |
-| `string GetStatisticsReport()` | 2237 | summary> |
-| `void Dispose()` | 2271 | summary> |
-| `virtual void Dispose(bool disposing)` | 2277 |  |
+| `event EventHandler<ConnectionEventArgs>? OnConnected` | 427 | summary>新连接建立时触发</summary> |
+| `event EventHandler<ConnectionEventArgs>? OnDisconnected` | 430 | summary>连接断开时触发</summary> |
+| `event EventHandler<PacketReceivedEventArgs>? OnPacketReceived` | 433 | summary>收到数据包时触发</summary> |
+| `event EventHandler<ConnectionEventArgs>? OnConnectionTimedOut` | 436 | summary>连接超时时触发</summary> |
+| `NetworkTransportLayer(TransportConfig? config = null)` | 444 | summary> |
+| `void StartServer()` | 460 | summary> |
+| `void StartClient()` | 502 | summary> |
+| `void Stop()` | 539 | summary> |
+| `int Connect(string host, int port)` | 625 | summary> |
+| `int Connect(IPEndPoint endpoint)` | 647 | summary> |
+| `void Disconnect(int connectionId, string reason = "")` | 735 | summary> |
+| `void Send(int connectionId, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | 839 | summary> |
+| `void SendTo(IPEndPoint endpoint, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | 873 | summary> |
+| `void Broadcast(byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | 884 | summary> |
+| `void BroadcastExcept(int excludeConnectionId, byte[] data, bool reliable = false, PacketPriority priority = PacketPriority.Medium)` | 901 | summary> |
+| `ConnectionInfo? GetConnection(int connectionId)` | 2107 | summary> |
+| `List<ConnectionInfo> GetAllConnections()` | 2122 | summary> |
+| `bool TryReceive(out NetworkPacket packet)` | 2133 | summary> |
+| `int ReceiveQueueCount` | 2141 | summary> |
+| `int PendingSendCount` | 2146 | summary> |
+| `void SetSimulateLossRate(float rate)` | 2164 | summary> |
+| `void SetSimulateLatency(int latencyMs, int jitterMs = 0)` | 2173 | summary> |
+| `long TotalBytesSent` | 2185 | summary> |
+| `long TotalBytesReceived` | 2190 | summary> |
+| `long TotalPacketsSent` | 2195 | summary> |
+| `long TotalPacketsReceived` | 2200 | summary> |
+| `float SendRate` | 2205 | summary> |
+| `bool IsRunning` | 2221 | summary> |
+| `bool IsServer` | 2226 | summary> |
+| `IPEndPoint LocalEndpoint` | 2231 | summary> |
+| `string GetStatisticsReport()` | 2236 | summary> |
+| `void Dispose()` | 2270 | summary> |
+| `virtual void Dispose(bool disposing)` | 2276 |  |
 
 #### `YamaEngine.Network.FragmentAssembler`
 
 - 类别：`internal class`
-- 声明位置：`YamaEngine/Network/NetworkTransportLayer.cs:2298`
+- 声明位置：`YamaEngine/Network/NetworkTransportLayer.cs:2297`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Network`
@@ -3512,10 +3512,10 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `FragmentAssembler(int totalFragments)` | 2305 |  |
-| `void AddFragment(int index, byte[] data)` | 2318 |  |
-| `bool IsComplete` | 2328 |  |
-| `byte[]? Assemble()` | 2330 |  |
+| `FragmentAssembler(int totalFragments)` | 2304 |  |
+| `void AddFragment(int index, byte[] data)` | 2317 |  |
+| `bool IsComplete` | 2327 |  |
+| `byte[]? Assemble()` | 2329 |  |
 
 ### 源文件 `YamaEngine/Network/NetworkTransportReal.cs`
 

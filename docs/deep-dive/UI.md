@@ -10,7 +10,7 @@
 | C# 文件 | 31 |
 | 类型声明 | 230 |
 | 公开/受保护成员 | 1753 |
-| 源码行数 | 14483 |
+| 源码行数 | 14482 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 8 |
 | 平均成员/类型 | 7.62 |
@@ -54,7 +54,7 @@
 | `YamaEngine/UI/CanvasItemDraw.cs` | 172 | 3 | 16 |
 | `YamaEngine/UI/ShaderMaterial.cs` | 161 | 4 | 21 |
 | `YamaEngine/UI/Parallax2D.cs` | 137 | 2 | 19 |
-| `YamaEngine/UI/TextBox.cs` | 121 | 3 | 22 |
+| `YamaEngine/UI/TextBox.cs` | 120 | 3 | 22 |
 | `YamaEngine/UI/ResourceSaver.cs` | 106 | 4 | 8 |
 | `YamaEngine/UI/ProgressBar.cs` | 85 | 2 | 14 |
 | `YamaEngine/UI/Button.cs` | 6 | 3 | 0 |

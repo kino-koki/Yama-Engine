@@ -11,7 +11,7 @@
 - `im`：`new` 具体类型（显式安全构造或隐式无参构造）后调用 public 实例方法；
 - `ip`：`new` 具体类型后读取 public 实例属性，或 `default(struct)` 的 readonly 字段。
 
-- 新增覆盖 **73** 文件 / **39837** 行，共 **350** 条真实执行；
+- 新增覆盖 **73** 文件 / **39836** 行，共 **350** 条真实执行；
   候选未覆盖文件 91 个，其中 {'CI 实测诊断排除': 21, '无安全执行入口': 17, 'CI 全文件排除': 1}；每文件最多 12 条、ip 最多 2 条
 - 执行方式分布：{'sm': 38, 'im': 232, 'ip': 80}；覆盖子系统域 **26** 个
 
@@ -365,7 +365,7 @@
 | UI | `YamaEngine/UI/RigidBody2D.cs` | 393 | im | `YamaEngine.UI.RigidBodyWorld.Step` | `new global::YamaEngine.UI.RigidBodyWorld().Step(1f)` |
 | UI | `YamaEngine/UI/RigidBody2D.cs` | 393 | ip | `YamaEngine.UI.RigidBodyWorld.BodyCount` | `new global::YamaEngine.UI.RigidBodyWorld().BodyCount` |
 | UI | `YamaEngine/UI/RigidBody2D.cs` | 393 | ip | `YamaEngine.UI.RigidBodyWorld.StaticCount` | `new global::YamaEngine.UI.RigidBodyWorld().StaticCount` |
-| UI | `YamaEngine/UI/TextBox.cs` | 121 | ip | `YamaEngine.UI.TextBox.DisplayText` | `new global::YamaEngine.UI.TextBox().DisplayText` |
+| UI | `YamaEngine/UI/TextBox.cs` | 120 | ip | `YamaEngine.UI.TextBox.DisplayText` | `new global::YamaEngine.UI.TextBox().DisplayText` |
 | UI | `YamaEngine/UI/TileMapAutotile.cs` | 220 | sm | `YamaEngine.UI.TileMapAutotileExtensions.SetAutoTileRules` | `global::YamaEngine.UI.TileMapAutotileExtensions.SetAutoTileRules(new global::YamaEngine.UI.TileMap(), new global::YamaEngine.UI.AutoTileRules())` |
 | UI | `YamaEngine/UI/TileMapAutotile.cs` | 220 | sm | `YamaEngine.UI.TileMapAutotileExtensions.GetAutoTileRules` | `global::YamaEngine.UI.TileMapAutotileExtensions.GetAutoTileRules(new global::YamaEngine.UI.TileMap())` |
 | UI | `YamaEngine/UI/TileMapAutotile.cs` | 220 | sm | `YamaEngine.UI.TileMapAutotileExtensions.ClearAutoTileRules` | `global::YamaEngine.UI.TileMapAutotileExtensions.ClearAutoTileRules(new global::YamaEngine.UI.TileMap())` |

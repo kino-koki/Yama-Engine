@@ -1324,8 +1324,6 @@ namespace YamaEngine.Physics
     public class PhysicsPipeline : IDisposable
     {
         private readonly PhysicsJobSystem _jobSystem;
-        private bool _disposed;
-
         // 数据
         private int _bodyCount;
         private Vector3[] _positions = Array.Empty<Vector3>();
@@ -1595,7 +1593,8 @@ namespace YamaEngine.Physics
 
         public void Dispose()
         {
-            _disposed = true;
+            // 当前管线不持有非托管资源，Dispose 仅履行 IDisposable 契约；
+            // 旧版在此写一个从未被读取的 _disposed 标志，已移除。
         }
     }
 

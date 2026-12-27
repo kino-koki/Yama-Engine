@@ -57,7 +57,7 @@
 | `TextChangedEventArgs` | `class` | 3 | `YamaEngine/CodeEditing/CodeEditorView.cs` | 474 |
 | `RelayCommand` | `class` | 6 | `YamaEngine/CodeEditing/CodeEditorView.cs` | 486 |
 | `TextEditorControl` | `class` | 76 | `YamaEngine/CodeEditing/CodeEditorView.cs` | 518 |
-| `CodeEditorViewModel` | `class` | 56 | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1568 |
+| `CodeEditorViewModel` | `class` | 56 | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1566 |
 | `SearchStateData` | `class` | 9 | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 34 |
 | `CodeEditorViewModelAdvanced` | `class` | 37 | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 51 |
 | `TextEditorControlDescription` | `class` | 40 | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 359 |

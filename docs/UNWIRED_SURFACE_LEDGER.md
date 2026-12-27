@@ -149,3 +149,38 @@ check-run 注解上限 10 条/run，剩余总量无法从本地静态分析可�
 第 10 批后累计 **10 批 / 99 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误），
 其中第 10 批含 1 处真实功能接回。注解上限 10 条/run，剩余总量仍不静态估计；
 继续按 run 推进，不提前宣告清零。
+
+## 第 11 批（run 597）：CS0414 存量开始显现
+
+run 597 的 10 条里 **8 条是 CS0414**（字段被赋值但值从未被读）+ 2 条 CS0169，
+说明移除 4 类 NoWarn 后，不同类别的存量确实在按 10 条/run 上限交错出队。
+按第 10 批口径处置（能接回的接回、其余删并登记），本批无低风险接回点：
+涉及 GI 时间累积首帧、Vorbis EOS、语法高亮缓存等真机/画质相关逻辑，
+无本地 SDK 与 GPU 时强行改会引入无法验证的行为，故**只登记不猜修**。
+
+| 位置（run 597 行号） | 字段 | 类别 | 剩余缺口（登记） |
+| --- | --- | --- | --- |
+| `Rendering/EfficientGIApproximation.cs:611` | `TemporalGIAccumulator._initialized` | CS0414 | 声明 false、Reset/Resize 各写一次 false，Accumulate 从未读；首帧历史缓冲为 0 却按 `_blendFactor` 混合，首帧 GI 亮度偏低。需真机出图验证后接回首帧直写 |
+| `Physics/PhysicsJobSystem.cs:1327` | `PhysicsPipeline._disposed` | CS0414 | Dispose 只写标志、从不读；已改为显式注释的 IDisposable 空契约，不伪装成释放了资源 |
+| `Materials/MaterialGraph.cs:166` | `MaterialNode._counter` | CS0414 | 静态计数器残留，节点 Id 已用 Guid，纯冗余 |
+| `Audio/VorbisDecoder.cs:1788` | `VorbisDecoder._eofflag` | CS0414 | SetupReset 两次清零、Blockin 末尾 `if (eos)` 置 1，从未读；EOS 标志未参与解码状态机 |
+| `UI/TextBox.cs:42` | `TextBox._visibleText` | CS0414 | 密码遮蔽已由 `DisplayText` 实现，纯冗余 |
+| `CodeEditing/CodeEditorView.cs:1484` | `TextEditorControl._cachedSegments` | CS0414 | 只有 InvalidateHighlighting 写 null，渲染路径从未读；高亮缓存未接线 |
+| `Network/NetworkTransportLayer.cs:408` | `_congestionBackoff` | CS0414 | 只在声明初始化 1.0f，拥塞退避未接 |
+| `World/StreamingSystem.cs:809` | `_updateTimer` | CS0169 | 流送分帧计时未接 |
+| `AI/NavMeshQueryReal.cs:612` | `_lastPathStartRef` | CS0169 | 与第 10 批 `_lastPathEndRef` 成对，路径缓存复用整体未接 |
+| `VFX/BeamTrailSystem.cs:383` | `TrailDataExtended._oldestPointAge` | CS0169 | 拖尾最老点年龄未用于淘汰 |
+
+删除 CS0414 字段时同步删掉全部赋值语句；`if (eos) _eofflag = 1;` 是单语句 if，
+整行移除（`eos` 参数在 2121/2143 仍有使用，未产生新未用变量）。
+
+### 仓库状态注记
+
+本批期间云端出现外部提交 `964d70b`（PR #180，YamaCLI 平台导出契约包），
+本地 main 已 fast-forward 合入后再继续，未覆盖他人工作。
+
+## 进度口径（更新）
+
+第 11 批后累计 **11 批 / 109 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误），
+含 1 处真实功能接回（查询缓存失效）。注解上限 10 条/run，剩余总量仍不静态估计；
+继续按 run 推进，不提前宣告清零。

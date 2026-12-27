@@ -806,7 +806,6 @@ namespace YamaEngine.World
         private Vector3 _viewerPosition;
         private Vector3 _prevViewerPosition;
         private bool _viewerValid;
-        private float _updateTimer;
 
         // ── 公共配置属性 ──
 

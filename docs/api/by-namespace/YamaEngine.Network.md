@@ -181,7 +181,7 @@
 | `ConnectionEventArgs` | `class` | 3 | `YamaEngine/Network/NetworkTransportLayer.cs` | 314 |
 | `PacketReceivedEventArgs` | `class` | 2 | `YamaEngine/Network/NetworkTransportLayer.cs` | 324 |
 | `NetworkTransportLayer` | `class` | 33 | `YamaEngine/Network/NetworkTransportLayer.cs` | 334 |
-| `FragmentAssembler` | `class` | 4 | `YamaEngine/Network/NetworkTransportLayer.cs` | 2298 |
+| `FragmentAssembler` | `class` | 4 | `YamaEngine/Network/NetworkTransportLayer.cs` | 2297 |
 | `TransportChannel` | `enum` | 0 | `YamaEngine/Network/NetworkTransportReal.cs` | 34 |
 | `UDPTransportReal` | `class` | 43 | `YamaEngine/Network/NetworkTransportReal.cs` | 64 |
 | `TCPTransportReal` | `class` | 21 | `YamaEngine/Network/NetworkTransportReal.cs` | 992 |

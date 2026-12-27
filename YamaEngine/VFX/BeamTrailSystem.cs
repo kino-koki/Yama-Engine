@@ -380,7 +380,6 @@ namespace YamaEngine.VFX
         public float PointLifetime { get; set; } = 0.5f;
         public float UpdateInterval { get; set; } = 0.01f;
         private float _updateTimer;
-        private float _oldestPointAge;
 
         public int PointCount => _positions.Count;
         public bool IsActive { get; set; } = true;

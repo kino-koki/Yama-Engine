@@ -1785,7 +1785,6 @@ namespace YamaEngine.Audio
         private int _pcmReturned = -1, _pcmCurrent, _centerW, _lW, _W;
         private long _dspSequence = -1, _granulepos = -1;
         private long _sampleCount = -1;
-        private int _eofflag;
         private float[][] _windows = new float[2][];
 
         private void SetupReset()
@@ -1803,7 +1802,6 @@ namespace YamaEngine.Audio
             _pcmReturned = -1; _pcmCurrent = 0; _centerW = 0; _lW = 0; _W = 0;
             _dspSequence = -1; _granulepos = -1;
             _sampleCount = -1;
-            _eofflag = 0;
             _mdct0 = _mdct1 = null;
             _windows = new float[2][];
         }
@@ -1834,7 +1832,6 @@ namespace YamaEngine.Audio
             _dspSequence = -1;
             _granulepos = -1;
             _sampleCount = -1;
-            _eofflag = 0;
             _windows[0] = GetWindow(_blocksizes[0]);
             _windows[1] = GetWindow(_blocksizes[1]);
             _mdct0 = MdctInit(_blocksizes[0]);
@@ -2152,7 +2149,6 @@ namespace YamaEngine.Audio
                 }
             }
 
-            if (eos) _eofflag = 1;
             double mx=0; for(int q=_pcmReturned;q<_pcmCurrent && q>=0;q++) mx=Math.Max(mx,Math.Abs(_dspPcm[0][q]));
         }
 

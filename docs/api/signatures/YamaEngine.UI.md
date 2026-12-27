@@ -236,7 +236,7 @@
 | `Clear` | `BindingManager` | `void Clear()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1266 |
 | `Clear` | `GlyphRenderer` | `void Clear()` | `YamaEngine/UI/UIRendererReal.cs` | 1283 |
 | `Clear` | `SpriteFrames` | `void Clear()` | `YamaEngine/UI/Sprite2D.cs` | 216 |
-| `Clear` | `TextBox` | `void Clear()` | `YamaEngine/UI/TextBox.cs` | 114 |
+| `Clear` | `TextBox` | `void Clear()` | `YamaEngine/UI/TextBox.cs` | 113 |
 | `Clear` | `UIBatch` | `void Clear()` | `YamaEngine/UI/UIRendererReal.cs` | 1355 |
 | `Clear` | `WidgetTree` | `void Clear()` | `YamaEngine/UI/WidgetSystem.cs` | 76 |
 | `ClearAutoTileRules` | `TileMapAutotileExtensions` | `static void ClearAutoTileRules(this TileMap map)` | `YamaEngine/UI/TileMapAutotile.cs` | 140 |
@@ -398,7 +398,7 @@
 | `DispatchTouchDown` | `WidgetSystem` | `void DispatchTouchDown(int touchId, Vector2 position)` | `YamaEngine/UI/WidgetSystem.cs` | 539 |
 | `DispatchTouchMove` | `WidgetSystem` | `void DispatchTouchMove(int touchId, Vector2 position)` | `YamaEngine/UI/WidgetSystem.cs` | 549 |
 | `DispatchTouchUp` | `WidgetSystem` | `void DispatchTouchUp(int touchId, Vector2 position)` | `YamaEngine/UI/WidgetSystem.cs` | 544 |
-| `DisplayText` | `TextBox` | `string DisplayText` | `YamaEngine/UI/TextBox.cs` | 47 |
+| `DisplayText` | `TextBox` | `string DisplayText` | `YamaEngine/UI/TextBox.cs` | 46 |
 | `Dispose` | `EcsUIBridge` | `void Dispose()` | `YamaEngine/UI/EcsUIBridge.cs` | 38 |
 | `Dispose` | `UmgRoot` | `void Dispose()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1955 |
 | `Distance` | `HitTestResult` | `float Distance` | `YamaEngine/UI/WidgetSystem.cs` | 22 |
@@ -963,7 +963,7 @@
 | `OnDragMove` | `WidgetBase` | `virtual void OnDragMove(Vector2 localPos)` | `YamaEngine/UI/WidgetBase.cs` | 442 |
 | `OnDragStart` | `WidgetBase` | `virtual void OnDragStart(Vector2 localPos)` | `YamaEngine/UI/WidgetBase.cs` | 438 |
 | `OnDraw` | `Dropdown` | `void OnDraw(CanvasRenderer cr)` | `YamaEngine/UI/ProgressBar.cs` | 37 |
-| `OnDraw` | `TextBox` | `void OnDraw(CanvasRenderer cr)` | `YamaEngine/UI/TextBox.cs` | 49 |
+| `OnDraw` | `TextBox` | `void OnDraw(CanvasRenderer cr)` | `YamaEngine/UI/TextBox.cs` | 48 |
 | `OnDraw` | `Toggle` | `void OnDraw(CanvasRenderer cr)` | `YamaEngine/UI/ProgressBar.cs` | 12 |
 | `OnEndPlay` | `WidgetBase` | `virtual void OnEndPlay()` | `YamaEngine/UI/WidgetBase.cs` | 216 |
 | `OnFocusChanged` | `WidgetSystem` | `event Action<WidgetBase> OnFocusChanged` | `YamaEngine/UI/WidgetSystem.cs` | 203 |
@@ -977,7 +977,7 @@
 | `OnInitialize` | `WidgetBase` | `virtual void OnInitialize()` | `YamaEngine/UI/WidgetBase.cs` | 210 |
 | `OnItemSelected` | `Dropdown` | `event Action<Dropdown, int>? OnItemSelected` | `YamaEngine/UI/ProgressBar.cs` | 31 |
 | `OnKeyDown` | `EditableTextBox` | `override void OnKeyDown(InputKey key)` | `YamaEngine/UI/WidgetControls.cs` | 649 |
-| `OnKeyDown` | `TextBox` | `bool OnKeyDown(Key key, char ch)` | `YamaEngine/UI/TextBox.cs` | 87 |
+| `OnKeyDown` | `TextBox` | `bool OnKeyDown(Key key, char ch)` | `YamaEngine/UI/TextBox.cs` | 86 |
 | `OnKeyDown` | `WidgetBase` | `virtual void OnKeyDown(InputKey key)` | `YamaEngine/UI/WidgetBase.cs` | 450 |
 | `OnKeyUp` | `WidgetBase` | `virtual void OnKeyUp(InputKey key)` | `YamaEngine/UI/WidgetBase.cs` | 454 |
 | `OnMouseDown` | `Button` | `override void OnMouseDown(Vector2 localPos, MouseButton button)` | `YamaEngine/UI/WidgetControls.cs` | 280 |
@@ -988,7 +988,7 @@
 | `OnMouseDown` | `ScrollDirection` | `override void OnMouseDown(Vector2 localPos, MouseButton button)` | `YamaEngine/UI/WidgetPanels.cs` | 703 |
 | `OnMouseDown` | `Slider` | `override void OnMouseDown(Vector2 localPos, MouseButton button)` | `YamaEngine/UI/WidgetControls.cs` | 877 |
 | `OnMouseDown` | `TextBlockButton` | `override void OnMouseDown(Vector2 localPos, MouseButton button)` | `YamaEngine/UI/WidgetControls.cs` | 434 |
-| `OnMouseDown` | `TextBox` | `bool OnMouseDown(float mx, float my, int button)` | `YamaEngine/UI/TextBox.cs` | 81 |
+| `OnMouseDown` | `TextBox` | `bool OnMouseDown(float mx, float my, int button)` | `YamaEngine/UI/TextBox.cs` | 80 |
 | `OnMouseDown` | `Toggle` | `bool OnMouseDown(float mx, float my, int button)` | `YamaEngine/UI/ProgressBar.cs` | 20 |
 | `OnMouseDown` | `WidgetBase` | `virtual void OnMouseDown(Vector2 localPos, MouseButton button)` | `YamaEngine/UI/WidgetBase.cs` | 412 |
 | `OnMouseEnter` | `Button` | `override void OnMouseEnter()` | `YamaEngine/UI/WidgetControls.cs` | 263 |
@@ -1096,7 +1096,7 @@
 | `Parent` | `WidgetBase` | `WidgetBase? Parent` | `YamaEngine/UI/WidgetBase.cs` | 178 |
 | `ParentId` | `AdvancedUIEventRouter` | `string? ParentId` | `YamaEngine/UI/AdvancedRuntimeUI.cs` | 242 |
 | `Parse` | `RichTextParser` | `static List<RichTextSegment> Parse(string input, SlateFontInfo defaultFont)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1449 |
-| `PasswordChar` | `TextBox` | `string PasswordChar = "*"` | `YamaEngine/UI/TextBox.cs` | 46 |
+| `PasswordChar` | `TextBox` | `string PasswordChar = "*"` | `YamaEngine/UI/TextBox.cs` | 45 |
 | `Path` | `GodotResourceLoader` | `string Path` | `YamaEngine/UI/GodotResourceLoader.cs` | 103 |
 | `PathLength` | `Navigation2D` | `int PathLength((int X, int Y) start, (int X, int Y) end)` | `YamaEngine/UI/Navigation2D.cs` | 152 |
 | `Pause` | `AnimatedSprite2D` | `void Pause()` | `YamaEngine/UI/Sprite2D.cs` | 280 |
@@ -1290,7 +1290,7 @@
 | `ScrollbarColor` | `ScrollDirection` | `Color ScrollbarColor` | `YamaEngine/UI/WidgetPanels.cs` | 556 |
 | `ScrollbarTrackColor` | `ScrollDirection` | `Color ScrollbarTrackColor` | `YamaEngine/UI/WidgetPanels.cs` | 557 |
 | `ScrollbarWidth` | `ScrollDirection` | `float ScrollbarWidth` | `YamaEngine/UI/WidgetPanels.cs` | 555 |
-| `SelectAll` | `TextBox` | `void SelectAll()` | `YamaEngine/UI/TextBox.cs` | 113 |
+| `SelectAll` | `TextBox` | `void SelectAll()` | `YamaEngine/UI/TextBox.cs` | 112 |
 | `SelectedIndex` | `ComboBox` | `int SelectedIndex` | `YamaEngine/UI/WidgetControls.cs` | 1198 |
 | `SelectedIndex` | `ComboBoxWidget` | `int SelectedIndex = -1` | `YamaEngine/UI/UmgWidgetSystem.cs` | 916 |
 | `SelectedItem` | `ComboBox` | `string SelectedItem` | `YamaEngine/UI/WidgetControls.cs` | 1199 |
@@ -1314,7 +1314,7 @@
 | `SetDPI` | `DPIScaler` | `static void SetDPI(float dpi)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1903 |
 | `SetDelay` | `Tween` | `Tween SetDelay(float delay)` | `YamaEngine/UI/Tween.cs` | 214 |
 | `SetDirty` | `RectTransform` | `void SetDirty()` | `YamaEngine/UI/UILayoutReal.cs` | 161 |
-| `SetFocus` | `TextBox` | `void SetFocus(bool focused = true)` | `YamaEngine/UI/TextBox.cs` | 111 |
+| `SetFocus` | `TextBox` | `void SetFocus(bool focused = true)` | `YamaEngine/UI/TextBox.cs` | 110 |
 | `SetFocus` | `WidgetEventSystem` | `void SetFocus(Widget widget)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 365 |
 | `SetFocus` | `WidgetSystem` | `void SetFocus(WidgetBase widget)` | `YamaEngine/UI/WidgetSystem.cs` | 282 |
 | `SetFontSize` | `TextBlock` | `TextBlock SetFontSize(float size)` | `YamaEngine/UI/WidgetControls.cs` | 53 |
@@ -1443,7 +1443,7 @@
 | `TextBlock` | `TextBlock` | `TextBlock()` | `YamaEngine/UI/WidgetControls.cs` | 40 |
 | `TextBlock` | `TextBlock` | `TextBlock(string text) : this()` | `YamaEngine/UI/WidgetControls.cs` | 46 |
 | `TextBlockButton` | `TextBlockButton` | `TextBlockButton()` | `YamaEngine/UI/WidgetControls.cs` | 407 |
-| `TextBox` | `TextBox` | `TextBox()` | `YamaEngine/UI/TextBox.cs` | 44 |
+| `TextBox` | `TextBox` | `TextBox()` | `YamaEngine/UI/TextBox.cs` | 43 |
 | `TextColor` | `Button` | `Color TextColor` | `YamaEngine/UI/WidgetControls.cs` | 216 |
 | `TextColor` | `ButtonWidget` | `Color TextColor = Color.White` | `YamaEngine/UI/UmgWidgetSystem.cs` | 988 |
 | `TextColor` | `CheckBox` | `Color TextColor` | `YamaEngine/UI/WidgetControls.cs` | 1100 |

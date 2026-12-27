@@ -163,7 +163,6 @@ namespace YamaEngine.Materials
     /// </summary>
     public sealed class MaterialNode
     {
-        private static int _counter = 0;
 
         /// <summary>节点唯一标识 (GUID 格式)。</summary>
         public string Id { get; set; } = System.Guid.NewGuid().ToString("N");

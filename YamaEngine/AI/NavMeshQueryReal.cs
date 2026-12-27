@@ -609,7 +609,6 @@ namespace YamaEngine.AI
         private readonly Dictionary<ulong, AStarNode> _nodePool;
         private readonly BinaryMinHeap _openList;
         private int _nodeCount;
-        private NavMeshPolyRef _lastPathStartRef;
 
         public NavMeshQuery(NavMesh navMesh)
         {

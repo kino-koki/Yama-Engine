@@ -10,7 +10,7 @@
 | C# 文件 | 11 |
 | 类型声明 | 177 |
 | 公开/受保护成员 | 1509 |
-| 源码行数 | 9470 |
+| 源码行数 | 9469 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 7 |
 | 平均成员/类型 | 8.53 |
@@ -31,7 +31,7 @@
 | `YamaEngine/VFX/FlowVFXStackSystem.cs` | 1518 | 20 | 155 |
 | `YamaEngine/VFX/PostProcessSystem.cs` | 1295 | 35 | 271 |
 | `YamaEngine/VFX/ScreenEffectSystem.cs` | 881 | 15 | 180 |
-| `YamaEngine/VFX/BeamTrailSystem.cs` | 857 | 13 | 141 |
+| `YamaEngine/VFX/BeamTrailSystem.cs` | 856 | 13 | 141 |
 | `YamaEngine/VFX/ParticleModules.cs` | 832 | 19 | 120 |
 | `YamaEngine/VFX/WeatherSystem.cs` | 798 | 13 | 157 |
 | `YamaEngine/VFX/ParticleRenderingSystem.cs` | 449 | 12 | 80 |
@@ -45,7 +45,7 @@
 - `YamaEngine/VFX/FlowVFXStackSystem.cs` — 1518 行
 - `YamaEngine/VFX/PostProcessSystem.cs` — 1295 行
 - `YamaEngine/VFX/ScreenEffectSystem.cs` — 881 行
-- `YamaEngine/VFX/BeamTrailSystem.cs` — 857 行
+- `YamaEngine/VFX/BeamTrailSystem.cs` — 856 行
 - `YamaEngine/VFX/ParticleModules.cs` — 832 行
 - `YamaEngine/VFX/WeatherSystem.cs` — 798 行
 - `YamaEngine/VFX/ParticleRenderingSystem.cs` — 449 行
@@ -84,12 +84,12 @@
 | `BeamEmitMode` | `enum` | 0 | `YamaEngine/VFX/BeamTrailSystem.cs` | 225 |
 | `BeamEmitter` | `class` | 13 | `YamaEngine/VFX/BeamTrailSystem.cs` | 235 |
 | `TrailDataExtended` | `class` | 18 | `YamaEngine/VFX/BeamTrailSystem.cs` | 370 |
-| `RibbonVertex` | `struct` | 4 | `YamaEngine/VFX/BeamTrailSystem.cs` | 514 |
-| `TrailRenderer` | `class` | 15 | `YamaEngine/VFX/BeamTrailSystem.cs` | 529 |
-| `RibbonRenderer` | `class` | 18 | `YamaEngine/VFX/BeamTrailSystem.cs` | 584 |
-| `SplineBeam` | `class` | 28 | `YamaEngine/VFX/BeamTrailSystem.cs` | 699 |
-| `BeamPoint` | `struct` | 4 | `YamaEngine/VFX/BeamTrailSystem.cs` | 837 |
-| `MathHelperExt` | `class` | 1 | `YamaEngine/VFX/BeamTrailSystem.cs` | 850 |
+| `RibbonVertex` | `struct` | 4 | `YamaEngine/VFX/BeamTrailSystem.cs` | 513 |
+| `TrailRenderer` | `class` | 15 | `YamaEngine/VFX/BeamTrailSystem.cs` | 528 |
+| `RibbonRenderer` | `class` | 18 | `YamaEngine/VFX/BeamTrailSystem.cs` | 583 |
+| `SplineBeam` | `class` | 28 | `YamaEngine/VFX/BeamTrailSystem.cs` | 698 |
+| `BeamPoint` | `struct` | 4 | `YamaEngine/VFX/BeamTrailSystem.cs` | 836 |
+| `MathHelperExt` | `class` | 1 | `YamaEngine/VFX/BeamTrailSystem.cs` | 849 |
 | `DecalSortOrder` | `enum` | 0 | `YamaEngine/VFX/DecalSystem.cs` | 22 |
 | `DecalProjectionType` | `enum` | 0 | `YamaEngine/VFX/DecalSystem.cs` | 37 |
 | `DecalMaterial` | `class` | 24 | `YamaEngine/VFX/DecalSystem.cs` | 56 |

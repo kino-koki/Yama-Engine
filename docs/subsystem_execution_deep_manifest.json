@@ -3970,7 +3970,7 @@
    "ret": "string",
    "name": "YamaEngine.UI.TextBox.DisplayText#0",
    "file": "YamaEngine/UI/TextBox.cs",
-   "lines": 121,
+   "lines": 120,
    "domain": "UI",
    "candidates": 1
   },

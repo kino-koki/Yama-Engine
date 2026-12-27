@@ -10,7 +10,7 @@
 | C# 文件 | 88 |
 | 类型声明 | 696 |
 | 公开/受保护成员 | 6325 |
-| 源码行数 | 67253 |
+| 源码行数 | 67252 |
 | 命名空间 | 6 |
 | 外部 using 命名空间 | 18 |
 | 平均成员/类型 | 9.09 |
@@ -34,7 +34,7 @@
 | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 2100 | 15 | 192 |
 | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 2049 | 19 | 196 |
 | `YamaEngine/Physics/CollisionDispatcher.cs` | 1883 | 17 | 127 |
-| `YamaEngine/Physics/PhysicsJobSystem.cs` | 1822 | 28 | 254 |
+| `YamaEngine/Physics/PhysicsJobSystem.cs` | 1821 | 28 | 254 |
 | `YamaEngine/Physics/CollisionBaker.cs` | 1817 | 12 | 83 |
 | `YamaEngine/Physics/ConstraintSystem.cs` | 1468 | 13 | 93 |
 | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 1466 | 15 | 159 |
@@ -125,7 +125,7 @@
 - `YamaEngine/Physics/RagdollPhysicsSystem.cs` — 2100 行
 - `YamaEngine/Physics/PhysicsOptimizationSystem.cs` — 2049 行
 - `YamaEngine/Physics/CollisionDispatcher.cs` — 1883 行
-- `YamaEngine/Physics/PhysicsJobSystem.cs` — 1822 行
+- `YamaEngine/Physics/PhysicsJobSystem.cs` — 1821 行
 - `YamaEngine/Physics/CollisionBaker.cs` — 1817 行
 - `YamaEngine/Physics/ConstraintSystem.cs` — 1468 行
 
@@ -553,11 +553,11 @@
 | `JobNode` | `class` | 6 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1199 |
 | `JobGraph` | `class` | 6 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1214 |
 | `PhysicsPipeline` | `class` | 8 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1324 |
-| `PipelineStats` | `struct` | 26 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1357 |
-| `ScheduleStrategy` | `enum` | 0 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1607 |
-| `JobScheduler` | `class` | 4 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1620 |
-| `SimpleActionJob` | `class` | 4 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1732 |
-| `JobSystemMonitor` | `class` | 8 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1754 |
+| `PipelineStats` | `struct` | 26 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1355 |
+| `ScheduleStrategy` | `enum` | 0 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1606 |
+| `JobScheduler` | `class` | 4 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1619 |
+| `SimpleActionJob` | `class` | 4 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1731 |
+| `JobSystemMonitor` | `class` | 8 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1753 |
 | `PhysicsLayers` | `class` | 4 | `YamaEngine/Physics/PhysicsLayers.cs` | 13 |
 | `PhysicsMaterialCombineMode` | `enum` | 0 | `YamaEngine/Physics/PhysicsMaterial.cs` | 25 |
 | `PhysicsMaterial` | `class` | 32 | `YamaEngine/Physics/PhysicsMaterial.cs` | 42 |

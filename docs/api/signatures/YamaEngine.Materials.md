@@ -22,13 +22,13 @@
 | `4B` | `LayeringGlobalConstants` | `float Reserved;            // 4B` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 736 |
 | `ActiveNodeCount` | `ShaderGraphStatistics` | `int ActiveNodeCount` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1334 |
 | `Add` | `MaterialLayerStack` | `bool Add(MaterialLayer layer)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 398 |
-| `Add` | `struct` | `MaterialValue Add(MaterialValue other)` | `YamaEngine/Materials/MaterialGraph.cs` | 1070 |
+| `Add` | `struct` | `MaterialValue Add(MaterialValue other)` | `YamaEngine/Materials/MaterialGraph.cs` | 1069 |
 | `AddInput` | `MaterialEditorNode` | `MaterialPin AddInput(string name, PinDataType type, Vector4? defaultValue = null)` | `YamaEngine/Materials/MaterialEditor.cs` | 281 |
 | `AddInput` | `ShaderGraphNode` | `ShaderGraphPin AddInput(string name, ShaderGraphPinType dataType,` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 430 |
 | `AddLayer` | `LayeredMaterial` | `bool AddLayer(MaterialLayer layer)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 503 |
 | `AddLayerToEntity` | `MaterialLayerSystem` | `static void AddLayerToEntity(EntityComponentSystem ecs, int entityId, MaterialLayer layer)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 951 |
 | `AddNode` | `MaterialEditorGraph` | `MaterialEditorNode AddNode(MaterialEditorNode node)` | `YamaEngine/Materials/MaterialEditor.cs` | 646 |
-| `AddNode` | `MaterialGraph` | `MaterialNode AddNode(MaterialNodeType type, string name)` | `YamaEngine/Materials/MaterialGraph.cs` | 644 |
+| `AddNode` | `MaterialGraph` | `MaterialNode AddNode(MaterialNodeType type, string name)` | `YamaEngine/Materials/MaterialGraph.cs` | 643 |
 | `AddNode` | `ShaderGraph` | `ShaderGraphNode AddNode(ShaderGraphNode node)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 755 |
 | `AddOutput` | `MaterialEditorNode` | `MaterialPin AddOutput(string name, PinDataType type)` | `YamaEngine/Materials/MaterialEditor.cs` | 296 |
 | `AddOutput` | `ShaderGraphNode` | `ShaderGraphPin AddOutput(string name, ShaderGraphPinType dataType,` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 447 |
@@ -50,7 +50,7 @@
 | `BindConstantBuffers` | `MaterialLayerSystem` | `void BindConstantBuffers(RHICommandList cmdList, in MaterialLayerComponent comp,` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 932 |
 | `BlendMode` | `CmdType` | `MaterialBlendModeReal BlendMode` | `YamaEngine/Materials/MaterialSystemReal.cs` | 547 |
 | `BlendMode` | `MaterialEditorGraph` | `MaterialBlendMode BlendMode` | `YamaEngine/Materials/MaterialEditor.cs` | 513 |
-| `BlendMode` | `MaterialGraph` | `MaterialBlendMode BlendMode` | `YamaEngine/Materials/MaterialGraph.cs` | 571 |
+| `BlendMode` | `MaterialGraph` | `MaterialBlendMode BlendMode` | `YamaEngine/Materials/MaterialGraph.cs` | 570 |
 | `BlendMode` | `MaterialLayer` | `LayerBlendMode BlendMode` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 181 |
 | `BlendMode` | `MaterialReal` | `MaterialBlendModeReal BlendMode = MaterialBlendModeReal.Opaque` | `YamaEngine/Materials/MaterialSystemReal.cs` | 337 |
 | `BlendMode` | `MaterialSortKey` | `MaterialBlendModeReal BlendMode` | `YamaEngine/Materials/MaterialSystemReal.cs` | 305 |
@@ -60,7 +60,7 @@
 | `BlendParams` | `PbrMaterialConstants` | `Vector4 BlendParams` | `YamaEngine/Materials/PbrMaterial.cs` | 123 |
 | `BlendSharpness` | `LayeredMaterial` | `float BlendSharpness` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 500 |
 | `BoolDefaultValue` | `ShaderGraphPin` | `bool BoolDefaultValue` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 226 |
-| `BoolValue` | `MaterialNode` | `bool BoolValue` | `YamaEngine/Materials/MaterialGraph.cs` | 190 |
+| `BoolValue` | `MaterialNode` | `bool BoolValue` | `YamaEngine/Materials/MaterialGraph.cs` | 189 |
 | `BoolValue` | `ShaderGraphProperty` | `bool BoolValue` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 587 |
 | `Cache` | `ShaderGraphCompiler` | `ShaderCache Cache` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 514 |
 | `CacheDirectory` | `ShaderCache` | `string CacheDirectory` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 195 |
@@ -75,7 +75,7 @@
 | `Collapsed` | `ShaderGraphNode` | `bool Collapsed` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 407 |
 | `Collect` | `ShaderIncludeDefineManager` | `void Collect()` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 427 |
 | `CollectParameters` | `MaterialEditorGraph` | `void CollectParameters()` | `YamaEngine/Materials/MaterialEditor.cs` | 1026 |
-| `CollectParameters` | `MaterialGraph` | `void CollectParameters()` | `YamaEngine/Materials/MaterialGraph.cs` | 726 |
+| `CollectParameters` | `MaterialGraph` | `void CollectParameters()` | `YamaEngine/Materials/MaterialGraph.cs` | 725 |
 | `Color` | `MaterialLayerProperties` | `Vector4 Color` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 81 |
 | `ColorTag` | `ShaderGraphNode` | `string ColorTag` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 410 |
 | `Comment` | `MaterialEditorNode` | `string Comment` | `YamaEngine/Materials/MaterialEditor.cs` | 258 |
@@ -102,9 +102,9 @@
 | `ComputeThreadGroupSize` | `ShaderCompileOptions` | `Vector3 ComputeThreadGroupSize` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 62 |
 | `ComputeVariantHash` | `MaterialCompiler` | `static ulong ComputeVariantHash(MaterialReal material)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 743 |
 | `Connect` | `MaterialEditorGraph` | `MaterialConnection? Connect(string fromNodeId, string fromPinId,` | `YamaEngine/Materials/MaterialEditor.cs` | 681 |
-| `Connect` | `MaterialGraph` | `MaterialEdge Connect(string fromNodeId, string fromPinId, string toNodeId, string toPinId)` | `YamaEngine/Materials/MaterialGraph.cs` | 668 |
+| `Connect` | `MaterialGraph` | `MaterialEdge Connect(string fromNodeId, string fromPinId, string toNodeId, string toPinId)` | `YamaEngine/Materials/MaterialGraph.cs` | 667 |
 | `Connect` | `ShaderGraph` | `ShaderGraphConnection? Connect(` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 804 |
-| `ConnectByPinName` | `MaterialGraph` | `MaterialEdge ConnectByPinName(string fromNodeId, string fromSocket, string toNodeId, string toSocket)` | `YamaEngine/Materials/MaterialGraph.cs` | 686 |
+| `ConnectByPinName` | `MaterialGraph` | `MaterialEdge ConnectByPinName(string fromNodeId, string fromSocket, string toNodeId, string toSocket)` | `YamaEngine/Materials/MaterialGraph.cs` | 685 |
 | `ConnectByPinName` | `ShaderGraph` | `ShaderGraphConnection? ConnectByPinName(` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 841 |
 | `ConnectionCount` | `ShaderGraphStatistics` | `int ConnectionCount` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1337 |
 | `ConnectionId` | `ShaderGraphValidationError` | `string? ConnectionId` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 667 |
@@ -118,12 +118,12 @@
 | `Contrast` | `VertexColorMask` | `float Contrast = 1f` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 130 |
 | `Count` | `MaterialLayerStack` | `int Count` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 391 |
 | `Count` | `UvSetManager` | `int Count` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 350 |
-| `Create` | `MaterialGraph` | `static MaterialGraph Create(string name)` | `YamaEngine/Materials/MaterialGraph.cs` | 598 |
+| `Create` | `MaterialGraph` | `static MaterialGraph Create(string name)` | `YamaEngine/Materials/MaterialGraph.cs` | 597 |
 | `Create` | `PbrMaterial` | `static PbrMaterial Create(string name)` | `YamaEngine/Materials/PbrMaterial.cs` | 71 |
 | `Create` | `ShaderGraph` | `static ShaderGraph Create(string name)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 744 |
 | `CreateColorProperty` | `ShaderGraph` | `ShaderGraphProperty CreateColorProperty(string name, Vector4 defaultValue,` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 904 |
 | `CreateDefaultPbr` | `MaterialEditorSystem` | `MaterialEditorGraph CreateDefaultPbr(string name)` | `YamaEngine/Materials/MaterialEditor.cs` | 1308 |
-| `CreateDefaultPbr` | `MaterialGraph` | `static MaterialGraph CreateDefaultPbr(string name)` | `YamaEngine/Materials/MaterialGraph.cs` | 607 |
+| `CreateDefaultPbr` | `MaterialGraph` | `static MaterialGraph CreateDefaultPbr(string name)` | `YamaEngine/Materials/MaterialGraph.cs` | 606 |
 | `CreateInstance` | `MaterialEditorSystem` | `MaterialInstance CreateInstance(string instanceName, string parentMaterialPath)` | `YamaEngine/Materials/MaterialEditor.cs` | 1365 |
 | `CreateNewMaterial` | `MaterialEditorSystem` | `MaterialEditorGraph CreateNewMaterial(string name, MaterialBlendMode blend = MaterialBlendMode.Opaque,` | `YamaEngine/Materials/MaterialEditor.cs` | 1275 |
 | `CreateNode` | `MaterialEditorGraph` | `MaterialEditorNode CreateNode(EditorNodeType type, string name, Vector2 position)` | `YamaEngine/Materials/MaterialEditor.cs` | 655 |
@@ -131,9 +131,9 @@
 | `CreateProxy` | `MaterialReal` | `MaterialProxy CreateProxy()` | `YamaEngine/Materials/MaterialSystemReal.cs` | 397 |
 | `CreateScalarProperty` | `ShaderGraph` | `ShaderGraphProperty CreateScalarProperty(string name, float defaultValue = 0f,` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 886 |
 | `CreateTextureProperty` | `ShaderGraph` | `ShaderGraphProperty CreateTextureProperty(string name, string texturePath = "",` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 920 |
-| `CubeMapPath` | `MaterialNode` | `string CubeMapPath` | `YamaEngine/Materials/MaterialGraph.cs` | 196 |
+| `CubeMapPath` | `MaterialNode` | `string CubeMapPath` | `YamaEngine/Materials/MaterialGraph.cs` | 195 |
 | `CurrentGraph` | `MaterialEditorSystem` | `MaterialEditorGraph? CurrentGraph` | `YamaEngine/Materials/MaterialEditor.cs` | 1247 |
-| `CustomDefines` | `MaterialGraph` | `List<string> CustomDefines` | `YamaEngine/Materials/MaterialGraph.cs` | 586 |
+| `CustomDefines` | `MaterialGraph` | `List<string> CustomDefines` | `YamaEngine/Materials/MaterialGraph.cs` | 585 |
 | `CustomDefines` | `ShaderGraph` | `List<string> CustomDefines` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 728 |
 | `CustomIncludes` | `ShaderGraph` | `List<string> CustomIncludes` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 725 |
 | `CustomPreprocessorCode` | `ShaderGraph` | `string CustomPreprocessorCode` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 731 |
@@ -152,7 +152,7 @@
 | `DefaultValue` | `MaterialPin` | `Vector4 DefaultValue` | `YamaEngine/Materials/MaterialEditor.cs` | 202 |
 | `DefaultValue` | `Pin` | `Vector4 DefaultValue` | `YamaEngine/Materials/MaterialGraph.cs` | 72 |
 | `DefaultValue` | `ShaderGraphPin` | `Vector4 DefaultValue` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 220 |
-| `DefaultValue` | `ShaderKeyword` | `bool DefaultValue` | `YamaEngine/Materials/MaterialGraph.cs` | 1043 |
+| `DefaultValue` | `ShaderKeyword` | `bool DefaultValue` | `YamaEngine/Materials/MaterialGraph.cs` | 1042 |
 | `Defines` | `ShaderIncludeDefineManager` | `IReadOnlyDictionary<string, string> Defines` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 482 |
 | `DepthTest` | `MaterialReal` | `bool DepthTest = true` | `YamaEngine/Materials/MaterialSystemReal.cs` | 349 |
 | `DepthWrite` | `MaterialReal` | `bool DepthWrite = true` | `YamaEngine/Materials/MaterialSystemReal.cs` | 352 |
@@ -163,7 +163,7 @@
 | `Deserialize` | `MaterialParameterSerializer` | `static MaterialReal Deserialize(string json)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 1024 |
 | `DetailBlend` | `MaterialLayerBlend` | `static MaterialLayerProperties DetailBlend(` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 323 |
 | `DimensionOf` | `MaterialEditorGraph` | `static int DimensionOf(PinDataType t)` | `YamaEngine/Materials/MaterialEditor.cs` | 754 |
-| `DimensionOf` | `MaterialGraph` | `static int DimensionOf(PinDataType type)` | `YamaEngine/Materials/MaterialGraph.cs` | 881 |
+| `DimensionOf` | `MaterialGraph` | `static int DimensionOf(PinDataType type)` | `YamaEngine/Materials/MaterialGraph.cs` | 880 |
 | `Direction` | `MaterialPin` | `PinDirection Direction` | `YamaEngine/Materials/MaterialEditor.cs` | 196 |
 | `Direction` | `Pin` | `PinDirection Direction` | `YamaEngine/Materials/MaterialGraph.cs` | 66 |
 | `Direction` | `ShaderGraphPin` | `ShaderGraphPinDirection Direction` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 214 |
@@ -176,15 +176,15 @@
 | `DisplayMode` | `ShaderGraphPin` | `ShaderGraphPinDisplayMode DisplayMode` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 232 |
 | `DisplayName` | `MaterialParameter` | `string? DisplayName` | `YamaEngine/Materials/MaterialEditor.cs` | 417 |
 | `DisplayName` | `ShaderGraphProperty` | `string DisplayName` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 572 |
-| `DisplayName` | `ShaderKeyword` | `string DisplayName` | `YamaEngine/Materials/MaterialGraph.cs` | 1040 |
+| `DisplayName` | `ShaderKeyword` | `string DisplayName` | `YamaEngine/Materials/MaterialGraph.cs` | 1039 |
 | `Dispose` | `MaterialEditorSystem` | `void Dispose()` | `YamaEngine/Materials/MaterialEditor.cs` | 1547 |
 | `Dispose` | `MaterialPreviewRenderer` | `void Dispose()` | `YamaEngine/Materials/MaterialEditor.cs` | 1224 |
 | `DoubleSided` | `MaterialEditorGraph` | `bool DoubleSided` | `YamaEngine/Materials/MaterialEditor.cs` | 519 |
-| `DoubleSided` | `MaterialGraph` | `bool DoubleSided` | `YamaEngine/Materials/MaterialGraph.cs` | 577 |
+| `DoubleSided` | `MaterialGraph` | `bool DoubleSided` | `YamaEngine/Materials/MaterialGraph.cs` | 576 |
 | `DoubleSided` | `PbrMaterial` | `bool DoubleSided` | `YamaEngine/Materials/PbrMaterial.cs` | 60 |
 | `DoubleSided` | `ShaderGraph` | `bool DoubleSided` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 722 |
 | `DropdownOptions` | `ShaderGraphPin` | `string[]? DropdownOptions` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 241 |
-| `Edges` | `MaterialGraph` | `List<MaterialEdge> Edges` | `YamaEngine/Materials/MaterialGraph.cs` | 562 |
+| `Edges` | `MaterialGraph` | `List<MaterialEdge> Edges` | `YamaEngine/Materials/MaterialGraph.cs` | 561 |
 | `EditorOffset` | `MaterialPin` | `Vector2 EditorOffset` | `YamaEngine/Materials/MaterialEditor.cs` | 205 |
 | `ElapsedMs` | `ShaderCompileResult` | `long ElapsedMs` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 77 |
 | `ElapsedMs` | `ShaderGraphCompileResult` | `long ElapsedMs` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1319 |
@@ -201,7 +201,7 @@
 | `Enabled` | `MaterialEditorNode` | `bool Enabled` | `YamaEngine/Materials/MaterialEditor.cs` | 261 |
 | `Enabled` | `MaterialLayer` | `bool Enabled` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 162 |
 | `Enabled` | `MaterialLayerComponent` | `bool Enabled` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 753 |
-| `Enabled` | `MaterialNode` | `bool Enabled` | `YamaEngine/Materials/MaterialGraph.cs` | 181 |
+| `Enabled` | `MaterialNode` | `bool Enabled` | `YamaEngine/Materials/MaterialGraph.cs` | 180 |
 | `Enabled` | `ShaderGraphConnection` | `bool Enabled` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 370 |
 | `Enabled` | `ShaderGraphNode` | `bool Enabled` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 404 |
 | `EnqueueBlendModeUpdate` | `MaterialProxy` | `void EnqueueBlendModeUpdate(MaterialBlendModeReal mode)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 602 |
@@ -216,19 +216,19 @@
 | `Errors` | `ShaderGraphCompileResult` | `List<ShaderGraphValidationError> Errors` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1316 |
 | `EstimatedPSInstructions` | `ShaderGraphStatistics` | `int EstimatedPSInstructions` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1343 |
 | `EstimatedVSInstructions` | `ShaderGraphStatistics` | `int EstimatedVSInstructions` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1340 |
-| `Evaluate` | `ShaderPreview` | `static PbrMaterial Evaluate(MaterialGraph graph)` | `YamaEngine/Materials/MaterialGraph.cs` | 1107 |
+| `Evaluate` | `ShaderPreview` | `static PbrMaterial Evaluate(MaterialGraph graph)` | `YamaEngine/Materials/MaterialGraph.cs` | 1106 |
 | `Evaluate` | `VertexColorMask` | `float Evaluate(float rawChannelValue)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 133 |
 | `EvaluateLayerWeights` | `LayeredMaterial` | `float[] EvaluateLayerWeights(Vector3 worldPos, Vector4 vertexColor)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 551 |
 | `EvaluateMask` | `TerrainMaterialLayer` | `float EvaluateMask(float worldHeight, float slopeDegrees, float smoothRange = 2f)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 683 |
-| `EvaluatePreview` | `MaterialGraph` | `MaterialPreviewResult EvaluatePreview()` | `YamaEngine/Materials/MaterialGraph.cs` | 759 |
+| `EvaluatePreview` | `MaterialGraph` | `MaterialPreviewResult EvaluatePreview()` | `YamaEngine/Materials/MaterialGraph.cs` | 758 |
 | `Find` | `MaterialLayerStack` | `MaterialLayer? Find(string id)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 435 |
 | `FindNode` | `ShaderGraph` | `ShaderGraphNode? FindNode(string nodeId)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 787 |
 | `FindNodesByType` | `ShaderGraph` | `List<ShaderGraphNode> FindNodesByType(string nodeType)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 791 |
 | `FindPinById` | `ShaderGraphNode` | `ShaderGraphPin? FindPinById(string pinId)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 472 |
 | `Flags` | `MaterialSortKey` | `ushort Flags` | `YamaEngine/Materials/MaterialSystemReal.cs` | 307 |
-| `FloatValue` | `MaterialNode` | `float FloatValue` | `YamaEngine/Materials/MaterialGraph.cs` | 184 |
+| `FloatValue` | `MaterialNode` | `float FloatValue` | `YamaEngine/Materials/MaterialGraph.cs` | 183 |
 | `FloatValue` | `MaterialParameter` | `float FloatValue` | `YamaEngine/Materials/MaterialEditor.cs` | 423 |
-| `FloatValue` | `MaterialParameterOverride` | `float FloatValue` | `YamaEngine/Materials/MaterialGraph.cs` | 533 |
+| `FloatValue` | `MaterialParameterOverride` | `float FloatValue` | `YamaEngine/Materials/MaterialGraph.cs` | 532 |
 | `FrameNumber` | `CmdType` | `ulong FrameNumber` | `YamaEngine/Materials/MaterialSystemReal.cs` | 548 |
 | `FrameNumber` | `MaterialProxy` | `ulong FrameNumber` | `YamaEngine/Materials/MaterialSystemReal.cs` | 570 |
 | `FromChart` | `ShaderGraphPinPreview` | `static ShaderGraphPinPreview FromChart(float[] data)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 172 |
@@ -236,9 +236,9 @@
 | `FromGraph` | `LayeredMaterial` | `static LayeredMaterial FromGraph(MaterialGraph graph)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 596 |
 | `FromJson` | `ShaderGraph` | `static ShaderGraph FromJson(string json)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1286 |
 | `FromNodeId` | `MaterialConnection` | `string FromNodeId` | `YamaEngine/Materials/MaterialEditor.cs` | 320 |
-| `FromNodeId` | `MaterialEdge` | `string FromNodeId` | `YamaEngine/Materials/MaterialGraph.cs` | 485 |
+| `FromNodeId` | `MaterialEdge` | `string FromNodeId` | `YamaEngine/Materials/MaterialGraph.cs` | 484 |
 | `FromPinId` | `MaterialConnection` | `string FromPinId` | `YamaEngine/Materials/MaterialEditor.cs` | 323 |
-| `FromPinId` | `MaterialEdge` | `string FromPinId` | `YamaEngine/Materials/MaterialGraph.cs` | 488 |
+| `FromPinId` | `MaterialEdge` | `string FromPinId` | `YamaEngine/Materials/MaterialGraph.cs` | 487 |
 | `FromScalar` | `ShaderGraphPinPreview` | `static ShaderGraphPinPreview FromScalar(float value)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 150 |
 | `FromTexture` | `ShaderGraphPinPreview` | `static ShaderGraphPinPreview FromTexture(string texturePath)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 165 |
 | `FunctionLibrary` | `MaterialEditorSystem` | `IReadOnlyDictionary<string, MaterialFunction> FunctionLibrary` | `YamaEngine/Materials/MaterialEditor.cs` | 1250 |
@@ -264,23 +264,23 @@
 | `GetFunction` | `MaterialEditorSystem` | `MaterialFunction? GetFunction(string name)` | `YamaEngine/Materials/MaterialEditor.cs` | 1340 |
 | `GetHashCode` | `ShaderVariantKey` | `override int GetHashCode()` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 107 |
 | `GetIncomingConnection` | `MaterialEditorGraph` | `MaterialConnection? GetIncomingConnection(string nodeId, string pinId)` | `YamaEngine/Materials/MaterialEditor.cs` | 718 |
-| `GetIncomingConnection` | `MaterialGraph` | `MaterialEdge? GetIncomingConnection(string nodeId, string inputPinId)` | `YamaEngine/Materials/MaterialGraph.cs` | 708 |
+| `GetIncomingConnection` | `MaterialGraph` | `MaterialEdge? GetIncomingConnection(string nodeId, string inputPinId)` | `YamaEngine/Materials/MaterialGraph.cs` | 707 |
 | `GetIncomingConnection` | `ShaderGraph` | `ShaderGraphConnection? GetIncomingConnection(string nodeId, string inputPinId)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 867 |
 | `GetInput` | `MaterialEditorNode` | `MaterialPin? GetInput(string name)` | `YamaEngine/Materials/MaterialEditor.cs` | 273 |
-| `GetInput` | `MaterialNode` | `Pin? GetInput(string name)` | `YamaEngine/Materials/MaterialGraph.cs` | 459 |
+| `GetInput` | `MaterialNode` | `Pin? GetInput(string name)` | `YamaEngine/Materials/MaterialGraph.cs` | 458 |
 | `GetInputExpr` | `ShaderGraphCompiler` | `string GetInputExpr(MaterialNode node, string pinName)` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 722 |
 | `GetInputPin` | `ShaderGraphNode` | `ShaderGraphPin? GetInputPin(string name)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 464 |
 | `GetInstance` | `MaterialEditorSystem` | `MaterialInstance? GetInstance(string name)` | `YamaEngine/Materials/MaterialEditor.cs` | 1377 |
 | `GetIntMeta` | `ShaderGraphNode` | `int GetIntMeta(string key, int defaultValue = 0)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 519 |
 | `GetMasterNode` | `MaterialEditorGraph` | `MaterialEditorNode? GetMasterNode()` | `YamaEngine/Materials/MaterialEditor.cs` | 954 |
-| `GetMasterNode` | `MaterialGraph` | `MaterialNode? GetMasterNode()` | `YamaEngine/Materials/MaterialGraph.cs` | 720 |
+| `GetMasterNode` | `MaterialGraph` | `MaterialNode? GetMasterNode()` | `YamaEngine/Materials/MaterialGraph.cs` | 719 |
 | `GetMatrixParameter` | `MaterialParameterCollection` | `Matrix4x4 GetMatrixParameter(string name, Matrix4x4 fallback = default)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 256 |
 | `GetMergedParameters` | `MaterialInstanceReal` | `MaterialParameterCollection GetMergedParameters()` | `YamaEngine/Materials/MaterialSystemReal.cs` | 492 |
 | `GetOutgoingConnections` | `MaterialEditorGraph` | `List<MaterialConnection> GetOutgoingConnections(string nodeId, string pinId)` | `YamaEngine/Materials/MaterialEditor.cs` | 724 |
-| `GetOutgoingConnections` | `MaterialGraph` | `List<MaterialEdge> GetOutgoingConnections(string nodeId, string outputPinId)` | `YamaEngine/Materials/MaterialGraph.cs` | 714 |
+| `GetOutgoingConnections` | `MaterialGraph` | `List<MaterialEdge> GetOutgoingConnections(string nodeId, string outputPinId)` | `YamaEngine/Materials/MaterialGraph.cs` | 713 |
 | `GetOutgoingConnections` | `ShaderGraph` | `List<ShaderGraphConnection> GetOutgoingConnections(string nodeId, string outputPinId)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 872 |
 | `GetOutput` | `MaterialEditorNode` | `MaterialPin? GetOutput(string name)` | `YamaEngine/Materials/MaterialEditor.cs` | 277 |
-| `GetOutput` | `MaterialNode` | `Pin? GetOutput(string name)` | `YamaEngine/Materials/MaterialGraph.cs` | 465 |
+| `GetOutput` | `MaterialNode` | `Pin? GetOutput(string name)` | `YamaEngine/Materials/MaterialGraph.cs` | 464 |
 | `GetOutputNode` | `ShaderGraph` | `ShaderGraphNode? GetOutputNode()` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 795 |
 | `GetOutputPin` | `ShaderGraphNode` | `ShaderGraphPin? GetOutputPin(string name)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 468 |
 | `GetOverride` | `MaterialInstance` | `Vector4? GetOverride(string parameterName)` | `YamaEngine/Materials/MaterialEditor.cs` | 474 |
@@ -303,7 +303,7 @@
 | `Guid` | `LayeredMaterial` | `string Guid` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 489 |
 | `Guid` | `MaterialEditorGraph` | `string Guid` | `YamaEngine/Materials/MaterialEditor.cs` | 507 |
 | `Guid` | `MaterialFunction` | `string Guid` | `YamaEngine/Materials/MaterialEditor.cs` | 344 |
-| `Guid` | `MaterialGraph` | `string Guid` | `YamaEngine/Materials/MaterialGraph.cs` | 553 |
+| `Guid` | `MaterialGraph` | `string Guid` | `YamaEngine/Materials/MaterialGraph.cs` | 552 |
 | `Guid` | `PbrMaterial` | `string Guid` | `YamaEngine/Materials/PbrMaterial.cs` | 10 |
 | `Guid` | `ShaderGraph` | `string Guid` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 692 |
 | `HasCycle` | `MaterialEditorGraph` | `bool HasCycle()` | `YamaEngine/Materials/MaterialEditor.cs` | 999 |
@@ -324,10 +324,10 @@
 | `HlslType` | `ShaderGraphProperty` | `string HlslType` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 605 |
 | `HlslTypeString` | `ShaderGraphPin` | `string HlslTypeString` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 247 |
 | `Id` | `MaterialConnection` | `string Id` | `YamaEngine/Materials/MaterialEditor.cs` | 317 |
-| `Id` | `MaterialEdge` | `string Id` | `YamaEngine/Materials/MaterialGraph.cs` | 482 |
+| `Id` | `MaterialEdge` | `string Id` | `YamaEngine/Materials/MaterialGraph.cs` | 481 |
 | `Id` | `MaterialEditorNode` | `string Id` | `YamaEngine/Materials/MaterialEditor.cs` | 243 |
 | `Id` | `MaterialLayer` | `string Id` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 158 |
-| `Id` | `MaterialNode` | `string Id` | `YamaEngine/Materials/MaterialGraph.cs` | 169 |
+| `Id` | `MaterialNode` | `string Id` | `YamaEngine/Materials/MaterialGraph.cs` | 168 |
 | `Id` | `MaterialPin` | `string Id` | `YamaEngine/Materials/MaterialEditor.cs` | 187 |
 | `Id` | `Pin` | `string Id` | `YamaEngine/Materials/MaterialGraph.cs` | 60 |
 | `Id` | `ShaderGraphConnection` | `string Id` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 355 |
@@ -336,12 +336,12 @@
 | `Id` | `ShaderGraphProperty` | `string Id` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 566 |
 | `Id` | `TerrainMaterialLayer` | `string Id` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 646 |
 | `Id` | `TextureHandleReal` | `int Id` | `YamaEngine/Materials/MaterialSystemReal.cs` | 65 |
-| `Includes` | `MaterialGraph` | `List<string> Includes` | `YamaEngine/Materials/MaterialGraph.cs` | 583 |
-| `InitializePins` | `MaterialNode` | `MaterialNode InitializePins()` | `YamaEngine/Materials/MaterialGraph.cs` | 214 |
+| `Includes` | `MaterialGraph` | `List<string> Includes` | `YamaEngine/Materials/MaterialGraph.cs` | 582 |
+| `InitializePins` | `MaterialNode` | `MaterialNode InitializePins()` | `YamaEngine/Materials/MaterialGraph.cs` | 213 |
 | `InlineSimpleNodes` | `ShaderGraphCompilerOptions` | `bool InlineSimpleNodes` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1382 |
 | `InputParameters` | `MaterialFunction` | `List<FunctionParameter> InputParameters` | `YamaEngine/Materials/MaterialEditor.cs` | 353 |
 | `InputPins` | `MaterialEditorNode` | `List<MaterialPin> InputPins` | `YamaEngine/Materials/MaterialEditor.cs` | 264 |
-| `InputPins` | `MaterialNode` | `List<Pin> InputPins` | `YamaEngine/Materials/MaterialGraph.cs` | 205 |
+| `InputPins` | `MaterialNode` | `List<Pin> InputPins` | `YamaEngine/Materials/MaterialGraph.cs` | 204 |
 | `InputPins` | `ShaderGraphNode` | `List<ShaderGraphPin> InputPins` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 413 |
 | `Insert` | `MaterialLayerStack` | `bool Insert(int index, MaterialLayer layer)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 409 |
 | `InstanceEditable` | `MaterialParameter` | `bool InstanceEditable` | `YamaEngine/Materials/MaterialEditor.cs` | 411 |
@@ -360,12 +360,12 @@
 | `Key` | `MaterialSortKey` | `readonly ulong Key` | `YamaEngine/Materials/MaterialSystemReal.cs` | 290 |
 | `KeyString` | `ShaderVariantKey` | `string KeyString` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 88 |
 | `Keywords` | `MaterialEditorGraph` | `List<MaterialKeyword> Keywords` | `YamaEngine/Materials/MaterialEditor.cs` | 540 |
-| `Keywords` | `MaterialGraph` | `List<ShaderKeyword> Keywords` | `YamaEngine/Materials/MaterialGraph.cs` | 568 |
+| `Keywords` | `MaterialGraph` | `List<ShaderKeyword> Keywords` | `YamaEngine/Materials/MaterialGraph.cs` | 567 |
 | `Keywords` | `PbrMaterial` | `Dictionary<string, string> Keywords` | `YamaEngine/Materials/PbrMaterial.cs` | 62 |
 | `Keywords` | `ShaderCompileOptions` | `HashSet<string> Keywords` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 53 |
 | `Language` | `ShaderCompileOptions` | `ShaderTargetLanguage Language` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 52 |
 | `Layers` | `MaterialLayerStack` | `IReadOnlyList<MaterialLayer> Layers` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 395 |
-| `Lerp` | `struct` | `static MaterialValue Lerp(MaterialValue a, MaterialValue b, float t)` | `YamaEngine/Materials/MaterialGraph.cs` | 1085 |
+| `Lerp` | `struct` | `static MaterialValue Lerp(MaterialValue a, MaterialValue b, float t)` | `YamaEngine/Materials/MaterialGraph.cs` | 1084 |
 | `Level` | `ShaderGraphValidationError` | `ShaderGraphValidationErrorLevel Level` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 655 |
 | `LoadFromFile` | `MaterialParameterSerializer` | `static MaterialReal LoadFromFile(string path)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 1092 |
 | `MarkUsed` | `UvSetManager` | `void MarkUsed(int channel)` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 328 |
@@ -384,9 +384,9 @@
 | `MaterialReal` | `MaterialReal` | `MaterialReal(string name)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 370 |
 | `MaterialSortKey` | `MaterialSortKey` | `MaterialSortKey(ulong key)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 292 |
 | `MaterialSortKey` | `MaterialSortKey` | `MaterialSortKey(int shaderId, MaterialBlendModeReal blend, MaterialRenderPassReal pass, ushort flags)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 295 |
-| `MaterialValue` | `struct` | `MaterialValue(float value) : this(value, new Vector4(value, value, value, value), string.Empty)` | `YamaEngine/Materials/MaterialGraph.cs` | 1066 |
-| `MaterialValue` | `struct` | `MaterialValue(Vector4 value) : this(value.X, value, string.Empty)` | `YamaEngine/Materials/MaterialGraph.cs` | 1067 |
-| `MaterialValue` | `struct` | `MaterialValue(string texturePath) : this(0f, Vector4.Zero, texturePath)` | `YamaEngine/Materials/MaterialGraph.cs` | 1068 |
+| `MaterialValue` | `struct` | `MaterialValue(float value) : this(value, new Vector4(value, value, value, value), string.Empty)` | `YamaEngine/Materials/MaterialGraph.cs` | 1065 |
+| `MaterialValue` | `struct` | `MaterialValue(Vector4 value) : this(value.X, value, string.Empty)` | `YamaEngine/Materials/MaterialGraph.cs` | 1066 |
+| `MaterialValue` | `struct` | `MaterialValue(string texturePath) : this(0f, Vector4.Zero, texturePath)` | `YamaEngine/Materials/MaterialGraph.cs` | 1067 |
 | `MaxHeight` | `TerrainMaterialLayer` | `float MaxHeight` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 658 |
 | `MaxLayers` | `MaterialLayerBlend` | `const int MaxLayers = 8` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 247 |
 | `MaxSlope` | `TerrainMaterialLayer` | `float MaxSlope` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 662 |
@@ -396,7 +396,7 @@
 | `Message` | `ShaderGraphValidationError` | `string Message` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 658 |
 | `Metadata` | `ShaderGraphNode` | `Dictionary<string, object> Metadata` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 422 |
 | `Metallic` | `MaterialLayerProperties` | `float Metallic` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 85 |
-| `Metallic` | `MaterialPreviewResult` | `float Metallic` | `YamaEngine/Materials/MaterialGraph.cs` | 1273 |
+| `Metallic` | `MaterialPreviewResult` | `float Metallic` | `YamaEngine/Materials/MaterialGraph.cs` | 1272 |
 | `Metallic` | `PbrMaterial` | `float Metallic` | `YamaEngine/Materials/PbrMaterial.cs` | 20 |
 | `MetallicMap` | `PbrMaterial` | `string MetallicMap` | `YamaEngine/Materials/PbrMaterial.cs` | 42 |
 | `MinHeight` | `TerrainMaterialLayer` | `float MinHeight` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 656 |
@@ -405,18 +405,18 @@
 | `Mode` | `ShaderGraphPinPreview` | `ShaderGraphPreviewMode Mode` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 129 |
 | `MoveDown` | `MaterialLayerStack` | `void MoveDown(MaterialLayer layer)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 457 |
 | `MoveUp` | `MaterialLayerStack` | `void MoveUp(MaterialLayer layer)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 447 |
-| `Multiply` | `struct` | `MaterialValue Multiply(MaterialValue other)` | `YamaEngine/Materials/MaterialGraph.cs` | 1080 |
+| `Multiply` | `struct` | `MaterialValue Multiply(MaterialValue other)` | `YamaEngine/Materials/MaterialGraph.cs` | 1079 |
 | `Name` | `FunctionParameter` | `string Name` | `YamaEngine/Materials/MaterialEditor.cs` | 385 |
 | `Name` | `LayeredMaterial` | `string Name` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 491 |
 | `Name` | `MaterialEditorGraph` | `string Name` | `YamaEngine/Materials/MaterialEditor.cs` | 510 |
 | `Name` | `MaterialEditorNode` | `string Name` | `YamaEngine/Materials/MaterialEditor.cs` | 249 |
 | `Name` | `MaterialFunction` | `string Name` | `YamaEngine/Materials/MaterialEditor.cs` | 347 |
-| `Name` | `MaterialGraph` | `string Name` | `YamaEngine/Materials/MaterialGraph.cs` | 556 |
+| `Name` | `MaterialGraph` | `string Name` | `YamaEngine/Materials/MaterialGraph.cs` | 555 |
 | `Name` | `MaterialInstance` | `string Name` | `YamaEngine/Materials/MaterialEditor.cs` | 459 |
 | `Name` | `MaterialKeyword` | `string Name` | `YamaEngine/Materials/MaterialEditor.cs` | 1123 |
 | `Name` | `MaterialLayer` | `string Name` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 160 |
 | `Name` | `MaterialLayerSystem` | `string Name` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 777 |
-| `Name` | `MaterialNode` | `string Name` | `YamaEngine/Materials/MaterialGraph.cs` | 172 |
+| `Name` | `MaterialNode` | `string Name` | `YamaEngine/Materials/MaterialGraph.cs` | 171 |
 | `Name` | `MaterialParameter` | `string Name` | `YamaEngine/Materials/MaterialEditor.cs` | 396 |
 | `Name` | `MaterialParameterCollection` | `string Name` | `YamaEngine/Materials/MaterialSystemReal.cs` | 151 |
 | `Name` | `MaterialPin` | `string Name` | `YamaEngine/Materials/MaterialEditor.cs` | 193 |
@@ -427,7 +427,7 @@
 | `Name` | `ShaderGraph` | `string Name` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 695 |
 | `Name` | `ShaderGraphPin` | `string Name` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 211 |
 | `Name` | `ShaderGraphProperty` | `string Name` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 569 |
-| `Name` | `ShaderKeyword` | `string Name` | `YamaEngine/Materials/MaterialGraph.cs` | 1037 |
+| `Name` | `ShaderKeyword` | `string Name` | `YamaEngine/Materials/MaterialGraph.cs` | 1036 |
 | `Name` | `TerrainMaterialLayer` | `string Name` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 648 |
 | `Name` | `TextureHandleReal` | `string Name` | `YamaEngine/Materials/MaterialSystemReal.cs` | 66 |
 | `NeedsGPUUpload` | `MaterialLayerComponent` | `bool NeedsGPUUpload` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 759 |
@@ -441,7 +441,7 @@
 | `NodeType` | `ShaderGraphNode` | `string NodeType` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 389 |
 | `Nodes` | `MaterialEditorGraph` | `List<MaterialEditorNode> Nodes` | `YamaEngine/Materials/MaterialEditor.cs` | 528 |
 | `Nodes` | `MaterialFunction` | `List<MaterialEditorNode> Nodes` | `YamaEngine/Materials/MaterialEditor.cs` | 359 |
-| `Nodes` | `MaterialGraph` | `List<MaterialNode> Nodes` | `YamaEngine/Materials/MaterialGraph.cs` | 559 |
+| `Nodes` | `MaterialGraph` | `List<MaterialNode> Nodes` | `YamaEngine/Materials/MaterialGraph.cs` | 558 |
 | `Nodes` | `ShaderGraph` | `List<ShaderGraphNode> Nodes` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 701 |
 | `NormalBlend` | `MaterialLayerBlend` | `static Vector3 NormalBlend(Vector3 baseNormal, Vector3 detailNormal)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 304 |
 | `NormalMap` | `PbrMaterial` | `string NormalMap` | `YamaEngine/Materials/PbrMaterial.cs` | 41 |
@@ -450,31 +450,31 @@
 | `OcclusionMap` | `PbrMaterial` | `string OcclusionMap` | `YamaEngine/Materials/PbrMaterial.cs` | 44 |
 | `Opacity` | `MaterialLayerProperties` | `float Opacity` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 95 |
 | `OpacityMaskClipValue` | `MaterialEditorGraph` | `float OpacityMaskClipValue` | `YamaEngine/Materials/MaterialEditor.cs` | 522 |
-| `OpacityMaskClipValue` | `MaterialGraph` | `float OpacityMaskClipValue` | `YamaEngine/Materials/MaterialGraph.cs` | 580 |
+| `OpacityMaskClipValue` | `MaterialGraph` | `float OpacityMaskClipValue` | `YamaEngine/Materials/MaterialGraph.cs` | 579 |
 | `OpenMaterial` | `MaterialEditorSystem` | `MaterialEditorGraph OpenMaterial(string path)` | `YamaEngine/Materials/MaterialEditor.cs` | 1291 |
 | `OptimizeUnusedNodes` | `ShaderGraphCompilerOptions` | `bool OptimizeUnusedNodes` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1376 |
 | `Options` | `ShaderGraphCompiler` | `ShaderCompileOptions Options` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 684 |
 | `OutputParameters` | `MaterialFunction` | `List<FunctionParameter> OutputParameters` | `YamaEngine/Materials/MaterialEditor.cs` | 356 |
 | `OutputPins` | `MaterialEditorNode` | `List<MaterialPin> OutputPins` | `YamaEngine/Materials/MaterialEditor.cs` | 267 |
-| `OutputPins` | `MaterialNode` | `List<Pin> OutputPins` | `YamaEngine/Materials/MaterialGraph.cs` | 208 |
+| `OutputPins` | `MaterialNode` | `List<Pin> OutputPins` | `YamaEngine/Materials/MaterialGraph.cs` | 207 |
 | `OutputPins` | `ShaderGraphNode` | `List<ShaderGraphPin> OutputPins` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 416 |
 | `Overridden` | `ParameterOverride` | `bool Overridden` | `YamaEngine/Materials/MaterialSystemReal.cs` | 425 |
 | `OverrideScalarParameter` | `MaterialInstanceReal` | `void OverrideScalarParameter(string name, float value)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 458 |
 | `OverrideTextureParameter` | `MaterialInstanceReal` | `void OverrideTextureParameter(string name, TextureHandleReal value)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 476 |
-| `OverrideType` | `MaterialParameterOverride` | `MaterialParameterType OverrideType` | `YamaEngine/Materials/MaterialGraph.cs` | 532 |
+| `OverrideType` | `MaterialParameterOverride` | `MaterialParameterType OverrideType` | `YamaEngine/Materials/MaterialGraph.cs` | 531 |
 | `OverrideVectorParameter` | `MaterialInstanceReal` | `void OverrideVectorParameter(string name, Vector4 value)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 467 |
 | `Overrides` | `MaterialInstance` | `Dictionary<string, Vector4> Overrides` | `YamaEngine/Materials/MaterialEditor.cs` | 465 |
 | `OwnerNodeId` | `MaterialPin` | `string OwnerNodeId` | `YamaEngine/Materials/MaterialEditor.cs` | 190 |
 | `PBRParams` | `PbrMaterialConstants` | `Vector4 PBRParams` | `YamaEngine/Materials/PbrMaterial.cs` | 119 |
 | `ParameterCollectionRefs` | `MaterialEditorGraph` | `List<string> ParameterCollectionRefs` | `YamaEngine/Materials/MaterialEditor.cs` | 537 |
 | `ParameterCollections` | `MaterialEditorSystem` | `IReadOnlyDictionary<string, MaterialParameterCollection> ParameterCollections` | `YamaEngine/Materials/MaterialEditor.cs` | 1253 |
-| `ParameterName` | `MaterialParameterOverride` | `string ParameterName` | `YamaEngine/Materials/MaterialGraph.cs` | 531 |
+| `ParameterName` | `MaterialParameterOverride` | `string ParameterName` | `YamaEngine/Materials/MaterialGraph.cs` | 530 |
 | `ParameterName` | `ShaderGraphCompiler` | `string ParameterName` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 806 |
 | `ParameterType` | `MaterialParameter` | `MaterialParameterType ParameterType` | `YamaEngine/Materials/MaterialEditor.cs` | 420 |
 | `Parameters` | `CmdType` | `MaterialParameterCollection? Parameters` | `YamaEngine/Materials/MaterialSystemReal.cs` | 545 |
 | `Parameters` | `MaterialEditorGraph` | `List<MaterialParameter> Parameters` | `YamaEngine/Materials/MaterialEditor.cs` | 534 |
 | `Parameters` | `MaterialEditorNode` | `Dictionary<string, string> Parameters` | `YamaEngine/Materials/MaterialEditor.cs` | 270 |
-| `Parameters` | `MaterialGraph` | `List<MaterialParameter> Parameters` | `YamaEngine/Materials/MaterialGraph.cs` | 565 |
+| `Parameters` | `MaterialGraph` | `List<MaterialParameter> Parameters` | `YamaEngine/Materials/MaterialGraph.cs` | 564 |
 | `Parameters` | `ShaderGraphCompiler` | `List<MaterialParameter> Parameters` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 700 |
 | `Parent` | `MaterialInstanceReal` | `MaterialReal Parent` | `YamaEngine/Materials/MaterialSystemReal.cs` | 437 |
 | `ParentMaterialPath` | `MaterialInstance` | `string ParentMaterialPath` | `YamaEngine/Materials/MaterialEditor.cs` | 462 |
@@ -485,13 +485,13 @@
 | `PixelShaderSource` | `ShaderGraphCompileResult` | `string? PixelShaderSource` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1313 |
 | `PixelSource` | `ShaderCacheEntry` | `string PixelSource` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 180 |
 | `Position` | `MaterialEditorNode` | `Vector2 Position` | `YamaEngine/Materials/MaterialEditor.cs` | 255 |
-| `Position` | `MaterialNode` | `Vector2 Position` | `YamaEngine/Materials/MaterialGraph.cs` | 178 |
+| `Position` | `MaterialNode` | `Vector2 Position` | `YamaEngine/Materials/MaterialGraph.cs` | 177 |
 | `Position` | `ShaderGraphNode` | `Vector2 Position` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 398 |
 | `PrecompileVariants` | `MaterialCompiler` | `void PrecompileVariants(MaterialReal material, List<HashSet<string>> keywordCombinations)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 939 |
 | `Preview` | `ShaderGraphPin` | `ShaderGraphPinPreview Preview` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 244 |
 | `PreviewRenderer` | `MaterialEditorSystem` | `MaterialPreviewRenderer PreviewRenderer` | `YamaEngine/Materials/MaterialEditor.cs` | 1259 |
 | `Properties` | `MaterialLayer` | `MaterialLayerProperties Properties = MaterialLayerProperties.Default` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 192 |
-| `Properties` | `MaterialNode` | `Dictionary<string, string> Properties` | `YamaEngine/Materials/MaterialGraph.cs` | 202 |
+| `Properties` | `MaterialNode` | `Dictionary<string, string> Properties` | `YamaEngine/Materials/MaterialGraph.cs` | 201 |
 | `Properties` | `ShaderGraph` | `List<ShaderGraphProperty> Properties` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 707 |
 | `Properties` | `TerrainMaterialLayer` | `MaterialLayerProperties Properties = MaterialLayerProperties.Default` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 653 |
 | `PropertyType` | `ShaderGraphProperty` | `ShaderGraphPropertyType PropertyType` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 575 |
@@ -499,7 +499,7 @@
 | `Put` | `ShaderCache` | `void Put(ShaderCacheEntry entry)` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 275 |
 | `Range` | `MaterialParameter` | `Vector2 Range` | `YamaEngine/Materials/MaterialEditor.cs` | 435 |
 | `Read` | `MaterialEditorGraph` | `static MaterialEditorGraph Read(string path)` | `YamaEngine/Materials/MaterialEditor.cs` | 1100 |
-| `Read` | `MaterialGraph` | `static MaterialGraph Read(string path)` | `YamaEngine/Materials/MaterialGraph.cs` | 999 |
+| `Read` | `MaterialGraph` | `static MaterialGraph Read(string path)` | `YamaEngine/Materials/MaterialGraph.cs` | 998 |
 | `Read` | `MetadataJsonConverter` | `override Dictionary<string, object>? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1449 |
 | `Read` | `PbrMaterialConstants` | `static PbrMaterial Read(string path)` | `YamaEngine/Materials/PbrMaterial.cs` | 216 |
 | `Read` | `ShaderGraph` | `static ShaderGraph Read(string path)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1252 |
@@ -512,11 +512,11 @@
 | `RemapMin` | `VertexColorMask` | `float RemapMin` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 124 |
 | `Remove` | `MaterialLayerStack` | `bool Remove(MaterialLayer layer)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 419 |
 | `RemoveById` | `MaterialLayerStack` | `bool RemoveById(string id)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 426 |
-| `RemoveEdge` | `MaterialGraph` | `bool RemoveEdge(string edgeId)` | `YamaEngine/Materials/MaterialGraph.cs` | 702 |
+| `RemoveEdge` | `MaterialGraph` | `bool RemoveEdge(string edgeId)` | `YamaEngine/Materials/MaterialGraph.cs` | 701 |
 | `RemoveLayer` | `LayeredMaterial` | `bool RemoveLayer(MaterialLayer layer)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 506 |
 | `RemoveLayerFromEntity` | `MaterialLayerSystem` | `static void RemoveLayerFromEntity(EntityComponentSystem ecs, int entityId, MaterialLayer layer)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 965 |
 | `RemoveNode` | `MaterialEditorGraph` | `bool RemoveNode(string nodeId)` | `YamaEngine/Materials/MaterialEditor.cs` | 669 |
-| `RemoveNode` | `MaterialGraph` | `bool RemoveNode(string nodeId)` | `YamaEngine/Materials/MaterialGraph.cs` | 658 |
+| `RemoveNode` | `MaterialGraph` | `bool RemoveNode(string nodeId)` | `YamaEngine/Materials/MaterialGraph.cs` | 657 |
 | `RemoveNode` | `ShaderGraph` | `bool RemoveNode(string nodeId)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 776 |
 | `Render` | `MaterialPreviewRenderer` | `void Render(RHICommandList cmdList, RHIPipelineState pso,` | `YamaEngine/Materials/MaterialEditor.cs` | 1189 |
 | `RenderPass` | `MaterialSortKey` | `MaterialRenderPassReal RenderPass` | `YamaEngine/Materials/MaterialSystemReal.cs` | 306 |
@@ -524,7 +524,7 @@
 | `RenderPreview` | `MaterialEditorSystem` | `void RenderPreview(RHICommandList cmdList, RHIPipelineState pso,` | `YamaEngine/Materials/MaterialEditor.cs` | 1538 |
 | `RenderThreadSortKey` | `MaterialProxy` | `MaterialSortKey RenderThreadSortKey` | `YamaEngine/Materials/MaterialSystemReal.cs` | 563 |
 | `Roughness` | `MaterialLayerProperties` | `float Roughness` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 83 |
-| `Roughness` | `MaterialPreviewResult` | `float Roughness` | `YamaEngine/Materials/MaterialGraph.cs` | 1274 |
+| `Roughness` | `MaterialPreviewResult` | `float Roughness` | `YamaEngine/Materials/MaterialGraph.cs` | 1273 |
 | `Roughness` | `PbrMaterial` | `float Roughness` | `YamaEngine/Materials/PbrMaterial.cs` | 22 |
 | `RoughnessMap` | `PbrMaterial` | `string RoughnessMap` | `YamaEngine/Materials/PbrMaterial.cs` | 43 |
 | `SampleType` | `ShaderGraphCompiler` | `PinDataType SampleType` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 808 |
@@ -566,7 +566,7 @@
 | `ShaderName` | `MaterialReal` | `string ShaderName = "DefaultLit"` | `YamaEngine/Materials/MaterialSystemReal.cs` | 331 |
 | `ShaderVariantKey` | `ShaderVariantKey` | `ShaderVariantKey(IEnumerable<string> keywords)` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 91 |
 | `ShadingModel` | `MaterialEditorGraph` | `MaterialShadingModel ShadingModel` | `YamaEngine/Materials/MaterialEditor.cs` | 516 |
-| `ShadingModel` | `MaterialGraph` | `MaterialShadingModel ShadingModel` | `YamaEngine/Materials/MaterialGraph.cs` | 574 |
+| `ShadingModel` | `MaterialGraph` | `MaterialShadingModel ShadingModel` | `YamaEngine/Materials/MaterialGraph.cs` | 573 |
 | `ShadingModel` | `MaterialReal` | `MaterialShadingModelReal ShadingModel = MaterialShadingModelReal.Lit` | `YamaEngine/Materials/MaterialSystemReal.cs` | 343 |
 | `ShadingModel` | `ShaderGraph` | `string ShadingModel` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 719 |
 | `Size` | `ShaderGraphNode` | `Vector2 Size` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 401 |
@@ -585,7 +585,7 @@
 | `Stack` | `LayeredMaterial` | `MaterialLayerStack Stack` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 493 |
 | `Statistics` | `ShaderGraphCompileResult` | `ShaderGraphStatistics? Statistics` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1322 |
 | `StringDefaultValue` | `ShaderGraphPin` | `string StringDefaultValue` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 229 |
-| `Subtract` | `struct` | `MaterialValue Subtract(MaterialValue other)` | `YamaEngine/Materials/MaterialGraph.cs` | 1075 |
+| `Subtract` | `struct` | `MaterialValue Subtract(MaterialValue other)` | `YamaEngine/Materials/MaterialGraph.cs` | 1074 |
 | `Success` | `MaterialCompileResult` | `bool Success` | `YamaEngine/Materials/MaterialSystemReal.cs` | 670 |
 | `Success` | `ShaderCompileResult` | `bool Success` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 68 |
 | `Success` | `ShaderGraphCompileResult` | `bool Success` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1304 |
@@ -597,9 +597,9 @@
 | `TargetWeight` | `MaterialLayer` | `float TargetWeight` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 185 |
 | `TextureBindings` | `ShaderGraphCompiler` | `List<TextureBinding> TextureBindings` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 697 |
 | `TextureHandleReal` | `TextureHandleReal` | `TextureHandleReal(int id, string name)` | `YamaEngine/Materials/MaterialSystemReal.cs` | 67 |
-| `TexturePath` | `MaterialNode` | `string TexturePath` | `YamaEngine/Materials/MaterialGraph.cs` | 193 |
+| `TexturePath` | `MaterialNode` | `string TexturePath` | `YamaEngine/Materials/MaterialGraph.cs` | 192 |
 | `TexturePath` | `MaterialParameter` | `string? TexturePath` | `YamaEngine/Materials/MaterialEditor.cs` | 429 |
-| `TexturePath` | `MaterialParameterOverride` | `string TexturePath` | `YamaEngine/Materials/MaterialGraph.cs` | 535 |
+| `TexturePath` | `MaterialParameterOverride` | `string TexturePath` | `YamaEngine/Materials/MaterialGraph.cs` | 534 |
 | `TexturePath` | `ShaderGraphCompiler` | `string TexturePath` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 807 |
 | `TexturePath` | `ShaderGraphProperty` | `string TexturePath` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 584 |
 | `TextureSampleCount` | `ShaderGraphStatistics` | `int TextureSampleCount` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1346 |
@@ -611,19 +611,19 @@
 | `ToJson` | `ShaderGraph` | `string ToJson()` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1283 |
 | `ToMaterialGraph` | `MaterialEditorGraph` | `MaterialGraph ToMaterialGraph()` | `YamaEngine/Materials/MaterialEditor.cs` | 546 |
 | `ToNodeId` | `MaterialConnection` | `string ToNodeId` | `YamaEngine/Materials/MaterialEditor.cs` | 326 |
-| `ToNodeId` | `MaterialEdge` | `string ToNodeId` | `YamaEngine/Materials/MaterialGraph.cs` | 491 |
+| `ToNodeId` | `MaterialEdge` | `string ToNodeId` | `YamaEngine/Materials/MaterialGraph.cs` | 490 |
 | `ToPinId` | `MaterialConnection` | `string ToPinId` | `YamaEngine/Materials/MaterialEditor.cs` | 329 |
-| `ToPinId` | `MaterialEdge` | `string ToPinId` | `YamaEngine/Materials/MaterialGraph.cs` | 494 |
+| `ToPinId` | `MaterialEdge` | `string ToPinId` | `YamaEngine/Materials/MaterialGraph.cs` | 493 |
 | `ToString` | `MaterialSortKey` | `override string ToString()` | `YamaEngine/Materials/MaterialSystemReal.cs` | 311 |
-| `TopologicalSort` | `MaterialGraph` | `List<MaterialNode> TopologicalSort()` | `YamaEngine/Materials/MaterialGraph.cs` | 902 |
+| `TopologicalSort` | `MaterialGraph` | `List<MaterialNode> TopologicalSort()` | `YamaEngine/Materials/MaterialGraph.cs` | 901 |
 | `TopologicalSort` | `ShaderGraph` | `List<ShaderGraphNode> TopologicalSort()` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 941 |
 | `TotalNodeCount` | `ShaderGraphStatistics` | `int TotalNodeCount` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1331 |
 | `TransitionTo` | `MaterialLayer` | `void TransitionTo(float targetWeight)` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 198 |
 | `TryGet` | `ShaderCache` | `bool TryGet(string hash, ulong variantHash, out ShaderCacheEntry? entry)` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 247 |
 | `TwoSided` | `MaterialReal` | `bool TwoSided` | `YamaEngine/Materials/MaterialSystemReal.cs` | 346 |
 | `Type` | `CmdType` | `CmdType Type` | `YamaEngine/Materials/MaterialSystemReal.cs` | 544 |
-| `Type` | `MaterialNode` | `MaterialNodeType Type` | `YamaEngine/Materials/MaterialGraph.cs` | 175 |
-| `UVChannel` | `MaterialNode` | `int UVChannel` | `YamaEngine/Materials/MaterialGraph.cs` | 199 |
+| `Type` | `MaterialNode` | `MaterialNodeType Type` | `YamaEngine/Materials/MaterialGraph.cs` | 174 |
+| `UVChannel` | `MaterialNode` | `int UVChannel` | `YamaEngine/Materials/MaterialGraph.cs` | 198 |
 | `UVOffset` | `PbrMaterial` | `Vector2 UVOffset` | `YamaEngine/Materials/PbrMaterial.cs` | 54 |
 | `UVTiling` | `PbrMaterial` | `Vector2 UVTiling` | `YamaEngine/Materials/PbrMaterial.cs` | 52 |
 | `UVTransform` | `PbrMaterialConstants` | `Vector4 UVTransform` | `YamaEngine/Materials/PbrMaterial.cs` | 121 |
@@ -639,21 +639,21 @@
 | `UsesWorldPositionOffset` | `MaterialEditorGraph` | `bool UsesWorldPositionOffset` | `YamaEngine/Materials/MaterialEditor.cs` | 525 |
 | `Validate` | `MaterialEditorGraph` | `List<string> Validate()` | `YamaEngine/Materials/MaterialEditor.cs` | 960 |
 | `Validate` | `MaterialFunction` | `List<string> Validate()` | `YamaEngine/Materials/MaterialEditor.cs` | 365 |
-| `Validate` | `MaterialGraph` | `List<string> Validate()` | `YamaEngine/Materials/MaterialGraph.cs` | 798 |
+| `Validate` | `MaterialGraph` | `List<string> Validate()` | `YamaEngine/Materials/MaterialGraph.cs` | 797 |
 | `Validate` | `PbrMaterial` | `List<string> Validate()` | `YamaEngine/Materials/PbrMaterial.cs` | 79 |
 | `Validate` | `ShaderGraph` | `List<ShaderGraphValidationError> Validate()` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1018 |
 | `VariantCount` | `ShaderGraphStatistics` | `int VariantCount` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1358 |
 | `VariantHash` | `MaterialCompileResult` | `ulong VariantHash` | `YamaEngine/Materials/MaterialSystemReal.cs` | 675 |
 | `VariantHash` | `ShaderCacheEntry` | `ulong VariantHash` | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 178 |
-| `Vector4` | `MaterialPreviewResult` | `Vector4 BaseColor = new Vector4(0.8f, 0.8f, 0.8f, 1f)` | `YamaEngine/Materials/MaterialGraph.cs` | 1275 |
-| `VectorValue` | `MaterialNode` | `Vector4 VectorValue` | `YamaEngine/Materials/MaterialGraph.cs` | 187 |
+| `Vector4` | `MaterialPreviewResult` | `Vector4 BaseColor = new Vector4(0.8f, 0.8f, 0.8f, 1f)` | `YamaEngine/Materials/MaterialGraph.cs` | 1274 |
+| `VectorValue` | `MaterialNode` | `Vector4 VectorValue` | `YamaEngine/Materials/MaterialGraph.cs` | 186 |
 | `VectorValue` | `MaterialParameter` | `Vector4 VectorValue` | `YamaEngine/Materials/MaterialEditor.cs` | 426 |
-| `VectorValue` | `MaterialParameterOverride` | `Vector4 VectorValue` | `YamaEngine/Materials/MaterialGraph.cs` | 534 |
+| `VectorValue` | `MaterialParameterOverride` | `Vector4 VectorValue` | `YamaEngine/Materials/MaterialGraph.cs` | 533 |
 | `VectorValue` | `ParameterOverride` | `Vector4 VectorValue` | `YamaEngine/Materials/MaterialSystemReal.cs` | 427 |
 | `VectorValue` | `ShaderGraphPinPreview` | `Vector4 VectorValue` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 135 |
 | `VectorValue` | `ShaderGraphProperty` | `Vector4 VectorValue` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 581 |
 | `Version` | `MaterialEditorGraph` | `int Version` | `YamaEngine/Materials/MaterialEditor.cs` | 504 |
-| `Version` | `MaterialGraph` | `int Version` | `YamaEngine/Materials/MaterialGraph.cs` | 550 |
+| `Version` | `MaterialGraph` | `int Version` | `YamaEngine/Materials/MaterialGraph.cs` | 549 |
 | `Version` | `PbrMaterial` | `int Version` | `YamaEngine/Materials/PbrMaterial.cs` | 9 |
 | `Version` | `ShaderGraph` | `int Version` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 689 |
 | `VertexBytecode` | `MaterialCompileResult` | `byte[] VertexBytecode` | `YamaEngine/Materials/MaterialSystemReal.cs` | 672 |
@@ -674,7 +674,7 @@
 | `WorldMaskMax` | `MaterialLayer` | `float WorldMaskMax = 1f` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 178 |
 | `WorldMaskMin` | `MaterialLayer` | `float WorldMaskMin` | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 177 |
 | `Write` | `MaterialEditorGraph` | `void Write(string path)` | `YamaEngine/Materials/MaterialEditor.cs` | 1067 |
-| `Write` | `MaterialGraph` | `void Write(string path)` | `YamaEngine/Materials/MaterialGraph.cs` | 967 |
+| `Write` | `MaterialGraph` | `void Write(string path)` | `YamaEngine/Materials/MaterialGraph.cs` | 966 |
 | `Write` | `MetadataJsonConverter` | `override void Write(Utf8JsonWriter writer, Dictionary<string, object> value, JsonSerializerOptions options)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1483 |
 | `Write` | `PbrMaterialConstants` | `void Write(string path)` | `YamaEngine/Materials/PbrMaterial.cs` | 180 |
 | `Write` | `ShaderGraph` | `void Write(string path)` | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1239 |

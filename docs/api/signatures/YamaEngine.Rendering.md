@@ -81,7 +81,7 @@
 | `Accumulate` | `LumenIrradianceProbe` | `void Accumulate(in Vector3 dir, in Vector3 radiance)` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 549 |
 | `Accumulate` | `RTShadowTemporalAccumulator` | `void Accumulate(` | `YamaEngine/Rendering/RayTracedShadows.cs` | 601 |
 | `Accumulate` | `TemporalAccumulation` | `(Vector3[] accumulatedColor, Vector3[] variance) Accumulate(` | `YamaEngine/Rendering/SVGFDenoiser.cs` | 292 |
-| `Accumulate` | `TemporalGIAccumulator` | `Vector3 Accumulate(int x, int y, Vector3 current, Vector2? velocity = null)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 625 |
+| `Accumulate` | `TemporalGIAccumulator` | `Vector3 Accumulate(int x, int y, Vector3 current, Vector2? velocity = null)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 624 |
 | `AccumulateSh` | `ProbeFieldProbe` | `void AccumulateSh(in Vector3 dir, in Vector3 radiance)` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 160 |
 | `AccumulatedGI` | `MultiBounceGIDiffuser` | `RHITexture? AccumulatedGI` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 349 |
 | `AccumulatedSamples` | `GIProbe` | `uint AccumulatedSamples` | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 176 |
@@ -243,13 +243,13 @@
 | `Altitude` | `CloudLayerConfig` | `float Altitude = 2000, Thickness = 1000` | `YamaEngine/Rendering/VolumetricClouds.cs` | 5 |
 | `Ambient` | `SH2Coefficients` | `static SH2Coefficients Ambient(Vector3 color)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 62 |
 | `AmbientAO` | `CloudCB` | `float AmbientAO` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 153 |
-| `AmbientColor` | `EfficientGIPipeline` | `Vector3 AmbientColor` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 713 |
+| `AmbientColor` | `EfficientGIPipeline` | `Vector3 AmbientColor` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 710 |
 | `AmbientColor` | `FrameConstants` | `Vector4 AmbientColor` | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 49 |
 | `AmbientColor` | `LightingConstants` | `Vector3 AmbientColor` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 99 |
 | `AmbientColor` | `SceneRenderer` | `Vector3 AmbientColor` | `YamaEngine/Rendering/RenderPrimitives.cs` | 1198 |
 | `AmbientColor` | `SimpleSceneRenderer` | `Vector3 AmbientColor` | `YamaEngine/Rendering/RenderPrimitives.cs` | 1559 |
 | `AmbientFragmentShader` | `IBLShadersGLSL` | `const string AmbientFragmentShader =` | `YamaEngine/Rendering/IBLShadersGLSL.cs` | 200 |
-| `AmbientIntensity` | `EfficientGIPipeline` | `float AmbientIntensity` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 714 |
+| `AmbientIntensity` | `EfficientGIPipeline` | `float AmbientIntensity` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 711 |
 | `AmbientIntensity` | `LightingConstants` | `float AmbientIntensity` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 100 |
 | `AmbientLight` | `VolumetricFogCB` | `float AmbientLight` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 276 |
 | `AmbientLightContrib` | `VolumetricFogConfig` | `float AmbientLightContrib = 0.1f` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 83 |
@@ -443,7 +443,7 @@
 | `AttenuationDistance` | `AdvancedPBRCB` | `float AttenuationDistance` | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 884 |
 | `Audit` | `RenderGapReport` | `static RenderGapReport Audit(RenderPipelineSettings? settings = null, int width = 1920, int height = 1080)` | `YamaEngine/Rendering/RenderGapAudit.cs` | 99 |
 | `AutoCapture` | `ProceduralSkyComponent` | `bool AutoCapture` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 174 |
-| `AutoDetect` | `EfficientGIPipeline` | `static GIQualityLevel AutoDetect(int vramMB)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 834 |
+| `AutoDetect` | `EfficientGIPipeline` | `static GIQualityLevel AutoDetect(int vramMB)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 831 |
 | `AutoDetect` | `LightweightLightingConfig` | `static LightweightLightingConfig AutoDetect(int vramMB, int coreCount)` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 101 |
 | `AutoDetectQualityLevel` | `AdaptiveQualitySystem` | `void AutoDetectQualityLevel(float targetFPS)` | `YamaEngine/Rendering/AdaptiveQualitySystem.cs` | 577 |
 | `AutoPupilDilation` | `EyeComponent` | `bool AutoPupilDilation` | `YamaEngine/Rendering/EyeRenderer.cs` | 134 |
@@ -560,7 +560,7 @@
 | `BlendDistance` | `CascadeShadowConfig` | `float BlendDistance = 5.0f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 108 |
 | `BlendDistance` | `ColorGradingVolume` | `float BlendDistance = 2.0f` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 1950 |
 | `BlendDistance` | `PostProcessVolume` | `float BlendDistance` | `YamaEngine/Rendering/PostProcessVolume.cs` | 671 |
-| `BlendFactor` | `TemporalGIAccumulator` | `float BlendFactor` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 613 |
+| `BlendFactor` | `TemporalGIAccumulator` | `float BlendFactor` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 612 |
 | `BlendFraction` | `DirectionalShadowHandle` | `float BlendFraction` | `YamaEngine/Rendering/ShadowSystem.cs` | 780 |
 | `BlendFraction` | `ShadowCascadesCB` | `float BlendFraction` | `YamaEngine/Rendering/ShadowSystem.cs` | 1035 |
 | `BlendFraction` | `ShadowMapHandle` | `float BlendFraction` | `YamaEngine/Rendering/ShadowSystem.cs` | 763 |
@@ -1269,7 +1269,7 @@
 | `ComputeHBAO` | `GTAOCalculator` | `static float ComputeHBAO(` | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 414 |
 | `ComputeHeightSpectrum` | `OceanRenderer` | `Complex[] ComputeHeightSpectrum(float time)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1293 |
 | `ComputeImposterSampleDir` | `ImposterBaker` | `static Vector3 ComputeImposterSampleDir(Vector3 cameraPos, Vector3 instancePos)` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 988 |
-| `ComputeIndirectLighting` | `EfficientGIPipeline` | `Vector3 ComputeIndirectLighting(` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 761 |
+| `ComputeIndirectLighting` | `EfficientGIPipeline` | `Vector3 ComputeIndirectLighting(` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 758 |
 | `ComputeIrisOffset` | `CorneaRefractParams` | `static Vector2 ComputeIrisOffset(Vector3 viewDir, Vector3 corneaNormal, EyeAnatomy anatomy)` | `YamaEngine/Rendering/EyeRenderer.cs` | 684 |
 | `ComputeLOD` | `HairStrandRenderer` | `int ComputeLOD(Vector3 strandPos, Vector3 cameraPos, int screenWidth)` | `YamaEngine/Rendering/HairRenderer.cs` | 1041 |
 | `ComputeLODBlendWeight` | `ShadowLODSystem` | `float ComputeLODBlendWeight(float distance, float transitionStart, float transitionEnd)` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 900 |
@@ -2130,7 +2130,7 @@
 | `EdgeThresholdMin` | `FXAASettings` | `float EdgeThresholdMin` | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 398 |
 | `EditGlobalProfile` | `PipelineStage` | `PostProcessProfile EditGlobalProfile` | `YamaEngine/Rendering/PostProcessStack.cs` | 1164 |
 | `EditorPostProcessController` | `EditorPostProcessController` | `EditorPostProcessController(RHIDevice device, int width, int height)` | `YamaEngine/Rendering/EditorPostProcess.cs` | 63 |
-| `EfficientGIPipeline` | `EfficientGIPipeline` | `EfficientGIPipeline(GIQualityLevel quality = GIQualityLevel.ProbesHigh)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 716 |
+| `EfficientGIPipeline` | `EfficientGIPipeline` | `EfficientGIPipeline(GIQualityLevel quality = GIQualityLevel.ProbesHigh)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 713 |
 | `Elapsed` | `DecalComponent` | `float Elapsed` | `YamaEngine/Rendering/DecalSystem.cs` | 105 |
 | `ElapsedMs` | `RG2PassStats` | `double ElapsedMs` | `YamaEngine/Rendering/RenderGraphV2.cs` | 907 |
 | `ElementCount` | `LensFlarePerLightCB` | `int ElementCount` | `YamaEngine/Rendering/LensFlareSystem.cs` | 411 |
@@ -2569,7 +2569,7 @@
 | `EstimateAverageLuminance` | `GIBrightnessEstimator` | `static float EstimateAverageLuminance(RHITexture giTexture, RHIDevice device)` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 945 |
 | `EstimateBounceEnergy` | `MultiBounceGIDiffuser` | `float EstimateBounceEnergy(float avgLuminance, int bounceIndex, float attenuation)` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 435 |
 | `EstimateCompressedSize` | `GeometryBufferCompression` | `static ulong EstimateCompressedSize(int width, int height, int channels)` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 914 |
-| `EstimateCostMS` | `EfficientGIPipeline` | `float EstimateCostMS(int screenWidth, int screenHeight)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 846 |
+| `EstimateCostMS` | `EfficientGIPipeline` | `float EstimateCostMS(int screenWidth, int screenHeight)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 843 |
 | `EstimateCostMS` | `LightweightLightingPipeline` | `float EstimateCostMS(int width, int height)` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 905 |
 | `EstimateMaxScreenVelocity` | `CameraMotionData` | `float EstimateMaxScreenVelocity(int screenWidth, float fov)` | `YamaEngine/Rendering/MotionBlurSystem.cs` | 97 |
 | `EstimateMemoryBytes` | `ClusterGridBuilder` | `ulong EstimateMemoryBytes()` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 472 |
@@ -4402,7 +4402,7 @@
 | `LODMidDistance` | `HairRenderingConfig` | `float LODMidDistance = 20.0f` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 116 |
 | `LODNearDistance` | `HairRenderingConfig` | `float LODNearDistance = 5.0f` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 115 |
 | `LODSystem` | `AdvancedShadowConstants` | `ShadowLODSystem LODSystem` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 973 |
-| `LPV` | `EfficientGIPipeline` | `LightweightLPV? LPV` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 710 |
+| `LPV` | `EfficientGIPipeline` | `LightweightLPV? LPV` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 707 |
 | `LUT1D` | `LUT1D` | `LUT1D(int size, int channels = 3)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 249 |
 | `LUT3D` | `LUT3D` | `LUT3D(int size, LUTFormat format = LUTFormat.Cube)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 131 |
 | `LUTBaker` | `LUTBaker` | `LUTBaker(ColorGradingSystem system)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 2361 |
@@ -6125,7 +6125,7 @@
 | `ProbeCount` | `ProbeFieldProbeGrid` | `int ProbeCount` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 210 |
 | `ProbeCount` | `ProbeGrid` | `int ProbeCount` | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 240 |
 | `ProbeCount` | `SparseIrradianceProbeField` | `int ProbeCount` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 176 |
-| `ProbeField` | `EfficientGIPipeline` | `SparseIrradianceProbeField ProbeField` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 709 |
+| `ProbeField` | `EfficientGIPipeline` | `SparseIrradianceProbeField ProbeField` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 706 |
 | `ProbeField` | `ForwardRenderer` | `ProbeFieldGlobalIllumination? ProbeField` | `YamaEngine/Rendering/ForwardRenderer.cs` | 241 |
 | `ProbeField` | `LumenConstants` | `LumenProbeField ProbeField` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 1045 |
 | `ProbeFieldAffected` | `RenderPrimitive` | `bool ProbeFieldAffected` | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 120 |
@@ -6209,7 +6209,7 @@
 | `Quality` | `AntialiasingSettings` | `float Quality = 1.0f` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 56 |
 | `Quality` | `BloomConfig` | `static BloomConfig Quality` | `YamaEngine/Rendering/BloomSystem.cs` | 52 |
 | `Quality` | `DRSConfig` | `static DRSConfig Quality` | `YamaEngine/Rendering/DynamicResolutionScaler.cs` | 56 |
-| `Quality` | `EfficientGIPipeline` | `GIQualityLevel Quality` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 699 |
+| `Quality` | `EfficientGIPipeline` | `GIQualityLevel Quality` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 696 |
 | `Quality` | `FoveatedVRSConfig` | `static FoveatedVRSConfig Quality` | `YamaEngine/Rendering/VariableRateShading.cs` | 247 |
 | `Quality` | `LightweightLightingConfig` | `LightingQualityLevel Quality = LightingQualityLevel.Medium` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 56 |
 | `Quality` | `LumenGIConfig` | `LumenQualityLevel Quality = LumenQualityLevel.High` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 36 |
@@ -6657,7 +6657,7 @@
 | `Reset` | `RenderGraphV2` | `void Reset()` | `YamaEngine/Rendering/RenderGraphV2.cs` | 1691 |
 | `Reset` | `RenderPassStats` | `void Reset()` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 239 |
 | `Reset` | `SVGFPipeline` | `void Reset()` | `YamaEngine/Rendering/SVGFDenoiser.cs` | 684 |
-| `Reset` | `TemporalGIAccumulator` | `void Reset()` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 649 |
+| `Reset` | `TemporalGIAccumulator` | `void Reset()` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 648 |
 | `Reset` | `TemporalReservoir` | `void Reset()` | `YamaEngine/Rendering/ReSTIRDirectIllumination.cs` | 105 |
 | `Reset` | `ToneCurve` | `void Reset()` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 1816 |
 | `ResetAccumulation` | `MultiBounceGIDiffuser` | `void ResetAccumulation()` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 428 |
@@ -6713,7 +6713,7 @@
 | `Resize` | `SoftwareRasterizer` | `void Resize(int width, int height)` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 280 |
 | `Resize` | `TemporalAntiAliasing` | `void Resize(int width, int height)` | `YamaEngine/Rendering/TemporalAntiAliasing.cs` | 179 |
 | `Resize` | `TemporalAntiAliasingV2` | `void Resize(int width, int height)` | `YamaEngine/Rendering/TemporalAntiAliasingV2.cs` | 206 |
-| `Resize` | `TemporalGIAccumulator` | `void Resize(int width, int height)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 656 |
+| `Resize` | `TemporalGIAccumulator` | `void Resize(int width, int height)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 654 |
 | `Resize` | `TemporalSuperResolution` | `void Resize(int outputWidth, int outputHeight)` | `YamaEngine/Rendering/TemporalSuperResolution.cs` | 312 |
 | `Resize` | `ToneMappingStack` | `void Resize(int w, int h)` | `YamaEngine/Rendering/ToneMappingStack.cs` | 244 |
 | `Resize` | `VRSTextureGenerator` | `void Resize(int width, int height)` | `YamaEngine/Rendering/VariableRateShading.cs` | 386 |
@@ -6856,7 +6856,7 @@
 | `SSAOFragmentShader` | `DeferredShadersGLSL` | `const string SSAOFragmentShader =` | `YamaEngine/Rendering/DeferredShadersGLSL.cs` | 214 |
 | `SSAOSampleCount` | `QualityPreset` | `int SSAOSampleCount` | `YamaEngine/Rendering/AdaptiveQualitySystem.cs` | 89 |
 | `SSAOTarget` | `GpuDeferredPipeline` | `const string SSAOTarget = "Scene.SSAO"` | `YamaEngine/Rendering/GpuDeferredPipeline.cs` | 172 |
-| `SSGI` | `EfficientGIPipeline` | `ScreenSpaceGI? SSGI` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 711 |
+| `SSGI` | `EfficientGIPipeline` | `ScreenSpaceGI? SSGI` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 708 |
 | `SSGIIntegrator` | `SSGIIntegrator` | `SSGIIntegrator(ScreenSpaceReflectionConfig config, HZBBuilder hiz)` | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 406 |
 | `SSGIMaxRayLength` | `ProbeFieldGISettings` | `float SSGIMaxRayLength = 64.0f` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 54 |
 | `SSGIMaxRayLength` | `SSRSSGICB` | `float SSGIMaxRayLength` | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1048 |
@@ -7811,7 +7811,7 @@
 | `Temperature` | `LUTColorGrading` | `Vector3 Temperature` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 325 |
 | `Temperature` | `ToneMappingCB` | `float Temperature` | `YamaEngine/Rendering/ToneMappingStack.cs` | 70 |
 | `Temperature` | `ToneMappingConfig` | `float Temperature = 6500.0f` | `YamaEngine/Rendering/ToneMappingStack.cs` | 44 |
-| `Temporal` | `EfficientGIPipeline` | `TemporalGIAccumulator? Temporal` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 712 |
+| `Temporal` | `EfficientGIPipeline` | `TemporalGIAccumulator? Temporal` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 709 |
 | `TemporalAOAlpha` | `SSRSSGICB` | `float TemporalAOAlpha` | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 1050 |
 | `TemporalAOAlpha` | `ScreenSpaceReflectionConfig` | `float TemporalAOAlpha = 0.15f` | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 48 |
 | `TemporalAccumulate` | `LumenDenoiser` | `void TemporalAccumulate(RHICommandList cmdList, RHITexture currentInput,` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 893 |
@@ -7844,7 +7844,7 @@
 | `TemporalAntiAliasingV2` | `TemporalAntiAliasingV2` | `TemporalAntiAliasingV2(RHIDevice device, int width, int height, TAAV2Config? config = null)` | `YamaEngine/Rendering/TemporalAntiAliasingV2.cs` | 137 |
 | `TemporalBlend` | `VolumetricFogRenderCB` | `float TemporalBlend` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 346 |
 | `TemporalBlend` | `VolumetricFogRenderer` | `float TemporalBlend = 0.1f` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 423 |
-| `TemporalGIAccumulator` | `TemporalGIAccumulator` | `TemporalGIAccumulator(int width, int height)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 615 |
+| `TemporalGIAccumulator` | `TemporalGIAccumulator` | `TemporalGIAccumulator(int width, int height)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 614 |
 | `TemporalHistoryFrames` | `LumenGIConfig` | `int TemporalHistoryFrames = 8` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 70 |
 | `TemporalMinWeight` | `ReSTIRCB` | `float TemporalMinWeight` | `YamaEngine/Rendering/ReSTIRDirectIllumination.cs` | 1107 |
 | `TemporalMinWeight` | `ReSTIRConfig` | `float TemporalMinWeight = 1e-6f` | `YamaEngine/Rendering/ReSTIRDirectIllumination.cs` | 44 |
@@ -8223,7 +8223,7 @@
 | `Update` | `DecalSystem` | `void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/Rendering/DecalSystem.cs` | 805 |
 | `Update` | `DynamicGIProbe` | `void Update(RHICommandList cmdList, ProbeGrid grid, RHITexture sceneColor, RHITexture sceneDepth, float deltaTime)` | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 733 |
 | `Update` | `DynamicResolutionScaler` | `void Update(float frameTimeMs)` | `YamaEngine/Rendering/DynamicResolutionScaler.cs` | 106 |
-| `Update` | `EfficientGIPipeline` | `void Update(` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 812 |
+| `Update` | `EfficientGIPipeline` | `void Update(` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 809 |
 | `Update` | `EyeRenderSystem` | `void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/Rendering/EyeRenderer.cs` | 1197 |
 | `Update` | `EyelidAnimator` | `void Update(ref EyeComponent component, float deltaTime, float gazePitch)` | `YamaEngine/Rendering/EyeRenderer.cs` | 783 |
 | `Update` | `FFTWaveSimulator` | `void Update(RHICommandList cmd, FFTSimCB cb)` | `YamaEngine/Rendering/WaterRenderer.cs` | 453 |

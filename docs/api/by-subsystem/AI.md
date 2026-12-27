@@ -11,7 +11,7 @@
 | 类型声明 | 595 |
 | 公开/受保护成员 | 4034 |
 | 带 XML/行注释的类型 | 526 |
-| 源码行数（含注释与空行） | 40080 |
+| 源码行数（含注释与空行） | 40079 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -6671,7 +6671,7 @@
 
 ### 源文件 `YamaEngine/AI/NavMeshQueryReal.cs`
 
-该文件 2065 行；下列 20 个类型声明。
+该文件 2064 行；下列 20 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Text`
 
 #### `YamaEngine.AI.NavMeshHeader`
@@ -6995,65 +6995,65 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `NavMeshQuery(NavMesh navMesh)` | 614 |  |
-| `NavMeshQuery(NavMeshData data)` | 625 | summary>以原始导航数据构造查询器（AdvancedNavigationSystem 使用）。</summary> |
-| `NavMesh NavMesh` | 634 |  |
-| `bool FindPath(NavMeshPolyRef startRef, NavMeshPolyRef endRef,` | 644 | summary> |
-| `bool FindStraightPath(Vector3 startPos, Vector3 endPos,` | 975 | summary> |
-| `bool Raycast(NavMeshPolyRef startRef, Vector3 startPos, Vector3 endPos,` | 1162 | summary> |
-| `Vector3 MoveAlongSurface(NavMeshPolyRef startRef, Vector3 startPos,` | 1323 | summary> |
-| `bool FindNearestPoly(Vector3 point, Vector3 extents, NavMeshFilter filter,` | 1377 | summary> |
-| `int ProjectPoint(Vector3 point, out Vector3 projected)` | 1431 | summary>将点投影到最近多边形平面。返回最近多边形的多边形索引（0 表示失败）。</summary> |
-| `float FindDistanceToWall(Vector3 center, float maxRadius, out Vector3 hitPos, out Vector3 hitNormal)` | 1448 | summary>从某点沿最近多边形方向测量到墙的距离（返回实测距离）。</summary> |
-| `bool IsReachable(Vector3 start, Vector3 end)` | 1467 | summary>判断两点之间是否存在可达路径。</summary> |
-| `bool FindRandomPoint(out Vector3 point)` | 1482 | summary>返回一个可达的随机点。</summary> |
-| `int FindNearestPoly(Vector3 pos, out Vector3 closestPos, out bool posOverPoly)` | 1521 | summary>查找最近多边形（原始数据路径，AdvancedNavigationSystem 使用）。返回多边形索引（0=失败）。</summary> |
-| `NavPath FindPath(Vector3 start, Vector3 end, NavPathType type = NavPathType.StraightWithCorners)` | 1549 | summary>两点间简单寻路（原始路径，AdvancedNavigationSystem 使用）。返回路径点，未找到则返回空。</summary> |
-| `List<Vector3>? FindPath(Vector3 start, Vector3 end)` | 1557 |  |
-| `bool PointInPoly(Vector3 point, NavMeshPoly poly, NavMeshTile tile)` | 1634 | summary>点是否在多边形内 (凸/凹多边形都支持)</summary> |
-| `List<(NavMeshPolyRef, Vector3)> FindPolysAroundPoint(` | 1719 |  |
-| `List<NavMeshPolyRef> FindLocalNeighbourhood(` | 1760 |  |
+| `NavMeshQuery(NavMesh navMesh)` | 613 |  |
+| `NavMeshQuery(NavMeshData data)` | 624 | summary>以原始导航数据构造查询器（AdvancedNavigationSystem 使用）。</summary> |
+| `NavMesh NavMesh` | 633 |  |
+| `bool FindPath(NavMeshPolyRef startRef, NavMeshPolyRef endRef,` | 643 | summary> |
+| `bool FindStraightPath(Vector3 startPos, Vector3 endPos,` | 974 | summary> |
+| `bool Raycast(NavMeshPolyRef startRef, Vector3 startPos, Vector3 endPos,` | 1161 | summary> |
+| `Vector3 MoveAlongSurface(NavMeshPolyRef startRef, Vector3 startPos,` | 1322 | summary> |
+| `bool FindNearestPoly(Vector3 point, Vector3 extents, NavMeshFilter filter,` | 1376 | summary> |
+| `int ProjectPoint(Vector3 point, out Vector3 projected)` | 1430 | summary>将点投影到最近多边形平面。返回最近多边形的多边形索引（0 表示失败）。</summary> |
+| `float FindDistanceToWall(Vector3 center, float maxRadius, out Vector3 hitPos, out Vector3 hitNormal)` | 1447 | summary>从某点沿最近多边形方向测量到墙的距离（返回实测距离）。</summary> |
+| `bool IsReachable(Vector3 start, Vector3 end)` | 1466 | summary>判断两点之间是否存在可达路径。</summary> |
+| `bool FindRandomPoint(out Vector3 point)` | 1481 | summary>返回一个可达的随机点。</summary> |
+| `int FindNearestPoly(Vector3 pos, out Vector3 closestPos, out bool posOverPoly)` | 1520 | summary>查找最近多边形（原始数据路径，AdvancedNavigationSystem 使用）。返回多边形索引（0=失败）。</summary> |
+| `NavPath FindPath(Vector3 start, Vector3 end, NavPathType type = NavPathType.StraightWithCorners)` | 1548 | summary>两点间简单寻路（原始路径，AdvancedNavigationSystem 使用）。返回路径点，未找到则返回空。</summary> |
+| `List<Vector3>? FindPath(Vector3 start, Vector3 end)` | 1556 |  |
+| `bool PointInPoly(Vector3 point, NavMeshPoly poly, NavMeshTile tile)` | 1633 | summary>点是否在多边形内 (凸/凹多边形都支持)</summary> |
+| `List<(NavMeshPolyRef, Vector3)> FindPolysAroundPoint(` | 1718 |  |
+| `List<NavMeshPolyRef> FindLocalNeighbourhood(` | 1759 |  |
 
 #### `YamaEngine.AI.PathOptimizer`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/AI/NavMeshQueryReal.cs:1775`
+- 声明位置：`YamaEngine/AI/NavMeshQueryReal.cs:1774`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.AI`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `List<Vector3> SmoothBezier(List<Vector3> path, int subdivisions = 4)` | 1780 | summary> |
-| `List<Vector3> SmoothCatmullRom(List<Vector3> path, int subdivisions = 4)` | 1820 | summary> |
-| `List<Vector3> RoundCorners(List<Vector3> path, float radius, int segments = 8)` | 1864 | summary> |
-| `List<Vector3> AvoidObstacles(List<Vector3> path, List<(Vector3 pos, float radius)> obstacles, float margin = 0.5f)` | 1942 | summary> |
+| `List<Vector3> SmoothBezier(List<Vector3> path, int subdivisions = 4)` | 1779 | summary> |
+| `List<Vector3> SmoothCatmullRom(List<Vector3> path, int subdivisions = 4)` | 1819 | summary> |
+| `List<Vector3> RoundCorners(List<Vector3> path, float radius, int segments = 8)` | 1863 | summary> |
+| `List<Vector3> AvoidObstacles(List<Vector3> path, List<(Vector3 pos, float radius)> obstacles, float margin = 0.5f)` | 1941 | summary> |
 
 #### `YamaEngine.AI.PathFollowing`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/AI/NavMeshQueryReal.cs:1975`
+- 声明位置：`YamaEngine/AI/NavMeshQueryReal.cs:1974`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.AI`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `List<Vector3> Path` | 1977 |  |
-| `int CurrentWaypoint` | 1978 |  |
-| `float AcceptanceRadius` | 1979 |  |
-| `float SlowdownRadius` | 1980 |  |
-| `float MaxSpeed` | 1981 |  |
-| `float Offset` | 1982 |  |
-| `bool Waiting` | 1983 |  |
-| `bool HasPath` | 1985 |  |
-| `bool ReachedEnd` | 1986 |  |
-| `Vector3 CurrentTarget` | 1987 |  |
-| `Vector3 Update(Vector3 agentPos, float dt)` | 1990 | summary>路径跟随更新, 返回期望速度</summary> |
-| `void SetPath(List<Vector3> newPath)` | 2032 | summary>重置路径</summary> |
-| `void SetWaiting(bool wait)` | 2039 | summary>设置等待</summary> |
-| `float GetProgress()` | 2045 | summary>获取进度 (0-1)</summary> |
-| `float GetRemainingDistance(Vector3 agentPos)` | 2052 | summary>获取剩余距离</summary> |
+| `List<Vector3> Path` | 1976 |  |
+| `int CurrentWaypoint` | 1977 |  |
+| `float AcceptanceRadius` | 1978 |  |
+| `float SlowdownRadius` | 1979 |  |
+| `float MaxSpeed` | 1980 |  |
+| `float Offset` | 1981 |  |
+| `bool Waiting` | 1982 |  |
+| `bool HasPath` | 1984 |  |
+| `bool ReachedEnd` | 1985 |  |
+| `Vector3 CurrentTarget` | 1986 |  |
+| `Vector3 Update(Vector3 agentPos, float dt)` | 1989 | summary>路径跟随更新, 返回期望速度</summary> |
+| `void SetPath(List<Vector3> newPath)` | 2031 | summary>重置路径</summary> |
+| `void SetWaiting(bool wait)` | 2038 | summary>设置等待</summary> |
+| `float GetProgress()` | 2044 | summary>获取进度 (0-1)</summary> |
+| `float GetRemainingDistance(Vector3 agentPos)` | 2051 | summary>获取剩余距离</summary> |
 
 ### 源文件 `YamaEngine/AI/NavigationMeshSystem.cs`
 

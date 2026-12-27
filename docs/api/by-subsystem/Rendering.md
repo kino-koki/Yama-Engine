@@ -11,7 +11,7 @@
 | 类型声明 | 1165 |
 | 公开/受保护成员 | 9316 |
 | 带 XML/行注释的类型 | 762 |
-| 源码行数（含注释与空行） | 99163 |
+| 源码行数（含注释与空行） | 99160 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -5194,7 +5194,7 @@
 
 ### 源文件 `YamaEngine/Rendering/EfficientGIApproximation.cs`
 
-该文件 877 行；下列 8 个类型声明。
+该文件 874 行；下列 8 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`
 
 #### `YamaEngine.Rendering.SH2Coefficients`
@@ -5308,16 +5308,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float BlendFactor` | 613 |  |
-| `TemporalGIAccumulator(int width, int height)` | 615 |  |
-| `Vector3 Accumulate(int x, int y, Vector3 current, Vector2? velocity = null)` | 625 | summary> |
-| `void Reset()` | 649 | summary>重置历史缓冲</summary> |
-| `void Resize(int width, int height)` | 656 | summary>调整大小</summary> |
+| `float BlendFactor` | 612 |  |
+| `TemporalGIAccumulator(int width, int height)` | 614 |  |
+| `Vector3 Accumulate(int x, int y, Vector3 current, Vector2? velocity = null)` | 624 | summary> |
+| `void Reset()` | 648 | summary>重置历史缓冲</summary> |
+| `void Resize(int width, int height)` | 654 | summary>调整大小</summary> |
 
 #### `YamaEngine.Rendering.GIQualityLevel`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Rendering/EfficientGIApproximation.cs:672`
+- 声明位置：`YamaEngine/Rendering/EfficientGIApproximation.cs:669`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Rendering`
@@ -5326,7 +5326,7 @@
 #### `YamaEngine.Rendering.EfficientGIPipeline`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/EfficientGIApproximation.cs:689`
+- 声明位置：`YamaEngine/Rendering/EfficientGIApproximation.cs:686`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Rendering`
@@ -5334,18 +5334,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `GIQualityLevel Quality` | 699 |  |
-| `SparseIrradianceProbeField ProbeField` | 709 |  |
-| `LightweightLPV? LPV` | 710 |  |
-| `ScreenSpaceGI? SSGI` | 711 |  |
-| `TemporalGIAccumulator? Temporal` | 712 |  |
-| `Vector3 AmbientColor` | 713 |  |
-| `float AmbientIntensity` | 714 |  |
-| `EfficientGIPipeline(GIQualityLevel quality = GIQualityLevel.ProbesHigh)` | 716 |  |
-| `Vector3 ComputeIndirectLighting(` | 761 | summary> |
-| `void Update(` | 812 | summary> |
-| `static GIQualityLevel AutoDetect(int vramMB)` | 834 | summary> |
-| `float EstimateCostMS(int screenWidth, int screenHeight)` | 846 | summary> |
+| `GIQualityLevel Quality` | 696 |  |
+| `SparseIrradianceProbeField ProbeField` | 706 |  |
+| `LightweightLPV? LPV` | 707 |  |
+| `ScreenSpaceGI? SSGI` | 708 |  |
+| `TemporalGIAccumulator? Temporal` | 709 |  |
+| `Vector3 AmbientColor` | 710 |  |
+| `float AmbientIntensity` | 711 |  |
+| `EfficientGIPipeline(GIQualityLevel quality = GIQualityLevel.ProbesHigh)` | 713 |  |
+| `Vector3 ComputeIndirectLighting(` | 758 | summary> |
+| `void Update(` | 809 | summary> |
+| `static GIQualityLevel AutoDetect(int vramMB)` | 831 | summary> |
+| `float EstimateCostMS(int screenWidth, int screenHeight)` | 843 | summary> |
 
 ### 源文件 `YamaEngine/Rendering/EyeRenderer.cs`
 

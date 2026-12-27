@@ -391,8 +391,8 @@
 | `NavDrawLink` | `class` | 2 | `YamaEngine/AI/NavMeshQueryReal.cs` | 369 |
 | `NavMesh` | `class` | 20 | `YamaEngine/AI/NavMeshQueryReal.cs` | 375 |
 | `NavMeshQuery` | `class` | 18 | `YamaEngine/AI/NavMeshQueryReal.cs` | 601 |
-| `PathOptimizer` | `class` | 4 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1775 |
-| `PathFollowing` | `class` | 15 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1975 |
+| `PathOptimizer` | `class` | 4 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1774 |
+| `PathFollowing` | `class` | 15 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1974 |
 | `NavAreaFlag` | `enum` | 0 | `YamaEngine/AI/NavigationMeshSystem.cs` | 38 |
 | `NavPathType` | `enum` | 0 | `YamaEngine/AI/NavigationMeshSystem.cs` | 54 |
 | `NavPathState` | `enum` | 0 | `YamaEngine/AI/NavigationMeshSystem.cs` | 65 |

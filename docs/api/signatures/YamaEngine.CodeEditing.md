@@ -15,12 +15,12 @@
 
 | 成员名 | 所属类型 | 签名 | 源文件 | 行 |
 | --- | --- | --- | --- | ---: |
-| `ActiveCompletionList` | `CodeEditorViewModel` | `ObservableCollection<CompletionItem> ActiveCompletionList` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1624 |
+| `ActiveCompletionList` | `CodeEditorViewModel` | `ObservableCollection<CompletionItem> ActiveCompletionList` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1622 |
 | `ActiveCompletionList` | `CodeEditorViewModelAdvanced` | `ObservableCollection<CompletionItem>? ActiveCompletionList` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 89 |
 | `ActiveParameter` | `SignatureHelp` | `int ActiveParameter` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 69 |
-| `ActiveQuickInfo` | `CodeEditorViewModel` | `QuickInfo? ActiveQuickInfo` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1634 |
+| `ActiveQuickInfo` | `CodeEditorViewModel` | `QuickInfo? ActiveQuickInfo` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1632 |
 | `ActiveSignature` | `SignatureHelp` | `int ActiveSignature` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 68 |
-| `ActiveSignatureHelp` | `CodeEditorViewModel` | `SignatureHelp? ActiveSignatureHelp` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1627 |
+| `ActiveSignatureHelp` | `CodeEditorViewModel` | `SignatureHelp? ActiveSignatureHelp` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1625 |
 | `ActiveSignatureHelp` | `CodeEditorViewModelAdvanced` | `SignatureHelp? ActiveSignatureHelp` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 95 |
 | `Add` | `WatchWindow` | `void Add(string expression)` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 93 |
 | `AddErrorMark` | `TextEditorControl` | `void AddErrorMark(ErrorMark mark)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1239 |
@@ -35,11 +35,11 @@
 | `Backspace` | `TextEditorControl` | `void Backspace()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 706 |
 | `BreakMode` | `DebugSession` | `DebugBreakMode BreakMode` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 158 |
 | `BreakpointHit` | `DebugSession` | `event EventHandler? BreakpointHit` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 165 |
-| `BreakpointHitCount` | `CodeEditorViewModel` | `int BreakpointHitCount` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1713 |
+| `BreakpointHitCount` | `CodeEditorViewModel` | `int BreakpointHitCount` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1711 |
 | `BreakpointHitCount` | `YamaDebugViewModel` | `long BreakpointHitCount` | `YamaEngine/CodeEditing/YamaDebugViewModel.cs` | 142 |
 | `BreakpointLineNumbers` | `TextEditorControlDescription` | `List<int> BreakpointLineNumbers` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 376 |
 | `BreakpointLines` | `TextEditorControl` | `IReadOnlyCollection<int> BreakpointLines` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 590 |
-| `BreakpointMarks` | `CodeEditorViewModel` | `ObservableCollection<int> BreakpointMarks` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1644 |
+| `BreakpointMarks` | `CodeEditorViewModel` | `ObservableCollection<int> BreakpointMarks` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1642 |
 | `BreakpointMarks` | `CodeEditorViewModelAdvanced` | `List<int> BreakpointMarks` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 107 |
 | `BreakpointToggleRequested` | `TextEditorControlDescription` | `event EventHandler? BreakpointToggleRequested` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 393 |
 | `BreakpointToggled` | `TextEditorControl` | `event EventHandler<BreakpointToggleEventArgs>? BreakpointToggled` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 623 |
@@ -62,17 +62,17 @@
 | `ClearHistory` | `ImmediateWindow` | `void ClearHistory()` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 128 |
 | `ClearSelection` | `TextEditorControl` | `void ClearSelection()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1078 |
 | `Clone` | `Snapshot` | `CodeDocument Clone()` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 307 |
-| `CloseDocument` | `CodeEditorViewModel` | `void CloseDocument(CodeDocument document)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1856 |
+| `CloseDocument` | `CodeEditorViewModel` | `void CloseDocument(CodeDocument document)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1854 |
 | `CloseDocument` | `CodeEditorViewModelAdvanced` | `bool CloseDocument(CodeDocument? doc)` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 190 |
-| `CloseSearchCommand` | `CodeEditorViewModel` | `ICommand CloseSearchCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1767 |
+| `CloseSearchCommand` | `CodeEditorViewModel` | `ICommand CloseSearchCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1765 |
 | `CodeDocument` | `Snapshot` | `CodeDocument(string filePath, string text)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 97 |
-| `CodeEditorViewModel` | `CodeEditorViewModel` | `CodeEditorViewModel()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1777 |
+| `CodeEditorViewModel` | `CodeEditorViewModel` | `CodeEditorViewModel()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1775 |
 | `Color` | `ColoredSegment` | `Color Color` | `YamaEngine/EngineCompatTypes.cs` | 169 |
 | `ColoredSegment` | `ColoredSegment` | `ColoredSegment(TextSegment segment, Color color)` | `YamaEngine/EngineCompatTypes.cs` | 171 |
 | `ColoredSegments` | `TextEditorControlDescription` | `List<(TextSegment Segment, System.Drawing.Color Color)> ColoredSegments` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 374 |
 | `Column` | `DefinitionLocation` | `int Column` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 87 |
 | `Column` | `SearchResult` | `int Column` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 445 |
-| `CommitCompletion` | `CodeEditorViewModel` | `void CommitCompletion(CompletionItem item)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1923 |
+| `CommitCompletion` | `CodeEditorViewModel` | `void CommitCompletion(CompletionItem item)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1921 |
 | `CompareTo` | `struct` | `int CompareTo(TextPosition other)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 46 |
 | `CompletionRequested` | `TextEditorControlDescription` | `event EventHandler? CompletionRequested` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 394 |
 | `ComputeLineStarts` | `SyntaxHighlighter` | `static List<int> ComputeLineStarts(string text)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 659 |
@@ -83,14 +83,14 @@
 | `Copy` | `TextEditorControl` | `string? Copy()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1091 |
 | `Copy` | `TextEditorControlDescription` | `void Copy()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 420 |
 | `Create` | `SyntaxTokenizer` | `static SyntaxTokenizer Create(CodeLanguage lang)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 321 |
-| `CurrentDocument` | `CodeEditorViewModel` | `CodeDocument? CurrentDocument` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1607 |
+| `CurrentDocument` | `CodeEditorViewModel` | `CodeDocument? CurrentDocument` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1605 |
 | `CurrentDocument` | `CodeEditorViewModelAdvanced` | `CodeDocument? CurrentDocument` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 71 |
 | `CurrentFileName` | `CodeEditorViewModelAdvanced` | `string CurrentFileName` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 87 |
 | `CurrentHitCount` | `Breakpoint` | `int CurrentHitCount` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 43 |
 | `CurrentInstance` | `DebugSession` | `ScriptInstance? CurrentInstance` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 159 |
 | `CurrentLine` | `DebugSession` | `int CurrentLine` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 160 |
 | `CurrentResultIndex` | `SearchStateData` | `int CurrentResultIndex` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 43 |
-| `CurrentSearchIndex` | `CodeEditorViewModel` | `int CurrentSearchIndex` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1735 |
+| `CurrentSearchIndex` | `CodeEditorViewModel` | `int CurrentSearchIndex` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1733 |
 | `CurrentSearchIndex` | `TextEditorControl` | `int CurrentSearchIndex` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 583 |
 | `Cursor` | `Snapshot` | `TextPosition Cursor` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 75 |
 | `Cursor` | `Snapshot` | `TextPosition Cursor` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 88 |
@@ -100,27 +100,27 @@
 | `CursorPositionChanged` | `TextEditorControlDescription` | `event EventHandler<TextPosition>? CursorPositionChanged` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 389 |
 | `Cut` | `TextEditorControl` | `string? Cut()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1098 |
 | `Cut` | `TextEditorControlDescription` | `void Cut()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 419 |
-| `DebugBreakpointLines` | `CodeEditorViewModel` | `IReadOnlyList<int> DebugBreakpointLines` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1723 |
-| `DebugCallStack` | `CodeEditorViewModel` | `IReadOnlyList<StackFrame> DebugCallStack` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1716 |
-| `DebugHitFile` | `CodeEditorViewModel` | `string DebugHitFile` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1714 |
-| `DebugHitLine` | `CodeEditorViewModel` | `int DebugHitLine` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1715 |
-| `DebugLocals` | `CodeEditorViewModel` | `IReadOnlyList<VariableInfo> DebugLocals` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1717 |
-| `DebugSession` | `CodeEditorViewModel` | `DebugSession? DebugSession` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1685 |
+| `DebugBreakpointLines` | `CodeEditorViewModel` | `IReadOnlyList<int> DebugBreakpointLines` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1721 |
+| `DebugCallStack` | `CodeEditorViewModel` | `IReadOnlyList<StackFrame> DebugCallStack` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1714 |
+| `DebugHitFile` | `CodeEditorViewModel` | `string DebugHitFile` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1712 |
+| `DebugHitLine` | `CodeEditorViewModel` | `int DebugHitLine` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1713 |
+| `DebugLocals` | `CodeEditorViewModel` | `IReadOnlyList<VariableInfo> DebugLocals` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1715 |
+| `DebugSession` | `CodeEditorViewModel` | `DebugSession? DebugSession` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1683 |
 | `DebugStateText` | `YamaDebugViewModel` | `string DebugStateText` | `YamaEngine/CodeEditing/YamaDebugViewModel.cs` | 140 |
 | `DebugTick` | `DebugSession` | `void DebugTick(ScriptRuntimeManager runtime, float deltaTime)` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 320 |
-| `DebugUiState` | `CodeEditorViewModel` | `DebugState DebugUiState` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1700 |
+| `DebugUiState` | `CodeEditorViewModel` | `DebugState DebugUiState` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1698 |
 | `Delete` | `TextEditorControl` | `void Delete()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 748 |
 | `DeleteLine` | `TextEditorControlDescription` | `void DeleteLine()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 423 |
 | `DeleteText` | `Snapshot` | `void DeleteText(TextRange range)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 118 |
 | `Description` | `CompletionItem` | `string Description` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 43 |
 | `Detach` | `DebugSession` | `void Detach()` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 177 |
 | `DetachCompilation` | `IntelliSenseProvider` | `void DetachCompilation()` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 119 |
-| `DismissCompletion` | `CodeEditorViewModel` | `void DismissCompletion()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1949 |
-| `DismissSignatureHelp` | `CodeEditorViewModel` | `void DismissSignatureHelp()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1955 |
+| `DismissCompletion` | `CodeEditorViewModel` | `void DismissCompletion()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1947 |
+| `DismissSignatureHelp` | `CodeEditorViewModel` | `void DismissSignatureHelp()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1953 |
 | `DisplayString` | `SignatureInfo` | `string DisplayString` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 59 |
 | `DisplayText` | `CompletionItem` | `string DisplayText` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 41 |
 | `DisplayText` | `FoldRange` | `string DisplayText` | `YamaEngine/CodeEditing/CodeFormatter.cs` | 34 |
-| `Dispose` | `CodeEditorViewModel` | `void Dispose()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2156 |
+| `Dispose` | `CodeEditorViewModel` | `void Dispose()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2154 |
 | `Dispose` | `IntelliSenseProvider` | `void Dispose()` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 124 |
 | `Dispose` | `YamaDebugViewModel` | `void Dispose()` | `YamaEngine/CodeEditing/YamaDebugViewModel.cs` | 138 |
 | `Document` | `TextEditorControl` | `CodeDocument? Document` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 538 |
@@ -128,7 +128,7 @@
 | `Documentation` | `SignatureInfo` | `string Documentation` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 61 |
 | `Documentation` | `SignatureParameter` | `string Documentation` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 54 |
 | `DrawDescription` | `TextEditorControlDescription` | `void DrawDescription()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 400 |
-| `Editor` | `CodeEditorViewModel` | `TextEditorControl Editor` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1601 |
+| `Editor` | `CodeEditorViewModel` | `TextEditorControl Editor` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1599 |
 | `EditorBoundary` | `CodeWorkspaceResult` | `CodeEditorBoundary EditorBoundary` | `YamaEngine/CodeEditing/CodeEditingSystem.cs` | 35 |
 | `Empty` | `struct` | `static TextRange Empty(TextPosition p)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 60 |
 | `Enabled` | `Breakpoint` | `bool Enabled` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 44 |
@@ -140,7 +140,7 @@
 | `ErrorMark` | `ErrorMark` | `ErrorMark()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 120 |
 | `ErrorMark` | `ErrorMark` | `ErrorMark(int line, string message, ErrorSeverity severity)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 122 |
 | `ErrorMark` | `ErrorMark` | `ErrorMark(int line, string message, ErrorSeverity severity, int startColumn, int endColumn)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 131 |
-| `ErrorMarks` | `CodeEditorViewModel` | `ObservableCollection<ErrorMark> ErrorMarks` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1641 |
+| `ErrorMarks` | `CodeEditorViewModel` | `ObservableCollection<ErrorMark> ErrorMarks` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1639 |
 | `ErrorMarks` | `CodeEditorViewModelAdvanced` | `List<ErrorMark> ErrorMarks` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 101 |
 | `ErrorMarks` | `TextEditorControlDescription` | `List<ErrorMark> ErrorMarks` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 375 |
 | `ErrorMessage` | `QuickInfo` | `string ErrorMessage` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 79 |
@@ -159,9 +159,9 @@
 | `FilterText` | `CompletionItem` | `string FilterText` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 46 |
 | `FindAll` | `CodeEditorViewModelAdvanced` | `void FindAll(string query)` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 314 |
 | `FindNext` | `TextEditorControl` | `void FindNext()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1372 |
-| `FindNextCommand` | `CodeEditorViewModel` | `ICommand FindNextCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1755 |
+| `FindNextCommand` | `CodeEditorViewModel` | `ICommand FindNextCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1753 |
 | `FindPrevious` | `TextEditorControl` | `void FindPrevious()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1380 |
-| `FindPreviousCommand` | `CodeEditorViewModel` | `ICommand FindPreviousCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1758 |
+| `FindPreviousCommand` | `CodeEditorViewModel` | `ICommand FindPreviousCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1756 |
 | `FindRequested` | `TextEditorControlDescription` | `event EventHandler? FindRequested` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 397 |
 | `FirstVisibleLine` | `ViewportInfo` | `int FirstVisibleLine` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 296 |
 | `FoldRanges` | `TextEditorControl` | `IReadOnlyList<FoldRange> FoldRanges` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 593 |
@@ -175,8 +175,8 @@
 | `Format` | `CSharpFormatter` | `static string Format(string source)` | `YamaEngine/CodeEditing/CodeFormatter.cs` | 67 |
 | `Format` | `CSharpFormatter` | `static string Format(string source, FormatterOptions? options)` | `YamaEngine/CodeEditing/CodeFormatter.cs` | 80 |
 | `Format` | `DebugEvaluator` | `static string Format(object? val)` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 491 |
-| `FormatCommand` | `CodeEditorViewModel` | `ICommand FormatCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1743 |
-| `FormatDocument` | `CodeEditorViewModel` | `void FormatDocument(FormatterOptions? options = null)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2008 |
+| `FormatCommand` | `CodeEditorViewModel` | `ICommand FormatCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1741 |
+| `FormatDocument` | `CodeEditorViewModel` | `void FormatDocument(FormatterOptions? options = null)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2006 |
 | `FormatDocument` | `CodeEditorViewModelAdvanced` | `void FormatDocument()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 299 |
 | `FormatDocument` | `TextEditorControl` | `void FormatDocument(FormatterOptions? options = null)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1457 |
 | `Function` | `StackFrame` | `string Function` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 69 |
@@ -185,7 +185,7 @@
 | `GetAllErrorMarks` | `TextEditorControl` | `IReadOnlyList<ErrorMark> GetAllErrorMarks()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1271 |
 | `GetBraceDepth` | `Snapshot` | `int GetBraceDepth(int line)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 278 |
 | `GetBreakpoints` | `DebugSession` | `IReadOnlyList<Breakpoint> GetBreakpoints(string file)` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 203 |
-| `GetCallStack` | `CodeEditorViewModel` | `IReadOnlyList<StackFrame> GetCallStack()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2038 |
+| `GetCallStack` | `CodeEditorViewModel` | `IReadOnlyList<StackFrame> GetCallStack()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2036 |
 | `GetCallStack` | `DebugSession` | `IReadOnlyList<StackFrame> GetCallStack()` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 386 |
 | `GetColor` | `SyntaxHighlighter` | `static Color GetColor(TokenType type)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 673 |
 | `GetCompletionItems` | `IntelliSenseProvider` | `IReadOnlyList<CompletionItem> GetCompletionItems(CodeDocument document, int position)` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 254 |
@@ -196,7 +196,7 @@
 | `GetIndentString` | `EditorSettings` | `string GetIndentString()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 273 |
 | `GetLineIndent` | `Snapshot` | `string GetLineIndent(int line)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 298 |
 | `GetLineText` | `Snapshot` | `string GetLineText(int line)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 276 |
-| `GetLocalVariables` | `CodeEditorViewModel` | `IReadOnlyList<VariableInfo> GetLocalVariables()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2042 |
+| `GetLocalVariables` | `CodeEditorViewModel` | `IReadOnlyList<VariableInfo> GetLocalVariables()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2040 |
 | `GetLocalVariables` | `DebugSession` | `List<VariableInfo> GetLocalVariables()` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 405 |
 | `GetQuickInfo` | `IntelliSenseProvider` | `QuickInfo? GetQuickInfo(CodeDocument document, int position)` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 523 |
 | `GetSelectedText` | `TextEditorControl` | `string GetSelectedText()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1087 |
@@ -204,7 +204,7 @@
 | `GetText` | `Snapshot` | `string GetText(TextRange range)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 267 |
 | `GetValue` | `DebugEvaluator` | `static object? GetValue(object? obj, string path)` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 436 |
 | `GetVariables` | `DebugEvaluator` | `static List<VariableInfo> GetVariables(object obj)` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 471 |
-| `GetVisibleLines` | `TextEditorControl` | `IReadOnlyList<VisibleLineInfo> GetVisibleLines()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1495 |
+| `GetVisibleLines` | `TextEditorControl` | `IReadOnlyList<VisibleLineInfo> GetVisibleLines()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1493 |
 | `GoToDefinition` | `IntelliSenseProvider` | `DefinitionLocation? GoToDefinition(CodeDocument document, int position)` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 559 |
 | `GoToDefinition` | `TextEditorControlDescription` | `void GoToDefinition()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 429 |
 | `HasBreakpoint` | `TextEditorControl` | `bool HasBreakpoint(int line)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1234 |
@@ -240,14 +240,14 @@
 | `InsertText` | `CompletionItem` | `string InsertText` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 42 |
 | `InsertText` | `Snapshot` | `void InsertText(TextPosition pos, string text)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 110 |
 | `InspectorNodeCount` | `YamaDebugViewModel` | `int InspectorNodeCount` | `YamaEngine/CodeEditing/YamaDebugViewModel.cs` | 154 |
-| `IntelliSense` | `CodeEditorViewModel` | `IntelliSenseProvider? IntelliSense` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1675 |
+| `IntelliSense` | `CodeEditorViewModel` | `IntelliSenseProvider? IntelliSense` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1673 |
 | `IntelliSense` | `CodeEditorViewModelAdvanced` | `IntelliSenseProvider IntelliSense` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 162 |
-| `InvalidateHighlighting` | `TextEditorControl` | `void InvalidateHighlighting()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1488 |
+| `InvalidateHighlighting` | `TextEditorControl` | `void InvalidateHighlighting()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1487 |
 | `IsActive` | `SignatureHelp` | `bool IsActive` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 70 |
 | `IsCompletionActive` | `CodeEditorViewModelAdvanced` | `bool IsCompletionActive` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 113 |
 | `IsConditional` | `Breakpoint` | `bool IsConditional` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 45 |
 | `IsCurrentLine` | `VisibleLineInfo` | `bool IsCurrentLine` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 377 |
-| `IsDebugPaused` | `CodeEditorViewModel` | `bool IsDebugPaused` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1703 |
+| `IsDebugPaused` | `CodeEditorViewModel` | `bool IsDebugPaused` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1701 |
 | `IsEmpty` | `struct` | `bool IsEmpty` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 61 |
 | `IsExternal` | `DefinitionLocation` | `bool IsExternal` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 89 |
 | `IsFolded` | `VisibleLineInfo` | `bool IsFolded` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 380 |
@@ -260,15 +260,15 @@
 | `IsKnownType` | `PlainTokenizer` | `override bool IsKnownType(string word)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 603 |
 | `IsKnownType` | `SyntaxTokenizer` | `abstract bool IsKnownType(string word)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 319 |
 | `IsLineFolded` | `TextEditorControl` | `bool IsLineFolded(int line)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1301 |
-| `IsModified` | `CodeEditorViewModel` | `bool IsModified` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1647 |
+| `IsModified` | `CodeEditorViewModel` | `bool IsModified` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1645 |
 | `IsPaused` | `YamaDebugViewModel` | `bool IsPaused` | `YamaEngine/CodeEditing/YamaDebugViewModel.cs` | 141 |
 | `IsReadOnly` | `CodeEditorViewModelAdvanced` | `bool IsReadOnly` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 125 |
 | `IsReadOnly` | `TextEditorControlDescription` | `bool IsReadOnly` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 367 |
 | `IsRegex` | `SearchStateData` | `bool IsRegex` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 38 |
 | `IsReplaceActive` | `SearchStateData` | `bool IsReplaceActive` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 42 |
-| `IsReplacing` | `CodeEditorViewModel` | `bool IsReplacing` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1661 |
+| `IsReplacing` | `CodeEditorViewModel` | `bool IsReplacing` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1659 |
 | `IsSearchActive` | `SearchStateData` | `bool IsSearchActive` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 41 |
-| `IsSearching` | `CodeEditorViewModel` | `bool IsSearching` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1654 |
+| `IsSearching` | `CodeEditorViewModel` | `bool IsSearching` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1652 |
 | `IsSignatureHelpActive` | `CodeEditorViewModelAdvanced` | `bool IsSignatureHelpActive` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 119 |
 | `IsValid` | `DefinitionLocation` | `bool IsValid` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 90 |
 | `IsValid` | `QuickInfo` | `bool IsValid` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 80 |
@@ -332,10 +332,10 @@
 | `OnAfterUpdate` | `DebugSession` | `void OnAfterUpdate(ScriptInstance instance, int line)` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 231 |
 | `OnBeforeFrame` | `DebugSession` | `bool OnBeforeFrame(string sourcePath, int line, object? instance)` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 252 |
 | `OnBeforeUpdate` | `DebugSession` | `bool OnBeforeUpdate(ScriptInstance instance, int line)` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 213 |
-| `OpenDocument` | `CodeEditorViewModel` | `void OpenDocument(CodeDocument document)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1838 |
+| `OpenDocument` | `CodeEditorViewModel` | `void OpenDocument(CodeDocument document)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1836 |
 | `OpenDocument` | `CodeEditorViewModelAdvanced` | `void OpenDocument(string filePath)` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 171 |
-| `OpenFile` | `CodeEditorViewModel` | `void OpenFile(string filePath)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1848 |
-| `OpenedDocuments` | `CodeEditorViewModel` | `ObservableCollection<CodeDocument> OpenedDocuments` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1604 |
+| `OpenFile` | `CodeEditorViewModel` | `void OpenFile(string filePath)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1846 |
+| `OpenedDocuments` | `CodeEditorViewModel` | `ObservableCollection<CodeDocument> OpenedDocuments` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1602 |
 | `OpenedDocuments` | `CodeEditorViewModelAdvanced` | `ObservableCollection<CodeDocument> OpenedDocuments` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 69 |
 | `Parameters` | `SignatureInfo` | `IReadOnlyList<SignatureParameter> Parameters` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 62 |
 | `Paste` | `TextEditorControl` | `void Paste(string text)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1107 |
@@ -345,7 +345,7 @@
 | `ProjectName` | `CodeWorkspaceOptions` | `string ProjectName` | `YamaEngine/CodeEditing/CodeEditingSystem.cs` | 22 |
 | `ProjectRoot` | `CodeWorkspaceOptions` | `string ProjectRoot` | `YamaEngine/CodeEditing/CodeEditingSystem.cs` | 21 |
 | `ProjectRoot` | `CodeWorkspaceResult` | `string ProjectRoot` | `YamaEngine/CodeEditing/CodeEditingSystem.cs` | 29 |
-| `PropertyChanged` | `CodeEditorViewModel` | `event PropertyChangedEventHandler? PropertyChanged` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2149 |
+| `PropertyChanged` | `CodeEditorViewModel` | `event PropertyChangedEventHandler? PropertyChanged` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2147 |
 | `PropertyChanged` | `CodeEditorViewModelAdvanced` | `event PropertyChangedEventHandler? PropertyChanged` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 164 |
 | `PropertyChanged` | `EditorFontSettings` | `event PropertyChangedEventHandler? PropertyChanged` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 180 |
 | `PropertyChanged` | `EditorSettings` | `event PropertyChangedEventHandler? PropertyChanged` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 276 |
@@ -361,11 +361,11 @@
 | `Redo` | `Snapshot` | `bool Redo()` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 225 |
 | `Redo` | `TextEditorControl` | `void Redo()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 903 |
 | `Redo` | `TextEditorControlDescription` | `void Redo()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 418 |
-| `RedoCommand` | `CodeEditorViewModel` | `ICommand RedoCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1749 |
+| `RedoCommand` | `CodeEditorViewModel` | `ICommand RedoCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1747 |
 | `RedoStack` | `Snapshot` | `Stack<Snapshot> RedoStack` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 91 |
 | `RefreshBreakpoints` | `CodeEditorViewModelAdvanced` | `void RefreshBreakpoints()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 281 |
 | `RefreshCount` | `YamaDebugViewModel` | `long RefreshCount` | `YamaEngine/CodeEditing/YamaDebugViewModel.cs` | 155 |
-| `RefreshDiagnostics` | `CodeEditorViewModel` | `void RefreshDiagnostics()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1963 |
+| `RefreshDiagnostics` | `CodeEditorViewModel` | `void RefreshDiagnostics()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1961 |
 | `RefreshDiagnostics` | `CodeEditorViewModelAdvanced` | `void RefreshDiagnostics()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 266 |
 | `RefreshHost` | `YamaDebugViewModel` | `void RefreshHost(YamaEngine.Editor.CodeOss.YamaHostSessionCoordinator host)` | `YamaEngine/CodeEditing/YamaDebugViewModel.cs` | 88 |
 | `RelayCommand` | `RelayCommand` | `RelayCommand(Action execute, Func<bool>? canExecute = null)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 491 |
@@ -378,29 +378,29 @@
 | `Replace` | `Snapshot` | `int Replace(string oldText, string newText)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 141 |
 | `ReplaceAll` | `CodeEditorViewModelAdvanced` | `void ReplaceAll(string replacement)` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 340 |
 | `ReplaceAll` | `TextEditorControl` | `int ReplaceAll()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1402 |
-| `ReplaceAllCommand` | `CodeEditorViewModel` | `ICommand ReplaceAllCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1764 |
+| `ReplaceAllCommand` | `CodeEditorViewModel` | `ICommand ReplaceAllCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1762 |
 | `ReplaceCurrent` | `CodeEditorViewModelAdvanced` | `void ReplaceCurrent(string replacement)` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 332 |
 | `ReplaceCurrent` | `TextEditorControl` | `void ReplaceCurrent()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1388 |
-| `ReplaceCurrentCommand` | `CodeEditorViewModel` | `ICommand ReplaceCurrentCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1761 |
+| `ReplaceCurrentCommand` | `CodeEditorViewModel` | `ICommand ReplaceCurrentCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1759 |
 | `ReplaceText` | `SearchOptions` | `string ReplaceText` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 406 |
 | `ReplaceText` | `Snapshot` | `void ReplaceText(TextRange range, string text)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 128 |
 | `Replacement` | `SearchStateData` | `string Replacement` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 37 |
-| `RequestCompletion` | `CodeEditorViewModel` | `void RequestCompletion()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1879 |
+| `RequestCompletion` | `CodeEditorViewModel` | `void RequestCompletion()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1877 |
 | `RequestCompletion` | `CodeEditorViewModelAdvanced` | `void RequestCompletion(int position)` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 215 |
 | `RequestCompletion` | `TextEditorControlDescription` | `void RequestCompletion()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 425 |
-| `RequestQuickInfo` | `CodeEditorViewModel` | `void RequestQuickInfo(TextPosition position)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1910 |
+| `RequestQuickInfo` | `CodeEditorViewModel` | `void RequestQuickInfo(TextPosition position)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1908 |
 | `RequestQuickInfo` | `CodeEditorViewModelAdvanced` | `void RequestQuickInfo(int position)` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 251 |
 | `RequestQuickInfo` | `TextEditorControlDescription` | `void RequestQuickInfo()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 427 |
-| `RequestSignatureHelp` | `CodeEditorViewModel` | `void RequestSignatureHelp()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1896 |
+| `RequestSignatureHelp` | `CodeEditorViewModel` | `void RequestSignatureHelp()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1894 |
 | `RequestSignatureHelp` | `CodeEditorViewModelAdvanced` | `void RequestSignatureHelp(int position)` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 233 |
 | `RequestSignatureHelp` | `TextEditorControlDescription` | `void RequestSignatureHelp()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 426 |
 | `Results` | `SearchStateData` | `List<TextRange> Results` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 44 |
 | `ReturnType` | `SignatureInfo` | `string ReturnType` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 60 |
-| `Save` | `CodeEditorViewModel` | `bool Save()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1867 |
+| `Save` | `CodeEditorViewModel` | `bool Save()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1865 |
 | `Save` | `Snapshot` | `void Save()` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 236 |
 | `Save` | `TextEditorControl` | `bool Save()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 671 |
 | `SaveAllDocuments` | `CodeEditorViewModelAdvanced` | `void SaveAllDocuments()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 208 |
-| `SaveCommand` | `CodeEditorViewModel` | `ICommand SaveCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1740 |
+| `SaveCommand` | `CodeEditorViewModel` | `ICommand SaveCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1738 |
 | `SaveCurrentDocument` | `CodeEditorViewModelAdvanced` | `void SaveCurrentDocument()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 202 |
 | `ScanCore` | `SyntaxTokenizer` | `List<Token> ScanCore(string src)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 328 |
 | `ScriptProjectFile` | `CodeWorkspaceResult` | `string ScriptProjectFile` | `YamaEngine/CodeEditing/CodeEditingSystem.cs` | 31 |
@@ -414,10 +414,10 @@
 | `ScrollY` | `ViewportInfo` | `double ScrollY` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 320 |
 | `Search` | `CodeEditorViewModelAdvanced` | `SearchStateData Search` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 161 |
 | `Search` | `TextEditorControl` | `void Search()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1318 |
-| `SearchCommand` | `CodeEditorViewModel` | `ICommand SearchCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1752 |
-| `SearchOptions` | `CodeEditorViewModel` | `SearchOptions SearchOptions` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1729 |
+| `SearchCommand` | `CodeEditorViewModel` | `ICommand SearchCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1750 |
+| `SearchOptions` | `CodeEditorViewModel` | `SearchOptions SearchOptions` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1727 |
 | `SearchOptions` | `TextEditorControl` | `SearchOptions SearchOptions` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 566 |
-| `SearchResultCount` | `CodeEditorViewModel` | `int SearchResultCount` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1732 |
+| `SearchResultCount` | `CodeEditorViewModel` | `int SearchResultCount` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1730 |
 | `SearchResultCount` | `TextEditorControl` | `int SearchResultCount` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 580 |
 | `SearchState` | `TextEditorControl` | `SearchState SearchState` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 573 |
 | `SearchText` | `SearchOptions` | `string SearchText` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 400 |
@@ -426,7 +426,7 @@
 | `Segments` | `VisibleLineInfo` | `IReadOnlyList<ColoredSegment> Segments` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 365 |
 | `SelectAll` | `TextEditorControl` | `void SelectAll()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1044 |
 | `SelectAll` | `TextEditorControlDescription` | `void SelectAll()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 422 |
-| `SelectAllCommand` | `CodeEditorViewModel` | `ICommand SelectAllCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1773 |
+| `SelectAllCommand` | `CodeEditorViewModel` | `ICommand SelectAllCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1771 |
 | `SelectLine` | `TextEditorControl` | `void SelectLine()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1056 |
 | `SelectRange` | `TextEditorControl` | `void SelectRange(TextRange range)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1068 |
 | `Selection` | `Snapshot` | `TextRange? Selection` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 76 |
@@ -458,16 +458,16 @@
 | `SortUsings` | `FormatterOptions` | `bool SortUsings` | `YamaEngine/CodeEditing/CodeFormatter.cs` | 59 |
 | `Span` | `QuickInfo` | `TextRange Span` | `YamaEngine/CodeEditing/IntelliSenseEngine.cs` | 77 |
 | `StartColumn` | `ErrorMark` | `int StartColumn` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 107 |
-| `StartDebug` | `CodeEditorViewModel` | `void StartDebug(ScriptRuntimeManager runtime)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2018 |
+| `StartDebug` | `CodeEditorViewModel` | `void StartDebug(ScriptRuntimeManager runtime)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2016 |
 | `StartLine` | `FoldRange` | `int StartLine` | `YamaEngine/CodeEditing/CodeFormatter.cs` | 31 |
 | `State` | `DebugSession` | `DebugState State` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 157 |
 | `StateChanged` | `DebugSession` | `event EventHandler<DebugState>? StateChanged` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 166 |
-| `StatusText` | `CodeEditorViewModel` | `string StatusText` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1668 |
+| `StatusText` | `CodeEditorViewModel` | `string StatusText` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1666 |
 | `StepInto` | `DebugSession` | `void StepInto()` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 207 |
 | `StepOut` | `DebugSession` | `void StepOut()` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 208 |
 | `StepOver` | `DebugSession` | `void StepOver()` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 206 |
 | `Stop` | `DebugSession` | `void Stop()` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 210 |
-| `StopDebug` | `CodeEditorViewModel` | `void StopDebug()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2028 |
+| `StopDebug` | `CodeEditorViewModel` | `void StopDebug()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 2026 |
 | `TabSize` | `EditorSettings` | `int TabSize` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 204 |
 | `TasksFile` | `CodeWorkspaceResult` | `string TasksFile` | `YamaEngine/CodeEditing/CodeEditingSystem.cs` | 33 |
 | `Text` | `Snapshot` | `string Text` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 94 |
@@ -485,7 +485,7 @@
 | `ToString` | `VariableInfo` | `override string ToString()` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 64 |
 | `ToggleBreakpoint` | `DebugSession` | `Breakpoint? ToggleBreakpoint(string file, int line)` | `YamaEngine/CodeEditing/CodeDebugger.cs` | 195 |
 | `ToggleBreakpoint` | `TextEditorControl` | `void ToggleBreakpoint(int line)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1184 |
-| `ToggleBreakpointCommand` | `CodeEditorViewModel` | `ICommand ToggleBreakpointCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1770 |
+| `ToggleBreakpointCommand` | `CodeEditorViewModel` | `ICommand ToggleBreakpointCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1768 |
 | `ToggleBreakpointCurrentLine` | `TextEditorControlDescription` | `void ToggleBreakpointCurrentLine()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 424 |
 | `ToggleFold` | `TextEditorControl` | `void ToggleFold(int line)` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1292 |
 | `Tokenize` | `CSharpTokenizer` | `override IReadOnlyList<Token> Tokenize(string source)` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 562 |
@@ -501,7 +501,7 @@
 | `Undo` | `Snapshot` | `bool Undo()` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 216 |
 | `Undo` | `TextEditorControl` | `void Undo()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 895 |
 | `Undo` | `TextEditorControlDescription` | `void Undo()` | `YamaEngine/CodeEditing/CodeEditorViewModel.cs` | 417 |
-| `UndoCommand` | `CodeEditorViewModel` | `ICommand UndoCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1746 |
+| `UndoCommand` | `CodeEditorViewModel` | `ICommand UndoCommand` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1744 |
 | `UndoStack` | `Snapshot` | `Stack<Snapshot> UndoStack` | `YamaEngine/CodeEditing/CodeEditorCore.cs` | 90 |
 | `UnfoldAll` | `TextEditorControl` | `void UnfoldAll()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1313 |
 | `UpdateFoldRanges` | `TextEditorControl` | `void UpdateFoldRanges()` | `YamaEngine/CodeEditing/CodeEditorView.cs` | 1280 |

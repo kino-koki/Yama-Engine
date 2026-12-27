@@ -10,7 +10,7 @@
 | C# 文件 | 8 |
 | 类型声明 | 142 |
 | 公开/受保护成员 | 1098 |
-| 源码行数 | 10793 |
+| 源码行数 | 10792 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 7.73 |
@@ -30,7 +30,7 @@
 | `YamaEngine/World/ProceduralGenerationSystem.cs` | 2222 | 51 | 192 |
 | `YamaEngine/World/WorldStreamingGrid.cs` | 1826 | 13 | 185 |
 | `YamaEngine/World/LandscapeGrassSystem.cs` | 1499 | 19 | 172 |
-| `YamaEngine/World/StreamingSystem.cs` | 1422 | 14 | 129 |
+| `YamaEngine/World/StreamingSystem.cs` | 1421 | 14 | 129 |
 | `YamaEngine/World/WorldStreamingSystem.cs` | 1395 | 9 | 106 |
 | `YamaEngine/World/WeatherSystem.cs` | 1099 | 16 | 135 |
 | `YamaEngine/World/SceneStreamingSystem.cs` | 1085 | 9 | 130 |
@@ -41,7 +41,7 @@
 - `YamaEngine/World/ProceduralGenerationSystem.cs` — 2222 行
 - `YamaEngine/World/WorldStreamingGrid.cs` — 1826 行
 - `YamaEngine/World/LandscapeGrassSystem.cs` — 1499 行
-- `YamaEngine/World/StreamingSystem.cs` — 1422 行
+- `YamaEngine/World/StreamingSystem.cs` — 1421 行
 - `YamaEngine/World/WorldStreamingSystem.cs` — 1395 行
 - `YamaEngine/World/WeatherSystem.cs` — 1099 行
 - `YamaEngine/World/SceneStreamingSystem.cs` — 1085 行

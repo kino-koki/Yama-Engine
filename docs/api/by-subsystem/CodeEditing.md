@@ -11,7 +11,7 @@
 | 类型声明 | 74 |
 | 公开/受保护成员 | 557 |
 | 带 XML/行注释的类型 | 33 |
-| 源码行数（含注释与空行） | 5589 |
+| 源码行数（含注释与空行） | 5587 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -650,7 +650,7 @@
 
 ### 源文件 `YamaEngine/CodeEditing/CodeEditorView.cs`
 
-该文件 2164 行；下列 15 个类型声明。
+该文件 2162 行；下列 15 个类型声明。
 文件级 using（12）：`System`, `System.Collections`, `System.Collections.Generic`, `System.Collections.ObjectModel`, `System.ComponentModel`, `System.Drawing`, `System.Linq`, `System.Runtime.CompilerServices`, `System.Text`, `System.Text.RegularExpressions`, `System.Windows.Input`, `YamaEngine.Scripting`
 
 #### `YamaEngine.CodeEditing.SearchState`
@@ -962,13 +962,13 @@
 | `void ReplaceCurrent()` | 1388 | summary>替换当前匹配。</summary> |
 | `int ReplaceAll()` | 1402 | summary>替换全部。</summary> |
 | `void FormatDocument(FormatterOptions? options = null)` | 1457 | summary>格式化当前文档。</summary> |
-| `void InvalidateHighlighting()` | 1488 | summary>使高亮缓存失效。</summary> |
-| `IReadOnlyList<VisibleLineInfo> GetVisibleLines()` | 1495 | summary>获取可见行的渲染信息。</summary> |
+| `void InvalidateHighlighting()` | 1487 | summary>使高亮缓存失效。</summary> |
+| `IReadOnlyList<VisibleLineInfo> GetVisibleLines()` | 1493 | summary>获取可见行的渲染信息。</summary> |
 
 #### `YamaEngine.CodeEditing.CodeEditorViewModel`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/CodeEditing/CodeEditorView.cs:1568`
+- 声明位置：`YamaEngine/CodeEditing/CodeEditorView.cs:1566`
 - 继承/泛型尾缀：`: INotifyPropertyChanged, IDisposable`
 - 公开/受保护成员：56
 - 命名空间：`YamaEngine.CodeEditing`
@@ -976,62 +976,62 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `TextEditorControl Editor` | 1601 | summary>编辑器控件。</summary> |
-| `ObservableCollection<CodeDocument> OpenedDocuments` | 1604 | summary>已打开的文档列表。</summary> |
-| `CodeDocument? CurrentDocument` | 1607 | summary>当前活动文档。</summary> |
-| `ObservableCollection<CompletionItem> ActiveCompletionList` | 1624 | summary>活动补全列表。</summary> |
-| `SignatureHelp? ActiveSignatureHelp` | 1627 | summary>活动签名提示。</summary> |
-| `QuickInfo? ActiveQuickInfo` | 1634 | summary>活动悬停提示。</summary> |
-| `ObservableCollection<ErrorMark> ErrorMarks` | 1641 | summary>错误标记列表。</summary> |
-| `ObservableCollection<int> BreakpointMarks` | 1644 | summary>断点标记列表 (1 基行号)。</summary> |
-| `bool IsModified` | 1647 | summary>文档是否已修改。</summary> |
-| `bool IsSearching` | 1654 | summary>是否处于搜索模式。</summary> |
-| `bool IsReplacing` | 1661 | summary>是否处于替换模式。</summary> |
-| `string StatusText` | 1668 | summary>状态栏文本。</summary> |
-| `IntelliSenseProvider? IntelliSense` | 1675 | summary>IntelliSense 提供者。</summary> |
-| `DebugSession? DebugSession` | 1685 | summary> |
-| `DebugState DebugUiState` | 1700 | summary>调试会话当前状态（供 UI 绑定显示）。</summary> |
-| `bool IsDebugPaused` | 1703 | summary>是否因断点 / 手动暂停处于 Paused。</summary> |
-| `int BreakpointHitCount` | 1713 | summary>BreakpointHit 累计触发次数：UI 确实订阅了事件的可观测证据。</summary> |
-| `string DebugHitFile` | 1714 |  |
-| `int DebugHitLine` | 1715 |  |
-| `IReadOnlyList<StackFrame> DebugCallStack` | 1716 |  |
-| `IReadOnlyList<VariableInfo> DebugLocals` | 1717 |  |
-| `IReadOnlyList<int> DebugBreakpointLines` | 1723 | summary> |
-| `SearchOptions SearchOptions` | 1729 | summary>搜索选项 (转发到 Editor)。</summary> |
-| `int SearchResultCount` | 1732 | summary>搜索结果数量。</summary> |
-| `int CurrentSearchIndex` | 1735 | summary>当前搜索结果索引。</summary> |
-| `ICommand SaveCommand` | 1740 | summary>保存命令。</summary> |
-| `ICommand FormatCommand` | 1743 | summary>格式化命令。</summary> |
-| `ICommand UndoCommand` | 1746 | summary>撤销命令。</summary> |
-| `ICommand RedoCommand` | 1749 | summary>重做命令。</summary> |
-| `ICommand SearchCommand` | 1752 | summary>搜索命令。</summary> |
-| `ICommand FindNextCommand` | 1755 | summary>查找下一个命令。</summary> |
-| `ICommand FindPreviousCommand` | 1758 | summary>查找上一个命令。</summary> |
-| `ICommand ReplaceCurrentCommand` | 1761 | summary>替换当前命令。</summary> |
-| `ICommand ReplaceAllCommand` | 1764 | summary>全部替换命令。</summary> |
-| `ICommand CloseSearchCommand` | 1767 | summary>关闭搜索面板命令。</summary> |
-| `ICommand ToggleBreakpointCommand` | 1770 | summary>切换断点命令。</summary> |
-| `ICommand SelectAllCommand` | 1773 | summary>全选命令。</summary> |
-| `CodeEditorViewModel()` | 1777 |  |
-| `void OpenDocument(CodeDocument document)` | 1838 | summary>打开文档。</summary> |
-| `void OpenFile(string filePath)` | 1848 | summary>从文件打开文档。</summary> |
-| `void CloseDocument(CodeDocument document)` | 1856 | summary>关闭文档。</summary> |
-| `bool Save()` | 1867 | summary>保存当前文档。</summary> |
-| `void RequestCompletion()` | 1879 | summary>请求补全列表。</summary> |
-| `void RequestSignatureHelp()` | 1896 | summary>请求签名提示。</summary> |
-| `void RequestQuickInfo(TextPosition position)` | 1910 | summary>请求悬停提示。</summary> |
-| `void CommitCompletion(CompletionItem item)` | 1923 | summary>提交补全项 (插入到文档)。</summary> |
-| `void DismissCompletion()` | 1949 | summary>关闭补全列表。</summary> |
-| `void DismissSignatureHelp()` | 1955 | summary>关闭签名提示。</summary> |
-| `void RefreshDiagnostics()` | 1963 | summary>刷新错误标记 (从 IntelliSense 诊断)。</summary> |
-| `void FormatDocument(FormatterOptions? options = null)` | 2008 | summary>格式化当前文档。</summary> |
-| `void StartDebug(ScriptRuntimeManager runtime)` | 2018 | summary>开始调试。</summary> |
-| `void StopDebug()` | 2028 | summary>停止调试。</summary> |
-| `IReadOnlyList<StackFrame> GetCallStack()` | 2038 | summary>获取调用栈。</summary> |
-| `IReadOnlyList<VariableInfo> GetLocalVariables()` | 2042 | summary>获取局部变量。</summary> |
-| `event PropertyChangedEventHandler? PropertyChanged` | 2149 |  |
-| `void Dispose()` | 2156 |  |
+| `TextEditorControl Editor` | 1599 | summary>编辑器控件。</summary> |
+| `ObservableCollection<CodeDocument> OpenedDocuments` | 1602 | summary>已打开的文档列表。</summary> |
+| `CodeDocument? CurrentDocument` | 1605 | summary>当前活动文档。</summary> |
+| `ObservableCollection<CompletionItem> ActiveCompletionList` | 1622 | summary>活动补全列表。</summary> |
+| `SignatureHelp? ActiveSignatureHelp` | 1625 | summary>活动签名提示。</summary> |
+| `QuickInfo? ActiveQuickInfo` | 1632 | summary>活动悬停提示。</summary> |
+| `ObservableCollection<ErrorMark> ErrorMarks` | 1639 | summary>错误标记列表。</summary> |
+| `ObservableCollection<int> BreakpointMarks` | 1642 | summary>断点标记列表 (1 基行号)。</summary> |
+| `bool IsModified` | 1645 | summary>文档是否已修改。</summary> |
+| `bool IsSearching` | 1652 | summary>是否处于搜索模式。</summary> |
+| `bool IsReplacing` | 1659 | summary>是否处于替换模式。</summary> |
+| `string StatusText` | 1666 | summary>状态栏文本。</summary> |
+| `IntelliSenseProvider? IntelliSense` | 1673 | summary>IntelliSense 提供者。</summary> |
+| `DebugSession? DebugSession` | 1683 | summary> |
+| `DebugState DebugUiState` | 1698 | summary>调试会话当前状态（供 UI 绑定显示）。</summary> |
+| `bool IsDebugPaused` | 1701 | summary>是否因断点 / 手动暂停处于 Paused。</summary> |
+| `int BreakpointHitCount` | 1711 | summary>BreakpointHit 累计触发次数：UI 确实订阅了事件的可观测证据。</summary> |
+| `string DebugHitFile` | 1712 |  |
+| `int DebugHitLine` | 1713 |  |
+| `IReadOnlyList<StackFrame> DebugCallStack` | 1714 |  |
+| `IReadOnlyList<VariableInfo> DebugLocals` | 1715 |  |
+| `IReadOnlyList<int> DebugBreakpointLines` | 1721 | summary> |
+| `SearchOptions SearchOptions` | 1727 | summary>搜索选项 (转发到 Editor)。</summary> |
+| `int SearchResultCount` | 1730 | summary>搜索结果数量。</summary> |
+| `int CurrentSearchIndex` | 1733 | summary>当前搜索结果索引。</summary> |
+| `ICommand SaveCommand` | 1738 | summary>保存命令。</summary> |
+| `ICommand FormatCommand` | 1741 | summary>格式化命令。</summary> |
+| `ICommand UndoCommand` | 1744 | summary>撤销命令。</summary> |
+| `ICommand RedoCommand` | 1747 | summary>重做命令。</summary> |
+| `ICommand SearchCommand` | 1750 | summary>搜索命令。</summary> |
+| `ICommand FindNextCommand` | 1753 | summary>查找下一个命令。</summary> |
+| `ICommand FindPreviousCommand` | 1756 | summary>查找上一个命令。</summary> |
+| `ICommand ReplaceCurrentCommand` | 1759 | summary>替换当前命令。</summary> |
+| `ICommand ReplaceAllCommand` | 1762 | summary>全部替换命令。</summary> |
+| `ICommand CloseSearchCommand` | 1765 | summary>关闭搜索面板命令。</summary> |
+| `ICommand ToggleBreakpointCommand` | 1768 | summary>切换断点命令。</summary> |
+| `ICommand SelectAllCommand` | 1771 | summary>全选命令。</summary> |
+| `CodeEditorViewModel()` | 1775 |  |
+| `void OpenDocument(CodeDocument document)` | 1836 | summary>打开文档。</summary> |
+| `void OpenFile(string filePath)` | 1846 | summary>从文件打开文档。</summary> |
+| `void CloseDocument(CodeDocument document)` | 1854 | summary>关闭文档。</summary> |
+| `bool Save()` | 1865 | summary>保存当前文档。</summary> |
+| `void RequestCompletion()` | 1877 | summary>请求补全列表。</summary> |
+| `void RequestSignatureHelp()` | 1894 | summary>请求签名提示。</summary> |
+| `void RequestQuickInfo(TextPosition position)` | 1908 | summary>请求悬停提示。</summary> |
+| `void CommitCompletion(CompletionItem item)` | 1921 | summary>提交补全项 (插入到文档)。</summary> |
+| `void DismissCompletion()` | 1947 | summary>关闭补全列表。</summary> |
+| `void DismissSignatureHelp()` | 1953 | summary>关闭签名提示。</summary> |
+| `void RefreshDiagnostics()` | 1961 | summary>刷新错误标记 (从 IntelliSense 诊断)。</summary> |
+| `void FormatDocument(FormatterOptions? options = null)` | 2006 | summary>格式化当前文档。</summary> |
+| `void StartDebug(ScriptRuntimeManager runtime)` | 2016 | summary>开始调试。</summary> |
+| `void StopDebug()` | 2026 | summary>停止调试。</summary> |
+| `IReadOnlyList<StackFrame> GetCallStack()` | 2036 | summary>获取调用栈。</summary> |
+| `IReadOnlyList<VariableInfo> GetLocalVariables()` | 2040 | summary>获取局部变量。</summary> |
+| `event PropertyChangedEventHandler? PropertyChanged` | 2147 |  |
+| `void Dispose()` | 2154 |  |
 
 ### 源文件 `YamaEngine/CodeEditing/CodeEditorViewModel.cs`
 

@@ -10,7 +10,7 @@
 | C# 文件 | 26 |
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
-| 源码行数 | 26872 |
+| 源码行数 | 26871 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 17 |
 | 平均成员/类型 | 9.56 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Network/NetworkTransportLayer.cs` | 2355 | 10 | 108 |
+| `YamaEngine/Network/NetworkTransportLayer.cs` | 2354 | 10 | 108 |
 | `YamaEngine/Network/NetworkReplicationSystem.cs` | 1951 | 13 | 130 |
 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1889 | 19 | 170 |
 | `YamaEngine/Network/NetworkTransportReal.cs` | 1584 | 5 | 80 |
@@ -56,7 +56,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Network/NetworkTransportLayer.cs` — 2355 行
+- `YamaEngine/Network/NetworkTransportLayer.cs` — 2354 行
 - `YamaEngine/Network/NetworkReplicationSystem.cs` — 1951 行
 - `YamaEngine/Network/NetworkCoreSystem.cs` — 1889 行
 - `YamaEngine/Network/NetworkTransportReal.cs` — 1584 行
@@ -268,7 +268,7 @@
 | `ConnectionEventArgs` | `class` | 3 | `YamaEngine/Network/NetworkTransportLayer.cs` | 314 |
 | `PacketReceivedEventArgs` | `class` | 2 | `YamaEngine/Network/NetworkTransportLayer.cs` | 324 |
 | `NetworkTransportLayer` | `class` | 33 | `YamaEngine/Network/NetworkTransportLayer.cs` | 334 |
-| `FragmentAssembler` | `class` | 4 | `YamaEngine/Network/NetworkTransportLayer.cs` | 2298 |
+| `FragmentAssembler` | `class` | 4 | `YamaEngine/Network/NetworkTransportLayer.cs` | 2297 |
 | `TransportChannel` | `enum` | 0 | `YamaEngine/Network/NetworkTransportReal.cs` | 34 |
 | `UDPTransportReal` | `class` | 43 | `YamaEngine/Network/NetworkTransportReal.cs` | 64 |
 | `TCPTransportReal` | `class` | 21 | `YamaEngine/Network/NetworkTransportReal.cs` | 992 |

@@ -291,8 +291,8 @@
 | `LightweightLPV` | `class` | 9 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 410 |
 | `ScreenSpaceGI` | `class` | 4 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 515 |
 | `TemporalGIAccumulator` | `class` | 5 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 605 |
-| `GIQualityLevel` | `enum` | 0 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 672 |
-| `EfficientGIPipeline` | `class` | 12 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 689 |
+| `GIQualityLevel` | `enum` | 0 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 669 |
+| `EfficientGIPipeline` | `class` | 12 | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 686 |
 | `EyeRegion` | `enum` | 0 | `YamaEngine/Rendering/EyeRenderer.cs` | 41 |
 | `EyeAnatomy` | `class` | 14 | `YamaEngine/Rendering/EyeRenderer.cs` | 65 |
 | `EyeComponent` | `struct` | 20 | `YamaEngine/Rendering/EyeRenderer.cs` | 119 |

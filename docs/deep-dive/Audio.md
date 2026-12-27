@@ -10,7 +10,7 @@
 | C# 文件 | 40 |
 | 类型声明 | 389 |
 | 公开/受保护成员 | 2916 |
-| 源码行数 | 32486 |
+| 源码行数 | 32482 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 7.5 |
@@ -28,7 +28,7 @@
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
 | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 2771 | 28 | 290 |
-| `YamaEngine/Audio/VorbisDecoder.cs` | 2389 | 4 | 75 |
+| `YamaEngine/Audio/VorbisDecoder.cs` | 2385 | 4 | 75 |
 | `YamaEngine/Audio/Mp3Decoder.cs` | 1753 | 5 | 43 |
 | `YamaEngine/Audio/AudioDSPReal.cs` | 1725 | 21 | 138 |
 | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1722 | 17 | 107 |
@@ -71,7 +71,7 @@
 ## 行数最高的十个文件
 
 - `YamaEngine/Audio/AdvancedAudioEngine.cs` — 2771 行
-- `YamaEngine/Audio/VorbisDecoder.cs` — 2389 行
+- `YamaEngine/Audio/VorbisDecoder.cs` — 2385 行
 - `YamaEngine/Audio/Mp3Decoder.cs` — 1753 行
 - `YamaEngine/Audio/AudioDSPReal.cs` — 1725 行
 - `YamaEngine/Audio/AudioAnalyzerSystem.cs` — 1722 行

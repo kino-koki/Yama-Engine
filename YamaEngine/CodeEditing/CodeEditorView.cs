@@ -1481,13 +1481,11 @@ namespace YamaEngine.CodeEditing
 
         // ── 渲染数据 ──────────────────────────────────────────────────────────────
 
-        private List<ColoredSegment>? _cachedSegments;
         private int _cachedSegmentLine = -1;
 
         /// <summary>使高亮缓存失效。</summary>
         public void InvalidateHighlighting()
         {
-            _cachedSegments = null;
             _cachedSegmentLine = -1;
         }
 

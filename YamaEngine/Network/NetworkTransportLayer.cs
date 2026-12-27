@@ -405,7 +405,6 @@ namespace YamaEngine.Network
         private readonly Dictionary<int, Dictionary<int, FragmentAssembler>> _fragmentBuffers = new Dictionary<int, Dictionary<int, FragmentAssembler>>();
 
         // 拥塞控制参数
-        private float _congestionBackoff = 1.0f;
 
         // 是否已释放
         private bool _disposed = false;

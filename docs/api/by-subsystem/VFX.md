@@ -11,7 +11,7 @@
 | 类型声明 | 177 |
 | 公开/受保护成员 | 1509 |
 | 带 XML/行注释的类型 | 170 |
-| 源码行数（含注释与空行） | 9470 |
+| 源码行数（含注释与空行） | 9469 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -24,7 +24,7 @@
 
 ### 源文件 `YamaEngine/VFX/BeamTrailSystem.cs`
 
-该文件 857 行；下列 13 个类型声明。
+该文件 856 行；下列 13 个类型声明。
 文件级 using（3）：`System`, `System.Collections.Generic`, `System.Numerics`
 
 #### `YamaEngine.VFX.BeamAnimationMode`
@@ -154,26 +154,26 @@
 | `int MaxPoints` | 379 |  |
 | `float PointLifetime` | 380 |  |
 | `float UpdateInterval` | 381 |  |
-| `int PointCount` | 385 |  |
-| `bool IsActive` | 386 |  |
-| `float WidthStart` | 389 |  |
-| `float WidthEnd` | 390 |  |
-| `Vector4 ColorStart` | 391 |  |
-| `Vector4 ColorEnd` | 392 |  |
-| `float WidthMultiplier` | 393 |  |
-| `bool UseColorOverLife` | 394 |  |
-| `bool UseWidthOverLife` | 395 |  |
-| `void AddPoint(Vector3 position, Vector4 color, float width)` | 398 | summary>添加新点。</summary> |
-| `void Update(float dt)` | 418 | summary>更新拖尾数据。</summary> |
-| `bool ShouldAddPoint()` | 440 | summary>是否需要添加新点。</summary> |
-| `void ResetUpdateTimer()` | 442 |  |
-| `void Reset()` | 445 | summary>重置。</summary> |
-| `void GetRibbonVertices(List<RibbonVertex> vertices, Vector3 cameraForward)` | 455 | summary>获取带状渲染顶点 (每段 4 个顶点)。</summary> |
+| `int PointCount` | 384 |  |
+| `bool IsActive` | 385 |  |
+| `float WidthStart` | 388 |  |
+| `float WidthEnd` | 389 |  |
+| `Vector4 ColorStart` | 390 |  |
+| `Vector4 ColorEnd` | 391 |  |
+| `float WidthMultiplier` | 392 |  |
+| `bool UseColorOverLife` | 393 |  |
+| `bool UseWidthOverLife` | 394 |  |
+| `void AddPoint(Vector3 position, Vector4 color, float width)` | 397 | summary>添加新点。</summary> |
+| `void Update(float dt)` | 417 | summary>更新拖尾数据。</summary> |
+| `bool ShouldAddPoint()` | 439 | summary>是否需要添加新点。</summary> |
+| `void ResetUpdateTimer()` | 441 |  |
+| `void Reset()` | 444 | summary>重置。</summary> |
+| `void GetRibbonVertices(List<RibbonVertex> vertices, Vector3 cameraForward)` | 454 | summary>获取带状渲染顶点 (每段 4 个顶点)。</summary> |
 
 #### `YamaEngine.VFX.RibbonVertex`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:514`
+- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:513`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.VFX`
@@ -181,15 +181,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 516 |  |
-| `Vector2 UV` | 517 |  |
-| `Vector4 Color` | 518 |  |
-| `Vector3 Normal` | 519 |  |
+| `Vector3 Position` | 515 |  |
+| `Vector2 UV` | 516 |  |
+| `Vector4 Color` | 517 |  |
+| `Vector3 Normal` | 518 |  |
 
 #### `YamaEngine.VFX.TrailRenderer`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:529`
+- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:528`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.VFX`
@@ -197,26 +197,26 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 531 |  |
-| `bool IsEnabled` | 532 |  |
-| `string Material` | 533 |  |
-| `string Texture` | 534 |  |
-| `float WidthMultiplier` | 535 |  |
-| `bool FaceCamera` | 536 |  |
-| `bool WorldSpaceTrail` | 537 |  |
-| `Vector4 ColorOverLifeStart` | 540 |  |
-| `Vector4 ColorOverLifeEnd` | 541 |  |
-| `float WidthOverLifeStart` | 542 |  |
-| `float WidthOverLifeEnd` | 543 |  |
-| `TrailDataExtended Trail` | 546 |  |
-| `void Update(float dt, Vector3 currentPosition, Vector4 color, float width, Vector3 cameraForward)` | 550 | summary>更新拖尾 (每帧调用)。</summary> |
-| `IReadOnlyList<RibbonVertex> GetRenderData(Vector3 cameraForward)` | 564 | summary>获取渲染数据。</summary> |
-| `void ResetTrail()` | 571 | summary>重置拖尾。</summary> |
+| `string Name` | 530 |  |
+| `bool IsEnabled` | 531 |  |
+| `string Material` | 532 |  |
+| `string Texture` | 533 |  |
+| `float WidthMultiplier` | 534 |  |
+| `bool FaceCamera` | 535 |  |
+| `bool WorldSpaceTrail` | 536 |  |
+| `Vector4 ColorOverLifeStart` | 539 |  |
+| `Vector4 ColorOverLifeEnd` | 540 |  |
+| `float WidthOverLifeStart` | 541 |  |
+| `float WidthOverLifeEnd` | 542 |  |
+| `TrailDataExtended Trail` | 545 |  |
+| `void Update(float dt, Vector3 currentPosition, Vector4 color, float width, Vector3 cameraForward)` | 549 | summary>更新拖尾 (每帧调用)。</summary> |
+| `IReadOnlyList<RibbonVertex> GetRenderData(Vector3 cameraForward)` | 563 | summary>获取渲染数据。</summary> |
+| `void ResetTrail()` | 570 | summary>重置拖尾。</summary> |
 
 #### `YamaEngine.VFX.RibbonRenderer`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:584`
+- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:583`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：18
 - 命名空间：`YamaEngine.VFX`
@@ -224,29 +224,29 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 586 |  |
-| `bool IsEnabled` | 587 |  |
-| `string Material` | 588 |  |
-| `string Texture` | 589 |  |
-| `int VertexCount` | 592 |  |
-| `float Width` | 593 |  |
-| `float Length` | 594 |  |
-| `int Segments` | 595 |  |
-| `float WidthTaper` | 596 |  |
-| `bool Closed` | 597 |  |
-| `float WaveAmplitude` | 600 |  |
-| `float WaveFrequency` | 601 |  |
-| `float WaveSpeed` | 602 |  |
-| `Vector4 ColorStart` | 605 |  |
-| `Vector4 ColorEnd` | 606 |  |
-| `void GenerateMesh(Vector3 start, Vector3 end, Vector3 up, float time)` | 612 | summary>生成飘带网格。</summary> |
-| `IReadOnlyList<RibbonVertex> GetVertices()` | 688 |  |
-| `IReadOnlyList<ushort> GetIndices()` | 689 |  |
+| `string Name` | 585 |  |
+| `bool IsEnabled` | 586 |  |
+| `string Material` | 587 |  |
+| `string Texture` | 588 |  |
+| `int VertexCount` | 591 |  |
+| `float Width` | 592 |  |
+| `float Length` | 593 |  |
+| `int Segments` | 594 |  |
+| `float WidthTaper` | 595 |  |
+| `bool Closed` | 596 |  |
+| `float WaveAmplitude` | 599 |  |
+| `float WaveFrequency` | 600 |  |
+| `float WaveSpeed` | 601 |  |
+| `Vector4 ColorStart` | 604 |  |
+| `Vector4 ColorEnd` | 605 |  |
+| `void GenerateMesh(Vector3 start, Vector3 end, Vector3 up, float time)` | 611 | summary>生成飘带网格。</summary> |
+| `IReadOnlyList<RibbonVertex> GetVertices()` | 687 |  |
+| `IReadOnlyList<ushort> GetIndices()` | 688 |  |
 
 #### `YamaEngine.VFX.SplineBeam`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:699`
+- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:698`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：28
 - 命名空间：`YamaEngine.VFX`
@@ -254,39 +254,39 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 701 |  |
-| `bool IsEnabled` | 702 |  |
-| `bool IsVisible` | 703 |  |
-| `readonly List<Vector3> ControlPoints = new List<Vector3>()` | 706 |  |
-| `int Segments` | 707 |  |
-| `float Width` | 710 |  |
-| `Vector4 Color` | 711 |  |
-| `Vector4 ColorStart` | 712 |  |
-| `Vector4 ColorEnd` | 713 |  |
-| `string Texture` | 714 |  |
-| `bool WidthOverLength` | 717 |  |
-| `float WidthStart` | 718 |  |
-| `float WidthEnd` | 719 |  |
-| `bool PulsingWidth` | 720 |  |
-| `float PulseSpeed` | 721 |  |
-| `float NoiseStrength` | 724 |  |
-| `float NoiseFrequency` | 725 |  |
-| `float NoiseSpeed` | 726 |  |
-| `float NoiseSeed` | 727 |  |
-| `float ScrollSpeed` | 730 |  |
-| `float AnimationTime` | 731 |  |
-| `float FadeInDuration` | 734 |  |
-| `float FadeOutDuration` | 735 |  |
-| `float Lifetime` | 736 |  |
-| `void AddControlPoint(Vector3 point)` | 740 | summary>添加控制点。</summary> |
-| `Vector3 EvaluateSpline(float t)` | 746 | summary>Catmull-Rom 样条插值。</summary> |
-| `List<BeamPoint> GetBeamPoints()` | 778 | summary>获取光束点列表 (含噪声扰动)。</summary> |
-| `void Update(float dt)` | 820 | summary>更新。</summary> |
+| `string Name` | 700 |  |
+| `bool IsEnabled` | 701 |  |
+| `bool IsVisible` | 702 |  |
+| `readonly List<Vector3> ControlPoints = new List<Vector3>()` | 705 |  |
+| `int Segments` | 706 |  |
+| `float Width` | 709 |  |
+| `Vector4 Color` | 710 |  |
+| `Vector4 ColorStart` | 711 |  |
+| `Vector4 ColorEnd` | 712 |  |
+| `string Texture` | 713 |  |
+| `bool WidthOverLength` | 716 |  |
+| `float WidthStart` | 717 |  |
+| `float WidthEnd` | 718 |  |
+| `bool PulsingWidth` | 719 |  |
+| `float PulseSpeed` | 720 |  |
+| `float NoiseStrength` | 723 |  |
+| `float NoiseFrequency` | 724 |  |
+| `float NoiseSpeed` | 725 |  |
+| `float NoiseSeed` | 726 |  |
+| `float ScrollSpeed` | 729 |  |
+| `float AnimationTime` | 730 |  |
+| `float FadeInDuration` | 733 |  |
+| `float FadeOutDuration` | 734 |  |
+| `float Lifetime` | 735 |  |
+| `void AddControlPoint(Vector3 point)` | 739 | summary>添加控制点。</summary> |
+| `Vector3 EvaluateSpline(float t)` | 745 | summary>Catmull-Rom 样条插值。</summary> |
+| `List<BeamPoint> GetBeamPoints()` | 777 | summary>获取光束点列表 (含噪声扰动)。</summary> |
+| `void Update(float dt)` | 819 | summary>更新。</summary> |
 
 #### `YamaEngine.VFX.BeamPoint`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:837`
+- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:836`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.VFX`
@@ -294,15 +294,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 839 |  |
-| `float Width` | 840 |  |
-| `Vector4 Color` | 841 |  |
-| `Vector2 UV` | 842 |  |
+| `Vector3 Position` | 838 |  |
+| `float Width` | 839 |  |
+| `Vector4 Color` | 840 |  |
+| `Vector2 UV` | 841 |  |
 
 #### `YamaEngine.VFX.MathHelperExt`
 
 - 类别：`internal static class`
-- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:850`
+- 声明位置：`YamaEngine/VFX/BeamTrailSystem.cs:849`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.VFX`
@@ -310,7 +310,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static float Lerp(float a, float b, float t)` | 853 |  |
+| `static float Lerp(float a, float b, float t)` | 852 |  |
 
 ### 源文件 `YamaEngine/VFX/DecalSystem.cs`
 

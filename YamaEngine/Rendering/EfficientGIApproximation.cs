@@ -608,7 +608,6 @@ namespace YamaEngine.Rendering
         private int _width;
         private int _height;
         private float _blendFactor = 0.1f; // 新帧权重 (越小越稳定但延迟越大)
-        private bool _initialized = false;
 
         public float BlendFactor { get => _blendFactor; set => _blendFactor = Math.Clamp(value, 0.02f, 0.5f); }
 
@@ -649,7 +648,6 @@ namespace YamaEngine.Rendering
         public void Reset()
         {
             Array.Clear(_history, 0, _history.Length);
-            _initialized = false;
         }
 
         /// <summary>调整大小</summary>
@@ -658,7 +656,6 @@ namespace YamaEngine.Rendering
             _width = width;
             _height = height;
             _history = new Vector3[width * height];
-            _initialized = false;
         }
     }
 

@@ -94,7 +94,7 @@
 | `AcceptanceRadius` | `BTTask_MoveTo` | `float AcceptanceRadius` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1264 |
 | `AcceptanceRadius` | `CoverInteraction` | `float AcceptanceRadius = 0.4f` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1152 |
 | `AcceptanceRadius` | `MoveToTask` | `float AcceptanceRadius = 0.5f` | `YamaEngine/AI/StateTreeSystem.cs` | 249 |
-| `AcceptanceRadius` | `PathFollowing` | `float AcceptanceRadius` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1979 |
+| `AcceptanceRadius` | `PathFollowing` | `float AcceptanceRadius` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1978 |
 | `AcceptanceRadius` | `PatrolSentryInteraction` | `float AcceptanceRadius = 0.4f` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1268 |
 | `AcceptanceRadius` | `SitInteraction` | `float AcceptanceRadius = 0.4f` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1058 |
 | `Acquire` | `BTInstancePool` | `BehaviorTreeInstance? Acquire(Guid assetId)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1903 |
@@ -351,7 +351,7 @@
 | `AverageThreat` | `TacticalReport` | `float AverageThreat` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 509 |
 | `AvgReactionMs` | `PlayerBehaviorSnapshot` | `float AvgReactionMs = 500f` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 1343 |
 | `AvoidAreas` | `NavAgentProperties` | `NavAreaFlag AvoidAreas` | `YamaEngine/AI/NavigationMeshSystem.cs` | 344 |
-| `AvoidObstacles` | `PathOptimizer` | `List<Vector3> AvoidObstacles(List<Vector3> path, List<(Vector3 pos, float radius)> obstacles, float margin = 0.5f)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1942 |
+| `AvoidObstacles` | `PathOptimizer` | `List<Vector3> AvoidObstacles(List<Vector3> path, List<(Vector3 pos, float radius)> obstacles, float margin = 0.5f)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1941 |
 | `AvoidThreatWeight` | `SwarmTacticalAnalyzer` | `float AvoidThreatWeight = 1.5f` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 532 |
 | `AvoidanceEnabled` | `NavMeshObstacle` | `bool AvoidanceEnabled` | `YamaEngine/AI/NavigationMeshSystem.cs` | 174 |
 | `AvoidanceHeight` | `NavAgentProperties` | `float AvoidanceHeight` | `YamaEngine/AI/NavigationMeshSystem.cs` | 348 |
@@ -894,14 +894,14 @@
 | `CurrentStateName` | `StateMachine` | `string CurrentStateName` | `YamaEngine/AI/FiniteStateMachineSystem.cs` | 209 |
 | `CurrentStateName` | `StateTreeInstance` | `string CurrentStateName = ""` | `YamaEngine/AI/StateTreeSystem.cs` | 1387 |
 | `CurrentStateType` | `AIController` | `AIStateType CurrentStateType` | `YamaEngine/AI/AIControllerSystem.cs` | 922 |
-| `CurrentTarget` | `PathFollowing` | `Vector3 CurrentTarget` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1987 |
+| `CurrentTarget` | `PathFollowing` | `Vector3 CurrentTarget` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1986 |
 | `CurrentTarget` | `SquadMember` | `int? CurrentTarget` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 212 |
 | `CurrentTask` | `SwarmCommander` | `SwarmTask? CurrentTask` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 633 |
 | `CurrentTime` | `EQSContext` | `float CurrentTime` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 76 |
 | `CurrentTime` | `GOAPContext` | `float CurrentTime` | `YamaEngine/AI/GOAPPlanner.cs` | 233 |
 | `CurrentTime` | `PerceptionComponent` | `float CurrentTime` | `YamaEngine/AI/PerceptionSystem.cs` | 506 |
 | `CurrentTime` | `UtilityAIContext` | `float CurrentTime` | `YamaEngine/AI/UtilityAISystem.cs` | 333 |
-| `CurrentWaypoint` | `PathFollowing` | `int CurrentWaypoint` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1978 |
+| `CurrentWaypoint` | `PathFollowing` | `int CurrentWaypoint` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1977 |
 | `Curve` | `Consideration` | `ResponseCurve Curve` | `YamaEngine/AI/UtilityAISystem.cs` | 116 |
 | `CurveType` | `EQSTest` | `EQSCurveType CurveType` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 411 |
 | `Custom` | `ResponseCurve` | `static ResponseCurve Custom(Func<float, float> fn)` | `YamaEngine/AI/UtilityAISystem.cs` | 78 |
@@ -1324,13 +1324,13 @@
 | `FindBestVantage` | `VantageSystem` | `VantagePoint? FindBestVantage(Vector3 near, float searchRadius = 30f)` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 327 |
 | `FindChokesOnPath` | `ChokePointSystem` | `List<ChokePoint> FindChokesOnPath(List<Vector3> path)` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 380 |
 | `FindDistanceToWall` | `AdvancedNavigationSystem` | `float FindDistanceToWall(Vector3 center, float maxRadius, out Vector3 hitPos, out Vector3 hitNormal)` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1977 |
-| `FindDistanceToWall` | `NavMeshQuery` | `float FindDistanceToWall(Vector3 center, float maxRadius, out Vector3 hitPos, out Vector3 hitNormal)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1448 |
+| `FindDistanceToWall` | `NavMeshQuery` | `float FindDistanceToWall(Vector3 center, float maxRadius, out Vector3 hitPos, out Vector3 hitNormal)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1447 |
 | `FindLanesInRadius` | `ZoneGraphData` | `List<ZoneLane> FindLanesInRadius(Vector3 pos, float radius)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 820 |
-| `FindLocalNeighbourhood` | `NavMeshQuery` | `List<NavMeshPolyRef> FindLocalNeighbourhood(` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1760 |
+| `FindLocalNeighbourhood` | `NavMeshQuery` | `List<NavMeshPolyRef> FindLocalNeighbourhood(` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1759 |
 | `FindNearestLane` | `ZoneGraphData` | `ZoneLane? FindNearestLane(Vector3 pos, ZoneTag? requiredTags = null)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 764 |
 | `FindNearestPoly` | `AdvancedNavigationSystem` | `int FindNearestPoly(Vector3 pos, out Vector3 closestPos, out bool posOverPoly)` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1959 |
-| `FindNearestPoly` | `NavMeshQuery` | `bool FindNearestPoly(Vector3 point, Vector3 extents, NavMeshFilter filter,` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1377 |
-| `FindNearestPoly` | `NavMeshQuery` | `int FindNearestPoly(Vector3 pos, out Vector3 closestPos, out bool posOverPoly)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1521 |
+| `FindNearestPoly` | `NavMeshQuery` | `bool FindNearestPoly(Vector3 point, Vector3 extents, NavMeshFilter filter,` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1376 |
+| `FindNearestPoly` | `NavMeshQuery` | `int FindNearestPoly(Vector3 pos, out Vector3 closestPos, out bool posOverPoly)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1520 |
 | `FindNearestPoly` | `NavQuery` | `int FindNearestPoly(Vector3 pos, out Vector3 closestPos, out bool posOverPoly)` | `YamaEngine/AI/NavigationSystem.cs` | 1021 |
 | `FindNearestPoly` | `NavigationSystem` | `int FindNearestPoly(Vector3 pos, out Vector3 closestPos, out bool posOverPoly)` | `YamaEngine/AI/NavigationSystem.cs` | 1526 |
 | `FindNearestShape` | `ZoneGraphData` | `ZoneShape? FindNearestShape(Vector3 pos)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 862 |
@@ -1339,9 +1339,9 @@
 | `FindPath` | `AdvancedNavigationSystem` | `List<Vector3>? FindPath(Vector3 start, Vector3 end)` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1953 |
 | `FindPath` | `DStarLitePathfinder` | `PathResult FindPath()` | `YamaEngine/AI/PathfindingSystem.cs` | 612 |
 | `FindPath` | `JPSPlusPathfinder` | `PathResult FindPath(int startX, int startZ, int goalX, int goalZ)` | `YamaEngine/AI/PathfindingSystem.cs` | 791 |
-| `FindPath` | `NavMeshQuery` | `bool FindPath(NavMeshPolyRef startRef, NavMeshPolyRef endRef,` | `YamaEngine/AI/NavMeshQueryReal.cs` | 644 |
-| `FindPath` | `NavMeshQuery` | `NavPath FindPath(Vector3 start, Vector3 end, NavPathType type = NavPathType.StraightWithCorners)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1549 |
-| `FindPath` | `NavMeshQuery` | `List<Vector3>? FindPath(Vector3 start, Vector3 end)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1557 |
+| `FindPath` | `NavMeshQuery` | `bool FindPath(NavMeshPolyRef startRef, NavMeshPolyRef endRef,` | `YamaEngine/AI/NavMeshQueryReal.cs` | 643 |
+| `FindPath` | `NavMeshQuery` | `NavPath FindPath(Vector3 start, Vector3 end, NavPathType type = NavPathType.StraightWithCorners)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1548 |
+| `FindPath` | `NavMeshQuery` | `List<Vector3>? FindPath(Vector3 start, Vector3 end)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1556 |
 | `FindPath` | `NavigationSystem` | `List<Vector3>? FindPath(Vector3 start, Vector3 end)` | `YamaEngine/AI/NavigationSystem.cs` | 1480 |
 | `FindPath` | `NavigationSystem` | `List<Vector3>? FindPath(Vector3 start, Vector3 end, string algorithm)` | `YamaEngine/AI/NavigationSystem.cs` | 1503 |
 | `FindPath` | `PathfindingSystem` | `PathResult FindPath(int start, int goal, PathfindingOptions? opts = null)` | `YamaEngine/AI/PathfindingSystem.cs` | 1096 |
@@ -1349,12 +1349,12 @@
 | `FindPath` | `ZonePathfinder` | `ZonePath? FindPath(int startLaneId, int endLaneId, ZoneTag? requiredTags = null)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1050 |
 | `FindPathToPosition` | `ZoneGraphSystem` | `ZonePath? FindPathToPosition(EntityComponentSystem ecs, int entityId, Vector3 targetPos)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1259 |
 | `FindPathsBatch` | `PathfindingSystem` | `List<PathResult> FindPathsBatch(List<(int start, int goal)> requests, bool parallel = false)` | `YamaEngine/AI/PathfindingSystem.cs` | 1139 |
-| `FindPolysAroundPoint` | `NavMeshQuery` | `List<(NavMeshPolyRef, Vector3)> FindPolysAroundPoint(` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1719 |
+| `FindPolysAroundPoint` | `NavMeshQuery` | `List<(NavMeshPolyRef, Vector3)> FindPolysAroundPoint(` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1718 |
 | `FindRandomPoint` | `AdvancedNavigationSystem` | `bool FindRandomPoint(out Vector3 point)` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1988 |
-| `FindRandomPoint` | `NavMeshQuery` | `bool FindRandomPoint(out Vector3 point)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1482 |
+| `FindRandomPoint` | `NavMeshQuery` | `bool FindRandomPoint(out Vector3 point)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1481 |
 | `FindSafestPoint` | `ThreatField` | `Vector3 FindSafestPoint(Vector3 near, float radius)` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 539 |
 | `FindSharpCorners` | `PathOptimizationUtils` | `static List<int> FindSharpCorners(List<Vector3> path, float thresholdDeg = 90f)` | `YamaEngine/AI/PathSmoother.cs` | 623 |
-| `FindStraightPath` | `NavMeshQuery` | `bool FindStraightPath(Vector3 startPos, Vector3 endPos,` | `YamaEngine/AI/NavMeshQueryReal.cs` | 975 |
+| `FindStraightPath` | `NavMeshQuery` | `bool FindStraightPath(Vector3 startPos, Vector3 endPos,` | `YamaEngine/AI/NavMeshQueryReal.cs` | 974 |
 | `Fingerprint` | `WorldState` | `string Fingerprint()` | `YamaEngine/AI/GOAPPlanner.cs` | 110 |
 | `FinishReason` | `LLMResponse` | `string FinishReason = "stop"` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 117 |
 | `FirstSensedTime` | `PerceptionTarget` | `float FirstSensedTime` | `YamaEngine/AI/PerceptionSystem.cs` | 122 |
@@ -1598,11 +1598,11 @@
 | `GetPositionAtT` | `ZoneLane` | `Vector3 GetPositionAtT(float t)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 261 |
 | `GetPositionAtT` | `ZonePath` | `Vector3 GetPositionAtT(float t)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1005 |
 | `GetPriority` | `GOAPGoalV2` | `float GetPriority(GOAPContext ctx)` | `YamaEngine/AI/GOAPPlanner.cs` | 200 |
-| `GetProgress` | `PathFollowing` | `float GetProgress()` | `YamaEngine/AI/NavMeshQueryReal.cs` | 2045 |
+| `GetProgress` | `PathFollowing` | `float GetProgress()` | `YamaEngine/AI/NavMeshQueryReal.cs` | 2044 |
 | `GetRandomTopItem` | `EQSResult` | `EQSQueryItem GetRandomTopItem(float percentage = 0.3f)` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 145 |
 | `GetRegisteredQueryNames` | `EQSManager` | `List<string> GetRegisteredQueryNames()` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 889 |
 | `GetRegisteredTreeNames` | `BehaviorTreeManager` | `List<string> GetRegisteredTreeNames()` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1872 |
-| `GetRemainingDistance` | `PathFollowing` | `float GetRemainingDistance(Vector3 agentPos)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 2052 |
+| `GetRemainingDistance` | `PathFollowing` | `float GetRemainingDistance(Vector3 agentPos)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 2051 |
 | `GetRemainingPath` | `PathCorridor` | `List<Vector3> GetRemainingPath()` | `YamaEngine/AI/PathSmoother.cs` | 320 |
 | `GetShape` | `ZoneGraphData` | `ZoneShape? GetShape(int shapeId)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 731 |
 | `GetShapeOutlines` | `ZoneGraphDebugger` | `List<List<Vector3>> GetShapeOutlines()` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1967 |
@@ -1701,7 +1701,7 @@
 | `HasLane` | `ZoneGraphComponent` | `bool HasLane` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1181 |
 | `HasLineOfSight` | `ThreatAssessment` | `bool HasLineOfSight` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 108 |
 | `HasPath` | `PathCorridor` | `bool HasPath` | `YamaEngine/AI/PathSmoother.cs` | 218 |
-| `HasPath` | `PathFollowing` | `bool HasPath` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1985 |
+| `HasPath` | `PathFollowing` | `bool HasPath` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1984 |
 | `HasPlan` | `GOAPExecutor` | `bool HasPlan` | `YamaEngine/AI/GOAPPlanner.cs` | 464 |
 | `HasTag` | `ZoneLane` | `bool HasTag(ZoneTag tag)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 368 |
 | `HasTag` | `ZoneShape` | `bool HasTag(ZoneTag tag)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 506 |
@@ -1909,7 +1909,7 @@
 | `IsPathValid` | `PathfindingSystem` | `bool IsPathValid(PathResult path)` | `YamaEngine/AI/PathfindingSystem.cs` | 1172 |
 | `IsPaused` | `CrowdAgent` | `bool IsPaused` | `YamaEngine/AI/NavigationSystem.cs` | 753 |
 | `IsReachable` | `AdvancedNavigationSystem` | `bool IsReachable(Vector3 start, Vector3 end)` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1985 |
-| `IsReachable` | `NavMeshQuery` | `bool IsReachable(Vector3 start, Vector3 end)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1467 |
+| `IsReachable` | `NavMeshQuery` | `bool IsReachable(Vector3 start, Vector3 end)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1466 |
 | `IsResolved` | `BlackboardKeySelector` | `bool IsResolved` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 127 |
 | `IsRunning` | `BTNodeV2` | `bool IsRunning` | `YamaEngine/AI/BehaviorTreeV2.cs` | 122 |
 | `IsRunning` | `BehaviorTreeInstance` | `bool IsRunning` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1658 |
@@ -2160,7 +2160,7 @@
 | `MaxSpeed` | `MassAgent` | `float MaxSpeed` | `YamaEngine/AI/MassCrowdSystem.cs` | 132 |
 | `MaxSpeed` | `NavAgentComponent` | `float MaxSpeed` | `YamaEngine/AI/NavigationSystem.cs` | 1276 |
 | `MaxSpeed` | `NavAgentProperties` | `float MaxSpeed` | `YamaEngine/AI/NavigationMeshSystem.cs` | 340 |
-| `MaxSpeed` | `PathFollowing` | `float MaxSpeed` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1981 |
+| `MaxSpeed` | `PathFollowing` | `float MaxSpeed` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1980 |
 | `MaxSpeed` | `RVOAgent` | `float MaxSpeed` | `YamaEngine/AI/CrowdSimulationReal.cs` | 64 |
 | `MaxSpeed` | `RVOSimulator` | `float MaxSpeed` | `YamaEngine/AI/CrowdSimulationReal.cs` | 193 |
 | `MaxSpeed` | `SteeringAgent` | `float MaxSpeed = 5f` | `YamaEngine/AI/SteeringSystem.cs` | 42 |
@@ -2222,7 +2222,7 @@
 | `Modify` | `BinaryMinHeap` | `void Modify(AStarNode node)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 306 |
 | `MoodLabel` | `NPCEmotion` | `string MoodLabel` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 1175 |
 | `Move` | `PathCorridor` | `bool Move(Vector3 target, float maxMove)` | `YamaEngine/AI/PathSmoother.cs` | 288 |
-| `MoveAlongSurface` | `NavMeshQuery` | `Vector3 MoveAlongSurface(NavMeshPolyRef startRef, Vector3 startPos,` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1323 |
+| `MoveAlongSurface` | `NavMeshQuery` | `Vector3 MoveAlongSurface(NavMeshPolyRef startRef, Vector3 startPos,` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1322 |
 | `MoveSpeed` | `CoverInteraction` | `float MoveSpeed = 4.0f` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1151 |
 | `MoveSpeed` | `MoveToTask` | `float MoveSpeed = 4f` | `YamaEngine/AI/StateTreeSystem.cs` | 246 |
 | `MoveSpeed` | `PatrolSentryInteraction` | `float MoveSpeed = 3.5f` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1267 |
@@ -2271,7 +2271,7 @@
 | `NavFilter` | `RVOAgent` | `NavMeshFilter NavFilter` | `YamaEngine/AI/CrowdSimulationReal.cs` | 80 |
 | `NavLinkCount` | `NavigationSystem` | `int NavLinkCount` | `YamaEngine/AI/NavigationSystem.cs` | 1341 |
 | `NavMesh` | `NavMesh` | `NavMesh(float cellSize, float cellHeight, float tileSize, Vector3 origin, int maxTiles = 64)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 389 |
-| `NavMesh` | `NavMeshQuery` | `NavMesh NavMesh` | `YamaEngine/AI/NavMeshQueryReal.cs` | 634 |
+| `NavMesh` | `NavMeshQuery` | `NavMesh NavMesh` | `YamaEngine/AI/NavMeshQueryReal.cs` | 633 |
 | `NavMeshBaker` | `NavMeshBaker` | `NavMeshBaker(NavMeshBakeConfig? config = null)` | `YamaEngine/AI/NavMeshBaker.cs` | 660 |
 | `NavMeshBakerReal` | `NavMeshBakerReal` | `NavMeshBakerReal()` | `YamaEngine/AI/NavMeshBakingReal.cs` | 473 |
 | `NavMeshBakerReal` | `NavMeshBakerReal` | `NavMeshBakerReal(RcContext ctx)` | `YamaEngine/AI/NavMeshBakingReal.cs` | 478 |
@@ -2281,8 +2281,8 @@
 | `NavMeshGeometry` | `NavMeshGeometry` | `NavMeshGeometry()` | `YamaEngine/AI/NavMeshBakingReal.cs` | 159 |
 | `NavMeshGeometry` | `NavMeshGeometry` | `NavMeshGeometry(List<Vector3> verts, List<int> tris)` | `YamaEngine/AI/NavMeshBakingReal.cs` | 161 |
 | `NavMeshGraphAdapter` | `NavMeshGraphAdapter` | `NavMeshGraphAdapter(GeneratedNavMesh nav)` | `YamaEngine/AI/PathfindingSystem.cs` | 995 |
-| `NavMeshQuery` | `NavMeshQuery` | `NavMeshQuery(NavMesh navMesh)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 614 |
-| `NavMeshQuery` | `NavMeshQuery` | `NavMeshQuery(NavMeshData data)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 625 |
+| `NavMeshQuery` | `NavMeshQuery` | `NavMeshQuery(NavMesh navMesh)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 613 |
+| `NavMeshQuery` | `NavMeshQuery` | `NavMeshQuery(NavMeshData data)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 624 |
 | `NavMeshQueryData` | `NavMeshQueryData` | `NavMeshQueryData()` | `YamaEngine/AI/NavMeshQueryReal.cs` | 157 |
 | `NavMeshTileCache` | `NavMeshTileCache` | `NavMeshTileCache(int maxTiles = 64)` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 532 |
 | `NavPath` | `NavPath` | `NavPath()` | `YamaEngine/AI/NavigationMeshSystem.cs` | 248 |
@@ -2368,7 +2368,7 @@
 | `OffMeshConCount` | `NavMeshTileHeader` | `int OffMeshConCount` | `YamaEngine/AI/NavMeshQueryReal.cs` | 137 |
 | `Offset` | `FormationSlot` | `Vector3 Offset` | `YamaEngine/AI/CrowdSimulationReal.cs` | 850 |
 | `Offset` | `OffsetPursuitBehavior` | `Vector3 Offset` | `YamaEngine/AI/SteeringSystem.cs` | 288 |
-| `Offset` | `PathFollowing` | `float Offset` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1982 |
+| `Offset` | `PathFollowing` | `float Offset` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1981 |
 | `Offset` | `SwarmFormationSlot` | `Vector3 Offset` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 348 |
 | `OffsetPath` | `PathOptimizationUtils` | `static List<Vector3> OffsetPath(List<Vector3> path, float offset, Vector3 up)` | `YamaEngine/AI/PathSmoother.cs` | 681 |
 | `OffsetPursuitBehavior` | `OffsetPursuitBehavior` | `OffsetPursuitBehavior(SteeringAgent leader, Vector3 offset)` | `YamaEngine/AI/SteeringSystem.cs` | 289 |
@@ -2483,7 +2483,7 @@
 | `PartialThreshold` | `AStarPathfinder` | `float PartialThreshold` | `YamaEngine/AI/PathfindingSystem.cs` | 234 |
 | `Partitioning` | `NavMeshBakeConfig` | `RegionPartitioning Partitioning = RegionPartitioning.Watershed` | `YamaEngine/AI/NavMeshBaker.cs` | 85 |
 | `Path` | `CrowdAgent` | `List<Vector3>? Path` | `YamaEngine/AI/NavigationSystem.cs` | 725 |
-| `Path` | `PathFollowing` | `List<Vector3> Path` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1977 |
+| `Path` | `PathFollowing` | `List<Vector3> Path` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1976 |
 | `PathCorridor` | `PathCorridor` | `PathCorridor()` | `YamaEngine/AI/PathSmoother.cs` | 223 |
 | `PathCostQuery` | `EQSContext` | `Func<Vector3, Vector3, float> PathCostQuery` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 82 |
 | `PathFollowWeight` | `SteeringBehaviorsConfig` | `float PathFollowWeight = 1.2f` | `YamaEngine/AI/SteeringSystem.cs` | 120 |
@@ -2548,7 +2548,7 @@
 | `PointA` | `RVOObstacle` | `Vector2 PointA` | `YamaEngine/AI/CrowdSimulationReal.cs` | 140 |
 | `PointB` | `RVOObstacle` | `Vector2 PointB` | `YamaEngine/AI/CrowdSimulationReal.cs` | 141 |
 | `PointCount` | `EQSGenerator_PointsInRadius` | `int PointCount` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 245 |
-| `PointInPoly` | `NavMeshQuery` | `bool PointInPoly(Vector3 point, NavMeshPoly poly, NavMeshTile tile)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1634 |
+| `PointInPoly` | `NavMeshQuery` | `bool PointInPoly(Vector3 point, NavMeshPoly poly, NavMeshTile tile)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1633 |
 | `PointInTriangle` | `RcMath` | `static bool PointInTriangle(Vector2 p, Vector2 a, Vector2 b, Vector2 c)` | `YamaEngine/AI/NavMeshBakingReal.cs` | 51 |
 | `Points` | `Contour` | `List<Vector3> Points = new List<Vector3>()` | `YamaEngine/AI/NavMeshBakingReal.cs` | 430 |
 | `Points` | `NavPath` | `List<Vector3> Points` | `YamaEngine/AI/NavigationMeshSystem.cs` | 240 |
@@ -2644,7 +2644,7 @@
 | `ProcessMessages` | `AIMessage` | `void ProcessMessages(float currentTime)` | `YamaEngine/AI/AIControllerSystem.cs` | 853 |
 | `Progress` | `RcContext` | `int Progress` | `YamaEngine/AI/NavMeshBakingReal.cs` | 99 |
 | `ProjectPoint` | `AdvancedNavigationSystem` | `int ProjectPoint(Vector3 point, out Vector3 projected)` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1969 |
-| `ProjectPoint` | `NavMeshQuery` | `int ProjectPoint(Vector3 point, out Vector3 projected)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1431 |
+| `ProjectPoint` | `NavMeshQuery` | `int ProjectPoint(Vector3 point, out Vector3 projected)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1430 |
 | `PromptTokens` | `LLMUsage` | `int PromptTokens` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 108 |
 | `Properties` | `NavAgent` | `NavAgentProperties Properties` | `YamaEngine/AI/NavigationMeshSystem.cs` | 360 |
 | `ProvidesCoverFrom` | `CoverPoint` | `bool ProvidesCoverFrom(Vector3 threatDir)` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 87 |
@@ -2725,7 +2725,7 @@
 | `RawItems` | `EQSResult` | `List<EQSQueryItem> RawItems` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 113 |
 | `RawScore` | `EQSQueryItem` | `float RawScore` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 39 |
 | `RayAABB` | `AABBOcclusionChecker` | `static bool RayAABB(Vector3 origin, Vector3 dir, float maxDist,` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 132 |
-| `Raycast` | `NavMeshQuery` | `bool Raycast(NavMeshPolyRef startRef, Vector3 startPos, Vector3 endPos,` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1162 |
+| `Raycast` | `NavMeshQuery` | `bool Raycast(NavMeshPolyRef startRef, Vector3 startPos, Vector3 endPos,` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1161 |
 | `Raycast` | `NavQuery` | `int Raycast(int startPolyRef, Vector3 startPos, Vector3 endPos,` | `YamaEngine/AI/NavigationSystem.cs` | 1064 |
 | `Raycast` | `NavigationSystem` | `int Raycast(Vector3 start, Vector3 end, out Vector3 hitPos, out float t)` | `YamaEngine/AI/NavigationSystem.cs` | 1540 |
 | `RaycastCheck` | `AISense_Sight` | `Func<Vector3, Vector3, bool> RaycastCheck` | `YamaEngine/AI/AIPerceptionSystem.cs` | 266 |
@@ -2734,7 +2734,7 @@
 | `RcHeightfield` | `NavMeshBakeResult` | `RcHeightfield RcHeightfield` | `YamaEngine/AI/NavMeshBakingReal.cs` | 2229 |
 | `RcHeightfield` | `RcHeightfield` | `RcHeightfield(int width, int height, float cellSize, float cellHeight,` | `YamaEngine/AI/NavMeshBakingReal.cs` | 261 |
 | `ReachedEnd` | `PathCorridor` | `bool ReachedEnd` | `YamaEngine/AI/PathSmoother.cs` | 221 |
-| `ReachedEnd` | `PathFollowing` | `bool ReachedEnd` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1986 |
+| `ReachedEnd` | `PathFollowing` | `bool ReachedEnd` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1985 |
 | `ReachedGoal` | `CrowdAgent` | `bool ReachedGoal` | `YamaEngine/AI/NavigationSystem.cs` | 731 |
 | `ReadAsync` | `SSEParser` | `static async Task ReadAsync(Stream stream, Action<SSEEvent> onEvent, CancellationToken ct = default)` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 254 |
 | `Reallocate` | `AttentionSystem` | `void Reallocate(Dictionary<int, EnhancedPerceptionTarget> perceived, float time, PerceptionMemorySystem memory)` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 597 |
@@ -2924,7 +2924,7 @@
 | `RotateSpeed` | `RotateToTask` | `float RotateSpeed = 3f` | `YamaEngine/AI/StateTreeSystem.cs` | 415 |
 | `RotateToTask` | `RotateToTask` | `RotateToTask()` | `YamaEngine/AI/StateTreeSystem.cs` | 420 |
 | `RotateY` | `PerceptionMath` | `static Vector3 RotateY(Vector3 v, float angle)` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 803 |
-| `RoundCorners` | `PathOptimizer` | `List<Vector3> RoundCorners(List<Vector3> path, float radius, int segments = 8)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1864 |
+| `RoundCorners` | `PathOptimizer` | `List<Vector3> RoundCorners(List<Vector3> path, float radius, int segments = 8)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1863 |
 | `Rows` | `EQSGenerator_Grid` | `int Rows` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 278 |
 | `RuleGenerate` | `QuestGenerator` | `QuestSpec RuleGenerate(string theme, int difficulty, string region)` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 1315 |
 | `RunAnalysis` | `TacticalCommander` | `TacticalReport RunAnalysis(List<SquadMember> ownMembers, List<SquadMember> enemies, float time)` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 637 |
@@ -3048,7 +3048,7 @@
 | `SetObstacle` | `FlowField` | `void SetObstacle(int x, int y, float cost = 1e6f)` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 221 |
 | `SetPath` | `MassEntityManager` | `void SetPath(int agentId, List<Vector3>? path)` | `YamaEngine/AI/MassCrowdSystem.cs` | 410 |
 | `SetPath` | `PathCorridor` | `void SetPath(List<int> polys, GeneratedNavMesh nav, Vector3 start, Vector3 end)` | `YamaEngine/AI/PathSmoother.cs` | 235 |
-| `SetPath` | `PathFollowing` | `void SetPath(List<Vector3> newPath)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 2032 |
+| `SetPath` | `PathFollowing` | `void SetPath(List<Vector3> newPath)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 2031 |
 | `SetPatrolLoop` | `MassEntityManager` | `void SetPatrolLoop(int agentId, List<Vector3> loop)` | `YamaEngine/AI/MassCrowdSystem.cs` | 422 |
 | `SetPoints` | `NavPath` | `void SetPoints(List<Vector3> points)` | `YamaEngine/AI/NavigationMeshSystem.cs` | 259 |
 | `SetQuerier` | `EQSContext` | `void SetQuerier(YamaEngine.GameFramework.Actor querier)` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 90 |
@@ -3071,7 +3071,7 @@
 | `SetVar` | `UtilityAIContext` | `void SetVar(string key, float v)` | `YamaEngine/AI/UtilityAISystem.cs` | 344 |
 | `SetVariable` | `UtilityAIManager` | `void SetVariable(int agentId, string key, float value)` | `YamaEngine/AI/UtilityAISystem.cs` | 698 |
 | `SetVector3` | `Blackboard` | `void SetVector3(string key, Vector3 value)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 414 |
-| `SetWaiting` | `PathFollowing` | `void SetWaiting(bool wait)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 2039 |
+| `SetWaiting` | `PathFollowing` | `void SetWaiting(bool wait)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 2038 |
 | `SetWalkable` | `GridGraph` | `void SetWalkable(int x, int z, bool walkable)` | `YamaEngine/AI/PathfindingSystem.cs` | 903 |
 | `SetZoneId` | `ZoneGraphBuilder` | `void SetZoneId(int laneId, int zoneId)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1861 |
 | `Settings` | `NavMeshBuildConfig` | `NavMeshBuildSettings Settings` | `YamaEngine/AI/NavMeshGenerator.cs` | 445 |
@@ -3122,7 +3122,7 @@
 | `SlotWorldPosition` | `SwarmFormation` | `Vector3 SlotWorldPosition(int slot, Vector3 leaderPos, Vector3 leaderForward)` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 415 |
 | `Slots` | `Formation` | `List<FormationSlot> Slots` | `YamaEngine/AI/CrowdSimulationReal.cs` | 888 |
 | `SlowRadius` | `ArrivalBehavior` | `float SlowRadius = 3f` | `YamaEngine/AI/SteeringSystem.cs` | 175 |
-| `SlowdownRadius` | `PathFollowing` | `float SlowdownRadius` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1980 |
+| `SlowdownRadius` | `PathFollowing` | `float SlowdownRadius` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1979 |
 | `SmartObjectDatabase` | `SmartObjectDatabase` | `SmartObjectDatabase(float cellSize = 16f)` | `YamaEngine/AI/SmartObjectsSystem.cs` | 356 |
 | `SmartObjectDebugSlot` | `SmartObjectDebugSlot` | `SmartObjectDebugSlot(Vector3 position, Vector3 forward, SmartObjectSlotState state,` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1515 |
 | `SmartObjectQueryResult` | `SmartObjectQueryResult` | `SmartObjectQueryResult(SlotRef slot, int objectId, Vector3 worldPosition, float distance)` | `YamaEngine/AI/SmartObjectsSystem.cs` | 306 |
@@ -3132,8 +3132,8 @@
 | `SmellSense` | `SmellSense` | `SmellSense()` | `YamaEngine/AI/PerceptionSystem.cs` | 374 |
 | `Smooth` | `FunnelPortal` | `List<Vector3> Smooth(Vector3 start, Vector3 end)` | `YamaEngine/AI/PathSmoother.cs` | 74 |
 | `Smooth` | `SmoothMethod` | `List<Vector3> Smooth(List<Vector3> path)` | `YamaEngine/AI/PathSmoother.cs` | 370 |
-| `SmoothBezier` | `PathOptimizer` | `List<Vector3> SmoothBezier(List<Vector3> path, int subdivisions = 4)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1780 |
-| `SmoothCatmullRom` | `PathOptimizer` | `List<Vector3> SmoothCatmullRom(List<Vector3> path, int subdivisions = 4)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1820 |
+| `SmoothBezier` | `PathOptimizer` | `List<Vector3> SmoothBezier(List<Vector3> path, int subdivisions = 4)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1779 |
+| `SmoothCatmullRom` | `PathOptimizer` | `List<Vector3> SmoothCatmullRom(List<Vector3> path, int subdivisions = 4)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1819 |
 | `SmoothPath` | `PathSmoother` | `static List<Vector3> SmoothPath(NavMeshData navData, List<int> polyPath,` | `YamaEngine/AI/NavigationSystem.cs` | 569 |
 | `Snapshots` | `StateTreeDebugger` | `IReadOnlyList<StateTreeDebugSnapshot> Snapshots` | `YamaEngine/AI/StateTreeSystem.cs` | 1937 |
 | `Solve` | `ORCASolver` | `Vector3 Solve(CrowdAgent agent, List<CrowdAgent> neighbors, List<CrowdObstacle> obstacles, float dt)` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 135 |
@@ -3586,7 +3586,7 @@
 | `Update` | `NavigationSystem` | `void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/AI/NavigationSystem.cs` | 1641 |
 | `Update` | `NavigationSystem` | `void Update(float dt)` | `YamaEngine/AI/NavigationSystem.cs` | 1647 |
 | `Update` | `ParallelStateMachine` | `void Update(T context, float deltaTime)` | `YamaEngine/AI/FiniteStateMachineSystem.cs` | 491 |
-| `Update` | `PathFollowing` | `Vector3 Update(Vector3 agentPos, float dt)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1990 |
+| `Update` | `PathFollowing` | `Vector3 Update(Vector3 agentPos, float dt)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1989 |
 | `Update` | `PerceptionComponent` | `void Update(List<PerceptionStimulus> stimuli, float dt)` | `YamaEngine/AI/PerceptionSystem.cs` | 538 |
 | `Update` | `PerceptionMemorySystem` | `void Update(float currentTime)` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 561 |
 | `Update` | `PerceptionSense` | `abstract void Update(PerceptionComponent owner, List<PerceptionStimulus> stimuli, float dt)` | `YamaEngine/AI/PerceptionSystem.cs` | 221 |
@@ -3709,7 +3709,7 @@
 | `WaitTime` | `BTTask_Wait` | `float WaitTime` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1288 |
 | `WaitTime` | `BTWait` | `float WaitTime` | `YamaEngine/AI/BehaviorTreeV2.cs` | 708 |
 | `WaitUntilComplete` | `BTTask_PlayAnim` | `bool WaitUntilComplete` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1325 |
-| `Waiting` | `PathFollowing` | `bool Waiting` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1983 |
+| `Waiting` | `PathFollowing` | `bool Waiting` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1982 |
 | `WalkFilter` | `WalkFilter` | `WalkFilter()` | `YamaEngine/AI/NavMeshQueryReal.cs` | 205 |
 | `Walkable` | `GridGraph` | `bool[] Walkable` | `YamaEngine/AI/PathfindingSystem.cs` | 885 |
 | `Walkable` | `VoxelSpan` | `bool Walkable` | `YamaEngine/AI/NavMeshBaker.cs` | 104 |

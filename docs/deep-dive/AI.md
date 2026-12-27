@@ -10,7 +10,7 @@
 | C# 文件 | 34 |
 | 类型声明 | 595 |
 | 公开/受保护成员 | 4034 |
-| 源码行数 | 40080 |
+| 源码行数 | 40079 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 17 |
 | 平均成员/类型 | 6.78 |
@@ -29,7 +29,7 @@
 | --- | ---: | ---: | ---: |
 | `YamaEngine/AI/NavMeshBakingReal.cs` | 2243 | 16 | 167 |
 | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 2073 | 15 | 178 |
-| `YamaEngine/AI/NavMeshQueryReal.cs` | 2065 | 20 | 153 |
+| `YamaEngine/AI/NavMeshQueryReal.cs` | 2064 | 20 | 153 |
 | `YamaEngine/AI/ZoneGraphSystem.cs` | 2050 | 17 | 153 |
 | `YamaEngine/AI/BehaviorTreeSystem.cs` | 2038 | 60 | 297 |
 | `YamaEngine/AI/StateTreeSystem.cs` | 2037 | 31 | 188 |
@@ -66,7 +66,7 @@
 
 - `YamaEngine/AI/NavMeshBakingReal.cs` — 2243 行
 - `YamaEngine/AI/AdvancedNavigationSystem.cs` — 2073 行
-- `YamaEngine/AI/NavMeshQueryReal.cs` — 2065 行
+- `YamaEngine/AI/NavMeshQueryReal.cs` — 2064 行
 - `YamaEngine/AI/ZoneGraphSystem.cs` — 2050 行
 - `YamaEngine/AI/BehaviorTreeSystem.cs` — 2038 行
 - `YamaEngine/AI/StateTreeSystem.cs` — 2037 行
@@ -487,8 +487,8 @@
 | `NavDrawLink` | `class` | 2 | `YamaEngine/AI/NavMeshQueryReal.cs` | 369 |
 | `NavMesh` | `class` | 20 | `YamaEngine/AI/NavMeshQueryReal.cs` | 375 |
 | `NavMeshQuery` | `class` | 18 | `YamaEngine/AI/NavMeshQueryReal.cs` | 601 |
-| `PathOptimizer` | `class` | 4 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1775 |
-| `PathFollowing` | `class` | 15 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1975 |
+| `PathOptimizer` | `class` | 4 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1774 |
+| `PathFollowing` | `class` | 15 | `YamaEngine/AI/NavMeshQueryReal.cs` | 1974 |
 | `NavAreaFlag` | `enum` | 0 | `YamaEngine/AI/NavigationMeshSystem.cs` | 38 |
 | `NavPathType` | `enum` | 0 | `YamaEngine/AI/NavigationMeshSystem.cs` | 54 |
 | `NavPathState` | `enum` | 0 | `YamaEngine/AI/NavigationMeshSystem.cs` | 65 |

@@ -11,7 +11,7 @@
 | 类型声明 | 142 |
 | 公开/受保护成员 | 1098 |
 | 带 XML/行注释的类型 | 119 |
-| 源码行数（含注释与空行） | 10793 |
+| 源码行数（含注释与空行） | 10792 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -1426,7 +1426,7 @@
 
 ### 源文件 `YamaEngine/World/StreamingSystem.cs`
 
-该文件 1422 行；下列 14 个类型声明。
+该文件 1421 行；下列 14 个类型声明。
 文件级 using（10）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.IO`, `System.Linq`, `System.Numerics`, `System.Threading`, `System.Threading.Tasks`, `YamaEngine.ECS`, `YamaEngine.Modeling`
 
 #### `YamaEngine.World.StreamingLevelState`
@@ -1679,40 +1679,40 @@
 | `event Action<StreamingLevel>? OnLevelHidden` | 781 | summary>流送级别变为不可见事件。</summary> |
 | `event Action<StreamingLevel, string>? OnLevelLoadFailed` | 783 | summary>流送级别加载失败事件。</summary> |
 | `event Action<float>? OnMemoryPressure` | 785 | summary>内存压力事件。</summary> |
-| `float MaxLoadTimePerFrameMs` | 814 | summary>每帧主线程实例化预算（毫秒）。</summary> |
-| `int MaxConcurrentLoads` | 817 | summary>最大并发后台加载作业数。</summary> |
-| `bool EnablePredictiveLoading` | 820 | summary>是否启用预测加载。</summary> |
-| `float PredictiveLookAheadSeconds` | 823 | summary>预测加载前瞻时间（秒）。</summary> |
-| `long MemoryBudgetBytes` | 830 | summary>内存预算上限（字节）。</summary> |
-| `string Name` | 841 | summary>系统名称。</summary> |
-| `WorldComposition Composition` | 844 | summary>世界组合。</summary> |
-| `StreamingMetrics Metrics` | 847 | summary>性能指标。</summary> |
-| `MemoryBudgetManager MemoryManager` | 850 | summary>内存预算管理器。</summary> |
-| `VisibilityManager Visibility` | 853 | summary>可见性管理器。</summary> |
-| `PredictiveStreamingLoader Predictor` | 856 | summary>预测加载器。</summary> |
-| `ResourcePriorityScheduler Scheduler` | 859 | summary>资源优先级调度器。</summary> |
-| `StreamingSystem(WorldComposition composition, YamaEngine.Assets.AssetDatabase? assetDb = null)` | 865 |  |
-| `void Update(float dt, YamaEngine.ECS.World world)` | 881 | summary>ISystem.Update — 通过 World 获取 ECS 并委托到内部更新。</summary> |
-| `void Update(float dt, EntityComponentSystem ecs)` | 895 | summary> |
-| `void SetViewerPosition(Vector3 position)` | 944 |  |
-| `void ClearViewerPosition()` | 950 |  |
-| `void SetViewProjection(Matrix4x4 viewProj)` | 953 | summary>设置视锥矩阵（用于可见性剔除）。</summary> |
-| `void RequestLoad(Guid levelId)` | 960 |  |
-| `void RequestUnload(Guid levelId)` | 961 |  |
-| `Guid LevelId` | 1402 |  |
-| `float Priority` | 1403 |  |
-| `StreamingLodQuality Lod` | 1404 |  |
-| `Guid LevelId` | 1409 |  |
-| `StreamingLodQuality Lod` | 1410 |  |
-| `long StartMs` | 1411 |  |
-| `CancellationTokenSource Cts = new()` | 1412 |  |
-| `Task Task = Task.CompletedTask` | 1413 |  |
-| `List<string> AssetPaths = new()` | 1414 |  |
-| `List<EditableMesh> LoadedMeshes = new()` | 1415 |  |
-| `long LoadedBytes` | 1416 |  |
-| `Exception? Error` | 1417 |  |
-| `bool IsCancelled` | 1418 |  |
-| `string? ErrorMessage` | 1419 |  |
+| `float MaxLoadTimePerFrameMs` | 813 | summary>每帧主线程实例化预算（毫秒）。</summary> |
+| `int MaxConcurrentLoads` | 816 | summary>最大并发后台加载作业数。</summary> |
+| `bool EnablePredictiveLoading` | 819 | summary>是否启用预测加载。</summary> |
+| `float PredictiveLookAheadSeconds` | 822 | summary>预测加载前瞻时间（秒）。</summary> |
+| `long MemoryBudgetBytes` | 829 | summary>内存预算上限（字节）。</summary> |
+| `string Name` | 840 | summary>系统名称。</summary> |
+| `WorldComposition Composition` | 843 | summary>世界组合。</summary> |
+| `StreamingMetrics Metrics` | 846 | summary>性能指标。</summary> |
+| `MemoryBudgetManager MemoryManager` | 849 | summary>内存预算管理器。</summary> |
+| `VisibilityManager Visibility` | 852 | summary>可见性管理器。</summary> |
+| `PredictiveStreamingLoader Predictor` | 855 | summary>预测加载器。</summary> |
+| `ResourcePriorityScheduler Scheduler` | 858 | summary>资源优先级调度器。</summary> |
+| `StreamingSystem(WorldComposition composition, YamaEngine.Assets.AssetDatabase? assetDb = null)` | 864 |  |
+| `void Update(float dt, YamaEngine.ECS.World world)` | 880 | summary>ISystem.Update — 通过 World 获取 ECS 并委托到内部更新。</summary> |
+| `void Update(float dt, EntityComponentSystem ecs)` | 894 | summary> |
+| `void SetViewerPosition(Vector3 position)` | 943 |  |
+| `void ClearViewerPosition()` | 949 |  |
+| `void SetViewProjection(Matrix4x4 viewProj)` | 952 | summary>设置视锥矩阵（用于可见性剔除）。</summary> |
+| `void RequestLoad(Guid levelId)` | 959 |  |
+| `void RequestUnload(Guid levelId)` | 960 |  |
+| `Guid LevelId` | 1401 |  |
+| `float Priority` | 1402 |  |
+| `StreamingLodQuality Lod` | 1403 |  |
+| `Guid LevelId` | 1408 |  |
+| `StreamingLodQuality Lod` | 1409 |  |
+| `long StartMs` | 1410 |  |
+| `CancellationTokenSource Cts = new()` | 1411 |  |
+| `Task Task = Task.CompletedTask` | 1412 |  |
+| `List<string> AssetPaths = new()` | 1413 |  |
+| `List<EditableMesh> LoadedMeshes = new()` | 1414 |  |
+| `long LoadedBytes` | 1415 |  |
+| `Exception? Error` | 1416 |  |
+| `bool IsCancelled` | 1417 |  |
+| `string? ErrorMessage` | 1418 |  |
 
 ### 源文件 `YamaEngine/World/TerrainSystem.cs`
 

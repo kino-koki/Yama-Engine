@@ -10,7 +10,7 @@
 | C# 文件 | 8 |
 | 类型声明 | 98 |
 | 公开/受保护成员 | 697 |
-| 源码行数 | 8772 |
+| 源码行数 | 8771 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 15 |
 | 平均成员/类型 | 7.11 |
@@ -30,7 +30,7 @@
 | `YamaEngine/Materials/ShaderGraphCompiler.cs` | 1991 | 10 | 81 |
 | `YamaEngine/Materials/MaterialEditor.cs` | 1552 | 16 | 121 |
 | `YamaEngine/Materials/ShaderGraphSystem.cs` | 1522 | 18 | 153 |
-| `YamaEngine/Materials/MaterialGraph.cs` | 1277 | 12 | 77 |
+| `YamaEngine/Materials/MaterialGraph.cs` | 1276 | 12 | 77 |
 | `YamaEngine/Materials/MaterialSystemReal.cs` | 1095 | 20 | 108 |
 | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 996 | 14 | 110 |
 | `YamaEngine/Materials/PbrMaterial.cs` | 242 | 3 | 35 |
@@ -41,7 +41,7 @@
 - `YamaEngine/Materials/ShaderGraphCompiler.cs` — 1991 行
 - `YamaEngine/Materials/MaterialEditor.cs` — 1552 行
 - `YamaEngine/Materials/ShaderGraphSystem.cs` — 1522 行
-- `YamaEngine/Materials/MaterialGraph.cs` — 1277 行
+- `YamaEngine/Materials/MaterialGraph.cs` — 1276 行
 - `YamaEngine/Materials/MaterialSystemReal.cs` — 1095 行
 - `YamaEngine/Materials/MaterialLayeringSystem.cs` — 996 行
 - `YamaEngine/Materials/PbrMaterial.cs` — 242 行
@@ -101,14 +101,14 @@
 | `Pin` | `class` | 6 | `YamaEngine/Materials/MaterialGraph.cs` | 57 |
 | `MaterialNodeType` | `enum` | 0 | `YamaEngine/Materials/MaterialGraph.cs` | 99 |
 | `MaterialNode` | `class` | 17 | `YamaEngine/Materials/MaterialGraph.cs` | 164 |
-| `MaterialEdge` | `class` | 5 | `YamaEngine/Materials/MaterialGraph.cs` | 479 |
-| `MaterialParameterType` | `enum` | 0 | `YamaEngine/Materials/MaterialGraph.cs` | 504 |
-| `MaterialParameterOverride` | `class` | 5 | `YamaEngine/Materials/MaterialGraph.cs` | 529 |
-| `MaterialGraph` | `class` | 30 | `YamaEngine/Materials/MaterialGraph.cs` | 547 |
-| `ShaderKeyword` | `class` | 3 | `YamaEngine/Materials/MaterialGraph.cs` | 1034 |
-| `struct` | `record` | 7 | `YamaEngine/Materials/MaterialGraph.cs` | 1064 |
-| `ShaderPreview` | `class` | 1 | `YamaEngine/Materials/MaterialGraph.cs` | 1102 |
-| `MaterialPreviewResult` | `class` | 3 | `YamaEngine/Materials/MaterialGraph.cs` | 1271 |
+| `MaterialEdge` | `class` | 5 | `YamaEngine/Materials/MaterialGraph.cs` | 478 |
+| `MaterialParameterType` | `enum` | 0 | `YamaEngine/Materials/MaterialGraph.cs` | 503 |
+| `MaterialParameterOverride` | `class` | 5 | `YamaEngine/Materials/MaterialGraph.cs` | 528 |
+| `MaterialGraph` | `class` | 30 | `YamaEngine/Materials/MaterialGraph.cs` | 546 |
+| `ShaderKeyword` | `class` | 3 | `YamaEngine/Materials/MaterialGraph.cs` | 1033 |
+| `struct` | `record` | 7 | `YamaEngine/Materials/MaterialGraph.cs` | 1063 |
+| `ShaderPreview` | `class` | 1 | `YamaEngine/Materials/MaterialGraph.cs` | 1101 |
+| `MaterialPreviewResult` | `class` | 3 | `YamaEngine/Materials/MaterialGraph.cs` | 1270 |
 | `LayerBlendMode` | `enum` | 0 | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 35 |
 | `VertexColorChannel` | `enum` | 0 | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 52 |
 | `MaskDriveMode` | `enum` | 0 | `YamaEngine/Materials/MaterialLayeringSystem.cs` | 55 |

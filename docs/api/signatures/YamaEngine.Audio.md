@@ -904,7 +904,7 @@
 | `Hours` | `SMPTETimeCode` | `readonly int Hours` | `YamaEngine/Audio/AudioSyncSystem.cs` | 655 |
 | `HrtfMode` | `Audio3DSettings` | `HRTFMode HrtfMode` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 94 |
 | `Humidity` | `AirAbsorption` | `double Humidity` | `YamaEngine/Audio/AudioSpatialReal.cs` | 391 |
-| `IMDCT` | `MdctLookup` | `static void IMDCT(double[] input, double[] output, int N)` | `YamaEngine/Audio/VorbisDecoder.cs` | 2357 |
+| `IMDCT` | `MdctLookup` | `static void IMDCT(double[] input, double[] output, int N)` | `YamaEngine/Audio/VorbisDecoder.cs` | 2353 |
 | `IR` | `IRMixEntry` | `ImpulseResponse IR` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 321 |
 | `IRLength` | `HRTFData` | `int IRLength = 128` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 63 |
 | `Id` | `FMODAudioInstance` | `Guid Id` | `YamaEngine/Audio/FMODAudioSystem.cs` | 157 |
@@ -1128,7 +1128,7 @@
 | `MakeupGain` | `CompressorEffect` | `float MakeupGain = 0f` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 461 |
 | `MakeupGainDb` | `AudioCompressor` | `float MakeupGainDb` | `YamaEngine/Audio/AudioEffectSystem.cs` | 335 |
 | `MapType` | `VorbisCodebook` | `int MapType` | `YamaEngine/Audio/VorbisDecoder.cs` | 337 |
-| `Mapping` | `MdctLookup` | `int BlockFlag, WindowType, TransformType, Mapping` | `YamaEngine/Audio/VorbisDecoder.cs` | 2183 |
+| `Mapping` | `MdctLookup` | `int BlockFlag, WindowType, TransformType, Mapping` | `YamaEngine/Audio/VorbisDecoder.cs` | 2179 |
 | `MarkedForLoad` | `AudioBankReference` | `bool MarkedForLoad` | `YamaEngine/Audio/AudioBankSystem.cs` | 393 |
 | `Marker` | `TimelineEvent` | `AudioSyncMarker? Marker` | `YamaEngine/Audio/AudioSyncSystem.cs` | 363 |
 | `Master` | `AudioBus` | `static AudioBus Master` | `YamaEngine/Audio/AudioMixerSystem.cs` | 61 |
@@ -2307,7 +2307,7 @@
 | `VolumeDb` | `AudioMixerChannel` | `double VolumeDb` | `YamaEngine/Audio/AudioMixerReal.cs` | 417 |
 | `VolumeFactor` | `SpatializationResult` | `float VolumeFactor` | `YamaEngine/Audio/AudioSpatialSystem.cs` | 612 |
 | `VolumeModulation` | `ModulatorNode` | `float VolumeModulation = 0f` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1228 |
-| `VorbisWindow` | `MdctLookup` | `static double[] VorbisWindow(int N)` | `YamaEngine/Audio/VorbisDecoder.cs` | 2378 |
+| `VorbisWindow` | `MdctLookup` | `static double[] VorbisWindow(int N)` | `YamaEngine/Audio/VorbisDecoder.cs` | 2374 |
 | `WavePlayerNode` | `WavePlayerNode` | `WavePlayerNode(AudioClip? clip = null)` | `YamaEngine/Audio/SoundAttenuationSystem.cs` | 1179 |
 | `Waveform` | `LFO` | `LFOWaveform Waveform` | `YamaEngine/Audio/AudioSynthReal.cs` | 463 |
 | `Weight` | `AudioCueEntry` | `float Weight` | `YamaEngine/Audio/AudioEventSystem.cs` | 282 |

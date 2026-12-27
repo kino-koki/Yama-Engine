@@ -62,10 +62,10 @@
 | `AABBVolume` | `ShapeQuery` | `static float AABBVolume(Vector3 min, Vector3 max)` | `YamaEngine/Physics/ShapeDatabase.cs` | 768 |
 | `AABB_AABB_Test` | `CollisionUtils` | `static bool AABB_AABB_Test(AABB a, AABB b, out ContactPoint cp)` | `YamaEngine/Physics/PhysicsSystem.cs` | 114 |
 | `AICharacterController` | `AICharacterController` | `AICharacterController(CharacterControllerSystem controller)` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2233 |
-| `AabbMargin` | `PhysicsPipeline` | `float AabbMargin = 0.05f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1353 |
-| `AabbMax` | `PipelineStats` | `ReadOnlySpan<Vector3> AabbMax` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1546 |
+| `AabbMargin` | `PhysicsPipeline` | `float AabbMargin = 0.05f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1351 |
+| `AabbMax` | `PipelineStats` | `ReadOnlySpan<Vector3> AabbMax` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1544 |
 | `AabbMax` | `UpdateAabbJob` | `Vector3[] AabbMax = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 426 |
-| `AabbMin` | `PipelineStats` | `ReadOnlySpan<Vector3> AabbMin` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1545 |
+| `AabbMin` | `PipelineStats` | `ReadOnlySpan<Vector3> AabbMin` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1543 |
 | `AabbMin` | `UpdateAabbJob` | `Vector3[] AabbMin = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 425 |
 | `AabbSweep` | `SweepTester` | `static SweepResult AabbSweep(` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 847 |
 | `Abs` | `PhysicsVector3` | `static PhysicsVector3 Abs(PhysicsVector3 v)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 165 |
@@ -232,7 +232,7 @@
 | `AngularDamping` | `IntegrateVelocityJob` | `float AngularDamping` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 473 |
 | `AngularDamping` | `NativeBodyCreationSettings` | `float AngularDamping` | `YamaEngine/Physics/JoltPhysicsBridge.cs` | 119 |
 | `AngularDamping` | `PhysicsBodyInfo` | `float AngularDamping = 0.25f` | `YamaEngine/Physics/PhysicsSerialization.cs` | 2259 |
-| `AngularDamping` | `PhysicsPipeline` | `float AngularDamping = 0.05f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1349 |
+| `AngularDamping` | `PhysicsPipeline` | `float AngularDamping = 0.05f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1347 |
 | `AngularDamping` | `RagdollBone` | `float AngularDamping = 0.15f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 175 |
 | `AngularDamping` | `RagdollConfig` | `float AngularDamping = 0.15f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 520 |
 | `AngularDamping` | `RigidBody` | `float AngularDamping` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 104 |
@@ -245,7 +245,7 @@
 | `AngularLimitMax` | `UnityConfigurableJoint` | `Vector3 AngularLimitMax` | `YamaEngine/Physics/UnityJointSystem.cs` | 380 |
 | `AngularLimitMin` | `UnityConfigurableJoint` | `Vector3 AngularLimitMin` | `YamaEngine/Physics/UnityJointSystem.cs` | 377 |
 | `AngularLowerLimitX` | `Dof6SpringConstraint` | `float AngularLowerLimitX = -MathF.PI, AngularLowerLimitY = -MathF.PI, AngularLowerLimitZ = -MathF.PI` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1125 |
-| `AngularSleepThreshold` | `PhysicsPipeline` | `float AngularSleepThreshold = 0.1f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1351 |
+| `AngularSleepThreshold` | `PhysicsPipeline` | `float AngularSleepThreshold = 0.1f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1349 |
 | `AngularSleepThreshold` | `RagdollConfig` | `float AngularSleepThreshold = 0.2f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 494 |
 | `AngularSleepThreshold` | `SleepManager` | `float AngularSleepThreshold = 0.1f;      // rad/s` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1686 |
 | `AngularSleepThreshold` | `SleepSettings` | `float AngularSleepThreshold` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 765 |
@@ -255,7 +255,7 @@
 | `AngularVelocities` | `IntegrateIslandJob` | `Vector3[] AngularVelocities` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 157 |
 | `AngularVelocities` | `IntegratePositionJob` | `Vector3[] AngularVelocities = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 507 |
 | `AngularVelocities` | `IntegrateVelocityJob` | `Vector3[] AngularVelocities = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 465 |
-| `AngularVelocities` | `PipelineStats` | `ReadOnlySpan<Vector3> AngularVelocities` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1544 |
+| `AngularVelocities` | `PipelineStats` | `ReadOnlySpan<Vector3> AngularVelocities` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1542 |
 | `AngularVelocities` | `RagdollSnapshot` | `Vector3[] AngularVelocities` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 2045 |
 | `AngularVelocities` | `SleepCheckJob` | `Vector3[] AngularVelocities = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 550 |
 | `AngularVelocity` | `BodyDebugData` | `Vector3 AngularVelocity` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2199 |
@@ -308,7 +308,7 @@
 | `ApplyForce` | `EnhancedPhysicsBody` | `void ApplyForce(Vector3 force)` | `YamaEngine/Physics/PhysicsEngineEnhanced.cs` | 63 |
 | `ApplyForce` | `GravityForce` | `void ApplyForce(ref BodySlot body, float dt)` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 505 |
 | `ApplyForce` | `PhysicsWorldStats` | `void ApplyForce(BodyHandle handle, Vector3 force)` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 1119 |
-| `ApplyForce` | `PipelineStats` | `void ApplyForce(int index, Vector3 force)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1563 |
+| `ApplyForce` | `PipelineStats` | `void ApplyForce(int index, Vector3 force)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1561 |
 | `ApplyForce` | `RagdollBone` | `void ApplyForce(Vector3 force)` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 284 |
 | `ApplyForce` | `RopeSimulationSystem` | `void ApplyForce(int idx, Vector3 force, float dt)` | `YamaEngine/Physics/RopeSimulationSystem.cs` | 409 |
 | `ApplyForce` | `SoftBodyPhysicsSystem` | `void ApplyForce(int index, Vector3 force)` | `YamaEngine/Physics/SoftBodyPhysicsSystem.cs` | 580 |
@@ -359,7 +359,7 @@
 | `ApplyToDescriptor` | `PhysicsMaterial` | `void ApplyToDescriptor(BodyDescriptor descriptor)` | `YamaEngine/Physics/PhysicsMaterial.cs` | 291 |
 | `ApplyToWorld` | `SmartEdgeFilterSettings` | `static void ApplyToWorld(PhysicsWorld world, float angleThresholdRadians, bool enableFilter = true)` | `YamaEngine/Physics/Innovations/SmartEdgeFilterSettings.cs` | 41 |
 | `ApplyTorque` | `PhysicsWorldStats` | `void ApplyTorque(BodyHandle handle, Vector3 torque)` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 1129 |
-| `ApplyTorque` | `PipelineStats` | `void ApplyTorque(int index, Vector3 torque)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1570 |
+| `ApplyTorque` | `PipelineStats` | `void ApplyTorque(int index, Vector3 torque)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1568 |
 | `ApplyTorque` | `RagdollBone` | `void ApplyTorque(Vector3 torque)` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 318 |
 | `ApplyTorque` | `RigidBodyDynamics` | `static void ApplyTorque(ref Vector3 torqueAccum, Vector3 torque)` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 277 |
 | `ApplyTorqueImpulse` | `RigidBody` | `void ApplyTorqueImpulse(Vector3 impulse)` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 125 |
@@ -386,7 +386,7 @@
 | `AvgSpeed` | `SerializedStats` | `float AvgSpeed` | `YamaEngine/Physics/PhysicsSerialization.cs` | 341 |
 | `AvgTimeMs` | `ContinuousCollisionDetector` | `double AvgTimeMs` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 185 |
 | `AvgTimeMs` | `ProfileEntry` | `double AvgTimeMs` | `YamaEngine/Physics/PhysicsProfiler.cs` | 71 |
-| `AvgUtilization` | `JobSystemMonitor` | `double AvgUtilization` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1763 |
+| `AvgUtilization` | `JobSystemMonitor` | `double AvgUtilization` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1762 |
 | `AvgValue` | `CounterEntry` | `double AvgValue` | `YamaEngine/Physics/PhysicsProfiler.cs` | 137 |
 | `Axis` | `ForceFieldShape` | `Vector3 Axis` | `YamaEngine/Physics/ForceFieldSystem.cs` | 114 |
 | `Axis` | `PhysicsVector3` | `static PhysicsVector3 Axis(PhysicsVector3 from, PhysicsVector3 to)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 222 |
@@ -514,7 +514,7 @@
 | `BodyCount` | `PhysicsWorldReal` | `int BodyCount` | `YamaEngine/Physics/PhysicsWorldReal.cs` | 147 |
 | `BodyCount` | `PhysicsWorldStats` | `int BodyCount` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 309 |
 | `BodyCount` | `PhysicsWorldSystem` | `int BodyCount` | `YamaEngine/Physics/PhysicsSystem.cs` | 175 |
-| `BodyCount` | `PipelineStats` | `int BodyCount` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1365 |
+| `BodyCount` | `PipelineStats` | `int BodyCount` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1363 |
 | `BodyCount` | `SerializationResult` | `int BodyCount` | `YamaEngine/Physics/PhysicsSerialization.cs` | 121 |
 | `BodyCount` | `SerializedStats` | `int BodyCount` | `YamaEngine/Physics/PhysicsSerialization.cs` | 333 |
 | `BodyCount` | `WindFieldSystem` | `int BodyCount` | `YamaEngine/Physics/WindFieldSystem.cs` | 373 |
@@ -642,7 +642,7 @@
 | `BroadphaseScope` | `PhysicsProfilerExtensions` | `static ProfileScope BroadphaseScope(this PhysicsProfiler p)` | `YamaEngine/Physics/PhysicsProfiler.cs` | 766 |
 | `BroadphaseThreshold` | `PerformanceWarningConfig` | `double BroadphaseThreshold = 5.0` | `YamaEngine/Physics/PhysicsProfiler.cs` | 614 |
 | `BroadphaseTimeMs` | `DebugStatsSnapshot` | `float BroadphaseTimeMs` | `YamaEngine/Physics/PhysicsDebugger.cs` | 322 |
-| `BroadphaseTimeMs` | `PipelineStats` | `double BroadphaseTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1360 |
+| `BroadphaseTimeMs` | `PipelineStats` | `double BroadphaseTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1358 |
 | `BubbleCount` | `EnhancedFluidStats` | `int BubbleCount` | `YamaEngine/Physics/EnhancedFluidSystem.cs` | 802 |
 | `BufferedEventCount` | `CollisionEventSystem` | `int BufferedEventCount` | `YamaEngine/Physics/UnityCollisionEventsSystem.cs` | 265 |
 | `Build` | `BroadphaseSystem` | `void Build(List<(int id, AABB box)> prims)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 1082 |
@@ -820,7 +820,7 @@
 | `ClearEmitters` | `ParticlePhysicsSystem` | `void ClearEmitters()` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 592 |
 | `ClearEvents` | `ContinuousCollisionDetector` | `void ClearEvents()` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 756 |
 | `ClearFields` | `VelocityApplicationMode` | `void ClearFields()` | `YamaEngine/Physics/PhysicsField.cs` | 972 |
-| `ClearForces` | `PipelineStats` | `void ClearForces()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1577 |
+| `ClearForces` | `PipelineStats` | `void ClearForces()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1575 |
 | `ClearForces` | `RigidBody` | `void ClearForces()` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 258 |
 | `ClearFragments` | `DestructionSystem` | `void ClearFragments()` | `YamaEngine/Physics/DestructionSystem.cs` | 456 |
 | `ClearParticles` | `ParticlePhysicsSystem` | `void ClearParticles()` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 647 |
@@ -1067,7 +1067,7 @@
 | `ContactCount` | `FrameStats` | `int ContactCount` | `YamaEngine/Physics/PhysicsProfiler.cs` | 120 |
 | `ContactCount` | `GroundContactDetection` | `int ContactCount` | `YamaEngine/Physics/RagdollSystem.cs` | 890 |
 | `ContactCount` | `PhysicsWorldStats` | `int ContactCount` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 312 |
-| `ContactCount` | `PipelineStats` | `int ContactCount` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1366 |
+| `ContactCount` | `PipelineStats` | `int ContactCount` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1364 |
 | `ContactCount` | `RagdollPhysicsSystem` | `int ContactCount` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 782 |
 | `ContactCount` | `SelectedBodyInfo` | `int ContactCount` | `YamaEngine/Physics/PhysicsDebugger.cs` | 350 |
 | `ContactCount` | `SerializedStats` | `int ContactCount` | `YamaEngine/Physics/PhysicsSerialization.cs` | 338 |
@@ -1295,7 +1295,7 @@
 | `CurrentRotation` | `ParticleEmitter` | `Quaternion CurrentRotation = Quaternion.Identity` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 297 |
 | `CurrentRpm` | `Engine` | `float CurrentRpm = 800f` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 73 |
 | `CurrentTorque` | `Engine` | `float CurrentTorque` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 76 |
-| `CurrentUtilization` | `JobSystemMonitor` | `double CurrentUtilization` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1762 |
+| `CurrentUtilization` | `JobSystemMonitor` | `double CurrentUtilization` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1761 |
 | `CurrentValue` | `ConstraintDebugData` | `float CurrentValue` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2255 |
 | `CurrentVelocity` | `ParticleEmitter` | `Vector3 CurrentVelocity` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 296 |
 | `Cut` | `RopeSimulationSystem` | `void Cut(int segmentIdx)` | `YamaEngine/Physics/RopeSimulationSystem.cs` | 462 |
@@ -1439,7 +1439,7 @@
 | `Dispose` | `PhysicsWorldReal` | `void Dispose()` | `YamaEngine/Physics/PhysicsWorldReal.cs` | 792 |
 | `Dispose` | `PhysicsWorldStats` | `void Dispose()` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 1175 |
 | `Dispose` | `PhysicsWorldSystem` | `void Dispose()` | `YamaEngine/Physics/PhysicsSystem.cs` | 242 |
-| `Dispose` | `PipelineStats` | `void Dispose()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1596 |
+| `Dispose` | `PipelineStats` | `void Dispose()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1594 |
 | `Dispose` | `ProfileScope` | `void Dispose()` | `YamaEngine/Physics/PhysicsProfiler.cs` | 185 |
 | `Dispose` | `RagdollManager` | `void Dispose()` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 1918 |
 | `Dispose` | `RagdollPhysicsSystem` | `void Dispose()` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 1786 |
@@ -1674,7 +1674,7 @@
 | `Execute` | `JobGraph` | `void Execute()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1251 |
 | `Execute` | `ParallelForJob` | `void Execute()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 140 |
 | `Execute` | `PhysicsDebugConsole` | `string Execute(string input)` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2402 |
-| `Execute` | `SimpleActionJob` | `void Execute()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1746 |
+| `Execute` | `SimpleActionJob` | `void Execute()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1745 |
 | `Execute` | `SleepCheckJob` | `void Execute()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 562 |
 | `Execute` | `UpdateAabbJob` | `void Execute()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 434 |
 | `Expand` | `AABBShape` | `void Expand(PhysicsVector3 v)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 1514 |
@@ -1973,7 +1973,7 @@
 | `GetHeight` | `WaveGenerator` | `float GetHeight(Vector2 position)` | `YamaEngine/Physics/BuoyancySystem.cs` | 1194 |
 | `GetHeightAt` | `RippleField` | `float GetHeightAt(float x, float z)` | `YamaEngine/Physics/EnhancedFluidSystem.cs` | 171 |
 | `GetHeightField` | `RippleField` | `float[] GetHeightField()` | `YamaEngine/Physics/EnhancedFluidSystem.cs` | 205 |
-| `GetHistory` | `JobSystemMonitor` | `double[] GetHistory()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1811 |
+| `GetHistory` | `JobSystemMonitor` | `double[] GetHistory()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1810 |
 | `GetInduction` | `ElectromagneticInductionCalculator` | `ElectromagneticInduction? GetInduction(int bodyId)` | `YamaEngine/Physics/MagnetismSystem.cs` | 877 |
 | `GetInertiaTensor` | `ShapeContainer` | `Matrix4x4 GetInertiaTensor()` | `YamaEngine/Physics/ShapeDatabase.cs` | 954 |
 | `GetInterpolatedPosition` | `RigidbodyComponent` | `Vector3 GetInterpolatedPosition(float t)` | `YamaEngine/Physics/UnityRigidbodySystem.cs` | 404 |
@@ -2386,7 +2386,7 @@
 | `IntegrateRK4` | `RigidBodyDynamics` | `static void IntegrateRK4(ref Vector3 position, ref Vector3 velocity,` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 211 |
 | `IntegrateSemiImplicitEuler` | `RigidBodyDynamics` | `static void IntegrateSemiImplicitEuler(ref Vector3 position, ref Quaternion orientation,` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 158 |
 | `IntegrateTimeMs` | `DebugStatsSnapshot` | `float IntegrateTimeMs` | `YamaEngine/Physics/PhysicsDebugger.cs` | 325 |
-| `IntegrateTimeMs` | `PipelineStats` | `double IntegrateTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1363 |
+| `IntegrateTimeMs` | `PipelineStats` | `double IntegrateTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1361 |
 | `IntegrateVerlet` | `RigidBodyDynamics` | `static void IntegrateVerlet(ref Vector3 position, ref Vector3 velocity,` | `YamaEngine/Physics/RigidBodyDynamics.cs` | 196 |
 | `IntegrationMs` | `FrameStats` | `double IntegrationMs` | `YamaEngine/Physics/PhysicsProfiler.cs` | 116 |
 | `IntegrationScope` | `PhysicsProfilerExtensions` | `static ProfileScope IntegrationScope(this PhysicsProfiler p)` | `YamaEngine/Physics/PhysicsProfiler.cs` | 775 |
@@ -2609,8 +2609,8 @@
 | `JobGraph` | `JobGraph` | `JobGraph(PhysicsJobSystem system)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1223 |
 | `JobName` | `ParallelForJob` | `string JobName` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 127 |
 | `JobNode` | `JobNode` | `JobNode(IPhysicsJob job)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1207 |
-| `JobScheduler` | `JobScheduler` | `JobScheduler(PhysicsJobSystem system)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1638 |
-| `JobSystemMonitor` | `JobSystemMonitor` | `JobSystemMonitor(PhysicsJobSystem system)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1767 |
+| `JobScheduler` | `JobScheduler` | `JobScheduler(PhysicsJobSystem system)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1637 |
+| `JobSystemMonitor` | `JobSystemMonitor` | `JobSystemMonitor(PhysicsJobSystem system)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1766 |
 | `JobsExecuted` | `PhysicsWorker` | `long JobsExecuted` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 610 |
 | `JointBroken` | `RagdollSnapshot` | `bool[] JointBroken` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 2046 |
 | `JointParams` | `RagdollBone` | `Dictionary<string, float> JointParams = new Dictionary<string, float>()` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 142 |
@@ -2731,7 +2731,7 @@
 | `LinearDamping` | `IntegrateVelocityJob` | `float LinearDamping` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 472 |
 | `LinearDamping` | `NativeBodyCreationSettings` | `float LinearDamping` | `YamaEngine/Physics/JoltPhysicsBridge.cs` | 118 |
 | `LinearDamping` | `PhysicsBodyInfo` | `float LinearDamping = 0.05f` | `YamaEngine/Physics/PhysicsSerialization.cs` | 2258 |
-| `LinearDamping` | `PhysicsPipeline` | `float LinearDamping = 0.01f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1348 |
+| `LinearDamping` | `PhysicsPipeline` | `float LinearDamping = 0.01f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1346 |
 | `LinearDamping` | `RagdollBone` | `float LinearDamping = 0.05f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 174 |
 | `LinearDamping` | `RagdollConfig` | `float LinearDamping = 0.05f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 517 |
 | `LinearDamping` | `RigidBody` | `float LinearDamping` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 103 |
@@ -2741,7 +2741,7 @@
 | `LinearLimitMax` | `UnityConfigurableJoint` | `Vector3 LinearLimitMax` | `YamaEngine/Physics/UnityJointSystem.cs` | 374 |
 | `LinearLimitMin` | `UnityConfigurableJoint` | `Vector3 LinearLimitMin` | `YamaEngine/Physics/UnityJointSystem.cs` | 371 |
 | `LinearLowerLimitX` | `Dof6SpringConstraint` | `float LinearLowerLimitX = float.MinValue, LinearLowerLimitY = float.MinValue, LinearLowerLimitZ = float.MinValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1123 |
-| `LinearSleepThreshold` | `PhysicsPipeline` | `float LinearSleepThreshold = 0.05f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1350 |
+| `LinearSleepThreshold` | `PhysicsPipeline` | `float LinearSleepThreshold = 0.05f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1348 |
 | `LinearSleepThreshold` | `RagdollConfig` | `float LinearSleepThreshold = 0.1f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 493 |
 | `LinearSleepThreshold` | `SleepManager` | `float LinearSleepThreshold = 0.05f;     // m/s` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1685 |
 | `LinearSleepThreshold` | `SleepSettings` | `float LinearSleepThreshold` | `YamaEngine/Physics/RigidBodyDynamicsReal.cs` | 762 |
@@ -2994,7 +2994,7 @@
 | `MaxTorque` | `GearConstraint` | `float MaxTorque = float.MaxValue` | `YamaEngine/Physics/CollisionSolverReal.cs` | 1242 |
 | `MaxTravel` | `RaycastSuspension` | `float MaxTravel = 0.5f` | `YamaEngine/Physics/VehiclePhysics.cs` | 152 |
 | `MaxTrianglesPerSubMesh` | `CollisionCookingOptions` | `int MaxTrianglesPerSubMesh = 256` | `YamaEngine/Physics/CollisionBaker.cs` | 56 |
-| `MaxUtilization` | `JobSystemMonitor` | `double MaxUtilization` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1764 |
+| `MaxUtilization` | `JobSystemMonitor` | `double MaxUtilization` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1763 |
 | `MaxValue` | `CounterEntry` | `long MaxValue` | `YamaEngine/Physics/PhysicsProfiler.cs` | 134 |
 | `MaxVelocity` | `FluidConfig` | `float MaxVelocity` | `YamaEngine/Physics/FluidParticleSystem.cs` | 192 |
 | `MaxVelocityCorrection` | `StabilityParams` | `float MaxVelocityCorrection` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1359 |
@@ -3131,7 +3131,7 @@
 | `Name` | `SerializedMaterial` | `string Name = string.Empty` | `YamaEngine/Physics/PhysicsSerialization.cs` | 257 |
 | `Name` | `SerializedShape` | `string Name = string.Empty` | `YamaEngine/Physics/PhysicsSerialization.cs` | 211 |
 | `Name` | `ShapeExportData` | `string? Name` | `YamaEngine/Physics/ShapeDatabase.cs` | 723 |
-| `Name` | `SimpleActionJob` | `string Name` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1737 |
+| `Name` | `SimpleActionJob` | `string Name` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1736 |
 | `Name` | `SleepCheckJob` | `string Name` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 559 |
 | `Name` | `TankExtension` | `string Name` | `YamaEngine/Physics/VehiclePhysics.cs` | 834 |
 | `Name` | `UpdateAabbJob` | `string Name` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 431 |
@@ -3145,7 +3145,7 @@
 | `NarrowphaseScope` | `PhysicsProfilerExtensions` | `static ProfileScope NarrowphaseScope(this PhysicsProfiler p)` | `YamaEngine/Physics/PhysicsProfiler.cs` | 769 |
 | `NarrowphaseThreshold` | `PerformanceWarningConfig` | `double NarrowphaseThreshold = 8.0` | `YamaEngine/Physics/PhysicsProfiler.cs` | 615 |
 | `NarrowphaseTimeMs` | `DebugStatsSnapshot` | `float NarrowphaseTimeMs` | `YamaEngine/Physics/PhysicsDebugger.cs` | 323 |
-| `NarrowphaseTimeMs` | `PipelineStats` | `double NarrowphaseTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1361 |
+| `NarrowphaseTimeMs` | `PipelineStats` | `double NarrowphaseTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1359 |
 | `NativeHandle` | `PhysicsWorld` | `PhysicsSystemHandle NativeHandle` | `YamaEngine/Physics/PhysicsWorld.cs` | 69 |
 | `NativeHandle` | `PhysicsWorldReal` | `YamaEngine.Physics.PhysicsSystemHandle NativeHandle` | `YamaEngine/Physics/PhysicsWorldReal.cs` | 162 |
 | `NativeId` | `Constraint` | `uint NativeId` | `YamaEngine/Physics/Constraints.cs` | 60 |
@@ -3270,7 +3270,7 @@
 | `Orientations` | `BroadphaseJob` | `Quaternion[] Orientations = Array.Empty<Quaternion>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 226 |
 | `Orientations` | `IntegrateIslandJob` | `Quaternion[] Orientations` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 155 |
 | `Orientations` | `IntegratePositionJob` | `Quaternion[] Orientations = Array.Empty<Quaternion>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 505 |
-| `Orientations` | `PipelineStats` | `ReadOnlySpan<Quaternion> Orientations` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1542 |
+| `Orientations` | `PipelineStats` | `ReadOnlySpan<Quaternion> Orientations` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1540 |
 | `Orientations` | `RagdollSnapshot` | `Quaternion[] Orientations` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 2043 |
 | `Orientations` | `UpdateAabbJob` | `Quaternion[] Orientations = Array.Empty<Quaternion>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 423 |
 | `Origin` | `GizmoArrow` | `Vector3 Origin` | `YamaEngine/Physics/ForceFieldSystem.cs` | 902 |
@@ -3357,7 +3357,7 @@
 | `Pause` | `RagdollPhysicsSystem` | `void Pause()` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 969 |
 | `PauseScene` | `PhysicsSceneManager` | `void PauseScene(PhysicsSceneHandle handle)` | `YamaEngine/Physics/UnityPhysicsSceneSystem.cs` | 337 |
 | `PeakMemoryBytes` | `PhysicsProfiler` | `long PeakMemoryBytes` | `YamaEngine/Physics/PhysicsProfiler.cs` | 231 |
-| `PeakQueueLength` | `JobSystemMonitor` | `int PeakQueueLength` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1765 |
+| `PeakQueueLength` | `JobSystemMonitor` | `int PeakQueueLength` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1764 |
 | `PendingJobCount` | `PhysicsJobSystem` | `int PendingJobCount` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 831 |
 | `Penetration` | `CCDHit` | `float Penetration` | `YamaEngine/Physics/CCDSystem.cs` | 62 |
 | `Penetration` | `CharacterCollisionInfo` | `float Penetration` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 285 |
@@ -3411,7 +3411,7 @@
 | `PhysicsMatrix4x4` | `PhysicsMatrix4x4` | `PhysicsMatrix4x4(` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 600 |
 | `PhysicsMatrix4x4` | `PhysicsMatrix4x4` | `static readonly PhysicsMatrix4x4 Identity = new PhysicsMatrix4x4(` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 747 |
 | `PhysicsOptimizationSystem` | `SpatialHash` | `PhysicsOptimizationSystem(float hashCellSize = 4f)` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1336 |
-| `PhysicsPipeline` | `PipelineStats` | `PhysicsPipeline(PhysicsJobSystem jobSystem)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1371 |
+| `PhysicsPipeline` | `PipelineStats` | `PhysicsPipeline(PhysicsJobSystem jobSystem)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1369 |
 | `PhysicsProfiler` | `PhysicsProfiler` | `PhysicsProfiler(int maxFrameHistory = 300)` | `YamaEngine/Physics/PhysicsProfiler.cs` | 234 |
 | `PhysicsQuaternion` | `PhysicsQuaternion` | `PhysicsQuaternion(float x, float y, float z, float w)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 336 |
 | `PhysicsQuaternion` | `PhysicsQuaternion` | `PhysicsQuaternion(Quaternion q)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 339 |
@@ -3571,7 +3571,7 @@
 | `Positions` | `IntegrateIslandJob` | `Vector3[] Positions` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 154 |
 | `Positions` | `IntegratePositionJob` | `Vector3[] Positions = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 504 |
 | `Positions` | `ParticleData` | `Vector3[] Positions` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 196 |
-| `Positions` | `PipelineStats` | `ReadOnlySpan<Vector3> Positions` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1541 |
+| `Positions` | `PipelineStats` | `ReadOnlySpan<Vector3> Positions` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1539 |
 | `Positions` | `RagdollSnapshot` | `Vector3[] Positions` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 2042 |
 | `Positions` | `UpdateAabbJob` | `Vector3[] Positions = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 422 |
 | `Precision` | `CcdConfig` | `float Precision = 0.9f` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 61 |
@@ -3599,7 +3599,7 @@
 | `Priority` | `IntegratePositionJob` | `JobPriority Priority` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 512 |
 | `Priority` | `IntegrateVelocityJob` | `JobPriority Priority` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 476 |
 | `Priority` | `ParallelForJob` | `readonly JobPriority Priority` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 130 |
-| `Priority` | `SimpleActionJob` | `JobPriority Priority` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1738 |
+| `Priority` | `SimpleActionJob` | `JobPriority Priority` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1737 |
 | `Priority` | `SleepCheckJob` | `JobPriority Priority` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 560 |
 | `Priority` | `UpdateAabbJob` | `JobPriority Priority` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 432 |
 | `ProfileEntry` | `ProfileEntry` | `ProfileEntry(string name, ProfileSectionType type)` | `YamaEngine/Physics/PhysicsProfiler.cs` | 75 |
@@ -3848,7 +3848,7 @@
 | `Reset` | `CharacterControllerSystem` | `void Reset()` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 581 |
 | `Reset` | `CounterEntry` | `void Reset()` | `YamaEngine/Physics/PhysicsProfiler.cs` | 155 |
 | `Reset` | `JobStats` | `void Reset()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 77 |
-| `Reset` | `JobSystemMonitor` | `void Reset()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1800 |
+| `Reset` | `JobSystemMonitor` | `void Reset()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1799 |
 | `Reset` | `PhysicsProfiler` | `void Reset()` | `YamaEngine/Physics/PhysicsProfiler.cs` | 518 |
 | `Reset` | `PhysicsWorldReal` | `void Reset()` | `YamaEngine/Physics/PhysicsWorldReal.cs` | 811 |
 | `Reset` | `ProfileEntry` | `void Reset()` | `YamaEngine/Physics/PhysicsProfiler.cs` | 94 |
@@ -4102,7 +4102,7 @@
 | `SceneFilter` | `PhysicsSceneManager` | `SceneCollisionFilter SceneFilter` | `YamaEngine/Physics/UnityPhysicsSceneSystem.cs` | 263 |
 | `SceneFilter` | `RaycastSystem` | `SceneCollisionFilter? SceneFilter` | `YamaEngine/Physics/UnityRaycastSystem.cs` | 119 |
 | `Schedule` | `PhysicsJobBatch` | `void Schedule(IPhysicsJob job)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 713 |
-| `ScheduleIslandIntegration` | `JobScheduler` | `void ScheduleIslandIntegration(List<(int islandId, int bodyCount)> islands,` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1644 |
+| `ScheduleIslandIntegration` | `JobScheduler` | `void ScheduleIslandIntegration(List<(int islandId, int bodyCount)> islands,` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1643 |
 | `Scope` | `GlobalProfiler` | `static ProfileScope Scope(string name, ProfileSectionType type = ProfileSectionType.Custom)` | `YamaEngine/Physics/PhysicsProfiler.cs` | 815 |
 | `ScreenSize` | `BodyLODInfo` | `float ScreenSize` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1010 |
 | `ScreenSizeBasedLOD` | `LODConfig` | `bool ScreenSizeBasedLOD = false` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 944 |
@@ -4134,10 +4134,10 @@
 | `SetAngularVelocity` | `PhysicsWorld` | `void SetAngularVelocity(uint bodyId, Vector3 velocity)` | `YamaEngine/Physics/PhysicsWorld.cs` | 378 |
 | `SetAnimTarget` | `RagdollPhysicsSystem` | `void SetAnimTarget(Dictionary<RagdollBoneType, Quaternion> targetRotations, float weight)` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 1739 |
 | `SetBasis` | `PhysicsMatrix3x3` | `static PhysicsMatrix3x3 SetBasis(PhysicsVector3 col0, PhysicsVector3 col1, PhysicsVector3 col2)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 575 |
-| `SetBodies` | `PipelineStats` | `void SetBodies(int count)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1377 |
+| `SetBodies` | `PipelineStats` | `void SetBodies(int count)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1375 |
 | `SetBodyCount` | `PhysicsProfiler` | `void SetBodyCount(int count)` | `YamaEngine/Physics/PhysicsProfiler.cs` | 401 |
 | `SetBodyImportant` | `PhysicsOptimizationSystem` | `void SetBodyImportant(int bodyId, bool important)` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1059 |
-| `SetBodyState` | `PipelineStats` | `void SetBodyState(int index, Vector3 pos, Quaternion rot, Vector3 vel,` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1550 |
+| `SetBodyState` | `PipelineStats` | `void SetBodyState(int index, Vector3 pos, Quaternion rot, Vector3 vel,` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1548 |
 | `SetBoneTransform` | `RagdollController` | `void SetBoneTransform(string boneName, PhysicsTransform transform)` | `YamaEngine/Physics/RagdollSystem.cs` | 719 |
 | `SetBrake` | `VehiclePhysicsSystem` | `void SetBrake(float brake)` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 419 |
 | `SetCellSize` | `BroadphaseSystem` | `void SetCellSize(Vector3 size)` | `YamaEngine/Physics/BroadphaseSystem.cs` | 968 |
@@ -4317,7 +4317,7 @@
 | `Shutdown` | `JoltBridge` | `static void Shutdown()` | `YamaEngine/Physics/JoltPhysicsBridge.cs` | 913 |
 | `Shutdown` | `PhysXPhysicsSystem` | `void Shutdown()` | `YamaEngine/Physics/PhysXIntegration.cs` | 483 |
 | `Shutdown` | `PhysicsJobSystem` | `void Shutdown()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 884 |
-| `SimpleActionJob` | `SimpleActionJob` | `SimpleActionJob(string name, Action action)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1740 |
+| `SimpleActionJob` | `SimpleActionJob` | `SimpleActionJob(string name, Action action)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1739 |
 | `SimpleMove` | `UnityCharacterController` | `void SimpleMove(Vector2 input, bool run, float dt, Vector3 gravity)` | `YamaEngine/Physics/UnityCharacterController.cs` | 316 |
 | `Simplex` | `GJKResult` | `GJKSimplex Simplex` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 1029 |
 | `SimplifyConvexHull` | `SimplifyStrategy` | `static Vector3[] SimplifyConvexHull(Vector3[] vertices, int targetCount)` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 2000 |
@@ -4344,9 +4344,9 @@
 | `SleepMode` | `RigidbodyComponent` | `RigidbodySleepMode SleepMode` | `YamaEngine/Physics/UnityRigidbodySystem.cs` | 250 |
 | `SleepScope` | `PhysicsProfilerExtensions` | `static ProfileScope SleepScope(this PhysicsProfiler p)` | `YamaEngine/Physics/PhysicsProfiler.cs` | 778 |
 | `SleepTime` | `ParticleSystemConfig` | `float SleepTime` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 92 |
-| `SleepTime` | `PhysicsPipeline` | `float SleepTime = 1f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1352 |
+| `SleepTime` | `PhysicsPipeline` | `float SleepTime = 1f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1350 |
 | `SleepTime` | `SleepCheckJob` | `float SleepTime = 1f` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 556 |
-| `SleepTimeMs` | `PipelineStats` | `double SleepTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1364 |
+| `SleepTimeMs` | `PipelineStats` | `double SleepTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1362 |
 | `SleepTimeRequired` | `PhysicsEngineEnhanced` | `float SleepTimeRequired` | `YamaEngine/Physics/PhysicsEngineEnhanced.cs` | 117 |
 | `SleepTimeThreshold` | `PhysicsWorldV2Settings` | `float SleepTimeThreshold = 1.0f` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 65 |
 | `SleepTimeThreshold` | `RagdollConfig` | `float SleepTimeThreshold = 1f` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 495 |
@@ -4364,12 +4364,12 @@
 | `SleepVelocity` | `ParticleSystemConfig` | `float SleepVelocity` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 91 |
 | `SleepVelocityThreshold` | `PhysicsEngineEnhanced` | `float SleepVelocityThreshold` | `YamaEngine/Physics/PhysicsEngineEnhanced.cs` | 115 |
 | `SleepVelocityThreshold` | `UnityClothSettings` | `float SleepVelocityThreshold = 0.1f` | `YamaEngine/Physics/UnityClothSystem.cs` | 192 |
-| `Sleeping` | `PipelineStats` | `ReadOnlySpan<bool> Sleeping` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1547 |
+| `Sleeping` | `PipelineStats` | `ReadOnlySpan<bool> Sleeping` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1545 |
 | `Sleeping` | `SleepCheckJob` | `bool[] Sleeping = Array.Empty<bool>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 552 |
 | `SleepingBodyCount` | `DebugStatsSnapshot` | `int SleepingBodyCount` | `YamaEngine/Physics/PhysicsDebugger.cs` | 309 |
 | `SleepingBodyCount` | `PhysicsWorldStats` | `int SleepingBodyCount` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 311 |
 | `SleepingBodyCount` | `SerializedStats` | `int SleepingBodyCount` | `YamaEngine/Physics/PhysicsSerialization.cs` | 335 |
-| `SleepingCount` | `PipelineStats` | `int SleepingCount` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1367 |
+| `SleepingCount` | `PipelineStats` | `int SleepingCount` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1365 |
 | `SleepingCount` | `SleepManager` | `int SleepingCount` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1706 |
 | `Slerp` | `PhysicsQuaternion` | `static PhysicsQuaternion Slerp(PhysicsQuaternion a, PhysicsQuaternion b, float t)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 429 |
 | `Slerp` | `PhysicsVector3` | `static PhysicsVector3 Slerp(PhysicsVector3 a, PhysicsVector3 b, float t)` | `YamaEngine/Physics/CollisionDetectionReal.cs` | 187 |
@@ -4451,7 +4451,7 @@
 | `SolverHingeConstraint` | `SolverHingeConstraint` | `SolverHingeConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 694 |
 | `SolverIterations` | `ClothSimulationSystem` | `int SolverIterations` | `YamaEngine/Physics/ClothSimulationSystem.cs` | 92 |
 | `SolverIterations` | `PhysicsEngineEnhanced` | `int SolverIterations` | `YamaEngine/Physics/PhysicsEngineEnhanced.cs` | 113 |
-| `SolverIterations` | `PhysicsPipeline` | `int SolverIterations = 8` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1354 |
+| `SolverIterations` | `PhysicsPipeline` | `int SolverIterations = 8` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1352 |
 | `SolverIterations` | `RagdollConfig` | `int SolverIterations = 10` | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 496 |
 | `SolverIterations` | `UnityClothSettings` | `int SolverIterations = 5` | `YamaEngine/Physics/UnityClothSystem.cs` | 180 |
 | `SolverMs` | `FrameStats` | `double SolverMs` | `YamaEngine/Physics/PhysicsProfiler.cs` | 115 |
@@ -4459,7 +4459,7 @@
 | `SolverSliderConstraint` | `SolverSliderConstraint` | `SolverSliderConstraint(int bodyA, int bodyB,` | `YamaEngine/Physics/CollisionSolverReal.cs` | 822 |
 | `SolverThreshold` | `PerformanceWarningConfig` | `double SolverThreshold = 6.0` | `YamaEngine/Physics/PhysicsProfiler.cs` | 616 |
 | `SolverTimeMs` | `DebugStatsSnapshot` | `float SolverTimeMs` | `YamaEngine/Physics/PhysicsDebugger.cs` | 324 |
-| `SolverTimeMs` | `PipelineStats` | `double SolverTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1362 |
+| `SolverTimeMs` | `PipelineStats` | `double SolverTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1360 |
 | `SolverTolerance` | `JacobianSolver` | `float SolverTolerance` | `YamaEngine/Physics/ConstraintSystem.cs` | 1187 |
 | `Sources` | `MagnetismSystem` | `IReadOnlyList<MagneticSource> Sources` | `YamaEngine/Physics/MagnetismSystem.cs` | 243 |
 | `Spacing` | `ClothConfig` | `float Spacing = 0.1f` | `YamaEngine/Physics/ClothDestructionSystem.cs` | 105 |
@@ -4563,7 +4563,7 @@
 | `Stats` | `DebugSnapshot` | `DebugStatsSnapshot Stats` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2303 |
 | `Stats` | `PhysicsJobSystem` | `ref JobStats Stats` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 812 |
 | `Stats` | `PhysicsSceneData` | `SerializedStats? Stats` | `YamaEngine/Physics/PhysicsSerialization.cs` | 204 |
-| `Stats` | `PipelineStats` | `PipelineStats Stats` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1369 |
+| `Stats` | `PipelineStats` | `PipelineStats Stats` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1367 |
 | `StatsPosition` | `PhysicsDebugOverlay` | `Vector2 StatsPosition` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2333 |
 | `SteerAngle` | `WheelComponent` | `float SteerAngle` | `YamaEngine/Physics/VehiclePhysics.cs` | 273 |
 | `SteerSpeed` | `VehiclePhysicsSystem` | `float SteerSpeed = 3f;            // 转向回正速度` | `YamaEngine/Physics/VehiclePhysicsSystem.cs` | 154 |
@@ -4579,7 +4579,7 @@
 | `Step` | `PhysicsWorldReal` | `void Step(float dt)` | `YamaEngine/Physics/PhysicsWorldReal.cs` | 283 |
 | `Step` | `PhysicsWorldStats` | `void Step(float deltaTime)` | `YamaEngine/Physics/PhysicsWorldV2.cs` | 437 |
 | `Step` | `PhysicsWorldSystem` | `void Step(float dt)` | `YamaEngine/Physics/PhysicsSystem.cs` | 191 |
-| `Step` | `PipelineStats` | `void Step(float dt)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1408 |
+| `Step` | `PipelineStats` | `void Step(float dt)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1406 |
 | `Step` | `RopeSimulationSystem` | `void Step(float dt)` | `YamaEngine/Physics/RopeSimulationSystem.cs` | 200 |
 | `Step` | `SPHSimulator` | `void Step(float dt)` | `YamaEngine/Physics/FluidParticleSystem.cs` | 323 |
 | `Step` | `SoftBodyPhysicsSystem` | `void Step(float deltaTime)` | `YamaEngine/Physics/SoftBodyPhysicsSystem.cs` | 231 |
@@ -4621,7 +4621,7 @@
 | `StopDistance` | `AICharacterController` | `float StopDistance` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2221 |
 | `StopRagdoll` | `RagdollController` | `void StopRagdoll()` | `YamaEngine/Physics/RagdollSystem.cs` | 645 |
 | `StopRecording` | `CharacterInputRecorder` | `void StopRecording()` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2410 |
-| `Strategy` | `JobScheduler` | `ScheduleStrategy Strategy` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1626 |
+| `Strategy` | `JobScheduler` | `ScheduleStrategy Strategy` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1625 |
 | `Strength` | `BuoyancyForceField` | `float Strength` | `YamaEngine/Physics/BuoyancySystem.cs` | 342 |
 | `Strength` | `ForceField` | `float Strength` | `YamaEngine/Physics/PhysicsField.cs` | 312 |
 | `Strength` | `ForceFieldComponent` | `float Strength` | `YamaEngine/Physics/ForceFieldSystem.cs` | 318 |
@@ -4700,7 +4700,7 @@
 | `Target` | `AICharacterController` | `Vector3 Target` | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2219 |
 | `Target` | `JointDrive` | `float Target` | `YamaEngine/Physics/UnityJointSystem.cs` | 51 |
 | `Target` | `PerformanceTargetChecker` | `PerformanceTarget Target` | `YamaEngine/Physics/PhysicsProfiler.cs` | 948 |
-| `TargetBatchSize` | `JobScheduler` | `int TargetBatchSize` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1632 |
+| `TargetBatchSize` | `JobScheduler` | `int TargetBatchSize` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1631 |
 | `TargetBodyCount` | `PerformanceTarget` | `int TargetBodyCount = 5000` | `YamaEngine/Physics/PhysicsProfiler.cs` | 911 |
 | `TargetBodyMask` | `ForceFieldComponent` | `uint TargetBodyMask` | `YamaEngine/Physics/ForceFieldSystem.cs` | 351 |
 | `TargetBroadphase` | `PerformanceTarget` | `double TargetBroadphase = 2.0` | `YamaEngine/Physics/PhysicsProfiler.cs` | 907 |
@@ -4818,7 +4818,7 @@
 | `TotalTimeMs` | `FrameStats` | `double TotalTimeMs` | `YamaEngine/Physics/PhysicsProfiler.cs` | 112 |
 | `TotalTimeMs` | `JobStats` | `double TotalTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 69 |
 | `TotalTimeMs` | `PhysicsJobBatch` | `double TotalTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 705 |
-| `TotalTimeMs` | `PipelineStats` | `double TotalTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1359 |
+| `TotalTimeMs` | `PipelineStats` | `double TotalTimeMs` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1357 |
 | `TotalTimeMs` | `ProfileEntry` | `double TotalTimeMs` | `YamaEngine/Physics/PhysicsProfiler.cs` | 65 |
 | `TotalTorqueApplied` | `BuoyancySystem` | `float TotalTorqueApplied` | `YamaEngine/Physics/BuoyancySystem.cs` | 994 |
 | `TotalTorqueApplied` | `MagnetismSystem` | `float TotalTorqueApplied` | `YamaEngine/Physics/MagnetismSystem.cs` | 248 |
@@ -4959,7 +4959,7 @@
 | `Update` | `FlyingVehicleExtension` | `void Update(WheeledVehicleComponent vehicle, float dt)` | `YamaEngine/Physics/VehiclePhysics.cs` | 862 |
 | `Update` | `ForceFieldSystem` | `void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/Physics/ForceFieldSystem.cs` | 721 |
 | `Update` | `GroundContactDetection` | `void Update(float dt)` | `YamaEngine/Physics/RagdollSystem.cs` | 814 |
-| `Update` | `JobSystemMonitor` | `void Update()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1774 |
+| `Update` | `JobSystemMonitor` | `void Update()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1773 |
 | `Update` | `MagnetismSystem` | `void Update(float dt, Func<int, (Vector3 pos, Quaternion rot, Vector3 vel)> getState,` | `YamaEngine/Physics/MagnetismSystem.cs` | 441 |
 | `Update` | `MotorcycleExtension` | `void Update(WheeledVehicleComponent vehicle, float dt)` | `YamaEngine/Physics/VehiclePhysics.cs` | 811 |
 | `Update` | `NarrowphaseSystem` | `bool Update(ref Vector3 dir)` | `YamaEngine/Physics/NarrowphaseSystem.cs` | 696 |
@@ -5062,7 +5062,7 @@
 | `Velocities` | `IntegratePositionJob` | `Vector3[] Velocities = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 506 |
 | `Velocities` | `IntegrateVelocityJob` | `Vector3[] Velocities = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 464 |
 | `Velocities` | `ParticleData` | `Vector3[] Velocities` | `YamaEngine/Physics/ParticlePhysicsSystem.cs` | 197 |
-| `Velocities` | `PipelineStats` | `ReadOnlySpan<Vector3> Velocities` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1543 |
+| `Velocities` | `PipelineStats` | `ReadOnlySpan<Vector3> Velocities` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1541 |
 | `Velocities` | `SleepCheckJob` | `Vector3[] Velocities = Array.Empty<Vector3>()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 549 |
 | `Velocity` | `BodyDebugData` | `Vector3 Velocity` | `YamaEngine/Physics/PhysicsDebugger.cs` | 2198 |
 | `Velocity` | `CharacterController` | `Vector3 Velocity` | `YamaEngine/Physics/CharacterController.cs` | 181 |
@@ -5155,7 +5155,7 @@
 | `WaitIdle` | `PhysicsJobSystem` | `int WaitIdle(int timeoutMs = 10000)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1096 |
 | `WaitIdle` | `PhysicsJobSystem` | `bool WaitIdle(TimeSpan timeout)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1109 |
 | `Wake` | `PhysicsWorker` | `void Wake()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 629 |
-| `WakeAll` | `PipelineStats` | `void WakeAll()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1587 |
+| `WakeAll` | `PipelineStats` | `void WakeAll()` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1585 |
 | `WakeOnCollision` | `SleepManager` | `void WakeOnCollision(RigidBody bodyA, RigidBody bodyB)` | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 1821 |
 | `WakeUp` | `EnhancedPhysicsBody` | `void WakeUp()` | `YamaEngine/Physics/PhysicsEngineEnhanced.cs` | 73 |
 | `WakeUp` | `PhysXWorld` | `void WakeUp(IntPtr actor)` | `YamaEngine/Physics/PhysXIntegration.cs` | 420 |
@@ -5379,7 +5379,7 @@
 | `new` | `PhysicsMaterialPresets` | `static readonly PhysicsMaterial Sponge = new("Sponge", 0.7f, 0.1f, 50f,` | `YamaEngine/Physics/PhysicsMaterial.cs` | 458 |
 | `new` | `PhysicsMaterialPresets` | `static readonly PhysicsMaterial Frictionless = new("Frictionless", 0f, 0f, 1000f,` | `YamaEngine/Physics/PhysicsMaterial.cs` | 462 |
 | `new` | `PhysicsMaterialPresets` | `static readonly PhysicsMaterial Bouncy = new("Bouncy", 0.3f, 1.0f, 1200f,` | `YamaEngine/Physics/PhysicsMaterial.cs` | 468 |
-| `new` | `PhysicsPipeline` | `Vector3 Gravity = new(0, -9.81f, 0)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1347 |
+| `new` | `PhysicsPipeline` | `Vector3 Gravity = new(0, -9.81f, 0)` | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1345 |
 | `new` | `PhysicsSceneData` | `Vector3 Gravity = new(0, -9.81f, 0)` | `YamaEngine/Physics/PhysicsSerialization.cs` | 194 |
 | `new` | `PhysicsSceneData` | `List<SerializedShape> Shapes = new()` | `YamaEngine/Physics/PhysicsSerialization.cs` | 197 |
 | `new` | `PhysicsSceneData` | `List<SerializedMaterial> Materials = new()` | `YamaEngine/Physics/PhysicsSerialization.cs` | 198 |

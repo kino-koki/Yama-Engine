@@ -11,7 +11,7 @@
 | 类型声明 | 230 |
 | 公开/受保护成员 | 1753 |
 | 带 XML/行注释的类型 | 204 |
-| 源码行数（含注释与空行） | 14483 |
+| 源码行数（含注释与空行） | 14482 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -1570,7 +1570,7 @@
 
 ### 源文件 `YamaEngine/UI/TextBox.cs`
 
-该文件 121 行；下列 3 个类型声明。
+该文件 120 行；下列 3 个类型声明。
 文件级 using（1）：`YamaEngine.UI`
 
 #### `YamaEngine.UI.Modifier`
@@ -1617,15 +1617,15 @@
 | `bool CanFocus = true` | 36 |  |
 | `event Action<TextBox, string>? OnTextChanged, OnSubmit` | 37 |  |
 | `new event Action<TextBox>? OnFocusGained, OnFocusLost` | 38 |  |
-| `TextBox()` | 44 |  |
-| `string PasswordChar = "*"` | 46 |  |
-| `string DisplayText` | 47 |  |
-| `void OnDraw(CanvasRenderer cr)` | 49 |  |
-| `bool OnMouseDown(float mx, float my, int button)` | 81 |  |
-| `bool OnKeyDown(Key key, char ch)` | 87 |  |
-| `void SetFocus(bool focused = true)` | 111 |  |
-| `void SelectAll()` | 113 |  |
-| `void Clear()` | 114 |  |
+| `TextBox()` | 43 |  |
+| `string PasswordChar = "*"` | 45 |  |
+| `string DisplayText` | 46 |  |
+| `void OnDraw(CanvasRenderer cr)` | 48 |  |
+| `bool OnMouseDown(float mx, float my, int button)` | 80 |  |
+| `bool OnKeyDown(Key key, char ch)` | 86 |  |
+| `void SetFocus(bool focused = true)` | 110 |  |
+| `void SelectAll()` | 112 |  |
+| `void Clear()` | 113 |  |
 
 ### 源文件 `YamaEngine/UI/TileMap.cs`
 

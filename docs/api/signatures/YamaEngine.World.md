@@ -133,7 +133,7 @@
 | `ClearAll` | `WorldStreamingGridSystem` | `void ClearAll()` | `YamaEngine/World/WorldStreamingGrid.cs` | 1773 |
 | `ClearInteractors` | `GrassInteractionSystem` | `void ClearInteractors()` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1314 |
 | `ClearInteractors` | `LandscapeGrassSystem` | `void ClearInteractors()` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1486 |
-| `ClearViewerPosition` | `StreamingSystem` | `void ClearViewerPosition()` | `YamaEngine/World/StreamingSystem.cs` | 950 |
+| `ClearViewerPosition` | `StreamingSystem` | `void ClearViewerPosition()` | `YamaEngine/World/StreamingSystem.cs` | 949 |
 | `Clone` | `PCGPoint` | `PCGPoint Clone()` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 198 |
 | `Clone` | `PCGPointData` | `PCGPointData Clone()` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 268 |
 | `Closed` | `PCGSplineData` | `bool Closed` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 335 |
@@ -146,7 +146,7 @@
 | `ColorVariation` | `GrassType` | `float ColorVariation = 0.25f` | `YamaEngine/World/LandscapeGrassSystem.cs` | 276 |
 | `CompareTo` | `PartitionLoadRequest` | `int CompareTo(PartitionLoadRequest? other)` | `YamaEngine/World/WorldStreamingGrid.cs` | 499 |
 | `CompareTo` | `StreamingRequest` | `int CompareTo(StreamingRequest other)` | `YamaEngine/World/WorldStreamingSystem.cs` | 195 |
-| `Composition` | `StreamingSystem` | `WorldComposition Composition` | `YamaEngine/World/StreamingSystem.cs` | 844 |
+| `Composition` | `StreamingSystem` | `WorldComposition Composition` | `YamaEngine/World/StreamingSystem.cs` | 843 |
 | `ComputeMoon` | `CelestialBody` | `static CelestialBody ComputeMoon(float hour, float latitude, float phase)` | `YamaEngine/World/WeatherSystem.cs` | 154 |
 | `ComputePriority` | `StreamingLevel` | `float ComputePriority(Vector3 viewer)` | `YamaEngine/World/SceneStreamingSystem.cs` | 191 |
 | `ComputeSun` | `CelestialBody` | `static CelestialBody ComputeSun(float hour, float latitude, float declination)` | `YamaEngine/World/WeatherSystem.cs` | 112 |
@@ -240,7 +240,7 @@
 | `EnableLightning` | `WeatherProfile` | `bool EnableLightning` | `YamaEngine/World/WeatherSystem.cs` | 322 |
 | `EnablePhysics` | `TerrainConfig` | `bool EnablePhysics = true, EnableGrass = true, EnableTrees = true` | `YamaEngine/World/TerrainSystem.cs` | 10 |
 | `EnablePredictiveLoading` | `StreamingOptions` | `bool EnablePredictiveLoading` | `YamaEngine/World/WorldStreamingGrid.cs` | 212 |
-| `EnablePredictiveLoading` | `StreamingSystem` | `bool EnablePredictiveLoading` | `YamaEngine/World/StreamingSystem.cs` | 820 |
+| `EnablePredictiveLoading` | `StreamingSystem` | `bool EnablePredictiveLoading` | `YamaEngine/World/StreamingSystem.cs` | 819 |
 | `EnableStreamingVolumes` | `StreamingConfig` | `bool EnableStreamingVolumes = true` | `YamaEngine/World/WorldStreamingSystem.cs` | 255 |
 | `Enabled` | `GrassLayer` | `bool Enabled = true` | `YamaEngine/World/LandscapeGrassSystem.cs` | 320 |
 | `Enabled` | `HLODManager` | `bool Enabled` | `YamaEngine/World/SceneStreamingSystem.cs` | 999 |
@@ -254,9 +254,9 @@
 | `EntityIds` | `StreamingLevel` | `List<int> EntityIds` | `YamaEngine/World/SceneStreamingSystem.cs` | 181 |
 | `Erode` | `TerrainHeightmap` | `void Erode(int iters=500, float rain=0.01f)` | `YamaEngine/World/TerrainSystem.cs` | 78 |
 | `Error` | `PartitionLoadJob` | `Exception? Error` | `YamaEngine/World/WorldStreamingGrid.cs` | 536 |
-| `Error` | `StreamingSystem` | `Exception? Error` | `YamaEngine/World/StreamingSystem.cs` | 1417 |
+| `Error` | `StreamingSystem` | `Exception? Error` | `YamaEngine/World/StreamingSystem.cs` | 1416 |
 | `ErrorMessage` | `PartitionLoadJob` | `string? ErrorMessage` | `YamaEngine/World/WorldStreamingGrid.cs` | 541 |
-| `ErrorMessage` | `StreamingSystem` | `string? ErrorMessage` | `YamaEngine/World/StreamingSystem.cs` | 1419 |
+| `ErrorMessage` | `StreamingSystem` | `string? ErrorMessage` | `YamaEngine/World/StreamingSystem.cs` | 1418 |
 | `EstimatedMemoryUsage` | `StreamingLevel` | `long EstimatedMemoryUsage` | `YamaEngine/World/SceneStreamingSystem.cs` | 75 |
 | `EvictionRatio` | `StreamingConfig` | `float EvictionRatio = 0.15f` | `YamaEngine/World/WorldStreamingSystem.cs` | 246 |
 | `Execute` | `AttrOp` | `override void Execute(PCGExecutionContext ctx)` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 1593 |
@@ -450,7 +450,7 @@
 | `IsAlwaysLoaded` | `StreamingChunk` | `bool IsAlwaysLoaded` | `YamaEngine/World/WorldStreamingSystem.cs` | 107 |
 | `IsAlwaysLoaded` | `WorldCell` | `bool IsAlwaysLoaded` | `YamaEngine/World/WorldStreamingGrid.cs` | 115 |
 | `IsCancelled` | `PartitionLoadJob` | `bool IsCancelled` | `YamaEngine/World/WorldStreamingGrid.cs` | 539 |
-| `IsCancelled` | `StreamingSystem` | `bool IsCancelled` | `YamaEngine/World/StreamingSystem.cs` | 1418 |
+| `IsCancelled` | `StreamingSystem` | `bool IsCancelled` | `YamaEngine/World/StreamingSystem.cs` | 1417 |
 | `IsChunkVisible` | `WorldStreamingSystem` | `bool IsChunkVisible(StreamingChunk chunk)` | `YamaEngine/World/WorldStreamingSystem.cs` | 661 |
 | `IsDirty` | `PCGComponent` | `bool IsDirty` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 1884 |
 | `IsDirty` | `PCGGraph` | `bool IsDirty` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 577 |
@@ -493,8 +493,8 @@
 | `Level` | `LoadRequest` | `StreamingLevel Level` | `YamaEngine/World/SceneStreamingSystem.cs` | 309 |
 | `LevelCount` | `WorldStreamingGridSystem` | `int LevelCount` | `YamaEngine/World/WorldStreamingGrid.cs` | 649 |
 | `LevelId` | `StreamingLevel` | `Guid LevelId` | `YamaEngine/World/SceneStreamingSystem.cs` | 54 |
-| `LevelId` | `StreamingSystem` | `Guid LevelId` | `YamaEngine/World/StreamingSystem.cs` | 1402 |
-| `LevelId` | `StreamingSystem` | `Guid LevelId` | `YamaEngine/World/StreamingSystem.cs` | 1409 |
+| `LevelId` | `StreamingSystem` | `Guid LevelId` | `YamaEngine/World/StreamingSystem.cs` | 1401 |
+| `LevelId` | `StreamingSystem` | `Guid LevelId` | `YamaEngine/World/StreamingSystem.cs` | 1408 |
 | `LevelId` | `StreamingVolumeComponent` | `Guid LevelId` | `YamaEngine/World/StreamingSystem.cs` | 141 |
 | `LevelName` | `StreamingLevel` | `string LevelName` | `YamaEngine/World/SceneStreamingSystem.cs` | 48 |
 | `Levels` | `SceneStreamingManager` | `List<StreamingLevel> Levels` | `YamaEngine/World/SceneStreamingSystem.cs` | 338 |
@@ -521,7 +521,7 @@
 | `LoadTask` | `WorldCell` | `Task? LoadTask` | `YamaEngine/World/WorldStreamingGrid.cs` | 150 |
 | `LoadedActors` | `StreamingLevel` | `List<string> LoadedActors` | `YamaEngine/World/SceneStreamingSystem.cs` | 66 |
 | `LoadedBytes` | `PartitionLoadJob` | `long LoadedBytes` | `YamaEngine/World/WorldStreamingGrid.cs` | 533 |
-| `LoadedBytes` | `StreamingSystem` | `long LoadedBytes` | `YamaEngine/World/StreamingSystem.cs` | 1416 |
+| `LoadedBytes` | `StreamingSystem` | `long LoadedBytes` | `YamaEngine/World/StreamingSystem.cs` | 1415 |
 | `LoadedCells` | `WorldStreamingGrid` | `List<WorldStreamingGridCell> LoadedCells` | `YamaEngine/World/SceneStreamingSystem.cs` | 790 |
 | `LoadedChunkCount` | `WorldStreamingSystem` | `int LoadedChunkCount` | `YamaEngine/World/WorldStreamingSystem.cs` | 474 |
 | `LoadedLevelCount` | `SceneStreamingManager` | `int LoadedLevelCount` | `YamaEngine/World/SceneStreamingSystem.cs` | 404 |
@@ -531,8 +531,8 @@
 | `LoadingLevelCount` | `SceneStreamingManager` | `int LoadingLevelCount` | `YamaEngine/World/SceneStreamingSystem.cs` | 405 |
 | `LoadingScreenActive` | `SceneStreamingManager` | `bool LoadingScreenActive` | `YamaEngine/World/SceneStreamingSystem.cs` | 395 |
 | `LoadingScreenLevelName` | `SceneStreamingManager` | `string LoadingScreenLevelName` | `YamaEngine/World/SceneStreamingSystem.cs` | 398 |
-| `Lod` | `StreamingSystem` | `StreamingLodQuality Lod` | `YamaEngine/World/StreamingSystem.cs` | 1404 |
-| `Lod` | `StreamingSystem` | `StreamingLodQuality Lod` | `YamaEngine/World/StreamingSystem.cs` | 1410 |
+| `Lod` | `StreamingSystem` | `StreamingLodQuality Lod` | `YamaEngine/World/StreamingSystem.cs` | 1403 |
+| `Lod` | `StreamingSystem` | `StreamingLodQuality Lod` | `YamaEngine/World/StreamingSystem.cs` | 1409 |
 | `Lod0Distance` | `GrassType` | `float Lod0Distance = GrassConstants.DefaultLod0Distance` | `YamaEngine/World/LandscapeGrassSystem.cs` | 288 |
 | `Lod1Distance` | `GrassType` | `float Lod1Distance = GrassConstants.DefaultLod1Distance` | `YamaEngine/World/LandscapeGrassSystem.cs` | 290 |
 | `LodDistances` | `WorldCell` | `float[] LodDistances =` | `YamaEngine/World/WorldStreamingGrid.cs` | 153 |
@@ -555,13 +555,13 @@
 | `MaxConcurrency` | `StreamingThreadPool` | `int MaxConcurrency` | `YamaEngine/World/StreamingSystem.cs` | 389 |
 | `MaxConcurrentLoads` | `StreamingConfig` | `int MaxConcurrentLoads = 4` | `YamaEngine/World/WorldStreamingSystem.cs` | 237 |
 | `MaxConcurrentLoads` | `StreamingOptions` | `int MaxConcurrentLoads` | `YamaEngine/World/WorldStreamingGrid.cs` | 185 |
-| `MaxConcurrentLoads` | `StreamingSystem` | `int MaxConcurrentLoads` | `YamaEngine/World/StreamingSystem.cs` | 817 |
+| `MaxConcurrentLoads` | `StreamingSystem` | `int MaxConcurrentLoads` | `YamaEngine/World/StreamingSystem.cs` | 816 |
 | `MaxConcurrentUploads` | `StreamingConfig` | `int MaxConcurrentUploads = 2` | `YamaEngine/World/WorldStreamingSystem.cs` | 240 |
 | `MaxDistance` | `HLODLevel` | `float MaxDistance` | `YamaEngine/World/SceneStreamingSystem.cs` | 974 |
 | `MaxHeight` | `GrassType` | `float MaxHeight = float.MaxValue` | `YamaEngine/World/LandscapeGrassSystem.cs` | 273 |
 | `MaxHeight` | `TerrainHeightmap` | `float MaxHeight` | `YamaEngine/World/TerrainSystem.cs` | 30 |
 | `MaxLoadTimeMs` | `StreamingMetrics` | `float MaxLoadTimeMs` | `YamaEngine/World/StreamingSystem.cs` | 200 |
-| `MaxLoadTimePerFrameMs` | `StreamingSystem` | `float MaxLoadTimePerFrameMs` | `YamaEngine/World/StreamingSystem.cs` | 814 |
+| `MaxLoadTimePerFrameMs` | `StreamingSystem` | `float MaxLoadTimePerFrameMs` | `YamaEngine/World/StreamingSystem.cs` | 813 |
 | `MaxLoadsPerFrame` | `SceneStreamingManager` | `int MaxLoadsPerFrame` | `YamaEngine/World/SceneStreamingSystem.cs` | 365 |
 | `MaxPoints` | `PCGExecutionContext` | `int MaxPoints = int.MaxValue` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 746 |
 | `MaxPoints` | `PCGExecutionParams` | `int MaxPoints` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 1860 |
@@ -573,7 +573,7 @@
 | `MaxVisible` | `GrassCullCB` | `uint MaxVisible` | `YamaEngine/World/LandscapeGrassSystem.cs` | 151 |
 | `MemoryBudget` | `SceneStreamingManager` | `long MemoryBudget` | `YamaEngine/World/SceneStreamingSystem.cs` | 347 |
 | `MemoryBudgetBytes` | `StreamingMetrics` | `long MemoryBudgetBytes` | `YamaEngine/World/StreamingSystem.cs` | 211 |
-| `MemoryBudgetBytes` | `StreamingSystem` | `long MemoryBudgetBytes` | `YamaEngine/World/StreamingSystem.cs` | 830 |
+| `MemoryBudgetBytes` | `StreamingSystem` | `long MemoryBudgetBytes` | `YamaEngine/World/StreamingSystem.cs` | 829 |
 | `MemoryBudgetKB` | `StreamingConfig` | `long MemoryBudgetKB = 2 * 1024 * 1024; // 2 GB` | `YamaEngine/World/WorldStreamingSystem.cs` | 243 |
 | `MemoryBudgetKB` | `StreamingOptions` | `long MemoryBudgetKB` | `YamaEngine/World/WorldStreamingGrid.cs` | 209 |
 | `MemoryBudgetManager` | `MemoryBudgetManager` | `MemoryBudgetManager(long budgetKB, float evictionRatio)` | `YamaEngine/World/WorldStreamingSystem.cs` | 289 |
@@ -583,7 +583,7 @@
 | `MemoryFootprintKB` | `WorldCell` | `long MemoryFootprintKB` | `YamaEngine/World/WorldStreamingGrid.cs` | 118 |
 | `MemoryKB` | `HlodCluster` | `long MemoryKB` | `YamaEngine/World/WorldStreamingGrid.cs` | 466 |
 | `MemoryKB` | `StreamingChunk` | `long MemoryKB` | `YamaEngine/World/WorldStreamingSystem.cs` | 101 |
-| `MemoryManager` | `StreamingSystem` | `MemoryBudgetManager MemoryManager` | `YamaEngine/World/StreamingSystem.cs` | 850 |
+| `MemoryManager` | `StreamingSystem` | `MemoryBudgetManager MemoryManager` | `YamaEngine/World/StreamingSystem.cs` | 849 |
 | `MemoryUsage` | `WorldStreamingGridCell` | `long MemoryUsage` | `YamaEngine/World/SceneStreamingSystem.cs` | 747 |
 | `MemoryUsageKB` | `WorldStreamingSystem` | `long MemoryUsageKB` | `YamaEngine/World/WorldStreamingSystem.cs` | 484 |
 | `MemoryUsageRatio` | `StreamingMetrics` | `float MemoryUsageRatio` | `YamaEngine/World/StreamingSystem.cs` | 227 |
@@ -596,7 +596,7 @@
 | `MeshId` | `PCGAssetVariant` | `Guid MeshId` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 981 |
 | `MeshId` | `PCGPrimitiveData` | `Guid MeshId` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 295 |
 | `MeshSamplerNode` | `MeshSamplerNode` | `MeshSamplerNode() : base("MeshSampler")` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 1686 |
-| `Metrics` | `StreamingSystem` | `StreamingMetrics Metrics` | `YamaEngine/World/StreamingSystem.cs` | 847 |
+| `Metrics` | `StreamingSystem` | `StreamingMetrics Metrics` | `YamaEngine/World/StreamingSystem.cs` | 846 |
 | `Min` | `PCGBounds` | `Vector3 Min` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 71 |
 | `Min` | `WorldBounds` | `Vector3 Min` | `YamaEngine/World/StreamingSystem.cs` | 97 |
 | `MinDistance` | `HLODLevel` | `float MinDistance` | `YamaEngine/World/SceneStreamingSystem.cs` | 971 |
@@ -620,7 +620,7 @@
 | `Name` | `PCGGraphNode` | `string Name` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 498 |
 | `Name` | `PCGPin` | `string Name` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 420 |
 | `Name` | `StreamingLevel` | `string Name` | `YamaEngine/World/SceneStreamingSystem.cs` | 151 |
-| `Name` | `StreamingSystem` | `string Name` | `YamaEngine/World/StreamingSystem.cs` | 841 |
+| `Name` | `StreamingSystem` | `string Name` | `YamaEngine/World/StreamingSystem.cs` | 840 |
 | `Name` | `StreamingVolume` | `string Name = ""` | `YamaEngine/World/WorldStreamingSystem.cs` | 144 |
 | `Name` | `SubLevelData` | `string Name` | `YamaEngine/World/WorldStreamingGrid.cs` | 381 |
 | `Name` | `WorldCell` | `string Name` | `YamaEngine/World/WorldStreamingGrid.cs` | 105 |
@@ -722,17 +722,17 @@
 | `PredictiveHitRate` | `StreamingMetrics` | `float PredictiveHitRate` | `YamaEngine/World/StreamingSystem.cs` | 220 |
 | `PredictiveHits` | `StreamingMetrics` | `int PredictiveHits` | `YamaEngine/World/StreamingSystem.cs` | 214 |
 | `PredictiveLookAheadSeconds` | `StreamingOptions` | `float PredictiveLookAheadSeconds` | `YamaEngine/World/WorldStreamingGrid.cs` | 215 |
-| `PredictiveLookAheadSeconds` | `StreamingSystem` | `float PredictiveLookAheadSeconds` | `YamaEngine/World/StreamingSystem.cs` | 823 |
+| `PredictiveLookAheadSeconds` | `StreamingSystem` | `float PredictiveLookAheadSeconds` | `YamaEngine/World/StreamingSystem.cs` | 822 |
 | `PredictiveScore` | `PriorityRequest` | `float PredictiveScore` | `YamaEngine/World/StreamingSystem.cs` | 558 |
 | `PredictiveTotal` | `StreamingMetrics` | `int PredictiveTotal` | `YamaEngine/World/StreamingSystem.cs` | 217 |
 | `PredictiveWeight` | `ResourcePriorityScheduler` | `float PredictiveWeight` | `YamaEngine/World/StreamingSystem.cs` | 482 |
-| `Predictor` | `StreamingSystem` | `PredictiveStreamingLoader Predictor` | `YamaEngine/World/StreamingSystem.cs` | 856 |
+| `Predictor` | `StreamingSystem` | `PredictiveStreamingLoader Predictor` | `YamaEngine/World/StreamingSystem.cs` | 855 |
 | `PrevViewProjection` | `GrassRenderCB` | `Matrix4x4 PrevViewProjection` | `YamaEngine/World/LandscapeGrassSystem.cs` | 187 |
 | `Priority` | `LoadRequest` | `float Priority` | `YamaEngine/World/SceneStreamingSystem.cs` | 310 |
 | `Priority` | `PartitionLoadRequest` | `float Priority` | `YamaEngine/World/WorldStreamingGrid.cs` | 488 |
 | `Priority` | `StreamingLevel` | `float Priority` | `YamaEngine/World/SceneStreamingSystem.cs` | 84 |
 | `Priority` | `StreamingRequest` | `float Priority` | `YamaEngine/World/WorldStreamingSystem.cs` | 187 |
-| `Priority` | `StreamingSystem` | `float Priority` | `YamaEngine/World/StreamingSystem.cs` | 1403 |
+| `Priority` | `StreamingSystem` | `float Priority` | `YamaEngine/World/StreamingSystem.cs` | 1402 |
 | `Priority` | `SubLevelData` | `float Priority` | `YamaEngine/World/WorldStreamingGrid.cs` | 399 |
 | `PriorityBoost` | `StreamingVolumeComponent` | `float PriorityBoost` | `YamaEngine/World/StreamingSystem.cs` | 168 |
 | `PriorityScore` | `StreamingChunk` | `float PriorityScore` | `YamaEngine/World/WorldStreamingSystem.cs` | 98 |
@@ -776,11 +776,11 @@
 | `RenderBillboardGrass` | `GrassRenderer` | `void RenderBillboardGrass(RHICommandList cmd,` | `YamaEngine/World/LandscapeGrassSystem.cs` | 856 |
 | `RenderMeshGrass` | `GrassRenderer` | `void RenderMeshGrass(RHICommandList cmd, RHIBuffer billboardInstanceBuffer,` | `YamaEngine/World/LandscapeGrassSystem.cs` | 849 |
 | `Renderer` | `LandscapeGrassSystem` | `GrassRenderer Renderer` | `YamaEngine/World/LandscapeGrassSystem.cs` | 1395 |
-| `RequestLoad` | `StreamingSystem` | `void RequestLoad(Guid levelId)` | `YamaEngine/World/StreamingSystem.cs` | 960 |
+| `RequestLoad` | `StreamingSystem` | `void RequestLoad(Guid levelId)` | `YamaEngine/World/StreamingSystem.cs` | 959 |
 | `RequestTime` | `PartitionLoadRequest` | `DateTime RequestTime` | `YamaEngine/World/WorldStreamingGrid.cs` | 491 |
 | `RequestTime` | `PriorityRequest` | `DateTime RequestTime` | `YamaEngine/World/StreamingSystem.cs` | 559 |
 | `RequestTime` | `StreamingRequest` | `DateTime RequestTime` | `YamaEngine/World/WorldStreamingSystem.cs` | 193 |
-| `RequestUnload` | `StreamingSystem` | `void RequestUnload(Guid levelId)` | `YamaEngine/World/StreamingSystem.cs` | 961 |
+| `RequestUnload` | `StreamingSystem` | `void RequestUnload(Guid levelId)` | `YamaEngine/World/StreamingSystem.cs` | 960 |
 | `RequiredByGameplay` | `StreamingLevel` | `bool RequiredByGameplay` | `YamaEngine/World/SceneStreamingSystem.cs` | 78 |
 | `Res` | `TerrainHeightmap` | `int Res` | `YamaEngine/World/TerrainSystem.cs` | 17 |
 | `Reset` | `GrassChunk` | `void Reset(int gridX, int gridZ, Vector3 origin)` | `YamaEngine/World/LandscapeGrassSystem.cs` | 426 |
@@ -813,7 +813,7 @@
 | `Scale` | `GrassInstanceData` | `float Scale` | `YamaEngine/World/LandscapeGrassSystem.cs` | 114 |
 | `Scale` | `PCGPoint` | `Vector3 Scale` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 138 |
 | `ScatterNode` | `ScatterMode` | `ScatterNode() : base("Scatter")` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 1339 |
-| `Scheduler` | `StreamingSystem` | `ResourcePriorityScheduler Scheduler` | `YamaEngine/World/StreamingSystem.cs` | 859 |
+| `Scheduler` | `StreamingSystem` | `ResourcePriorityScheduler Scheduler` | `YamaEngine/World/StreamingSystem.cs` | 858 |
 | `Seed` | `LandscapeGrassComponent` | `uint Seed` | `YamaEngine/World/LandscapeGrassSystem.cs` | 366 |
 | `Seed` | `PCGExecutionContext` | `int Seed` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 740 |
 | `Seed` | `PCGExecutionParams` | `int Seed` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 1852 |
@@ -838,11 +838,11 @@
 | `SetTime` | `DayNightCycle` | `void SetTime(float hour)` | `YamaEngine/World/WeatherSystem.cs` | 285 |
 | `SetTimeOfDay` | `WeatherSystem` | `void SetTimeOfDay(float hour)` | `YamaEngine/World/WeatherSystem.cs` | 983 |
 | `SetType` | `PrecipitationSystem` | `void SetType(PrecipitationType type)` | `YamaEngine/World/WeatherSystem.cs` | 598 |
-| `SetViewProjection` | `StreamingSystem` | `void SetViewProjection(Matrix4x4 viewProj)` | `YamaEngine/World/StreamingSystem.cs` | 953 |
+| `SetViewProjection` | `StreamingSystem` | `void SetViewProjection(Matrix4x4 viewProj)` | `YamaEngine/World/StreamingSystem.cs` | 952 |
 | `SetViewProjection` | `VisibilityManager` | `void SetViewProjection(Matrix4x4 viewProj)` | `YamaEngine/World/StreamingSystem.cs` | 675 |
 | `SetViewProjection` | `WorldStreamingGridSystem` | `void SetViewProjection(Matrix4x4 viewProj)` | `YamaEngine/World/WorldStreamingGrid.cs` | 899 |
 | `SetViewProjection` | `WorldStreamingSystem` | `void SetViewProjection(Matrix4x4 viewProj)` | `YamaEngine/World/WorldStreamingSystem.cs` | 655 |
-| `SetViewerPosition` | `StreamingSystem` | `void SetViewerPosition(Vector3 position)` | `YamaEngine/World/StreamingSystem.cs` | 944 |
+| `SetViewerPosition` | `StreamingSystem` | `void SetViewerPosition(Vector3 position)` | `YamaEngine/World/StreamingSystem.cs` | 943 |
 | `SetViewpoint` | `WorldStreamingGridSystem` | `void SetViewpoint(Vector3 position)` | `YamaEngine/World/WorldStreamingGrid.cs` | 893 |
 | `SetViewpoint` | `WorldStreamingSystem` | `void SetViewpoint(Vector3 position)` | `YamaEngine/World/WorldStreamingSystem.cs` | 652 |
 | `SetWeather` | `WeatherStateMachine` | `void SetWeather(WeatherType target, float transitionDuration = -1f,` | `YamaEngine/World/WeatherSystem.cs` | 825 |
@@ -881,7 +881,7 @@
 | `StartHeight` | `FogSystem` | `float StartHeight` | `YamaEngine/World/WeatherSystem.cs` | 426 |
 | `StartIndexLocation` | `GrassIndirectArgs` | `uint StartIndexLocation` | `YamaEngine/World/LandscapeGrassSystem.cs` | 137 |
 | `StartInstanceLocation` | `GrassIndirectArgs` | `uint StartInstanceLocation` | `YamaEngine/World/LandscapeGrassSystem.cs` | 141 |
-| `StartMs` | `StreamingSystem` | `long StartMs` | `YamaEngine/World/StreamingSystem.cs` | 1411 |
+| `StartMs` | `StreamingSystem` | `long StartMs` | `YamaEngine/World/StreamingSystem.cs` | 1410 |
 | `State` | `StreamingChunk` | `StreamingChunkState State = StreamingChunkState.Unloaded` | `YamaEngine/World/WorldStreamingSystem.cs` | 77 |
 | `State` | `StreamingLevel` | `StreamingLevelState State` | `YamaEngine/World/SceneStreamingSystem.cs` | 145 |
 | `State` | `SubLevelData` | `SubLevelState State` | `YamaEngine/World/WorldStreamingGrid.cs` | 387 |
@@ -892,7 +892,7 @@
 | `StreamingEnabled` | `SceneStreamingManager` | `bool StreamingEnabled` | `YamaEngine/World/SceneStreamingSystem.cs` | 371 |
 | `StreamingLevel` | `StreamingLevel` | `StreamingLevel(string name, string assetPath, Guid id)` | `YamaEngine/World/SceneStreamingSystem.cs` | 114 |
 | `StreamingLevel` | `StreamingLevel` | `StreamingLevel()` | `YamaEngine/World/SceneStreamingSystem.cs` | 184 |
-| `StreamingSystem` | `StreamingSystem` | `StreamingSystem(WorldComposition composition, YamaEngine.Assets.AssetDatabase? assetDb = null)` | `YamaEngine/World/StreamingSystem.cs` | 865 |
+| `StreamingSystem` | `StreamingSystem` | `StreamingSystem(WorldComposition composition, YamaEngine.Assets.AssetDatabase? assetDb = null)` | `YamaEngine/World/StreamingSystem.cs` | 864 |
 | `StreamingThreadPool` | `StreamingThreadPool` | `StreamingThreadPool(int maxConcurrency)` | `YamaEngine/World/StreamingSystem.cs` | 403 |
 | `Stride` | `GrassInstanceData` | `const int Stride = 48` | `YamaEngine/World/LandscapeGrassSystem.cs` | 125 |
 | `SubLevelCount` | `WorldStreamingGridSystem` | `int SubLevelCount` | `YamaEngine/World/WorldStreamingGrid.cs` | 668 |
@@ -913,7 +913,7 @@
 | `TargetLodLevel` | `WorldCell` | `int TargetLodLevel` | `YamaEngine/World/WorldStreamingGrid.cs` | 159 |
 | `TargetType` | `WeatherStateMachine` | `WeatherType TargetType` | `YamaEngine/World/WeatherSystem.cs` | 805 |
 | `Task` | `PartitionLoadJob` | `Task Task = Task.CompletedTask` | `YamaEngine/World/WorldStreamingGrid.cs` | 527 |
-| `Task` | `StreamingSystem` | `Task Task = Task.CompletedTask` | `YamaEngine/World/StreamingSystem.cs` | 1413 |
+| `Task` | `StreamingSystem` | `Task Task = Task.CompletedTask` | `YamaEngine/World/StreamingSystem.cs` | 1412 |
 | `Terrain` | `PCGExecutionContext` | `IPCGTerrainSampler? Terrain` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 734 |
 | `Terrain` | `PCGExecutionSystem` | `IPCGTerrainSampler? Terrain` | `YamaEngine/World/ProceduralGenerationSystem.cs` | 1902 |
 | `TerrainCollider` | `TerrainCollider` | `TerrainCollider(TerrainHeightmap hm)` | `YamaEngine/World/TerrainSystem.cs` | 226 |
@@ -970,8 +970,8 @@
 | `Update` | `PrecipitationSystem` | `void Update(float dt, Vector3 cameraPos, in WindField wind)` | `YamaEngine/World/WeatherSystem.cs` | 550 |
 | `Update` | `PredictiveStreamingLoader` | `void Update(Vector3 currentPos, float dt)` | `YamaEngine/World/StreamingSystem.cs` | 324 |
 | `Update` | `SceneStreamingManager` | `void Update(float deltaTime)` | `YamaEngine/World/SceneStreamingSystem.cs` | 427 |
-| `Update` | `StreamingSystem` | `void Update(float dt, YamaEngine.ECS.World world)` | `YamaEngine/World/StreamingSystem.cs` | 881 |
-| `Update` | `StreamingSystem` | `void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/World/StreamingSystem.cs` | 895 |
+| `Update` | `StreamingSystem` | `void Update(float dt, YamaEngine.ECS.World world)` | `YamaEngine/World/StreamingSystem.cs` | 880 |
+| `Update` | `StreamingSystem` | `void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/World/StreamingSystem.cs` | 894 |
 | `Update` | `WeatherEnvironmentEffects` | `void Update(float dt, WeatherType current, float precipitationIntensity)` | `YamaEngine/World/WeatherSystem.cs` | 719 |
 | `Update` | `WeatherStateMachine` | `void Update(float dt)` | `YamaEngine/World/WeatherSystem.cs` | 851 |
 | `Update` | `WeatherSystem` | `void Update(float dt, Vector3 cameraPos)` | `YamaEngine/World/WeatherSystem.cs` | 993 |
@@ -997,7 +997,7 @@
 | `ViewProjection` | `GrassCullCB` | `Matrix4x4 ViewProjection` | `YamaEngine/World/LandscapeGrassSystem.cs` | 157 |
 | `ViewProjection` | `GrassRenderCB` | `Matrix4x4 ViewProjection` | `YamaEngine/World/LandscapeGrassSystem.cs` | 185 |
 | `Viewpoint` | `WorldStreamingGridSystem` | `Vector3 Viewpoint` | `YamaEngine/World/WorldStreamingGrid.cs` | 653 |
-| `Visibility` | `StreamingSystem` | `VisibilityManager Visibility` | `YamaEngine/World/StreamingSystem.cs` | 853 |
+| `Visibility` | `StreamingSystem` | `VisibilityManager Visibility` | `YamaEngine/World/StreamingSystem.cs` | 852 |
 | `VisibilityHysteresisFrames` | `StreamingOptions` | `int VisibilityHysteresisFrames` | `YamaEngine/World/WorldStreamingGrid.cs` | 227 |
 | `VisibilityScore` | `PriorityRequest` | `float VisibilityScore` | `YamaEngine/World/StreamingSystem.cs` | 556 |
 | `VisibilityWeight` | `ResourcePriorityScheduler` | `float VisibilityWeight` | `YamaEngine/World/StreamingSystem.cs` | 480 |
@@ -1089,9 +1089,9 @@
 | `new` | `StreamingChunk` | `readonly List<int> EntityIds = new()` | `YamaEngine/World/WorldStreamingSystem.cs` | 92 |
 | `new` | `StreamingConfig` | `readonly Dictionary<StreamingLayer, int> LayerLoadRadius = new()` | `YamaEngine/World/WorldStreamingSystem.cs` | 217 |
 | `new` | `StreamingConfig` | `readonly Dictionary<StreamingLayer, int> LayerUnloadRadius = new()` | `YamaEngine/World/WorldStreamingSystem.cs` | 227 |
-| `new` | `StreamingSystem` | `CancellationTokenSource Cts = new()` | `YamaEngine/World/StreamingSystem.cs` | 1412 |
-| `new` | `StreamingSystem` | `List<string> AssetPaths = new()` | `YamaEngine/World/StreamingSystem.cs` | 1414 |
-| `new` | `StreamingSystem` | `List<EditableMesh> LoadedMeshes = new()` | `YamaEngine/World/StreamingSystem.cs` | 1415 |
+| `new` | `StreamingSystem` | `CancellationTokenSource Cts = new()` | `YamaEngine/World/StreamingSystem.cs` | 1411 |
+| `new` | `StreamingSystem` | `List<string> AssetPaths = new()` | `YamaEngine/World/StreamingSystem.cs` | 1413 |
+| `new` | `StreamingSystem` | `List<EditableMesh> LoadedMeshes = new()` | `YamaEngine/World/StreamingSystem.cs` | 1414 |
 | `new` | `StreamingVolume` | `readonly List<Guid> LoadOnEnter = new()` | `YamaEngine/World/WorldStreamingSystem.cs` | 150 |
 | `new` | `StreamingVolume` | `readonly List<Guid> UnloadOnExit = new()` | `YamaEngine/World/WorldStreamingSystem.cs` | 153 |
 | `new` | `StreamingVolume` | `readonly List<Guid> UnloadOnEnter = new()` | `YamaEngine/World/WorldStreamingSystem.cs` | 156 |

@@ -39,7 +39,6 @@ public sealed class TextBox : WidgetBase
 
     private int _cursorPos, _selectionStart, _selectionEnd;
     private float _cursorTimer; private bool _cursorVisible;
-    private string _visibleText = "";
 
     public TextBox() { Width = 200; Height = 28; CanFocus = true; }
 

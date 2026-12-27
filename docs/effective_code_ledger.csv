@@ -19,7 +19,7 @@ YamaEngine/AI/MassCrowdSystem.cs,A,A1,A1b,1797,28,2,1,1,1,0
 YamaEngine/AI/NavMeshBaker.cs,A,A1,A1a,1279,12,1,0,0,0,0
 YamaEngine/AI/NavMeshBakingReal.cs,A,A1,A1a,2243,16,48,0,0,1,0
 YamaEngine/AI/NavMeshGenerator.cs,A,A1,A1a,1715,8,13,0,0,1,0
-YamaEngine/AI/NavMeshQueryReal.cs,A,A1,A1a,2065,20,3,0,0,2,0
+YamaEngine/AI/NavMeshQueryReal.cs,A,A1,A1a,2064,20,3,0,0,2,0
 YamaEngine/AI/NavigationMeshSystem.cs,A,A1,A1a,689,13,3,0,0,3,0
 YamaEngine/AI/NavigationSystem.cs,A,A1,A1a,1670,15,15,0,0,2,1
 YamaEngine/AI/PathSmoother.cs,A,A2,A2,706,6,1,1,0,2,0
@@ -145,7 +145,7 @@ YamaEngine/Audio/Mp3Tables.cs,A,A1,A1a,417,1,2,0,0,0,0
 YamaEngine/Audio/OpenALSoftBackend.cs,A,A1,A1a,191,1,1,0,0,1,0
 YamaEngine/Audio/SoftwareAudioBackend.cs,A,A1,A1a,140,1,1,0,0,1,0
 YamaEngine/Audio/SoundAttenuationSystem.cs,A,A1,A1a,1680,35,4,0,0,0,3
-YamaEngine/Audio/VorbisDecoder.cs,C,C,C,2389,10,0,0,0,0,1
+YamaEngine/Audio/VorbisDecoder.cs,C,C,C,2385,10,0,0,0,0,1
 YamaEngine/Audio/WasapiAudioOutput.cs,A,A1,A1a,302,6,1,0,0,0,1
 YamaEngine/Build/AdvancedBuildPipeline.cs,A,A1,A1a,2014,25,1,0,0,0,1
 YamaEngine/Build/AdvancedBuildValidationAndCodeHealth.cs,A,A1,A1b,104,7,2,1,1,1,0
@@ -183,7 +183,7 @@ YamaEngine/Character/HairGroomingSystem.cs,C,C,C,24,1,0,0,0,0,0
 YamaEngine/CodeEditing/CodeDebugger.cs,A,A1,A1a,558,10,6,0,0,5,0
 YamaEngine/CodeEditing/CodeEditingSystem.cs,A,A1,A1a,548,18,4,0,0,1,2
 YamaEngine/CodeEditing/CodeEditorCore.cs,A,A1,A1a,675,10,23,0,0,19,1
-YamaEngine/CodeEditing/CodeEditorView.cs,A,A1,A1a,2164,15,1,0,0,2,1
+YamaEngine/CodeEditing/CodeEditorView.cs,A,A1,A1a,2162,15,1,0,0,2,1
 YamaEngine/CodeEditing/CodeEditorViewModel.cs,A,A1,A1b,431,3,2,1,1,0,0
 YamaEngine/CodeEditing/CodeFormatter.cs,A,A1,A1a,404,6,3,0,0,0,0
 YamaEngine/CodeEditing/IntelliSenseEngine.cs,A,A1,A1a,651,9,3,0,0,0,0
@@ -453,7 +453,7 @@ YamaEngine/Localization/PluralRulesSystem.cs,A,A1,A1b,639,5,2,1,1,0,0
 YamaEngine/Localization/RTLTextSystem.cs,A,A1,A1a,616,12,11,0,0,0,0
 YamaEngine/Localization/StringTableSystem.cs,A,A1,A1a,1046,7,5,0,0,0,0
 YamaEngine/Materials/MaterialEditor.cs,A,A1,A1a,1552,16,4,0,0,0,3
-YamaEngine/Materials/MaterialGraph.cs,A,A1,A1a,1277,12,3,0,0,2,2
+YamaEngine/Materials/MaterialGraph.cs,A,A1,A1a,1276,12,3,0,0,2,2
 YamaEngine/Materials/MaterialLayeringSystem.cs,C,C,C,996,14,0,0,0,0,1
 YamaEngine/Materials/MaterialSystemReal.cs,A,A1,A1a,1095,20,1,0,0,0,0
 YamaEngine/Materials/PbrMaterial.cs,A,A1,A1a,242,3,2,0,0,2,0
@@ -522,7 +522,7 @@ YamaEngine/Network/NetworkSerializationReal.cs,A,A1,A1a,1271,6,1,0,0,2,2
 YamaEngine/Network/NetworkSerializationSystem.cs,A,A1,A1a,831,9,2,0,0,1,0
 YamaEngine/Network/NetworkSessionManager.cs,A,A1,A1b,278,2,2,1,1,1,0
 YamaEngine/Network/NetworkSynchronizer.cs,C,C,C,1287,7,0,0,0,0,1
-YamaEngine/Network/NetworkTransportLayer.cs,A,A1,A1a,2355,10,3,0,0,0,4
+YamaEngine/Network/NetworkTransportLayer.cs,A,A1,A1a,2354,10,3,0,0,0,4
 YamaEngine/Network/NetworkTransportReal.cs,A,A1,A1a,1584,9,2,0,0,1,2
 YamaEngine/Network/NetworkWriterReal.cs,A,A1,A1a,732,1,2,0,0,2,0
 YamaEngine/Network/PropertyReplicationSystem.cs,A,A1,A1a,1120,14,3,0,0,0,1
@@ -590,7 +590,7 @@ YamaEngine/Physics/PhysicsDebugger.cs,A,A1,A1b,2572,24,2,1,1,0,0
 YamaEngine/Physics/PhysicsDemoScene.cs,A,A1,A1a,316,2,1,0,0,0,0
 YamaEngine/Physics/PhysicsEngineEnhanced.cs,A,A1,A1b,607,9,2,1,1,0,0
 YamaEngine/Physics/PhysicsField.cs,A,A1,A1a,1260,19,23,0,0,1,0
-YamaEngine/Physics/PhysicsJobSystem.cs,A,A1,A1a,1822,28,3,0,0,0,5
+YamaEngine/Physics/PhysicsJobSystem.cs,A,A1,A1a,1821,28,3,0,0,0,5
 YamaEngine/Physics/PhysicsLayers.cs,A,A1,A1a,27,1,5,0,0,0,0
 YamaEngine/Physics/PhysicsMaterial.cs,A,A1,A1a,594,5,1,0,0,1,1
 YamaEngine/Physics/PhysicsOptimizationSystem.cs,A,A1,A1a,2049,19,5,0,0,1,2
@@ -748,7 +748,7 @@ YamaEngine/Rendering/DepthOfFieldProcessor.cs,A,A1,A1b,264,4,2,1,1,0,0
 YamaEngine/Rendering/DynamicResolutionScaler.cs,A,A2,A2,229,5,1,1,0,0,0
 YamaEngine/Rendering/EditorGridRenderer.cs,C,C,C,628,4,0,0,0,0,3
 YamaEngine/Rendering/EditorPostProcess.cs,A,A1,A1a,258,1,1,0,0,0,0
-YamaEngine/Rendering/EfficientGIApproximation.cs,A,A1,A1a,877,8,3,0,0,0,0
+YamaEngine/Rendering/EfficientGIApproximation.cs,A,A1,A1a,874,8,3,0,0,0,0
 YamaEngine/Rendering/EyeRenderer.cs,A,A1,A1b,1307,15,2,1,1,0,0
 YamaEngine/Rendering/EyeRenderingSystem.cs,A,A1,A1b,317,7,2,1,1,0,0
 YamaEngine/Rendering/FoliageRenderingSystem.cs,A,A1,A1a,3080,40,3,0,0,0,1
@@ -918,7 +918,7 @@ YamaEngine/UI/RigidBody2D.cs,A,A1,A1b,393,2,2,1,1,2,0
 YamaEngine/UI/ShaderMaterial.cs,A,A1,A1a,161,4,16,0,0,4,0
 YamaEngine/UI/Slider.cs,C,C,C,2,0,0,0,0,0,0
 YamaEngine/UI/Sprite2D.cs,A,A1,A1a,497,8,3,0,0,7,0
-YamaEngine/UI/TextBox.cs,A,A1,A1b,121,3,2,1,1,0,0
+YamaEngine/UI/TextBox.cs,A,A1,A1b,120,3,2,1,1,0,0
 YamaEngine/UI/TileMap.cs,A,A1,A1a,197,4,4,0,1,5,0
 YamaEngine/UI/TileMapAutotile.cs,A,A1,A1b,220,5,2,1,1,2,0
 YamaEngine/UI/Tween.cs,A,A1,A1a,483,8,1,0,0,2,2
@@ -930,7 +930,7 @@ YamaEngine/UI/WidgetBase.cs,A,A1,A1a,568,7,14,0,0,1,0
 YamaEngine/UI/WidgetControls.cs,A,A1,A1a,1427,16,53,0,0,4,0
 YamaEngine/UI/WidgetPanels.cs,A,A1,A1a,927,14,11,0,1,0,0
 YamaEngine/UI/WidgetSystem.cs,A,A1,A1b,682,3,2,1,1,1,0
-YamaEngine/VFX/BeamTrailSystem.cs,C,C,C,857,13,0,0,0,0,1
+YamaEngine/VFX/BeamTrailSystem.cs,C,C,C,856,13,0,0,0,0,1
 YamaEngine/VFX/DecalSystem.cs,C,C,C,425,6,0,0,0,0,3
 YamaEngine/VFX/FlowVFXRenderBridge.cs,A,A1,A1a,84,1,2,0,0,0,0
 YamaEngine/VFX/FlowVFXStackSystem.cs,C,C,C,1518,20,0,0,0,0,3
@@ -970,7 +970,7 @@ YamaEngine/Vulkan/VulkanSyncManager.cs,A,A1,A1b,1131,18,2,1,1,1,0
 YamaEngine/World/LandscapeGrassSystem.cs,A,A1,A1a,1499,19,2,0,0,0,0
 YamaEngine/World/ProceduralGenerationSystem.cs,A,A1,A1a,2222,51,69,0,0,12,1
 YamaEngine/World/SceneStreamingSystem.cs,A,A1,A1a,1085,9,3,0,0,1,1
-YamaEngine/World/StreamingSystem.cs,A,A1,A1a,1422,16,5,0,0,1,1
+YamaEngine/World/StreamingSystem.cs,A,A1,A1a,1421,16,5,0,0,1,1
 YamaEngine/World/TerrainSystem.cs,A,A1,A1a,245,11,182,0,1,31,0
 YamaEngine/World/WeatherSystem.cs,C,C,C,1099,16,0,0,0,0,3
 YamaEngine/World/WorldStreamingGrid.cs,A,A1,A1a,1826,13,2,0,0,1,2
