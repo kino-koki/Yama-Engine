@@ -86,7 +86,7 @@ internal static class ExportCommand
         string destination = outDir is null
             ? Path.Combine(projectPath, "Builds", platform)
             : Path.GetFullPath(outDir);
-        if (!Cli.PrepareOutput(destination)) return (1, null, null);
+        if (!Cli.PrepareOutput(destination, "yama-export-manifest.json")) return (1, null, null);
 
         // 先收集再写，避免把输出目录自身（项目内 Builds/<platform>）复制进去
         var filesNode = new JsonArray();

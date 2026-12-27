@@ -57,7 +57,7 @@ internal static class CookCommand
         string destination = outDir is null
             ? Path.Combine(projectPath, "Builds", "cook-" + platform)
             : Path.GetFullPath(outDir);
-        if (!Cli.PrepareOutput(destination)) return 1;
+        if (!Cli.PrepareOutput(destination, "cook-manifest.json")) return 1;
 
         var db = new AssetDatabase(projectPath);
         try

@@ -12,7 +12,8 @@
   D. 多平台一致性交叉核对：Cli.Platforms ↔ MapCookPlatform ↔
      CookPlatformConfig.ForPlatform ↔ Templates/Export ↔ ci/cli-e2e.yml，
      防止「加平台时漏一处」
-  E. platform-matrix.json 报告校验器：用真实模板 + 真实引擎配置构造报告，
+  F. CLI 健壮性契约：输出目录按命令区分清单标记、参数解析边界的源码断言 + 等价语义回归
+E. platform-matrix.json 报告校验器：用真实模板 + 真实引擎配置构造报告，
      断言放行、篡改配置列被拦截；若 ci/cli-e2e 产出的报告存在则实地核对
 
 口径：这是对**契约与验收脚本**的真实数据核对，不是 C# 命令的运行实测；
@@ -379,6 +380,99 @@ class Gate:
                 self.check(not v.errors, "matrix-report",
                            "cli-e2e 产出的矩阵报告应 PASS: " + "; ".join(v.errors[:3]))
 
+    def f_cli_hardening(self):
+        """F. CLI 健壮性契约 + 等价语义回归。
+
+        口径：下面的 Python 模拟**不是 C# 运行实测**，只用于锁定修复后的语义；
+        C# 侧由云端 `-warnaserror` 编译背书，源码 token 断言防止模拟与实现漂移。
+        """
+        support = self.text("YamaCLI/CliSupport.cs")
+        for token, why in (
+            ("expectedMarker", "PrepareOutput 须按命令区分清单标记"),
+            ("参数 {key} 缺少值", "缺值须有明确文案"),
+            ("参数 {key} 重复", "重复参数须有明确文案"),
+            ("allowed.Contains(args[i + 1])", "不得把参数名当作值吞掉"),
+            ("EnumerateFileSystemEntries", "空目录须允许复用"),
+            ("KnownMarkers", "已知清单集合须保留供文案/契约核对"),
+        ):
+            self.check(token in support, "cli-hardening",
+                       f"CliSupport 含 {why}" if token in support else
+                       f"CliSupport 缺修复 token: {token}")
+
+        # 每个命令必须把自己的清单名传给 PrepareOutput
+        own = {
+            "YamaCLI/ExportCommand.cs": "yama-export-manifest.json",
+            "YamaCLI/CookCommand.cs": "cook-manifest.json",
+            "YamaCLI/MatrixCommand.cs": "platform-matrix.json",
+        }
+        for rel, marker in own.items():
+            s = self.text(rel)
+            m = re.search(r'PrepareOutput\(destination,\s*"([^"]+)"\)', s)
+            self.check(m is not None and m.group(1) == marker, "cli-hardening",
+                       f"{rel} PrepareOutput 标记正确 ({marker})" if m and m.group(1) == marker else
+                       f"{rel} PrepareOutput 应传 {marker}，实际 {m.group(1) if m else '缺失'}")
+
+        def parse(args, start, allowed):
+            """等价模拟修复后的 TryParseOptions 语义。"""
+            opts = {}
+            i = start
+            while i < len(args):
+                key = args[i]
+                if key not in allowed:
+                    return None, f"无法识别的参数: {key}"
+                if i + 1 >= len(args) or args[i + 1] in allowed:
+                    return None, f"参数 {key} 缺少值"
+                if key in opts:
+                    return None, f"参数 {key} 重复"
+                opts[key] = args[i + 1]
+                i += 2
+            return opts, None
+
+        def prepare(entries, marker):
+            """等价模拟修复后的 PrepareOutput 语义：返回 (allowed, reason)。"""
+            if not entries:
+                return True, "空目录复用"
+            if marker not in entries:
+                return False, "非本命令生成，拒绝覆盖"
+            return True, "本命令生成，重建"
+
+        cases = [
+            ("合法 export 参数", ("export", "Templates/Basic3D", "--platform", "windows",
+                                  "--out", "artifacts/x"), 2, ("--platform", "--out"), True, None),
+            ("未知参数", ("export", "Templates/Basic3D", "--bogus", "v"), 2,
+             ("--platform", "--out"), False, "无法识别的参数"),
+            ("末尾缺值", ("export", "Templates/Basic3D", "--platform"), 2,
+             ("--platform", "--out"), False, "参数 --platform 缺少值"),
+            ("参数名被当值", ("export", "Templates/Basic3D", "--platform", "--out", "x"), 2,
+             ("--platform", "--out"), False, "参数 --platform 缺少值"),
+            ("重复参数", ("export", "Templates/Basic3D", "--out", "a", "--out", "b"), 2,
+             ("--platform", "--out"), False, "参数 --out 重复"),
+            ("matrix 仅 --out 合法", ("matrix", "Templates/Basic3D", "--out", "m"), 2,
+             ("--out",), True, None),
+            ("matrix 不接受 --platform", ("matrix", "Templates/Basic3D", "--platform", "windows"), 2,
+             ("--out",), False, "无法识别的参数"),
+        ]
+        for name, args, start, allowed, ok, err_kw in cases:
+            opts, err = parse(list(args), start, list(allowed))
+            good = (opts is not None) == ok and (err_kw is None or (err or "").startswith(err_kw))
+            self.check(good, "cli-hardening", f"{name}: {'PASS' if good else f'FAIL err={err}'}")
+
+        # 输出目录语义：空目录复用 / 跨命令误删被拦 / 本命令重建放行
+        for name, entries, marker, want in (
+            ("空目录直接复用", set(), "yama-export-manifest.json", True),
+            ("export 拒绝含 matrix 标记的目录", {"platform-matrix.json", "export-windows"},
+             "yama-export-manifest.json", False),
+            ("export 接受自己的标记", {"yama-export-manifest.json", "Assets"},
+             "yama-export-manifest.json", True),
+            ("cook 拒绝含 export 标记的目录", {"yama-export-manifest.json"},
+             "cook-manifest.json", False),
+            ("matrix 接受自己的标记", {"platform-matrix.json", "export-windows"},
+             "platform-matrix.json", True),
+        ):
+            got, reason = prepare(entries, marker)
+            self.check(got == want, "cli-hardening",
+                       f"{name}: {'PASS' if got == want else f'FAIL reason={reason}'}")
+
     def report(self):
         passed = sum(1 for c in self.checks if c["pass"])
         out = {"total": len(self.checks), "passed": passed,
@@ -400,6 +494,7 @@ def main():
         g.b_cli_contract()
         configs, pmap, fallback = g.d_platform_consistency()
         g.c_real_data(configs, pmap, fallback)
+        g.f_cli_hardening()
     except Exception as ex:
         g.check(False, "fatal", f"{type(ex).__name__}: {ex}")
     return g.report()
