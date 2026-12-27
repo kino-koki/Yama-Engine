@@ -335,7 +335,7 @@ Build `-warnaserror` / dotnet test / Headless Smoke 全 success。
 **生成式存量警告，在 CI 实际编译面内已清完**，不再是"靠抑制维持的绿灯"。
 
 口径限定（不夸大）：这只覆盖 CI 构建的 3 个托管项目（YamaEngine、
-YamaEngine.Tests、YamaCLI）；`Directory.Build.props` 仍有 40 类 NoWarn，
+YamaEngine.Tests、YamaCLI）；`Directory.Build.props` 仍有 **36 类** NoWarn（脚本精确统计，非估算），
 各自是另外的工程理由（见下），编辑器 / C++ 桥接 / sln 外工程不在门禁内。
 
 ### 静态排查：注释掉的实现
@@ -357,18 +357,21 @@ YamaEngine.Tests、YamaCLI）；`Directory.Build.props` 仍有 40 类 NoWarn，
 采样未实现、需真机 GPU 验证），零行为变化。保留签名不动，避免影响 3 处调用方。
 接回 HZB mip chain 属真机 GPU 主管线工作，登记在此，不猜修。
 
-### 剩余 40 类 NoWarn 的分类边界（不擅自再开清尾线）
+### 剩余 36 类 NoWarn 的分类边界（不擅自再开清尾线）
 
 | 组 | 类别 | 量级 / 理由 |
 | --- | --- | --- |
 | 可空性存量 | CS8600-8622、CS8625/8629/8634/8669/8670/8714/8765/8767、CS8500/8073/8321（21 类） | 2026-11-15 全量探测 2928 条（CS8618 占 1290），需子系统接入 Nullable 后逐项消除，属路线图 |
 | 占位成员 | CS0649 / CS0067 / CS0417 | 预留 API 面与事件 stub，待子系统接入 |
-| 继承与命名 | CS0109 / CS0114 / CS1717 | 基类 API 稳定性；**CS1717 正由并发 PR #184 (`fix/quality-nowarn-cs1717`) 真修唯一自赋值并拆除抑制**，不抢改 |
+| 继承与命名 | CS0109 / CS0114 | 基类 API 稳定性；**CS1717 已由 PR #184 合并拆除**（`5f1e628`：真修唯一自赋值 + `Directory.Build.props` 移除抑制，类别 37 → 36） |
 | 其他已确认非缺陷 | CS0465 / 0628 / 0675 / 0472 / 0420 | 已逐项确认 |
 | Silk.NET 互操作 | CS9191 / 9192 / 9193 | native 指针 / ref-in 惯用法 |
 | 废弃 API | SYSLIB0014 | FTP 部署用 FtpWebRequest，.NET 无替代 |
 
-并发 PR #184 的 CI（run 616/617）在收官时仍 in_progress，未纳入本台账结论。
+口径纠偏：本台账第 1 批记的「44 → 40 类」是当时的快照；期间并发工作又拆除 3 类
+（40 → 37），PR #184 再拆 1 类（37 → 36）。**以当前文件实数的 36 类为准**，
+不再沿用历史数字。PR #184 的 CI（run 616/617）已随合并完成，其云端绿灯证据见
+`docs/nowarn_baseline.json` 与 `scripts/nowarn_probe.py`。
 
 ## 进度口径（收官）
 

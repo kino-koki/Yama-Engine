@@ -574,8 +574,8 @@ run 614 的 8 条注解去重后为 4 条唯一警告，本批起按唯一警告
 
 run 615 的 CI 仅剩 1 条 Node.js 20 弃用 warning、0 条 failure 注解，
 Build/Test/Smoke 全绿：4 类生成式 NoWarn 存量在 CI 编译面内清完。限定：只覆盖
-3 个托管项目；剩余 40 类 NoWarn 分类与量级见 `docs/UNWIRED_SURFACE_LEDGER.md`
-第 17 批，CS1717 由并发 PR #184 处理。静态排查注释块 253 处 / 疑似语句块 73 处，
+3 个托管项目；剩余 36 类 NoWarn 分类与量级见 `docs/UNWIRED_SURFACE_LEDGER.md`
+第 17 批，CS1717 已由 PR #184（`5f1e628`）合并拆除，类别 37 → 36。静态排查注释块 253 处 / 疑似语句块 73 处，
 唯一假实现（Foliage HZB 遮挡剔除）改为显式未接线说明并登记。累计 17 批 / 148 条
 唯一实证警告 + 2 条自引入编译错误修复 + 3 处真实接回。边界不变：0xC0000005、
 性能与出图基线、workflow 落地、真机 GPU 主管线接线仍是独立待办。

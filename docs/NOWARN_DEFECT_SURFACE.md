@@ -315,8 +315,8 @@ run 594 又是 10 条 CS0169，但首次出现**不能用删除处置**的字段
 
 - run 615 的 CI check-run 仅 1 条 Node.js 20 弃用 warning、**0 条 failure 注解**，
   Build/Test/Smoke 全绿：此前移除的 4 类 NoWarn 生成式存量在 CI 编译面内清完。
-  限定：只覆盖 3 个托管项目；`Directory.Build.props` 仍有 40 类 NoWarn（分类与量级
-  见 `docs/UNWIRED_SURFACE_LEDGER.md` 第 17 批），CS1717 正由并发 PR #184 处理。
+  限定：只覆盖 3 个托管项目；`Directory.Build.props` 仍有 **36 类** NoWarn（分类与量级
+  见 `docs/UNWIRED_SURFACE_LEDGER.md` 第 17 批），CS1717 已由 PR #184（`5f1e628`）合并拆除，类别 37 → 36。
 - 静态扫描 253 处连续注释块 / 73 处疑似语句块，逐类判读后确认绝大多数是用法示例、
   公式推导与伪代码；唯一"假实现"是 `FoliageRenderingSystem.CullInstances` 被注释掉的
   HZB 遮挡剔除（参数/配置已就位、`IsOccluded` 从未定义），已改为显式未接线说明并登记。

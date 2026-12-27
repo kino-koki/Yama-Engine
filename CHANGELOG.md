@@ -32,8 +32,8 @@
 - run 615 的 CI check-run 仅 1 条 Node.js 20 弃用 warning、0 条 failure 注解，
   Build `-warnaserror` / dotnet test / Headless Smoke 全绿：移除的
   CS0219 / CS0169 / CS0414 / CS0108 四类生成式存量在 CI 编译面内清完。
-  限定口径：只覆盖 3 个托管项目，剩余 40 类 NoWarn 各有工程理由（分类见
-  `docs/UNWIRED_SURFACE_LEDGER.md` 第 17 批），CS1717 由并发 PR #184 处理。
+  限定口径：只覆盖 3 个托管项目，剩余 36 类 NoWarn 各有工程理由（分类见
+  `docs/UNWIRED_SURFACE_LEDGER.md` 第 17 批），CS1717 已由 PR #184（`5f1e628`）合并拆除，类别 37 → 36。
 - 静态排查 253 处注释块 / 73 处疑似语句块，确认绝大多数为用法示例、公式与伪代码；
   唯一假实现 `FoliageRenderingSystem.CullInstances` 的 HZB 遮挡剔除（配置默认开启、
   `IsOccluded` 从未定义）改为显式未接线说明，零行为变化、需真机 GPU 才能接回。
