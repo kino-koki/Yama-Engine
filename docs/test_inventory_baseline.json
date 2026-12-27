@@ -1,13 +1,15 @@
 {
   "formatVersion": 1,
   "kind": "yama-test-inventory-baseline",
-  "note": "逐类记录『声明但未在 Program.cs 登记』集合哈希；变化须显式 --init-baseline。历史欠账由 XunitAdapter 反射覆盖，不代表 dotnet test 未执行。",
+  "note": "逐类记录『声明但未在 Program.cs 登记』与『已登记但无声明』集合哈希；变化须显式 --init-baseline。历史欠账由 XunitAdapter 反射覆盖，不代表 dotnet test 未执行。",
   "classes": {
     "AIControllerDepthTests": {
       "declCount": 60,
       "callCount": 0,
       "missingCount": 60,
       "missingHash": "fd91ec3d2d105779",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "fd91ec3d2d105779"
     },
@@ -16,6 +18,8 @@
       "callCount": 4,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "fba8cfc25db247e8",
       "declHash": "fba8cfc25db247e8"
     },
@@ -24,6 +28,8 @@
       "callCount": 8,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "40c38bc92c6f0c72",
       "declHash": "40c38bc92c6f0c72"
     },
@@ -32,6 +38,8 @@
       "callCount": 0,
       "missingCount": 19,
       "missingHash": "3da8a02559849fd7",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "3da8a02559849fd7"
     },
@@ -40,6 +48,8 @@
       "callCount": 0,
       "missingCount": 32,
       "missingHash": "b37111c105d0d932",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "b37111c105d0d932"
     },
@@ -48,6 +58,8 @@
       "callCount": 9,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "371c16301f7942ac",
       "declHash": "371c16301f7942ac"
     },
@@ -56,6 +68,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "50387d7859d79426",
       "declHash": "50387d7859d79426"
     },
@@ -64,6 +78,8 @@
       "callCount": 19,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e32497706e8e35c8",
       "declHash": "e32497706e8e35c8"
     },
@@ -72,6 +88,8 @@
       "callCount": 4,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "661ebe68cdc75f3c",
       "declHash": "661ebe68cdc75f3c"
     },
@@ -80,6 +98,8 @@
       "callCount": 15,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "85502dc944e39331",
       "declHash": "85502dc944e39331"
     },
@@ -88,6 +108,8 @@
       "callCount": 4,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e02fb4e553fc9b77",
       "declHash": "e02fb4e553fc9b77"
     },
@@ -96,6 +118,8 @@
       "callCount": 14,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "d7d8192edfa0c76d",
       "declHash": "d7d8192edfa0c76d"
     },
@@ -104,6 +128,8 @@
       "callCount": 0,
       "missingCount": 89,
       "missingHash": "23d5459c4cb506ce",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "23d5459c4cb506ce"
     },
@@ -112,6 +138,8 @@
       "callCount": 12,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "bd1065717982aec6",
       "declHash": "bd1065717982aec6"
     },
@@ -120,6 +148,8 @@
       "callCount": 2,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "348a2be315ce88ad",
       "declHash": "348a2be315ce88ad"
     },
@@ -128,6 +158,8 @@
       "callCount": 13,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "259f74fe85bdcfb6",
       "declHash": "259f74fe85bdcfb6"
     },
@@ -136,6 +168,8 @@
       "callCount": 8,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "19a2983ca19d2d82",
       "declHash": "19a2983ca19d2d82"
     },
@@ -144,6 +178,8 @@
       "callCount": 5,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "6151aded1e50bab4",
       "declHash": "6151aded1e50bab4"
     },
@@ -152,6 +188,8 @@
       "callCount": 0,
       "missingCount": 75,
       "missingHash": "9e22a46ec901cfda",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "9e22a46ec901cfda"
     },
@@ -160,6 +198,8 @@
       "callCount": 0,
       "missingCount": 12,
       "missingHash": "1fcf34cd13e6a424",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "1fcf34cd13e6a424"
     },
@@ -168,6 +208,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "93d12b225f8a9e34",
       "declHash": "93d12b225f8a9e34"
     },
@@ -176,6 +218,8 @@
       "callCount": 10,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "ab31b0cbd2379d7a",
       "declHash": "ab31b0cbd2379d7a"
     },
@@ -184,6 +228,8 @@
       "callCount": 2,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "5c8559ec6ae00793",
       "declHash": "5c8559ec6ae00793"
     },
@@ -192,6 +238,8 @@
       "callCount": 2,
       "missingCount": 4,
       "missingHash": "3a5ee263e1984bac",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "7d21bfd40c5086fe",
       "declHash": "b860caa439f69712"
     },
@@ -200,6 +248,8 @@
       "callCount": 16,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "f94741944f75dcbe",
       "declHash": "f94741944f75dcbe"
     },
@@ -208,6 +258,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "87d880267717e777",
       "declHash": "87d880267717e777"
     },
@@ -216,6 +268,8 @@
       "callCount": 8,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "58cf80c802d665da",
       "declHash": "58cf80c802d665da"
     },
@@ -224,6 +278,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "c3a15ce92b3a00c9",
       "declHash": "c3a15ce92b3a00c9"
     },
@@ -232,6 +288,8 @@
       "callCount": 0,
       "missingCount": 16,
       "missingHash": "315fa1b8b60752dc",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "315fa1b8b60752dc"
     },
@@ -240,6 +298,8 @@
       "callCount": 0,
       "missingCount": 89,
       "missingHash": "833ef0e16687890a",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "833ef0e16687890a"
     },
@@ -248,6 +308,8 @@
       "callCount": 5,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "d0b66a02c7101107",
       "declHash": "d0b66a02c7101107"
     },
@@ -256,6 +318,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "4387383cd52c3b01",
       "declHash": "4387383cd52c3b01"
     },
@@ -264,6 +328,8 @@
       "callCount": 0,
       "missingCount": 7,
       "missingHash": "62afaef05aa87484",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "62afaef05aa87484"
     },
@@ -272,6 +338,8 @@
       "callCount": 2,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "885af86bc5298362",
       "declHash": "885af86bc5298362"
     },
@@ -280,6 +348,8 @@
       "callCount": 16,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "8b9665ca829e8af0",
       "declHash": "8b9665ca829e8af0"
     },
@@ -288,6 +358,8 @@
       "callCount": 12,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "85c4eef6b2ce594c",
       "declHash": "85c4eef6b2ce594c"
     },
@@ -296,6 +368,8 @@
       "callCount": 11,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "aacc13dd958f5d84",
       "declHash": "aacc13dd958f5d84"
     },
@@ -304,6 +378,8 @@
       "callCount": 12,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "8f06e6a8629aa84e",
       "declHash": "8f06e6a8629aa84e"
     },
@@ -312,6 +388,8 @@
       "callCount": 11,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "4ee80d53a775744e",
       "declHash": "4ee80d53a775744e"
     },
@@ -320,6 +398,8 @@
       "callCount": 0,
       "missingCount": 10,
       "missingHash": "b0a1b4ee40d26bb4",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "b0a1b4ee40d26bb4"
     },
@@ -328,6 +408,8 @@
       "callCount": 19,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "20bb962743fb1ef9",
       "declHash": "20bb962743fb1ef9"
     },
@@ -336,6 +418,8 @@
       "callCount": 10,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "f5e051374b4a5981",
       "declHash": "f5e051374b4a5981"
     },
@@ -344,6 +428,8 @@
       "callCount": 11,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "fdaa4fdd43ce273a",
       "declHash": "fdaa4fdd43ce273a"
     },
@@ -352,6 +438,8 @@
       "callCount": 0,
       "missingCount": 4,
       "missingHash": "5a9da6a4d5aa5502",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "5a9da6a4d5aa5502"
     },
@@ -360,6 +448,8 @@
       "callCount": 0,
       "missingCount": 4,
       "missingHash": "0a6827c748b3145d",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "0a6827c748b3145d"
     },
@@ -368,6 +458,8 @@
       "callCount": 14,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "69d32cdc75b6d728",
       "declHash": "69d32cdc75b6d728"
     },
@@ -376,6 +468,8 @@
       "callCount": 0,
       "missingCount": 65,
       "missingHash": "f98ad47b390d6469",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "f98ad47b390d6469"
     },
@@ -384,6 +478,8 @@
       "callCount": 14,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "87aee036049d76b5",
       "declHash": "87aee036049d76b5"
     },
@@ -392,6 +488,8 @@
       "callCount": 0,
       "missingCount": 51,
       "missingHash": "073a5733dbf36cb9",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "073a5733dbf36cb9"
     },
@@ -400,6 +498,8 @@
       "callCount": 0,
       "missingCount": 25,
       "missingHash": "046311306d5f6d38",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "046311306d5f6d38"
     },
@@ -408,6 +508,8 @@
       "callCount": 0,
       "missingCount": 47,
       "missingHash": "dacb1347fdabd2e4",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "dacb1347fdabd2e4"
     },
@@ -416,6 +518,8 @@
       "callCount": 14,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "bfd8ea4f9e05d904",
       "declHash": "bfd8ea4f9e05d904"
     },
@@ -424,6 +528,8 @@
       "callCount": 20,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "382cb460552ebbad",
       "declHash": "382cb460552ebbad"
     },
@@ -432,6 +538,8 @@
       "callCount": 23,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "8c2ed8297799990e",
       "declHash": "8c2ed8297799990e"
     },
@@ -440,6 +548,8 @@
       "callCount": 12,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "0a3f4227121093a3",
       "declHash": "0a3f4227121093a3"
     },
@@ -448,6 +558,8 @@
       "callCount": 26,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "b635d9f5ac8877b4",
       "declHash": "b635d9f5ac8877b4"
     },
@@ -456,6 +568,8 @@
       "callCount": 14,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "378945e688483953",
       "declHash": "378945e688483953"
     },
@@ -464,6 +578,8 @@
       "callCount": 20,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "1e816fc0f5a705ad",
       "declHash": "1e816fc0f5a705ad"
     },
@@ -472,6 +588,8 @@
       "callCount": 17,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "3e77a000d7ebd80c",
       "declHash": "3e77a000d7ebd80c"
     },
@@ -480,6 +598,8 @@
       "callCount": 0,
       "missingCount": 58,
       "missingHash": "755a68cc97738eb0",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "755a68cc97738eb0"
     },
@@ -488,6 +608,8 @@
       "callCount": 33,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "f0fb775ae0fff989",
       "declHash": "f0fb775ae0fff989"
     },
@@ -496,6 +618,8 @@
       "callCount": 0,
       "missingCount": 6,
       "missingHash": "024224cbf3445628",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "024224cbf3445628"
     },
@@ -504,6 +628,8 @@
       "callCount": 0,
       "missingCount": 12,
       "missingHash": "f37ce79634813e23",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "f37ce79634813e23"
     },
@@ -512,6 +638,8 @@
       "callCount": 0,
       "missingCount": 12,
       "missingHash": "6f2f09c5f5cdcc8d",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "6f2f09c5f5cdcc8d"
     },
@@ -520,6 +648,8 @@
       "callCount": 0,
       "missingCount": 12,
       "missingHash": "034be7ae9e29b388",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "034be7ae9e29b388"
     },
@@ -528,6 +658,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "6e9cd463f2259d9e",
       "declHash": "6e9cd463f2259d9e"
     },
@@ -536,6 +668,8 @@
       "callCount": 7,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "86a7b27126022fb4",
       "declHash": "86a7b27126022fb4"
     },
@@ -544,6 +678,8 @@
       "callCount": 8,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "847772c0f4c2d838",
       "declHash": "847772c0f4c2d838"
     },
@@ -552,22 +688,18 @@
       "callCount": 10,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "7afebd487631a954",
       "declHash": "7afebd487631a954"
-    },
-    "CounterComponent": {
-      "declCount": 44,
-      "callCount": 0,
-      "missingCount": 44,
-      "missingHash": "9ebbc0059b6d7101",
-      "callHash": "e3b0c44298fc1c14",
-      "declHash": "9ebbc0059b6d7101"
     },
     "DataAssetDepthTests": {
       "declCount": 17,
       "callCount": 17,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "16ebf0bb5524db50",
       "declHash": "16ebf0bb5524db50"
     },
@@ -576,6 +708,8 @@
       "callCount": 0,
       "missingCount": 7,
       "missingHash": "dd879be96ac5da26",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "dd879be96ac5da26"
     },
@@ -584,6 +718,8 @@
       "callCount": 0,
       "missingCount": 6,
       "missingHash": "77406d031598d01a",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "77406d031598d01a"
     },
@@ -592,6 +728,8 @@
       "callCount": 1,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "c0f276f7dd7f40cf",
       "declHash": "c0f276f7dd7f40cf"
     },
@@ -600,6 +738,8 @@
       "callCount": 0,
       "missingCount": 8,
       "missingHash": "2f1b6f10ea0eb403",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "2f1b6f10ea0eb403"
     },
@@ -608,6 +748,8 @@
       "callCount": 0,
       "missingCount": 10,
       "missingHash": "adeb6028e8f8fbce",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "adeb6028e8f8fbce"
     },
@@ -616,6 +758,8 @@
       "callCount": 0,
       "missingCount": 4,
       "missingHash": "161e366e9e89010e",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "161e366e9e89010e"
     },
@@ -624,6 +768,8 @@
       "callCount": 15,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "f3dab8a81b4896dd",
       "declHash": "f3dab8a81b4896dd"
     },
@@ -632,6 +778,8 @@
       "callCount": 3,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "575b95bbc46edfd7",
       "declHash": "575b95bbc46edfd7"
     },
@@ -640,6 +788,8 @@
       "callCount": 15,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "469d8ac49de8dd12",
       "declHash": "469d8ac49de8dd12"
     },
@@ -648,6 +798,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "c0216a620767c3ea",
       "declHash": "c0216a620767c3ea"
     },
@@ -656,6 +808,8 @@
       "callCount": 2,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "4908f97d94be9ca5",
       "declHash": "4908f97d94be9ca5"
     },
@@ -664,6 +818,8 @@
       "callCount": 8,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "f0d40b277744c9e0",
       "declHash": "f0d40b277744c9e0"
     },
@@ -672,6 +828,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "fada69f320428997",
       "declHash": "fada69f320428997"
     },
@@ -680,6 +838,8 @@
       "callCount": 3,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "0ad5b44e776bf1dc",
       "declHash": "0ad5b44e776bf1dc"
     },
@@ -688,6 +848,8 @@
       "callCount": 5,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "a74d02e42bbe43e2",
       "declHash": "a74d02e42bbe43e2"
     },
@@ -696,6 +858,8 @@
       "callCount": 0,
       "missingCount": 46,
       "missingHash": "37e51acb63f64032",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "37e51acb63f64032"
     },
@@ -704,6 +868,8 @@
       "callCount": 0,
       "missingCount": 5,
       "missingHash": "75de80c56e4a5edb",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "75de80c56e4a5edb"
     },
@@ -712,6 +878,8 @@
       "callCount": 0,
       "missingCount": 10,
       "missingHash": "6cf19c6bb9d352c2",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "6cf19c6bb9d352c2"
     },
@@ -720,6 +888,8 @@
       "callCount": 26,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "4d47e52aff42d613",
       "declHash": "4d47e52aff42d613"
     },
@@ -728,6 +898,8 @@
       "callCount": 12,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "d21dc7b22777d7b1",
       "declHash": "d21dc7b22777d7b1"
     },
@@ -736,6 +908,8 @@
       "callCount": 0,
       "missingCount": 19,
       "missingHash": "54aa7dae0b273444",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "54aa7dae0b273444"
     },
@@ -744,6 +918,8 @@
       "callCount": 4,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "f73b4e042c1988c2",
       "declHash": "f73b4e042c1988c2"
     },
@@ -752,6 +928,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "a010e139f1ec1621",
       "declHash": "a010e139f1ec1621"
     },
@@ -760,6 +938,8 @@
       "callCount": 9,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "d1c6715b88c2cf10",
       "declHash": "d1c6715b88c2cf10"
     },
@@ -768,6 +948,8 @@
       "callCount": 3,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e9fb88323e35a07a",
       "declHash": "e9fb88323e35a07a"
     },
@@ -776,6 +958,8 @@
       "callCount": 4,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "1ccedad1c8196fc3",
       "declHash": "1ccedad1c8196fc3"
     },
@@ -784,6 +968,8 @@
       "callCount": 10,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "47248a3795e8d563",
       "declHash": "47248a3795e8d563"
     },
@@ -792,6 +978,8 @@
       "callCount": 17,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "a83729f0ea74a867",
       "declHash": "a83729f0ea74a867"
     },
@@ -800,6 +988,8 @@
       "callCount": 10,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "dd112319b9d7653d",
       "declHash": "dd112319b9d7653d"
     },
@@ -808,6 +998,8 @@
       "callCount": 0,
       "missingCount": 8,
       "missingHash": "88ba2fbd40318070",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "88ba2fbd40318070"
     },
@@ -816,6 +1008,8 @@
       "callCount": 13,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "ddada4579b705779",
       "declHash": "ddada4579b705779"
     },
@@ -824,6 +1018,8 @@
       "callCount": 2,
       "missingCount": 11,
       "missingHash": "2105b309c751451b",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "de5f947625e99014",
       "declHash": "05eb428b173f5f8c"
     },
@@ -832,6 +1028,8 @@
       "callCount": 17,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "86165def4e2422b1",
       "declHash": "86165def4e2422b1"
     },
@@ -840,6 +1038,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "3bb42e29ceeb7848",
       "declHash": "3bb42e29ceeb7848"
     },
@@ -848,6 +1048,8 @@
       "callCount": 9,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "113e1a0d7b90989a",
       "declHash": "113e1a0d7b90989a"
     },
@@ -856,6 +1058,8 @@
       "callCount": 0,
       "missingCount": 51,
       "missingHash": "7a5510b1ff1905b0",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "7a5510b1ff1905b0"
     },
@@ -864,6 +1068,8 @@
       "callCount": 9,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "29108fa0fac23f0e",
       "declHash": "29108fa0fac23f0e"
     },
@@ -872,6 +1078,8 @@
       "callCount": 15,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e2919fcbabd94638",
       "declHash": "e2919fcbabd94638"
     },
@@ -880,6 +1088,8 @@
       "callCount": 0,
       "missingCount": 45,
       "missingHash": "1ac697bef8ab8c6e",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "1ac697bef8ab8c6e"
     },
@@ -888,6 +1098,8 @@
       "callCount": 3,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "3e43f8ec1f5bb7bb",
       "declHash": "3e43f8ec1f5bb7bb"
     },
@@ -896,6 +1108,8 @@
       "callCount": 20,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "8d4de5d5fbd5f4e6",
       "declHash": "8d4de5d5fbd5f4e6"
     },
@@ -904,6 +1118,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "064b059853c50825",
       "declHash": "064b059853c50825"
     },
@@ -912,6 +1128,8 @@
       "callCount": 11,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "988a5367567c7fc3",
       "declHash": "988a5367567c7fc3"
     },
@@ -920,6 +1138,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "9ea1a1edae4d4439",
       "declHash": "9ea1a1edae4d4439"
     },
@@ -928,6 +1148,8 @@
       "callCount": 28,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "4e15454dcee105de",
       "declHash": "4e15454dcee105de"
     },
@@ -936,6 +1158,8 @@
       "callCount": 0,
       "missingCount": 31,
       "missingHash": "256dc22f1407f414",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "256dc22f1407f414"
     },
@@ -944,6 +1168,8 @@
       "callCount": 0,
       "missingCount": 39,
       "missingHash": "0f065a39b8a131c7",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "0f065a39b8a131c7"
     },
@@ -952,6 +1178,8 @@
       "callCount": 28,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "dcb1ff5f88e0321e",
       "declHash": "dcb1ff5f88e0321e"
     },
@@ -960,6 +1188,8 @@
       "callCount": 18,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "62b99efd7bd172de",
       "declHash": "62b99efd7bd172de"
     },
@@ -968,6 +1198,8 @@
       "callCount": 0,
       "missingCount": 24,
       "missingHash": "3e70aa2b879c8efb",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "3e70aa2b879c8efb"
     },
@@ -976,6 +1208,8 @@
       "callCount": 9,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "1d07120252704116",
       "declHash": "1d07120252704116"
     },
@@ -984,6 +1218,8 @@
       "callCount": 13,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "771dbe79cca5b504",
       "declHash": "771dbe79cca5b504"
     },
@@ -992,6 +1228,8 @@
       "callCount": 3,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "391f7a87fd1d023e",
       "declHash": "391f7a87fd1d023e"
     },
@@ -1000,6 +1238,8 @@
       "callCount": 11,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "0e03c9c63798408d",
       "declHash": "0e03c9c63798408d"
     },
@@ -1008,6 +1248,8 @@
       "callCount": 38,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e5735e492cf3a774",
       "declHash": "e5735e492cf3a774"
     },
@@ -1016,6 +1258,8 @@
       "callCount": 12,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "6666fef6aef780d8",
       "declHash": "6666fef6aef780d8"
     },
@@ -1024,6 +1268,8 @@
       "callCount": 3,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "78841ba51922c3a5",
       "declHash": "78841ba51922c3a5"
     },
@@ -1032,6 +1278,8 @@
       "callCount": 0,
       "missingCount": 22,
       "missingHash": "1627b9e4948f2c89",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "1627b9e4948f2c89"
     },
@@ -1040,6 +1288,8 @@
       "callCount": 0,
       "missingCount": 13,
       "missingHash": "a6f33870a41b4510",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "a6f33870a41b4510"
     },
@@ -1048,6 +1298,8 @@
       "callCount": 0,
       "missingCount": 23,
       "missingHash": "af7c051906a12670",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "af7c051906a12670"
     },
@@ -1056,6 +1308,8 @@
       "callCount": 13,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "7e19fc7b70164b49",
       "declHash": "7e19fc7b70164b49"
     },
@@ -1064,6 +1318,8 @@
       "callCount": 10,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "574e93438cc7d08a",
       "declHash": "574e93438cc7d08a"
     },
@@ -1072,6 +1328,8 @@
       "callCount": 5,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "d5852dd8477f1946",
       "declHash": "d5852dd8477f1946"
     },
@@ -1080,6 +1338,8 @@
       "callCount": 11,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "db1b82141355ad05",
       "declHash": "db1b82141355ad05"
     },
@@ -1088,6 +1348,8 @@
       "callCount": 8,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "7de19d34bc1204ca",
       "declHash": "7de19d34bc1204ca"
     },
@@ -1096,6 +1358,8 @@
       "callCount": 4,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "d1d36c6bea3f9371",
       "declHash": "d1d36c6bea3f9371"
     },
@@ -1104,6 +1368,8 @@
       "callCount": 3,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "3807da9f3b50d8d1",
       "declHash": "3807da9f3b50d8d1"
     },
@@ -1112,6 +1378,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "d99f4c9107895c04",
       "declHash": "d99f4c9107895c04"
     },
@@ -1120,6 +1388,8 @@
       "callCount": 16,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "37b3a0124cdf38a5",
       "declHash": "37b3a0124cdf38a5"
     },
@@ -1128,6 +1398,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "2004a845863f0970",
       "declHash": "2004a845863f0970"
     },
@@ -1136,6 +1408,8 @@
       "callCount": 14,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "140ad5617dc0b9e1",
       "declHash": "140ad5617dc0b9e1"
     },
@@ -1144,6 +1418,8 @@
       "callCount": 1,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "86db9361d98fe3a8",
       "declHash": "86db9361d98fe3a8"
     },
@@ -1152,6 +1428,8 @@
       "callCount": 2,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "b8ddc4e08f7615e4",
       "declHash": "b8ddc4e08f7615e4"
     },
@@ -1160,6 +1438,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "0a34857d8b45551f",
       "declHash": "0a34857d8b45551f"
     },
@@ -1168,6 +1448,8 @@
       "callCount": 0,
       "missingCount": 9,
       "missingHash": "19336ce5f5f9e126",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "19336ce5f5f9e126"
     },
@@ -1176,6 +1458,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "5714a38983e26623",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "5714a38983e26623"
     },
@@ -1184,6 +1468,8 @@
       "callCount": 0,
       "missingCount": 12,
       "missingHash": "8c2e243fa3da0749",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "8c2e243fa3da0749"
     },
@@ -1192,6 +1478,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "dc490bf54c05aa3c",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "dc490bf54c05aa3c"
     },
@@ -1200,6 +1488,8 @@
       "callCount": 0,
       "missingCount": 15,
       "missingHash": "11ebfbedacdb26a1",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "11ebfbedacdb26a1"
     },
@@ -1208,6 +1498,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "18e6fb9d7d6b4d5f",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "18e6fb9d7d6b4d5f"
     },
@@ -1216,6 +1508,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "d1574a264fef70dc",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "d1574a264fef70dc"
     },
@@ -1224,6 +1518,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "801014a75d5e14f8",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "801014a75d5e14f8"
     },
@@ -1232,6 +1528,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "fe17352c01905e44",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "fe17352c01905e44"
     },
@@ -1240,6 +1538,8 @@
       "callCount": 0,
       "missingCount": 12,
       "missingHash": "1a6d81ea21cc6603",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "1a6d81ea21cc6603"
     },
@@ -1248,6 +1548,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "db2eaabd4a143300",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "db2eaabd4a143300"
     },
@@ -1256,6 +1558,8 @@
       "callCount": 0,
       "missingCount": 12,
       "missingHash": "16a2486c26b7f2aa",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "16a2486c26b7f2aa"
     },
@@ -1264,6 +1568,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "f24524cfab19718e",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "f24524cfab19718e"
     },
@@ -1272,6 +1578,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "5e257a50b0bd4db6",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "5e257a50b0bd4db6"
     },
@@ -1280,6 +1588,8 @@
       "callCount": 0,
       "missingCount": 9,
       "missingHash": "1e65a0c6cd317884",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "1e65a0c6cd317884"
     },
@@ -1288,6 +1598,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "999dec62f15daeed",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "999dec62f15daeed"
     },
@@ -1296,6 +1608,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "d183aa35a6c7433f",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "d183aa35a6c7433f"
     },
@@ -1304,6 +1618,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "011c1591e0fe01c6",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "011c1591e0fe01c6"
     },
@@ -1312,6 +1628,8 @@
       "callCount": 0,
       "missingCount": 10,
       "missingHash": "83312f6b5fe3d0ce",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "83312f6b5fe3d0ce"
     },
@@ -1320,6 +1638,8 @@
       "callCount": 33,
       "missingCount": 3,
       "missingHash": "4f5d8a5b082c9187",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "18b258db0d42df74",
       "declHash": "f74ac58aca27b7c5"
     },
@@ -1328,6 +1648,8 @@
       "callCount": 7,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "1cb1d4c3129c0298",
       "declHash": "1cb1d4c3129c0298"
     },
@@ -1336,6 +1658,8 @@
       "callCount": 12,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "7ef462907c3234c1",
       "declHash": "7ef462907c3234c1"
     },
@@ -1344,6 +1668,8 @@
       "callCount": 11,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "7252ac9503447816",
       "declHash": "7252ac9503447816"
     },
@@ -1352,6 +1678,8 @@
       "callCount": 19,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "7f27acb3612db740",
       "declHash": "7f27acb3612db740"
     },
@@ -1360,30 +1688,28 @@
       "callCount": 15,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "2c1dfef1b9b3cfa4",
       "declHash": "2c1dfef1b9b3cfa4"
     },
-    "RpcEchoTarget": {
-      "declCount": 8,
-      "callCount": 0,
-      "missingCount": 8,
-      "missingHash": "3481f631f21a5ce5",
-      "callHash": "e3b0c44298fc1c14",
-      "declHash": "3481f631f21a5ce5"
-    },
     "RpcEndToEndTests": {
-      "declCount": 0,
+      "declCount": 8,
       "callCount": 8,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "3481f631f21a5ce5",
-      "declHash": "e3b0c44298fc1c14"
+      "declHash": "3481f631f21a5ce5"
     },
     "RuntimeInfrastructureTests": {
       "declCount": 10,
       "callCount": 10,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "54247fb49d890394",
       "declHash": "54247fb49d890394"
     },
@@ -1392,22 +1718,28 @@
       "callCount": 11,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "903b955415a073c3",
       "declHash": "903b955415a073c3"
     },
     "SceneObjectTests": {
-      "declCount": 0,
+      "declCount": 44,
       "callCount": 44,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "9ebbc0059b6d7101",
-      "declHash": "e3b0c44298fc1c14"
+      "declHash": "9ebbc0059b6d7101"
     },
     "SceneTests": {
       "declCount": 1,
       "callCount": 1,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "dd45e6d6cfa6be95",
       "declHash": "dd45e6d6cfa6be95"
     },
@@ -1416,6 +1748,8 @@
       "callCount": 22,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "8897c5183052b651",
       "declHash": "8897c5183052b651"
     },
@@ -1424,6 +1758,8 @@
       "callCount": 19,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "248801f5d26a9aac",
       "declHash": "248801f5d26a9aac"
     },
@@ -1432,6 +1768,8 @@
       "callCount": 0,
       "missingCount": 7,
       "missingHash": "96614889359190b2",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "96614889359190b2"
     },
@@ -1440,6 +1778,8 @@
       "callCount": 3,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e129e9962aedeaaa",
       "declHash": "e129e9962aedeaaa"
     },
@@ -1448,6 +1788,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "49adc962938debba",
       "declHash": "49adc962938debba"
     },
@@ -1456,6 +1798,8 @@
       "callCount": 27,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "14c7636ece9acc0e",
       "declHash": "14c7636ece9acc0e"
     },
@@ -1464,6 +1808,8 @@
       "callCount": 17,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "34b21ead925c10f7",
       "declHash": "34b21ead925c10f7"
     },
@@ -1472,6 +1818,8 @@
       "callCount": 30,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "738f433f837f0d36",
       "declHash": "738f433f837f0d36"
     },
@@ -1480,6 +1828,8 @@
       "callCount": 0,
       "missingCount": 12,
       "missingHash": "a4c554b11a3b241a",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "a4c554b11a3b241a"
     },
@@ -1488,6 +1838,8 @@
       "callCount": 18,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "57226a0e4c533028",
       "declHash": "57226a0e4c533028"
     },
@@ -1496,6 +1848,8 @@
       "callCount": 0,
       "missingCount": 51,
       "missingHash": "50309b3f83e594d3",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "50309b3f83e594d3"
     },
@@ -1504,6 +1858,8 @@
       "callCount": 5,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "0aba190310c56452",
       "declHash": "0aba190310c56452"
     },
@@ -1512,6 +1868,8 @@
       "callCount": 13,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "5e74b9cc480a2a8e",
       "declHash": "5e74b9cc480a2a8e"
     },
@@ -1520,6 +1878,8 @@
       "callCount": 10,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "8c00c0b2daf5a698",
       "declHash": "8c00c0b2daf5a698"
     },
@@ -1528,6 +1888,8 @@
       "callCount": 22,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "a327459d2e5b19c4",
       "declHash": "a327459d2e5b19c4"
     },
@@ -1536,6 +1898,8 @@
       "callCount": 0,
       "missingCount": 6,
       "missingHash": "0cd48261fe464a49",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "0cd48261fe464a49"
     },
@@ -1544,6 +1908,8 @@
       "callCount": 0,
       "missingCount": 40,
       "missingHash": "e743faa3c272c899",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "e743faa3c272c899"
     },
@@ -1552,6 +1918,8 @@
       "callCount": 0,
       "missingCount": 11,
       "missingHash": "566f2afb3fc178a1",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "566f2afb3fc178a1"
     },
@@ -1560,6 +1928,8 @@
       "callCount": 0,
       "missingCount": 5,
       "missingHash": "6f5ead03023c1e42",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "6f5ead03023c1e42"
     },
@@ -1568,6 +1938,8 @@
       "callCount": 0,
       "missingCount": 16,
       "missingHash": "3ff3f8a64c0669cc",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "3ff3f8a64c0669cc"
     },
@@ -1576,6 +1948,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "f3c96c79cb7be74c",
       "declHash": "f3c96c79cb7be74c"
     },
@@ -1584,6 +1958,8 @@
       "callCount": 5,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "b3926e22c0ab7125",
       "declHash": "b3926e22c0ab7125"
     },
@@ -1592,6 +1968,8 @@
       "callCount": 15,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "fdc9199d5ea4ecb8",
       "declHash": "fdc9199d5ea4ecb8"
     },
@@ -1600,6 +1978,8 @@
       "callCount": 20,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "1cd0c6b3a32e1d5e",
       "declHash": "1cd0c6b3a32e1d5e"
     },
@@ -1608,6 +1988,8 @@
       "callCount": 15,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "d6a3f30e4ac66c89",
       "declHash": "d6a3f30e4ac66c89"
     },
@@ -1616,6 +1998,8 @@
       "callCount": 16,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "f9bbd6ec7f322fdf",
       "declHash": "f9bbd6ec7f322fdf"
     },
@@ -1624,6 +2008,8 @@
       "callCount": 13,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "db6269500d5d4d0f",
       "declHash": "db6269500d5d4d0f"
     },
@@ -1632,6 +2018,8 @@
       "callCount": 12,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "2b15c9519dfe5ab3",
       "declHash": "2b15c9519dfe5ab3"
     },
@@ -1640,6 +2028,8 @@
       "callCount": 11,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "baff2282c210d901",
       "declHash": "baff2282c210d901"
     },
@@ -1648,6 +2038,8 @@
       "callCount": 17,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "18a33bd25485dda0",
       "declHash": "18a33bd25485dda0"
     },
@@ -1656,6 +2048,8 @@
       "callCount": 11,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "2aa93b1ca9951c35",
       "declHash": "2aa93b1ca9951c35"
     },
@@ -1664,6 +2058,8 @@
       "callCount": 14,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "91fa89adde35e8ed",
       "declHash": "91fa89adde35e8ed"
     },
@@ -1672,6 +2068,8 @@
       "callCount": 0,
       "missingCount": 11,
       "missingHash": "4a7f2c7824a1fc0f",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "4a7f2c7824a1fc0f"
     },
@@ -1680,6 +2078,8 @@
       "callCount": 0,
       "missingCount": 19,
       "missingHash": "86acb46209adbcbd",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "86acb46209adbcbd"
     },
@@ -1688,6 +2088,8 @@
       "callCount": 0,
       "missingCount": 11,
       "missingHash": "a9dbcabc156bd805",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "a9dbcabc156bd805"
     },
@@ -1696,6 +2098,8 @@
       "callCount": 0,
       "missingCount": 41,
       "missingHash": "634a97f60d2709dc",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "634a97f60d2709dc"
     },
@@ -1704,6 +2108,8 @@
       "callCount": 0,
       "missingCount": 24,
       "missingHash": "03676a815214d49d",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "03676a815214d49d"
     },
@@ -1712,6 +2118,8 @@
       "callCount": 0,
       "missingCount": 18,
       "missingHash": "1dc0193522f511da",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "1dc0193522f511da"
     },
@@ -1720,6 +2128,8 @@
       "callCount": 0,
       "missingCount": 10,
       "missingHash": "df8af9195955ec2c",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "df8af9195955ec2c"
     },
@@ -1728,6 +2138,8 @@
       "callCount": 10,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "91ee58b602bc26ed",
       "declHash": "91ee58b602bc26ed"
     },
@@ -1736,6 +2148,8 @@
       "callCount": 0,
       "missingCount": 22,
       "missingHash": "cfa4033f99b6c327",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "cfa4033f99b6c327"
     },
@@ -1744,6 +2158,8 @@
       "callCount": 24,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "74234c63111851d3",
       "declHash": "74234c63111851d3"
     },
@@ -1752,6 +2168,8 @@
       "callCount": 16,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "7c89eced140e0f8c",
       "declHash": "7c89eced140e0f8c"
     },
@@ -1760,6 +2178,8 @@
       "callCount": 7,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "8d05db970cb9ea2c",
       "declHash": "8d05db970cb9ea2c"
     },
@@ -1768,6 +2188,8 @@
       "callCount": 0,
       "missingCount": 21,
       "missingHash": "69ae3647f9e0c82e",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "69ae3647f9e0c82e"
     },
@@ -1776,6 +2198,8 @@
       "callCount": 19,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "f9a4938120a80e38",
       "declHash": "f9a4938120a80e38"
     },
@@ -1784,6 +2208,8 @@
       "callCount": 6,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e19be8054833dbe3",
       "declHash": "e19be8054833dbe3"
     },
@@ -1792,6 +2218,8 @@
       "callCount": 8,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e89c4ae6cf77571e",
       "declHash": "e89c4ae6cf77571e"
     },
@@ -1800,6 +2228,8 @@
       "callCount": 16,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "b5eb5b7468f92877",
       "declHash": "b5eb5b7468f92877"
     },
@@ -1808,6 +2238,8 @@
       "callCount": 5,
       "missingCount": 0,
       "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "512a797c90c1bd2d",
       "declHash": "512a797c90c1bd2d"
     },
@@ -1816,6 +2248,8 @@
       "callCount": 0,
       "missingCount": 12,
       "missingHash": "864734a4a3c4ee01",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "864734a4a3c4ee01"
     },
@@ -1824,6 +2258,8 @@
       "callCount": 0,
       "missingCount": 14,
       "missingHash": "7f6f575e125372c3",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "7f6f575e125372c3"
     },
@@ -1832,6 +2268,8 @@
       "callCount": 0,
       "missingCount": 13,
       "missingHash": "d34b06194e78b566",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "d34b06194e78b566"
     },
@@ -1840,6 +2278,8 @@
       "callCount": 0,
       "missingCount": 18,
       "missingHash": "3a9abdc5d7386982",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
       "callHash": "e3b0c44298fc1c14",
       "declHash": "3a9abdc5d7386982"
     }

@@ -42,6 +42,78 @@ def digest(names):
     return hashlib.sha256("\n".join(sorted(names)).encode("utf-8")).hexdigest()[:16]
 
 
+def mask_code(s):
+    """把注释/字符串/字符字面量替换为等长空格（保留换行），使括号配对与匹配位置不被干扰。
+
+    原先按「最近 class 声明」归属方法，遇到同文件嵌套辅助类就会把后续 Test*
+    错配到嵌套类（例如 RpcEchoTarget / CounterComponent），产生 52 条假 orphanCalls。
+    """
+    out = list(s)
+    n = len(s)
+
+    def blank(a, b):
+        for k in range(a, b):
+            if out[k] not in "\r\n":
+                out[k] = " "
+
+    i = 0
+    while i < n:
+        c = s[i]
+        if c == "/" and i + 1 < n and s[i + 1] == "/":
+            j = s.find("\n", i)
+            j = n if j < 0 else j
+            blank(i, j)
+            i = j
+        elif c == "/" and i + 1 < n and s[i + 1] == "*":
+            j = s.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+            blank(i, j)
+            i = j
+        elif c == "@" and i + 1 < n and s[i + 1] == '"':
+            j = i + 2
+            while j < n:
+                if s[j] == '"':
+                    if j + 1 < n and s[j + 1] == '"':
+                        j += 2
+                        continue
+                    j += 1
+                    break
+                j += 1
+            blank(i, j)
+            i = j
+        elif c == '"' or c == "'":
+            quote = c
+            j = i + 1
+            while j < n:
+                if s[j] == "\\":
+                    j += 2
+                    continue
+                if s[j] == quote:
+                    j += 1
+                    break
+                if s[j] == "\n":
+                    break
+                j += 1
+            blank(i, j)
+            i = j
+        else:
+            i += 1
+    return "".join(out)
+
+
+def find_close(clean, open_pos):
+    """从 '{' 位置做括号计数找匹配的 '}'（clean 已屏蔽注释/字符串）。"""
+    depth = 0
+    for k in range(open_pos, len(clean)):
+        if clean[k] == "{":
+            depth += 1
+        elif clean[k] == "}":
+            depth -= 1
+            if depth == 0:
+                return k
+    return len(clean)
+
+
 def scan(root):
     tests, program = root / "YamaEngine.Tests", root / "YamaEngine.Tests" / "Program.cs"
     quarantine = root / "ci" / "quarantine-tests"
@@ -50,17 +122,18 @@ def scan(root):
     if quarantine.is_dir():
         files += sorted(quarantine.rglob("*.cs"))
     for p in files:
-        s = p.read_text(encoding="utf-8-sig", errors="replace")
-        classes = [(m.start(), m.group(1)) for m in DECL_CLASS.finditer(s)]
-        for m in DECL_METHOD.finditer(s):
-            owner = None
-            for pos, name in classes:
-                if pos < m.start():
-                    owner = name
-                else:
-                    break
-            if owner:
-                decl.setdefault(owner, set()).add(m.group(1))
+        clean = mask_code(p.read_text(encoding="utf-8-sig", errors="replace"))
+        blocks = []
+        for m in DECL_CLASS.finditer(clean):
+            o = clean.find("{", m.start())
+            if o < 0:
+                continue
+            blocks.append((o, find_close(clean, o), m.group(1)))
+        for m in DECL_METHOD.finditer(clean):
+            cand = [(o, name) for o, c, name in blocks if o <= m.start() < c]
+            if cand:
+                _, name = max(cand)  # 最内层 class 块
+                decl.setdefault(name, set()).add(m.group(1))
     call = {}
     if program.is_file():
         for m in CALL.finditer(program.read_text(encoding="utf-8-sig", errors="replace")):
@@ -73,17 +146,19 @@ def summarize(decl, call):
     out = {}
     for c in classes:
         d, k = decl.get(c, set()), call.get(c, set())
-        missing = d - k
+        missing, orphan = d - k, k - d
         out[c] = {"declCount": len(d), "callCount": len(k),
                   "missingCount": len(missing), "missingHash": digest(missing),
+                  "orphanCount": len(orphan), "orphanHash": digest(orphan),
                   "callHash": digest(k), "declHash": digest(d)}
     return out
 
 
 def build_baseline(summary):
     return {"formatVersion": 1, "kind": "yama-test-inventory-baseline",
-            "note": "逐类记录『声明但未在 Program.cs 登记』集合哈希；变化须显式 --init-baseline。"
-                    "历史欠账由 XunitAdapter 反射覆盖，不代表 dotnet test 未执行。",
+            "note": "逐类记录『声明但未在 Program.cs 登记』与『已登记但无声明』集合哈希；"
+                    "变化须显式 --init-baseline。历史欠账由 XunitAdapter 反射覆盖，"
+                    "不代表 dotnet test 未执行。",
             "classes": summary}
 
 
@@ -93,8 +168,9 @@ def check(summary, baseline):
     old = baseline["classes"]
     for c, cur in summary.items():
         if c not in old:
-            if cur["missingCount"] > 0:
-                errs.append(f"新增测试类 {c} 带 {cur['missingCount']} 个未登记用例，须先登记或 --init-baseline")
+            if cur["missingCount"] > 0 or cur["orphanCount"] > 0:
+                errs.append(f"新增测试类 {c} 带 {cur['missingCount']} 个未登记 / "
+                            f"{cur['orphanCount']} 个无声明调用，须先登记或 --init-baseline")
             else:
                 added.append((c, cur["declCount"]))
             continue
@@ -103,6 +179,14 @@ def check(summary, baseline):
             errs.append(f"{c} 的『声明但未登记』集合发生变化 "
                         f"({prev['missingCount']} → {cur['missingCount']} 条)："
                         f"新增未登记用例或补登记均须显式 --init-baseline")
+        cur_orphan = cur["orphanHash"]
+        if "orphanHash" not in prev:
+            if cur["orphanCount"]:
+                errs.append(f"{c} 基线缺 orphanHash 且存在 {cur['orphanCount']} 个无声明调用，须 --init-baseline")
+        elif cur_orphan != prev["orphanHash"]:
+            errs.append(f"{c} 的『已登记但无声明』集合发生变化 "
+                        f"({prev.get('orphanCount', '?')} → {cur['orphanCount']} 条)："
+                        f"解析器变更或声明被删均须显式 --init-baseline")
         if cur["declCount"] < prev["declCount"]:
             errs.append(f"{c} 声明用例数减少 ({prev['declCount']} → {cur['declCount']})")
         if cur["callCount"] < prev["callCount"]:
@@ -121,6 +205,7 @@ def write_doc(report, summary):
     total_decl = sum(v["declCount"] for v in summary.values())
     total_call = sum(v["callCount"] for v in summary.values())
     total_missing = sum(v["missingCount"] for v in summary.values())
+    total_orphan = sum(v["orphanCount"] for v in summary.values())
     lines = [
         "# 测试清单台账（反射发现 vs 显式调用清单）", "",
         "由 `scripts/test_inventory_gate.py` 静态解析生成。仓库有两条执行路径："
@@ -128,11 +213,14 @@ def write_doc(report, summary):
         "与 `YamaEngine.Tests/Program.cs` 顶层语句中的**显式调用清单**（另一条 runner 路径）。", "",
         f"- 声明的 Test* 用例：**{total_decl}**（{len(summary)} 个类）",
         f"- Program.cs 显式登记调用：**{total_call}**",
-        f"- 声明但未登记（历史欠账）：**{total_missing}**", "",
+        f"- 声明但未登记（历史欠账）：**{total_missing}**",
+        f"- 已登记但解析不到声明：**{total_orphan}**", "",
         "**口径**：历史欠账由 XunitAdapter 反射覆盖，`dotnet test` 仍会执行它们；"
         "本台账不宣称显式清单路径覆盖全部用例，也**不假装修平历史欠账**，"
         "只保证两条路径的差距不再悄悄扩大——新增用例必须同时登记，"
-        "补登记或重算欠账须显式 `--init-baseline`。", "",
+        "补登记或重算欠账须显式 `--init-baseline`。"
+        "声明解析按**大括号配对的 class 块**归属（先屏蔽注释/字符串），"
+        "避免同文件嵌套辅助类把后续 Test* 错配到嵌套类。", "",
         "## 欠账最多的类（前 15）", "",
         "| 类 | 声明 | 已登记 | 未登记 |", "|---|---|---|---|",
     ]
@@ -140,15 +228,15 @@ def write_doc(report, summary):
     for c, v in top:
         lines.append(f"| `{c}` | {v['declCount']} | {v['callCount']} | {v['missingCount']} |")
     lines += ["", "## 门禁不变式", "",
-              "- 每个类「声明但未登记」集合的哈希必须等于基线；",
+              "- 每个类「声明但未登记」与「已登记但无声明」集合的哈希必须等于基线；",
               "- 声明用例数、显式登记调用数只增不减；",
-              "- 新出现的测试类不允许带欠账；",
+              "- 新出现的测试类不允许带欠账或无声明调用；",
               "- 任何基线变化须 `python3 scripts/test_inventory_gate.py --init-baseline`。", ""]
     DOC.write_text("\n".join(lines), encoding="utf-8")
 
 
 def self_test():
-    """临时目录造 5 种清单变化，验证放行与拦截。"""
+    """临时目录造 10 种清单变化，验证放行与拦截（含嵌套类解析与 orphanCalls）。"""
     cases = []
 
     def fixture(root, decl, calls):
@@ -193,7 +281,9 @@ def self_test():
 
     def add_unregistered(root):
         p = root / "YamaEngine.Tests" / "AlphaTests.cs"
-        p.write_text(p.read_text() + "    public static void TestNew() { }\n", encoding="utf-8")
+        s = p.read_text()
+        # 必须插在 class 块内：块外的 Test* 不应被新解析器误算为声明
+        p.write_text(s[:s.rfind("}")] + "    public static void TestNew() { }\n}\n", encoding="utf-8")
 
     def add_registered(root):
         p = root / "YamaEngine.Tests" / "AlphaTests.cs"
@@ -220,6 +310,19 @@ def self_test():
             "namespace X;\npublic static class GammaTests\n{\n    public static void TestG() { }\n}\n",
             encoding="utf-8")
 
+    def nested_helper_class(root):
+        # 同文件嵌套辅助类：后续 Test* 必须仍归属外层 AlphaTests（旧解析器会错配到 Helper）
+        (root / "YamaEngine.Tests" / "AlphaTests.cs").write_text(
+            "namespace X;\npublic static class AlphaTests\n{\n"
+            "    public sealed class Helper\n    {\n        public int Value;\n    }\n"
+            "    public static void TestA() { }\n    public static void TestB() { }\n}\n",
+            encoding="utf-8")
+
+    def add_orphan_call(root):
+        # 登记了一个不存在声明的调用 → orphan 集合变化
+        q = root / "YamaEngine.Tests" / "Program.cs"
+        q.write_text(q.read_text() + "AlphaTests.TestGhost();\n", encoding="utf-8")
+
     case("无变化 → 放行", lambda r: None, True)
     case("新增未登记用例 → 拦截", add_unregistered, False)
     case("新增并同步登记 → 放行（鼓励同步登记）", add_registered, True)
@@ -228,6 +331,8 @@ def self_test():
     case("删除已登记调用 → 拦截", drop_call, False)
     case("删除声明用例 → 拦截", drop_decl, False)
     case("新增带欠账的测试类 → 拦截", new_class_with_debt, False)
+    case("同文件嵌套辅助类 → 方法归属外层，放行", nested_helper_class, True)
+    case("新增无声明的显式调用 → 拦截", add_orphan_call, False)
     total = len(cases)
     good = sum(cases)
     print(f"test_inventory_gate --self-test: {'PASS' if good == total else 'FAIL'} ({good}/{total} cases)")
@@ -238,7 +343,7 @@ def main():
     ap = argparse.ArgumentParser(description="测试清单漂移门禁（反射发现 vs 显式调用清单）")
     ap.add_argument("--gate", action="store_true", help="按基线判定，差距扩大即红灯")
     ap.add_argument("--init-baseline", action="store_true", help="显式重算基线")
-    ap.add_argument("--self-test", action="store_true", help="造 8 种清单变化验证放行与拦截")
+    ap.add_argument("--self-test", action="store_true", help="造 10 种清单变化验证放行与拦截")
     a = ap.parse_args()
 
     if a.self_test:
@@ -262,13 +367,15 @@ def main():
               "declCases": sum(v["declCount"] for v in summary.values()),
               "explicitCalls": sum(v["callCount"] for v in summary.values()),
               "historicalDebt": sum(v["missingCount"] for v in summary.values()),
+              "orphanCalls": sum(v["orphanCount"] for v in summary.values()),
               "classes": len(summary), "newFullyRegisteredClasses": added,
               "errors": errs}
     REPORT.parent.mkdir(exist_ok=True)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     write_doc(report, summary)
     print(f"声明 {report['declCases']} / 显式登记 {report['explicitCalls']} / "
-          f"历史欠账 {report['historicalDebt']}（{report['classes']} 类）")
+          f"历史欠账 {report['historicalDebt']} / 无声明调用 {report['orphanCalls']}"
+          f"（{report['classes']} 类）")
     print(f"报告: artifacts/test_inventory.json / docs/TEST_INVENTORY.md")
     for x in errs:
         print(f"  [ERROR] {x}")

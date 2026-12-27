@@ -119,7 +119,7 @@ internal static class SceneCommand
         string destination = outDir is null
             ? Path.Combine(projectPath, "Builds", "scene-roundtrip")
             : Path.GetFullPath(outDir);
-        Directory.CreateDirectory(destination);
+        if (!Cli.EnsureReportOutput(destination, "scene-roundtrip.json")) return 1;
         var report = new JsonObject
         {
             ["formatVersion"] = 1,

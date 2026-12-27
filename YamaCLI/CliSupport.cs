@@ -111,6 +111,24 @@ internal static class Cli
         return true;
     }
 
+    /// <summary>
+    /// 报告型命令的输出目录守卫：**不删除任何目录**，只在目录为空或已由本命令生成
+    /// （含 expectedMarker）时允许写入；非空且无本命令标记则拒绝，避免向无关目录塞报告文件。
+    /// 与 <see cref="PrepareOutput"/> 的区别：后者会重建整目录，本方法只覆盖写自己的报告。
+    /// </summary>
+    public static bool EnsureReportOutput(string destination, string expectedMarker)
+    {
+        if (Directory.Exists(destination) && Directory.EnumerateFileSystemEntries(destination).Any()
+            && !File.Exists(Path.Combine(destination, expectedMarker)))
+        {
+            Console.Error.WriteLine($"输出目录已存在且非本命令生成（缺 {expectedMarker}），拒绝写入: {destination}");
+            Console.Error.WriteLine("已知清单: " + string.Join(", ", KnownMarkers));
+            return false;
+        }
+        Directory.CreateDirectory(destination);
+        return true;
+    }
+
     // ── 确定性文件收集与哈希 ────────────────────────────────────────
 
     /// <summary>按相对路径 Ordinal 排序；统一排除 Library/、Builds/、.git/。</summary>
