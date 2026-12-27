@@ -28,10 +28,17 @@ jobs:
       - name: Verify package contract (self-test)
         run: python3 scripts/verify_package.py --self-test
 
+      # 用仓库真实模板数据（6 平台契约 + 3 项目清单 + Basic3D 造包）核对
+      # CLI 契约一致性与验收脚本的放行/拦截能力，纯静态、无需 SDK。
+      - name: CLI contract gate (real template data)
+        run: python3 scripts/cli_contract_gate.py
+
       - name: Upload placeholder inventory
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: placeholder-inventory
-          path: artifacts/placeholder_inventory.csv
+          path: |
+            artifacts/placeholder_inventory.csv
+            artifacts/cli_contract_gate.json
           if-no-files-found: ignore

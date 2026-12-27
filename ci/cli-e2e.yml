@@ -1,0 +1,65 @@
+name: CLI E2E (Windows, .NET 10)
+
+# 本文件位于 ci/ 是因为推送用的经典 PAT 缺 workflow scope，无法写入 .github/workflows/。
+# 启用方法：在 GitHub 网页端把它移动到 .github/workflows/cli-e2e.yml，或换用带
+# workflow scope 的令牌。与 build.yml 分工：build.yml 管编译与既有 xUnit 门禁，
+# 本 workflow 真正**调用** export / cook / scene 三个命令并核对产物契约。
+#
+# 这三个命令是纯文件 / 序列化操作，不需要 GPU、Windows App SDK 或 VS MSBuild，
+# windows-2022 + .NET 10 SDK 即可运行；但仍需真机确认运行行为，
+# 故当前三个命令与核对步骤均标为**信息项**（continue-on-error），
+# 行为确认无误后移除该标记转为阻断门禁。见 docs/GODOT3_PARITY_PLAN.md 的 M1。
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cli:
+    name: CLI export / cook / scene
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.x' }
+
+      - name: Restore + Build CLI (-warnaserror)
+        run: |
+          dotnet restore YamaCLI/YamaCLI.csproj
+          dotnet build YamaCLI/YamaCLI.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
+
+      - name: export (real template data)
+        continue-on-error: true
+        run: dotnet run --project YamaCLI/YamaCLI.csproj -c Debug -- export Templates/Basic3D --platform windows --out artifacts/cli-e2e/export
+
+      - name: cook (real template data)
+        continue-on-error: true
+        run: dotnet run --project YamaCLI/YamaCLI.csproj -c Debug -- cook Templates/Basic3D --platform windows --out artifacts/cli-e2e/cook
+
+      - name: scene roundtrip (real template data)
+        continue-on-error: true
+        run: dotnet run --project YamaCLI/YamaCLI.csproj -c Debug -- scene Templates/Basic3D --out artifacts/cli-e2e/scene
+
+      - name: Verify export package
+        continue-on-error: true
+        run: python3 scripts/verify_package.py --package artifacts/cli-e2e/export
+
+      - name: Verify cook package against project
+        continue-on-error: true
+        run: python3 scripts/verify_package.py --package artifacts/cli-e2e/cook --project Templates/Basic3D
+
+      - name: CLI contract gate
+        run: python3 scripts/cli_contract_gate.py
+
+      - name: Upload CLI E2E artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cli-e2e
+          path: |
+            artifacts/cli-e2e/
+            artifacts/cli_contract_gate.json
+          if-no-files-found: ignore
