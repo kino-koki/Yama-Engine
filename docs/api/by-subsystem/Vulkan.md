@@ -11,7 +11,7 @@
 | 类型声明 | 250 |
 | 公开/受保护成员 | 2152 |
 | 带 XML/行注释的类型 | 138 |
-| 源码行数（含注释与空行） | 20819 |
+| 源码行数（含注释与空行） | 20821 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -867,7 +867,7 @@
 
 ### 源文件 `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs`
 
-该文件 1991 行；下列 29 个类型声明。
+该文件 1993 行；下列 29 个类型声明。
 文件级 using（10）：`Silk.NET.Vulkan`, `Silk.NET.Vulkan = Vulkan`, `Silk.NET.Vulkan.Buffer = Buffer`, `Silk.NET.Vulkan.Semaphore = Semaphore`, `System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`, `System.Threading`
 
 #### `YamaEngine.Vulkan.DescriptorPoolCreateFlagsExt`
@@ -1262,7 +1262,7 @@
 #### `YamaEngine.Vulkan.DescriptorAllocationStrategy`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1833`
+- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1835`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Vulkan`
@@ -1271,7 +1271,7 @@
 #### `YamaEngine.Vulkan.DescriptorAllocationConfig`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1844`
+- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1846`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Vulkan`
@@ -1279,17 +1279,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `DescriptorAllocationStrategy Strategy` | 1846 |  |
-| `bool UseBindless` | 1847 |  |
-| `uint BindlessImageCount` | 1848 |  |
-| `uint BindlessBufferCount` | 1849 |  |
-| `int FramesInFlight` | 1850 |  |
-| `int MaxRecycledPerLayout` | 1851 |  |
+| `DescriptorAllocationStrategy Strategy` | 1848 |  |
+| `bool UseBindless` | 1849 |  |
+| `uint BindlessImageCount` | 1850 |  |
+| `uint BindlessBufferCount` | 1851 |  |
+| `int FramesInFlight` | 1852 |  |
+| `int MaxRecycledPerLayout` | 1853 |  |
 
 #### `YamaEngine.Vulkan.DescriptorPoolManagerFactory`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1859`
+- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1861`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Vulkan`
@@ -1297,26 +1297,26 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static VulkanDescriptorPoolManager Create(Vk vk, Device device,` | 1861 |  |
-| `static VulkanDescriptorPoolManager CreateForBindless(Vk vk, Device device)` | 1869 |  |
+| `static VulkanDescriptorPoolManager Create(Vk vk, Device device,` | 1863 |  |
+| `static VulkanDescriptorPoolManager CreateForBindless(Vk vk, Device device)` | 1871 |  |
 
 #### `YamaEngine.Vulkan.DescriptorPoolTestStub`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1880`
+- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1882`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static ulong TestLayoutHash(DescriptorSetLayoutBinding[] bindings)` | 1882 |  |
-| `static bool TestQuotaEnough(in DescriptorPoolQuota q, DescriptorType t, uint need)` | 1896 |  |
+| `static ulong TestLayoutHash(DescriptorSetLayoutBinding[] bindings)` | 1884 |  |
+| `static bool TestQuotaEnough(in DescriptorPoolQuota q, DescriptorType t, uint need)` | 1898 |  |
 
 #### `YamaEngine.Vulkan.DescriptorPoolGC`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1910`
+- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1912`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Vulkan`
@@ -1324,16 +1324,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `DescriptorPoolGC(VulkanDescriptorPoolManager mgr, TimeSpan? interval = null)` | 1916 |  |
-| `void Start()` | 1922 |  |
-| `void Stop()` | 1927 |  |
-| `void Collect()` | 1932 |  |
-| `void Dispose()` | 1944 |  |
+| `DescriptorPoolGC(VulkanDescriptorPoolManager mgr, TimeSpan? interval = null)` | 1918 |  |
+| `void Start()` | 1924 |  |
+| `void Stop()` | 1929 |  |
+| `void Collect()` | 1934 |  |
+| `void Dispose()` | 1946 |  |
 
 #### `YamaEngine.Vulkan.FrameDescriptorTracker`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1955`
+- 声明位置：`YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs:1957`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Vulkan`
@@ -1341,9 +1341,9 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `void RecordAllocate(long frame)` | 1961 |  |
-| `void RecordFree(long frame)` | 1970 |  |
-| `(int alloc, int free) GetFrame(long frame)` | 1979 |  |
+| `void RecordAllocate(long frame)` | 1963 |  |
+| `void RecordFree(long frame)` | 1972 |  |
+| `(int alloc, int free) GetFrame(long frame)` | 1981 |  |
 
 ### 源文件 `YamaEngine/Vulkan/VulkanDescriptors.cs`
 

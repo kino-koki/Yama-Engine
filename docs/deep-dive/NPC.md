@@ -10,7 +10,7 @@
 | C# 文件 | 25 |
 | 类型声明 | 118 |
 | 公开/受保护成员 | 701 |
-| 源码行数 | 6339 |
+| 源码行数 | 6338 |
 | 命名空间 | 3 |
 | 外部 using 命名空间 | 22 |
 | 平均成员/类型 | 5.94 |
@@ -50,7 +50,7 @@
 | `YamaEngine/NPC/NpcBrainWiring.cs` | 114 | 5 | 14 |
 | `YamaEngine/NPC/AiNpc/KimodoMotionProtocol.cs` | 101 | 7 | 2 |
 | `YamaEngine/NPC/AiNpc/MossLiveProtocol.cs` | 98 | 5 | 9 |
-| `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 87 | 1 | 10 |
+| `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 86 | 1 | 10 |
 | `YamaEngine/NPC/Runtime/NpcRuntimeFairness.cs` | 75 | 2 | 11 |
 
 ## 行数最高的十个文件

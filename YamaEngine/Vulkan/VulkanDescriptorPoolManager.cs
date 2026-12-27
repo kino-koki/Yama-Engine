@@ -1800,8 +1800,10 @@ namespace YamaEngine.Vulkan
             {
                 if (data == null) throw new ArgumentNullException(nameof(data));
                 var copy = new byte[size];
-                fixed (byte* dst = copy)
-                    Buffer.MemoryCopy(data, dst, size, size);
+                // 用 Span 拷贝而非 System.Buffer.MemoryCopy：本文件有
+                // `using Buffer = Silk.NET.Vulkan.Buffer;` 别名，裸写 Buffer 会
+                // 解析到 Vulkan 的 Buffer 类型（run 595 的 CS0117 实测）。
+                new ReadOnlySpan<byte>(data, size).CopyTo(copy);
                 _data = copy;
             }
             else

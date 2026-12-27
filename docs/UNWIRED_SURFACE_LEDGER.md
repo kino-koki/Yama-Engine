@@ -60,6 +60,43 @@ B1、B2 都属于主管线未接线面在 Vulkan 描述符层与海洋渲染层�
 
 ## 进度口径
 
-第 8 批后累计 **8 批 / 80 条**云端逐条实证警告已处置（前 7 批 70 条 + 第 8 批 10 条）。
+## 第 9 批（run 595）：台账预判被云端证实 + 一次自我引入的编译错误
+
+### 先修自己引入的错误
+
+第 8 批给 `InlineUniformBlockWriter.Update` 补托管拷贝时写了裸 `Buffer.MemoryCopy`，
+而该文件的 `using Buffer = Silk.NET.Vulkan.Buffer;` 别名把 `Buffer` 解析到 Vulkan 类型，
+run 595 的 Build 直接红（annotation：`'Buffer' does not contain a definition for 'MemoryCopy'`）。
+改用 `new ReadOnlySpan<byte>(data, size).CopyTo(copy)`，不依赖类型别名解析。
+**这是无本地 .NET SDK 时改动 C# 的真实代价**：云端 CI 是唯一编译器，红灯信息由
+dotnet problem matcher 给出，逐条真修，不靠猜测。
+
+### 台账预判被证实
+
+第 8 批 B2 写过「`_fftRootSig` / `_fftPSO` 亦未接线」，run 595 立刻把
+`_spectrumPSO` / `_fftRootSig` / `_fftPSO` 三条 CS0169 报出来。已把三者纳入
+`DescribeGpuFftBuffers()` 的真实返回值（现在返回 6 项状态），不删、不假装已接线。
+
+### B3：本期新增的 5 个显式化落点
+
+| 位置 | 诊断返回 | 剩余缺口 |
+| --- | --- | --- |
+| `Rendering/CascadeShadowMapRenderer.cs` `_lastCameraView` | `lastCameraView=unset (stable-projection path unwired)` | 稳定投影的上一帧视图从未写入 |
+| `Physics/PhysicsJobSystem.cs` `_activeWorkers` | `activeWorkers=0 (worker telemetry unwired)` | worker 遥测计数从未维护 |
+| `Rendering/DecalRenderer.cs` `_decalBatchPSO` | `decalBatchPSO=not created (batched decal pass unwired)` | 批量贴花 GPU pass 未创建 |
+| `Rendering/ClusterForwardRenderer.cs` `OITRenderer._renderPipeline` | `renderPipeline=not created (OIT resolve unwired)` | OIT 渲染/解析管线未接线 |
+| `Physics/CharacterControllerSystem.cs` `_ledgeHangPoint` | `ledgeHangPoint=unset (ledge-hang path unwired)` | 攀沿悬挂点从未写入 |
+
+统一以 `DescribeUnwiredSurface()` 暴露，各自读取真实字段，零行为变化；
+诊断字符串明示 "unwired"，不把未接线状态包装成能力。
+
+### A 类补记
+
+`NPC/AiNpc/AiNpcRuntime.cs` `_sharedMotionSource` 是纯冗余：构造已把
+`sharedMotionSource` 参数交给 `MotionSource` 属性，该 readonly 字段从未赋值、从未读，删除。
+
+## 进度口径
+
+第 9 批后累计 **9 批 / 89 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误）。
 check-run 注解上限 10 条/run，剩余总量无法从本地静态分析可靠估计，继续按 run 推进；
 不静态估总数、不提前宣告清零。

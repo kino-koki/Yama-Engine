@@ -9,7 +9,7 @@
 | --- | --- |
 | tracked C# 文件 | 1270 |
 | 类型声明 | 11435 |
-| 公开 / 受保护成员签名 | 106939 |
+| 公开 / 受保护成员签名 | 106944 |
 | 命名空间 | 114 |
 | 源码子系统分组 | 64 |
 | 命名空间依赖边（去重） | 348 |
@@ -53,13 +53,13 @@
 | [Memory](by-subsystem/Memory.md) | 3 | 29 | 222 | 2380 |
 | [MicroCluster](by-subsystem/MicroCluster.md) | 5 | 23 | 191 | 3816 |
 | [Modeling](by-subsystem/Modeling.md) | 10 | 89 | 466 | 9783 |
-| [NPC](by-subsystem/NPC.md) | 25 | 118 | 701 | 6339 |
+| [NPC](by-subsystem/NPC.md) | 25 | 118 | 701 | 6338 |
 | [NativeInterop](by-subsystem/NativeInterop.md) | 4 | 4 | 13 | 120 |
 | [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26873 |
 | [Networking](by-subsystem/Networking.md) | 3 | 98 | 820 | 6976 |
 | [Packages](by-subsystem/Packages.md) | 2 | 18 | 111 | 856 |
 | [Particles](by-subsystem/Particles.md) | 16 | 266 | 1824 | 15670 |
-| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6323 | 67245 |
+| [Physics](by-subsystem/Physics.md) | 88 | 696 | 6325 | 67253 |
 | [Platform](by-subsystem/Platform.md) | 7 | 47 | 839 | 5699 |
 | [Platforms](by-subsystem/Platforms.md) | 1 | 16 | 194 | 994 |
 | [PluginSystem](by-subsystem/PluginSystem.md) | 8 | 115 | 903 | 8070 |
@@ -69,7 +69,7 @@
 | [Projects](by-subsystem/Projects.md) | 1 | 2 | 11 | 126 |
 | [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11049 |
 | [Reality](by-subsystem/Reality.md) | 45 | 80 | 688 | 7967 |
-| [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9313 | 99150 |
+| [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9316 | 99165 |
 | [Runtime](by-subsystem/Runtime.md) | 13 | 100 | 641 | 10537 |
 | [Scenes](by-subsystem/Scenes.md) | 3 | 16 | 121 | 2245 |
 | [Scripting](by-subsystem/Scripting.md) | 23 | 224 | 1002 | 11028 |
@@ -81,7 +81,7 @@
 | [UI](by-subsystem/UI.md) | 31 | 230 | 1753 | 14484 |
 | [VFX](by-subsystem/VFX.md) | 11 | 177 | 1509 | 9470 |
 | [VisualScript](by-subsystem/VisualScript.md) | 9 | 100 | 831 | 12580 |
-| [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2152 | 20819 |
+| [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2152 | 20821 |
 | [World](by-subsystem/World.md) | 8 | 142 | 1098 | 10793 |
 | [YamaCLI](by-subsystem/YamaCLI.md) | 1 | 1 | 1 | 242 |
 | [YamaCel2DSandbox](by-subsystem/YamaCel2DSandbox.md) | 4 | 4 | 4 | 537 |
@@ -170,7 +170,7 @@
 | `YamaEngine.Networking` | 98 | 820 |
 | `YamaEngine.Packages` | 18 | 111 |
 | `YamaEngine.Particles` | 266 | 1824 |
-| `YamaEngine.Physics` | 614 | 5631 |
+| `YamaEngine.Physics` | 614 | 5633 |
 | `YamaEngine.Physics.Advanced` | 20 | 145 |
 | `YamaEngine.Physics.Advanced.Tests` | 1 | 11 |
 | `YamaEngine.Physics.Real` | 28 | 251 |
@@ -186,7 +186,7 @@
 | `YamaEngine.RHI` | 225 | 1639 |
 | `YamaEngine.RHI.Vulkan` | 82 | 977 |
 | `YamaEngine.Reality` | 80 | 688 |
-| `YamaEngine.Rendering` | 1149 | 9203 |
+| `YamaEngine.Rendering` | 1149 | 9206 |
 | `YamaEngine.Rendering.Water.Real` | 10 | 89 |
 | `YamaEngine.Rendering.Water.Real.Tests` | 1 | 8 |
 | `YamaEngine.Runtime` | 85 | 522 |

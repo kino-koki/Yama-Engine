@@ -113,9 +113,9 @@
 | `Binding` | `DescriptorBindingInfo` | `uint Binding` | `YamaEngine/Vulkan/VulkanShaderManager.cs` | 116 |
 | `Binding` | `ShaderResource` | `uint Binding` | `YamaEngine/Vulkan/VulkanShaderManager.cs` | 137 |
 | `Bindless` | `DescriptorPoolQuota` | `static DescriptorPoolQuota Bindless` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 96 |
-| `BindlessBufferCount` | `DescriptorAllocationConfig` | `uint BindlessBufferCount` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1849 |
+| `BindlessBufferCount` | `DescriptorAllocationConfig` | `uint BindlessBufferCount` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1851 |
 | `BindlessDescriptorManager` | `BindlessDescriptorManager` | `BindlessDescriptorManager(Vk vk, Device device, DescriptorType descType,` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 821 |
-| `BindlessImageCount` | `DescriptorAllocationConfig` | `uint BindlessImageCount` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1848 |
+| `BindlessImageCount` | `DescriptorAllocationConfig` | `uint BindlessImageCount` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1850 |
 | `BlockBytes` | `AllocationCreateFlags` | `ulong BlockBytes` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 96 |
 | `BlockCount` | `AllocationCreateFlags` | `int BlockCount` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 95 |
 | `BlockCount` | `MemoryTypePool` | `int BlockCount` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 411 |
@@ -156,7 +156,7 @@
 | `ClippingPrimitives` | `PipelineStatsResult` | `ulong ClippingPrimitives` | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 128 |
 | `CmdBeginConditionalRender` | `OcclusionQueryManager` | `void CmdBeginConditionalRender(uint idx, bool invert = false)` | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 538 |
 | `CmdReset` | `QueryPool` | `void CmdReset(CommandBuffer cmd, uint firstQuery, uint queryCount)` | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 246 |
-| `Collect` | `DescriptorPoolGC` | `void Collect()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1932 |
+| `Collect` | `DescriptorPoolGC` | `void Collect()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1934 |
 | `ColorAttachmentToPresent` | `BarrierHelper` | `static ImageMemoryBarrier ColorAttachmentToPresent(Image img, ImageSubresourceRange range)` | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 861 |
 | `ColorSpace` | `SwapchainCreateInfo` | `ColorSpaceExt ColorSpace` | `YamaEngine/Vulkan/VulkanSwapchainManager.cs` | 74 |
 | `ColorSpace` | `VulkanSwapchainManager` | `ColorSpaceExt ColorSpace` | `YamaEngine/Vulkan/VulkanSwapchainManager.cs` | 359 |
@@ -193,10 +193,10 @@
 | `Count` | `ShaderModuleManager` | `int Count` | `YamaEngine/Vulkan/VulkanShaderManager.cs` | 533 |
 | `Create` | `BudgetStrategy` | `static VulkanMemoryAllocator Create(Vk vk, in AllocatorCreateInfo ci)` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 1650 |
 | `Create` | `DebugMessenger` | `void Create()` | `YamaEngine/Vulkan/VulkanDebugMarker.cs` | 174 |
-| `Create` | `DescriptorPoolManagerFactory` | `static VulkanDescriptorPoolManager Create(Vk vk, Device device,` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1861 |
+| `Create` | `DescriptorPoolManagerFactory` | `static VulkanDescriptorPoolManager Create(Vk vk, Device device,` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1863 |
 | `Create` | `VulkanSwapchainManager` | `void Create(SurfaceKHR surface, in SwapchainCreateInfo ci)` | `YamaEngine/Vulkan/VulkanSwapchainManager.cs` | 382 |
 | `CreateAsync` | `VulkanPipelineCache` | `PipelineStateKey CreateAsync(ref GraphicsPipelineCreateInfo ci, string debugName = null,` | `YamaEngine/Vulkan/VulkanPipelineCache.cs` | 616 |
-| `CreateForBindless` | `DescriptorPoolManagerFactory` | `static VulkanDescriptorPoolManager CreateForBindless(Vk vk, Device device)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1869 |
+| `CreateForBindless` | `DescriptorPoolManagerFactory` | `static VulkanDescriptorPoolManager CreateForBindless(Vk vk, Device device)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1871 |
 | `CreateFromSpirv` | `VulkanShaderManager` | `ShaderModule CreateFromSpirv(byte[] spirv, string debugName = null)` | `YamaEngine/Vulkan/VulkanShaderManager.cs` | 855 |
 | `CreateInfo` | `PipelineCreateRequest` | `GraphicsPipelineCreateInfo CreateInfo` | `YamaEngine/Vulkan/VulkanPipelineCache.cs` | 92 |
 | `CreateSubmitBuilder` | `VulkanSyncManager` | `SubmitInfoBuilder CreateSubmitBuilder()` | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 740 |
@@ -232,7 +232,7 @@
 | `DepthStencil` | `BudgetStrategy` | `const ulong DepthStencil = 1` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 1708 |
 | `DepthWriteToRead` | `BarrierHelper` | `static ImageMemoryBarrier DepthWriteToRead(Image img, ImageSubresourceRange range)` | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 831 |
 | `DescriptorPoolDebugger` | `DescriptorPoolDebugger` | `DescriptorPoolDebugger(VulkanDescriptorPoolManager mgr)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1361 |
-| `DescriptorPoolGC` | `DescriptorPoolGC` | `DescriptorPoolGC(VulkanDescriptorPoolManager mgr, TimeSpan? interval = null)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1916 |
+| `DescriptorPoolGC` | `DescriptorPoolGC` | `DescriptorPoolGC(VulkanDescriptorPoolManager mgr, TimeSpan? interval = null)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1918 |
 | `DescriptorPoolGroup` | `DescriptorPoolGroup` | `DescriptorPoolGroup(Vk vk, Device device, DescriptorPoolCreateFlagsExt flags,` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 400 |
 | `DescriptorPoolHandle` | `DescriptorPoolHandle` | `DescriptorPoolHandle(ulong native)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 302 |
 | `DescriptorPoolMonitor` | `DescriptorPoolMonitor` | `DescriptorPoolMonitor(VulkanDescriptorPoolManager mgr, TimeSpan? interval = null)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1681 |
@@ -259,7 +259,7 @@
 | `Dispose` | `DebugMessenger` | `void Dispose()` | `YamaEngine/Vulkan/VulkanDebugMarker.cs` | 217 |
 | `Dispose` | `DebugScope` | `void Dispose()` | `YamaEngine/Vulkan/VulkanDebugMarker.cs` | 497 |
 | `Dispose` | `DescriptorPool` | `void Dispose()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 292 |
-| `Dispose` | `DescriptorPoolGC` | `void Dispose()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1944 |
+| `Dispose` | `DescriptorPoolGC` | `void Dispose()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1946 |
 | `Dispose` | `DescriptorPoolGroup` | `void Dispose()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 574 |
 | `Dispose` | `DescriptorPoolMonitor` | `void Dispose()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1706 |
 | `Dispose` | `DescriptorSetLayoutCache` | `void Dispose()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1124 |
@@ -375,7 +375,7 @@
 | `FrameIndex` | `GpuTimestamp` | `long FrameIndex` | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 93 |
 | `FramePacingController` | `FramePacingController` | `FramePacingController(VulkanSwapchainManager swapchain)` | `YamaEngine/Vulkan/VulkanSwapchainManager.cs` | 678 |
 | `FrameTimeTracker` | `FrameTimeTracker` | `FrameTimeTracker(VulkanQueryPoolManager poolMgr)` | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 926 |
-| `FramesInFlight` | `DescriptorAllocationConfig` | `int FramesInFlight` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1850 |
+| `FramesInFlight` | `DescriptorAllocationConfig` | `int FramesInFlight` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1852 |
 | `FramesInFlight` | `FrameFenceManager` | `int FramesInFlight` | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 398 |
 | `FramesInFlight` | `SyncConfig` | `int FramesInFlight` | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 968 |
 | `FramesInFlight` | `SyncManagerStats` | `int FramesInFlight` | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 78 |
@@ -418,7 +418,7 @@
 | `GetDeviceMemoryByBlockId` | `MemoryTypePool` | `DeviceMemory GetDeviceMemoryByBlockId(int blockId)` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 638 |
 | `GetFormats` | `SurfaceCapabilitiesQuery` | `SurfaceFormatKHR[] GetFormats(SurfaceKHR surface)` | `YamaEngine/Vulkan/VulkanSwapchainManager.cs` | 233 |
 | `GetFrame` | `AllocationStrategy` | `FrameAllocStats? GetFrame(long frameIndex)` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 1976 |
-| `GetFrame` | `FrameDescriptorTracker` | `(int alloc, int free) GetFrame(long frame)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1979 |
+| `GetFrame` | `FrameDescriptorTracker` | `(int alloc, int free) GetFrame(long frame)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1981 |
 | `GetFrameStats` | `VulkanDescriptorPoolManager` | `DescriptorPoolStats[] GetFrameStats()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1267 |
 | `GetFrameTimestamps` | `VulkanQueryPoolManager` | `GpuTimestamp[] GetFrameTimestamps(long frameIndex)` | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 765 |
 | `GetHashCode` | `AllocationCreateFlags` | `override int GetHashCode()` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 116 |
@@ -593,7 +593,7 @@
 | `MaxCount` | `BindlessDescriptorManager` | `uint MaxCount` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 817 |
 | `MaxFALL` | `HdrMetadata` | `float MaxFrameAverageLightLevel;  // MaxFALL` | `YamaEngine/Vulkan/VulkanSwapchainManager.cs` | 171 |
 | `MaxPerType` | `DescriptorPoolQuota` | `Dictionary<DescriptorType, uint> MaxPerType` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 70 |
-| `MaxRecycledPerLayout` | `DescriptorAllocationConfig` | `int MaxRecycledPerLayout` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1851 |
+| `MaxRecycledPerLayout` | `DescriptorAllocationConfig` | `int MaxRecycledPerLayout` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1853 |
 | `MaxSets` | `DescriptorPool` | `uint MaxSets` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 177 |
 | `MaxSets` | `DescriptorPoolQuota` | `uint MaxSets` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 72 |
 | `Memory` | `MemoryTypePool` | `readonly DeviceMemory Memory` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 672 |
@@ -750,12 +750,12 @@
 | `Range` | `ImageBarrierRequest` | `ImageSubresourceRange Range` | `YamaEngine/Vulkan/VulkanBarrierOptimizer.cs` | 66 |
 | `Rec2020Hdr10` | `HdrMetadata` | `static HdrMetadata Rec2020Hdr10` | `YamaEngine/Vulkan/VulkanSwapchainManager.cs` | 185 |
 | `RecordAllocate` | `DescriptorAllocationHistory` | `void RecordAllocate(DescriptorSet set, ulong layoutHash, long frame, string tag = null)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1623 |
-| `RecordAllocate` | `FrameDescriptorTracker` | `void RecordAllocate(long frame)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1961 |
+| `RecordAllocate` | `FrameDescriptorTracker` | `void RecordAllocate(long frame)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1963 |
 | `RecordFrame` | `AllocationStrategy` | `void RecordFrame(long frameIndex)` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 1938 |
 | `RecordFrame` | `FrameTimeTracker` | `void RecordFrame(double frameMs)` | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 941 |
 | `RecordFrame` | `GpuProfiler` | `void RecordFrame()` | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 854 |
 | `RecordFree` | `DescriptorAllocationHistory` | `void RecordFree(DescriptorSet set)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1641 |
-| `RecordFree` | `FrameDescriptorTracker` | `void RecordFree(long frame)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1970 |
+| `RecordFree` | `FrameDescriptorTracker` | `void RecordFree(long frame)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1972 |
 | `Recreate` | `VulkanSwapchainManager` | `void Recreate(uint newWidth, uint newHeight)` | `YamaEngine/Vulkan/VulkanSwapchainManager.cs` | 565 |
 | `RecreateCount` | `SwapchainStats` | `int RecreateCount` | `YamaEngine/Vulkan/VulkanSwapchainManager.cs` | 89 |
 | `Recycle` | `DescriptorPoolGroup` | `void Recycle(ulong layoutHash, DescriptorSet set)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 478 |
@@ -869,7 +869,7 @@
 | `Stages` | `ShaderProgram` | `IReadOnlyList<PipelineShaderStageCreateInfo> Stages` | `YamaEngine/Vulkan/VulkanShaderManager.cs` | 956 |
 | `StagingBuffer` | `BudgetStrategy` | `const ulong StagingBuffer = 1` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 1705 |
 | `Start` | `AllocationStrategy` | `void Start()` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 2089 |
-| `Start` | `DescriptorPoolGC` | `void Start()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1922 |
+| `Start` | `DescriptorPoolGC` | `void Start()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1924 |
 | `Start` | `GpuTimeRange` | `GpuTimestamp Start` | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 99 |
 | `StateTracker` | `VulkanBarrierOptimizer` | `ResourceStateTracker StateTracker` | `YamaEngine/Vulkan/VulkanBarrierOptimizer.cs` | 413 |
 | `Stats` | `AllocationStrategy` | `AllocatorStats Stats` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 1859 |
@@ -881,10 +881,10 @@
 | `Stats` | `VulkanSyncManager` | `ref SyncManagerStats Stats` | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 595 |
 | `Stop` | `AllocationStrategy` | `void Stop()` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 2095 |
 | `Stop` | `BackgroundCompileQueue` | `void Stop()` | `YamaEngine/Vulkan/VulkanPipelineCache.cs` | 339 |
-| `Stop` | `DescriptorPoolGC` | `void Stop()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1927 |
+| `Stop` | `DescriptorPoolGC` | `void Stop()` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1929 |
 | `StorageBuffer` | `BudgetStrategy` | `const ulong StorageBuffer = 256;      // minStorageBufferOffsetAlignment` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 1699 |
 | `Strategy` | `AllocationStrategy` | `AllocationStrategy Strategy` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 1742 |
-| `Strategy` | `DescriptorAllocationConfig` | `DescriptorAllocationStrategy Strategy` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1846 |
+| `Strategy` | `DescriptorAllocationConfig` | `DescriptorAllocationStrategy Strategy` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1848 |
 | `Strategy` | `SyncConfig` | `SyncStrategy Strategy` | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 967 |
 | `StructuredBuffer` | `BudgetStrategy` | `const ulong StructuredBuffer = 256` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 1702 |
 | `SubAllocation` | `MemoryBlock` | `SubAllocation(ulong offset, ulong size)` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 382 |
@@ -922,11 +922,11 @@
 | `TestHash` | `PipelineCacheTestStub` | `static ulong TestHash(uint a, uint b, uint c)` | `YamaEngine/Vulkan/VulkanPipelineCache.cs` | 1405 |
 | `TestHash` | `ShaderManagerTestStub` | `static string TestHash(string s)` | `YamaEngine/Vulkan/VulkanShaderManager.cs` | 1175 |
 | `TestHitRate` | `PipelineCacheTestStub` | `static bool TestHitRate(int hits, int misses, float expected, float eps = 0.01f)` | `YamaEngine/Vulkan/VulkanPipelineCache.cs` | 1417 |
-| `TestLayoutHash` | `DescriptorPoolTestStub` | `static ulong TestLayoutHash(DescriptorSetLayoutBinding[] bindings)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1882 |
+| `TestLayoutHash` | `DescriptorPoolTestStub` | `static ulong TestLayoutHash(DescriptorSetLayoutBinding[] bindings)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1884 |
 | `TestMemoryTypeSelection` | `IAllocatorCallbacks` | `static int TestMemoryTypeSelection(uint typeBits, MemoryPropertyFlags required,` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 2328 |
 | `TestNarrowMask` | `BarrierOptimizerTestStub` | `static PipelineStageFlags TestNarrowMask(PipelineStageFlags mask)` | `YamaEngine/Vulkan/VulkanBarrierOptimizer.cs` | 805 |
 | `TestNeedsTransition` | `BarrierOptimizerTestStub` | `static bool TestNeedsTransition(ImageLayout current, ImageLayout target)` | `YamaEngine/Vulkan/VulkanBarrierOptimizer.cs` | 802 |
-| `TestQuotaEnough` | `DescriptorPoolTestStub` | `static bool TestQuotaEnough(in DescriptorPoolQuota q, DescriptorType t, uint need)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1896 |
+| `TestQuotaEnough` | `DescriptorPoolTestStub` | `static bool TestQuotaEnough(in DescriptorPoolQuota q, DescriptorType t, uint need)` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1898 |
 | `TestSelectImageCount` | `SwapchainTestStub` | `static uint TestSelectImageCount(uint min, uint max, uint desired)` | `YamaEngine/Vulkan/VulkanSwapchainManager.cs` | 754 |
 | `TestSelectMode` | `SwapchainTestStub` | `static PresentModeKHR TestSelectMode(bool mailbox, bool immediate, bool fifoRelaxed,` | `YamaEngine/Vulkan/VulkanSwapchainManager.cs` | 761 |
 | `TestSpirvMagic` | `ShaderManagerTestStub` | `static bool TestSpirvMagic(byte[] spirv)` | `YamaEngine/Vulkan/VulkanShaderManager.cs` | 1169 |
@@ -1044,7 +1044,7 @@
 | `Usage` | `AllocationCreateFlags` | `MemoryUsage Usage` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 126 |
 | `Usage` | `AllocationStrategy` | `MemoryUsage Usage` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 2016 |
 | `Usage` | `MemoryTypePool` | `MemoryUsage Usage` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 694 |
-| `UseBindless` | `DescriptorAllocationConfig` | `bool UseBindless` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1847 |
+| `UseBindless` | `DescriptorAllocationConfig` | `bool UseBindless` | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1849 |
 | `UseCount` | `PipelineCacheEntry` | `int UseCount` | `YamaEngine/Vulkan/VulkanPipelineCache.cs` | 254 |
 | `UseDedicatedAllocationForLarge` | `AllocationStrategy` | `bool UseDedicatedAllocationForLarge` | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 1747 |
 | `UseTimeline` | `SemaphorePool` | `bool UseTimeline` | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 262 |

@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | 类型声明 | 614 |
-| 公开/受保护成员 | 5631 |
+| 公开/受保护成员 | 5633 |
 | 涉及源文件 | 69 |
 
 ---
@@ -66,24 +66,24 @@
 | `ICharacterWorldQuery` | `interface` | 0 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 319 |
 | `CharacterInput` | `struct` | 11 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 357 |
 | `CharacterOutput` | `struct` | 19 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 396 |
-| `CharacterControllerSystem` | `class` | 24 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 460 |
-| `MathHelper` | `class` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1531 |
-| `CharacterControllerManager` | `class` | 9 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1590 |
-| `CharacterPresets` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1680 |
-| `CharacterEventType` | `enum` | 0 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1967 |
-| `CharacterEvent` | `struct` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1989 |
-| `CharacterEventQueue` | `class` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2001 |
-| `CharacterDebugInfo` | `struct` | 14 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2035 |
-| `CharacterDebugExtensions` | `class` | 1 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2056 |
-| `ZoneEffectType` | `enum` | 0 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2089 |
-| `ZoneEffect` | `struct` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2102 |
-| `CharacterZoneManager` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2112 |
-| `AICharacterController` | `class` | 9 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2205 |
-| `CharacterStateSnapshotNetwork` | `struct` | 10 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2304 |
-| `CharacterStateHistory` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2321 |
-| `CharacterInputFrame` | `struct` | 4 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2381 |
-| `CharacterInputRecorder` | `class` | 8 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2390 |
-| `ThirdPersonFollowCamera` | `class` | 8 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2444 |
+| `CharacterControllerSystem` | `class` | 25 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 460 |
+| `MathHelper` | `class` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1535 |
+| `CharacterControllerManager` | `class` | 9 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1594 |
+| `CharacterPresets` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1684 |
+| `CharacterEventType` | `enum` | 0 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1971 |
+| `CharacterEvent` | `struct` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1993 |
+| `CharacterEventQueue` | `class` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2005 |
+| `CharacterDebugInfo` | `struct` | 14 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2039 |
+| `CharacterDebugExtensions` | `class` | 1 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2060 |
+| `ZoneEffectType` | `enum` | 0 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2093 |
+| `ZoneEffect` | `struct` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2106 |
+| `CharacterZoneManager` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2116 |
+| `AICharacterController` | `class` | 9 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2209 |
+| `CharacterStateSnapshotNetwork` | `struct` | 10 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2308 |
+| `CharacterStateHistory` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2325 |
+| `CharacterInputFrame` | `struct` | 4 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2385 |
+| `CharacterInputRecorder` | `class` | 8 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2394 |
+| `ThirdPersonFollowCamera` | `class` | 8 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2448 |
 | `ClothSpringType` | `enum` | 0 | `YamaEngine/Physics/ClothDestructionSystem.cs` | 46 |
 | `ClothParticle` | `struct` | 6 | `YamaEngine/Physics/ClothDestructionSystem.cs` | 60 |
 | `ClothSpring` | `struct` | 5 | `YamaEngine/Physics/ClothDestructionSystem.cs` | 81 |
@@ -378,15 +378,15 @@
 | `SleepCheckJob` | `class` | 14 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 545 |
 | `PhysicsWorker` | `class` | 10 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 598 |
 | `PhysicsJobBatch` | `class` | 9 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 694 |
-| `PhysicsJobSystem` | `class` | 24 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 796 |
-| `JobNode` | `class` | 6 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1195 |
-| `JobGraph` | `class` | 6 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1210 |
-| `PhysicsPipeline` | `class` | 8 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1320 |
-| `PipelineStats` | `struct` | 26 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1353 |
-| `ScheduleStrategy` | `enum` | 0 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1603 |
-| `JobScheduler` | `class` | 4 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1616 |
-| `SimpleActionJob` | `class` | 4 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1728 |
-| `JobSystemMonitor` | `class` | 8 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1750 |
+| `PhysicsJobSystem` | `class` | 25 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 796 |
+| `JobNode` | `class` | 6 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1199 |
+| `JobGraph` | `class` | 6 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1214 |
+| `PhysicsPipeline` | `class` | 8 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1324 |
+| `PipelineStats` | `struct` | 26 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1357 |
+| `ScheduleStrategy` | `enum` | 0 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1607 |
+| `JobScheduler` | `class` | 4 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1620 |
+| `SimpleActionJob` | `class` | 4 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1732 |
+| `JobSystemMonitor` | `class` | 8 | `YamaEngine/Physics/PhysicsJobSystem.cs` | 1754 |
 | `PhysicsLayers` | `class` | 4 | `YamaEngine/Physics/PhysicsLayers.cs` | 13 |
 | `PhysicsMaterialCombineMode` | `enum` | 0 | `YamaEngine/Physics/PhysicsMaterial.cs` | 25 |
 | `PhysicsMaterial` | `class` | 32 | `YamaEngine/Physics/PhysicsMaterial.cs` | 42 |

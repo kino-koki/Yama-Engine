@@ -570,6 +570,10 @@ namespace YamaEngine.Rendering
         private RHITexture? _decalOutputORM;
         private RHITexture? _decalOutputEmissive;
         private RHIPipelineState? _decalBatchPSO;
+
+        /// <summary>批量贴花 pass 的接线诊断。</summary>
+        public string DescribeUnwiredSurface()
+            => $"decalBatchPSO={(_decalBatchPSO is null ? "not created" : "created")} (batched decal pass unwired)";
         private RHIConstantBuffer? _poolCB;
         private RHIStructuredBuffer? _decalStructuredBuffer;
         private bool _disposed;

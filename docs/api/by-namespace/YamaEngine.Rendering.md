@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | 类型声明 | 1149 |
-| 公开/受保护成员 | 9203 |
+| 公开/受保护成员 | 9206 |
 | 涉及源文件 | 125 |
 
 ---
@@ -73,14 +73,14 @@
 | `CloudShadowRenderer` | `class` | 4 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 985 |
 | `GodRayRenderer` | `class` | 5 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1045 |
 | `OceanRenderer` | `class` | 18 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1170 |
-| `GerstnerWaveParams` | `struct` | 5 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1658 |
-| `CloudMarchCB` | `struct` | 11 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1674 |
-| `GodRayCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1702 |
-| `AtmosphereRenderer` | `class` | 15 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1725 |
-| `SkyPrecomputeCB` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2025 |
-| `SkyRenderCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2055 |
-| `RootParam` | `class` | 3 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2075 |
-| `Complex` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2125 |
+| `GerstnerWaveParams` | `struct` | 5 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1661 |
+| `CloudMarchCB` | `struct` | 11 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1677 |
+| `GodRayCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1705 |
+| `AtmosphereRenderer` | `class` | 15 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1728 |
+| `SkyPrecomputeCB` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2028 |
+| `SkyRenderCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2058 |
+| `RootParam` | `class` | 3 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2078 |
+| `Complex` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2128 |
 | `AtmosphereShadersGLSL` | `class` | 2 | `YamaEngine/Rendering/AtmosphereShadersGLSL.cs` | 17 |
 | `AtmosphericModel` | `enum` | 0 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 24 |
 | `AtmosphericConfig` | `class` | 37 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 41 |
@@ -126,16 +126,16 @@
 | `CascadeCuller` | `class` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 624 |
 | `OrthoProjectionBuilder` | `class` | 3 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 750 |
 | `CSMShadowMapResources` | `class` | 10 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 857 |
-| `CascadeShadowMapRenderer` | `class` | 26 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 995 |
-| `ShadowMapSampler` | `class` | 3 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1608 |
-| `CameraData` | `class` | 19 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1759 |
-| `RHIConstantBuffer` | `class` | 5 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1803 |
-| `RHIDepthStencilView` | `class` | 2 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1812 |
-| `RHIShaderResourceView` | `class` | 1 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1819 |
-| `RHIDSVDesc` | `struct` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1824 |
-| `RHIDSVDimension` | `enum` | 0 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1832 |
-| `RHIMesh` | `class` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1834 |
-| `RendererViewExtensions` | `class` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1843 |
+| `CascadeShadowMapRenderer` | `class` | 27 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 995 |
+| `ShadowMapSampler` | `class` | 3 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1612 |
+| `CameraData` | `class` | 19 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1763 |
+| `RHIConstantBuffer` | `class` | 5 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1807 |
+| `RHIDepthStencilView` | `class` | 2 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1816 |
+| `RHIShaderResourceView` | `class` | 1 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1823 |
+| `RHIDSVDesc` | `struct` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1828 |
+| `RHIDSVDimension` | `enum` | 0 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1836 |
+| `RHIMesh` | `class` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1838 |
+| `RendererViewExtensions` | `class` | 4 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1847 |
 | `ChromaticAberrationSettings` | `struct` | 5 | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 25 |
 | `ChromaticAberrationEffect` | `class` | 2 | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 54 |
 | `VignetteSettings` | `struct` | 7 | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 129 |
@@ -161,13 +161,13 @@
 | `ClusterCompactResult` | `class` | 4 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 498 |
 | `ZPrePassRenderer` | `class` | 5 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 511 |
 | `OpaqueForwardPass` | `class` | 4 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 583 |
-| `OITRenderer` | `class` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 680 |
-| `CSMManager` | `class` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 742 |
-| `PBRMaterial` | `class` | 10 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 915 |
-| `RenderMeshInstance` | `class` | 12 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 930 |
-| `RenderObjectCB` | `struct` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 948 |
-| `ClusterForwardStats` | `struct` | 13 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 960 |
-| `ClusterForwardRenderer` | `class` | 9 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 978 |
+| `OITRenderer` | `class` | 8 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 680 |
+| `CSMManager` | `class` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 746 |
+| `PBRMaterial` | `class` | 10 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 919 |
+| `RenderMeshInstance` | `class` | 12 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 934 |
+| `RenderObjectCB` | `struct` | 7 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 952 |
+| `ClusterForwardStats` | `struct` | 13 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 964 |
+| `ClusterForwardRenderer` | `class` | 9 | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 982 |
 | `LightType` | `enum` | 0 | `YamaEngine/Rendering/ClusteredLighting.cs` | 25 |
 | `GPULight` | `struct` | 11 | `YamaEngine/Rendering/ClusteredLighting.cs` | 40 |
 | `ClusteredLightingSettings` | `class` | 9 | `YamaEngine/Rendering/ClusteredLighting.cs` | 56 |
@@ -237,9 +237,9 @@
 | `DecalGPUData` | `struct` | 10 | `YamaEngine/Rendering/DecalRenderer.cs` | 256 |
 | `DecalAtlas` | `class` | 11 | `YamaEngine/Rendering/DecalRenderer.cs` | 279 |
 | `DecalPool` | `class` | 10 | `YamaEngine/Rendering/DecalRenderer.cs` | 382 |
-| `DecalRenderer` | `class` | 14 | `YamaEngine/Rendering/DecalRenderer.cs` | 562 |
-| `RHIDeviceExt` | `interface` | 0 | `YamaEngine/Rendering/DecalRenderer.cs` | 864 |
-| `RHIStructuredBuffer` | `class` | 4 | `YamaEngine/Rendering/DecalRenderer.cs` | 872 |
+| `DecalRenderer` | `class` | 15 | `YamaEngine/Rendering/DecalRenderer.cs` | 562 |
+| `RHIDeviceExt` | `interface` | 0 | `YamaEngine/Rendering/DecalRenderer.cs` | 868 |
+| `RHIStructuredBuffer` | `class` | 4 | `YamaEngine/Rendering/DecalRenderer.cs` | 876 |
 | `DecalDepthBiasMode` | `enum` | 0 | `YamaEngine/Rendering/DecalSystem.cs` | 40 |
 | `DecalMaterial` | `class` | 6 | `YamaEngine/Rendering/DecalSystem.cs` | 55 |
 | `DecalComponent` | `struct` | 16 | `YamaEngine/Rendering/DecalSystem.cs` | 75 |

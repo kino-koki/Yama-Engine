@@ -1019,6 +1019,10 @@ namespace YamaEngine.Rendering
         // 相机信息（上一帧的，用于稳定投影）
         private Matrix4x4 _lastCameraView;
 
+        /// <summary>稳定投影路径的接线诊断：上一帧相机视图是否已写入。</summary>
+        public string DescribeUnwiredSurface()
+            => $"lastCameraView={(_lastCameraView == default ? "unset" : "set")} (stable-projection path unwired)";
+
         // 统计
         private int _totalShadowDrawCalls;
         private int _totalCascadedObjects;

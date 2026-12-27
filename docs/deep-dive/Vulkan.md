@@ -10,7 +10,7 @@
 | C# 文件 | 17 |
 | 类型声明 | 250 |
 | 公开/受保护成员 | 2152 |
-| 源码行数 | 20819 |
+| 源码行数 | 20821 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 8.61 |
@@ -28,7 +28,7 @@
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
 | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 2412 | 10 | 255 |
-| `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1991 | 29 | 142 |
+| `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1993 | 29 | 142 |
 | `YamaEngine/Vulkan/VulkanDevice.cs` | 1737 | 3 | 51 |
 | `YamaEngine/Vulkan/VulkanInterop.cs` | 1710 | 55 | 685 |
 | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1709 | 5 | 98 |
@@ -48,7 +48,7 @@
 ## 行数最高的十个文件
 
 - `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` — 2412 行
-- `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` — 1991 行
+- `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` — 1993 行
 - `YamaEngine/Vulkan/VulkanDevice.cs` — 1737 行
 - `YamaEngine/Vulkan/VulkanInterop.cs` — 1710 行
 - `YamaEngine/Vulkan/VulkanCommandList.cs` — 1709 行
@@ -157,12 +157,12 @@
 | `DescriptorPoolMonitor` | `class` | 4 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1670 |
 | `DescriptorPoolVersion` | `class` | 2 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1717 |
 | `InlineUniformBlockWriter` | `class` | 4 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1769 |
-| `DescriptorAllocationStrategy` | `enum` | 0 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1833 |
-| `DescriptorAllocationConfig` | `class` | 6 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1844 |
-| `DescriptorPoolManagerFactory` | `class` | 2 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1859 |
-| `DescriptorPoolTestStub` | `class` | 2 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1880 |
-| `DescriptorPoolGC` | `class` | 5 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1910 |
-| `FrameDescriptorTracker` | `class` | 3 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1955 |
+| `DescriptorAllocationStrategy` | `enum` | 0 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1835 |
+| `DescriptorAllocationConfig` | `class` | 6 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1846 |
+| `DescriptorPoolManagerFactory` | `class` | 2 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1861 |
+| `DescriptorPoolTestStub` | `class` | 2 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1882 |
+| `DescriptorPoolGC` | `class` | 5 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1912 |
+| `FrameDescriptorTracker` | `class` | 3 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1957 |
 | `VkDescriptorHandleEncoder` | `class` | 1 | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 17 |
 | `HandleType` | `enum` | 5 | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 25 |
 | `VulkanDescriptorHeap` | `class` | 4 | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 75 |

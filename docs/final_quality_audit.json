@@ -4,12 +4,12 @@
    "exec": 500,
    "features": 82,
    "groups": 18,
-   "files": 42
+   "files": 35
   },
-  "sample_size": 643,
+  "sample_size": 636,
   "sample_ratio": "全量 (--full)",
   "mode": "full",
-  "checks_total": 4296,
+  "checks_total": 4275,
   "bad_units": 0,
   "bad_rate": 0.0,
   "threshold": 0.1,
@@ -7210,14 +7210,6 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Build/BuildPipelineReal.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
    "unit": "file:YamaEngine/Diagnostics/CapabilityParityMatrix.cs",
    "checks": {
     "非空": true,
@@ -7226,7 +7218,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Editor/Panels/ParticleEditorPanel.cs",
+   "unit": "file:YamaEngine/NPC/AiNpc/AiNpcRuntime.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7242,6 +7234,14 @@
    }
   },
   {
+   "unit": "file:YamaEngine/Physics/PhysicsJobSystem.cs",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
    "unit": "file:YamaEngine/Rendering/AtmosphereRenderer.cs",
    "checks": {
     "非空": true,
@@ -7250,7 +7250,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Rendering/EyeRenderer.cs",
+   "unit": "file:YamaEngine/Rendering/CascadeShadowMapRenderer.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7258,7 +7258,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/UI/Navigation2D.cs",
+   "unit": "file:YamaEngine/Rendering/ClusterForwardRenderer.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7266,7 +7266,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/UI/WidgetControls.cs",
+   "unit": "file:YamaEngine/Rendering/DecalRenderer.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7314,7 +7314,7 @@
    }
   },
   {
-   "unit": "file:docs/api/INDEX.md",
+   "unit": "file:docs/UNWIRED_SURFACE_LEDGER.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7322,7 +7322,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Build.md",
+   "unit": "file:docs/api/INDEX.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7346,14 +7346,6 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.UI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
    "unit": "file:docs/api/by-namespace/YamaEngine.Vulkan.md",
    "checks": {
     "非空": true,
@@ -7362,15 +7354,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-subsystem/Build.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-subsystem/Editor.md",
+   "unit": "file:docs/api/by-subsystem/NPC.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7394,14 +7378,6 @@
    }
   },
   {
-   "unit": "file:docs/api/by-subsystem/UI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
    "unit": "file:docs/api/by-subsystem/Vulkan.md",
    "checks": {
     "非空": true,
@@ -7410,15 +7386,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.Build.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.Editor.Panels.md",
+   "unit": "file:docs/api/signatures/YamaEngine.NPC.AiNpc.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7442,14 +7410,6 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.UI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
    "unit": "file:docs/api/signatures/YamaEngine.Vulkan.md",
    "checks": {
     "非空": true,
@@ -7466,15 +7426,7 @@
    }
   },
   {
-   "unit": "file:docs/deep-dive/Build.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/deep-dive/Editor.md",
+   "unit": "file:docs/deep-dive/NPC.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7498,14 +7450,6 @@
    }
   },
   {
-   "unit": "file:docs/deep-dive/UI.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
    "unit": "file:docs/deep-dive/Vulkan.md",
    "checks": {
     "非空": true,
@@ -7514,7 +7458,7 @@
    }
   },
   {
-   "unit": "file:docs/effective_code_ledger.csv",
+   "unit": "file:docs/duplicate_group_ledger.csv",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7522,7 +7466,7 @@
    }
   },
   {
-   "unit": "file:docs/UNWIRED_SURFACE_LEDGER.md",
+   "unit": "file:docs/effective_code_ledger.csv",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,

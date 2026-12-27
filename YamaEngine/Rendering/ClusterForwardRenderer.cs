@@ -685,6 +685,10 @@ namespace YamaEngine.Rendering
         private RHIBuffer? _countBuffer;
         private RHIPipeline? _renderPipeline;
 
+        /// <summary>OIT 渲染管线的接线诊断。</summary>
+        public string DescribeUnwiredSurface()
+            => $"renderPipeline={(_renderPipeline is null ? "not created" : "created")} (OIT resolve unwired)";
+
         public bool IsEnabled { get; set; }
         public int MaxFragmentsPerPixel { get; set; } = 8;
 

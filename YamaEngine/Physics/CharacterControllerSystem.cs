@@ -477,6 +477,10 @@ namespace YamaEngine.Physics
         private bool _wallSliding;
         private bool _ledgeHanging;
         private Vector3 _ledgeHangPoint;
+
+        /// <summary>攀沿悬挂路径的接线诊断。</summary>
+        public string DescribeUnwiredSurface()
+            => $"ledgeHangPoint={(_ledgeHangPoint == default ? "unset" : "set")} (ledge-hang path unwired)";
         private bool _onLadder;
         private Vector3 _ladderNormal;
         private bool _inWater;

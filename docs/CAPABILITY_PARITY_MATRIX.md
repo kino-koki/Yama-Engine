@@ -33,12 +33,12 @@
 | `ScriptingLanguages` | `Scripting`, `VisualScript`, `CodeEditing` | 12 | 18 | 20493 | 1978 | 0 | `executed` |
 | `NativeExtension` | `PluginSystem`, `DCC`, `Projects` | 25 | 7 | 7768 | 1879 | 126 | `executed` |
 | `Dedicated2D` | `Cel2D`, `UI` | 46 | 50 | 14386 | 3345 | 0 | `executed` |
-| `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 72 | 97090 | 21889 | 3069 | `executed` |
-| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 71 | 86806 | 22176 | 3069 | `executed` |
-| `ShaderAuthoring` | `Rendering`, `Scripting` | 217 | 66 | 73939 | 16662 | 3069 | `executed` |
+| `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 72 | 97107 | 21889 | 3069 | `executed` |
+| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 71 | 86823 | 22176 | 3069 | `executed` |
+| `ShaderAuthoring` | `Rendering`, `Scripting` | 217 | 66 | 73954 | 16662 | 3069 | `executed` |
 | `AnimationEditor` | `Animation`, `Skinning`, `Character` | 43 | 20 | 23750 | 4306 | 43 | `executed` |
-| `Physics3D2D` | `Physics`, `Reality` | 100 | 71 | 48594 | 10124 | 768 | `executed` |
-| `NavigationPathfinding` | `AI`, `NPC` | 96 | 40 | 38604 | 4793 | 706 | `executed` |
+| `Physics3D2D` | `Physics`, `Reality` | 100 | 71 | 48598 | 10124 | 768 | `executed` |
+| `NavigationPathfinding` | `AI`, `NPC` | 96 | 40 | 38603 | 4793 | 706 | `executed` |
 | `AudioBusEffects` | `Audio` | 83 | 27 | 21584 | 4819 | 0 | `executed` |
 | `Internationalization` | `Localization` | 19 | 5 | 4107 | 1858 | 0 | `executed` |
 | `ProfilerDebugger` | `Diagnostics`, `Testing` | 32 | 8 | 6360 | 1574 | 3545 | `executed` |

@@ -233,3 +233,16 @@ run 594 又是 10 条 CS0169，但首次出现**不能用删除处置**的字段
 不谎报接线完成。完整分流表与判定依据见该台账。
 
 累计 **8 批 / 80 条**云端逐条实证警告已处置。注解上限不变，剩余总量仍不静态估计。
+
+## 追加 9：第 9 批（run 595）与一次自我引入的红灯
+
+- **先认错并修**：第 8 批补的托管拷贝写了裸 `Buffer.MemoryCopy`，被该文件
+  `using Buffer = Silk.NET.Vulkan.Buffer;` 别名劫持，run 595 Build 红。改走
+  `new ReadOnlySpan<byte>(data, size).CopyTo(copy)`；无本地 SDK 时云端 CI 是唯一编译器，
+  红灯信息由 problem matcher 给出，逐条真修。
+- **台账预判被证实**：`UNWIRED_SURFACE_LEDGER.md` B2 写过的 `_fftRootSig`/`_fftPSO`
+  与 `_spectrumPSO` 三条 CS0169 立刻出现在 run 595，已纳入 `DescribeGpuFftBuffers()`
+  的 6 项真实状态返回，不删除。
+- 另 6 条按分流处置：`AiNpcRuntime._sharedMotionSource` 纯冗余删除；5 个 GPU/状态
+  字段加 `DescribeUnwiredSurface()` 显式化（清单见台账 B3），零行为变化。
+- 累计 **9 批 / 89 条**云端实证警告已处置 + 1 条自我引入编译错误修复。

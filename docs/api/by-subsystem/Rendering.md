@@ -1,6 +1,6 @@
 # API 参考 · Rendering
 
-> 源码目录 `Rendering` 下 127 个 C# 文件、1165 个类型声明、9313 个公开/受保护成员签名。
+> 源码目录 `Rendering` 下 127 个 C# 文件、1165 个类型声明、9316 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -9,9 +9,9 @@
 | --- | --- |
 | C# 文件 | 127 |
 | 类型声明 | 1165 |
-| 公开/受保护成员 | 9313 |
+| 公开/受保护成员 | 9316 |
 | 带 XML/行注释的类型 | 762 |
-| 源码行数（含注释与空行） | 99150 |
+| 源码行数（含注释与空行） | 99165 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -845,7 +845,7 @@
 
 ### 源文件 `YamaEngine/Rendering/AtmosphereRenderer.cs`
 
-该文件 2159 行；下列 16 个类型声明。
+该文件 2162 行；下列 16 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.AtmosphereSettings`
@@ -1048,81 +1048,81 @@
 | `RHIDescriptorHandle NormalMapSRV` | 1186 | summary>Normal map SRV.</summary> |
 | `RHIDescriptorHandle DisplacementSRV` | 1188 | summary>Displacement map SRV.</summary> |
 | `string DescribeGpuFftBuffers()` | 1205 | summary> |
-| `readonly int N` | 1214 | summary>FFT grid size (N x N).</summary> |
-| `readonly float PatchSize` | 1216 | summary>World-space patch length.</summary> |
-| `OceanRenderer(RHIDevice device, AtmosphereSettings settings)` | 1219 | summary>Creates the ocean renderer.</summary> |
-| `void GeneratePhillipsSpectrum()` | 1237 | summary> |
-| `Complex[] ComputeHeightSpectrum(float time)` | 1290 | summary> |
-| `(Complex[] Dx, Complex[] Dz) ComputeDisplacementSpectrum(Complex[] heightSpectrum)` | 1324 | summary> |
-| `static void FFT1D(Complex[] data, bool inverse)` | 1353 | summary> |
-| `(float[] Height, Vector2[] Displacement, Vector3[] Normals) ComputeOceanField(float time)` | 1403 | summary> |
-| `static Vector3 GerstnerWave(` | 1492 | summary> |
-| `static (Vector3 Displacement, Vector3 Normal) SumGerstnerWaves(` | 1511 | summary> |
-| `static float FresnelWater(float cosTheta)` | 1541 | summary> |
-| `Vector3 ComputeOceanBRDF(` | 1551 | summary> |
-| `void AllocateGPUResources()` | 1582 | summary> |
-| `void UploadOceanField(float[] heights, Vector2[] displacements, Vector3[] normals)` | 1621 | summary> |
+| `readonly int N` | 1217 | summary>FFT grid size (N x N).</summary> |
+| `readonly float PatchSize` | 1219 | summary>World-space patch length.</summary> |
+| `OceanRenderer(RHIDevice device, AtmosphereSettings settings)` | 1222 | summary>Creates the ocean renderer.</summary> |
+| `void GeneratePhillipsSpectrum()` | 1240 | summary> |
+| `Complex[] ComputeHeightSpectrum(float time)` | 1293 | summary> |
+| `(Complex[] Dx, Complex[] Dz) ComputeDisplacementSpectrum(Complex[] heightSpectrum)` | 1327 | summary> |
+| `static void FFT1D(Complex[] data, bool inverse)` | 1356 | summary> |
+| `(float[] Height, Vector2[] Displacement, Vector3[] Normals) ComputeOceanField(float time)` | 1406 | summary> |
+| `static Vector3 GerstnerWave(` | 1495 | summary> |
+| `static (Vector3 Displacement, Vector3 Normal) SumGerstnerWaves(` | 1514 | summary> |
+| `static float FresnelWater(float cosTheta)` | 1544 | summary> |
+| `Vector3 ComputeOceanBRDF(` | 1554 | summary> |
+| `void AllocateGPUResources()` | 1585 | summary> |
+| `void UploadOceanField(float[] heights, Vector2[] displacements, Vector3[] normals)` | 1624 | summary> |
 
 #### `YamaEngine.Rendering.GerstnerWaveParams`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1658`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1661`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector2 Direction` | 1661 | summary>Wave propagation direction (normalized).</summary> |
-| `float Amplitude` | 1663 | summary>Wave amplitude in metres.</summary> |
-| `float Wavelength` | 1665 | summary>Wavelength in metres.</summary> |
-| `float Speed` | 1667 | summary>Phase speed multiplier.</summary> |
-| `float Steepness` | 1669 | summary>Steepness [0,1].</summary> |
+| `Vector2 Direction` | 1664 | summary>Wave propagation direction (normalized).</summary> |
+| `float Amplitude` | 1666 | summary>Wave amplitude in metres.</summary> |
+| `float Wavelength` | 1668 | summary>Wavelength in metres.</summary> |
+| `float Speed` | 1670 | summary>Phase speed multiplier.</summary> |
+| `float Steepness` | 1672 | summary>Steepness [0,1].</summary> |
 
 #### `YamaEngine.Rendering.CloudMarchCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1674`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1677`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 CameraPos` | 1677 | summary>Camera world position.</summary> |
-| `int Steps` | 1679 | summary>Number of ray-march steps.</summary> |
-| `Matrix4x4 InvViewProj` | 1681 | summary>Inverse view-projection matrix.</summary> |
-| `Vector3 SunDirection` | 1683 | summary>Sun direction (normalized).</summary> |
-| `float CloudBottom` | 1685 | summary>Cloud layer bottom altitude.</summary> |
-| `float CloudTop` | 1687 | summary>Cloud layer top altitude.</summary> |
-| `float Coverage` | 1689 | summary>Cloud coverage [0,1].</summary> |
-| `float Density` | 1691 | summary>Cloud density multiplier.</summary> |
-| `float Time` | 1693 | summary>Current time.</summary> |
-| `Vector2 WindDir` | 1695 | summary>Wind offset vector.</summary> |
-| `Vector2 Resolution` | 1697 | summary>Screen resolution.</summary> |
+| `Vector3 CameraPos` | 1680 | summary>Camera world position.</summary> |
+| `int Steps` | 1682 | summary>Number of ray-march steps.</summary> |
+| `Matrix4x4 InvViewProj` | 1684 | summary>Inverse view-projection matrix.</summary> |
+| `Vector3 SunDirection` | 1686 | summary>Sun direction (normalized).</summary> |
+| `float CloudBottom` | 1688 | summary>Cloud layer bottom altitude.</summary> |
+| `float CloudTop` | 1690 | summary>Cloud layer top altitude.</summary> |
+| `float Coverage` | 1692 | summary>Cloud coverage [0,1].</summary> |
+| `float Density` | 1694 | summary>Cloud density multiplier.</summary> |
+| `float Time` | 1696 | summary>Current time.</summary> |
+| `Vector2 WindDir` | 1698 | summary>Wind offset vector.</summary> |
+| `Vector2 Resolution` | 1700 | summary>Screen resolution.</summary> |
 
 #### `YamaEngine.Rendering.GodRayCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1702`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1705`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector2 SunScreenPos` | 1705 | summary>Sun position in screen UV space.</summary> |
-| `int Samples` | 1707 | summary>Number of radial samples.</summary> |
-| `float Intensity` | 1709 | summary>God-ray intensity.</summary> |
-| `float Decay` | 1711 | summary>Per-sample decay.</summary> |
-| `float Exposure` | 1713 | summary>Exposure weight.</summary> |
-| `Vector2 Resolution` | 1715 | summary>Screen resolution.</summary> |
-| `Vector2 InvResolution` | 1717 | summary>Inverse screen resolution.</summary> |
+| `Vector2 SunScreenPos` | 1708 | summary>Sun position in screen UV space.</summary> |
+| `int Samples` | 1710 | summary>Number of radial samples.</summary> |
+| `float Intensity` | 1712 | summary>God-ray intensity.</summary> |
+| `float Decay` | 1714 | summary>Per-sample decay.</summary> |
+| `float Exposure` | 1716 | summary>Exposure weight.</summary> |
+| `Vector2 Resolution` | 1718 | summary>Screen resolution.</summary> |
+| `Vector2 InvResolution` | 1720 | summary>Inverse screen resolution.</summary> |
 
 #### `YamaEngine.Rendering.AtmosphereRenderer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1725`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1728`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.Rendering`
@@ -1130,99 +1130,99 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `readonly AtmosphereLUT LUTs = new()` | 1731 | summary>Precomputed atmosphere LUTs.</summary> |
-| `readonly CloudNoiseGenerator NoiseGen` | 1733 | summary>Cloud noise generator.</summary> |
-| `readonly VolumetricCloudRenderer Clouds` | 1735 | summary>Volumetric cloud renderer.</summary> |
-| `readonly CloudShadowRenderer CloudShadows` | 1737 | summary>Cloud shadow renderer.</summary> |
-| `readonly GodRayRenderer GodRays` | 1739 | summary>God-ray renderer.</summary> |
-| `readonly OceanRenderer Ocean` | 1741 | summary>Ocean renderer.</summary> |
-| `RHIDescriptorHandle SkyColorSRV` | 1744 | summary>Sky colour output SRV.</summary> |
-| `RHITexture? SkyColor` | 1746 | summary>Sky colour render target.</summary> |
-| `AtmosphereRenderer(RHIDevice device, AtmosphereSettings? settings = null)` | 1756 | summary>Creates the atmosphere renderer and all subsystems.</summary> |
-| `void Initialize()` | 1771 | summary> |
-| `void OnResize(int width, int height)` | 1786 | summary> |
-| `unsafe void PrecomputeLUTs(RHICommandList cmd)` | 1909 | summary> |
-| `unsafe void Render(RHICommandList cmd, int width, int height,` | 1947 | summary> |
-| `void UpdateOcean(float time)` | 1996 | summary> |
-| `void Dispose()` | 2004 | inheritdoc/> |
+| `readonly AtmosphereLUT LUTs = new()` | 1734 | summary>Precomputed atmosphere LUTs.</summary> |
+| `readonly CloudNoiseGenerator NoiseGen` | 1736 | summary>Cloud noise generator.</summary> |
+| `readonly VolumetricCloudRenderer Clouds` | 1738 | summary>Volumetric cloud renderer.</summary> |
+| `readonly CloudShadowRenderer CloudShadows` | 1740 | summary>Cloud shadow renderer.</summary> |
+| `readonly GodRayRenderer GodRays` | 1742 | summary>God-ray renderer.</summary> |
+| `readonly OceanRenderer Ocean` | 1744 | summary>Ocean renderer.</summary> |
+| `RHIDescriptorHandle SkyColorSRV` | 1747 | summary>Sky colour output SRV.</summary> |
+| `RHITexture? SkyColor` | 1749 | summary>Sky colour render target.</summary> |
+| `AtmosphereRenderer(RHIDevice device, AtmosphereSettings? settings = null)` | 1759 | summary>Creates the atmosphere renderer and all subsystems.</summary> |
+| `void Initialize()` | 1774 | summary> |
+| `void OnResize(int width, int height)` | 1789 | summary> |
+| `unsafe void PrecomputeLUTs(RHICommandList cmd)` | 1912 | summary> |
+| `unsafe void Render(RHICommandList cmd, int width, int height,` | 1950 | summary> |
+| `void UpdateOcean(float time)` | 1999 | summary> |
+| `void Dispose()` | 2007 | inheritdoc/> |
 
 #### `YamaEngine.Rendering.SkyPrecomputeCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2025`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2028`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float PlanetRadius` | 2028 | summary>Planet radius.</summary> |
-| `float AtmosphereHeight` | 2030 | summary>Atmosphere height.</summary> |
-| `float RayleighScaleHeight` | 2032 | summary>Rayleigh scale height.</summary> |
-| `float MieScaleHeight` | 2034 | summary>Mie scale height.</summary> |
-| `Vector3 RayleighScattering` | 2036 | summary>Rayleigh scattering coefficients.</summary> |
-| `float MieScattering` | 2038 | summary>Mie scattering coefficient.</summary> |
-| `float MieAbsorption` | 2040 | summary>Mie absorption coefficient.</summary> |
-| `float MiePhaseG` | 2042 | summary>Mie phase g parameter.</summary> |
-| `float Pad0` | 2044 | summary>Pad.</summary> |
-| `Vector3 GroundAlbedo` | 2046 | summary>Ground albedo.</summary> |
-| `Vector3 SunDirection` | 2048 | summary>Sun direction.</summary> |
-| `float SunIlluminance` | 2050 | summary>Pad.</summary> |
+| `float PlanetRadius` | 2031 | summary>Planet radius.</summary> |
+| `float AtmosphereHeight` | 2033 | summary>Atmosphere height.</summary> |
+| `float RayleighScaleHeight` | 2035 | summary>Rayleigh scale height.</summary> |
+| `float MieScaleHeight` | 2037 | summary>Mie scale height.</summary> |
+| `Vector3 RayleighScattering` | 2039 | summary>Rayleigh scattering coefficients.</summary> |
+| `float MieScattering` | 2041 | summary>Mie scattering coefficient.</summary> |
+| `float MieAbsorption` | 2043 | summary>Mie absorption coefficient.</summary> |
+| `float MiePhaseG` | 2045 | summary>Mie phase g parameter.</summary> |
+| `float Pad0` | 2047 | summary>Pad.</summary> |
+| `Vector3 GroundAlbedo` | 2049 | summary>Ground albedo.</summary> |
+| `Vector3 SunDirection` | 2051 | summary>Sun direction.</summary> |
+| `float SunIlluminance` | 2053 | summary>Pad.</summary> |
 
 #### `YamaEngine.Rendering.SkyRenderCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2055`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2058`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 CameraPos` | 2058 | summary>Camera world position.</summary> |
-| `float SunIlluminance` | 2060 | summary>Pad.</summary> |
-| `Matrix4x4 InvViewProj` | 2062 | summary>Inverse view-projection.</summary> |
-| `Vector3 SunDirection` | 2064 | summary>Sun direction.</summary> |
-| `float PlanetRadius` | 2066 | summary>Planet radius.</summary> |
-| `float AtmosphereHeight` | 2068 | summary>Atmosphere height.</summary> |
-| `Vector2 Resolution` | 2070 | summary>Screen resolution.</summary> |
+| `Vector3 CameraPos` | 2061 | summary>Camera world position.</summary> |
+| `float SunIlluminance` | 2063 | summary>Pad.</summary> |
+| `Matrix4x4 InvViewProj` | 2065 | summary>Inverse view-projection.</summary> |
+| `Vector3 SunDirection` | 2067 | summary>Sun direction.</summary> |
+| `float PlanetRadius` | 2069 | summary>Planet radius.</summary> |
+| `float AtmosphereHeight` | 2071 | summary>Atmosphere height.</summary> |
+| `Vector2 Resolution` | 2073 | summary>Screen resolution.</summary> |
 
 #### `YamaEngine.Rendering.RootParam`
 
 - 类别：`internal static class`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2075`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2078`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static RHIRootParameter Constants(int num32, uint reg)` | 2077 |  |
-| `static RHIRootParameter SRV(int count, uint baseReg)` | 2084 |  |
-| `static RHIRootParameter UAV(int count, uint baseReg)` | 2101 |  |
+| `static RHIRootParameter Constants(int num32, uint reg)` | 2080 |  |
+| `static RHIRootParameter SRV(int count, uint baseReg)` | 2087 |  |
+| `static RHIRootParameter UAV(int count, uint baseReg)` | 2104 |  |
 
 #### `YamaEngine.Rendering.Complex`
 
 - 类别：`public readonly struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2125`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2128`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `readonly float Real` | 2128 | summary>Real part.</summary> |
-| `readonly float Imaginary` | 2130 | summary>Imaginary part.</summary> |
-| `Complex(float real, float imaginary)` | 2133 | summary>Creates a complex number.</summary> |
-| `static Complex Zero` | 2136 | summary>Zero.</summary> |
-| `static Complex One` | 2138 | summary>One.</summary> |
-| `float Magnitude` | 2141 | summary>Magnitude.</summary> |
-| `float Phase` | 2143 | summary>Phase.</summary> |
-| `static Complex Conjugate(Complex c)` | 2146 | summary>Complex conjugate.</summary> |
-| `static Complex operator +(Complex a, Complex b)` | 2149 | summary>Addition.</summary> |
-| `static Complex operator -(Complex a, Complex b)` | 2151 | summary>Subtraction.</summary> |
-| `static Complex operator *(Complex a, Complex b)` | 2153 | summary>Multiplication.</summary> |
-| `static Complex operator *(Complex a, float s)` | 2157 | summary>Scalar multiplication.</summary> |
+| `readonly float Real` | 2131 | summary>Real part.</summary> |
+| `readonly float Imaginary` | 2133 | summary>Imaginary part.</summary> |
+| `Complex(float real, float imaginary)` | 2136 | summary>Creates a complex number.</summary> |
+| `static Complex Zero` | 2139 | summary>Zero.</summary> |
+| `static Complex One` | 2141 | summary>One.</summary> |
+| `float Magnitude` | 2144 | summary>Magnitude.</summary> |
+| `float Phase` | 2146 | summary>Phase.</summary> |
+| `static Complex Conjugate(Complex c)` | 2149 | summary>Complex conjugate.</summary> |
+| `static Complex operator +(Complex a, Complex b)` | 2152 | summary>Addition.</summary> |
+| `static Complex operator -(Complex a, Complex b)` | 2154 | summary>Subtraction.</summary> |
+| `static Complex operator *(Complex a, Complex b)` | 2156 | summary>Multiplication.</summary> |
+| `static Complex operator *(Complex a, float s)` | 2160 | summary>Scalar multiplication.</summary> |
 
 ### 源文件 `YamaEngine/Rendering/AtmosphereShadersGLSL.cs`
 
@@ -1879,7 +1879,7 @@
 
 ### 源文件 `YamaEngine/Rendering/CascadeShadowMapRenderer.cs`
 
-该文件 1854 行；下列 24 个类型声明。
+该文件 1858 行；下列 24 个类型声明。
 文件级 using（7）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.CascadeSplitMode`
@@ -2169,43 +2169,44 @@
 - 类别：`public sealed class`
 - 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:995`
 - 继承/泛型尾缀：`: IDisposable`
-- 公开/受保护成员：26
+- 公开/受保护成员：27
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary> / 级联阴影贴图渲染器 (Cascade Shadow Map Renderer)。 / 支持 4 级级联、自动划分、Texel Snapping、级联融合。
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `CascadeShadowConfig Config` | 1030 |  |
-| `CascadeData[] Cascades` | 1031 |  |
-| `CSMShadowMapResources? ShadowResources` | 1032 |  |
-| `Vector3 LightDirection` | 1033 |  |
-| `Vector3 LightColor` | 1038 |  |
-| `float LightIntensity` | 1039 |  |
-| `int TotalShadowDrawCalls` | 1041 |  |
-| `int TotalCascadedObjects` | 1042 |  |
-| `float LastShadowRenderTimeMs` | 1043 |  |
-| `CascadeShadowMapRenderer(RHIDevice device, CascadeShadowConfig? config = null)` | 1045 |  |
-| `void Initialize()` | 1057 | summary>初始化渲染器（创建阴影贴图、PSO、常量缓冲等）。</summary> |
-| `void UpdateCascades(` | 1129 | summary>更新级联的投影矩阵和剔除。</summary> |
-| `void RenderShadowMaps(RHICommandList cmdList)` | 1217 | summary>渲染所有级联的阴影贴图。</summary> |
-| `void UpdateShadowSamplingConstants(CameraData camera)` | 1287 | summary>更新像素着色器常量缓冲（供主渲染阶段采样阴影使用）。</summary> |
-| `void BindShadowResources(RHICommandList cmdList, int srvSlot, int cbSlot)` | 1364 | summary>绑定阴影贴图 SRV 到着色器（主渲染阶段）。</summary> |
-| `void ApplyScreenSpaceFilter(` | 1375 | summary>应用屏幕空间阴影过滤（减少阴影噪声）。</summary> |
-| `int SelectCascadeIndex(float viewSpaceDepth)` | 1404 |  |
-| `(float blendWeight, int nextCascade) ComputeCascadeBlend(` | 1419 | summary>计算级联融合权重（用于级联间平滑过渡）。</summary> |
-| `float SampleShadowFactorCPU(` | 1441 | summary>采样单个级联的阴影因子（CPU 参考）。</summary> |
-| `float SampleShadowFactorBlendedCPU(` | 1474 | summary>采样阴影因子（考虑级联选择和融合）。</summary> |
-| `float ComputeShadowFade(float viewSpaceDepth)` | 1495 |  |
-| `void SetCascadeCount(int count)` | 1508 | summary>更改级联数量（需要重建阴影贴图）。</summary> |
-| `void SetShadowMapSize(int size)` | 1520 | summary>更改阴影贴图分辨率（需要重建阴影贴图）。</summary> |
-| `string GetDebugInfo()` | 1552 | summary>获取调试信息字符串。</summary> |
-| `static readonly Vector4[] CascadeDebugColors = new Vector4[8]` | 1574 | summary>获取每级 cascade 的可视化颜色（调试用）。</summary> |
-| `void Dispose()` | 1587 | summary>释放资源。</summary> |
+| `string DescribeUnwiredSurface()` | 1023 | summary>稳定投影路径的接线诊断：上一帧相机视图是否已写入。</summary> |
+| `CascadeShadowConfig Config` | 1034 |  |
+| `CascadeData[] Cascades` | 1035 |  |
+| `CSMShadowMapResources? ShadowResources` | 1036 |  |
+| `Vector3 LightDirection` | 1037 |  |
+| `Vector3 LightColor` | 1042 |  |
+| `float LightIntensity` | 1043 |  |
+| `int TotalShadowDrawCalls` | 1045 |  |
+| `int TotalCascadedObjects` | 1046 |  |
+| `float LastShadowRenderTimeMs` | 1047 |  |
+| `CascadeShadowMapRenderer(RHIDevice device, CascadeShadowConfig? config = null)` | 1049 |  |
+| `void Initialize()` | 1061 | summary>初始化渲染器（创建阴影贴图、PSO、常量缓冲等）。</summary> |
+| `void UpdateCascades(` | 1133 | summary>更新级联的投影矩阵和剔除。</summary> |
+| `void RenderShadowMaps(RHICommandList cmdList)` | 1221 | summary>渲染所有级联的阴影贴图。</summary> |
+| `void UpdateShadowSamplingConstants(CameraData camera)` | 1291 | summary>更新像素着色器常量缓冲（供主渲染阶段采样阴影使用）。</summary> |
+| `void BindShadowResources(RHICommandList cmdList, int srvSlot, int cbSlot)` | 1368 | summary>绑定阴影贴图 SRV 到着色器（主渲染阶段）。</summary> |
+| `void ApplyScreenSpaceFilter(` | 1379 | summary>应用屏幕空间阴影过滤（减少阴影噪声）。</summary> |
+| `int SelectCascadeIndex(float viewSpaceDepth)` | 1408 |  |
+| `(float blendWeight, int nextCascade) ComputeCascadeBlend(` | 1423 | summary>计算级联融合权重（用于级联间平滑过渡）。</summary> |
+| `float SampleShadowFactorCPU(` | 1445 | summary>采样单个级联的阴影因子（CPU 参考）。</summary> |
+| `float SampleShadowFactorBlendedCPU(` | 1478 | summary>采样阴影因子（考虑级联选择和融合）。</summary> |
+| `float ComputeShadowFade(float viewSpaceDepth)` | 1499 |  |
+| `void SetCascadeCount(int count)` | 1512 | summary>更改级联数量（需要重建阴影贴图）。</summary> |
+| `void SetShadowMapSize(int size)` | 1524 | summary>更改阴影贴图分辨率（需要重建阴影贴图）。</summary> |
+| `string GetDebugInfo()` | 1556 | summary>获取调试信息字符串。</summary> |
+| `static readonly Vector4[] CascadeDebugColors = new Vector4[8]` | 1578 | summary>获取每级 cascade 的可视化颜色（调试用）。</summary> |
+| `void Dispose()` | 1591 | summary>释放资源。</summary> |
 
 #### `YamaEngine.Rendering.ShadowMapSampler`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1608`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1612`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
@@ -2213,14 +2214,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ShadowMapSampler(CSMShadowMapResources resources, CascadeData[] cascades)` | 1616 |  |
-| `void SetDepthData(int cascade, float[] data)` | 1624 | summary>设置 CPU 端的深度数据（调试用）。</summary> |
-| `float Sample(` | 1630 | summary>采样阴影贴图。</summary> |
+| `ShadowMapSampler(CSMShadowMapResources resources, CascadeData[] cascades)` | 1620 |  |
+| `void SetDepthData(int cascade, float[] data)` | 1628 | summary>设置 CPU 端的深度数据（调试用）。</summary> |
+| `float Sample(` | 1634 | summary>采样阴影贴图。</summary> |
 
 #### `YamaEngine.Rendering.CameraData`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1759`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1763`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：19
 - 命名空间：`YamaEngine.Rendering`
@@ -2228,86 +2229,86 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 1761 |  |
-| `Vector3 Forward` | 1762 |  |
-| `Vector3 Right` | 1763 |  |
-| `Vector3 Up` | 1764 |  |
-| `float NearPlane = 0.1f` | 1765 |  |
-| `float FarPlane = 1000.0f` | 1766 |  |
-| `float FOV = 60.0f * MathF.PI / 180.0f` | 1767 |  |
-| `float AspectRatio = 16.0f / 9.0f` | 1768 |  |
-| `Vector3 LightDirection` | 1769 |  |
-| `Matrix4x4 ViewMatrix` | 1770 |  |
-| `Matrix4x4 ProjMatrix` | 1771 |  |
-| `Matrix4x4 ViewProjMatrix` | 1772 |  |
-| `Matrix4x4 InvViewProjMatrix` | 1773 |  |
-| `Matrix4x4 ViewProjectionMatrix` | 1776 |  |
-| `Matrix4x4 ProjectionMatrix` | 1778 | summary>投影矩阵（与 ProjMatrix 等价）。</summary> |
-| `float FieldOfView` | 1780 | summary>视场角（弧度，同 FOV）。</summary> |
-| `float NearClip` | 1782 | summary>近裁剪面（与 NearPlane 等价）。</summary> |
-| `float FarClip` | 1784 | summary>远裁剪面（与 FarPlane 等价）。</summary> |
-| `void UpdateMatrices()` | 1786 |  |
+| `Vector3 Position` | 1765 |  |
+| `Vector3 Forward` | 1766 |  |
+| `Vector3 Right` | 1767 |  |
+| `Vector3 Up` | 1768 |  |
+| `float NearPlane = 0.1f` | 1769 |  |
+| `float FarPlane = 1000.0f` | 1770 |  |
+| `float FOV = 60.0f * MathF.PI / 180.0f` | 1771 |  |
+| `float AspectRatio = 16.0f / 9.0f` | 1772 |  |
+| `Vector3 LightDirection` | 1773 |  |
+| `Matrix4x4 ViewMatrix` | 1774 |  |
+| `Matrix4x4 ProjMatrix` | 1775 |  |
+| `Matrix4x4 ViewProjMatrix` | 1776 |  |
+| `Matrix4x4 InvViewProjMatrix` | 1777 |  |
+| `Matrix4x4 ViewProjectionMatrix` | 1780 |  |
+| `Matrix4x4 ProjectionMatrix` | 1782 | summary>投影矩阵（与 ProjMatrix 等价）。</summary> |
+| `float FieldOfView` | 1784 | summary>视场角（弧度，同 FOV）。</summary> |
+| `float NearClip` | 1786 | summary>近裁剪面（与 NearPlane 等价）。</summary> |
+| `float FarClip` | 1788 | summary>远裁剪面（与 FarPlane 等价）。</summary> |
+| `void UpdateMatrices()` | 1790 |  |
 
 #### `YamaEngine.Rendering.RHIConstantBuffer`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1803`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1807`
 - 继承/泛型尾缀：`: RHIBuffer`
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `override RHIResourceState CurrentState` | 1805 |  |
-| `override string Name` | 1806 |  |
-| `override ulong AllocatedBytes` | 1807 |  |
-| `void UpdateData<T>(ref T data) where T : struct` | 1808 |  |
-| `override void Dispose()` | 1809 |  |
+| `override RHIResourceState CurrentState` | 1809 |  |
+| `override string Name` | 1810 |  |
+| `override ulong AllocatedBytes` | 1811 |  |
+| `void UpdateData<T>(ref T data) where T : struct` | 1812 |  |
+| `override void Dispose()` | 1813 |  |
 
 #### `YamaEngine.Rendering.RHIDepthStencilView`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1812`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1816`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `void Dispose()` | 1814 |  |
-| `static implicit operator RHIDescriptorHandle(RHIDepthStencilView v)` | 1816 | summary>隐式转换为底层描述符句柄（供 RHICommandList 绑定用）。</summary> |
+| `void Dispose()` | 1818 |  |
+| `static implicit operator RHIDescriptorHandle(RHIDepthStencilView v)` | 1820 | summary>隐式转换为底层描述符句柄（供 RHICommandList 绑定用）。</summary> |
 
 #### `YamaEngine.Rendering.RHIShaderResourceView`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1819`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1823`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `void Dispose()` | 1821 |  |
+| `void Dispose()` | 1825 |  |
 
 #### `YamaEngine.Rendering.RHIDSVDesc`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1824`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1828`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHIFormat Format` | 1826 |  |
-| `RHIDSVDimension ViewDimension` | 1827 |  |
-| `int FirstArraySlice` | 1828 |  |
-| `int ArraySize` | 1829 |  |
+| `RHIFormat Format` | 1830 |  |
+| `RHIDSVDimension ViewDimension` | 1831 |  |
+| `int FirstArraySlice` | 1832 |  |
+| `int ArraySize` | 1833 |  |
 
 #### `YamaEngine.Rendering.RHIDSVDimension`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1832`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1836`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Rendering`
@@ -2315,22 +2316,22 @@
 #### `YamaEngine.Rendering.RHIMesh`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1834`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1838`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int VertexCount` | 1836 |  |
-| `int IndexCount` | 1837 |  |
-| `int VertexStride` | 1838 |  |
-| `void Dispose()` | 1839 |  |
+| `int VertexCount` | 1840 |  |
+| `int IndexCount` | 1841 |  |
+| `int VertexStride` | 1842 |  |
+| `void Dispose()` | 1843 |  |
 
 #### `YamaEngine.Rendering.RendererViewExtensions`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1843`
+- 声明位置：`YamaEngine/Rendering/CascadeShadowMapRenderer.cs:1847`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Rendering`
@@ -2338,10 +2339,10 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static RHIDepthStencilView CreateDepthStencilView(this RHIDevice d, RHITexture tex, RHIDSVDesc desc)` | 1845 |  |
-| `static RHIShaderResourceView CreateShaderResourceView(this RHIDevice d, RHITexture tex, RHISRVDesc desc)` | 1847 |  |
-| `static void DrawIndexed(this RHICommandList cl, RHIMesh mesh)` | 1849 |  |
-| `static void SetShaderResourceView(this RHICommandList cl, int slot, RHIShaderResourceView srv)` | 1851 |  |
+| `static RHIDepthStencilView CreateDepthStencilView(this RHIDevice d, RHITexture tex, RHIDSVDesc desc)` | 1849 |  |
+| `static RHIShaderResourceView CreateShaderResourceView(this RHIDevice d, RHITexture tex, RHISRVDesc desc)` | 1851 |  |
+| `static void DrawIndexed(this RHICommandList cl, RHIMesh mesh)` | 1853 |  |
+| `static void SetShaderResourceView(this RHICommandList cl, int slot, RHIShaderResourceView srv)` | 1855 |  |
 
 ### 源文件 `YamaEngine/Rendering/ChromaticAberrationVignette.cs`
 
@@ -2577,7 +2578,7 @@
 
 ### 源文件 `YamaEngine/Rendering/ClusterForwardRenderer.cs`
 
-该文件 1207 行；下列 19 个类型声明。
+该文件 1211 行；下列 19 个类型声明。
 文件级 using（9）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Linq`, `System.Numerics`, `System.Runtime.InteropServices`, `System.Text`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.ClusterForwardRendererConfig`
@@ -2822,24 +2823,25 @@
 - 类别：`public sealed class`
 - 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:680`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：7
+- 公开/受保护成员：8
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary>顺序无关透明渲染器，使用 Per-Pixel Linked List。</summary>
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool IsEnabled` | 688 |  |
-| `int MaxFragmentsPerPixel` | 689 |  |
-| `OITRenderer(RHIDevice device)` | 691 |  |
-| `void InitResources(int width, int height)` | 698 | summary>初始化 OIT 资源。</summary> |
-| `void Render(RHICommandList cmd, RenderMeshInstance[] transparentMeshes, RHITexture depthTarget)` | 712 | summary>渲染透明物体到 OIT 缓冲区。</summary> |
-| `void Resolve(RHICommandList cmd, RHITexture colorTarget, RHITexture depthTarget)` | 722 | summary>解析 OIT 结果并合成到最终颜色目标。</summary> |
-| `void Resized(int width, int height)` | 728 |  |
+| `string DescribeUnwiredSurface()` | 689 | summary>OIT 渲染管线的接线诊断。</summary> |
+| `bool IsEnabled` | 692 |  |
+| `int MaxFragmentsPerPixel` | 693 |  |
+| `OITRenderer(RHIDevice device)` | 695 |  |
+| `void InitResources(int width, int height)` | 702 | summary>初始化 OIT 资源。</summary> |
+| `void Render(RHICommandList cmd, RenderMeshInstance[] transparentMeshes, RHITexture depthTarget)` | 716 | summary>渲染透明物体到 OIT 缓冲区。</summary> |
+| `void Resolve(RHICommandList cmd, RHITexture colorTarget, RHITexture depthTarget)` | 726 | summary>解析 OIT 结果并合成到最终颜色目标。</summary> |
+| `void Resized(int width, int height)` | 732 |  |
 
 #### `YamaEngine.Rendering.CSMManager`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:742`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:746`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
@@ -2847,18 +2849,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHITexture? ShadowMap` | 751 |  |
-| `int ShadowMapSize` | 752 |  |
-| `CSMManager(RHIDevice device, ClusterForwardRendererConfig config)` | 754 |  |
-| `void ComputeCascades(Matrix4x4 viewProj, Vector3 lightDir, float near, float far)` | 792 | summary>计算级联分割和光空间矩阵。</summary> |
-| `void RenderShadows(RHICommandList cmd, RenderMeshInstance[] shadowCasters)` | 846 | summary>渲染阴影贴图。</summary> |
-| `CFRCsmCB BuildCsmCB(Vector3 lightDir)` | 878 | summary>构建 CSM CB。</summary> |
-| `void Dispose()` | 901 | summary>释放资源。</summary> |
+| `RHITexture? ShadowMap` | 755 |  |
+| `int ShadowMapSize` | 756 |  |
+| `CSMManager(RHIDevice device, ClusterForwardRendererConfig config)` | 758 |  |
+| `void ComputeCascades(Matrix4x4 viewProj, Vector3 lightDir, float near, float far)` | 796 | summary>计算级联分割和光空间矩阵。</summary> |
+| `void RenderShadows(RHICommandList cmd, RenderMeshInstance[] shadowCasters)` | 850 | summary>渲染阴影贴图。</summary> |
+| `CFRCsmCB BuildCsmCB(Vector3 lightDir)` | 882 | summary>构建 CSM CB。</summary> |
+| `void Dispose()` | 905 | summary>释放资源。</summary> |
 
 #### `YamaEngine.Rendering.PBRMaterial`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:915`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:919`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Rendering`
@@ -2866,21 +2868,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHITexture? AlbedoTexture` | 917 |  |
-| `RHITexture? NormalTexture` | 918 |  |
-| `RHITexture? RoughnessTexture` | 919 |  |
-| `RHITexture? MetallicTexture` | 920 |  |
-| `RHITexture? AOTexture` | 921 |  |
-| `RHITexture? EmissiveTexture` | 922 |  |
-| `bool TwoSided` | 923 |  |
-| `bool AlphaTest` | 924 |  |
-| `int MaterialId` | 925 |  |
-| `ShadingModel ShadingModel = ShadingModel.DefaultLit` | 926 |  |
+| `RHITexture? AlbedoTexture` | 921 |  |
+| `RHITexture? NormalTexture` | 922 |  |
+| `RHITexture? RoughnessTexture` | 923 |  |
+| `RHITexture? MetallicTexture` | 924 |  |
+| `RHITexture? AOTexture` | 925 |  |
+| `RHITexture? EmissiveTexture` | 926 |  |
+| `bool TwoSided` | 927 |  |
+| `bool AlphaTest` | 928 |  |
+| `int MaterialId` | 929 |  |
+| `ShadingModel ShadingModel = ShadingModel.DefaultLit` | 930 |  |
 
 #### `YamaEngine.Rendering.RenderMeshInstance`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:930`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:934`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Rendering`
@@ -2888,41 +2890,41 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name = ""` | 932 |  |
-| `RenderMesh? Mesh` | 933 |  |
-| `PBRMaterial? Material` | 934 |  |
-| `Matrix4x4 WorldMatrix = Matrix4x4.Identity` | 935 |  |
-| `Matrix4x4 PrevWorldMatrix = Matrix4x4.Identity` | 936 |  |
-| `bool Visible = true` | 937 |  |
-| `bool CastShadow = true` | 938 |  |
-| `bool ReceiveShadow = true` | 939 |  |
-| `bool IsTransparent = false` | 940 |  |
-| `bool IsSkinned = false` | 941 |  |
-| `int ObjectId` | 942 |  |
-| `float DistanceSquaredToScreen` | 943 |  |
+| `string Name = ""` | 936 |  |
+| `RenderMesh? Mesh` | 937 |  |
+| `PBRMaterial? Material` | 938 |  |
+| `Matrix4x4 WorldMatrix = Matrix4x4.Identity` | 939 |  |
+| `Matrix4x4 PrevWorldMatrix = Matrix4x4.Identity` | 940 |  |
+| `bool Visible = true` | 941 |  |
+| `bool CastShadow = true` | 942 |  |
+| `bool ReceiveShadow = true` | 943 |  |
+| `bool IsTransparent = false` | 944 |  |
+| `bool IsSkinned = false` | 945 |  |
+| `int ObjectId` | 946 |  |
+| `float DistanceSquaredToScreen` | 947 |  |
 
 #### `YamaEngine.Rendering.RenderObjectCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:948`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:952`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Matrix4x4 World` | 950 |  |
-| `Matrix4x4 InvWorld` | 951 |  |
-| `Matrix4x4 WorldViewProj` | 952 |  |
-| `Matrix4x4 PrevWorldViewProj` | 953 |  |
-| `int ObjectId` | 954 |  |
-| `int MaterialId` | 955 |  |
-| `float Pad0, Pad1` | 956 |  |
+| `Matrix4x4 World` | 954 |  |
+| `Matrix4x4 InvWorld` | 955 |  |
+| `Matrix4x4 WorldViewProj` | 956 |  |
+| `Matrix4x4 PrevWorldViewProj` | 957 |  |
+| `int ObjectId` | 958 |  |
+| `int MaterialId` | 959 |  |
+| `float Pad0, Pad1` | 960 |  |
 
 #### `YamaEngine.Rendering.ClusterForwardStats`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:960`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:964`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：13
 - 命名空间：`YamaEngine.Rendering`
@@ -2930,24 +2932,24 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int TotalDrawCalls` | 962 |  |
-| `int OpaqueDrawCalls` | 963 |  |
-| `int TransparentDrawCalls` | 964 |  |
-| `int ShadowDrawCalls` | 965 |  |
-| `int TotalTriangles` | 966 |  |
-| `int ClusterCount` | 967 |  |
-| `int ActiveClusterCount` | 968 |  |
-| `float ClusterBuildMs` | 969 |  |
-| `float ZPrePassMs` | 970 |  |
-| `float OpaqueMs` | 971 |  |
-| `float TransparentMs` | 972 |  |
-| `float ShadowMs` | 973 |  |
-| `float TotalMs` | 974 |  |
+| `int TotalDrawCalls` | 966 |  |
+| `int OpaqueDrawCalls` | 967 |  |
+| `int TransparentDrawCalls` | 968 |  |
+| `int ShadowDrawCalls` | 969 |  |
+| `int TotalTriangles` | 970 |  |
+| `int ClusterCount` | 971 |  |
+| `int ActiveClusterCount` | 972 |  |
+| `float ClusterBuildMs` | 973 |  |
+| `float ZPrePassMs` | 974 |  |
+| `float OpaqueMs` | 975 |  |
+| `float TransparentMs` | 976 |  |
+| `float ShadowMs` | 977 |  |
+| `float TotalMs` | 978 |  |
 
 #### `YamaEngine.Rendering.ClusterForwardRenderer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:978`
+- 声明位置：`YamaEngine/Rendering/ClusterForwardRenderer.cs:982`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Rendering`
@@ -2955,15 +2957,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ClusterForwardRendererConfig Config` | 1002 |  |
-| `ClusterForwardStats LastStats` | 1003 |  |
-| `RHITexture? OutputColor` | 1004 |  |
-| `RHITexture? OutputDepth` | 1005 |  |
-| `ClusterForwardRenderer(RHIDevice device, ClusterForwardRendererConfig? config = null)` | 1007 |  |
-| `void Resize(int width, int height)` | 1024 | summary>初始化/调整渲染目标。</summary> |
-| `void Render(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 invViewProj,` | 1060 | summary>渲染一帧。</summary> |
-| `string GetDebugInfo()` | 1179 | summary>获取聚簇调试信息。</summary> |
-| `void Dispose()` | 1192 |  |
+| `ClusterForwardRendererConfig Config` | 1006 |  |
+| `ClusterForwardStats LastStats` | 1007 |  |
+| `RHITexture? OutputColor` | 1008 |  |
+| `RHITexture? OutputDepth` | 1009 |  |
+| `ClusterForwardRenderer(RHIDevice device, ClusterForwardRendererConfig? config = null)` | 1011 |  |
+| `void Resize(int width, int height)` | 1028 | summary>初始化/调整渲染目标。</summary> |
+| `void Render(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 invViewProj,` | 1064 | summary>渲染一帧。</summary> |
+| `string GetDebugInfo()` | 1183 | summary>获取聚簇调试信息。</summary> |
+| `void Dispose()` | 1196 |  |
 
 ### 源文件 `YamaEngine/Rendering/ClusteredLighting.cs`
 
@@ -4075,7 +4077,7 @@
 
 ### 源文件 `YamaEngine/Rendering/DecalRenderer.cs`
 
-该文件 879 行；下列 11 个类型声明。
+该文件 883 行；下列 11 个类型声明。
 文件级 using（8）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`, `YamaEngine.ECS`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.DecalBlendMode`
@@ -4245,31 +4247,32 @@
 - 类别：`public sealed class`
 - 声明位置：`YamaEngine/Rendering/DecalRenderer.cs:562`
 - 继承/泛型尾缀：`: IDisposable`
-- 公开/受保护成员：14
+- 公开/受保护成员：15
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary>贴花渲染器。</summary>
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `DecalPool Pool` | 583 | summary>贴花池。</summary> |
-| `int MaxDecals` | 586 | summary>最大贴花数。</summary> |
-| `int LastDecalCount` | 589 | summary>上帧渲染的贴花数量。</summary> |
-| `float LastRenderTimeMs` | 592 | summary>上帧渲染耗时。</summary> |
-| `IReadOnlyList<DecalMaterial> Materials` | 595 | summary>已注册的贴花材质表（索引与 RegisterMaterial 返回值对应）。</summary> |
-| `int RegisterMaterial(DecalMaterial material)` | 598 | summary>注册一个贴花材质，返回其索引（-1 表示注册失败）。</summary> |
-| `void Render(RHICommandList cmdList, EntityComponentSystem ecs,` | 606 | summary>按相机视图投影渲染所有可见贴花（前向路径，不依赖深度/GBuffer）。</summary> |
-| `DecalRenderer(RHIDevice device, int maxDecals = 512)` | 617 |  |
-| `void Initialize(int width, int height)` | 624 | summary>初始化。</summary> |
-| `void RenderDeferred(` | 674 | summary>渲染所有贴花（延迟路径）。</summary> |
-| `unsafe void RenderBatch(` | 710 | summary>批量渲染贴花（单次 dispatch）。</summary> |
-| `DecalData CreateDynamicDecal(` | 807 | summary>创建动态贴花（子弹孔、血迹等便捷方法）。</summary> |
-| `string GetDebugInfo()` | 835 | summary>获取调试信息。</summary> |
-| `void Dispose()` | 842 |  |
+| `string DescribeUnwiredSurface()` | 575 | summary>批量贴花 pass 的接线诊断。</summary> |
+| `DecalPool Pool` | 587 | summary>贴花池。</summary> |
+| `int MaxDecals` | 590 | summary>最大贴花数。</summary> |
+| `int LastDecalCount` | 593 | summary>上帧渲染的贴花数量。</summary> |
+| `float LastRenderTimeMs` | 596 | summary>上帧渲染耗时。</summary> |
+| `IReadOnlyList<DecalMaterial> Materials` | 599 | summary>已注册的贴花材质表（索引与 RegisterMaterial 返回值对应）。</summary> |
+| `int RegisterMaterial(DecalMaterial material)` | 602 | summary>注册一个贴花材质，返回其索引（-1 表示注册失败）。</summary> |
+| `void Render(RHICommandList cmdList, EntityComponentSystem ecs,` | 610 | summary>按相机视图投影渲染所有可见贴花（前向路径，不依赖深度/GBuffer）。</summary> |
+| `DecalRenderer(RHIDevice device, int maxDecals = 512)` | 621 |  |
+| `void Initialize(int width, int height)` | 628 | summary>初始化。</summary> |
+| `void RenderDeferred(` | 678 | summary>渲染所有贴花（延迟路径）。</summary> |
+| `unsafe void RenderBatch(` | 714 | summary>批量渲染贴花（单次 dispatch）。</summary> |
+| `DecalData CreateDynamicDecal(` | 811 | summary>创建动态贴花（子弹孔、血迹等便捷方法）。</summary> |
+| `string GetDebugInfo()` | 839 | summary>获取调试信息。</summary> |
+| `void Dispose()` | 846 |  |
 
 #### `YamaEngine.Rendering.RHIDeviceExt`
 
 - 类别：`public interface`
-- 声明位置：`YamaEngine/Rendering/DecalRenderer.cs:864`
+- 声明位置：`YamaEngine/Rendering/DecalRenderer.cs:868`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Rendering`
@@ -4277,17 +4280,17 @@
 #### `YamaEngine.Rendering.RHIStructuredBuffer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/DecalRenderer.cs:872`
+- 声明位置：`YamaEngine/Rendering/DecalRenderer.cs:876`
 - 继承/泛型尾缀：`: RHIBuffer`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `override RHIResourceState CurrentState` | 874 |  |
-| `override string Name` | 875 |  |
-| `override ulong AllocatedBytes` | 876 |  |
-| `override void Dispose()` | 877 |  |
+| `override RHIResourceState CurrentState` | 878 |  |
+| `override string Name` | 879 |  |
+| `override ulong AllocatedBytes` | 880 |  |
+| `override void Dispose()` | 881 |  |
 
 ### 源文件 `YamaEngine/Rendering/DecalSystem.cs`
 

@@ -236,7 +236,7 @@ A2 的实现获得真实编译引用，但引用只来自 typeof / 按名装配�
   18 组均有执行证据。Godot 5.0 官方无具体时间表（最新稳定 4.8 / 4.9-dev1 开发中），
   矩阵以 4.x 功能面为可核对基准，**不宣称打平**；静态证据不等于运行时画质、性能或生产可用性。
 - 本轮改动全部在工作区，未提交、未推送；云端 CI 与 release 正文未改动。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856391 行 / 广口径(A+T) = 869741 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856411 行 / 广口径(A+T) = 869761 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ## 16. 多条目执行 / 分帧调度 / 功能点级台账（2026-12-25 / 本地扩展，未提交）
 
@@ -500,4 +500,13 @@ run 594 的 10 条 CS0169 首次出现不能一律删除的字段。按语义分
 新增 `docs/UNWIRED_SURFACE_LEDGER.md` 登记两个具体落点（内联 uniform 的 `pNext`、
 GPU butterfly FFT），与主管线 GPU 接线待办对齐，不谎报完成。累计 8 批 / 80 条。
 证据 `docs/NOWARN_DEFECT_SURFACE.md` 追加 8。边界不变：0xC0000005、性能基线、
+workflow 落地仍是独立待办；剩余警告总量不静态估计。
+
+## 30. 第 9 批：台账预判被证实、自我引入红灯修复（2026-12-26）
+
+run 595 抓到第 8 批引入的编译错误（裸 `Buffer.MemoryCopy` 被 Vulkan `Buffer` 别名劫持），
+改走 `ReadOnlySpan<byte>.CopyTo` 真修；同时证实在 `docs/UNWIRED_SURFACE_LEDGER.md` B2
+预判的 3 个 OceanRenderer GPU 管线字段，已纳入 6 项状态诊断。另 5 个未接线字段
+按 B3 加 `DescribeUnwiredSurface()` 显式化，1 处纯冗余删除。累计 9 批 / 89 条
+实证警告处置 + 1 条编译错误修复。边界不变：0xC0000005、性能与出图基线、
 workflow 落地仍是独立待办；剩余警告总量不静态估计。

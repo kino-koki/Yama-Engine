@@ -14,7 +14,6 @@ namespace YamaEngine.NPC.AiNpc;
 public sealed class AiNpcRuntime
 {
     private readonly List<AiNpcAgent> _agents = new();
-    private readonly IKimodoMotionSource? _sharedMotionSource;
     private bool _shutdown;
 
     public AiNpcRuntime(AiNpcConfig? config = null,

@@ -1,14 +1,14 @@
 # 签名倒排索引 · `YamaEngine.Rendering`
 
-> 9203 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 9206 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 9203 |
-| 不同成员名 | 5054 |
+| 签名条数 | 9206 |
+| 不同成员名 | 5055 |
 | 涉及类型 | 947 |
 
 ---
@@ -59,7 +59,7 @@
 | `AOSamples` | `RTReflectionConstants` | `int AOSamples` | `YamaEngine/Rendering/RayTracingReflections.cs` | 382 |
 | `AOSamples` | `RTReflectionSettings` | `int AOSamples = 4` | `YamaEngine/Rendering/RayTracingReflections.cs` | 292 |
 | `AOSettings` | `HybridLightingRenderer` | `AmbientOcclusionSettings AOSettings` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 138 |
-| `AOTexture` | `PBRMaterial` | `RHITexture? AOTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 921 |
+| `AOTexture` | `PBRMaterial` | `RHITexture? AOTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 925 |
 | `ASGroupSize` | `MeshShaderConstants` | `uint ASGroupSize` | `YamaEngine/Rendering/MeshShaderPipeline.cs` | 32 |
 | `ASHandle` | `BLASData` | `RHIAccelerationStructure? ASHandle` | `YamaEngine/Rendering/RayTracedShadows.cs` | 233 |
 | `ASManager` | `RayTracedShadowRenderer` | `RTAccelerationStructureManager ASManager` | `YamaEngine/Rendering/RayTracedShadows.cs` | 756 |
@@ -95,7 +95,7 @@
 | `Active` | `MassEntityChunk` | `readonly bool[] Active = new bool[ChunkCapacity]` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 115 |
 | `Active` | `VolumeStack` | `IReadOnlyList<PostProcessSettings.Contribution> Active` | `YamaEngine/Rendering/PostProcessVolume.cs` | 850 |
 | `ActiveCamera` | `CameraManager` | `Camera? ActiveCamera` | `YamaEngine/EngineCompatTypes.cs` | 185 |
-| `ActiveClusterCount` | `ClusterForwardStats` | `int ActiveClusterCount` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 968 |
+| `ActiveClusterCount` | `ClusterForwardStats` | `int ActiveClusterCount` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 972 |
 | `ActiveCount` | `LeafFallSystem` | `int ActiveCount` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1791 |
 | `ActiveCount` | `MassEntityChunk` | `int ActiveCount` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 125 |
 | `ActiveCount` | `MassEntityWorld` | `int ActiveCount` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 192 |
@@ -192,7 +192,7 @@
 | `AlbedoLayer2` | `TerrainRenderer` | `RHITexture? AlbedoLayer2` | `YamaEngine/Rendering/TerrainRenderer.cs` | 28 |
 | `AlbedoLayer3` | `TerrainRenderer` | `RHITexture? AlbedoLayer3` | `YamaEngine/Rendering/TerrainRenderer.cs` | 29 |
 | `AlbedoTexture` | `DecalData` | `RHITexture? AlbedoTexture` | `YamaEngine/Rendering/DecalRenderer.cs` | 96 |
-| `AlbedoTexture` | `PBRMaterial` | `RHITexture? AlbedoTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 917 |
+| `AlbedoTexture` | `PBRMaterial` | `RHITexture? AlbedoTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 921 |
 | `AlbedoTexturePath` | `ImportedMaterial` | `string? AlbedoTexturePath` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 95 |
 | `Algorithm` | `SSAOCB` | `int Algorithm` | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 500 |
 | `Algorithm` | `SSAOConfig` | `AOAlgorithm Algorithm = AOAlgorithm.GTAO` | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 82 |
@@ -215,13 +215,13 @@
 | `Allocate` | `MassEntityChunk` | `int Allocate()` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 128 |
 | `Allocate` | `PageAllocator` | `PhysicalPageAddress? Allocate(IReadOnlyList<PageTable> pageTables, in SparseShadowAtlasPage requestedPage)` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 403 |
 | `Allocate` | `ShadowAtlasPacker` | `int Allocate(int width, int height)` | `YamaEngine/Rendering/ShadowSystem.cs` | 366 |
-| `AllocateGPUResources` | `OceanRenderer` | `void AllocateGPUResources()` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1582 |
+| `AllocateGPUResources` | `OceanRenderer` | `void AllocateGPUResources()` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1585 |
 | `AllocatePage` | `SurfaceCachePage` | `SurfaceCachePage AllocatePage(ulong meshInstanceId, float distanceToCamera, uint frameIndex)` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 405 |
 | `AllocateSlot` | `DecalAtlas` | `int AllocateSlot()` | `YamaEngine/Rendering/DecalRenderer.cs` | 326 |
 | `AllocateTargets` | `HairStrandRenderer` | `void AllocateTargets(int width, int height)` | `YamaEngine/Rendering/HairRenderer.cs` | 893 |
 | `AllocateTargets` | `VolumetricCloudRenderer` | `void AllocateTargets(int width, int height)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 722 |
-| `AllocatedBytes` | `RHIConstantBuffer` | `override ulong AllocatedBytes` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1807 |
-| `AllocatedBytes` | `RHIStructuredBuffer` | `override ulong AllocatedBytes` | `YamaEngine/Rendering/DecalRenderer.cs` | 876 |
+| `AllocatedBytes` | `RHIConstantBuffer` | `override ulong AllocatedBytes` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1811 |
+| `AllocatedBytes` | `RHIStructuredBuffer` | `override ulong AllocatedBytes` | `YamaEngine/Rendering/DecalRenderer.cs` | 880 |
 | `AllocatedCount` | `PageAllocator` | `int AllocatedCount` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 379 |
 | `AllocatedCount` | `ShadowAtlasPacker` | `int AllocatedCount` | `YamaEngine/Rendering/ShadowSystem.cs` | 356 |
 | `AllocatedPages` | `LumenSurfaceCache` | `int AllocatedPages` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 215 |
@@ -236,7 +236,7 @@
 | `AlphaHash` | `FoliageAlphaTest` | `static float AlphaHash(Vector2 uv, float scale)` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2016 |
 | `AlphaHashScale` | `FoliageTypeDesc` | `float AlphaHashScale = 1.0f` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1048 |
 | `AlphaMode` | `FoliageRenderConfig` | `FoliageAlphaMode AlphaMode = FoliageAlphaMode.AlphaToCoverage` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 296 |
-| `AlphaTest` | `PBRMaterial` | `bool AlphaTest` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 924 |
+| `AlphaTest` | `PBRMaterial` | `bool AlphaTest` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 928 |
 | `AlphaTestCount` | `GeometryBufferStats` | `int AlphaTestCount` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 567 |
 | `AlphaToCoverage` | `FoliageAlphaTest` | `static float AlphaToCoverage(float alpha, float alphaCutoff, int sampleCount)` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2033 |
 | `AlphaToPerceptualRoughness` | `PBRMath` | `static float AlphaToPerceptualRoughness(float alpha)` | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 62 |
@@ -261,7 +261,7 @@
 | `AmbientOcclusionStrength` | `VolumetricCloudConfig` | `float AmbientOcclusionStrength = 0.3f` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 75 |
 | `Amount` | `ChromaticAberrationOverride` | `float Amount` | `YamaEngine/Rendering/PostProcessVolume.cs` | 127 |
 | `AmplificationPipeline` | `MeshShaderPipeline` | `RHIPipelineState? AmplificationPipeline` | `YamaEngine/Rendering/MeshShaderPipeline.cs` | 85 |
-| `Amplitude` | `GerstnerWaveParams` | `float Amplitude` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1663 |
+| `Amplitude` | `GerstnerWaveParams` | `float Amplitude` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1666 |
 | `Amplitude` | `WaterRenderer` | `float Amplitude` | `YamaEngine/Rendering/WaterRenderer.cs` | 1260 |
 | `AmplitudeScale` | `FFTSimCB` | `float AmplitudeScale` | `YamaEngine/Rendering/WaterRenderer.cs` | 110 |
 | `Anamorphic` | `LensFlareRenderer` | `AnamorphicFlare Anamorphic` | `YamaEngine/Rendering/LensFlareSystem.cs` | 473 |
@@ -349,7 +349,7 @@
 | `ApplySaturation` | `ASC_CDL` | `static Vector3 ApplySaturation(Vector3 color, float sat)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 328 |
 | `ApplySaturation` | `ColorGrading` | `Vector3 ApplySaturation(Vector3 color)` | `YamaEngine/Rendering/ColorGrading.cs` | 58 |
 | `ApplySaturation` | `ColorGradingEffect` | `static Vector3 ApplySaturation(Vector3 color, float saturation)` | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 581 |
-| `ApplyScreenSpaceFilter` | `CascadeShadowMapRenderer` | `void ApplyScreenSpaceFilter(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1375 |
+| `ApplyScreenSpaceFilter` | `CascadeShadowMapRenderer` | `void ApplyScreenSpaceFilter(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1379 |
 | `ApplyShadingRate` | `VariableRateShadingManager` | `void ApplyShadingRate()` | `YamaEngine/Rendering/VariableRateShading.cs` | 816 |
 | `ApplyShadowsMidtonesHighlights` | `ColorGrading` | `Vector3 ApplyShadowsMidtonesHighlights(Vector3 color)` | `YamaEngine/Rendering/ColorGrading.cs` | 94 |
 | `ApplySharpening` | `TSREnhancedConstants` | `Vector3 ApplySharpening(in Vector3[,] colors, int x, int y, int w, int h,` | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 785 |
@@ -369,11 +369,11 @@
 | `ApplyWhiteBalance` | `ColorGrading` | `Vector3 ApplyWhiteBalance(Vector3 color)` | `YamaEngine/Rendering/ColorGrading.cs` | 41 |
 | `ApplyWhiteBalance` | `ColorGradingEffect` | `static Vector3 ApplyWhiteBalance(Vector3 color, float temperature, float tint)` | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 534 |
 | `AqueousHumorIOR` | `EyeAnatomy` | `float AqueousHumorIOR = 1.336f` | `YamaEngine/Rendering/EyeRenderer.cs` | 86 |
-| `ArraySize` | `RHIDSVDesc` | `int ArraySize` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1829 |
+| `ArraySize` | `RHIDSVDesc` | `int ArraySize` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1833 |
 | `ArraySlice` | `ShadowMapHandle` | `int ArraySlice` | `YamaEngine/Rendering/ShadowSystem.cs` | 759 |
 | `AshikhminDiffuse` | `BRDFUtility` | `static float AshikhminDiffuse(float NdotL, float NdotV, float roughness)` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 175 |
 | `AsianBlack` | `HairColorParams` | `static HairColorParams AsianBlack` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 230 |
-| `AspectRatio` | `CameraData` | `float AspectRatio = 16.0f / 9.0f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1768 |
+| `AspectRatio` | `CameraData` | `float AspectRatio = 16.0f / 9.0f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1772 |
 | `AspectRatio` | `CameraMotionData` | `float AspectRatio` | `YamaEngine/Rendering/MotionBlurSystem.cs` | 78 |
 | `AspectRatio` | `RenderCamera` | `float AspectRatio` | `YamaEngine/Rendering/RenderAbstraction.cs` | 321 |
 | `AspectStretch` | `LensFlareElement` | `float AspectStretch = 1.0f` | `YamaEngine/Rendering/LensFlareSystem.cs` | 80 |
@@ -416,10 +416,10 @@
 | `Atmosphere` | `VolumetricFogSystem` | `AtmosphereRenderer? Atmosphere` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 836 |
 | `AtmosphereHeight` | `AtmosphereSettings` | `float AtmosphereHeight = 100000f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 27 |
 | `AtmosphereHeight` | `AtmosphericScatteringApprox` | `float AtmosphereHeight` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 585 |
-| `AtmosphereHeight` | `SkyPrecomputeCB` | `float AtmosphereHeight` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2030 |
-| `AtmosphereHeight` | `SkyRenderCB` | `float AtmosphereHeight` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2068 |
+| `AtmosphereHeight` | `SkyPrecomputeCB` | `float AtmosphereHeight` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2033 |
+| `AtmosphereHeight` | `SkyRenderCB` | `float AtmosphereHeight` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2071 |
 | `AtmosphereIntensity` | `LightweightLightingConfig` | `float AtmosphereIntensity = 0.5f` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 92 |
-| `AtmosphereRenderer` | `AtmosphereRenderer` | `AtmosphereRenderer(RHIDevice device, AtmosphereSettings? settings = null)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1756 |
+| `AtmosphereRenderer` | `AtmosphereRenderer` | `AtmosphereRenderer(RHIDevice device, AtmosphereSettings? settings = null)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1759 |
 | `AtmosphereTarget` | `GpuDeferredPipeline` | `const string AtmosphereTarget = "Scene.Atmosphere"` | `YamaEngine/Rendering/GpuDeferredPipeline.cs` | 181 |
 | `AtmosphereThickness` | `CubemapBakeCB` | `float AtmosphereThickness` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 292 |
 | `AtmosphereThickness` | `ProceduralSkyCB` | `float AtmosphereThickness` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 202 |
@@ -547,7 +547,7 @@
 | `BindComputeShaderResource` | `RG2ExecutionContextExtensions` | `static void BindComputeShaderResource(this RG2ExecutionContext ctx, RHICommandList cmd,` | `YamaEngine/Rendering/RenderGraphV2.cs` | 2368 |
 | `BindComputeUAV` | `RG2ExecutionContextExtensions` | `static void BindComputeUAV(this RG2ExecutionContext ctx, RHICommandList cmd,` | `YamaEngine/Rendering/RenderGraphV2.cs` | 2376 |
 | `BindPixelShaderResource` | `RG2ExecutionContextExtensions` | `static void BindPixelShaderResource(this RG2ExecutionContext ctx, RHICommandList cmd,` | `YamaEngine/Rendering/RenderGraphV2.cs` | 2360 |
-| `BindShadowResources` | `CascadeShadowMapRenderer` | `void BindShadowResources(RHICommandList cmdList, int srvSlot, int cbSlot)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1364 |
+| `BindShadowResources` | `CascadeShadowMapRenderer` | `void BindShadowResources(RHICommandList cmdList, int srvSlot, int cbSlot)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1368 |
 | `BindToCompute` | `DeferredIBL` | `void BindToCompute(RHICommandList cmd, int startSlot)` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 506 |
 | `BinocularEyeRenderer` | `BinocularEyeRenderer` | `BinocularEyeRenderer(RHIDevice device, EyeAnatomy anatomy = null)` | `YamaEngine/Rendering/EyeRenderer.cs` | 1275 |
 | `Bitangent` | `ProbeFieldCard` | `Vector3 Bitangent` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 677 |
@@ -711,7 +711,7 @@
 | `BuildCascadesCB` | `ShadowSystem` | `ShadowCascadesCB BuildCascadesCB(DirectionalShadowHandle? handle)` | `YamaEngine/Rendering/ShadowSystem.cs` | 1399 |
 | `BuildClusters` | `RasterizationPipeline` | `void BuildClusters(` | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 597 |
 | `BuildConstants` | `HiZTraceCB` | `HiZTraceCB BuildConstants(in Matrix4x4 viewProj, Vector3 cameraPos,` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 876 |
-| `BuildCsmCB` | `CSMManager` | `CFRCsmCB BuildCsmCB(Vector3 lightDir)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 878 |
+| `BuildCsmCB` | `CSMManager` | `CFRCsmCB BuildCsmCB(Vector3 lightDir)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 882 |
 | `BuildFramePlan` | `GpuDeferredPipeline` | `static GpuFramePlan BuildFramePlan(int width, int height, RenderPipelineSettings? settings = null)` | `YamaEngine/Rendering/GpuDeferredPipeline.cs` | 201 |
 | `BuildFrameShadows` | `ShadowSystem` | `void BuildFrameShadows(IRenderScene scene, RenderCamera camera)` | `YamaEngine/Rendering/ShadowSystem.cs` | 1199 |
 | `BuildFrameShadows` | `SparseShadowAtlasManager` | `void BuildFrameShadows(IRenderScene scene, RenderCamera camera)` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 1073 |
@@ -757,7 +757,7 @@
 | `COLOR` | `RenderVertex` | `Vector4 Color;      // offset 32, 16 bytes, semantic: COLOR` | `YamaEngine/Rendering/RenderPrimitives.cs` | 55 |
 | `CSMDepthArray` | `AdvancedShadowConstants` | `RHITexture? CSMDepthArray` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 975 |
 | `CSMDisableDistance` | `AdvancedShadowConfig` | `float CSMDisableDistance = 150.0f` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 103 |
-| `CSMManager` | `CSMManager` | `CSMManager(RHIDevice device, ClusterForwardRendererConfig config)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 754 |
+| `CSMManager` | `CSMManager` | `CSMManager(RHIDevice device, ClusterForwardRendererConfig config)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 758 |
 | `CSMResolution` | `ClusterForwardRendererConfig` | `int CSMResolution = 2048` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 63 |
 | `CSMShadowCount` | `ClusterForwardCB` | `int CSMShadowCount` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 222 |
 | `CSMShadowCount` | `ClusterForwardRendererConfig` | `int CSMShadowCount = 4` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 61 |
@@ -788,7 +788,7 @@
 | `CameraPos` | `AttributeDecodeCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/SoftwareRasterizer.cs` | 173 |
 | `CameraPos` | `CSMShadowPSConstants` | `Vector3 CameraPos` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 452 |
 | `CameraPos` | `CloudCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 133 |
-| `CameraPos` | `CloudMarchCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1677 |
+| `CameraPos` | `CloudMarchCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1680 |
 | `CameraPos` | `ClusterCullCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/GPUDrivenPipeline.cs` | 67 |
 | `CameraPos` | `ClusterForwardCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 208 |
 | `CameraPos` | `ColorGradingCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 1126 |
@@ -816,7 +816,7 @@
 | `CameraPos` | `SSGICB` | `Vector3 CameraPos` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 219 |
 | `CameraPos` | `ShellFurCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/HairRenderer.cs` | 1382 |
 | `CameraPos` | `SkinRenderingCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/SkinRenderingSystem.cs` | 265 |
-| `CameraPos` | `SkyRenderCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2058 |
+| `CameraPos` | `SkyRenderCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2061 |
 | `CameraPos` | `SoftwareRasterCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/SoftwareRasterizer.cs` | 157 |
 | `CameraPos` | `TSRAccumCB` | `Vector3 CameraPos` | `YamaEngine/Rendering/TemporalSuperResolution.cs` | 134 |
 | `CameraPos` | `TSREnhancedConstants` | `Vector3 CameraPos` | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 420 |
@@ -863,7 +863,7 @@
 | `CascadeCount` | `SparseShadowAtlasConfig` | `int CascadeCount = 4` | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 39 |
 | `CascadeCount` | `SparseShadowAtlasSystem` | `int CascadeCount` | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 1021 |
 | `CascadeCount` | `VSMCB` | `int CascadeCount` | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 1171 |
-| `CascadeDebugColors` | `CascadeShadowMapRenderer` | `static readonly Vector4[] CascadeDebugColors = new Vector4[8]` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1574 |
+| `CascadeDebugColors` | `CascadeShadowMapRenderer` | `static readonly Vector4[] CascadeDebugColors = new Vector4[8]` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1578 |
 | `CascadeDistances` | `ForwardCascadesCB` | `Vector4 CascadeDistances` | `YamaEngine/Rendering/ForwardRenderer.cs` | 71 |
 | `CascadeIndex` | `CSMShadowVSConstants` | `uint CascadeIndex` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 426 |
 | `CascadeIndex` | `ShadowFilterCB` | `int CascadeIndex` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 941 |
@@ -873,7 +873,7 @@
 | `CascadeOffsets2` | `ShadowCascadesCB` | `Vector4 CascadeOffsets2` | `YamaEngine/Rendering/ShadowSystem.cs` | 1030 |
 | `CascadeOffsets3` | `ShadowCascadesCB` | `Vector4 CascadeOffsets3` | `YamaEngine/Rendering/ShadowSystem.cs` | 1031 |
 | `CascadeResolution` | `ForwardRendererSettings` | `int CascadeResolution = 2048` | `YamaEngine/Rendering/ForwardRenderer.cs` | 45 |
-| `CascadeShadowMapRenderer` | `CascadeShadowMapRenderer` | `CascadeShadowMapRenderer(RHIDevice device, CascadeShadowConfig? config = null)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1045 |
+| `CascadeShadowMapRenderer` | `CascadeShadowMapRenderer` | `CascadeShadowMapRenderer(RHIDevice device, CascadeShadowConfig? config = null)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1049 |
 | `CascadeSplitExponent` | `ForwardRendererSettings` | `float CascadeSplitExponent = 0.75f` | `YamaEngine/Rendering/ForwardRenderer.cs` | 47 |
 | `CascadeSplitLambda` | `ShadowSettings` | `float CascadeSplitLambda` | `YamaEngine/Rendering/ShadowSystem.cs` | 95 |
 | `CascadeSplitWeight` | `SparseShadowAtlasConfig` | `float CascadeSplitWeight = 0.2f` | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 49 |
@@ -904,13 +904,13 @@
 | `CascadeViewProj6` | `CSMShadowPSConstants` | `Matrix4x4 CascadeViewProj6` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 440 |
 | `CascadeViewProj7` | `AdvancedShadowConstants` | `Matrix4x4 CascadeViewProj7` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 943 |
 | `CascadeViewProj7` | `CSMShadowPSConstants` | `Matrix4x4 CascadeViewProj7` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 441 |
-| `Cascades` | `CascadeShadowMapRenderer` | `CascadeData[] Cascades` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1031 |
+| `Cascades` | `CascadeShadowMapRenderer` | `CascadeData[] Cascades` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1035 |
 | `Cascades` | `DirectionalShadowHandle` | `CascadeFrustum[] Cascades` | `YamaEngine/Rendering/ShadowSystem.cs` | 776 |
 | `CascadesCB` | `ShadowAtlasResources` | `RHIBuffer? CascadesCB` | `YamaEngine/Rendering/ShadowSystem.cs` | 1068 |
 | `CastShadow` | `ForwardPointLight` | `float CastShadow` | `YamaEngine/Rendering/ForwardRenderer.cs` | 132 |
 | `CastShadow` | `GPUInstanceData` | `bool CastShadow` | `YamaEngine/Rendering/GPUScene.cs` | 58 |
 | `CastShadow` | `RenderMesh` | `bool CastShadow` | `YamaEngine/Rendering/RenderAbstraction.cs` | 277 |
-| `CastShadow` | `RenderMeshInstance` | `bool CastShadow = true` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 938 |
+| `CastShadow` | `RenderMeshInstance` | `bool CastShadow = true` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 942 |
 | `CastShadow` | `RenderSkinnedMesh` | `bool CastShadow` | `YamaEngine/Rendering/RenderAbstraction.cs` | 300 |
 | `CastShadow` | `RenderableItem` | `bool CastShadow = true` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 408 |
 | `CastShadows` | `GPULight` | `int CastShadows` | `YamaEngine/Rendering/ClusteredLighting.cs` | 51 |
@@ -1052,7 +1052,7 @@
 | `CloudBaseDensity` | `VolumetricCloudConfig` | `float CloudBaseDensity = 0.5f` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 50 |
 | `CloudBaseHeight` | `CloudCB` | `float CloudBaseHeight` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 136 |
 | `CloudBaseHeight` | `VolumetricCloudConfig` | `float CloudBaseHeight = 2000.0f` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 48 |
-| `CloudBottom` | `CloudMarchCB` | `float CloudBottom` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1685 |
+| `CloudBottom` | `CloudMarchCB` | `float CloudBottom` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1688 |
 | `CloudColorSRV` | `VolumetricCloudRenderer` | `RHIDescriptorHandle CloudColorSRV` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 704 |
 | `CloudCoverage` | `AtmosphereSettings` | `float CloudCoverage = 0.55f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 73 |
 | `CloudCoverage` | `CloudCB` | `float CloudCoverage` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 141 |
@@ -1064,22 +1064,22 @@
 | `CloudNoiseGenerator` | `CloudNoiseGenerator` | `CloudNoiseGenerator(int seed = 42)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 445 |
 | `CloudRayMarchSteps` | `AtmosphereSettings` | `int CloudRayMarchSteps = 64` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 69 |
 | `CloudShadowRenderer` | `CloudShadowRenderer` | `CloudShadowRenderer(RHIDevice device, AtmosphereSettings settings)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 995 |
-| `CloudShadows` | `AtmosphereRenderer` | `readonly CloudShadowRenderer CloudShadows` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1737 |
+| `CloudShadows` | `AtmosphereRenderer` | `readonly CloudShadowRenderer CloudShadows` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1740 |
 | `CloudTexture` | `CloudLayerConfig` | `TextureShape CloudTexture = TextureShape.PerlinWorley` | `YamaEngine/Rendering/VolumetricClouds.cs` | 13 |
 | `CloudThickness` | `AtmosphereSettings` | `float CloudThickness = 3500f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 67 |
-| `CloudTop` | `CloudMarchCB` | `float CloudTop` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1687 |
+| `CloudTop` | `CloudMarchCB` | `float CloudTop` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1690 |
 | `CloudTopHeight` | `CloudCB` | `float CloudTopHeight` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 137 |
 | `CloudTopHeight` | `VolumetricCloudConfig` | `float CloudTopHeight = 4000.0f` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 49 |
 | `CloudType` | `CloudCB` | `float CloudType` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 142 |
 | `CloudType` | `VolumetricCloudConfig` | `float CloudType = 0.5f; // 0=积云 1=层云` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 53 |
 | `CloudWindSpeed` | `AtmosphereSettings` | `float CloudWindSpeed = 15f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 77 |
-| `Clouds` | `AtmosphereRenderer` | `readonly VolumetricCloudRenderer Clouds` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1735 |
+| `Clouds` | `AtmosphereRenderer` | `readonly VolumetricCloudRenderer Clouds` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1738 |
 | `ClusterAabbBuffer` | `MicroClusterMeshAsset` | `RHIBuffer? ClusterAabbBuffer` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 188 |
 | `ClusterBuffer` | `MicroClusterMeshAsset` | `RHIBuffer? ClusterBuffer` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 184 |
 | `ClusterBufferOffset` | `MicroClusterCullCB` | `uint ClusterBufferOffset` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 781 |
-| `ClusterBuildMs` | `ClusterForwardStats` | `float ClusterBuildMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 969 |
+| `ClusterBuildMs` | `ClusterForwardStats` | `float ClusterBuildMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 973 |
 | `ClusterCoord` | `ClusterCoord` | `ClusterCoord(int x, int y, int z)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 110 |
-| `ClusterCount` | `ClusterForwardStats` | `int ClusterCount` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 967 |
+| `ClusterCount` | `ClusterForwardStats` | `int ClusterCount` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 971 |
 | `ClusterCount` | `MegaDrawRecord` | `uint ClusterCount` | `YamaEngine/Rendering/GPUDrivenPipeline.cs` | 109 |
 | `ClusterCount` | `MicroClusterClusterizationResult` | `int ClusterCount` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 164 |
 | `ClusterCount` | `MicroClusterPage` | `uint ClusterCount` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 315 |
@@ -1096,7 +1096,7 @@
 | `ClusterData` | `ClusterCompactResult` | `GPUClusterData[]? ClusterData` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 500 |
 | `ClusterData` | `ClusterDeferredLightCuller` | `GPUClusterData[] ClusterData` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 292 |
 | `ClusterDeferredLightCuller` | `ClusterDeferredLightCuller` | `ClusterDeferredLightCuller(LightResolveConfig config)` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 295 |
-| `ClusterForwardRenderer` | `ClusterForwardRenderer` | `ClusterForwardRenderer(RHIDevice device, ClusterForwardRendererConfig? config = null)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1007 |
+| `ClusterForwardRenderer` | `ClusterForwardRenderer` | `ClusterForwardRenderer(RHIDevice device, ClusterForwardRendererConfig? config = null)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1011 |
 | `ClusterGridBuilder` | `ClusterGridBuilder` | `ClusterGridBuilder(ClusterForwardRendererConfig config)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 266 |
 | `ClusterId` | `NaniteEnhancedCluster` | `uint ClusterId` | `YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs` | 100 |
 | `ClusterIndex` | `BinTriangleRef` | `uint ClusterIndex` | `YamaEngine/Rendering/SoftwareRasterizer.cs` | 131 |
@@ -1202,7 +1202,7 @@
 | `CompileTimeMs` | `GpuShaderCompileResult` | `readonly long CompileTimeMs` | `YamaEngine/Rendering/GpuShaderCompiler.cs` | 24 |
 | `CompileTimeMs` | `RG2CompileStats` | `int CompileTimeMs` | `YamaEngine/Rendering/RenderGraphV2.cs` | 898 |
 | `CompileTimeMs` | `RG2FrameStats` | `double CompileTimeMs` | `YamaEngine/Rendering/RenderGraphV2.cs` | 2396 |
-| `Complex` | `Complex` | `Complex(float real, float imaginary)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2133 |
+| `Complex` | `Complex` | `Complex(float real, float imaginary)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2136 |
 | `ComposePixelLighting` | `LumenConstants` | `(Vector3 diffuse, Vector3 specular, float ao) ComposePixelLighting(` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 1217 |
 | `Composite` | `DeferredComposite` | `void Composite(RHICommandList cmd, RHITexture diffuse, RHITexture specular, RHITexture emissiveGeometryBuffer, RHITexture output)` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 470 |
 | `Composite` | `LightweightBloom` | `Vector3 Composite(Vector3 source, Vector3 bloom)` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 771 |
@@ -1235,9 +1235,9 @@
 | `ComputeBuoyancy` | `BuoyancyCalculator` | `(Vector3 Force, Vector3 Center, Vector3 Torque) ComputeBuoyancy(` | `YamaEngine/Rendering/WaterRenderer.cs` | 916 |
 | `ComputeBuoyancy` | `WaterRenderer` | `(Vector3 Force, Vector3 Center, Vector3 Torque) ComputeBuoyancy(` | `YamaEngine/Rendering/WaterRenderer.cs` | 1433 |
 | `ComputeCameraVelocity` | `VelocityBuffer` | `Vector2 ComputeCameraVelocity(float ndcX, float ndcY, float linearDepth)` | `YamaEngine/Rendering/MotionBlurEffect.cs` | 192 |
-| `ComputeCascadeBlend` | `CascadeShadowMapRenderer` | `(float blendWeight, int nextCascade) ComputeCascadeBlend(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1419 |
+| `ComputeCascadeBlend` | `CascadeShadowMapRenderer` | `(float blendWeight, int nextCascade) ComputeCascadeBlend(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1423 |
 | `ComputeCascadeSplits` | `DeferredAdvancedPipeline` | `(float near, float far)[] ComputeCascadeSplits(` | `YamaEngine/Rendering/DeferredAdvancedPipeline.cs` | 47 |
-| `ComputeCascades` | `CSMManager` | `void ComputeCascades(Matrix4x4 viewProj, Vector3 lightDir, float near, float far)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 792 |
+| `ComputeCascades` | `CSMManager` | `void ComputeCascades(Matrix4x4 viewProj, Vector3 lightDir, float near, float far)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 796 |
 | `ComputeCloudDensity` | `VolumetricCloudRenderer` | `float ComputeCloudDensity(Vector3 worldPos, float heightFraction)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 751 |
 | `ComputeCmdList` | `VSMGpuResources` | `RHICommandList? ComputeCmdList` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 833 |
 | `ComputeCoC` | `BokehKernel` | `static float ComputeCoC(` | `YamaEngine/Rendering/DepthOfFieldEffect.cs` | 377 |
@@ -1249,7 +1249,7 @@
 | `ComputeDepthBias` | `ShadowBias` | `float ComputeDepthBias(float slopeScale, int shadowMapResolution)` | `YamaEngine/Rendering/ShadowSystem.cs` | 74 |
 | `ComputeDepthFalloff` | `DecalProjector` | `static float ComputeDepthFalloff(in DecalComponent decal, float localDepthNormalized)` | `YamaEngine/Rendering/DecalSystem.cs` | 297 |
 | `ComputeDirectionalCascade` | `ShadowFrustumComputer` | `static CascadeFrustum ComputeDirectionalCascade(` | `YamaEngine/Rendering/ShadowSystem.cs` | 231 |
-| `ComputeDisplacementSpectrum` | `OceanRenderer` | `(Complex[] Dx, Complex[] Dz) ComputeDisplacementSpectrum(Complex[] heightSpectrum)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1324 |
+| `ComputeDisplacementSpectrum` | `OceanRenderer` | `(Complex[] Dx, Complex[] Dz) ComputeDisplacementSpectrum(Complex[] heightSpectrum)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1327 |
 | `ComputeDistanceFade` | `FoliageUtils` | `static float ComputeDistanceFade(float dist, float fadeStart, float fadeEnd)` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 3011 |
 | `ComputeDoubleSidedGI` | `FoliageGI` | `Vector3 ComputeDoubleSidedGI(` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2315 |
 | `ComputeDrag` | `FloatData` | `float ComputeDrag(Vector3 pos, Vector3 vel, WaterBody body, float crossSection, float dragCoeff = 0.5f)` | `YamaEngine/Rendering/WaterRendering.cs` | 226 |
@@ -1267,7 +1267,7 @@
 | `ComputeGodRays` | `ScreenSpaceGodRays` | `Vector3 ComputeGodRays(` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 187 |
 | `ComputeGust` | `WindFieldCalculator` | `static float ComputeGust(Vector3 worldPos, float t, WindFieldParams wind)` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 658 |
 | `ComputeHBAO` | `GTAOCalculator` | `static float ComputeHBAO(` | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 414 |
-| `ComputeHeightSpectrum` | `OceanRenderer` | `Complex[] ComputeHeightSpectrum(float time)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1290 |
+| `ComputeHeightSpectrum` | `OceanRenderer` | `Complex[] ComputeHeightSpectrum(float time)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1293 |
 | `ComputeImposterSampleDir` | `ImposterBaker` | `static Vector3 ComputeImposterSampleDir(Vector3 cameraPos, Vector3 instancePos)` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 988 |
 | `ComputeIndirectLighting` | `EfficientGIPipeline` | `Vector3 ComputeIndirectLighting(` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 761 |
 | `ComputeIrisOffset` | `CorneaRefractParams` | `static Vector2 ComputeIrisOffset(Vector3 viewDir, Vector3 corneaNormal, EyeAnatomy anatomy)` | `YamaEngine/Rendering/EyeRenderer.cs` | 684 |
@@ -1282,8 +1282,8 @@
 | `ComputeMotionVectors` | `TemporalSuperResolution` | `void ComputeMotionVectors(RHICommandList cmdList, RHITexture depthTexture,` | `YamaEngine/Rendering/TemporalSuperResolution.cs` | 377 |
 | `ComputeMultiScattering` | `AtmospherePhysics` | `static Vector3 ComputeMultiScattering(` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 342 |
 | `ComputeNoiseWind` | `HairWindSimulator` | `Vector3 ComputeNoiseWind(Vector3 pos)` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 622 |
-| `ComputeOceanBRDF` | `OceanRenderer` | `Vector3 ComputeOceanBRDF(` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1551 |
-| `ComputeOceanField` | `OceanRenderer` | `(float[] Height, Vector2[] Displacement, Vector3[] Normals) ComputeOceanField(float time)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1403 |
+| `ComputeOceanBRDF` | `OceanRenderer` | `Vector3 ComputeOceanBRDF(` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1554 |
+| `ComputeOceanField` | `OceanRenderer` | `(float[] Height, Vector2[] Displacement, Vector3[] Normals) ComputeOceanField(float time)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1406 |
 | `ComputeOverdrawStats` | `SoftwareRasterizer` | `int[] ComputeOverdrawStats()` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 903 |
 | `ComputeParams` | `CorneaRefractParams` | `static CorneaRefractParams ComputeParams(EyeAnatomy anatomy)` | `YamaEngine/Rendering/EyeRenderer.cs` | 657 |
 | `ComputePass` | `RG2PassTemplates` | `static RG2Pass ComputePass(RenderGraphV2 graph, string name,` | `YamaEngine/Rendering/RenderGraphV2.cs` | 1976 |
@@ -1297,7 +1297,7 @@
 | `ComputeScreenPosition` | `LensFlareRenderer` | `bool ComputeScreenPosition(Vector3 lightWorldPos, in Matrix4x4 viewProj,` | `YamaEngine/Rendering/LensFlareSystem.cs` | 577 |
 | `ComputeScreenSpaceError` | `MicroClusterLODEvaluator` | `static float ComputeScreenSpaceError(in MicroClusterCluster cluster, Vector3 cameraPos,` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 578 |
 | `ComputeShadow` | `CloudShadowRenderer` | `float ComputeShadow(Vector3 worldPos, VolumetricCloudRenderer clouds)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1020 |
-| `ComputeShadowFade` | `CascadeShadowMapRenderer` | `float ComputeShadowFade(float viewSpaceDepth)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1495 |
+| `ComputeShadowFade` | `CascadeShadowMapRenderer` | `float ComputeShadowFade(float viewSpaceDepth)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1499 |
 | `ComputeShadowFade` | `ShadowLODSystem` | `float ComputeShadowFade(float distance, float fadeStart, float fadeEnd)` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 892 |
 | `ComputeSingleScattering` | `AtmospherePhysics` | `static Vector3 ComputeSingleScattering(` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 285 |
 | `ComputeSkyColor` | `AtmosphericOptics` | `static Vector3 ComputeSkyColor(` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 249 |
@@ -1332,9 +1332,9 @@
 | `Config` | `AdvancedShadowConstants` | `AdvancedShadowConfig Config` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 967 |
 | `Config` | `AtmosphericScattering` | `AtmosphericConfig Config` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 390 |
 | `Config` | `BloomSystem` | `BloomConfig Config` | `YamaEngine/Rendering/BloomSystem.cs` | 118 |
-| `Config` | `CascadeShadowMapRenderer` | `CascadeShadowConfig Config` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1030 |
+| `Config` | `CascadeShadowMapRenderer` | `CascadeShadowConfig Config` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1034 |
 | `Config` | `CloudSimulation` | `CloudLayerConfig Config` | `YamaEngine/Rendering/VolumetricClouds.cs` | 24 |
-| `Config` | `ClusterForwardRenderer` | `ClusterForwardRendererConfig Config` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1002 |
+| `Config` | `ClusterForwardRenderer` | `ClusterForwardRendererConfig Config` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1006 |
 | `Config` | `DepthOfFieldProcessor` | `DOFProcessorConfig Config` | `YamaEngine/Rendering/DepthOfFieldProcessor.cs` | 123 |
 | `Config` | `GeometryBufferGenerator` | `GeometryBufferConfig Config` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 586 |
 | `Config` | `HairRenderingSystem` | `HairRenderingConfig Config` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 692 |
@@ -1358,7 +1358,7 @@
 | `Config` | `VisibilityBufferRenderer` | `VisibilityBufferConfig Config` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 957 |
 | `Configure` | `SparseIrradianceProbeField` | `void Configure(float cellSize, int maxUpdatesPerFrame, float coverage)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 183 |
 | `ConfigurePass` | `WorldRenderPipeline` | `void ConfigurePass(RenderPass pass, Action<RenderPassConfig> configure)` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 818 |
-| `Conjugate` | `Complex` | `static Complex Conjugate(Complex c)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2146 |
+| `Conjugate` | `Complex` | `static Complex Conjugate(Complex c)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2149 |
 | `ConservativeExpand` | `VisibilityBufferConfig` | `float ConservativeExpand = 0.5f` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 122 |
 | `ConservativeRaster` | `VisibilityRenderCB` | `uint ConservativeRaster` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 1407 |
 | `ConservativeRasterization` | `VisibilityBufferConfig` | `bool ConservativeRasterization = false` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 119 |
@@ -1371,7 +1371,7 @@
 | `ConstantBufferSize` | `PostProcessMaterial` | `int ConstantBufferSize` | `YamaEngine/Rendering/PostProcessStack.cs` | 219 |
 | `Constants` | `GpuConstantBuffer` | `WorldConstants Constants` | `YamaEngine/Rendering/RenderPrimitives.cs` | 574 |
 | `Constants` | `MeshShaderPipeline` | `MeshShaderConstants Constants` | `YamaEngine/Rendering/MeshShaderPipeline.cs` | 89 |
-| `Constants` | `RootParam` | `static RHIRootParameter Constants(int num32, uint reg)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2077 |
+| `Constants` | `RootParam` | `static RHIRootParameter Constants(int num32, uint reg)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2080 |
 | `ContactHardening` | `SoftShadowAlgorithms` | `static float ContactHardening(float baseShadow, float distance,` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 552 |
 | `ContactHardeningDistance` | `AdvancedShadowConfig` | `float ContactHardeningDistance = 5.0f` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 100 |
 | `ContactHardeningDistance` | `AdvancedShadowConstants` | `float ContactHardeningDistance` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 959 |
@@ -1428,7 +1428,7 @@
 | `Count` | `RTRayTypes` | `const int Count = 4` | `YamaEngine/Rendering/RayTracingReflections.cs` | 265 |
 | `Count` | `SceneCullResult` | `int Count` | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 76 |
 | `Coverage` | `CloudLayerConfig` | `float Coverage = 0.5f, Sharpness = 0.8f, Crumple = 0.3f` | `YamaEngine/Rendering/VolumetricClouds.cs` | 10 |
-| `Coverage` | `CloudMarchCB` | `float Coverage` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1689 |
+| `Coverage` | `CloudMarchCB` | `float Coverage` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1692 |
 | `CoverageAnimSpeed` | `CloudCB` | `float CoverageAnimSpeed` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 169 |
 | `CoverageAnimationSpeed` | `VolumetricCloudConfig` | `float CoverageAnimationSpeed = 0.01f` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 81 |
 | `CoverageScore` | `RenderGapReport` | `double CoverageScore` | `YamaEngine/Rendering/RenderGapAudit.cs` | 43 |
@@ -1459,8 +1459,8 @@
 | `CreateDefaultRenderGraph` | `HybridLightingRenderer` | `RenderGraph CreateDefaultRenderGraph()` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 661 |
 | `CreateDefaultRenderPipeline` | `WorldIntegrationHelper` | `static void CreateDefaultRenderPipeline(RHIDevice device, out WorldRenderPipeline pipeline)` | `YamaEngine/Rendering/WorldIntegrationHelper.cs` | 433 |
 | `CreateDefaultSunFlare` | `LensFlareAsset` | `static LensFlareAsset CreateDefaultSunFlare()` | `YamaEngine/Rendering/LensFlareSystem.cs` | 126 |
-| `CreateDepthStencilView` | `RendererViewExtensions` | `static RHIDepthStencilView CreateDepthStencilView(this RHIDevice d, RHITexture tex, RHIDSVDesc desc)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1845 |
-| `CreateDynamicDecal` | `DecalRenderer` | `DecalData CreateDynamicDecal(` | `YamaEngine/Rendering/DecalRenderer.cs` | 807 |
+| `CreateDepthStencilView` | `RendererViewExtensions` | `static RHIDepthStencilView CreateDepthStencilView(this RHIDevice d, RHITexture tex, RHIDSVDesc desc)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1849 |
+| `CreateDynamicDecal` | `DecalRenderer` | `DecalData CreateDynamicDecal(` | `YamaEngine/Rendering/DecalRenderer.cs` | 811 |
 | `CreateEntity` | `MassEntityWorld` | `MassEntityHandle CreateEntity()` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 197 |
 | `CreateEyeMaterial` | `MaterialInstance` | `static MaterialInstance CreateEyeMaterial(object dna)` | `YamaEngine/Rendering/MaterialSystem.cs` | 470 |
 | `CreateFloor` | `PlanarReflectionComponent` | `static PlanarReflectionComponent CreateFloor(float planeY, float resolutionScale = 0.5f)` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 144 |
@@ -1476,7 +1476,7 @@
 | `CreatePlane` | `DemoSceneGenerator` | `static DemoMesh CreatePlane(string name, float width, float depth,` | `YamaEngine/Rendering/DemoSceneGenerator.cs` | 78 |
 | `CreatePlastic` | `MaterialAsset` | `static MaterialAsset CreatePlastic(string name = "Plastic", Vector4? color = null)` | `YamaEngine/Rendering/MaterialSystem.cs` | 282 |
 | `CreateResource` | `RenderGraph` | `RenderGraphResourceHandle CreateResource(in RenderGraphResourceDesc desc)` | `YamaEngine/Rendering/RenderGraph.cs` | 330 |
-| `CreateShaderResourceView` | `RendererViewExtensions` | `static RHIShaderResourceView CreateShaderResourceView(this RHIDevice d, RHITexture tex, RHISRVDesc desc)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1847 |
+| `CreateShaderResourceView` | `RendererViewExtensions` | `static RHIShaderResourceView CreateShaderResourceView(this RHIDevice d, RHITexture tex, RHISRVDesc desc)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1851 |
 | `CreateSkinMaterial` | `MaterialInstance` | `static MaterialInstance CreateSkinMaterial(object dna)` | `YamaEngine/Rendering/MaterialSystem.cs` | 466 |
 | `CreateSphere` | `DemoSceneGenerator` | `static DemoMesh CreateSphere(string name, float radius, int longitudeSegments, int latitudeSegments,` | `YamaEngine/Rendering/DemoSceneGenerator.cs` | 207 |
 | `CreateTexture` | `RG2PassBuilder` | `RG2Handle CreateTexture(string name, RHIFormat fmt, int w, int h,` | `YamaEngine/Rendering/RenderGraphV2.cs` | 394 |
@@ -1569,8 +1569,8 @@
 | `CurrentSeason` | `FoliageRenderConfig` | `Season CurrentSeason = Season.Summer` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 299 |
 | `CurrentSeason` | `SeasonSystem` | `Season CurrentSeason` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1236 |
 | `CurrentShadow` | `RayTracedShadowRenderer` | `RHITexture CurrentShadow` | `YamaEngine/Rendering/RayTracedShadows.cs` | 757 |
-| `CurrentState` | `RHIConstantBuffer` | `override RHIResourceState CurrentState` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1805 |
-| `CurrentState` | `RHIStructuredBuffer` | `override RHIResourceState CurrentState` | `YamaEngine/Rendering/DecalRenderer.cs` | 874 |
+| `CurrentState` | `RHIConstantBuffer` | `override RHIResourceState CurrentState` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1809 |
+| `CurrentState` | `RHIStructuredBuffer` | `override RHIResourceState CurrentState` | `YamaEngine/Rendering/DecalRenderer.cs` | 878 |
 | `CurrentStrength` | `PlanarReflectionComponent` | `float CurrentStrength` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 141 |
 | `CurrentVertexCount` | `GridRenderer` | `int CurrentVertexCount` | `YamaEngine/Rendering/EditorGridRenderer.cs` | 202 |
 | `CurrentView` | `RenderPipeline` | `ViewData CurrentView` | `YamaEngine/Rendering/RenderPipeline.cs` | 375 |
@@ -1612,10 +1612,10 @@
 | `DecalProjection` | `DecalCB` | `Matrix4x4 DecalProjection` | `YamaEngine/Rendering/DecalRenderer.cs` | 229 |
 | `DecalProjection` | `DecalData` | `Matrix4x4 DecalProjection` | `YamaEngine/Rendering/DecalRenderer.cs` | 147 |
 | `DecalRenderResources` | `DecalRenderResources` | `DecalRenderResources(RHIDevice device)` | `YamaEngine/Rendering/DecalSystem.cs` | 530 |
-| `DecalRenderer` | `DecalRenderer` | `DecalRenderer(RHIDevice device, int maxDecals = 512)` | `YamaEngine/Rendering/DecalRenderer.cs` | 617 |
+| `DecalRenderer` | `DecalRenderer` | `DecalRenderer(RHIDevice device, int maxDecals = 512)` | `YamaEngine/Rendering/DecalRenderer.cs` | 621 |
 | `DecalSystem` | `DecalSystem` | `DecalSystem(EntityComponentSystem ecs)` | `YamaEngine/Rendering/DecalSystem.cs` | 768 |
 | `DecalSystem` | `DecalSystem` | `DecalSystem(EntityComponentSystem ecs, RHIDevice device) : this(ecs)` | `YamaEngine/Rendering/DecalSystem.cs` | 774 |
-| `Decay` | `GodRayCB` | `float Decay` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1711 |
+| `Decay` | `GodRayCB` | `float Decay` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1714 |
 | `Decay` | `GodRaySettings` | `float Decay` | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 367 |
 | `Decode` | `OctahedralMapping` | `static Vector3 Decode(Vector2 uv)` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 439 |
 | `Decode` | `OctahedralParameterization` | `static Vector3 Decode(Vector2 uv)` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 143 |
@@ -1690,7 +1690,7 @@
 | `DenoiserType` | `RTDenoiserConstants` | `int DenoiserType` | `YamaEngine/Rendering/RayTracingReflections.cs` | 410 |
 | `DenoiserType` | `RTReflectionSettings` | `RTDenoiserType DenoiserType = RTDenoiserType.ASVGF` | `YamaEngine/Rendering/RayTracingReflections.cs` | 298 |
 | `Density` | `CloudLayerConfig` | `float Density = 1f, ExtinctionCoeff = 0.2f, ScatteringCoeff = 0.8f` | `YamaEngine/Rendering/VolumetricClouds.cs` | 6 |
-| `Density` | `CloudMarchCB` | `float Density` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1691 |
+| `Density` | `CloudMarchCB` | `float Density` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1694 |
 | `Density` | `ExponentialHeightFog` | `float Density = 0.02f` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 230 |
 | `Density` | `FogVolume` | `float Density = 0.1f` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 142 |
 | `DensityMap` | `VegetationSystem` | `VegetationDensityMap DensityMap` | `YamaEngine/Rendering/VegetationSystem.cs` | 996 |
@@ -1765,6 +1765,9 @@
 | `Desc` | `RG2ResourceEntry` | `RG2ResourceDesc Desc` | `YamaEngine/Rendering/RenderGraphV2.cs` | 447 |
 | `Describe` | `AdvancedLightingResult` | `string Describe()` | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 61 |
 | `DescribeGpuFftBuffers` | `OceanRenderer` | `string DescribeGpuFftBuffers()` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1205 |
+| `DescribeUnwiredSurface` | `CascadeShadowMapRenderer` | `string DescribeUnwiredSurface()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1023 |
+| `DescribeUnwiredSurface` | `DecalRenderer` | `string DescribeUnwiredSurface()` | `YamaEngine/Rendering/DecalRenderer.cs` | 575 |
+| `DescribeUnwiredSurface` | `OITRenderer` | `string DescribeUnwiredSurface()` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 689 |
 | `DespawnAgent` | `CrowdRenderingSystem` | `void DespawnAgent(MassEntityHandle handle)` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 801 |
 | `DestroyEntity` | `MassEntityWorld` | `void DestroyEntity(MassEntityHandle handle)` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 221 |
 | `Detail` | `RenderGapItem` | `string Detail` | `YamaEngine/Rendering/RenderGapAudit.cs` | 25 |
@@ -1806,7 +1809,7 @@
 | `DirectLighting` | `AdvancedLightingResult` | `Vector3[] DirectLighting = Array.Empty<Vector3>()` | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 55 |
 | `Direction` | `FFTButterflyCB` | `int Direction` | `YamaEngine/Rendering/WaterRenderer.cs` | 194 |
 | `Direction` | `GPULight` | `Vector3 Direction` | `YamaEngine/Rendering/ClusteredLighting.cs` | 44 |
-| `Direction` | `GerstnerWaveParams` | `Vector2 Direction` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1661 |
+| `Direction` | `GerstnerWaveParams` | `Vector2 Direction` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1664 |
 | `Direction` | `LightData` | `Vector3 Direction` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 118 |
 | `Direction` | `StarPoint` | `Vector3 Direction` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 441 |
 | `Direction` | `ViewFrustum` | `Vector3 Direction` | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 56 |
@@ -1855,23 +1858,23 @@
 | `DisplacementSRV` | `FFTWaveSimulator` | `RHIDescriptorHandle DisplacementSRV` | `YamaEngine/Rendering/WaterRenderer.cs` | 301 |
 | `DisplacementSRV` | `OceanRenderer` | `RHIDescriptorHandle DisplacementSRV` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1188 |
 | `Dispose` | `AdvancedShadowConstants` | `void Dispose()` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 1265 |
-| `Dispose` | `AtmosphereRenderer` | `void Dispose()` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2004 |
+| `Dispose` | `AtmosphereRenderer` | `void Dispose()` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2007 |
 | `Dispose` | `AtmosphericScattering` | `void Dispose()` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 516 |
 | `Dispose` | `BaseRenderPass` | `virtual void Dispose()` | `YamaEngine/Rendering/RenderPipeline.cs` | 189 |
 | `Dispose` | `BinocularEyeRenderer` | `void Dispose()` | `YamaEngine/Rendering/EyeRenderer.cs` | 1296 |
 | `Dispose` | `BloomPipeline` | `void Dispose()` | `YamaEngine/Rendering/BloomEffect.cs` | 670 |
 | `Dispose` | `BloomSystem` | `void Dispose()` | `YamaEngine/Rendering/BloomSystem.cs` | 222 |
 | `Dispose` | `BuoyancyCalculator` | `void Dispose()` | `YamaEngine/Rendering/WaterRenderer.cs` | 952 |
-| `Dispose` | `CSMManager` | `void Dispose()` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 901 |
+| `Dispose` | `CSMManager` | `void Dispose()` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 905 |
 | `Dispose` | `CSMShadowMapResources` | `void Dispose()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 974 |
-| `Dispose` | `CascadeShadowMapRenderer` | `void Dispose()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1587 |
-| `Dispose` | `ClusterForwardRenderer` | `void Dispose()` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1192 |
+| `Dispose` | `CascadeShadowMapRenderer` | `void Dispose()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1591 |
+| `Dispose` | `ClusterForwardRenderer` | `void Dispose()` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1196 |
 | `Dispose` | `ClusteredLighting` | `void Dispose()` | `YamaEngine/Rendering/ClusteredLighting.cs` | 383 |
 | `Dispose` | `ColorGradingSystem` | `void Dispose()` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 1665 |
 | `Dispose` | `ConstantBuffer` | `void Dispose()` | `YamaEngine/Rendering/RenderPrimitives.cs` | 1075 |
 | `Dispose` | `DecalAtlas` | `void Dispose()` | `YamaEngine/Rendering/DecalRenderer.cs` | 367 |
 | `Dispose` | `DecalRenderResources` | `void Dispose()` | `YamaEngine/Rendering/DecalSystem.cs` | 713 |
-| `Dispose` | `DecalRenderer` | `void Dispose()` | `YamaEngine/Rendering/DecalRenderer.cs` | 842 |
+| `Dispose` | `DecalRenderer` | `void Dispose()` | `YamaEngine/Rendering/DecalRenderer.cs` | 846 |
 | `Dispose` | `DecalSystem` | `void Dispose()` | `YamaEngine/Rendering/DecalSystem.cs` | 821 |
 | `Dispose` | `DeferredGpuRenderer` | `void Dispose()` | `YamaEngine/Rendering/DeferredGpuRenderer.cs` | 418 |
 | `Dispose` | `DepthOfFieldPipeline` | `void Dispose()` | `YamaEngine/Rendering/DepthOfFieldEffect.cs` | 710 |
@@ -1964,11 +1967,11 @@
 | `Dispose` | `ProceduralSkySystem` | `void Dispose()` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 1208 |
 | `Dispose` | `RG2AliasHeap` | `void Dispose()` | `YamaEngine/Rendering/RenderGraphV2.cs` | 2122 |
 | `Dispose` | `RG2ResourcePool` | `void Dispose()` | `YamaEngine/Rendering/RenderGraphV2.cs` | 2184 |
-| `Dispose` | `RHIConstantBuffer` | `override void Dispose()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1809 |
-| `Dispose` | `RHIDepthStencilView` | `void Dispose()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1814 |
-| `Dispose` | `RHIMesh` | `void Dispose()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1839 |
-| `Dispose` | `RHIShaderResourceView` | `void Dispose()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1821 |
-| `Dispose` | `RHIStructuredBuffer` | `override void Dispose()` | `YamaEngine/Rendering/DecalRenderer.cs` | 877 |
+| `Dispose` | `RHIConstantBuffer` | `override void Dispose()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1813 |
+| `Dispose` | `RHIDepthStencilView` | `void Dispose()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1818 |
+| `Dispose` | `RHIMesh` | `void Dispose()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1843 |
+| `Dispose` | `RHIShaderResourceView` | `void Dispose()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1825 |
+| `Dispose` | `RHIStructuredBuffer` | `override void Dispose()` | `YamaEngine/Rendering/DecalRenderer.cs` | 881 |
 | `Dispose` | `RTAOIntegration` | `void Dispose()` | `YamaEngine/Rendering/RayTracedShadows.cs` | 1112 |
 | `Dispose` | `RTAccelerationStructureManager` | `void Dispose()` | `YamaEngine/Rendering/RayTracingReflections.cs` | 511 |
 | `Dispose` | `RTAmbientOcclusion` | `void Dispose()` | `YamaEngine/Rendering/RayTracingReflections.cs` | 1234 |
@@ -2052,7 +2055,7 @@
 | `DistanceFade` | `PlanarReflectionComponent` | `Vector2 DistanceFade` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 126 |
 | `DistanceFadeAlpha` | `PlanarReflectionMath` | `static float DistanceFadeAlpha(float distance, Vector2 fade)` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 452 |
 | `DistanceSqrToCamera` | `DecalComponent` | `float DistanceSqrToCamera` | `YamaEngine/Rendering/DecalSystem.cs` | 120 |
-| `DistanceSquaredToScreen` | `RenderMeshInstance` | `float DistanceSquaredToScreen` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 943 |
+| `DistanceSquaredToScreen` | `RenderMeshInstance` | `float DistanceSquaredToScreen` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 947 |
 | `DistanceTo` | `BoundingBox` | `float DistanceTo(Vector3 p)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 387 |
 | `DistanceToCamera` | `SurfaceCachePage` | `float DistanceToCamera` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 228 |
 | `DistanceToGaze` | `VRSTool` | `static float DistanceToGaze(float px, float py, float gazeX, float gazeY, int width, int height)` | `YamaEngine/Rendering/VariableRateShading.cs` | 333 |
@@ -2087,7 +2090,7 @@
 | `DrawClipRange` | `PlanarReflectionDebugger` | `void DrawClipRange(Vector3 planeNormal, Vector3 planePoint,` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 882 |
 | `DrawConstellations` | `StarPoint` | `bool DrawConstellations = true` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 474 |
 | `DrawConstellations` | `StarfieldCB` | `int DrawConstellations` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 234 |
-| `DrawIndexed` | `RendererViewExtensions` | `static void DrawIndexed(this RHICommandList cl, RHIMesh mesh)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1849 |
+| `DrawIndexed` | `RendererViewExtensions` | `static void DrawIndexed(this RHICommandList cl, RHIMesh mesh)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1853 |
 | `DrawIndexedIndirectArgs` | `GPUScene` | `RHIBuffer? DrawIndexedIndirectArgs` | `YamaEngine/Rendering/GPUScene.cs` | 196 |
 | `DrawPlane` | `PlanarReflectionDebugger` | `void DrawPlane(Vector3 planeNormal, Vector3 planePoint, float size,` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 853 |
 | `DryRate` | `WetnessCB` | `float DryRate` | `YamaEngine/Rendering/WaterInteractionSystem.cs` | 193 |
@@ -2145,7 +2148,7 @@
 | `EmissiveIntensity` | `MaterialProperties` | `float EmissiveIntensity` | `YamaEngine/Rendering/MaterialSystem.cs` | 106 |
 | `EmissiveTexture` | `DecalData` | `RHITexture? EmissiveTexture` | `YamaEngine/Rendering/DecalRenderer.cs` | 105 |
 | `EmissiveTexture` | `MeshImportPipeline` | `string EmissiveTexture = string.Empty` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 1121 |
-| `EmissiveTexture` | `PBRMaterial` | `RHITexture? EmissiveTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 922 |
+| `EmissiveTexture` | `PBRMaterial` | `RHITexture? EmissiveTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 926 |
 | `EmissiveTexturePath` | `ImportedMaterial` | `string? EmissiveTexturePath` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 107 |
 | `EmitterWorldMatrix` | `ParticleEmitterConstants` | `Matrix4x4 EmitterWorldMatrix` | `YamaEngine/Rendering/ParticleShaders.cs` | 35 |
 | `EmotionArousal` | `MassEntityChunk` | `readonly float[] EmotionArousal = new float[ChunkCapacity]` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 122 |
@@ -2666,7 +2669,7 @@
 | `Exposure` | `ColorGradingSettings` | `float Exposure` | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 459 |
 | `Exposure` | `DeferredRenderCB` | `float Exposure` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 84 |
 | `Exposure` | `ForwardShadingCB` | `float Exposure` | `YamaEngine/Rendering/ForwardRenderer.cs` | 105 |
-| `Exposure` | `GodRayCB` | `float Exposure` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1713 |
+| `Exposure` | `GodRayCB` | `float Exposure` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1716 |
 | `Exposure` | `LUTColorGrading` | `float Exposure` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 322 |
 | `Exposure` | `LightweightLightingConfig` | `float Exposure = 1.0f` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 96 |
 | `Exposure` | `MicroClusterFrameConstants` | `float Exposure` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 1139 |
@@ -2707,14 +2710,14 @@
 | `EyeballRadius` | `EyeAnatomy` | `float EyeballRadius = 1.2f` | `YamaEngine/Rendering/EyeRenderer.cs` | 68 |
 | `EyelidThickness` | `EyeAnatomy` | `float EyelidThickness = 0.08f` | `YamaEngine/Rendering/EyeRenderer.cs` | 107 |
 | `FBM` | `CloudDensitySampler` | `static float FBM(Vector3 p, int octaves)` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 218 |
-| `FFT1D` | `OceanRenderer` | `static void FFT1D(Complex[] data, bool inverse)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1353 |
+| `FFT1D` | `OceanRenderer` | `static void FFT1D(Complex[] data, bool inverse)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1356 |
 | `FFTCBUpload` | `FFTWaveSimulator` | `RHIBuffer FFTCBUpload` | `YamaEngine/Rendering/WaterRenderer.cs` | 316 |
 | `FFTSimulator` | `WaterRenderer` | `FFTWaveSimulator FFTSimulator` | `YamaEngine/Rendering/WaterRenderer.cs` | 1231 |
 | `FFTSize` | `FFTButterflyCB` | `int FFTSize` | `YamaEngine/Rendering/WaterRenderer.cs` | 192 |
 | `FFTSize` | `FFTSimCB` | `int FFTSize` | `YamaEngine/Rendering/WaterRenderer.cs` | 100 |
 | `FFTSize` | `WaterConstants` | `const int FFTSize = 256` | `YamaEngine/Rendering/WaterRenderer.cs` | 34 |
 | `FFTWaveSimulator` | `FFTWaveSimulator` | `FFTWaveSimulator(RHIDevice device, int size = WaterConstants.FFTSize, float patchSize = WaterConstants.OceanPatchSize)` | `YamaEngine/Rendering/WaterRenderer.cs` | 324 |
-| `FOV` | `CameraData` | `float FOV = 60.0f * MathF.PI / 180.0f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1767 |
+| `FOV` | `CameraData` | `float FOV = 60.0f * MathF.PI / 180.0f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1771 |
 | `FSR2Upscaler` | `FSR2Upscaler` | `FSR2Upscaler(ScreenSpaceReflectionConfig config)` | `YamaEngine/Rendering/ScreenSpaceReflections.cs` | 644 |
 | `FSR_EASU_CS` | `NeuralSuperResolution` | `const string FSR_EASU_CS =` | `YamaEngine/Rendering/NeuralSuperResolution.cs` | 480 |
 | `FSR_RCAS_PS` | `NeuralSuperResolution` | `const string FSR_RCAS_PS = SharpeningPS` | `YamaEngine/Rendering/NeuralSuperResolution.cs` | 761 |
@@ -2748,7 +2751,7 @@
 | `Far` | `ViewFrustum` | `float Far` | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 60 |
 | `FarBlurSize` | `DOFCoCCB` | `float FarBlurSize` | `YamaEngine/Rendering/DepthOfFieldEffect.cs` | 149 |
 | `FarBlurSize` | `DepthOfFieldSettings` | `float FarBlurSize` | `YamaEngine/Rendering/DepthOfFieldEffect.cs` | 85 |
-| `FarClip` | `CameraData` | `float FarClip` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1784 |
+| `FarClip` | `CameraData` | `float FarClip` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1788 |
 | `FarClip` | `FroxelCB` | `float FarClip` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 275 |
 | `FarClip` | `RenderCamera` | `float FarClip` | `YamaEngine/Rendering/RenderAbstraction.cs` | 320 |
 | `FarClip` | `VolumetricFogRenderCB` | `float FarClip` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 340 |
@@ -2762,7 +2765,7 @@
 | `FarFocusStart` | `PostProcessDoFCB` | `float FarFocusStart` | `YamaEngine/Rendering/PostProcessingStack.cs` | 173 |
 | `FarFocusStart` | `PostProcessingSettings` | `float FarFocusStart = 20.0f` | `YamaEngine/Rendering/PostProcessingStack.cs` | 52 |
 | `FarPlane` | `CSMSplitCB` | `float FarPlane` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 464 |
-| `FarPlane` | `CameraData` | `float FarPlane = 1000.0f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1766 |
+| `FarPlane` | `CameraData` | `float FarPlane = 1000.0f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1770 |
 | `FarPlane` | `CascadeData` | `float FarPlane` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 237 |
 | `FarPlane` | `ClusterForwardCB` | `float FarPlane` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 210 |
 | `FarPlane` | `ClusterForwardRendererConfig` | `float FarPlane = 500.0f` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 47 |
@@ -2780,7 +2783,7 @@
 | `FeatureTotal` | `RenderGapReport` | `int FeatureTotal` | `YamaEngine/Rendering/RenderGapAudit.cs` | 33 |
 | `FeatureWired` | `RenderGapReport` | `int FeatureWired` | `YamaEngine/Rendering/RenderGapAudit.cs` | 34 |
 | `FeedbackBuffer` | `GPUScene` | `RHIBuffer? FeedbackBuffer` | `YamaEngine/Rendering/GPUScene.cs` | 204 |
-| `FieldOfView` | `CameraData` | `float FieldOfView` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1780 |
+| `FieldOfView` | `CameraData` | `float FieldOfView` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1784 |
 | `FieldOfView` | `RenderCamera` | `float FieldOfView` | `YamaEngine/Rendering/RenderAbstraction.cs` | 318 |
 | `FilePath` | `LUT3D` | `string FilePath` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 127 |
 | `FillRenderCB` | `WaterMaterial` | `void FillRenderCB(ref WaterRenderCB cb)` | `YamaEngine/Rendering/WaterRenderer.cs` | 678 |
@@ -2825,7 +2828,7 @@
 | `FindByName` | `RenderGraphV2` | `RG2Handle FindByName(string name)` | `YamaEngine/Rendering/RenderGraphV2.cs` | 1183 |
 | `FindNearest` | `WaterManager` | `WaterBody? FindNearest(Vector3 pos)` | `YamaEngine/Rendering/WaterRendering.cs` | 172 |
 | `FindPhysicalPage` | `VSMPageTable` | `int FindPhysicalPage(int pageX, int pageY, int cascadeIndex, int mipLevel)` | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 232 |
-| `FirstArraySlice` | `RHIDSVDesc` | `int FirstArraySlice` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1828 |
+| `FirstArraySlice` | `RHIDSVDesc` | `int FirstArraySlice` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1832 |
 | `FirstChildCluster` | `MicroClusterClusterGroup` | `uint FirstChildCluster` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 64 |
 | `FirstChildClusterId` | `NaniteEnhancedCluster` | `uint FirstChildClusterId` | `YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs` | 103 |
 | `FirstCluster` | `MicroClusterPage` | `uint FirstCluster` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 313 |
@@ -2915,11 +2918,11 @@
 | `Format` | `CSMShadowMapResources` | `RHIFormat Format` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 869 |
 | `Format` | `GpuRenderTarget` | `readonly RHIFormat Format` | `YamaEngine/Rendering/GpuDeferredPipeline.cs` | 39 |
 | `Format` | `RG2ResourceDesc` | `RHIFormat Format` | `YamaEngine/Rendering/RenderGraphV2.cs` | 116 |
-| `Format` | `RHIDSVDesc` | `RHIFormat Format` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1826 |
+| `Format` | `RHIDSVDesc` | `RHIFormat Format` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1830 |
 | `Format` | `RenderGraphResourceDesc` | `RHIFormat Format = RHIFormat.R8G8B8A8_UNorm` | `YamaEngine/Rendering/RenderGraph.cs` | 57 |
 | `Format` | `RenderTargetDesc` | `RHIFormat Format` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 261 |
 | `FormationOffsets` | `CrowdGroup` | `List<Vector3> FormationOffsets` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 519 |
-| `Forward` | `CameraData` | `Vector3 Forward` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1762 |
+| `Forward` | `CameraData` | `Vector3 Forward` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1766 |
 | `ForwardRenderer` | `ForwardRenderer` | `ForwardRenderer(RHIDevice device, ForwardRendererSettings? settings = null)` | `YamaEngine/Rendering/ForwardRenderer.cs` | 252 |
 | `ForwardScatter` | `CloudCB` | `float ForwardScatter` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 154 |
 | `ForwardScattering` | `VolumetricCloudConfig` | `float ForwardScattering = 0.6f` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 76 |
@@ -2991,7 +2994,7 @@
 | `FresnelSchlickRoughness` | `BRDFUtility` | `static Vector3 FresnelSchlickRoughness(float cosTheta, Vector3 F0, float roughness)` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 142 |
 | `FresnelStrength` | `PlanarReflectionCB` | `float FresnelStrength` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 187 |
 | `FresnelStrength` | `PlanarReflectionComponent` | `float FresnelStrength` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 123 |
-| `FresnelWater` | `OceanRenderer` | `static float FresnelWater(float cosTheta)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1541 |
+| `FresnelWater` | `OceanRenderer` | `static float FresnelWater(float cosTheta)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1544 |
 | `FromAssetDatabase` | `RenderSceneBuilder` | `static RenderSceneSnapshot FromAssetDatabase(AssetDatabase assets, string sceneName = "Main")` | `YamaEngine/Rendering/RenderAbstraction.cs` | 98 |
 | `FromBurley` | `BurleyProfile` | `static SSSMaterialParams FromBurley(in BurleyProfile profile, uint materialId)` | `YamaEngine/Rendering/SubsurfaceScattering.cs` | 261 |
 | `FromCenterExtents` | `AABB` | `static AABB FromCenterExtents(Numerics.Vector3 c, Numerics.Vector3 e)` | `YamaEngine/Rendering/RenderPipeline.cs` | 55 |
@@ -3142,7 +3145,7 @@
 | `GenerateMultiBounceSamples` | `SSGISampleGenerator` | `static Vector3[][] GenerateMultiBounceSamples(int bounceCount, int samplesPerBounce)` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 185 |
 | `GenerateMultiRingKernel` | `SSAOKernelGenerator` | `static Vector4[] GenerateMultiRingKernel(int sampleCount)` | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 246 |
 | `GenerateOnSphere` | `HairAsset` | `static HairAsset GenerateOnSphere(` | `YamaEngine/Rendering/HairRenderer.cs` | 407 |
-| `GeneratePhillipsSpectrum` | `OceanRenderer` | `void GeneratePhillipsSpectrum()` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1237 |
+| `GeneratePhillipsSpectrum` | `OceanRenderer` | `void GeneratePhillipsSpectrum()` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1240 |
 | `GeneratePoissonDisc` | `ShaderLibrary` | `static float[] GeneratePoissonDisc(int count, int seed = 42)` | `YamaEngine/Rendering/HybridShading.cs` | 172 |
 | `GeneratePoissonDisk` | `ShadowKernelGenerator` | `static Vector2[] GeneratePoissonDisk(int sampleCount, float radius = 1f, int seed = 0)` | `YamaEngine/Rendering/ShadowSystem.cs` | 573 |
 | `GeneratePoissonDisk` | `ShadowSampleGenerator` | `static readonly Vector2[] PoissonDisk32 = GeneratePoissonDisk(32, 42)` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 203 |
@@ -3196,7 +3199,7 @@
 | `GeometryBufferSettings` | `HybridLightingRenderer` | `GeometryBufferSettings GeometryBufferSettings` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 136 |
 | `GeometryBufferVS` | `WorldShaders` | `const string GeometryBufferVS = CommonHeader +` | `YamaEngine/Rendering/WorldShaders.cs` | 180 |
 | `GeometryType` | `HairRenderingConfig` | `HairGeometryType GeometryType = HairGeometryType.CubicBezier` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 70 |
-| `GerstnerWave` | `OceanRenderer` | `static Vector3 GerstnerWave(` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1492 |
+| `GerstnerWave` | `OceanRenderer` | `static Vector3 GerstnerWave(` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1495 |
 | `Get` | `DecalPool` | `DecalData? Get(uint id)` | `YamaEngine/Rendering/DecalRenderer.cs` | 427 |
 | `GetActiveFormats` | `GeometryBufferResources` | `RHIFormat[] GetActiveFormats()` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 402 |
 | `GetActiveMipCount` | `MipLevel` | `int GetActiveMipCount(float spreadRadius)` | `YamaEngine/Rendering/BloomEffect.cs` | 265 |
@@ -3233,9 +3236,9 @@
 | `GetCurrentAlpha` | `DecalData` | `float GetCurrentAlpha()` | `YamaEngine/Rendering/DecalRenderer.cs` | 204 |
 | `GetDSV` | `CSMShadowMapResources` | `RHIDepthStencilView GetDSV(int cascade)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 873 |
 | `GetDSV` | `WorldRenderPipeline` | `RHIDescriptorHandle GetDSV(string name)` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 841 |
-| `GetDebugInfo` | `CascadeShadowMapRenderer` | `string GetDebugInfo()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1552 |
-| `GetDebugInfo` | `ClusterForwardRenderer` | `string GetDebugInfo()` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1179 |
-| `GetDebugInfo` | `DecalRenderer` | `string GetDebugInfo()` | `YamaEngine/Rendering/DecalRenderer.cs` | 835 |
+| `GetDebugInfo` | `CascadeShadowMapRenderer` | `string GetDebugInfo()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1556 |
+| `GetDebugInfo` | `ClusterForwardRenderer` | `string GetDebugInfo()` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1183 |
+| `GetDebugInfo` | `DecalRenderer` | `string GetDebugInfo()` | `YamaEngine/Rendering/DecalRenderer.cs` | 839 |
 | `GetDebugInfo` | `EyeRenderingSystem` | `string GetDebugInfo()` | `YamaEngine/Rendering/EyeRenderingSystem.cs` | 306 |
 | `GetDebugInfo` | `FoliageDebugVisualizer` | `string GetDebugInfo()` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2936 |
 | `GetDebugInfo` | `HairRenderingSystem` | `string GetDebugInfo()` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 817 |
@@ -3427,7 +3430,7 @@
 | `GodRaySRV` | `GodRayRenderer` | `RHIDescriptorHandle GodRaySRV` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1051 |
 | `GodRaySamples` | `AtmosphereSettings` | `int GodRaySamples = 64` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 85 |
 | `GodRayTextures` | `PipelineStage` | `(RHITexture? Occlusion, RHITexture? Scattering) GodRayTextures` | `YamaEngine/Rendering/PostProcessStack.cs` | 1317 |
-| `GodRays` | `AtmosphereRenderer` | `readonly GodRayRenderer GodRays` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1739 |
+| `GodRays` | `AtmosphereRenderer` | `readonly GodRayRenderer GodRays` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1742 |
 | `GodRays` | `LightweightLightingPipeline` | `ScreenSpaceGodRays GodRays` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 826 |
 | `GodRays` | `PostProcessProfile` | `GodRaySettings GodRays` | `YamaEngine/Rendering/PostProcessStack.cs` | 122 |
 | `GpuConstantBuffer` | `GpuConstantBuffer` | `GpuConstantBuffer(RHIDevice device, string name = "GpuConstantBuffer")` | `YamaEngine/Rendering/RenderPrimitives.cs` | 582 |
@@ -3490,7 +3493,7 @@
 | `GridWidth` | `LightweightLPV` | `int GridWidth` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 420 |
 | `GroundAlbedo` | `AtmosphericCB` | `float GroundAlbedo` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 345 |
 | `GroundAlbedo` | `AtmosphericConfig` | `float GroundAlbedo = 0.1f` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 53 |
-| `GroundAlbedo` | `SkyPrecomputeCB` | `Vector3 GroundAlbedo` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2046 |
+| `GroundAlbedo` | `SkyPrecomputeCB` | `Vector3 GroundAlbedo` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2049 |
 | `GroundColor` | `AtmosphericCB` | `Vector3 GroundColor` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 347 |
 | `GroundHeight` | `AtmosphericCB` | `float GroundHeight` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 346 |
 | `GroundHeight` | `AtmosphericConfig` | `float GroundHeight = 0.0f` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 55 |
@@ -3740,7 +3743,7 @@
 | `Id` | `VirtualGeometryCluster` | `int Id` | `YamaEngine/Rendering/VirtualGeometry.cs` | 16 |
 | `Identity` | `ASC_CDL` | `static ASC_CDL Identity` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 304 |
 | `Identity` | `Matrix3x3` | `static Matrix3x3 Identity` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 475 |
-| `Imaginary` | `Complex` | `readonly float Imaginary` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2130 |
+| `Imaginary` | `Complex` | `readonly float Imaginary` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2133 |
 | `ImportAndUpload` | `MeshImportPipeline` | `ImportedMeshResult ImportAndUpload(string filePath, bool autoLoadTextures = true)` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 167 |
 | `ImportBuffer` | `RenderGraphV2` | `RG2Handle ImportBuffer(string name, RHIBuffer buffer,` | `YamaEngine/Rendering/RenderGraphV2.cs` | 1110 |
 | `ImportResource` | `RenderGraph` | `RenderGraphResourceHandle ImportResource(string name, RHIResource resource)` | `YamaEngine/Rendering/RenderGraph.cs` | 341 |
@@ -3799,7 +3802,7 @@
 | `IndexCount` | `MeshGPUResources` | `int IndexCount` | `YamaEngine/Rendering/SceneRendererReal.cs` | 53 |
 | `IndexCount` | `MeshGpuResource` | `uint IndexCount` | `YamaEngine/Rendering/RenderPrimitives.cs` | 317 |
 | `IndexCount` | `MeshRenderResource` | `uint IndexCount` | `YamaEngine/Rendering/RenderPrimitives.cs` | 210 |
-| `IndexCount` | `RHIMesh` | `int IndexCount` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1837 |
+| `IndexCount` | `RHIMesh` | `int IndexCount` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1841 |
 | `IndexCount` | `RenderMesh` | `int IndexCount` | `YamaEngine/Rendering/RenderAbstraction.cs` | 284 |
 | `IndexCount` | `VisibilityBufferRenderer` | `int IndexCount` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 961 |
 | `IndexCount` | `VulkanRenderDevice` | `int IndexCount` | `YamaEngine/Rendering/VulkanRenderDevice.cs` | 151 |
@@ -3831,18 +3834,18 @@
 | `Init` | `TiledLightCuller` | `void Init(int screenWidth, int screenHeight)` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 235 |
 | `InitDefaultSeasonColors` | `FoliageTypeDesc` | `void InitDefaultSeasonColors()` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1067 |
 | `InitDuration` | `EngineSubsystemRegistry` | `TimeSpan InitDuration` | `YamaEngine/Rendering/WorldIntegrationHelper.cs` | 538 |
-| `InitResources` | `OITRenderer` | `void InitResources(int width, int height)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 698 |
+| `InitResources` | `OITRenderer` | `void InitResources(int width, int height)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 702 |
 | `InitialSampleCountM` | `ReSTIRCB` | `int InitialSampleCountM` | `YamaEngine/Rendering/ReSTIRDirectIllumination.cs` | 1103 |
 | `InitialSampleCountM` | `ReSTIRConfig` | `int InitialSampleCountM = 32` | `YamaEngine/Rendering/ReSTIRDirectIllumination.cs` | 36 |
 | `Initialize` | `AdvancedShadowConstants` | `void Initialize(int renderWidth, int renderHeight)` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 992 |
-| `Initialize` | `AtmosphereRenderer` | `void Initialize()` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1771 |
+| `Initialize` | `AtmosphereRenderer` | `void Initialize()` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1774 |
 | `Initialize` | `BinocularEyeRenderer` | `void Initialize(Vector3 irisColor, float pigmentation, float fiberDetail)` | `YamaEngine/Rendering/EyeRenderer.cs` | 1282 |
 | `Initialize` | `BloomPipeline` | `void Initialize(int screenWidth, int screenHeight)` | `YamaEngine/Rendering/BloomEffect.cs` | 353 |
-| `Initialize` | `CascadeShadowMapRenderer` | `void Initialize()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1057 |
+| `Initialize` | `CascadeShadowMapRenderer` | `void Initialize()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1061 |
 | `Initialize` | `ClusteredLighting` | `void Initialize(int width, int height)` | `YamaEngine/Rendering/ClusteredLighting.cs` | 152 |
 | `Initialize` | `CrowdRenderingSystem` | `void Initialize(NavigationSystem? navSystem = null, AnimationSystem? animationSystem = null)` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 715 |
 | `Initialize` | `DecalRenderResources` | `void Initialize()` | `YamaEngine/Rendering/DecalSystem.cs` | 536 |
-| `Initialize` | `DecalRenderer` | `void Initialize(int width, int height)` | `YamaEngine/Rendering/DecalRenderer.cs` | 624 |
+| `Initialize` | `DecalRenderer` | `void Initialize(int width, int height)` | `YamaEngine/Rendering/DecalRenderer.cs` | 628 |
 | `Initialize` | `DeferredComposite` | `void Initialize(int w, int h)` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 463 |
 | `Initialize` | `DeferredGpuRenderer` | `void Initialize()` | `YamaEngine/Rendering/DeferredGpuRenderer.cs` | 114 |
 | `Initialize` | `DepthOfFieldPipeline` | `void Initialize(int width, int height)` | `YamaEngine/Rendering/DepthOfFieldEffect.cs` | 465 |
@@ -4009,7 +4012,7 @@
 | `Intensity` | `FogLightCB` | `float Intensity` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 310 |
 | `Intensity` | `ForwardPointLight` | `float Intensity` | `YamaEngine/Rendering/ForwardRenderer.cs` | 128 |
 | `Intensity` | `GPULight` | `float Intensity` | `YamaEngine/Rendering/ClusteredLighting.cs` | 47 |
-| `Intensity` | `GodRayCB` | `float Intensity` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1709 |
+| `Intensity` | `GodRayCB` | `float Intensity` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1712 |
 | `Intensity` | `GodRaySettings` | `float Intensity` | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 365 |
 | `Intensity` | `LensDirtTexture` | `float Intensity` | `YamaEngine/Rendering/LensFlareSystem.cs` | 219 |
 | `Intensity` | `LensFlareComponent` | `float Intensity` | `YamaEngine/Rendering/LensFlareSystem.cs` | 190 |
@@ -4092,7 +4095,7 @@
 | `InvResolution` | `DecalPoolCB` | `Vector2 InvResolution` | `YamaEngine/Rendering/DecalRenderer.cs` | 246 |
 | `InvResolution` | `EyeRenderingCB` | `Vector2 InvResolution` | `YamaEngine/Rendering/EyeRenderingSystem.cs` | 223 |
 | `InvResolution` | `ForwardShadingCB` | `Vector2 InvResolution` | `YamaEngine/Rendering/ForwardRenderer.cs` | 106 |
-| `InvResolution` | `GodRayCB` | `Vector2 InvResolution` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1717 |
+| `InvResolution` | `GodRayCB` | `Vector2 InvResolution` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1720 |
 | `InvResolution` | `HZBConstants` | `Vector2 InvResolution` | `YamaEngine/Rendering/GPUScene.cs` | 133 |
 | `InvResolution` | `HairRenderingCB` | `Vector2 InvResolution` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 659 |
 | `InvResolution` | `HiZTraceCB` | `Vector2 InvResolution` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 867 |
@@ -4143,7 +4146,7 @@
 | `InvViewMatrix` | `PathTracerCB` | `Matrix4x4 InvViewMatrix` | `YamaEngine/Rendering/PathTracer.cs` | 448 |
 | `InvViewMatrix` | `RTReflectionConstants` | `Matrix4x4 InvViewMatrix` | `YamaEngine/Rendering/RayTracingReflections.cs` | 356 |
 | `InvViewProj` | `CloudCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 132 |
-| `InvViewProj` | `CloudMarchCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1681 |
+| `InvViewProj` | `CloudMarchCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1684 |
 | `InvViewProj` | `ClusterForwardCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 204 |
 | `InvViewProj` | `ColorGradingCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 1125 |
 | `InvViewProj` | `DecalCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/DecalRenderer.cs` | 230 |
@@ -4161,12 +4164,12 @@
 | `InvViewProj` | `RTShadowCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/RayTracedShadows.cs` | 246 |
 | `InvViewProj` | `SSAOCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 488 |
 | `InvViewProj` | `SSGICB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 201 |
-| `InvViewProj` | `SkyRenderCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2062 |
+| `InvViewProj` | `SkyRenderCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2065 |
 | `InvViewProj` | `TAACB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/TemporalAntiAliasing.cs` | 60 |
 | `InvViewProj` | `VisibilityRenderCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 1400 |
 | `InvViewProj` | `VolumetricFogCB` | `Matrix4x4 InvViewProj` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 254 |
 | `InvViewProjMatrix` | `AttributeDecodeCB` | `Matrix4x4 InvViewProjMatrix` | `YamaEngine/Rendering/SoftwareRasterizer.cs` | 172 |
-| `InvViewProjMatrix` | `CameraData` | `Matrix4x4 InvViewProjMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1773 |
+| `InvViewProjMatrix` | `CameraData` | `Matrix4x4 InvViewProjMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1777 |
 | `InvViewProjMatrix` | `LumenConstants` | `Matrix4x4 InvViewProjMatrix` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 1018 |
 | `InvViewProjMatrix` | `MicroClusterFrameConstants` | `Matrix4x4 InvViewProjMatrix` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 1126 |
 | `InvViewProjMatrix` | `TSRAccumCB` | `Matrix4x4 InvViewProjMatrix` | `YamaEngine/Rendering/TemporalSuperResolution.cs` | 133 |
@@ -4178,7 +4181,7 @@
 | `InvViewProjection` | `WaterRenderCB` | `Matrix4x4 InvViewProjection` | `YamaEngine/Rendering/WaterRenderer.cs` | 138 |
 | `InvViewProjectionMatrix` | `DeferredRenderCB` | `Matrix4x4 InvViewProjectionMatrix` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 69 |
 | `InvWorld` | `GeometryBufferObjectCB` | `Matrix4x4 InvWorld` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 180 |
-| `InvWorld` | `RenderObjectCB` | `Matrix4x4 InvWorld` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 951 |
+| `InvWorld` | `RenderObjectCB` | `Matrix4x4 InvWorld` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 955 |
 | `InvWorldMatrix` | `VisibilityInstanceData` | `Matrix4x4 InvWorldMatrix` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 61 |
 | `Invalid` | `PageTableEntry` | `static PageTableEntry Invalid` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 253 |
 | `InvalidPhysicalPage` | `VSMConstants` | `const uint InvalidPhysicalPage = 0xFFFu; // 4095` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 65 |
@@ -4242,7 +4245,7 @@
 | `IsElliptical` | `ResolutionRegion` | `bool IsElliptical = true` | `YamaEngine/Rendering/MultiResolutionRenderer.cs` | 47 |
 | `IsEmpty` | `VisibilityBufferPixel` | `readonly bool IsEmpty` | `YamaEngine/Rendering/SoftwareRasterizer.cs` | 60 |
 | `IsEnabled` | `BaseRenderPass` | `virtual bool IsEnabled` | `YamaEngine/Rendering/RenderPipeline.cs` | 187 |
-| `IsEnabled` | `OITRenderer` | `bool IsEnabled` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 688 |
+| `IsEnabled` | `OITRenderer` | `bool IsEnabled` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 692 |
 | `IsEnabled` | `PostProcessProfile` | `bool IsEnabled(PostProcessEffectType type)` | `YamaEngine/Rendering/PostProcessStack.cs` | 129 |
 | `IsEnabled` | `PostProcessVolume` | `bool IsEnabled` | `YamaEngine/Rendering/PostProcessVolume.cs` | 644 |
 | `IsEnabled` | `ZPrePassRenderer` | `bool IsEnabled` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 516 |
@@ -4300,13 +4303,13 @@
 | `IsResident` | `MicroClusterPageTable` | `bool IsResident(uint logicalPageId)` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 243 |
 | `IsRoot` | `NaniteEnhancedCluster` | `readonly bool IsRoot` | `YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs` | 121 |
 | `IsShadercAvailable` | `GpuShaderCompiler` | `static bool IsShadercAvailable` | `YamaEngine/Rendering/GpuShaderCompiler.cs` | 49 |
-| `IsSkinned` | `RenderMeshInstance` | `bool IsSkinned = false` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 941 |
+| `IsSkinned` | `RenderMeshInstance` | `bool IsSkinned = false` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 945 |
 | `IsSkinned` | `RenderableItem` | `bool IsSkinned = false` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 411 |
 | `IsSubsystemInitialized` | `EngineSubsystemRegistry` | `bool IsSubsystemInitialized(string name)` | `YamaEngine/Rendering/WorldIntegrationHelper.cs` | 866 |
 | `IsSun` | `CelestialDiskCB` | `int IsSun` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 258 |
 | `IsSupported` | `MeshShaderPipeline` | `bool IsSupported` | `YamaEngine/Rendering/MeshShaderPipeline.cs` | 81 |
 | `IsTransparent` | `MaterialProperties` | `bool IsTransparent` | `YamaEngine/Rendering/MaterialSystem.cs` | 118 |
-| `IsTransparent` | `RenderMeshInstance` | `bool IsTransparent = false` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 940 |
+| `IsTransparent` | `RenderMeshInstance` | `bool IsTransparent = false` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 944 |
 | `IsTwoSided` | `RenderableItem` | `bool IsTwoSided = false` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 412 |
 | `IsTwoSided` | `TLASInstance` | `bool IsTwoSided = false` | `YamaEngine/Rendering/RayTracedShadows.cs` | 215 |
 | `IsUnderwater` | `WaterBody` | `Vector3 Position; public bool Visible, IsUnderwater` | `YamaEngine/Rendering/WaterRendering.cs` | 103 |
@@ -4422,7 +4425,7 @@
 | `LastAverageFilterRadius` | `PCSSFilter` | `float LastAverageFilterRadius` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 415 |
 | `LastComputeTimeMs` | `ScreenSpaceAmbientOcclusion` | `double LastComputeTimeMs` | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 614 |
 | `LastCoverage` | `MeshShaderDebugMode` | `uint8 LastCoverage` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 168 |
-| `LastDecalCount` | `DecalRenderer` | `int LastDecalCount` | `YamaEngine/Rendering/DecalRenderer.cs` | 589 |
+| `LastDecalCount` | `DecalRenderer` | `int LastDecalCount` | `YamaEngine/Rendering/DecalRenderer.cs` | 593 |
 | `LastFilterTimeMs` | `ShadowFilteringSystem` | `float LastFilterTimeMs` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 1183 |
 | `LastFrameBatchCount` | `CrowdRenderingSystem` | `int LastFrameBatchCount` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 684 |
 | `LastFrameBatches` | `CrowdRenderStats` | `int LastFrameBatches` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 1243 |
@@ -4435,16 +4438,16 @@
 | `LastPass` | `RG2ResourceEntry` | `int LastPass = int.MinValue` | `YamaEngine/Rendering/RenderGraphV2.cs` | 451 |
 | `LastPass` | `RenderGraphResourceLifetime` | `int LastPass` | `YamaEngine/Rendering/RenderGraph.cs` | 209 |
 | `LastRecord` | `GpuPipelineBridge` | `static GpuPassRecord? LastRecord` | `YamaEngine/Rendering/GpuDeferredPipeline.cs` | 564 |
-| `LastRenderTimeMs` | `DecalRenderer` | `float LastRenderTimeMs` | `YamaEngine/Rendering/DecalRenderer.cs` | 592 |
+| `LastRenderTimeMs` | `DecalRenderer` | `float LastRenderTimeMs` | `YamaEngine/Rendering/DecalRenderer.cs` | 596 |
 | `LastRenderTimeMs` | `RayTracedShadowRenderer` | `float LastRenderTimeMs` | `YamaEngine/Rendering/RayTracedShadows.cs` | 761 |
 | `LastRenderedStrands` | `HairRenderingSystem` | `int LastRenderedStrands` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 694 |
 | `LastScreenMaxX` | `MeshShaderDebugMode` | `uint8 LastScreenMaxX` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 164 |
 | `LastScreenMaxY` | `MeshShaderDebugMode` | `uint8 LastScreenMaxY` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 165 |
 | `LastScreenMinX` | `MeshShaderDebugMode` | `uint8 LastScreenMinX` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 162 |
 | `LastScreenMinY` | `MeshShaderDebugMode` | `uint8 LastScreenMinY` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 163 |
-| `LastShadowRenderTimeMs` | `CascadeShadowMapRenderer` | `float LastShadowRenderTimeMs` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1043 |
+| `LastShadowRenderTimeMs` | `CascadeShadowMapRenderer` | `float LastShadowRenderTimeMs` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1047 |
 | `LastSoftwareRasterClusterCount` | `MicroClusterCullResult` | `int LastSoftwareRasterClusterCount` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 686 |
-| `LastStats` | `ClusterForwardRenderer` | `ClusterForwardStats LastStats` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1003 |
+| `LastStats` | `ClusterForwardRenderer` | `ClusterForwardStats LastStats` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1007 |
 | `LastStats` | `GeometryBufferGenerator` | `GeometryBufferStats LastStats` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 587 |
 | `LastStats` | `LightResolveProcessor` | `LightResolveStats LastStats` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 353 |
 | `LastTimeMs` | `AtmosphericScattering` | `double LastTimeMs` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 397 |
@@ -4500,7 +4503,7 @@
 | `LightBeamSamples` | `LightweightLightingConfig` | `int LightBeamSamples = 16` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 87 |
 | `LightBounds` | `SceneRenderData` | `Sphere[] LightBounds = Array.Empty<Sphere>()` | `YamaEngine/Rendering/RenderPipeline.cs` | 267 |
 | `LightBuffer` | `ClusteredLighting` | `RHIBuffer? LightBuffer` | `YamaEngine/Rendering/ClusteredLighting.cs` | 141 |
-| `LightColor` | `CascadeShadowMapRenderer` | `Vector3 LightColor` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1038 |
+| `LightColor` | `CascadeShadowMapRenderer` | `Vector3 LightColor` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1042 |
 | `LightColor` | `EyeRenderingCB` | `Vector3 LightColor` | `YamaEngine/Rendering/EyeRenderingSystem.cs` | 209 |
 | `LightColor` | `FrameConstants` | `Vector4 LightColor` | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 48 |
 | `LightColor` | `HairRenderCB` | `Vector3 LightColor` | `YamaEngine/Rendering/HairRenderer.cs` | 1346 |
@@ -4534,8 +4537,8 @@
 | `LightDir` | `ReSTIRSample` | `Vector3 LightDir` | `YamaEngine/Rendering/RayTracedShadows.cs` | 429 |
 | `LightDir` | `SSSTransmissionCB` | `Vector3 LightDir` | `YamaEngine/Rendering/SubsurfaceScattering.cs` | 388 |
 | `LightDir` | `SkinRenderingCB` | `Vector3 LightDir` | `YamaEngine/Rendering/SkinRenderingSystem.cs` | 269 |
-| `LightDirection` | `CameraData` | `Vector3 LightDirection` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1769 |
-| `LightDirection` | `CascadeShadowMapRenderer` | `Vector3 LightDirection` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1033 |
+| `LightDirection` | `CameraData` | `Vector3 LightDirection` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1773 |
+| `LightDirection` | `CascadeShadowMapRenderer` | `Vector3 LightDirection` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1037 |
 | `LightDirection` | `DirectionalVSM` | `Vector3 LightDirection` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 735 |
 | `LightDirection` | `FrameConstants` | `Vector3 LightDirection` | `YamaEngine/Rendering/BuiltinShaders.cs` | 36 |
 | `LightDirection` | `FrameConstants` | `Vector3 LightDirection` | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 46 |
@@ -4564,7 +4567,7 @@
 | `LightIndexList` | `ClusterCompactResult` | `uint[]? LightIndexList` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 501 |
 | `LightIndexList` | `TiledLightCuller` | `uint[] LightIndexList` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 231 |
 | `LightIndices` | `ClusterDeferredLightCuller` | `uint[] LightIndices` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 293 |
-| `LightIntensity` | `CascadeShadowMapRenderer` | `float LightIntensity` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1039 |
+| `LightIntensity` | `CascadeShadowMapRenderer` | `float LightIntensity` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1043 |
 | `LightIntensity` | `EyeRenderingCB` | `float LightIntensity` | `YamaEngine/Rendering/EyeRenderingSystem.cs` | 208 |
 | `LightIntensity` | `HairRenderingCB` | `float LightIntensity` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 645 |
 | `LightIntensity` | `RTShadowCB` | `float LightIntensity` | `YamaEngine/Rendering/RayTracedShadows.cs` | 253 |
@@ -4730,7 +4733,7 @@
 | `MSMUse4thMoment` | `ShadowFilterConfig` | `bool MSMUse4thMoment = true` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 113 |
 | `MSMWeights3` | `ShadowSampleGenerator` | `static readonly float[] MSMWeights3 =` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 266 |
 | `MSMWeights4` | `ShadowSampleGenerator` | `static readonly float[] MSMWeights4 =` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 256 |
-| `Magnitude` | `Complex` | `float Magnitude` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2141 |
+| `Magnitude` | `Complex` | `float Magnitude` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2144 |
 | `Magnitude` | `StarPoint` | `float Magnitude` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 443 |
 | `MainCameraPosition` | `PlanarReflectionSystem` | `Vector3 MainCameraPosition` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 930 |
 | `MainProj` | `PlanarReflectionSystem` | `Matrix4x4 MainProj` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 928 |
@@ -4762,7 +4765,7 @@
 | `Material` | `MaterialLayer` | `AdvancedMaterialParameters Material` | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 734 |
 | `Material` | `RenderItem` | `MaterialAsset? Material` | `YamaEngine/Rendering/RenderPrimitives.cs` | 1100 |
 | `Material` | `RenderMesh` | `RenderMaterial Material` | `YamaEngine/Rendering/RenderAbstraction.cs` | 275 |
-| `Material` | `RenderMeshInstance` | `PBRMaterial? Material` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 934 |
+| `Material` | `RenderMeshInstance` | `PBRMaterial? Material` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 938 |
 | `Material` | `RenderSkinnedMesh` | `RenderMaterial Material` | `YamaEngine/Rendering/RenderAbstraction.cs` | 298 |
 | `Material` | `WaterRenderer` | `WaterMaterial Material` | `YamaEngine/Rendering/WaterRenderer.cs` | 1235 |
 | `MaterialAsset` | `MaterialAsset` | `MaterialAsset()` | `YamaEngine/Rendering/MaterialSystem.cs` | 184 |
@@ -4777,9 +4780,9 @@
 | `MaterialID` | `MeshShaderDebugMode` | `uint16 MaterialID` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 171 |
 | `MaterialID` | `VisibilityInstanceData` | `uint MaterialID` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 73 |
 | `MaterialId` | `GeometryBufferObjectCB` | `uint MaterialId` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 184 |
-| `MaterialId` | `PBRMaterial` | `int MaterialId` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 925 |
+| `MaterialId` | `PBRMaterial` | `int MaterialId` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 929 |
 | `MaterialId` | `RefractionMaterial` | `uint MaterialId` | `YamaEngine/Rendering/RayTracingReflections.cs` | 332 |
-| `MaterialId` | `RenderObjectCB` | `int MaterialId` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 955 |
+| `MaterialId` | `RenderObjectCB` | `int MaterialId` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 959 |
 | `MaterialId` | `SSSMaterialParams` | `uint MaterialId` | `YamaEngine/Rendering/SubsurfaceScattering.cs` | 60 |
 | `MaterialIdMask` | `SSSConstantsCB` | `uint MaterialIdMask` | `YamaEngine/Rendering/SubsurfaceScattering.cs` | 406 |
 | `MaterialIndex` | `DecalComponent` | `int MaterialIndex` | `YamaEngine/Rendering/DecalSystem.cs` | 90 |
@@ -4802,7 +4805,7 @@
 | `MaterialVariantIndex` | `CrowdAgentProxy` | `int MaterialVariantIndex` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 267 |
 | `MaterialVariantIndices` | `MassEntityChunk` | `readonly int[] MaterialVariantIndices = new int[ChunkCapacity]` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 105 |
 | `MaterialVariants` | `CrowdVariantConfig` | `List<string> MaterialVariants` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 325 |
-| `Materials` | `DecalRenderer` | `IReadOnlyList<DecalMaterial> Materials` | `YamaEngine/Rendering/DecalRenderer.cs` | 595 |
+| `Materials` | `DecalRenderer` | `IReadOnlyList<DecalMaterial> Materials` | `YamaEngine/Rendering/DecalRenderer.cs` | 599 |
 | `Materials` | `ImportedMeshResult` | `List<ImportedMaterial> Materials` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 64 |
 | `Max` | `AABB` | `Numerics.Vector3 Min, Max` | `YamaEngine/Rendering/RenderPipeline.cs` | 48 |
 | `Max` | `BoundingBox` | `Vector3 Max` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 306 |
@@ -4827,7 +4830,7 @@
 | `MaxCascades` | `ShadowSettings` | `int MaxCascades` | `YamaEngine/Rendering/ShadowSystem.cs` | 94 |
 | `MaxDecals` | `DecalPool` | `int MaxDecals` | `YamaEngine/Rendering/DecalRenderer.cs` | 390 |
 | `MaxDecals` | `DecalPoolCB` | `int MaxDecals` | `YamaEngine/Rendering/DecalRenderer.cs` | 248 |
-| `MaxDecals` | `DecalRenderer` | `int MaxDecals` | `YamaEngine/Rendering/DecalRenderer.cs` | 586 |
+| `MaxDecals` | `DecalRenderer` | `int MaxDecals` | `YamaEngine/Rendering/DecalRenderer.cs` | 590 |
 | `MaxDepth` | `PathTracerAccelerationStructure` | `int MaxDepth` | `YamaEngine/Rendering/PathTracer.cs` | 188 |
 | `MaxDepth` | `PathTracerBVHBuildResult` | `int MaxDepth` | `YamaEngine/Rendering/PathTracerBVHBuilder.cs` | 36 |
 | `MaxDepth` | `ProbeFieldSparseVoxelOctree` | `int MaxDepth` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 768 |
@@ -4843,7 +4846,7 @@
 | `MaxExposure` | `PostProcessingSettings` | `float MaxExposure = 8.0f` | `YamaEngine/Rendering/PostProcessingStack.cs` | 34 |
 | `MaxFoamDensity` | `WaterConstants` | `const float MaxFoamDensity = 1.0f` | `YamaEngine/Rendering/WaterRenderer.cs` | 46 |
 | `MaxFoliageTypes` | `FoliageConstants` | `const int MaxFoliageTypes = 128` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 39 |
-| `MaxFragmentsPerPixel` | `OITRenderer` | `int MaxFragmentsPerPixel` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 689 |
+| `MaxFragmentsPerPixel` | `OITRenderer` | `int MaxFragmentsPerPixel` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 693 |
 | `MaxGazeAngle` | `EyeComponent` | `float MaxGazeAngle` | `YamaEngine/Rendering/EyeRenderer.cs` | 170 |
 | `MaxGrassBillboards` | `VegetationConstants` | `const int MaxGrassBillboards = 1 << 22; // ~400 万` | `YamaEngine/Rendering/VegetationSystem.cs` | 42 |
 | `MaxGrassInstances` | `FoliageConstants` | `const int MaxGrassInstances = 1 << 22; // 400 万` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 45 |
@@ -4997,7 +5000,7 @@
 | `Mesh` | `DemoMesh` | `EditableMesh Mesh` | `YamaEngine/Rendering/DemoSceneGenerator.cs` | 532 |
 | `Mesh` | `ImportedMeshResult` | `EditableMesh? Mesh` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 49 |
 | `Mesh` | `RenderItem` | `MeshRenderResource Mesh` | `YamaEngine/Rendering/RenderPrimitives.cs` | 1091 |
-| `Mesh` | `RenderMeshInstance` | `RenderMesh? Mesh` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 933 |
+| `Mesh` | `RenderMeshInstance` | `RenderMesh? Mesh` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 937 |
 | `Mesh` | `RenderSkinnedMesh` | `EditableMesh? Mesh` | `YamaEngine/Rendering/RenderAbstraction.cs` | 295 |
 | `Mesh` | `RenderableItem` | `RHIMesh? Mesh` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 403 |
 | `MeshAssetPath` | `GpuDrawCandidate` | `string MeshAssetPath` | `YamaEngine/Rendering/AdvancedVisibility.cs` | 110 |
@@ -5063,7 +5066,7 @@
 | `MetallicBias` | `GeometryBufferGenCB` | `float MetallicBias` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 169 |
 | `MetallicScale` | `GeometryBufferConfig` | `float MetallicScale = 1.0f` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 307 |
 | `MetallicScale` | `GeometryBufferGenCB` | `float MetallicScale` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 170 |
-| `MetallicTexture` | `PBRMaterial` | `RHITexture? MetallicTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 920 |
+| `MetallicTexture` | `PBRMaterial` | `RHITexture? MetallicTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 924 |
 | `MetallicTexturePath` | `ImportedMaterial` | `string? MetallicTexturePath` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 104 |
 | `Metalness` | `GeometryBufferPixel` | `float Metalness` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 149 |
 | `Method` | `AmbientOcclusionSettings` | `AOMethod Method = AOMethod.SSAO` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 38 |
@@ -5090,7 +5093,7 @@
 | `Midtones` | `ColorGradingSettings` | `Vector3 Midtones` | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 445 |
 | `MieAbsorption` | `AtmosphereSettings` | `float MieAbsorption = 1.2e-6f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 39 |
 | `MieAbsorption` | `SkyAtmosphereConfig` | `float MieAbsorption = 1.2e-6f` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 110 |
-| `MieAbsorption` | `SkyPrecomputeCB` | `float MieAbsorption` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2040 |
+| `MieAbsorption` | `SkyPrecomputeCB` | `float MieAbsorption` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2043 |
 | `MieAbsorptionCoeff` | `AtmosphericConfig` | `float MieAbsorptionCoeff = 0.1f` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 70 |
 | `MieCoefficient` | `AtmosphericScatteringApprox` | `float MieCoefficient` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 583 |
 | `MieDensity` | `AtmosphericCB` | `float MieDensity` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 356 |
@@ -5104,18 +5107,18 @@
 | `MiePhaseG` | `AtmosphereSettings` | `float MiePhaseG = 0.758f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 41 |
 | `MiePhaseG` | `ProceduralSkyCB` | `float MiePhaseG` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 212 |
 | `MiePhaseG` | `SkyAtmosphereConfig` | `float MiePhaseG = 0.758f` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 112 |
-| `MiePhaseG` | `SkyPrecomputeCB` | `float MiePhaseG` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2042 |
+| `MiePhaseG` | `SkyPrecomputeCB` | `float MiePhaseG` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2045 |
 | `MieScaleHeight` | `AtmosphereSettings` | `float MieScaleHeight = 1200f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 31 |
 | `MieScaleHeight` | `CubemapBakeCB` | `float MieScaleHeight` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 296 |
 | `MieScaleHeight` | `ProceduralSkyCB` | `float MieScaleHeight` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 206 |
 | `MieScaleHeight` | `SkyAtmosphereConfig` | `float MieScaleHeight = 1200f` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 102 |
-| `MieScaleHeight` | `SkyPrecomputeCB` | `float MieScaleHeight` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2034 |
+| `MieScaleHeight` | `SkyPrecomputeCB` | `float MieScaleHeight` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2037 |
 | `MieScatter` | `AtmosphericCB` | `Vector3 MieScatter` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 351 |
 | `MieScattering` | `AtmosphereSettings` | `float MieScattering = 21e-6f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 37 |
 | `MieScattering` | `CubemapBakeCB` | `float MieScattering` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 300 |
 | `MieScattering` | `ProceduralSkyCB` | `float MieScattering` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 210 |
 | `MieScattering` | `SkyAtmosphereConfig` | `float MieScattering = 21e-6f` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 108 |
-| `MieScattering` | `SkyPrecomputeCB` | `float MieScattering` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2038 |
+| `MieScattering` | `SkyPrecomputeCB` | `float MieScattering` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2041 |
 | `MieScatteringCoeff` | `AtmosphericConfig` | `float MieScatteringCoeff = 1.0f` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 69 |
 | `MilkyWayIntensity` | `StarPoint` | `float MilkyWayIntensity = 0.6f` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 470 |
 | `MilkyWayIntensity` | `StarfieldCB` | `float MilkyWayIntensity` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 236 |
@@ -5247,7 +5250,7 @@
 | `MultiScatterStrength` | `SkyAtmosphereConfig` | `float MultiScatterStrength = 1.0f` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 126 |
 | `MultiScatteringBounces` | `VolumetricCloudConfig` | `float MultiScatteringBounces = 2` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 74 |
 | `MultipleScatteringIterations` | `HairRenderingConfig` | `int MultipleScatteringIterations = 3` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 97 |
-| `N` | `OceanRenderer` | `readonly int N` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1214 |
+| `N` | `OceanRenderer` | `readonly int N` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1217 |
 | `NDCToScreen` | `SoftwareRasterizer` | `Vector3 NDCToScreen(Vector3 ndc)` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 312 |
 | `NORMAL` | `PBRVertex` | `Vector3 Normal;      // 12 bytes, semantic: NORMAL` | `YamaEngine/Rendering/RenderPrimitives.cs` | 115 |
 | `NORMAL` | `RenderVertex` | `Vector3 Normal;     // offset 12, 12 bytes, semantic: NORMAL` | `YamaEngine/Rendering/RenderPrimitives.cs` | 53 |
@@ -5283,8 +5286,8 @@
 | `Name` | `RG2Pass` | `string Name` | `YamaEngine/Rendering/RenderGraphV2.cs` | 267 |
 | `Name` | `RG2ResourceDesc` | `string Name` | `YamaEngine/Rendering/RenderGraphV2.cs` | 114 |
 | `Name` | `RG2ResourceEntry` | `string Name = ""` | `YamaEngine/Rendering/RenderGraphV2.cs` | 446 |
-| `Name` | `RHIConstantBuffer` | `override string Name` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1806 |
-| `Name` | `RHIStructuredBuffer` | `override string Name` | `YamaEngine/Rendering/DecalRenderer.cs` | 875 |
+| `Name` | `RHIConstantBuffer` | `override string Name` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1810 |
+| `Name` | `RHIStructuredBuffer` | `override string Name` | `YamaEngine/Rendering/DecalRenderer.cs` | 879 |
 | `Name` | `ReflectionProbe` | `string Name` | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 779 |
 | `Name` | `RenderCamera` | `string Name` | `YamaEngine/Rendering/RenderAbstraction.cs` | 316 |
 | `Name` | `RenderGapItem` | `string Name` | `YamaEngine/Rendering/RenderGapAudit.cs` | 23 |
@@ -5294,7 +5297,7 @@
 | `Name` | `RenderItem` | `string Name` | `YamaEngine/Rendering/RenderPrimitives.cs` | 1106 |
 | `Name` | `RenderLight` | `string Name` | `YamaEngine/Rendering/RenderAbstraction.cs` | 328 |
 | `Name` | `RenderMesh` | `string Name` | `YamaEngine/Rendering/RenderAbstraction.cs` | 272 |
-| `Name` | `RenderMeshInstance` | `string Name = ""` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 932 |
+| `Name` | `RenderMeshInstance` | `string Name = ""` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 936 |
 | `Name` | `RenderPassConfig` | `string Name` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 65 |
 | `Name` | `RenderResource` | `string Name` | `YamaEngine/EngineSubsystemScaffold.cs` | 396 |
 | `Name` | `RenderSceneSnapshot` | `string Name` | `YamaEngine/Rendering/RenderAbstraction.cs` | 261 |
@@ -5321,7 +5324,7 @@
 | `Near` | `ViewFrustum` | `float Near` | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 58 |
 | `NearBlurSize` | `DOFCoCCB` | `float NearBlurSize` | `YamaEngine/Rendering/DepthOfFieldEffect.cs` | 148 |
 | `NearBlurSize` | `DepthOfFieldSettings` | `float NearBlurSize` | `YamaEngine/Rendering/DepthOfFieldEffect.cs` | 78 |
-| `NearClip` | `CameraData` | `float NearClip` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1782 |
+| `NearClip` | `CameraData` | `float NearClip` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1786 |
 | `NearClip` | `FroxelCB` | `float NearClip` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 273 |
 | `NearClip` | `RenderCamera` | `float NearClip` | `YamaEngine/Rendering/RenderAbstraction.cs` | 319 |
 | `NearClip` | `VolumetricFogRenderCB` | `float NearClip` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 338 |
@@ -5335,7 +5338,7 @@
 | `NearFocusStart` | `PostProcessDoFCB` | `float NearFocusStart` | `YamaEngine/Rendering/PostProcessingStack.cs` | 172 |
 | `NearFocusStart` | `PostProcessingSettings` | `float NearFocusStart = 2.0f` | `YamaEngine/Rendering/PostProcessingStack.cs` | 50 |
 | `NearPlane` | `CSMSplitCB` | `float NearPlane` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 463 |
-| `NearPlane` | `CameraData` | `float NearPlane = 0.1f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1765 |
+| `NearPlane` | `CameraData` | `float NearPlane = 0.1f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1769 |
 | `NearPlane` | `CameraMotionData` | `float NearPlane` | `YamaEngine/Rendering/MotionBlurSystem.cs` | 79 |
 | `NearPlane` | `CascadeData` | `float NearPlane` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 234 |
 | `NearPlane` | `CloudCB` | `float NearPlane` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 134 |
@@ -5358,7 +5361,7 @@
 | `Nodes` | `PathTracerBVHBuildResult` | `PathTracerBVHNode[] Nodes = Array.Empty<PathTracerBVHNode>()` | `YamaEngine/Rendering/PathTracerBVHBuilder.cs` | 28 |
 | `Noise` | `FilmGrainEffect` | `static float Noise(Vector2 uv, float time)` | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 268 |
 | `Noise2D` | `WindFieldCalculator` | `static float Noise2D(float x, float y)` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 545 |
-| `NoiseGen` | `AtmosphereRenderer` | `readonly CloudNoiseGenerator NoiseGen` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1733 |
+| `NoiseGen` | `AtmosphereRenderer` | `readonly CloudNoiseGenerator NoiseGen` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1736 |
 | `NoiseIntensity` | `VolumetricFogCB` | `float NoiseIntensity` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 273 |
 | `NoiseIntensity` | `VolumetricFogConfig` | `float NoiseIntensity = 0.5f` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 88 |
 | `NoiseOctaves` | `CloudCB` | `int NoiseOctaves` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 162 |
@@ -5429,7 +5432,7 @@
 | `NormalTexture` | `DecalData` | `RHITexture? NormalTexture` | `YamaEngine/Rendering/DecalRenderer.cs` | 99 |
 | `NormalTexture` | `DecalMaterial` | `RHITexture? NormalTexture` | `YamaEngine/Rendering/DecalSystem.cs` | 60 |
 | `NormalTexture` | `MeshImportPipeline` | `string NormalTexture = string.Empty` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 1118 |
-| `NormalTexture` | `PBRMaterial` | `RHITexture? NormalTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 918 |
+| `NormalTexture` | `PBRMaterial` | `RHITexture? NormalTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 922 |
 | `NormalTexture` | `VertexAnimationTexture` | `RHITexture? NormalTexture` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 554 |
 | `NormalTexturePath` | `ImportedMaterial` | `string? NormalTexturePath` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 98 |
 | `NormalTolerance` | `SSGICB` | `float NormalTolerance` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 214 |
@@ -5449,7 +5452,7 @@
 | `Num32BitValues` | `MaterialConstants` | `const uint Num32BitValues = 16` | `YamaEngine/Rendering/RenderPrimitives.cs` | 187 |
 | `Num32BitValues` | `WorldConstants` | `const uint Num32BitValues = 60` | `YamaEngine/Rendering/RenderPrimitives.cs` | 156 |
 | `OITMaxPixels` | `ClusterForwardRendererConfig` | `int OITMaxPixels = 4` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 69 |
-| `OITRenderer` | `OITRenderer` | `OITRenderer(RHIDevice device)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 691 |
+| `OITRenderer` | `OITRenderer` | `OITRenderer(RHIDevice device)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 695 |
 | `ORMAtlas` | `ImposterBakeResult` | `RHITexture? ORMAtlas` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 734 |
 | `ORMStrength` | `DecalData` | `float ORMStrength = 1.0f` | `YamaEngine/Rendering/DecalRenderer.cs` | 114 |
 | `ORMTexture` | `DecalData` | `RHITexture? ORMTexture` | `YamaEngine/Rendering/DecalRenderer.cs` | 102 |
@@ -5459,8 +5462,8 @@
 | `ObjectId` | `RenderCamera` | `Guid ObjectId` | `YamaEngine/Rendering/RenderAbstraction.cs` | 315 |
 | `ObjectId` | `RenderLight` | `Guid ObjectId` | `YamaEngine/Rendering/RenderAbstraction.cs` | 327 |
 | `ObjectId` | `RenderMesh` | `Guid ObjectId` | `YamaEngine/Rendering/RenderAbstraction.cs` | 271 |
-| `ObjectId` | `RenderMeshInstance` | `int ObjectId` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 942 |
-| `ObjectId` | `RenderObjectCB` | `int ObjectId` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 954 |
+| `ObjectId` | `RenderMeshInstance` | `int ObjectId` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 946 |
+| `ObjectId` | `RenderObjectCB` | `int ObjectId` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 958 |
 | `ObjectId` | `RenderSkinnedMesh` | `Guid ObjectId` | `YamaEngine/Rendering/RenderAbstraction.cs` | 292 |
 | `ObjectId` | `RenderableItem` | `uint ObjectId` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 402 |
 | `ObjectMass` | `BuoyancyCB` | `float ObjectMass` | `YamaEngine/Rendering/WaterRenderer.cs` | 264 |
@@ -5472,13 +5475,13 @@
 | `OcclusionCulled` | `MeshletCullReason` | `int OcclusionCulled` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 1138 |
 | `OcclusionSampleRadius` | `LensFlareComponent` | `float OcclusionSampleRadius` | `YamaEngine/Rendering/LensFlareSystem.cs` | 205 |
 | `OcclusionStrength` | `MaterialProperties` | `float OcclusionStrength` | `YamaEngine/Rendering/MaterialSystem.cs` | 112 |
-| `Ocean` | `AtmosphereRenderer` | `readonly OceanRenderer Ocean` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1741 |
+| `Ocean` | `AtmosphereRenderer` | `readonly OceanRenderer Ocean` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1744 |
 | `OceanAmplitude` | `AtmosphereSettings` | `float OceanAmplitude = 1.0f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 105 |
 | `OceanChoppiness` | `AtmosphereSettings` | `float OceanChoppiness = 1.2f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 111 |
 | `OceanFFTSize` | `AtmosphereSettings` | `int OceanFFTSize = 256` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 97 |
 | `OceanPatchSize` | `AtmosphereSettings` | `float OceanPatchSize = 2000f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 99 |
 | `OceanPatchSize` | `WaterConstants` | `const float OceanPatchSize = 2000.0f` | `YamaEngine/Rendering/WaterRenderer.cs` | 37 |
-| `OceanRenderer` | `OceanRenderer` | `OceanRenderer(RHIDevice device, AtmosphereSettings settings)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1219 |
+| `OceanRenderer` | `OceanRenderer` | `OceanRenderer(RHIDevice device, AtmosphereSettings settings)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1222 |
 | `OceanTimeScale` | `AtmosphereSettings` | `float OceanTimeScale = 1.0f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 113 |
 | `OceanWindSpeed` | `AtmosphereSettings` | `float OceanWindSpeed = 12f` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 101 |
 | `OctahedralSlices` | `FoliageConstants` | `const int OctahedralSlices = 16` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 51 |
@@ -5510,7 +5513,7 @@
 | `OnPrimitiveTransformChanged` | `SceneRendererReal` | `event Action<int, Matrix4x4>? OnPrimitiveTransformChanged` | `YamaEngine/Rendering/SceneRendererReal.cs` | 224 |
 | `OnQualityLevelChanged` | `AdaptiveQualitySystem` | `event Action<QualityLevel>? OnQualityLevelChanged` | `YamaEngine/Rendering/AdaptiveQualitySystem.cs` | 303 |
 | `OnRenderGraphSetup` | `HybridLightingRenderer` | `event RenderGraphDelegate? OnRenderGraphSetup` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 177 |
-| `OnResize` | `AtmosphereRenderer` | `void OnResize(int width, int height)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1786 |
+| `OnResize` | `AtmosphereRenderer` | `void OnResize(int width, int height)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1789 |
 | `OnResize` | `HairRenderer` | `void OnResize(int width, int height)` | `YamaEngine/Rendering/HairRenderer.cs` | 1481 |
 | `OnResize` | `ProceduralSkyRenderer` | `void OnResize(int width, int height)` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 725 |
 | `OnResize` | `ProceduralSkySystem` | `void OnResize(int width, int height)` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 1170 |
@@ -5521,7 +5524,7 @@
 | `OnSceneBeginFrame` | `SceneRendererReal` | `event Action? OnSceneBeginFrame` | `YamaEngine/Rendering/SceneRendererReal.cs` | 218 |
 | `OnSceneEndFrame` | `SceneRendererReal` | `event Action? OnSceneEndFrame` | `YamaEngine/Rendering/SceneRendererReal.cs` | 220 |
 | `OnViewChanged` | `WorldRenderer` | `event Action<SceneViewInfo>? OnViewChanged` | `YamaEngine/Rendering/WorldRenderer.cs` | 41 |
-| `One` | `Complex` | `static Complex One` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2138 |
+| `One` | `Complex` | `static Complex One` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2141 |
 | `Opacity` | `DecalMaterial` | `float Opacity = 1f` | `YamaEngine/Rendering/DecalSystem.cs` | 68 |
 | `Opacity` | `ImportedMaterial` | `float Opacity` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 92 |
 | `Opacity` | `LensFlareElement` | `float Opacity = 0.8f` | `YamaEngine/Rendering/LensFlareSystem.cs` | 74 |
@@ -5529,9 +5532,9 @@
 | `Opacity` | `MeshImportPipeline` | `float Opacity = 1f` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 1116 |
 | `OpacityMap` | `MaterialShaderParams` | `int AlbedoMap, NormalMap, RoughnessMap, MetallicMap, AOMap, EmissiveMap, OpacityMap` | `YamaEngine/Rendering/HybridShading.cs` | 94 |
 | `OpacityTexture` | `MeshImportPipeline` | `string OpacityTexture = string.Empty` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 1122 |
-| `OpaqueDrawCalls` | `ClusterForwardStats` | `int OpaqueDrawCalls` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 963 |
+| `OpaqueDrawCalls` | `ClusterForwardStats` | `int OpaqueDrawCalls` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 967 |
 | `OpaqueForwardPass` | `OpaqueForwardPass` | `OpaqueForwardPass(RHIDevice device)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 591 |
-| `OpaqueMs` | `ClusterForwardStats` | `float OpaqueMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 971 |
+| `OpaqueMs` | `ClusterForwardStats` | `float OpaqueMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 975 |
 | `OpaquePSO` | `DecalRenderResources` | `RHIPipelineState? OpaquePSO` | `YamaEngine/Rendering/DecalSystem.cs` | 516 |
 | `OperatorEval` | `ColorGrading` | `static float[] OperatorEval(Vector3 color, TonemapOperator op)` | `YamaEngine/Rendering/ColorGrading.cs` | 172 |
 | `OperatorNames` | `ColorGrading` | `static string[] OperatorNames =` | `YamaEngine/Rendering/ColorGrading.cs` | 171 |
@@ -5553,8 +5556,8 @@
 | `Output` | `AtmosphericScattering` | `RHITexture? Output` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 396 |
 | `Output` | `ColorGradingSystem` | `RHITexture? Output` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 1205 |
 | `Output` | `ScreenSpaceGlobalIllumination` | `RHITexture? Output` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 610 |
-| `OutputColor` | `ClusterForwardRenderer` | `RHITexture? OutputColor` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1004 |
-| `OutputDepth` | `ClusterForwardRenderer` | `RHITexture? OutputDepth` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1005 |
+| `OutputColor` | `ClusterForwardRenderer` | `RHITexture? OutputColor` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1008 |
+| `OutputDepth` | `ClusterForwardRenderer` | `RHITexture? OutputDepth` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1009 |
 | `OutputDiffuse` | `LightResolveProcessor` | `RHITexture? OutputDiffuse` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 354 |
 | `OutputHDR` | `ToneMappingCB` | `int OutputHDR` | `YamaEngine/Rendering/ToneMappingStack.cs` | 66 |
 | `OutputHDR` | `ToneMappingConfig` | `bool OutputHDR = false` | `YamaEngine/Rendering/ToneMappingStack.cs` | 40 |
@@ -5677,7 +5680,7 @@
 | `Pad0` | `ProbeFieldSSGICB` | `float Pad0` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 552 |
 | `Pad0` | `SSGICB` | `float Pad0` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 218 |
 | `Pad0` | `ShadowFilterCB` | `float Pad0` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 942 |
-| `Pad0` | `SkyPrecomputeCB` | `float Pad0` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2044 |
+| `Pad0` | `SkyPrecomputeCB` | `float Pad0` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2047 |
 | `Pad0` | `SoftwareRasterCB` | `uint Pad0` | `YamaEngine/Rendering/SoftwareRasterizer.cs` | 163 |
 | `Pad0` | `TiledLightData` | `uint Pad0` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 93 |
 | `Pad0` | `VSMConstantsCB` | `float Pad0` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 874 |
@@ -5710,7 +5713,7 @@
 | `Pad1` | `ProbeFieldMotionVectorCB` | `float Pad0, Pad1` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 901 |
 | `Pad1` | `ProbeFieldSvgfCB` | `float Pad0, Pad1` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 584 |
 | `Pad1` | `RTDenoiserConstants` | `float Pad0, Pad1` | `YamaEngine/Rendering/RayTracingReflections.cs` | 414 |
-| `Pad1` | `RenderObjectCB` | `float Pad0, Pad1` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 956 |
+| `Pad1` | `RenderObjectCB` | `float Pad0, Pad1` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 960 |
 | `Pad1` | `SSSConstantsCB` | `float Pad0, Pad1` | `YamaEngine/Rendering/SubsurfaceScattering.cs` | 426 |
 | `Pad1` | `SoftwareRasterCB` | `uint Pad1` | `YamaEngine/Rendering/SoftwareRasterizer.cs` | 164 |
 | `Pad1` | `TAACB` | `float Pad0, Pad1` | `YamaEngine/Rendering/TemporalAntiAliasing.cs` | 77 |
@@ -5866,7 +5869,7 @@
 | `Passes` | `RenderPipeline` | `IReadOnlyList<IRenderPass> Passes` | `YamaEngine/Rendering/RenderPipeline.cs` | 376 |
 | `PatchSize` | `FFTSimCB` | `float PatchSize` | `YamaEngine/Rendering/WaterRenderer.cs` | 102 |
 | `PatchSize` | `FFTWaveSimulator` | `float PatchSize` | `YamaEngine/Rendering/WaterRenderer.cs` | 286 |
-| `PatchSize` | `OceanRenderer` | `readonly float PatchSize` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1216 |
+| `PatchSize` | `OceanRenderer` | `readonly float PatchSize` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1219 |
 | `Path` | `RenderPipelineSettings` | `RenderPath Path = RenderPath.Forward` | `YamaEngine/Rendering/RenderPipeline.cs` | 30 |
 | `Path` | `TextureManager` | `string Path = ""` | `YamaEngine/Rendering/TextureManager.cs` | 498 |
 | `PathTracer` | `ForwardRenderer` | `PathTracer? PathTracer` | `YamaEngine/Rendering/ForwardRenderer.cs` | 245 |
@@ -5898,7 +5901,7 @@
 | `PerlinNoise2D` | `CloudNoiseGenerator` | `float PerlinNoise2D(float x, float y)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 645 |
 | `PerlinNoise3D` | `CloudNoiseGenerator` | `float PerlinNoise3D(float x, float y, float z)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 613 |
 | `PerspectiveCorrectBarycentric` | `SoftwareRasterizer` | `static Vector3 PerspectiveCorrectBarycentric(Vector3 screenBary, float w0, float w1, float w2)` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 424 |
-| `Phase` | `Complex` | `float Phase` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2143 |
+| `Phase` | `Complex` | `float Phase` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2146 |
 | `Phase` | `FogMaterial` | `float Phase(float cosTheta)` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 143 |
 | `Phase` | `MieScattering` | `static float Phase(float cosTheta, float g)` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 182 |
 | `Phase` | `RayleighScattering` | `static float Phase(float cosTheta)` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 148 |
@@ -5972,8 +5975,8 @@
 | `PlanetRadius` | `CubemapBakeCB` | `float PlanetRadius` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 290 |
 | `PlanetRadius` | `ProceduralSkyCB` | `float PlanetRadius` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 200 |
 | `PlanetRadius` | `SkyAtmosphereConfig` | `float PlanetRadius = 6371000f` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 96 |
-| `PlanetRadius` | `SkyPrecomputeCB` | `float PlanetRadius` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2028 |
-| `PlanetRadius` | `SkyRenderCB` | `float PlanetRadius` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2066 |
+| `PlanetRadius` | `SkyPrecomputeCB` | `float PlanetRadius` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2031 |
+| `PlanetRadius` | `SkyRenderCB` | `float PlanetRadius` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2069 |
 | `Point` | `DeferredLight` | `static DeferredLight Point(Vector3 pos, Vector3 color, float intensity = 1.0f, float range = 100f)` | `YamaEngine/Rendering/DeferredRenderPipeline.cs` | 55 |
 | `PointBias` | `ShadowSettings` | `ShadowBias PointBias` | `YamaEngine/Rendering/ShadowSystem.cs` | 105 |
 | `PointLightColor` | `DeferredLightingUBO` | `Vector4 PointLightColor` | `YamaEngine/Rendering/DeferredGpuRenderer.cs` | 38 |
@@ -5991,12 +5994,12 @@
 | `PointVSM` | `PointVSM` | `PointVSM(int lightIndex)` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 765 |
 | `PointVSMs` | `SparseShadowAtlasManager` | `IReadOnlyList<PointVSM> PointVSMs` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 1796 |
 | `PoissonDisk16` | `ShadowSampleGenerator` | `static readonly Vector2[] PoissonDisk16 =` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 190 |
-| `Pool` | `DecalRenderer` | `DecalPool Pool` | `YamaEngine/Rendering/DecalRenderer.cs` | 583 |
+| `Pool` | `DecalRenderer` | `DecalPool Pool` | `YamaEngine/Rendering/DecalRenderer.cs` | 587 |
 | `PoolBucketCapacity` | `PlanarReflectionSettings` | `int PoolBucketCapacity = 4` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 90 |
 | `Portrait` | `DOFProcessorConfig` | `static DOFProcessorConfig Portrait` | `YamaEngine/Rendering/DepthOfFieldProcessor.cs` | 81 |
 | `Portrait` | `DepthOfFieldSettings` | `static DepthOfFieldSettings Portrait` | `YamaEngine/Rendering/DepthOfFieldEffect.cs` | 107 |
 | `PosZ` | `NaniteEnhancedVertex` | `ushort PosX, PosY, PosZ` | `YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs` | 129 |
-| `Position` | `CameraData` | `Vector3 Position` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1761 |
+| `Position` | `CameraData` | `Vector3 Position` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1765 |
 | `Position` | `CrowdAgentProxy` | `Vector3 Position` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 257 |
 | `Position` | `DecalComponent` | `Vector3 Position` | `YamaEngine/Rendering/DecalSystem.cs` | 81 |
 | `Position` | `DecalVertex` | `Vector3 Position` | `YamaEngine/Rendering/DecalSystem.cs` | 152 |
@@ -6049,7 +6052,7 @@
 | `Power` | `SsaoOverride` | `float Power` | `YamaEngine/Rendering/PostProcessVolume.cs` | 184 |
 | `PreExposure` | `ToneMappingCB` | `float PreExposure` | `YamaEngine/Rendering/ToneMappingStack.cs` | 60 |
 | `PreExposure` | `ToneMappingConfig` | `float PreExposure = 1.0f` | `YamaEngine/Rendering/ToneMappingStack.cs` | 35 |
-| `PrecomputeLUTs` | `AtmosphereRenderer` | `unsafe void PrecomputeLUTs(RHICommandList cmd)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1909 |
+| `PrecomputeLUTs` | `AtmosphereRenderer` | `unsafe void PrecomputeLUTs(RHICommandList cmd)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1912 |
 | `PredictiveWindow` | `DRSConfig` | `int PredictiveWindow = 30` | `YamaEngine/Rendering/DynamicResolutionScaler.cs` | 48 |
 | `PreethamSky` | `ProceduralSkyRenderer` | `Vector3 PreethamSky(Vector3 viewDir, float turbidity)` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 827 |
 | `PreferFastBuild` | `BLASData` | `bool PreferFastBuild = false` | `YamaEngine/Rendering/RayTracedShadows.cs` | 232 |
@@ -6089,11 +6092,11 @@
 | `PrevViewProjection` | `ViewData` | `Numerics.Matrix4x4 ViewMatrix, ProjectionMatrix, ViewProjectionMatrix, InvViewProjection, PrevViewProjection` | `YamaEngine/Rendering/RenderPipeline.cs` | 126 |
 | `PrevViewProjection` | `VolumetricFogRenderer` | `Matrix4x4 PrevViewProjection` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 429 |
 | `PrevViewProjectionMatrix` | `DeferredRenderCB` | `Matrix4x4 PrevViewProjectionMatrix` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 70 |
-| `PrevWorldMatrix` | `RenderMeshInstance` | `Matrix4x4 PrevWorldMatrix = Matrix4x4.Identity` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 936 |
+| `PrevWorldMatrix` | `RenderMeshInstance` | `Matrix4x4 PrevWorldMatrix = Matrix4x4.Identity` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 940 |
 | `PrevWorldMatrix` | `RenderableItem` | `Matrix4x4 PrevWorldMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 406 |
 | `PrevWorldPosition` | `WaterInteractionComponent` | `Vector3 PrevWorldPosition` | `YamaEngine/Rendering/WaterInteractionSystem.cs` | 112 |
 | `PrevWorldViewProj` | `GeometryBufferObjectCB` | `Matrix4x4 PrevWorldViewProj` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 182 |
-| `PrevWorldViewProj` | `RenderObjectCB` | `Matrix4x4 PrevWorldViewProj` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 953 |
+| `PrevWorldViewProj` | `RenderObjectCB` | `Matrix4x4 PrevWorldViewProj` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 957 |
 | `PreviousCubemap` | `ReflectionProbe` | `RHITexture? PreviousCubemap` | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 803 |
 | `PreviousPosition` | `CameraMotionData` | `Vector3 PreviousPosition` | `YamaEngine/Rendering/MotionBlurSystem.cs` | 73 |
 | `PreviousRotation` | `CameraMotionData` | `Quaternion PreviousRotation` | `YamaEngine/Rendering/MotionBlurSystem.cs` | 75 |
@@ -6167,7 +6170,7 @@
 | `Profile` | `PostProcessVolume` | `PostProcessProfile Profile` | `YamaEngine/Rendering/PostProcessVolume.cs` | 677 |
 | `Proj` | `SSAOCB` | `Matrix4x4 Proj` | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 490 |
 | `Proj` | `VolumetricFogCB` | `Matrix4x4 Proj` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 256 |
-| `ProjMatrix` | `CameraData` | `Matrix4x4 ProjMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1771 |
+| `ProjMatrix` | `CameraData` | `Matrix4x4 ProjMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1775 |
 | `ProjMatrix` | `CascadeData` | `Matrix4x4 ProjMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 243 |
 | `ProjMatrix` | `ForwardShadingCB` | `Matrix4x4 ProjMatrix` | `YamaEngine/Rendering/ForwardRenderer.cs` | 102 |
 | `ProjMatrix` | `LumenConstants` | `Matrix4x4 ProjMatrix` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 1015 |
@@ -6182,7 +6185,7 @@
 | `Project` | `SphericalHarmonics` | `static void Project(Span<float> sh, Vector3 dir, Vector3 radiance, SHOrder order)` | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 103 |
 | `ProjectToNormalPlane` | `MarschnerBSDF` | `static Vector3 ProjectToNormalPlane(Vector3 dir, Vector3 tangent)` | `YamaEngine/Rendering/HairRenderer.cs` | 173 |
 | `Projection` | `DecalGPUData` | `Matrix4x4 Projection` | `YamaEngine/Rendering/DecalRenderer.cs` | 258 |
-| `ProjectionMatrix` | `CameraData` | `Matrix4x4 ProjectionMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1778 |
+| `ProjectionMatrix` | `CameraData` | `Matrix4x4 ProjectionMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1782 |
 | `ProjectionMatrix` | `CascadeFrustum` | `Matrix4x4 ProjectionMatrix` | `YamaEngine/Rendering/ShadowSystem.cs` | 159 |
 | `ProjectionMatrix` | `DeferredRenderCB` | `Matrix4x4 ProjectionMatrix` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 66 |
 | `ProjectionMatrix` | `FrameConstants` | `Matrix4x4 ProjectionMatrix` | `YamaEngine/Rendering/BuiltinShaders.cs` | 32 |
@@ -6257,7 +6260,7 @@
 | `RGBMDecode` | `ShaderLibrary` | `static Vector4 RGBMDecode(Vector4 rgbm, float range = 8f)` | `YamaEngine/Rendering/HybridShading.cs` | 194 |
 | `RGBMEncode` | `ShaderLibrary` | `static Vector4 RGBMEncode(Vector3 color, float range = 8f)` | `YamaEngine/Rendering/HybridShading.cs` | 199 |
 | `RGBToYCoCg` | `YCoCgColorSpace` | `static Vector3 RGBToYCoCg(in Vector3 rgb)` | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 138 |
-| `RHIDescriptorHandle` | `RHIDepthStencilView` | `static implicit operator RHIDescriptorHandle(RHIDepthStencilView v)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1816 |
+| `RHIDescriptorHandle` | `RHIDepthStencilView` | `static implicit operator RHIDescriptorHandle(RHIDepthStencilView v)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1820 |
 | `RIntensity` | `HairRenderCB` | `float RIntensity` | `YamaEngine/Rendering/HairRenderer.cs` | 1352 |
 | `RIntensity` | `HairSettings` | `float RIntensity = 1.0f` | `YamaEngine/Rendering/HairRenderer.cs` | 38 |
 | `RLobe` | `MarschnerHair` | `static float RLobe(float thetaI, float thetaH, float thetaD,` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 458 |
@@ -6363,11 +6366,11 @@
 | `RayleighScaleHeight` | `CubemapBakeCB` | `float RayleighScaleHeight` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 294 |
 | `RayleighScaleHeight` | `ProceduralSkyCB` | `float RayleighScaleHeight` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 204 |
 | `RayleighScaleHeight` | `SkyAtmosphereConfig` | `float RayleighScaleHeight = 8500f` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 100 |
-| `RayleighScaleHeight` | `SkyPrecomputeCB` | `float RayleighScaleHeight` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2032 |
+| `RayleighScaleHeight` | `SkyPrecomputeCB` | `float RayleighScaleHeight` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2035 |
 | `RayleighScatter` | `AtmosphericCB` | `Vector3 RayleighScatter` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 349 |
 | `RayleighScattering` | `CubemapBakeCB` | `Vector3 RayleighScattering` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 298 |
 | `RayleighScattering` | `ProceduralSkyCB` | `Vector3 RayleighScattering` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 208 |
-| `RayleighScattering` | `SkyPrecomputeCB` | `Vector3 RayleighScattering` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2036 |
+| `RayleighScattering` | `SkyPrecomputeCB` | `Vector3 RayleighScattering` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2039 |
 | `RayleighScatteringCoeff` | `AtmosphericConfig` | `float RayleighScatteringCoeff = 1.0f` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 65 |
 | `RaysPerPixel` | `RTShadowCB` | `int RaysPerPixel` | `YamaEngine/Rendering/RayTracedShadows.cs` | 258 |
 | `RaysPerPixel` | `RayTracedShadowConfig` | `int RaysPerPixel = 1` | `YamaEngine/Rendering/RayTracedShadows.cs` | 83 |
@@ -6387,11 +6390,11 @@
 | `ReadBackVisibility` | `VisibilityBufferRenderer` | `VisibilityBufferPixel[] ReadBackVisibility()` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 1341 |
 | `ReadPixel` | `GeometryBufferReader` | `unsafe GeometryBufferPixel ReadPixel(int x, int y)` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 867 |
 | `ReadWrite` | `RG2Pass` | `RG2Pass ReadWrite(RG2Handle handle,` | `YamaEngine/Rendering/RenderGraphV2.cs` | 310 |
-| `Real` | `Complex` | `readonly float Real` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2128 |
+| `Real` | `Complex` | `readonly float Real` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2131 |
 | `RebuildKernel` | `ScreenSpaceSSS` | `void RebuildKernel(float scatterRadius)` | `YamaEngine/Rendering/SubsurfaceScattering.cs` | 565 |
 | `RebuildWithSnappedCenter` | `OrthoProjectionBuilder` | `static Matrix4x4 RebuildWithSnappedCenter(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 832 |
 | `ReceiveShadow` | `RenderMesh` | `bool ReceiveShadow` | `YamaEngine/Rendering/RenderAbstraction.cs` | 278 |
-| `ReceiveShadow` | `RenderMeshInstance` | `bool ReceiveShadow = true` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 939 |
+| `ReceiveShadow` | `RenderMeshInstance` | `bool ReceiveShadow = true` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 943 |
 | `ReceiveShadow` | `RenderSkinnedMesh` | `bool ReceiveShadow` | `YamaEngine/Rendering/RenderAbstraction.cs` | 301 |
 | `ReceiveShadow` | `RenderableItem` | `bool ReceiveShadow = true` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 409 |
 | `RecomputeFlowField` | `CrowdRenderingSystem` | `void RecomputeFlowField(Vector3 target)` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 745 |
@@ -6455,7 +6458,7 @@
 | `RegisterHistory` | `RenderGraphV2` | `RG2Handle RegisterHistory(string name, in RG2ResourceDesc desc)` | `YamaEngine/Rendering/RenderGraphV2.cs` | 1134 |
 | `RegisterLocalVolume` | `VolumetricFogRenderer` | `void RegisterLocalVolume(LocalFogVolume volume)` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 598 |
 | `RegisterLocalVolume` | `VolumetricFogSystem` | `void RegisterLocalVolume(LocalFogVolume vol)` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 880 |
-| `RegisterMaterial` | `DecalRenderer` | `int RegisterMaterial(DecalMaterial material)` | `YamaEngine/Rendering/DecalRenderer.cs` | 598 |
+| `RegisterMaterial` | `DecalRenderer` | `int RegisterMaterial(DecalMaterial material)` | `YamaEngine/Rendering/DecalRenderer.cs` | 602 |
 | `RegisterMaterial` | `DecalSystem` | `int RegisterMaterial(DecalMaterial material)` | `YamaEngine/Rendering/DecalSystem.cs` | 782 |
 | `RegisterMaterial` | `WorldRenderPipeline` | `void RegisterMaterial(object materialId, object shaderBytecode, object parameterLayout)` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 429 |
 | `RegisterMaterialsToRenderPipeline` | `WorldIntegrationHelper` | `static void RegisterMaterialsToRenderPipeline(WorldRenderPipeline pipeline, MaterialLibrary library)` | `YamaEngine/Rendering/WorldIntegrationHelper.cs` | 366 |
@@ -6508,11 +6511,11 @@
 | `RemoveVolume` | `ColorGradingVolumeManager` | `void RemoveVolume(ColorGradingVolume volume)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 1999 |
 | `RemoveVolume` | `PipelineStage` | `bool RemoveVolume(PostProcessVolume volume)` | `YamaEngine/Rendering/PostProcessStack.cs` | 790 |
 | `Render` | `AdvancedShadowConstants` | `void Render(RHICommandList cmdList, in CameraData camera,` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 1145 |
-| `Render` | `AtmosphereRenderer` | `unsafe void Render(RHICommandList cmd, int width, int height,` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1947 |
+| `Render` | `AtmosphereRenderer` | `unsafe void Render(RHICommandList cmd, int width, int height,` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1950 |
 | `Render` | `BinocularEyeRenderer` | `void Render(RHICommandList cmdList, EyeComponent leftEye, EyeComponent rightEye,` | `YamaEngine/Rendering/EyeRenderer.cs` | 1289 |
-| `Render` | `ClusterForwardRenderer` | `void Render(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 invViewProj,` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1060 |
+| `Render` | `ClusterForwardRenderer` | `void Render(RHICommandList cmd, Matrix4x4 viewProj, Matrix4x4 invViewProj,` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1064 |
 | `Render` | `CrowdRenderingSystem` | `void Render(RHICommandList? cmdList = null)` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 1130 |
-| `Render` | `DecalRenderer` | `void Render(RHICommandList cmdList, EntityComponentSystem ecs,` | `YamaEngine/Rendering/DecalRenderer.cs` | 606 |
+| `Render` | `DecalRenderer` | `void Render(RHICommandList cmdList, EntityComponentSystem ecs,` | `YamaEngine/Rendering/DecalRenderer.cs` | 610 |
 | `Render` | `DecalSystem` | `void Render(RHICommandList cmd, Vector3 cameraPosition, Matrix4x4 cameraViewProjection)` | `YamaEngine/Rendering/DecalSystem.cs` | 816 |
 | `Render` | `EyeRenderer` | `void Render(RHICommandList cmdList, EyeComponent component,` | `YamaEngine/Rendering/EyeRenderer.cs` | 970 |
 | `Render` | `EyeRenderingSystem` | `void Render(RHICommandList cmdList, CameraData camera, int frameIndex)` | `YamaEngine/Rendering/EyeRenderingSystem.cs` | 277 |
@@ -6530,7 +6533,7 @@
 | `Render` | `NaniteConstants` | `void Render(RHICommandList cmdList, in CameraData camera,` | `YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs` | 1050 |
 | `Render` | `NullRenderDevice` | `FrameStats Render(IRenderScene scene, float deltaTime)` | `YamaEngine/Rendering/RenderAbstraction.cs` | 57 |
 | `Render` | `NullRenderDevice` | `FrameStats Render(IRenderScene scene, RenderGraph graph, float deltaTime)` | `YamaEngine/Rendering/RenderAbstraction.cs` | 77 |
-| `Render` | `OITRenderer` | `void Render(RHICommandList cmd, RenderMeshInstance[] transparentMeshes, RHITexture depthTarget)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 712 |
+| `Render` | `OITRenderer` | `void Render(RHICommandList cmd, RenderMeshInstance[] transparentMeshes, RHITexture depthTarget)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 716 |
 | `Render` | `OpaqueForwardPass` | `void Render(RHICommandList cmd, ClusterForwardCB clusterCB,` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 614 |
 | `Render` | `PathTracer` | `void Render(RHICommandList cmdList, in Matrix4x4 view, in Matrix4x4 proj,` | `YamaEngine/Rendering/PathTracer.cs` | 636 |
 | `Render` | `ProbeFieldGlobalIllumination` | `void Render(RHICommandList cmdList, RHITexture sceneColor, RHITexture normalMap,` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 1089 |
@@ -6558,13 +6561,13 @@
 | `Render` | `WaterRenderer` | `void Render(RHICommandList cmd, Vector3 cameraPos, float time, Matrix4x4 viewProj, Matrix4x4 invViewProj,` | `YamaEngine/Rendering/WaterRenderer.cs` | 1358 |
 | `Render` | `WaterVolumetricScattering` | `void Render(RHICommandList cmd, RHIBuffer renderCB, RHIDescriptorHandle sceneDepthSRV, int width, int height)` | `YamaEngine/Rendering/WaterRenderer.cs` | 1113 |
 | `Render` | `ZPrePassRenderer` | `void Render(RHICommandList cmd, RenderMeshInstance[] opaqueMeshes, RHITexture depthTarget)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 547 |
-| `RenderBatch` | `DecalRenderer` | `unsafe void RenderBatch(` | `YamaEngine/Rendering/DecalRenderer.cs` | 710 |
+| `RenderBatch` | `DecalRenderer` | `unsafe void RenderBatch(` | `YamaEngine/Rendering/DecalRenderer.cs` | 714 |
 | `RenderCBUpload` | `VegetationSystem` | `RHIBuffer RenderCBUpload` | `YamaEngine/Rendering/VegetationSystem.cs` | 1016 |
 | `RenderCBUpload` | `WaterRenderer` | `RHIBuffer RenderCBUpload` | `YamaEngine/Rendering/WaterRenderer.cs` | 1253 |
 | `RenderCSM` | `AdvancedShadowConstants` | `void RenderCSM(RHICommandList cmdList)` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 1131 |
 | `RenderCamera` | `HybridLightingRenderer` | `void RenderCamera(Camera camera, RHICommandList cmdList, float deltaTime)` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 667 |
 | `RenderCloud` | `CloudSimulation` | `Vector3 RenderCloud(Vector3 rayOrigin, Vector3 rayDir, float maxDist, Vector3 sunDir, Vector3 sunColor)` | `YamaEngine/Rendering/VolumetricClouds.cs` | 47 |
-| `RenderDeferred` | `DecalRenderer` | `void RenderDeferred(` | `YamaEngine/Rendering/DecalRenderer.cs` | 674 |
+| `RenderDeferred` | `DecalRenderer` | `void RenderDeferred(` | `YamaEngine/Rendering/DecalRenderer.cs` | 678 |
 | `RenderDeferredPixel` | `DeferredRenderPipeline` | `static Vector3 RenderDeferredPixel(` | `YamaEngine/Rendering/DeferredRenderPipeline.cs` | 232 |
 | `RenderDelegate` | `AAMethod` | `delegate void RenderDelegate(RHICommandList cmdList)` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 128 |
 | `RenderDistance` | `WorldRenderer` | `int RenderDistance` | `YamaEngine/Rendering/WorldRenderer.cs` | 23 |
@@ -6617,8 +6620,8 @@
 | `RenderShadow` | `TerrainRenderer` | `void RenderShadow(RHICommandList commandList, SceneRenderView shadowView)` | `YamaEngine/Rendering/TerrainRenderer.cs` | 82 |
 | `RenderShadowDepth` | `ShadowSystem` | `void RenderShadowDepth(RHICommandList cmd, IReadOnlyList<RenderMesh> shadowCasters,` | `YamaEngine/Rendering/ShadowSystem.cs` | 1238 |
 | `RenderShadowDepth` | `SparseShadowAtlasManager` | `void RenderShadowDepth(RHICommandList cmd, IReadOnlyList<RenderMesh> shadowCasters)` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 1097 |
-| `RenderShadowMaps` | `CascadeShadowMapRenderer` | `void RenderShadowMaps(RHICommandList cmdList)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1217 |
-| `RenderShadows` | `CSMManager` | `void RenderShadows(RHICommandList cmd, RenderMeshInstance[] shadowCasters)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 846 |
+| `RenderShadowMaps` | `CascadeShadowMapRenderer` | `void RenderShadowMaps(RHICommandList cmdList)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1221 |
+| `RenderShadows` | `CSMManager` | `void RenderShadows(RHICommandList cmd, RenderMeshInstance[] shadowCasters)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 850 |
 | `RenderSkinnedMesh` | `SceneRendererReal` | `void RenderSkinnedMesh(RHICommandList cmd, EditableMesh mesh,` | `YamaEngine/Rendering/SceneRendererReal.cs` | 1266 |
 | `RenderSky` | `AtmosphericScattering` | `void RenderSky(RHITexture depthBuffer, RHITexture colorBuffer)` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 440 |
 | `RenderTargetFormat` | `RenderPassConfig` | `RHIFormat RenderTargetFormat` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 71 |
@@ -6680,7 +6683,7 @@
 | `ResidentPages` | `MicroClusterPageTable` | `int ResidentPages` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 222 |
 | `Resize` | `AtmosphericScattering` | `void Resize(int w, int h)` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 497 |
 | `Resize` | `BloomSystem` | `void Resize(int w, int h)` | `YamaEngine/Rendering/BloomSystem.cs` | 213 |
-| `Resize` | `ClusterForwardRenderer` | `void Resize(int width, int height)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1024 |
+| `Resize` | `ClusterForwardRenderer` | `void Resize(int width, int height)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 1028 |
 | `Resize` | `ClusteredLighting` | `void Resize(int width, int height)` | `YamaEngine/Rendering/ClusteredLighting.cs` | 369 |
 | `Resize` | `ColorGradingSystem` | `void Resize(int width, int height)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 1603 |
 | `Resize` | `DepthOfFieldProcessor` | `void Resize(int w, int h)` | `YamaEngine/Rendering/DepthOfFieldProcessor.cs` | 247 |
@@ -6719,14 +6722,14 @@
 | `Resize` | `VulkanRenderDevice` | `void Resize(int width, int height)` | `YamaEngine/Rendering/VulkanRenderDevice.cs` | 506 |
 | `Resize` | `WorldRenderPipeline` | `void Resize(int width, int height)` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 789 |
 | `ResizeHZB` | `GPUScene` | `void ResizeHZB(int width, int height)` | `YamaEngine/Rendering/GPUScene.cs` | 423 |
-| `Resized` | `OITRenderer` | `void Resized(int width, int height)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 728 |
+| `Resized` | `OITRenderer` | `void Resized(int width, int height)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 732 |
 | `Resolution` | `CascadeData` | `int Resolution` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 264 |
-| `Resolution` | `CloudMarchCB` | `Vector2 Resolution` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1697 |
+| `Resolution` | `CloudMarchCB` | `Vector2 Resolution` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1700 |
 | `Resolution` | `ClusteredLightingCB` | `Vector2 Resolution` | `YamaEngine/Rendering/ClusteredLighting.cs` | 104 |
 | `Resolution` | `CubemapBakeCB` | `int Resolution` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 278 |
 | `Resolution` | `DirectionalShadowHandle` | `int Resolution` | `YamaEngine/Rendering/ShadowSystem.cs` | 781 |
 | `Resolution` | `FroxelCB` | `Vector3 Resolution` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 271 |
-| `Resolution` | `GodRayCB` | `Vector2 Resolution` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1715 |
+| `Resolution` | `GodRayCB` | `Vector2 Resolution` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1718 |
 | `Resolution` | `HairRenderCB` | `Vector2 Resolution` | `YamaEngine/Rendering/HairRenderer.cs` | 1368 |
 | `Resolution` | `IrisTextureGenerator` | `int Resolution` | `YamaEngine/Rendering/EyeRenderer.cs` | 491 |
 | `Resolution` | `IrradianceVolume` | `Vector3i Resolution` | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 445 |
@@ -6738,7 +6741,7 @@
 | `Resolution` | `ReflectionProbe` | `int Resolution` | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 789 |
 | `Resolution` | `ReflectionProbeComponent` | `int Resolution` | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 1061 |
 | `Resolution` | `ShadowMapHandle` | `int Resolution` | `YamaEngine/Rendering/ShadowSystem.cs` | 758 |
-| `Resolution` | `SkyRenderCB` | `Vector2 Resolution` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2070 |
+| `Resolution` | `SkyRenderCB` | `Vector2 Resolution` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2073 |
 | `Resolution` | `SparseShadowAtlasConfig` | `int Resolution = 4096` | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 33 |
 | `Resolution` | `TAACB` | `Vector2 Resolution` | `YamaEngine/Rendering/TemporalAntiAliasing.cs` | 63 |
 | `Resolution` | `VSMCB` | `int Resolution` | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 1173 |
@@ -6752,7 +6755,7 @@
 | `ResolutionScale` | `WorldRenderContext` | `float ResolutionScale` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 299 |
 | `ResolutionScale` | `WorldRenderPipeline` | `float ResolutionScale` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 472 |
 | `Resolve` | `GeometryBuffer` | `void Resolve(in FrameResourcePool pool)` | `YamaEngine/Rendering/HybridShading.cs` | 18 |
-| `Resolve` | `OITRenderer` | `void Resolve(RHICommandList cmd, RHITexture colorTarget, RHITexture depthTarget)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 722 |
+| `Resolve` | `OITRenderer` | `void Resolve(RHICommandList cmd, RHITexture colorTarget, RHITexture depthTarget)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 726 |
 | `Resolve` | `PageTable` | `PhysicalPageAddress? Resolve(in SparseShadowAtlasPage page)` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 330 |
 | `Resolve` | `ReSTIRShadowPass` | `void Resolve(` | `YamaEngine/Rendering/RayTracedShadows.cs` | 526 |
 | `Resolve` | `TemporalAntiAliasing` | `void Resolve(RHICommandList cmdList, RHITexture currentColor, RHITexture motionVectors,` | `YamaEngine/Rendering/TemporalAntiAliasing.cs` | 216 |
@@ -6777,7 +6780,7 @@
 | `Result` | `ProbeFieldGlobalIllumination` | `RHITexture? Result` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 967 |
 | `RgbToYCoCg` | `TemporalAntiAliasing` | `static Vector3 RgbToYCoCg(Vector3 rgb)` | `YamaEngine/Rendering/TemporalAntiAliasing.cs` | 321 |
 | `RgbToYCoCg` | `TemporalSuperResolution` | `static Vector3 RgbToYCoCg(Vector3 rgb)` | `YamaEngine/Rendering/TemporalSuperResolution.cs` | 576 |
-| `Right` | `CameraData` | `Vector3 Right` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1763 |
+| `Right` | `CameraData` | `Vector3 Right` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1767 |
 | `RightChild` | `LightTreeNode` | `int RightChild` | `YamaEngine/Rendering/ReSTIRDirectIllumination.cs` | 236 |
 | `RightEye` | `BinocularEyeRenderer` | `EyeRenderer RightEye` | `YamaEngine/Rendering/EyeRenderer.cs` | 1273 |
 | `RippleDampingScale` | `WaterBodyInteraction` | `float RippleDampingScale = 1f` | `YamaEngine/Rendering/WaterInteractionSystem.cs` | 840 |
@@ -6829,7 +6832,7 @@
 | `RoughnessFallbackThreshold` | `RTReflectionSettings` | `float RoughnessFallbackThreshold = 0.85f` | `YamaEngine/Rendering/RayTracingReflections.cs` | 282 |
 | `RoughnessScale` | `GeometryBufferConfig` | `float RoughnessScale = 1.0f` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 301 |
 | `RoughnessScale` | `GeometryBufferGenCB` | `float RoughnessScale` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 168 |
-| `RoughnessTexture` | `PBRMaterial` | `RHITexture? RoughnessTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 919 |
+| `RoughnessTexture` | `PBRMaterial` | `RHITexture? RoughnessTexture` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 923 |
 | `RoughnessTexturePath` | `ImportedMaterial` | `string? RoughnessTexturePath` | `YamaEngine/Rendering/MeshImportPipeline.cs` | 101 |
 | `RoughnessThreshold` | `SSGICB` | `float RoughnessThreshold` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 213 |
 | `RoughnessThreshold` | `SSGIConfig` | `float RoughnessThreshold = 0.5f` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 78 |
@@ -6847,7 +6850,7 @@
 | `SRGBToLinear` | `ColorSpaceTransform` | `static float SRGBToLinear(float v)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 754 |
 | `SRGBToLinear` | `ColorSpaceTransform` | `static Vector3 SRGBToLinear(Vector3 c)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 766 |
 | `SRV` | `CSMShadowMapResources` | `RHIShaderResourceView SRV` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 872 |
-| `SRV` | `RootParam` | `static RHIRootParameter SRV(int count, uint baseReg)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2084 |
+| `SRV` | `RootParam` | `static RHIRootParameter SRV(int count, uint baseReg)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2087 |
 | `SSAOBlurFragmentShader` | `DeferredShadersGLSL` | `const string SSAOBlurFragmentShader =` | `YamaEngine/Rendering/DeferredShadersGLSL.cs` | 276 |
 | `SSAOCS` | `WorldShaders` | `const string SSAOCS = CommonHeader +` | `YamaEngine/Rendering/WorldShaders.cs` | 448 |
 | `SSAOFragmentShader` | `DeferredShadersGLSL` | `const string SSAOFragmentShader =` | `YamaEngine/Rendering/DeferredShadersGLSL.cs` | 214 |
@@ -6895,7 +6898,7 @@
 | `Sample` | `LUT1D` | `Vector3 Sample(float r, float g, float b)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 258 |
 | `Sample` | `LightweightLPV` | `SH2Coefficients Sample(Vector3 worldPos)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 484 |
 | `Sample` | `PathTracerEnvironmentSampler` | `(Vector3 Direction, Vector3 Radiance, float Pdf) Sample(Vector2 uniform)` | `YamaEngine/Rendering/PathTracer.cs` | 404 |
-| `Sample` | `ShadowMapSampler` | `float Sample(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1630 |
+| `Sample` | `ShadowMapSampler` | `float Sample(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1634 |
 | `Sample` | `SparseIrradianceProbeField` | `SH2Coefficients Sample(Vector3 position, Vector3 normal)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 265 |
 | `SampleAmbientOcclusion` | `LumenProbeField` | `float SampleAmbientOcclusion(in Vector3 worldPos, in Vector3 normal)` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 803 |
 | `SampleBicubic` | `TSRUpsampleFilters` | `static Vector3 SampleBicubic(in Vector3[,] src, float u, float v, int srcW, int srcH, float b, float c)` | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 186 |
@@ -6964,8 +6967,8 @@
 | `SampleRadius` | `LensFlareOcclusion` | `float SampleRadius` | `YamaEngine/Rendering/LensFlareSystem.cs` | 337 |
 | `SampleShadow` | `SparseShadowAtlasManager` | `float SampleShadow(Vector3 worldPos, int lightIndex, int vtIndex, Matrix4x4 vp)` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 1447 |
 | `SampleShadow` | `SparseShadowAtlasSystem` | `float SampleShadow(Vector3 worldPosition, Vector3 normal, Vector3 lightDirection)` | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 1117 |
-| `SampleShadowFactorBlendedCPU` | `CascadeShadowMapRenderer` | `float SampleShadowFactorBlendedCPU(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1474 |
-| `SampleShadowFactorCPU` | `CascadeShadowMapRenderer` | `float SampleShadowFactorCPU(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1441 |
+| `SampleShadowFactorBlendedCPU` | `CascadeShadowMapRenderer` | `float SampleShadowFactorBlendedCPU(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1478 |
+| `SampleShadowFactorCPU` | `CascadeShadowMapRenderer` | `float SampleShadowFactorCPU(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1445 |
 | `SampleSkyCPU` | `AtmosphericScattering` | `Vector3 SampleSkyCPU(Vector3 viewDir)` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 504 |
 | `SampleSpacing` | `BuoyancyCB` | `float SampleSpacing` | `YamaEngine/Rendering/WaterRenderer.cs` | 258 |
 | `SampleSphereLight` | `LightSampler` | `static Vector3 SampleSphereLight(` | `YamaEngine/Rendering/RayTracedShadows.cs` | 369 |
@@ -6978,7 +6981,7 @@
 | `SampleWorldDensity` | `VolumetricFogRenderer` | `float SampleWorldDensity(Vector3 worldPos)` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 605 |
 | `Sampler` | `ShadowAtlasResources` | `RHIDescriptorHandle Sampler` | `YamaEngine/Rendering/ShadowSystem.cs` | 1067 |
 | `SamplerDesc` | `MaterialTextureSlot` | `RHISamplerDesc? SamplerDesc` | `YamaEngine/Rendering/MaterialSystem.cs` | 57 |
-| `Samples` | `GodRayCB` | `int Samples` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1707 |
+| `Samples` | `GodRayCB` | `int Samples` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1710 |
 | `Samples` | `GodRaySettings` | `int Samples` | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 369 |
 | `Samples` | `MotionBlurOverride` | `int Samples` | `YamaEngine/Rendering/PostProcessVolume.cs` | 99 |
 | `SamplesPerPixel` | `PathTracerCB` | `int SamplesPerPixel` | `YamaEngine/Rendering/PathTracer.cs` | 453 |
@@ -7111,7 +7114,7 @@
 | `SegmentsPerStrand` | `HairRenderingConfig` | `int SegmentsPerStrand = 16` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 85 |
 | `Select` | `VirtualGeometryLodSelector` | `static VirtualGeometrySelection Select(VirtualGeometryAsset asset, float cameraDistance, float errorThresholdPixels, int viewportHeight)` | `YamaEngine/Rendering/VirtualGeometry.cs` | 134 |
 | `SelectCardsToUpdate` | `ProbeFieldSurfaceCacheUpdatePolicy` | `List<int> SelectCardsToUpdate(uint frameIndex)` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 726 |
-| `SelectCascadeIndex` | `CascadeShadowMapRenderer` | `int SelectCascadeIndex(float viewSpaceDepth)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1404 |
+| `SelectCascadeIndex` | `CascadeShadowMapRenderer` | `int SelectCascadeIndex(float viewSpaceDepth)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1408 |
 | `SelectLOD` | `NaniteVisibilityCulling` | `static void SelectLOD(ReadOnlySpan<NaniteEnhancedCluster> clusters,` | `YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs` | 630 |
 | `SelectPSO` | `DecalRenderResources` | `RHIPipelineState? SelectPSO(DecalBlendMode mode)` | `YamaEngine/Rendering/DecalSystem.cs` | 693 |
 | `SelectedClusters` | `VirtualGeometrySelection` | `IReadOnlyList<VirtualGeometryCluster> SelectedClusters` | `YamaEngine/Rendering/VirtualGeometry.cs` | 127 |
@@ -7130,7 +7133,7 @@
 | `SetBloomIntensity` | `EditorPostProcessController` | `void SetBloomIntensity(float intensity)` | `YamaEngine/Rendering/EditorPostProcess.cs` | 195 |
 | `SetCameraMotion` | `MotionBlurSystem` | `void SetCameraMotion(in CameraMotionData motion)` | `YamaEngine/Rendering/MotionBlurSystem.cs` | 162 |
 | `SetCameraPosition` | `VolumeBlendSystem` | `void SetCameraPosition(Vector3 position)` | `YamaEngine/Rendering/PostProcessVolume.cs` | 921 |
-| `SetCascadeCount` | `CascadeShadowMapRenderer` | `void SetCascadeCount(int count)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1508 |
+| `SetCascadeCount` | `CascadeShadowMapRenderer` | `void SetCascadeCount(int count)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1512 |
 | `SetConstantBuffer` | `RayTracedCommandListCompatibility` | `static void SetConstantBuffer(this RHICommandList cl, int slot, RHIBuffer buffer)` | `YamaEngine/Rendering/RayTracedShadows.cs` | 1158 |
 | `SetConstantBufferSize` | `TextureSlot` | `void SetConstantBufferSize(int size)` | `YamaEngine/Rendering/PostProcessStack.cs` | 283 |
 | `SetCost` | `FlowField` | `void SetCost(int gx, int gz, float cost)` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 404 |
@@ -7138,7 +7141,7 @@
 | `SetDebugMaterial` | `WorldRenderPipeline` | `void SetDebugMaterial(object material)` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 456 |
 | `SetDefaultMaterial` | `WorldRenderPipeline` | `void SetDefaultMaterial(object material)` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 450 |
 | `SetDepth` | `HzbOcclusionBuffer` | `void SetDepth(int x, int y, float depth)` | `YamaEngine/Rendering/AdvancedVisibility.cs` | 38 |
-| `SetDepthData` | `ShadowMapSampler` | `void SetDepthData(int cascade, float[] data)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1624 |
+| `SetDepthData` | `ShadowMapSampler` | `void SetDepthData(int cascade, float[] data)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1628 |
 | `SetDepthStencilFormat` | `WorldRenderPipeline` | `void SetDepthStencilFormat(RHIFormat format)` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 420 |
 | `SetDevice` | `PathTracerEnvironmentSampler` | `void SetDevice(RHIDevice device)` | `YamaEngine/Rendering/PathTracer.cs` | 401 |
 | `SetEnvironmentMap` | `PathTracerEnvironmentSampler` | `void SetEnvironmentMap(RHITexture envMap)` | `YamaEngine/Rendering/PathTracer.cs` | 364 |
@@ -7201,9 +7204,9 @@
 | `SetShaderResourceView` | `RayTracedCommandListCompatibility` | `static void SetShaderResourceView(this RHICommandList cl, int slot, RHIBuffer buf)` | `YamaEngine/Rendering/RayTracedShadows.cs` | 1146 |
 | `SetShaderResourceView` | `RayTracedCommandListCompatibility` | `static void SetShaderResourceView(this RHICommandList cl, int slot, RHITexture tex, int mipLevel)` | `YamaEngine/Rendering/RayTracedShadows.cs` | 1148 |
 | `SetShaderResourceView` | `RayTracedCommandListCompatibility` | `static void SetShaderResourceView(this RHICommandList cl, int slot, RHIBuffer buf, int isDetailOnly)` | `YamaEngine/Rendering/RayTracedShadows.cs` | 1150 |
-| `SetShaderResourceView` | `RendererViewExtensions` | `static void SetShaderResourceView(this RHICommandList cl, int slot, RHIShaderResourceView srv)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1851 |
+| `SetShaderResourceView` | `RendererViewExtensions` | `static void SetShaderResourceView(this RHICommandList cl, int slot, RHIShaderResourceView srv)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1855 |
 | `SetShaders` | `TextureSlot` | `void SetShaders(byte[]? vs, byte[]? ps)` | `YamaEngine/Rendering/PostProcessStack.cs` | 276 |
-| `SetShadowMapSize` | `CascadeShadowMapRenderer` | `void SetShadowMapSize(int size)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1520 |
+| `SetShadowMapSize` | `CascadeShadowMapRenderer` | `void SetShadowMapSize(int size)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1524 |
 | `SetShadowObjectConstants` | `ShadowConstants` | `void SetShadowObjectConstants(RHICommandList cmd, Matrix4x4 worldMatrix)` | `YamaEngine/Rendering/ShadowMapSystem.cs` | 141 |
 | `SetShaperLUT` | `ColorGradingSystem` | `void SetShaperLUT(LUT1D lut)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 1297 |
 | `SetTargetFrameRate` | `AdaptiveQualitySystem` | `void SetTargetFrameRate(int fps)` | `YamaEngine/Rendering/AdaptiveQualitySystem.cs` | 239 |
@@ -7248,7 +7251,7 @@
 | `ShadingMode` | `EyeRenderingCB` | `int ShadingMode` | `YamaEngine/Rendering/EyeRenderingSystem.cs` | 224 |
 | `ShadingModel` | `HairRenderingCB` | `int ShadingModel` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 653 |
 | `ShadingModel` | `HairRenderingConfig` | `HairShadingModel ShadingModel = HairShadingModel.SimplifiedMarschner` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 67 |
-| `ShadingModel` | `PBRMaterial` | `ShadingModel ShadingModel = ShadingModel.DefaultLit` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 926 |
+| `ShadingModel` | `PBRMaterial` | `ShadingModel ShadingModel = ShadingModel.DefaultLit` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 930 |
 | `ShadingModelByte` | `GeometryBufferObjectCB` | `byte ShadingModelByte` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 185 |
 | `ShadingModelMode` | `LightResolveCB` | `int ShadingModelMode` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 84 |
 | `ShadingModelType` | `GeometryBufferPixel` | `ShadingModel ShadingModelType` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 151 |
@@ -7270,7 +7273,7 @@
 | `ShadowDistance` | `AdvancedShadowConfig` | `float ShadowDistance = 200.0f` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 70 |
 | `ShadowDistance` | `AdvancedShadowConstants` | `float ShadowDistance` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 947 |
 | `ShadowDistance` | `CascadeShadowConfig` | `float ShadowDistance = 200.0f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 102 |
-| `ShadowDrawCalls` | `ClusterForwardStats` | `int ShadowDrawCalls` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 965 |
+| `ShadowDrawCalls` | `ClusterForwardStats` | `int ShadowDrawCalls` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 969 |
 | `ShadowEnd` | `ColorGradingSettings` | `float ShadowEnd` | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 466 |
 | `ShadowFilter` | `AdvancedShadowConstants` | `ShadowFilterEnhanced ShadowFilter` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 971 |
 | `ShadowFilterEnhanced` | `ShadowFilterEnhanced` | `ShadowFilterEnhanced(RHIDevice device, AdvancedShadowConfig config)` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 752 |
@@ -7279,7 +7282,7 @@
 | `ShadowFilteringSystem` | `ShadowFilteringSystem` | `ShadowFilteringSystem(RHIDevice device, ShadowFilterConfig? config = null)` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 1185 |
 | `ShadowIntensity` | `CascadeShadowConfig` | `float ShadowIntensity = 0.85f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 144 |
 | `ShadowLODSystem` | `ShadowLODSystem` | `ShadowLODSystem(AdvancedShadowConfig config)` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 867 |
-| `ShadowMap` | `CSMManager` | `RHITexture? ShadowMap` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 751 |
+| `ShadowMap` | `CSMManager` | `RHITexture? ShadowMap` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 755 |
 | `ShadowMap` | `CSMShadowMapResources` | `RHITexture ShadowMap` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 871 |
 | `ShadowMap` | `HybridLightingRenderer` | `RHITexture? ShadowMap` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 153 |
 | `ShadowMapIndex` | `FogLightCB` | `int ShadowMapIndex` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 318 |
@@ -7287,12 +7290,12 @@
 | `ShadowMapJitter` | `VolumetricFogConfig` | `float ShadowMapJitter = 1.5f` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 94 |
 | `ShadowMapOffset` | `GPULight` | `Vector3 ShadowMapOffset` | `YamaEngine/Rendering/ClusteredLighting.cs` | 48 |
 | `ShadowMapResolution` | `ShadowSettings` | `int ShadowMapResolution` | `YamaEngine/Rendering/ShadowSystem.cs` | 93 |
-| `ShadowMapSampler` | `ShadowMapSampler` | `ShadowMapSampler(CSMShadowMapResources resources, CascadeData[] cascades)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1616 |
+| `ShadowMapSampler` | `ShadowMapSampler` | `ShadowMapSampler(CSMShadowMapResources resources, CascadeData[] cascades)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1620 |
 | `ShadowMapScale` | `GPULight` | `Vector2 ShadowMapScale` | `YamaEngine/Rendering/ClusteredLighting.cs` | 50 |
 | `ShadowMapSize` | `AdvancedShadowConfig` | `int ShadowMapSize = 2048` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 69 |
 | `ShadowMapSize` | `AdvancedShadowConstants` | `float ShadowMapSize` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 946 |
 | `ShadowMapSize` | `CFRCsmCB` | `int ShadowMapSize` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 240 |
-| `ShadowMapSize` | `CSMManager` | `int ShadowMapSize` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 752 |
+| `ShadowMapSize` | `CSMManager` | `int ShadowMapSize` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 756 |
 | `ShadowMapSize` | `CSMShadowMapResources` | `int ShadowMapSize` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 867 |
 | `ShadowMapSize` | `CascadeShadowConfig` | `int ShadowMapSize = 2048` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 90 |
 | `ShadowMapSize` | `LightingConstants` | `Vector2 ShadowMapSize` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 106 |
@@ -7310,7 +7313,7 @@
 | `ShadowMatrix` | `LightingConstants` | `Matrix4x4 ShadowMatrix` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 101 |
 | `ShadowMatrix` | `ShadowMapHandle` | `Matrix4x4 ShadowMatrix` | `YamaEngine/Rendering/ShadowSystem.cs` | 761 |
 | `ShadowMatrix` | `ShadowPerLightCB` | `Matrix4x4 ShadowMatrix` | `YamaEngine/Rendering/ShadowSystem.cs` | 1045 |
-| `ShadowMs` | `ClusterForwardStats` | `float ShadowMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 973 |
+| `ShadowMs` | `ClusterForwardStats` | `float ShadowMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 977 |
 | `ShadowNearOffset` | `CascadeShadowConfig` | `float ShadowNearOffset = 0.0f` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 99 |
 | `ShadowOffset` | `ColorGradingCB` | `Vector3 ShadowSlope, ShadowOffset` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 1145 |
 | `ShadowPipeline` | `RTPipelineManager` | `RHIRayTracingPipeline? ShadowPipeline` | `YamaEngine/Rendering/RayTracingReflections.cs` | 539 |
@@ -7318,7 +7321,7 @@
 | `ShadowQualityNames` | `ShaderLibrary` | `static readonly string[] ShadowQualityNames =` | `YamaEngine/Rendering/HybridShading.cs` | 151 |
 | `ShadowRange` | `ColorGradingParams` | `float ShadowRange = 0.18f` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 356 |
 | `ShadowRenderer` | `RayTracingReflections` | `RTShadowRenderer? ShadowRenderer` | `YamaEngine/Rendering/RayTracingReflections.cs` | 1279 |
-| `ShadowResources` | `CascadeShadowMapRenderer` | `CSMShadowMapResources? ShadowResources` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1032 |
+| `ShadowResources` | `CascadeShadowMapRenderer` | `CSMShadowMapResources? ShadowResources` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1036 |
 | `ShadowResult` | `RTShadowRenderer` | `RHITexture? ShadowResult` | `YamaEngine/Rendering/RayTracingReflections.cs` | 1087 |
 | `ShadowSRV` | `CloudShadowRenderer` | `RHIDescriptorHandle ShadowSRV` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 991 |
 | `ShadowSRVs` | `VolumetricFogSystem` | `RHIDescriptorHandle[] ShadowSRVs = Array.Empty<RHIDescriptorHandle>()` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 854 |
@@ -7429,10 +7432,10 @@
 | `SkinnedVertexStride` | `SkinnedMeshShaders` | `const int SkinnedVertexStride = 52` | `YamaEngine/Rendering/SkinnedMeshShaders.cs` | 97 |
 | `Sky` | `DayNightCycleRenderer` | `ProceduralSkyRenderer? Sky` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 1076 |
 | `SkyCapture` | `SkyCapture` | `SkyCapture(RHIDevice device, ProceduralSkyRenderer sky)` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 979 |
-| `SkyColor` | `AtmosphereRenderer` | `RHITexture? SkyColor` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1746 |
+| `SkyColor` | `AtmosphereRenderer` | `RHITexture? SkyColor` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1749 |
 | `SkyColor` | `PathTracerCB` | `Vector3 SkyColor` | `YamaEngine/Rendering/PathTracer.cs` | 466 |
 | `SkyColor` | `ProbeFieldGatherCB` | `Vector3 SkyColor` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 565 |
-| `SkyColorSRV` | `AtmosphereRenderer` | `RHIDescriptorHandle SkyColorSRV` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1744 |
+| `SkyColorSRV` | `AtmosphereRenderer` | `RHIDescriptorHandle SkyColorSRV` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1747 |
 | `SkyFragmentShader` | `AtmosphereShadersGLSL` | `const string SkyFragmentShader =` | `YamaEngine/Rendering/AtmosphereShadersGLSL.cs` | 21 |
 | `SkyIntensity` | `PathTracerCB` | `float SkyIntensity` | `YamaEngine/Rendering/PathTracer.cs` | 467 |
 | `SkyIntensity` | `ProbeFieldGatherCB` | `float SkyIntensity` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 564 |
@@ -7562,7 +7565,7 @@
 | `SpecularTint` | `HairColorParams` | `Vector3 SpecularTint` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 224 |
 | `SpecularTint` | `HairRenderingCB` | `Vector4 SpecularTint` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 650 |
 | `Speed` | `FilmGrainOverride` | `float Speed` | `YamaEngine/Rendering/PostProcessVolume.cs` | 149 |
-| `Speed` | `GerstnerWaveParams` | `float Speed` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1667 |
+| `Speed` | `GerstnerWaveParams` | `float Speed` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1670 |
 | `SphereCenter` | `PostProcessVolume` | `Vector3 SphereCenter` | `YamaEngine/Rendering/PostProcessVolume.cs` | 801 |
 | `SphereRadius` | `PostProcessVolume` | `float SphereRadius` | `YamaEngine/Rendering/PostProcessVolume.cs` | 807 |
 | `SphericalToDirection` | `PBRMath` | `static Vector3 SphericalToDirection(float cosTheta, float sinTheta, float phi)` | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 68 |
@@ -7645,11 +7648,11 @@
 | `Stats` | `RenderSceneSnapshot` | `FrameStats Stats` | `YamaEngine/Rendering/RenderAbstraction.cs` | 266 |
 | `Status` | `RenderGapItem` | `GapStatus Status` | `YamaEngine/Rendering/RenderGapAudit.cs` | 24 |
 | `Steepness` | `GerstnerWave` | `Vector2 Direction; public float Amplitude, Frequency, Speed, Steepness` | `YamaEngine/Rendering/WaterRendering.cs` | 27 |
-| `Steepness` | `GerstnerWaveParams` | `float Steepness` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1669 |
+| `Steepness` | `GerstnerWaveParams` | `float Steepness` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1672 |
 | `StepWidth` | `PathTracerSvgfCB` | `int StepWidth` | `YamaEngine/Rendering/PathTracer.cs` | 482 |
 | `StepWidth` | `ProbeFieldSvgfCB` | `int StepWidth` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 583 |
 | `StepWidth` | `RTDenoiserConstants` | `int StepWidth` | `YamaEngine/Rendering/RayTracingReflections.cs` | 408 |
-| `Steps` | `CloudMarchCB` | `int Steps` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1679 |
+| `Steps` | `CloudMarchCB` | `int Steps` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1682 |
 | `StrandAASamples` | `HairSettings` | `int StrandAASamples = 4` | `YamaEngine/Rendering/HairRenderer.cs` | 34 |
 | `StrandCount` | `HairRenderCB` | `int StrandCount` | `YamaEngine/Rendering/HairRenderer.cs` | 1364 |
 | `StrandCount` | `HairRenderingSystem` | `int StrandCount` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 693 |
@@ -7697,14 +7700,14 @@
 | `SunDirection` | `AtmosphericCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 340 |
 | `SunDirection` | `AtmosphericScatteringApprox` | `Vector3 SunDirection` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 577 |
 | `SunDirection` | `CloudCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 143 |
-| `SunDirection` | `CloudMarchCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1683 |
+| `SunDirection` | `CloudMarchCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1686 |
 | `SunDirection` | `CubemapBakeCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 284 |
 | `SunDirection` | `ForwardShadingCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/ForwardRenderer.cs` | 111 |
 | `SunDirection` | `LightingConstants` | `Vector3 SunDirection` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 95 |
 | `SunDirection` | `PlanarReflectionRenderer` | `Vector3 SunDirection` | `YamaEngine/Rendering/PlanarReflectionSystem.cs` | 687 |
 | `SunDirection` | `ProceduralSkyCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 192 |
-| `SunDirection` | `SkyPrecomputeCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2048 |
-| `SunDirection` | `SkyRenderCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2064 |
+| `SunDirection` | `SkyPrecomputeCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2051 |
+| `SunDirection` | `SkyRenderCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2067 |
 | `SunDirection` | `VolumetricFogCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 259 |
 | `SunDirection` | `WaterRenderCB` | `Vector3 SunDirection` | `YamaEngine/Rendering/WaterRenderer.cs` | 154 |
 | `SunDirection` | `WaterRenderer` | `Vector3 SunDirection` | `YamaEngine/Rendering/WaterRenderer.cs` | 1266 |
@@ -7713,8 +7716,8 @@
 | `SunIlluminance` | `CubemapBakeCB` | `float SunIlluminance` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 286 |
 | `SunIlluminance` | `ProceduralSkyCB` | `float SunIlluminance` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 194 |
 | `SunIlluminance` | `ProceduralSkyRenderer` | `float SunIlluminance = 100000f` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 659 |
-| `SunIlluminance` | `SkyPrecomputeCB` | `float SunIlluminance` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2050 |
-| `SunIlluminance` | `SkyRenderCB` | `float SunIlluminance` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2060 |
+| `SunIlluminance` | `SkyPrecomputeCB` | `float SunIlluminance` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2053 |
+| `SunIlluminance` | `SkyRenderCB` | `float SunIlluminance` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2063 |
 | `SunIntensity` | `AtmosphericCB` | `float SunIntensity` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 341 |
 | `SunIntensity` | `AtmosphericConfig` | `float SunIntensity = 10.0f` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 48 |
 | `SunIntensity` | `AtmosphericScatteringApprox` | `float SunIntensity` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 579 |
@@ -7722,7 +7725,7 @@
 | `SunIntensity` | `ForwardShadingCB` | `float SunIntensity` | `YamaEngine/Rendering/ForwardRenderer.cs` | 113 |
 | `SunIntensity` | `LightingConstants` | `float SunIntensity` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 96 |
 | `SunIntensity` | `VolumetricFogCB` | `float SunIntensity` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 260 |
-| `SunScreenPos` | `GodRayCB` | `Vector2 SunScreenPos` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1705 |
+| `SunScreenPos` | `GodRayCB` | `Vector2 SunScreenPos` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1708 |
 | `SunScreenPosition` | `ScreenSpaceGodRays` | `Vector2 SunScreenPosition` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 175 |
 | `SunSpecularIntensity` | `WaterMaterial` | `float SunSpecularIntensity = 1.0f` | `YamaEngine/Rendering/WaterRenderer.cs` | 657 |
 | `SunSpecularIntensity` | `WaterRenderCB` | `float SunSpecularIntensity` | `YamaEngine/Rendering/WaterRenderer.cs` | 158 |
@@ -7955,7 +7958,7 @@
 | `TiledDefault` | `LightResolveConfig` | `static LightResolveConfig TiledDefault` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 56 |
 | `TiledLightCuller` | `TiledLightCuller` | `TiledLightCuller(LightResolveConfig config)` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 233 |
 | `Time` | `CloudCB` | `float Time` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 157 |
-| `Time` | `CloudMarchCB` | `float Time` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1693 |
+| `Time` | `CloudMarchCB` | `float Time` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1696 |
 | `Time` | `DeferredRenderCB` | `float Time` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 79 |
 | `Time` | `FFTSimCB` | `float Time` | `YamaEngine/Rendering/WaterRenderer.cs` | 108 |
 | `Time` | `FoamSimCB` | `float Time` | `YamaEngine/Rendering/WaterInteractionSystem.cs` | 175 |
@@ -8028,7 +8031,7 @@
 | `TotalAgents` | `CrowdRenderStats` | `int TotalAgents` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 1237 |
 | `TotalBarriers` | `RG2CompileStats` | `int TotalBarriers` | `YamaEngine/Rendering/RenderGraphV2.cs` | 893 |
 | `TotalBarriers` | `RG2FrameStats` | `int TotalBarriers` | `YamaEngine/Rendering/RenderGraphV2.cs` | 2395 |
-| `TotalCascadedObjects` | `CascadeShadowMapRenderer` | `int TotalCascadedObjects` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1042 |
+| `TotalCascadedObjects` | `CascadeShadowMapRenderer` | `int TotalCascadedObjects` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1046 |
 | `TotalCells` | `FroxelGrid` | `int TotalCells` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 307 |
 | `TotalClusterCount` | `ClusteredLightingCB` | `int TotalClusterCount` | `YamaEngine/Rendering/ClusteredLighting.cs` | 101 |
 | `TotalClusters` | `ClusterCullCB` | `uint TotalClusters` | `YamaEngine/Rendering/GPUDrivenPipeline.cs` | 70 |
@@ -8038,7 +8041,7 @@
 | `TotalClusters` | `MicroClusterCullCB` | `uint TotalClusters` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 780 |
 | `TotalClusters` | `NaniteConstants` | `uint TotalClusters` | `YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs` | 932 |
 | `TotalComputeTimeMs` | `SSGIResult` | `double TotalComputeTimeMs` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 568 |
-| `TotalDrawCalls` | `ClusterForwardStats` | `int TotalDrawCalls` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 962 |
+| `TotalDrawCalls` | `ClusterForwardStats` | `int TotalDrawCalls` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 966 |
 | `TotalFilteredPixels` | `ShadowFilteringSystem` | `int TotalFilteredPixels` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 1182 |
 | `TotalFrameTimeMs` | `RG2FrameStats` | `double TotalFrameTimeMs` | `YamaEngine/Rendering/RenderGraphV2.cs` | 2398 |
 | `TotalFroxelCount` | `VolumetricFogConfig` | `int TotalFroxelCount` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 108 |
@@ -8052,7 +8055,7 @@
 | `TotalMeshlets` | `MeshletCullReason` | `int TotalMeshlets` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 561 |
 | `TotalMeshlets` | `MeshletCullReason` | `int TotalMeshlets` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 1134 |
 | `TotalMeshletsThisFrame` | `MeshletCullReason` | `int TotalMeshletsThisFrame` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 802 |
-| `TotalMs` | `ClusterForwardStats` | `float TotalMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 974 |
+| `TotalMs` | `ClusterForwardStats` | `float TotalMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 978 |
 | `TotalPageFaults` | `MicroClusterStreamingManager` | `long TotalPageFaults` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 638 |
 | `TotalPages` | `MicroClusterPageTable` | `int TotalPages` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 224 |
 | `TotalPassCount` | `RG2CompileStats` | `int TotalPassCount` | `YamaEngine/Rendering/RenderGraphV2.cs` | 890 |
@@ -8064,14 +8067,14 @@
 | `TotalRadiance` | `LightTreeNode` | `Vector3 TotalRadiance` | `YamaEngine/Rendering/ReSTIRDirectIllumination.cs` | 230 |
 | `TotalRaysCast` | `RayTracedShadowRenderer` | `int TotalRaysCast` | `YamaEngine/Rendering/RayTracedShadows.cs` | 760 |
 | `TotalRenderTimeMs` | `MeshletCullReason` | `double TotalRenderTimeMs` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 1143 |
-| `TotalShadowDrawCalls` | `CascadeShadowMapRenderer` | `int TotalShadowDrawCalls` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1041 |
+| `TotalShadowDrawCalls` | `CascadeShadowMapRenderer` | `int TotalShadowDrawCalls` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1045 |
 | `TotalSlots` | `DecalAtlas` | `int TotalSlots` | `YamaEngine/Rendering/DecalRenderer.cs` | 295 |
 | `TotalStrands` | `HairAsset` | `int TotalStrands` | `YamaEngine/Rendering/HairRenderer.cs` | 400 |
 | `TotalThreadGroups` | `RenderPassStats` | `long TotalThreadGroups` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 215 |
 | `TotalTime` | `ViewData` | `float NearPlane, FarPlane, FOV, AspectRatio, JitterX, JitterY, DeltaTime, TotalTime` | `YamaEngine/Rendering/RenderPipeline.cs` | 128 |
 | `TotalTimeMs` | `LightResolveStats` | `double LightCullTimeMs, ShadingTimeMs, TotalTimeMs` | `YamaEngine/Rendering/LightResolveProcessor.cs` | 335 |
 | `TotalTriangleCount` | `MicroClusterClusterizationResult` | `int TotalTriangleCount` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 159 |
-| `TotalTriangles` | `ClusterForwardStats` | `int TotalTriangles` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 966 |
+| `TotalTriangles` | `ClusterForwardStats` | `int TotalTriangles` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 970 |
 | `TotalTriangles` | `SoftwareRasterizer` | `long TotalTriangles` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 214 |
 | `TotalVertexCount` | `VisibilityRenderCB` | `uint TotalVertexCount` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 1402 |
 | `TotalVertices` | `HairAsset` | `int TotalVertices` | `YamaEngine/Rendering/HairRenderer.cs` | 398 |
@@ -8120,8 +8123,8 @@
 | `TransmittanceLUTSize` | `AtmosphericConfig` | `int TransmittanceLUTSize = 256` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 86 |
 | `TransmittanceSRV` | `AtmosphereLUT` | `RHIDescriptorHandle TransmittanceSRV` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 133 |
 | `TransmittanceWidth` | `AtmosphereLUT` | `const int TransmittanceWidth = 256` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 142 |
-| `TransparentDrawCalls` | `ClusterForwardStats` | `int TransparentDrawCalls` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 964 |
-| `TransparentMs` | `ClusterForwardStats` | `float TransparentMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 972 |
+| `TransparentDrawCalls` | `ClusterForwardStats` | `int TransparentDrawCalls` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 968 |
+| `TransparentMs` | `ClusterForwardStats` | `float TransparentMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 976 |
 | `TransparentSort` | `ClusterForwardRendererConfig` | `TransparentSortMode TransparentSort = TransparentSortMode.RadixSort` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 79 |
 | `TreeMaxDistance` | `FoliageConstants` | `const float TreeMaxDistance = 2000.0f` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 75 |
 | `TreeRenderer` | `TreeRenderer` | `TreeRenderer(RHIDevice device, FoliageRenderConfig config)` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 1533 |
@@ -8164,7 +8167,7 @@
 | `Twilight` | `AtmosphericConfig` | `static AtmosphericConfig Twilight` | `YamaEngine/Rendering/AtmosphericScattering.cs` | 115 |
 | `TwinkleStrength` | `StarPoint` | `float TwinkleStrength = 0.35f` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 472 |
 | `TwinkleStrength` | `StarfieldCB` | `float TwinkleStrength` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 238 |
-| `TwoSided` | `PBRMaterial` | `bool TwoSided` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 923 |
+| `TwoSided` | `PBRMaterial` | `bool TwoSided` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 927 |
 | `TwoSidedCount` | `GeometryBufferStats` | `int TwoSidedCount` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 566 |
 | `Type` | `DecalData` | `DecalType Type = DecalType.Projection` | `YamaEngine/Rendering/DecalRenderer.cs` | 93 |
 | `Type` | `FilmGrainSettings` | `FilmGrainType Type` | `YamaEngine/Rendering/ChromaticAberrationVignette.cs` | 230 |
@@ -8183,7 +8186,7 @@
 | `Type` | `ShadowMapHandle` | `ShadowMapType Type` | `YamaEngine/Rendering/ShadowSystem.cs` | 754 |
 | `Type` | `WaterInteractionComponent` | `WaterInteractionType Type` | `YamaEngine/Rendering/WaterInteractionSystem.cs` | 98 |
 | `Types` | `VegetationSystem` | `List<VegetationTypeDesc> Types` | `YamaEngine/Rendering/VegetationSystem.cs` | 1010 |
-| `UAV` | `RootParam` | `static RHIRootParameter UAV(int count, uint baseReg)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2101 |
+| `UAV` | `RootParam` | `static RHIRootParameter UAV(int count, uint baseReg)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2104 |
 | `UEFourToneMap` | `ToneMappingFunctions` | `static Vector3 UEFourToneMap(Vector3 x)` | `YamaEngine/Rendering/ToneMappingStack.cs` | 163 |
 | `UV` | `ImposterVertex` | `Vector2 UV` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 251 |
 | `UV` | `TerrainVertex` | `Vector2 UV` | `YamaEngine/Rendering/TerrainRenderer.cs` | 238 |
@@ -8207,7 +8210,7 @@
 | `UnregisterPrimitive` | `ProbeFieldIntegration` | `void UnregisterPrimitive(int primitiveId)` | `YamaEngine/EngineSubsystemScaffold.cs` | 446 |
 | `UnusedReleaseThreshold` | `TextureManager` | `float UnusedReleaseThreshold` | `YamaEngine/Rendering/TextureManager.cs` | 84 |
 | `UnwrapDepth` | `MSMFilter` | `float UnwrapDepth(float wrapped, float minDepth, float maxDepth)` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 777 |
-| `Up` | `CameraData` | `Vector3 Up` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1764 |
+| `Up` | `CameraData` | `Vector3 Up` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1768 |
 | `UpChangeSpeed` | `DRSConfig` | `float UpChangeSpeed = 0.02f` | `YamaEngine/Rendering/DynamicResolutionScaler.cs` | 43 |
 | `Update` | `AOParameterTransition` | `void Update(float deltaTime)` | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 1015 |
 | `Update` | `AdaptiveQualitySystem` | `void Update(float gpuTimeMs, float deltaTime)` | `YamaEngine/Rendering/AdaptiveQualitySystem.cs` | 359 |
@@ -8271,7 +8274,7 @@
 | `UpdateBuffer` | `RayTracedCommandListCompatibility` | `static void UpdateBuffer(this RHIDevice d, RHIBuffer buffer, byte[] data)` | `YamaEngine/Rendering/RayTracedShadows.cs` | 1193 |
 | `UpdateCamera` | `WorldRenderer` | `void UpdateCamera(Vector3 position, Matrix4x4 view, Matrix4x4 proj)` | `YamaEngine/Rendering/WorldRenderer.cs` | 100 |
 | `UpdateCascades` | `AdvancedShadowConstants` | `void UpdateCascades(in CameraData camera, float[]? depthHistogram = null)` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 1021 |
-| `UpdateCascades` | `CascadeShadowMapRenderer` | `void UpdateCascades(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1129 |
+| `UpdateCascades` | `CascadeShadowMapRenderer` | `void UpdateCascades(` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1133 |
 | `UpdateCelestial` | `ProceduralSkyRenderer` | `void UpdateCelestial(in Vector3 sunDir, float sunLux, in Vector3 moonDir, float moonLux, float starIntensity)` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 728 |
 | `UpdateConstants` | `AdvancedShadowConstants` | `void UpdateConstants(in CameraData camera, uint frameIndex)` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 1198 |
 | `UpdateConstants` | `LumenConstants` | `void UpdateConstants(in CameraData camera, uint frameIndex)` | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 1281 |
@@ -8290,11 +8293,11 @@
 | `UpdateMaterialParameter` | `WorldRenderPipeline` | `void UpdateMaterialParameter(object materialId, string parameterName, object value)` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 440 |
 | `UpdateMaterialShader` | `WorldRenderPipeline` | `void UpdateMaterialShader(object materialId, object shaderCode)` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 435 |
 | `UpdateMaterialTexture` | `WorldRenderPipeline` | `void UpdateMaterialTexture(object materialId, object slot, object texture)` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 445 |
-| `UpdateMatrices` | `CameraData` | `void UpdateMatrices()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1786 |
+| `UpdateMatrices` | `CameraData` | `void UpdateMatrices()` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1790 |
 | `UpdateMode` | `FFTSimCB` | `int UpdateMode` | `YamaEngine/Rendering/WaterRenderer.cs` | 121 |
 | `UpdateMode` | `FFTWaveSimulator` | `FFTUpdateMode UpdateMode` | `YamaEngine/Rendering/WaterRenderer.cs` | 288 |
 | `UpdateMotionMap` | `VRSTextureGenerator` | `void UpdateMotionMap(ReadOnlySpan<Vector2> motionVectors, int srcWidth, int srcHeight)` | `YamaEngine/Rendering/VariableRateShading.cs` | 400 |
-| `UpdateOcean` | `AtmosphereRenderer` | `void UpdateOcean(float time)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1996 |
+| `UpdateOcean` | `AtmosphereRenderer` | `void UpdateOcean(float time)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1999 |
 | `UpdatePageTable` | `MicroClusterGPUPageTable` | `void UpdatePageTable()` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 531 |
 | `UpdatePeriod` | `ProbeFieldProbeStateData` | `uint UpdatePeriod` | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 616 |
 | `UpdateProbes` | `FoliageGI` | `void UpdateProbes(RHICommandList cmdList, RHITexture depthBuffer, RHITexture normalBuffer)` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 2327 |
@@ -8306,7 +8309,7 @@
 | `UpdateSettings` | `DepthOfFieldPipeline` | `void UpdateSettings(DepthOfFieldSettings settings)` | `YamaEngine/Rendering/DepthOfFieldEffect.cs` | 707 |
 | `UpdateSettings` | `GridRenderer` | `void UpdateSettings(GridSettings newSettings)` | `YamaEngine/Rendering/EditorGridRenderer.cs` | 558 |
 | `UpdateSettings` | `MotionBlurPipeline` | `void UpdateSettings(MotionBlurSettings settings)` | `YamaEngine/Rendering/MotionBlurEffect.cs` | 472 |
-| `UpdateShadowSamplingConstants` | `CascadeShadowMapRenderer` | `void UpdateShadowSamplingConstants(CameraData camera)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1287 |
+| `UpdateShadowSamplingConstants` | `CascadeShadowMapRenderer` | `void UpdateShadowSamplingConstants(CameraData camera)` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1291 |
 | `UpdateSimulation` | `HairRenderer` | `void UpdateSimulation(float dt)` | `YamaEngine/Rendering/HairRenderer.cs` | 1445 |
 | `UpdateSpectrumPSO` | `FFTWaveSimulator` | `RHIPipelineState UpdateSpectrumPSO` | `YamaEngine/Rendering/WaterRenderer.cs` | 308 |
 | `UpdateViewProjection` | `VelocityBuffer` | `void UpdateViewProjection(in Matrix4x4 currentViewProj)` | `YamaEngine/Rendering/MotionBlurEffect.cs` | 174 |
@@ -8315,7 +8318,7 @@
 | `UploadInstanceData` | `DecalRenderResources` | `void UploadInstanceData(float[] data)` | `YamaEngine/Rendering/DecalSystem.cs` | 706 |
 | `UploadMesh` | `SceneRendererReal` | `void UploadMesh(string meshPath, EditableMesh mesh)` | `YamaEngine/Rendering/SceneRendererReal.cs` | 856 |
 | `UploadMesh` | `SimpleSceneRenderer` | `MeshGpuResource UploadMesh(string meshPath, EditableMesh mesh)` | `YamaEngine/Rendering/RenderPrimitives.cs` | 1759 |
-| `UploadOceanField` | `OceanRenderer` | `void UploadOceanField(float[] heights, Vector2[] displacements, Vector3[] normals)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1621 |
+| `UploadOceanField` | `OceanRenderer` | `void UploadOceanField(float[] heights, Vector2[] displacements, Vector3[] normals)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1624 |
 | `UploadParticles` | `ParticleRenderer` | `void UploadParticles(IReadOnlyList<ParticleData> particles, Vector3 cameraRight, Vector3 cameraUp)` | `YamaEngine/Rendering/ParticleRenderer.cs` | 188 |
 | `UploadSkinnedMesh` | `SceneRendererReal` | `void UploadSkinnedMesh(string meshPath, EditableMesh mesh)` | `YamaEngine/Rendering/SceneRendererReal.cs` | 869 |
 | `UploadToGPU` | `IrisTextureGenerator` | `RHITexture UploadToGPU(RHIDevice device, byte[] pixels)` | `YamaEngine/Rendering/EyeRenderer.cs` | 586 |
@@ -8466,7 +8469,7 @@
 | `VertexCount` | `MeshRenderResource` | `int VertexCount` | `YamaEngine/Rendering/RenderPrimitives.cs` | 213 |
 | `VertexCount` | `MeshShaderDebugMode` | `uint8 VertexCount` | `YamaEngine/Rendering/MeshShaderRenderer.cs` | 144 |
 | `VertexCount` | `Meshlet` | `uint VertexCount` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 1540 |
-| `VertexCount` | `RHIMesh` | `int VertexCount` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1836 |
+| `VertexCount` | `RHIMesh` | `int VertexCount` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1840 |
 | `VertexCount` | `RenderMesh` | `int VertexCount` | `YamaEngine/Rendering/RenderAbstraction.cs` | 283 |
 | `VertexCount` | `VertexAnimationTexture` | `int VertexCount` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 546 |
 | `VertexCount` | `VisibilityBufferRenderer` | `int VertexCount` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 960 |
@@ -8487,7 +8490,7 @@
 | `VertexStride` | `DecalRenderResources` | `const int VertexStride = 32; // float3 pos + float3 normal + float2 uv = 8 floats` | `YamaEngine/Rendering/DecalSystem.cs` | 525 |
 | `VertexStride` | `MeshGpuResource` | `uint VertexStride` | `YamaEngine/Rendering/RenderPrimitives.cs` | 320 |
 | `VertexStride` | `MeshRenderResource` | `uint VertexStride` | `YamaEngine/Rendering/RenderPrimitives.cs` | 216 |
-| `VertexStride` | `RHIMesh` | `int VertexStride` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1838 |
+| `VertexStride` | `RHIMesh` | `int VertexStride` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1842 |
 | `VertexStride` | `RenderMesh` | `int VertexStride` | `YamaEngine/Rendering/RenderAbstraction.cs` | 282 |
 | `VerticalFov` | `ViewFrustum` | `float VerticalFov` | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 62 |
 | `VerticalWidth` | `AnamorphicFlare` | `float VerticalWidth = 0.02f` | `YamaEngine/Rendering/LensFlareSystem.cs` | 278 |
@@ -8499,9 +8502,9 @@
 | `View` | `ClusterForwardCB` | `Matrix4x4 View` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 205 |
 | `View` | `SSAOCB` | `Matrix4x4 View` | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 489 |
 | `View` | `VolumetricFogCB` | `Matrix4x4 View` | `YamaEngine/Rendering/VolumetricFogRenderer.cs` | 255 |
-| `ViewDimension` | `RHIDSVDesc` | `RHIDSVDimension ViewDimension` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1827 |
+| `ViewDimension` | `RHIDSVDesc` | `RHIDSVDimension ViewDimension` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1831 |
 | `ViewFrustum` | `SceneViewInfo` | `ViewFrustum ViewFrustum` | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 43 |
-| `ViewMatrix` | `CameraData` | `Matrix4x4 ViewMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1770 |
+| `ViewMatrix` | `CameraData` | `Matrix4x4 ViewMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1774 |
 | `ViewMatrix` | `CascadeData` | `Matrix4x4 ViewMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 240 |
 | `ViewMatrix` | `CascadeFrustum` | `Matrix4x4 ViewMatrix` | `YamaEngine/Rendering/ShadowSystem.cs` | 158 |
 | `ViewMatrix` | `ClusteredLightingCB` | `Matrix4x4 ViewMatrix` | `YamaEngine/Rendering/ClusteredLighting.cs` | 93 |
@@ -8534,7 +8537,7 @@
 | `ViewProj` | `TAACB` | `Matrix4x4 ViewProj` | `YamaEngine/Rendering/TemporalAntiAliasing.cs` | 58 |
 | `ViewProj` | `VisibilityRenderCB` | `Matrix4x4 ViewProj` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 1399 |
 | `ViewProjMatrix` | `CSMShadowVSConstants` | `Matrix4x4 ViewProjMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 424 |
-| `ViewProjMatrix` | `CameraData` | `Matrix4x4 ViewProjMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1772 |
+| `ViewProjMatrix` | `CameraData` | `Matrix4x4 ViewProjMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1776 |
 | `ViewProjMatrix` | `CascadeData` | `Matrix4x4 ViewProjMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 246 |
 | `ViewProjMatrix` | `CascadeViewInfo` | `Matrix4x4 ViewProjMatrix` | `YamaEngine/Rendering/SparseShadowAtlas.cs` | 320 |
 | `ViewProjMatrix` | `ClusterCullCB` | `Matrix4x4 ViewProjMatrix` | `YamaEngine/Rendering/GPUDrivenPipeline.cs` | 66 |
@@ -8557,7 +8560,7 @@
 | `ViewProjection` | `VolumetricFogRenderer` | `Matrix4x4 ViewProjection` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 427 |
 | `ViewProjection` | `VolumetricFogSystem` | `Matrix4x4 ViewProjection` | `YamaEngine/Rendering/VolumetricFogSystem.cs` | 842 |
 | `ViewProjection` | `WaterRenderCB` | `Matrix4x4 ViewProjection` | `YamaEngine/Rendering/WaterRenderer.cs` | 136 |
-| `ViewProjectionMatrix` | `CameraData` | `Matrix4x4 ViewProjectionMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1776 |
+| `ViewProjectionMatrix` | `CameraData` | `Matrix4x4 ViewProjectionMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1780 |
 | `ViewProjectionMatrix` | `CascadeFrustum` | `Matrix4x4 ViewProjectionMatrix` | `YamaEngine/Rendering/ShadowSystem.cs` | 160 |
 | `ViewProjectionMatrix` | `DeferredRenderCB` | `Matrix4x4 ViewProjectionMatrix` | `YamaEngine/Rendering/HybridLightingRenderer.cs` | 68 |
 | `ViewProjectionMatrix` | `FrameConstants` | `Matrix4x4 ViewProjectionMatrix` | `YamaEngine/Rendering/BuiltinShaders.cs` | 33 |
@@ -8616,7 +8619,7 @@
 | `VisibilityTexture` | `MicroClusterVisibilityBuffer` | `RHITexture? VisibilityTexture` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 705 |
 | `Visible` | `DrawCommand` | `IReadOnlyList<VisibleInstance> Visible` | `YamaEngine/Rendering/RenderPipeline.cs` | 162 |
 | `Visible` | `RenderItem` | `bool Visible` | `YamaEngine/Rendering/RenderPrimitives.cs` | 1103 |
-| `Visible` | `RenderMeshInstance` | `bool Visible = true` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 937 |
+| `Visible` | `RenderMeshInstance` | `bool Visible = true` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 941 |
 | `VisibleClusterBuffer` | `GPUScene` | `RHIBuffer? VisibleClusterBuffer` | `YamaEngine/Rendering/GPUScene.cs` | 192 |
 | `VisibleClusterBuffer` | `MicroClusterCullResult` | `RHIBuffer? VisibleClusterBuffer` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 676 |
 | `VisibleClusterCount` | `DrawMergeCB` | `uint VisibleClusterCount` | `YamaEngine/Rendering/GPUDrivenPipeline.cs` | 82 |
@@ -8717,7 +8720,7 @@
 | `WaveSpeed` | `RippleSimCB` | `float WaveSpeed` | `YamaEngine/Rendering/WaterInteractionSystem.cs` | 130 |
 | `WaveSpeed` | `RippleSimulation` | `float WaveSpeed = 2.0f` | `YamaEngine/Rendering/WaterInteractionSystem.cs` | 224 |
 | `WaveformGenerator` | `WaveformGenerator` | `WaveformGenerator(int width, int height)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 2090 |
-| `Wavelength` | `GerstnerWaveParams` | `float Wavelength` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1665 |
+| `Wavelength` | `GerstnerWaveParams` | `float Wavelength` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1668 |
 | `Waves` | `WaterBody` | `WaterConfig Config; public WaterWaveSimulation Waves` | `YamaEngine/Rendering/WaterRendering.cs` | 102 |
 | `Weather` | `DayNightCycleRenderer` | `WeatherSystem? Weather` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 1080 |
 | `Weather` | `ProceduralSkySystem` | `WeatherSystem? Weather` | `YamaEngine/Rendering/ProceduralSkySystem.cs` | 1136 |
@@ -8777,7 +8780,7 @@
 | `WindAnimationSystem` | `WindAnimationSystem` | `WindAnimationSystem(RHIDevice device)` | `YamaEngine/Rendering/VegetationSystem.cs` | 361 |
 | `WindCBUpload` | `WindAnimationSystem` | `RHIBuffer WindCBUpload` | `YamaEngine/Rendering/VegetationSystem.cs` | 348 |
 | `WindDir` | `CloudCB` | `Vector3 WindDir` | `YamaEngine/Rendering/VolumetricCloudRenderer.cs` | 156 |
-| `WindDir` | `CloudMarchCB` | `Vector2 WindDir` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1695 |
+| `WindDir` | `CloudMarchCB` | `Vector2 WindDir` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1698 |
 | `WindDir` | `HairRenderingCB` | `Vector3 WindDir` | `YamaEngine/Rendering/HairRenderingSystem.cs` | 658 |
 | `WindDirection` | `FFTSimCB` | `Vector2 WindDirection` | `YamaEngine/Rendering/WaterRenderer.cs` | 106 |
 | `WindDirection` | `WaterRenderer` | `Vector2 WindDirection` | `YamaEngine/Rendering/WaterRenderer.cs` | 1258 |
@@ -8810,7 +8813,7 @@
 | `World` | `CrowdRenderingSystem` | `MassEntityWorld World` | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 692 |
 | `World` | `EyeRenderingCB` | `Matrix4x4 World` | `YamaEngine/Rendering/EyeRenderingSystem.cs` | 204 |
 | `World` | `GeometryBufferObjectCB` | `Matrix4x4 World` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 179 |
-| `World` | `RenderObjectCB` | `Matrix4x4 World` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 950 |
+| `World` | `RenderObjectCB` | `Matrix4x4 World` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 954 |
 | `World` | `SkinRenderingCB` | `Matrix4x4 World` | `YamaEngine/Rendering/SkinRenderingSystem.cs` | 264 |
 | `WorldAABB` | `CascadeData` | `BoundingBox WorldAABB` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 273 |
 | `WorldBounds` | `DecalData` | `(Vector3 min, Vector3 max) WorldBounds` | `YamaEngine/Rendering/DecalRenderer.cs` | 150 |
@@ -8828,7 +8831,7 @@
 | `WorldMatrix` | `RenderItem` | `Matrix4x4 WorldMatrix` | `YamaEngine/Rendering/RenderPrimitives.cs` | 1094 |
 | `WorldMatrix` | `RenderLight` | `Matrix4x4 WorldMatrix` | `YamaEngine/Rendering/RenderAbstraction.cs` | 329 |
 | `WorldMatrix` | `RenderMesh` | `Matrix4x4 WorldMatrix` | `YamaEngine/Rendering/RenderAbstraction.cs` | 274 |
-| `WorldMatrix` | `RenderMeshInstance` | `Matrix4x4 WorldMatrix = Matrix4x4.Identity` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 935 |
+| `WorldMatrix` | `RenderMeshInstance` | `Matrix4x4 WorldMatrix = Matrix4x4.Identity` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 939 |
 | `WorldMatrix` | `RenderSkinnedMesh` | `Matrix4x4 WorldMatrix` | `YamaEngine/Rendering/RenderAbstraction.cs` | 296 |
 | `WorldMatrix` | `RenderableItem` | `Matrix4x4 WorldMatrix` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 405 |
 | `WorldMatrix` | `ShellFurCB` | `Matrix4x4 WorldMatrix` | `YamaEngine/Rendering/HairRenderer.cs` | 1378 |
@@ -8853,7 +8856,7 @@
 | `WorldToScreen` | `ShaderLibrary` | `static Vector3 WorldToScreen(Vector3 worldPos, Matrix4x4 viewProj, int screenW, int screenH)` | `YamaEngine/Rendering/HybridShading.cs` | 220 |
 | `WorldToUV` | `VegetationDensityMap` | `Vector2 WorldToUV(Vector3 worldPos)` | `YamaEngine/Rendering/VegetationSystem.cs` | 321 |
 | `WorldViewProj` | `GeometryBufferObjectCB` | `Matrix4x4 WorldViewProj` | `YamaEngine/Rendering/GeometryBufferGenerator.cs` | 181 |
-| `WorldViewProj` | `RenderObjectCB` | `Matrix4x4 WorldViewProj` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 952 |
+| `WorldViewProj` | `RenderObjectCB` | `Matrix4x4 WorldViewProj` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 956 |
 | `WorldViewProj` | `ShadowConstants` | `Matrix4x4 WorldViewProj` | `YamaEngine/Rendering/ShadowMapSystem.cs` | 53 |
 | `WorleyNoise3D` | `CloudNoiseGenerator` | `float WorleyNoise3D(float x, float y, float z, int seed)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 654 |
 | `WrapDepth` | `MSMFilter` | `float WrapDepth(float depth, float minDepth, float maxDepth)` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 768 |
@@ -8887,12 +8890,12 @@
 | `ZDistributionExp` | `ClusteredLightingSettings` | `float ZDistributionExp = 2.0f` | `YamaEngine/Rendering/ClusteredLighting.cs` | 69 |
 | `ZLogExp` | `ClusterForwardCB` | `float ZLogExp` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 215 |
 | `ZLogExp` | `ClusterForwardRendererConfig` | `float ZLogExp = 3.0f` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 49 |
-| `ZPrePassMs` | `ClusterForwardStats` | `float ZPrePassMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 970 |
+| `ZPrePassMs` | `ClusterForwardStats` | `float ZPrePassMs` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 974 |
 | `ZPrePassRenderer` | `ZPrePassRenderer` | `ZPrePassRenderer(RHIDevice device)` | `YamaEngine/Rendering/ClusterForwardRenderer.cs` | 520 |
 | `ZPrepassPS` | `WorldShaders` | `const string ZPrepassPS =` | `YamaEngine/Rendering/WorldShaders.cs` | 162 |
 | `ZPrepassVS` | `WorldShaders` | `const string ZPrepassVS = CommonHeader +` | `YamaEngine/Rendering/WorldShaders.cs` | 146 |
 | `ZenithColor` | `AtmosphericScatteringApprox` | `Vector3 ZenithColor` | `YamaEngine/Rendering/LightweightLightingSystem.cs` | 588 |
-| `Zero` | `Complex` | `static Complex Zero` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2136 |
+| `Zero` | `Complex` | `static Complex Zero` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2139 |
 | `_pad` | `ShadowConstants` | `Vector2 _pad` | `YamaEngine/Rendering/BuiltinShaders.cs` | 60 |
 | `_pad` | `ShadowConstants` | `Vector2 _pad` | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 70 |
 | `_pad0` | `BuoyancyCB` | `float _pad0` | `YamaEngine/Rendering/WaterRenderer.cs` | 268 |
@@ -8945,9 +8948,9 @@
 | `alpha` | `DecalCB` | `Vector4 DecalParams; // X: normal strength, Y: ORM strength, Z: emissive intensity, W: alpha` | `YamaEngine/Rendering/DecalRenderer.cs` | 232 |
 | `alpha` | `DecalGPUData` | `Vector4 Params; // X: normal str, Y: ORM str, Z: emissive, W: alpha` | `YamaEngine/Rendering/DecalRenderer.cs` | 260 |
 | `alpha` | `ObjectConstants` | `Vector4 BaseColor;        // RGB + alpha` | `YamaEngine/Rendering/BuiltinShaders.cs` | 47 |
-| `b` | `Complex` | `static Complex operator +(Complex a, Complex b)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2149 |
-| `b` | `Complex` | `static Complex operator -(Complex a, Complex b)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2151 |
-| `b` | `Complex` | `static Complex operator *(Complex a, Complex b)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2153 |
+| `b` | `Complex` | `static Complex operator +(Complex a, Complex b)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2152 |
+| `b` | `Complex` | `static Complex operator -(Complex a, Complex b)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2154 |
+| `b` | `Complex` | `static Complex operator *(Complex a, Complex b)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2156 |
 | `b` | `LUT3D` | `Vector3 this[int r, int g, int b]` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 142 |
 | `b` | `Matrix3x3` | `static Matrix3x3 operator *(Matrix3x3 a, Matrix3x3 b)` | `YamaEngine/Rendering/ColorGradingSystem.cs` | 487 |
 | `b` | `RenderPassStats` | `static RenderPassStats operator +(RenderPassStats a, RenderPassStats b)` | `YamaEngine/Rendering/WorldRenderPipeline.cs` | 222 |
@@ -9000,7 +9003,7 @@
 | `linearIndex` | `PageTable` | `PageTableEntry this[int linearIndex]` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 304 |
 | `name` | `RayTracedCommandListCompatibility` | `static RHIConstantBuffer<T> CreateConstantBuffer<T>(this RHIDevice device, string name = "") where T : struct` | `YamaEngine/Rendering/RayTracedShadows.cs` | 1165 |
 | `new` | `AnamorphicFlare` | `Vector3 Color = new(0.3f, 0.5f, 1.0f)` | `YamaEngine/Rendering/LensFlareSystem.cs` | 272 |
-| `new` | `AtmosphereRenderer` | `readonly AtmosphereLUT LUTs = new()` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1731 |
+| `new` | `AtmosphereRenderer` | `readonly AtmosphereLUT LUTs = new()` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1734 |
 | `new` | `AtmosphereSettings` | `Vector3 RayleighScattering = new(5.802e-6f, 13.558e-6f, 33.100e-6f)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 35 |
 | `new` | `AtmosphereSettings` | `Vector3 GroundAlbedo = new(0.3f, 0.3f, 0.3f)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 43 |
 | `new` | `AtmosphereSettings` | `Vector2 CloudWindDirection = new(1f, 0.2f)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 75 |
@@ -9118,7 +9121,7 @@
 | `page` | `PageTable` | `PageTableEntry this[in SparseShadowAtlasPage page]` | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 311 |
 | `radius` | `ShadowFilterCB` | `Vector4 PCSSParams; // X: search radius, Y: search samples, Z: max radius, W: min radius` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 936 |
 | `readonly` | `ATrousFilter` | `static readonly (int OffsetX, int OffsetY, float Weight)[] Kernel5x5 =` | `YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs` | 480 |
-| `s` | `Complex` | `static Complex operator *(Complex a, float s)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2157 |
+| `s` | `Complex` | `static Complex operator *(Complex a, float s)` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2160 |
 | `s` | `SH2Coefficients` | `static SH2Coefficients operator *(SH2Coefficients a, float s)` | `YamaEngine/Rendering/EfficientGIApproximation.cs` | 127 |
 | `sRGB` | `TextureImportSettings` | `bool sRGB` | `YamaEngine/Rendering/TextureManager.cs` | 63 |
 | `shape` | `RTShadowCB` | `Vector4 AreaLightParams; // X: width, Y: height, Z: radius, W: shape` | `YamaEngine/Rendering/RayTracedShadows.cs` | 270 |
@@ -9146,7 +9149,7 @@
 | `static` | `Meshlet` | `static (Vector3 center, float radius) ComputeBounds(` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 1632 |
 | `static` | `MicroClusterPagePacker` | `static (List<MicroClusterPage> Pages, uint[] ClusterToPage) Pack(` | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 374 |
 | `static` | `NaniteMeshProcessor` | `static (List<int> newIndices, float maxError) SimplifyCluster(` | `YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs` | 291 |
-| `static` | `OceanRenderer` | `static (Vector3 Displacement, Vector3 Normal) SumGerstnerWaves(` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1511 |
+| `static` | `OceanRenderer` | `static (Vector3 Displacement, Vector3 Normal) SumGerstnerWaves(` | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1514 |
 | `static` | `OctahedralMapping` | `static (int i0, int i1, int i2, Vector3 bary) FindNearestSlices(Vector2 uv, int slicesPerRow)` | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 480 |
 | `static` | `OrthoProjectionBuilder` | `static (Matrix4x4 view, Matrix4x4 proj, Matrix4x4 viewProj,` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 757 |
 | `static` | `PointLightShadowConstants` | `static (Vector2 uv, int face) DualParaboloidEncode(in Vector3 dir)` | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 654 |
@@ -9158,7 +9161,7 @@
 | `static` | `VSMFilter` | `static (float m1, float m2) EncodeDepth(float depth)` | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 635 |
 | `static` | `VisibilityAttributeReconstructor` | `static (Vector2 ddx, Vector2 ddy) ReconstructDerivatives(` | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 1501 |
 | `static` | `YCoCgColorSpace` | `static (float Y, float Co, float Cg) ConvertPixel(float r, float g, float b)` | `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.cs` | 144 |
-| `struct` | `RHIConstantBuffer` | `void UpdateData<T>(ref T data) where T : struct` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1808 |
+| `struct` | `RHIConstantBuffer` | `void UpdateData<T>(ref T data) where T : struct` | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1812 |
 | `struct` | `RayTracedCommandListCompatibility` | `static void SetConstantBuffer<T>(this RHICommandList cl, int slot, RHIConstantBuffer<T> buffer) where T : struct` | `YamaEngine/Rendering/RayTracedShadows.cs` | 1160 |
 | `struct` | `RayTracedCommandListCompatibility` | `static void UpdateBuffer<T>(this RHICommandList cl, RHIBuffer buffer, in T data) where T : struct` | `YamaEngine/Rendering/RayTracedShadows.cs` | 1189 |
 | `struct` | `RayTracedCommandListCompatibility` | `static void UpdateBuffer<T>(this RHICommandList cl, RHIBuffer buffer, T[] data) where T : struct` | `YamaEngine/Rendering/RayTracedShadows.cs` | 1190 |

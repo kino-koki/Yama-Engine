@@ -1207,7 +1207,10 @@ namespace YamaEngine.Rendering
             static string State(RHIBuffer? b) => b is null ? "not created (GPU FFT pass unwired)" : "created";
             return $"heightFieldSpectrum={State(_heightFieldSpectrum)}, " +
                    $"displacementSpectrumX={State(_displacementSpectrumX)}, " +
-                   $"displacementSpectrumZ={State(_displacementSpectrumZ)}";
+                   $"displacementSpectrumZ={State(_displacementSpectrumZ)}, " +
+                   $"spectrumPSO={(_spectrumPSO is null ? "not created" : "created")}, " +
+                   $"fftRootSig={(_fftRootSig is null ? "not created" : "created")}, " +
+                   $"fftPSO={(_fftPSO is null ? "not created" : "created")}";
         }
 
         /// <summary>FFT grid size (N x N).</summary>

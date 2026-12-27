@@ -819,6 +819,10 @@ namespace YamaEngine.Physics
         private volatile bool _disposed;
         private int _activeWorkers;
 
+        /// <summary>作业系统 worker 遥测的接线诊断。</summary>
+        public string DescribeUnwiredSurface()
+            => $"activeWorkers={_activeWorkers} (worker telemetry unwired)";
+
         // ---- 事件 ----
         public event Action<IPhysicsJob>? JobCompleted;
         public event Action<IPhysicsJob, Exception>? JobFailed;

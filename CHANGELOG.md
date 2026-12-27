@@ -5,6 +5,16 @@
 
 ## [Unreleased]
 
+### 第 9 批：台账预判被证实、自我引入红灯修复（第 30 节）
+
+- 第 8 批的裸 `Buffer.MemoryCopy` 被 `using Buffer = Silk.NET.Vulkan.Buffer;` 别名劫持，
+  run 595 Build 红；改走 `ReadOnlySpan<byte>.CopyTo`，由 problem matcher 证据逐条真修。
+- `UNWIRED_SURFACE_LEDGER.md` B2 预判的 3 个 OceanRenderer GPU 管线字段果然出现在
+  run 595，已纳入 `DescribeGpuFftBuffers()` 真实状态返回；另 5 个 GPU/状态字段加
+  `DescribeUnwiredSurface()` 显式化（台账 B3），1 处纯冗余字段删除。
+- 累计 9 批 / 89 条云端实证警告处置 + 1 条编译错误修复；本轮未新增功能、
+  未接入未接线实现（诊断是补齐既有状态的真实读取，不是新增能力面）。
+
 ### 第 8 批：语义分流与未接线面台账（第 29 节）
 
 - run 594 的 10 条 CS0169 首次出现「不能用删除处置」的字段，按语义分流：
@@ -155,7 +165,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856391 行 / 广口径(A+T) = 869741 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856411 行 / 广口径(A+T) = 869761 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

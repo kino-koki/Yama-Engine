@@ -11,7 +11,7 @@
 | 类型声明 | 118 |
 | 公开/受保护成员 | 701 |
 | 带 XML/行注释的类型 | 73 |
-| 源码行数（含注释与空行） | 6339 |
+| 源码行数（含注释与空行） | 6338 |
 | 涉及命名空间 | 3 |
 
 ---
@@ -229,7 +229,7 @@
 
 ### 源文件 `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs`
 
-该文件 87 行；下列 1 个类型声明。
+该文件 86 行；下列 1 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Threading`, `System.Threading.Tasks`, `YamaEngine.Animation`, `YamaEngine.Assets`
 
 #### `YamaEngine.NPC.AiNpc.AiNpcRuntime`
@@ -243,16 +243,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `AiNpcRuntime(AiNpcConfig? config = null,` | 20 |  |
-| `AiNpcConfig Config` | 40 |  |
-| `AnimationRuntime? Animation` | 41 |  |
-| `IKimodoMotionSource? MotionSource` | 42 |  |
-| `IReadOnlyList<AiNpcAgent> Agents` | 43 |  |
-| `int AgentCount` | 44 |  |
-| `AiNpcAgent CreateAgent(NpcCharacter character, SceneObject? avatar = null, bool autoStart = true,` | 48 | summary>为角色创建 Agent；avatar 为空时仍可对话/请求动作（动作仅进事件流，不驱动场景）。 |
-| `void Update(float deltaSeconds)` | 63 |  |
-| `async Task StartAllAsync(CancellationToken ct = default)` | 70 |  |
-| `async Task ShutdownAsync()` | 76 |  |
+| `AiNpcRuntime(AiNpcConfig? config = null,` | 19 |  |
+| `AiNpcConfig Config` | 39 |  |
+| `AnimationRuntime? Animation` | 40 |  |
+| `IKimodoMotionSource? MotionSource` | 41 |  |
+| `IReadOnlyList<AiNpcAgent> Agents` | 42 |  |
+| `int AgentCount` | 43 |  |
+| `AiNpcAgent CreateAgent(NpcCharacter character, SceneObject? avatar = null, bool autoStart = true,` | 47 | summary>为角色创建 Agent；avatar 为空时仍可对话/请求动作（动作仅进事件流，不驱动场景）。 |
+| `void Update(float deltaSeconds)` | 62 |  |
+| `async Task StartAllAsync(CancellationToken ct = default)` | 69 |  |
+| `async Task ShutdownAsync()` | 75 |  |
 
 ### 源文件 `YamaEngine/NPC/AiNpc/KimodoMotionClient.cs`
 

@@ -16,12 +16,12 @@
 | 成员名 | 所属类型 | 签名 | 源文件 | 行 |
 | --- | --- | --- | --- | ---: |
 | `ActionFailed` | `AiNpcAgent` | `event Action<string, Exception?>? ActionFailed` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 113 |
-| `AgentCount` | `AiNpcRuntime` | `int AgentCount` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 44 |
-| `Agents` | `AiNpcRuntime` | `IReadOnlyList<AiNpcAgent> Agents` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 43 |
+| `AgentCount` | `AiNpcRuntime` | `int AgentCount` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 43 |
+| `Agents` | `AiNpcRuntime` | `IReadOnlyList<AiNpcAgent> Agents` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 42 |
 | `AiNpcAgent` | `AiNpcAgent` | `AiNpcAgent(` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 70 |
 | `AiNpcMotionPostProcessor` | `AiNpcMotionPostProcessor` | `AiNpcMotionPostProcessor(AiNpcRigConfig config, Skeleton? skeleton)` | `YamaEngine/NPC/AiNpc/AiNpcMotionPostProcessor.cs` | 45 |
-| `AiNpcRuntime` | `AiNpcRuntime` | `AiNpcRuntime(AiNpcConfig? config = null,` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 20 |
-| `Animation` | `AiNpcRuntime` | `AnimationRuntime? Animation` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 41 |
+| `AiNpcRuntime` | `AiNpcRuntime` | `AiNpcRuntime(AiNpcConfig? config = null,` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 19 |
+| `Animation` | `AiNpcRuntime` | `AnimationRuntime? Animation` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 40 |
 | `ApplyRootMotion` | `AiNpcAgent` | `bool ApplyRootMotion` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 697 |
 | `AudioChunkReceived` | `AiNpcAgent` | `event Action<AiNpcAudioChunk>? AudioChunkReceived` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 110 |
 | `AutoReconnect` | `MossLiveConfig` | `bool AutoReconnect` | `YamaEngine/NPC/AiNpc/AiNpcConfig.cs` | 109 |
@@ -36,11 +36,11 @@
 | `Clip` | `KimodoConvertedMotion` | `required AnimationClip Clip` | `YamaEngine/NPC/AiNpc/KimodoMotionConverter.cs` | 13 |
 | `ClipOutputDirectory` | `KimodoConfig` | `string ClipOutputDirectory` | `YamaEngine/NPC/AiNpc/AiNpcConfig.cs` | 97 |
 | `CloseAsync` | `WebSocketMossTransport` | `async Task CloseAsync(CancellationToken ct)` | `YamaEngine/NPC/AiNpc/MossLiveClient.cs` | 61 |
-| `Config` | `AiNpcRuntime` | `AiNpcConfig Config` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 40 |
+| `Config` | `AiNpcRuntime` | `AiNpcConfig Config` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 39 |
 | `ConnectAsync` | `WebSocketMossTransport` | `async Task ConnectAsync(Uri uri, CancellationToken ct)` | `YamaEngine/NPC/AiNpc/MossLiveClient.cs` | 29 |
 | `ConnectTimeoutMs` | `MossLiveConfig` | `int ConnectTimeoutMs` | `YamaEngine/NPC/AiNpc/AiNpcConfig.cs` | 108 |
 | `Convert` | `KimodoMotionConverter` | `KimodoConvertedMotion Convert(KimodoMotionResponse motion, Skeleton? targetSkeleton = null, string? clipName = null, bool? embedRootMotion = null)` | `YamaEngine/NPC/AiNpc/KimodoMotionConverter.cs` | 47 |
-| `CreateAgent` | `AiNpcRuntime` | `AiNpcAgent CreateAgent(NpcCharacter character, SceneObject? avatar = null, bool autoStart = true,` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 48 |
+| `CreateAgent` | `AiNpcRuntime` | `AiNpcAgent CreateAgent(NpcCharacter character, SceneObject? avatar = null, bool autoStart = true,` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 47 |
 | `CreateDefault` | `AiNpcConfig` | `static AiNpcConfig CreateDefault()` | `YamaEngine/NPC/AiNpc/AiNpcConfig.cs` | 25 |
 | `CurrentActionName` | `AiNpcAgent` | `string CurrentActionName` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 106 |
 | `DefaultCapabilities` | `MossSessionInfo` | `static readonly string[] DefaultCapabilities =` | `YamaEngine/NPC/AiNpc/MossLiveProtocol.cs` | 86 |
@@ -100,7 +100,7 @@
 | `MossLiveClient` | `MossLiveClient` | `MossLiveClient(MossLiveConfig config, IMossLiveTransport? transport = null)` | `YamaEngine/NPC/AiNpc/MossLiveClient.cs` | 108 |
 | `Motion` | `AiNpcAgent` | `required KimodoConvertedMotion Motion` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 693 |
 | `MotionPlayed` | `AiNpcAgent` | `event Action<KimodoConvertedMotion>? MotionPlayed` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 112 |
-| `MotionSource` | `AiNpcRuntime` | `IKimodoMotionSource? MotionSource` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 42 |
+| `MotionSource` | `AiNpcRuntime` | `IKimodoMotionSource? MotionSource` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 41 |
 | `Name` | `AiNpcAgent` | `string Name` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 684 |
 | `Name` | `AiNpcAgent` | `required string Name` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 691 |
 | `Name` | `MossSessionInfo` | `string Name` | `YamaEngine/NPC/AiNpc/MossLiveProtocol.cs` | 80 |
@@ -137,11 +137,11 @@
 | `SendTextAsync` | `MossLiveClient` | `Task SendTextAsync(string text, CancellationToken ct = default)` | `YamaEngine/NPC/AiNpc/MossLiveClient.cs` | 178 |
 | `Sequence` | `AiNpcAudioChunk` | `int Sequence` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 28 |
 | `SetLookAtTarget` | `AiNpcAgent` | `void SetLookAtTarget(Vector3? worldPosition)` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 165 |
-| `ShutdownAsync` | `AiNpcRuntime` | `async Task ShutdownAsync()` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 76 |
+| `ShutdownAsync` | `AiNpcRuntime` | `async Task ShutdownAsync()` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 75 |
 | `Skeleton` | `KimodoConfig` | `string Skeleton` | `YamaEngine/NPC/AiNpc/AiNpcConfig.cs` | 88 |
 | `Skeleton` | `KimodoConvertedMotion` | `required Skeleton Skeleton` | `YamaEngine/NPC/AiNpc/KimodoMotionConverter.cs` | 12 |
 | `Source` | `AiNpcAgent` | `required MossServerEvent Source` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 692 |
-| `StartAllAsync` | `AiNpcRuntime` | `async Task StartAllAsync(CancellationToken ct = default)` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 70 |
+| `StartAllAsync` | `AiNpcRuntime` | `async Task StartAllAsync(CancellationToken ct = default)` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 69 |
 | `StartAsync` | `AiNpcAgent` | `async Task StartAsync(CancellationToken ct = default)` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 116 |
 | `StartAsync` | `MossLiveClient` | `async Task StartAsync(MossSessionInfo session, CancellationToken ct = default)` | `YamaEngine/NPC/AiNpc/MossLiveClient.cs` | 120 |
 | `StartPosition` | `AiNpcAgent` | `required Vector3 StartPosition` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 695 |
@@ -156,7 +156,7 @@
 | `TryDequeueAudio` | `AiNpcAgent` | `bool TryDequeueAudio(out AiNpcAudioChunk chunk)` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 205 |
 | `TryDequeueEvent` | `MossLiveClient` | `bool TryDequeueEvent(out MossServerEvent evt)` | `YamaEngine/NPC/AiNpc/MossLiveClient.cs` | 198 |
 | `Update` | `AiNpcAgent` | `void Update(float deltaSeconds)` | `YamaEngine/NPC/AiNpc/AiNpcAgent.cs` | 142 |
-| `Update` | `AiNpcRuntime` | `void Update(float deltaSeconds)` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 63 |
+| `Update` | `AiNpcRuntime` | `void Update(float deltaSeconds)` | `YamaEngine/NPC/AiNpc/AiNpcRuntime.cs` | 62 |
 | `UseRootMotion` | `KimodoConfig` | `bool UseRootMotion` | `YamaEngine/NPC/AiNpc/AiNpcConfig.cs` | 94 |
 | `Validate` | `AiNpcConfig` | `void Validate()` | `YamaEngine/NPC/AiNpc/AiNpcConfig.cs` | 48 |
 | `Version` | `MossLiveProtocol` | `const string Version = "1.0"` | `YamaEngine/NPC/AiNpc/MossLiveProtocol.cs` | 13 |
