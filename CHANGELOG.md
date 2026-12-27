@@ -5,6 +5,36 @@
 
 ## [Unreleased]
 
+### 功能增量：PathTracer 挂点接进主循环，三条管线全部 L3（PR #189）
+
+- 新增 `YamaEngine/Rendering/IPathTracerRenderHook.cs`：
+  `IPathTracerRenderHook`（Render 签名与 `PathTracer.Render` 一致，参数为主循环真实
+  `cmd` / view / proj / cameraPos / width / height / dt）+ `PathTracerHookPolicy`
+  门控策略（不持有 RHI 对象，可纯 CPU 回归）。
+  `PathTracer` 仅追加接口实现（GPU 实现一行未改），
+  `AdvancedLightingBridge.PathTracerHook` 改为接口类型，Diagnostics 口径不变。
+- `SceneRendererReal.RenderScene(..., outputRTV)` 新增 **2c 步**：由 policy 判定后
+  以真实 `cmd` / `camera.ViewMatrix` / `camera.ProjMatrix` / `camera.Position` /
+  视口尺寸 / `dt` 调用 `ptHook!.Render(...)`。默认 hook 为 null，分支是显式 no-op。
+- `AdvancedLightingBridgeTests.cs` 新增 `FakePathTracerHook` 与 4 个用例：接口实现与
+  属性类型反射核验、未配置路径全部拒绝、配置齐备时挂点收到真实主循环参数、
+  Diagnostics 登记/移除状态——全部无需 `RHIDevice`。
+- `pipeline_wiring_gate.py`：PathTracer 的 L3 增加 `loop_extra`（仅读取挂点不算接线，
+  必须有真实 `hook.Render(` 调用）；新增 `code_only()` 剔除注释后判定，修正了
+  「注释掉的 `ptHook!.Render(...)` 被误判为接线」的漏洞——反例实测报
+  `PathTracer 接线级别回退: L3 → L2` 并退出 1。报告新增
+  `pathTracerHookInterface` / `realTracerImplementsHook` 诚实标记，台账口径同步。
+- 实测：ReSTIR/SVGF/PathTracer **全部 L3**；基线显式升级为
+  `{'ReSTIR':3,'SVGF':3,'PathTracer':3}`。升级前 `--gate` 确实报
+  「PathTracer 级别上升 L2 → L3，须显式登记」并红灯。
+- 云端证据：首个 CI 因测试代码 `var` 多声明（CS0819）红灯，修正为显式
+  `Matrix4x4` 后 `Build + Test + Smoke (.NET 10 / Windows)`（含 `-warnaserror` +
+  xUnit + smoke 60）绿灯；本地完整 main 镜像七套静态守卫全绿。
+- 口径：**L4 仍为 MISS**——`docs/GPU_VALIDATION.md` 真机出图与帧时间基线不存在，
+  也无生产侧 `IAdvancedLightingFrameSource` 实现（需真机 G-Buffer 回读）。
+  默认路径不产生高级光照帧、不触发 GPU 路径追踪；挂点可纯 CPU 回归
+  **不等于 GPU 出图已验证**。
+
 ### 功能增量：高级光照链接进 RenderScene 主循环，L2 → L3（PR #188）
 
 - 新增 `YamaEngine/Rendering/AdvancedLightingFrameSource.cs`：

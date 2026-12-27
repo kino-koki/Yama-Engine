@@ -83,6 +83,11 @@
   **L3 达成 ≠ 默认路径产出帧**：当前无生产侧帧数据源实现，未登记时是显式 no-op；
   L4 还要求 `docs/GPU_VALIDATION.md` 的真机出图与帧时间基线。M2 的剩余缺口
   因此被收窄为「真机 G-Buffer 帧源 + GPU command-list 集成 + 出图/帧时间」。
+- 收口（PR #189）：`PathTracerHook` 解耦成 `IPathTracerRenderHook` 接口 +
+  `PathTracerHookPolicy`（无 RHI 依赖），RenderScene 新增 2c 步以真实 cmd/相机/dt
+  调用挂点；`FakePathTracerHook` 让调用路径可纯 CPU 回归。门禁 L3 收紧为必须有
+  真实 `hook.Render(` 且剔除注释后判定。**三条管线现已全部 L3**，L4 仍是唯一
+  未达层级，缺 `docs/GPU_VALIDATION.md` 的真机出图与帧时间基线。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 
