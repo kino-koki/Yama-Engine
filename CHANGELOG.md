@@ -5,6 +5,29 @@
 
 ## [Unreleased]
 
+### 质量轴：拆除 CS0109 抑制 + 纠正 CS0420 误判（PR #185）
+
+- **拆除 CS0109**：`<NoWarn>` 移除 CS0109，类别数 **36 → 35**，基线同步。
+  全仓仅 2 处带 `new` 修饰符的成员
+  （`AudioEffectsSystem.AudioEffect.Parameters` / `WidgetControls.UserWidget.Construct`），
+  经基类同名成员核验均为**合法隐藏**（分别隐藏
+  `YamaEngine.Audio.AudioEffect.Parameters` 与 `WidgetBase.Construct`），
+  不是 CS0109「new 关键字不必要」的触发点。云端 PR #185 的
+  `Build + Test + Smoke (.NET 10 / Windows)`（含 `-warnaserror`）绿灯实测：
+  拆掉抑制后仍 0 警告，确认该类抑制冗余。
+- **纠正上一轮误判**：CS0420 原用「同行共现」近似正则得 0 命中、被误列为拆除候选。
+  本轮升级为精确探针（提取 volatile 字段名 → 查 `ref`/`out` 参数位），
+  实测 **16 处真实触发**（`JobScheduler.cs` 的 `_top`/`_bottom`/`_counter`
+  与 `GpuCommandRecorder.cs` 的 `_pendingWorkItems` 上的 `Interlocked`/`Volatile` 调用），
+  证明该抑制**必要**，`removal_candidates` 从 `[CS0420]` 变为空，
+  避免后续误拆导致 `-warnaserror` 红灯。`in` 关键词含 `foreach` 噪声，明确不参与判定。
+- `scripts/nowarn_probe.py` 新增 `precise` 状态计数、CS0109 语义型核验说明，
+  `caveat` 同步更新；`docs/nowarn_baseline.json` 收敛到 35 类。
+- 本地完整仓库镜像六套静态守卫全绿：path_guard / capability_audit /
+  verify_package --self-test(6 用例) / cli_contract_gate(39/39) /
+  nowarn_probe --gate / assembly_boundary_check。
+- 口径：0 命中不等于编译器保证 0 警告，最终以 `-warnaserror` 云端实测为准。
+
 ### 质量轴：拆除 CS1717 抑制 + 修复真实自赋值（PR #184）
 
 - **真修缺陷**：`YamaEngine/Assets/FileSystem.cs` 的 PakFile 命中分支写着
