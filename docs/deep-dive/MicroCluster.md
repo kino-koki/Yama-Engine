@@ -10,7 +10,7 @@
 | C# 文件 | 5 |
 | 类型声明 | 23 |
 | 公开/受保护成员 | 191 |
-| 源码行数 | 3816 |
+| 源码行数 | 3829 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 9 |
 | 平均成员/类型 | 8.3 |
@@ -29,7 +29,7 @@
 | --- | ---: | ---: | ---: |
 | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1611 | 9 | 28 |
 | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 1514 | 9 | 103 |
-| `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 422 | 1 | 34 |
+| `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 435 | 1 | 34 |
 | `YamaEngine/MicroCluster/MicroClusterStreaming.cs` | 138 | 2 | 11 |
 | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 131 | 2 | 15 |
 
@@ -37,7 +37,7 @@
 
 - `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` — 1611 行
 - `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` — 1514 行
-- `YamaEngine/MicroCluster/MicroClusterVisibility.cs` — 422 行
+- `YamaEngine/MicroCluster/MicroClusterVisibility.cs` — 435 行
 - `YamaEngine/MicroCluster/MicroClusterStreaming.cs` — 138 行
 - `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` — 131 行
 

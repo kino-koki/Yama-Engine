@@ -225,7 +225,7 @@ YamaEngine/DataSystem/DataAssetSystem.cs,A,A1,A1a,533,6,1,0,0,1,0
 YamaEngine/DataSystem/DataTableSystem.cs,B,B,B,635,16,0,0,0,1,4
 YamaEngine/DataSystem/EngineSerializerReal.cs,A,A1,A1b,1202,4,2,1,1,1,0
 YamaEngine/DataSystem/LocalizationStringSystem.cs,A,A1,A1b,404,6,2,1,1,0,0
-YamaEngine/DataSystem/RuntimeSerializer.cs,A,A1,A1a,1083,13,15,0,0,1,2
+YamaEngine/DataSystem/RuntimeSerializer.cs,A,A1,A1a,1083,13,15,0,0,2,2
 YamaEngine/DataSystem/SmartEnumSystem.cs,A,A1,A1b,355,3,2,1,1,0,0
 YamaEngine/DataSystem/TagSystem.cs,C,C,C,519,5,0,0,0,0,3
 YamaEngine/Diagnostics/AdvancedDiagnosticsInfrastructure.cs,A,A1,A1b,164,8,2,1,1,1,0
@@ -467,7 +467,7 @@ YamaEngine/MicroCluster/MicroClusterClusterizer.cs,A,A1,A1a,131,2,2,0,0,0,1
 YamaEngine/MicroCluster/MicroClusterComputeShaders.cs,A,A1,A1a,1611,9,3,1,1,0,0
 YamaEngine/MicroCluster/MicroClusterDataCompression.cs,A,A1,A1a,1514,9,3,0,0,1,1
 YamaEngine/MicroCluster/MicroClusterStreaming.cs,A,A1,A1a,138,2,1,0,0,0,1
-YamaEngine/MicroCluster/MicroClusterVisibility.cs,A,A1,A1a,422,1,2,0,0,1,0
+YamaEngine/MicroCluster/MicroClusterVisibility.cs,A,A1,A1a,435,1,2,0,0,1,0
 YamaEngine/Modeling/BooleanOperations.cs,A,A1,A1b,1507,15,2,1,1,0,0
 YamaEngine/Modeling/EditableMesh.cs,A,A1,A1a,560,4,23,0,1,5,1
 YamaEngine/Modeling/MeshBooleanSystem.cs,C,C,C,1358,17,0,0,0,0,3
@@ -662,7 +662,7 @@ YamaEngine/RHI/RHIBarrierTracker.cs,A,A1,A1a,1617,14,5,0,0,1,1
 YamaEngine/RHI/RHICopyEngine.cs,A,A1,A1a,1266,12,3,0,0,1,0
 YamaEngine/RHI/RHICore.cs,A,A1,A1a,1123,71,129,0,0,2,0
 YamaEngine/RHI/RHIDescriptorAllocator.cs,A,A1,A1a,457,10,50,0,0,0,1
-YamaEngine/RHI/RHIDevice.cs,A,A1,A1a,795,14,144,0,0,2,0
+YamaEngine/RHI/RHIDevice.cs,A,A1,A1a,795,14,145,0,0,3,0
 YamaEngine/RHI/RHIDeviceExtensions.cs,A,A1,A1b,856,14,2,1,1,0,0
 YamaEngine/RHI/RHIDeviceImmediateExtensions.cs,A,A1,A1a,265,2,1,0,0,0,0
 YamaEngine/RHI/RHIMissingTypes.cs,A,A1,A1a,545,31,39,0,0,0,5
@@ -718,7 +718,8 @@ YamaEngine/Reality/YrToiAdvance.cs,A,A1,A1a,161,2,1,0,0,0,0
 YamaEngine/Reality/YrVolumeConstraint.cs,A,A1,A1b,106,1,2,1,1,1,0
 YamaEngine/Rendering/AdaptiveQualitySystem.cs,A,A1,A1a,672,5,1,0,0,0,1
 YamaEngine/Rendering/AdditionalEffectShadersGLSL.cs,A,A1,A1a,236,1,1,0,0,1,0
-YamaEngine/Rendering/AdvancedLightingBridge.cs,A,A1,A1a,151,3,1,0,0,1,0
+YamaEngine/Rendering/AdvancedLightingBridge.cs,A,A1,A1a,151,3,3,0,0,1,0
+YamaEngine/Rendering/AdvancedLightingFrameSource.cs,A,A1,A1a,59,2,1,0,0,1,0
 YamaEngine/Rendering/AdvancedPBRShading.cs,A,A1,A1a,895,12,2,0,0,0,1
 YamaEngine/Rendering/AdvancedShadowPipeline.cs,A,A1,A1b,1274,13,2,1,1,0,0
 YamaEngine/Rendering/AdvancedVisibility.cs,A,A1,A1a,248,10,1,0,0,1,0
@@ -729,6 +730,7 @@ YamaEngine/Rendering/BloomEffect.cs,A,A1,A1a,681,6,8,0,0,0,0
 YamaEngine/Rendering/BloomSystem.cs,A,A1,A1a,230,6,1,0,0,0,0
 YamaEngine/Rendering/BuiltinShaders.cs,A,A1,A1a,783,5,3,0,0,0,4
 YamaEngine/Rendering/BuiltinShadersGLSL.cs,A,A1,A1a,420,5,2,0,0,0,4
+YamaEngine/Rendering/CameraMotionDetector.cs,A,A1,A1a,90,1,1,0,0,1,0
 YamaEngine/Rendering/CascadeShadowMapRenderer.cs,A,A1,A1a,1858,24,34,0,0,3,6
 YamaEngine/Rendering/ChromaticAberrationVignette.cs,A,A1,A1a,766,13,2,0,0,1,4
 YamaEngine/Rendering/ClusterForwardRenderer.cs,A,A1,A1a,1211,19,2,0,0,0,0
@@ -764,6 +766,7 @@ YamaEngine/Rendering/HairRenderingSystem.cs,A,A1,A1b,837,14,2,1,1,0,0
 YamaEngine/Rendering/HybridLightingRenderer.cs,A,A1,A1a,702,10,4,0,0,0,0
 YamaEngine/Rendering/HybridShading.cs,A,A1,A1a,286,9,6,0,0,0,0
 YamaEngine/Rendering/IBLShadersGLSL.cs,A,A1,A1a,236,1,1,0,0,1,0
+YamaEngine/Rendering/IPathTracerRenderHook.cs,A,A1,A1a,40,2,3,0,0,1,0
 YamaEngine/Rendering/LensFlareSystem.cs,A,A1,A1a,852,11,1,0,0,0,0
 YamaEngine/Rendering/LightResolveProcessor.cs,A,A1,A1a,513,12,2,0,0,1,0
 YamaEngine/Rendering/LightweightLightingSystem.cs,A,A1,A1b,934,11,2,1,1,0,0
@@ -781,7 +784,7 @@ YamaEngine/Rendering/NaniteVirtualGeometryEnhanced.cs,A,A1,A1b,1104,13,2,1,1,1,0
 YamaEngine/Rendering/NeuralSuperResolution.cs,A,A1,A1a,763,4,1,0,0,0,0
 YamaEngine/Rendering/ParticleRenderer.cs,C,C,C,341,2,0,0,0,0,2
 YamaEngine/Rendering/ParticleShaders.cs,A,A1,A1a,269,3,1,0,0,0,0
-YamaEngine/Rendering/PathTracer.cs,A,A1,A1a,851,10,6,0,0,2,0
+YamaEngine/Rendering/PathTracer.cs,A,A1,A1a,851,10,5,0,0,4,0
 YamaEngine/Rendering/PathTracerBVHBuilder.cs,A,A1,A1a,255,2,1,0,0,1,0
 YamaEngine/Rendering/PlanarReflectionSystem.cs,A,A1,A1b,1221,10,2,1,1,0,0
 YamaEngine/Rendering/PostProcessStack.cs,A,A1,A1a,1469,7,3,0,0,0,1
@@ -802,7 +805,7 @@ YamaEngine/Rendering/RenderPipeline.cs,A,A1,A1a,424,36,63,0,0,7,5
 YamaEngine/Rendering/RenderPrimitives.cs,A,A1,A1a,2096,15,46,0,0,0,2
 YamaEngine/Rendering/SVGFDenoiser.cs,A,A1,A1a,721,7,2,0,0,1,0
 YamaEngine/Rendering/SceneRendererIntegrationTypes.cs,A,A1,A1a,158,7,5,0,0,1,0
-YamaEngine/Rendering/SceneRendererReal.cs,A,A1,A1a,1544,2,8,0,0,1,0
+YamaEngine/Rendering/SceneRendererReal.cs,A,A1,A1a,1588,2,8,0,0,1,0
 YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs,A,A1,A1a,1034,13,3,0,0,0,0
 YamaEngine/Rendering/ScreenSpaceGlobalIllumination.cs,A,A1,A1b,960,13,2,1,1,0,0
 YamaEngine/Rendering/ScreenSpaceReflections.cs,A,A1,A1b,1060,9,2,1,1,1,0
@@ -897,7 +900,7 @@ YamaEngine/Skinning/CpuSkinning.cs,A,A2,A2,43,1,1,1,0,2,0
 YamaEngine/Skinning/Skeleton.cs,C,C,C,264,3,0,0,0,0,3
 YamaEngine/Skinning/SkinBinding.cs,A,A1,A1a,96,3,3,0,0,2,1
 YamaEngine/Testing/AdvancedAutomationAndBenchmarking.cs,A,A1,A1b,123,9,2,1,1,1,0
-YamaEngine/Testing/EngineTestFramework.cs,A,A1,A1a,961,34,495,0,2,95,6
+YamaEngine/Testing/EngineTestFramework.cs,A,A1,A1a,961,34,497,0,2,96,6
 YamaEngine/UI/AdvancedRuntimeUI.cs,B,B,B,381,13,0,0,0,1,2
 YamaEngine/UI/Area2D.cs,A,A1,A1a,284,9,5,0,0,4,0
 YamaEngine/UI/Button.cs,C,C,C,6,3,0,0,0,0,1

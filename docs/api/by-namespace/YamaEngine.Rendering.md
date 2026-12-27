@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 1149 |
-| 公开/受保护成员 | 9206 |
-| 涉及源文件 | 125 |
+| 类型声明 | 1154 |
+| 公开/受保护成员 | 9219 |
+| 涉及源文件 | 128 |
 
 ---
 
@@ -30,6 +30,8 @@
 | `AdvancedLightingFrameInput` | `class` | 9 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 19 |
 | `AdvancedLightingResult` | `class` | 8 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 50 |
 | `AdvancedLightingBridge` | `class` | 8 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 74 |
+| `IAdvancedLightingFrameSource` | `interface` | 0 | `YamaEngine/Rendering/AdvancedLightingFrameSource.cs` | 22 |
+| `AdvancedLightingFrameDriver` | `class` | 4 | `YamaEngine/Rendering/AdvancedLightingFrameSource.cs` | 31 |
 | `PBRMath` | `class` | 7 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 34 |
 | `AdvancedMaterialParameters` | `struct` | 24 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 87 |
 | `GGXNDF` | `class` | 6 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 171 |
@@ -112,6 +114,7 @@
 | `ObjectConstants` | `struct` | 7 | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 53 |
 | `ShadowConstants` | `struct` | 4 | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 65 |
 | `LineConstants` | `struct` | 15 | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 74 |
+| `CameraMotionDetector` | `class` | 5 | `YamaEngine/Rendering/CameraMotionDetector.cs` | 23 |
 | `CascadeSplitMode` | `enum` | 0 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 35 |
 | `CascadeQuality` | `enum` | 0 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 48 |
 | `ShadowFilterMethod` | `enum` | 0 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 61 |
@@ -465,6 +468,8 @@
 | `ShaderLibrary` | `class` | 14 | `YamaEngine/Rendering/HybridShading.cs` | 141 |
 | `GeometryHelpers` | `class` | 4 | `YamaEngine/Rendering/HybridShading.cs` | 229 |
 | `IBLShadersGLSL` | `class` | 4 | `YamaEngine/Rendering/IBLShadersGLSL.cs` | 19 |
+| `IPathTracerRenderHook` | `interface` | 0 | `YamaEngine/Rendering/IPathTracerRenderHook.cs` | 25 |
+| `PathTracerHookPolicy` | `class` | 1 | `YamaEngine/Rendering/IPathTracerRenderHook.cs` | 35 |
 | `LensFlareElementType` | `enum` | 0 | `YamaEngine/Rendering/LensFlareSystem.cs` | 33 |
 | `LensFlareElement` | `class` | 12 | `YamaEngine/Rendering/LensFlareSystem.cs` | 59 |
 | `LensFlareAsset` | `class` | 8 | `YamaEngine/Rendering/LensFlareSystem.cs` | 102 |
@@ -857,7 +862,7 @@
 | `RenderPrimitive` | `class` | 2 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 115 |
 | `SceneResourceManager` | `class` | 4 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 127 |
 | `MeshGPUResources` | `class` | 7 | `YamaEngine/Rendering/SceneRendererReal.cs` | 44 |
-| `SceneRendererReal` | `class` | 33 | `YamaEngine/Rendering/SceneRendererReal.cs` | 76 |
+| `SceneRendererReal` | `class` | 36 | `YamaEngine/Rendering/SceneRendererReal.cs` | 76 |
 | `AOAlgorithm` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 40 |
 | `AOQualityPreset` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 51 |
 | `AOBlurMode` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 64 |

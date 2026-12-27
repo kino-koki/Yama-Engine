@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| tracked C# 文件 | 1274 |
-| 类型声明 | 11439 |
-| 公开 / 受保护成员签名 | 106957 |
+| tracked C# 文件 | 1279 |
+| 类型声明 | 11446 |
+| 公开 / 受保护成员签名 | 107003 |
 | 命名空间 | 114 |
 | 源码子系统分组 | 64 |
 | 命名空间依赖边（去重） | 349 |
@@ -51,7 +51,7 @@
 | [Localization](by-subsystem/Localization.md) | 8 | 77 | 544 | 5965 |
 | [Materials](by-subsystem/Materials.md) | 8 | 98 | 697 | 8771 |
 | [Memory](by-subsystem/Memory.md) | 3 | 29 | 222 | 2380 |
-| [MicroCluster](by-subsystem/MicroCluster.md) | 5 | 23 | 191 | 3816 |
+| [MicroCluster](by-subsystem/MicroCluster.md) | 5 | 23 | 191 | 3829 |
 | [Modeling](by-subsystem/Modeling.md) | 10 | 89 | 466 | 9740 |
 | [NPC](by-subsystem/NPC.md) | 25 | 118 | 701 | 6338 |
 | [NativeInterop](by-subsystem/NativeInterop.md) | 4 | 4 | 13 | 120 |
@@ -69,7 +69,7 @@
 | [Projects](by-subsystem/Projects.md) | 1 | 2 | 11 | 126 |
 | [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11051 |
 | [Reality](by-subsystem/Reality.md) | 45 | 80 | 688 | 7967 |
-| [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9316 | 99159 |
+| [Rendering](by-subsystem/Rendering.md) | 130 | 1170 | 9329 | 99392 |
 | [Runtime](by-subsystem/Runtime.md) | 13 | 100 | 641 | 10537 |
 | [Scenes](by-subsystem/Scenes.md) | 3 | 16 | 121 | 2245 |
 | [Scripting](by-subsystem/Scripting.md) | 23 | 224 | 1002 | 11030 |
@@ -83,11 +83,11 @@
 | [VisualScript](by-subsystem/VisualScript.md) | 9 | 100 | 831 | 12580 |
 | [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2152 | 20815 |
 | [World](by-subsystem/World.md) | 8 | 142 | 1098 | 10790 |
-| [YamaCLI](by-subsystem/YamaCLI.md) | 5 | 5 | 15 | 918 |
+| [YamaCLI](by-subsystem/YamaCLI.md) | 6 | 6 | 16 | 1072 |
 | [YamaCel2DSandbox](by-subsystem/YamaCel2DSandbox.md) | 4 | 4 | 4 | 537 |
 | [YamaEditor](by-subsystem/YamaEditor.md) | 20 | 49 | 328 | 6056 |
 | [YamaEngine(root)](by-subsystem/YamaEngine_root_.md) | 3 | 29 | 182 | 2501 |
-| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 224 | 249 | 3339 | 61725 |
+| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 225 | 250 | 3371 | 62094 |
 | [YamaRuntime](by-subsystem/YamaRuntime.md) | 1 | 1 | 1 | 69 |
 | [YamaVulkanSandbox](by-subsystem/YamaVulkanSandbox.md) | 4 | 4 | 32 | 4555 |
 | [tools](by-subsystem/tools.md) | 3 | 4 | 4 | 231 |
@@ -100,7 +100,7 @@
 | `PhysDiag` | 3 | 3 |
 | `System.Numerics` | 2 | 5 |
 | `Vortice.D3DCompiler` | 5 | 12 |
-| `YamaCLI` | 5 | 15 |
+| `YamaCLI` | 6 | 16 |
 | `YamaCel2DSandbox` | 4 | 4 |
 | `YamaEditor` | 10 | 54 |
 | `YamaEditor.Controls` | 11 | 121 |
@@ -186,7 +186,7 @@
 | `YamaEngine.RHI` | 225 | 1639 |
 | `YamaEngine.RHI.Vulkan` | 82 | 977 |
 | `YamaEngine.Reality` | 80 | 688 |
-| `YamaEngine.Rendering` | 1149 | 9206 |
+| `YamaEngine.Rendering` | 1154 | 9219 |
 | `YamaEngine.Rendering.Water.Real` | 10 | 89 |
 | `YamaEngine.Rendering.Water.Real.Tests` | 1 | 8 |
 | `YamaEngine.Runtime` | 85 | 522 |
@@ -201,7 +201,7 @@
 | `YamaEngine.Shaders` | 25 | 212 |
 | `YamaEngine.Skinning` | 7 | 44 |
 | `YamaEngine.Testing` | 41 | 149 |
-| `YamaEngine.Tests` | 265 | 3420 |
+| `YamaEngine.Tests` | 266 | 3452 |
 | `YamaEngine.UI` | 230 | 1753 |
 | `YamaEngine.VFX` | 178 | 1510 |
 | `YamaEngine.VisualScript` | 100 | 831 |

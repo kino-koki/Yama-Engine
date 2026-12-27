@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaEngine.Tests`
 
-> 3420 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 3452 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 3420 |
-| 不同成员名 | 3264 |
-| 涉及类型 | 245 |
+| 签名条数 | 3452 |
+| 不同成员名 | 3296 |
+| 涉及类型 | 246 |
 
 ---
 
@@ -42,6 +42,7 @@
 | `BuildPipelineExportsPlayableDemoLayout` | `BuildTests` | `void BuildPipelineExportsPlayableDemoLayout()` | `YamaEngine/Testing/BuildTests.cs` | 13 |
 | `BuildPipelineWritesBuildReport` | `BuildTests` | `void BuildPipelineWritesBuildReport()` | `YamaEngine/Testing/BuildTests.cs` | 44 |
 | `ByteCount` | `AudioRealDecoderTests` | `int ByteCount` | `YamaEngine.Tests/AudioRealDecoderTests.cs` | 485 |
+| `Calls` | `AdvancedLightingBridgeTests` | `int Calls` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 211 |
 | `ChatAsync` | `FailLLMProvider` | `Task<LLMResponse> ChatAsync(LLMConversation conv, LLMConfig cfg, CancellationToken ct = default)` | `YamaEngine.Tests/NpcBrainTests.cs` | 767 |
 | `ChatAsync` | `IntentLLMProvider` | `Task<LLMResponse> ChatAsync(LLMConversation conv, LLMConfig cfg, CancellationToken ct = default)` | `YamaEngine.Tests/NpcBrainTests.cs` | 23 |
 | `ChatAsync` | `MockLLMProvider` | `Task<LLMResponse> ChatAsync(LLMConversation conv, LLMConfig cfg, CancellationToken ct = default)` | `YamaEngine.Tests/NpcTests.cs` | 20 |
@@ -102,12 +103,14 @@
 | `Fire` | `MontageNotifyTests` | `override void Fire(YamaEngine.Animation.Montage.AnimNotifyContext ctx)` | `YamaEngine.Tests/MontageNotifyTests.cs` | 172 |
 | `FireCount` | `MontageNotifyTests` | `int FireCount` | `YamaEngine.Tests/MontageNotifyTests.cs` | 171 |
 | `FixPath` | `Gap` | `string FixPath` | `YamaEngine.Tests/KnownLimitations.cs` | 29 |
+| `FixedFrameSource` | `AdvancedLightingBridgeTests` | `FixedFrameSource(AdvancedLightingFrameInput? input)` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 212 |
 | `FromDictionary` | `TestRow` | `override void FromDictionary(System.Collections.Generic.Dictionary<string, string> fields)` | `YamaEngine.Tests/DataTableDepthTests.cs` | 110 |
 | `GameplayActorLifecycleAndComponentTick` | `GameplayTests` | `void GameplayActorLifecycleAndComponentTick()` | `YamaEngine/Testing/GameplayTests.cs` | 12 |
 | `GameplayWorldDestroysActorAndStopsTicking` | `GameplayTests` | `void GameplayWorldDestroysActorAndStopsTicking()` | `YamaEngine/Testing/GameplayTests.cs` | 97 |
 | `GameplayWorldSpawnsDefaultPlayerAndScoresMatch` | `GameplayTests` | `void GameplayWorldSpawnsDefaultPlayerAndScoresMatch()` | `YamaEngine/Testing/GameplayTests.cs` | 71 |
 | `Gaps` | `Gap` | `static IReadOnlyList<Gap> Gaps` | `YamaEngine.Tests/KnownLimitations.cs` | 45 |
 | `GenerateAsync` | `AiNpcIntegrationTests` | `Task<KimodoMotionResponse> GenerateAsync(KimodoGenerateRequest request, CancellationToken ct = default)` | `YamaEngine.Tests/AiNpcIntegrationTests.cs` | 391 |
+| `GetFrame` | `AdvancedLightingBridgeTests` | `AdvancedLightingFrameInput? GetFrame(int width, int height)` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 213 |
 | `GetGroundHeight` | `SpatialReasoningTests` | `float GetGroundHeight(Vector3 pos)` | `YamaEngine.Tests/SpatialReasoningTests.cs` | 33 |
 | `GetGroundHeight` | `TacticalAnalysisTests` | `float GetGroundHeight(Vector3 pos)` | `YamaEngine.Tests/TacticalAnalysisTests.cs` | 25 |
 | `GlobalFailures` | `TestHelpers` | `static int GlobalFailures = 0` | `YamaEngine.Tests/TestHelpers.cs` | 22 |
@@ -129,10 +132,13 @@
 | `KeepWaiting` | `UnityCoroutineYieldDepthTests` | `override bool KeepWaiting` | `YamaEngine.Tests/UnityCoroutineYieldDepthTests.cs` | 75 |
 | `LODGeneration` | `RenderTests` | `void LODGeneration()` | `YamaEngine/Testing/RenderTests.cs` | 26 |
 | `LambdaIJob` | `JobsTests` | `LambdaIJob(Action action)` | `YamaEngine.Tests/JobsTests.cs` | 168 |
+| `LastCameraPos` | `AdvancedLightingBridgeTests` | `Vector3 LastCameraPos` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 293 |
 | `LastConversation` | `MockLLMProvider` | `LLMConversation? LastConversation` | `YamaEngine.Tests/NpcTests.cs` | 18 |
+| `LastDeltaTime` | `AdvancedLightingBridgeTests` | `float LastDeltaTime` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 292 |
 | `LastDt` | `CountingSystem` | `float LastDt` | `YamaEngine.Tests/SceneWorldDepthTests.cs` | 23 |
 | `LastDt` | `SceneTreeTests` | `float LastDt` | `YamaEngine.Tests/SceneTreeTests.cs` | 23 |
 | `LastDt` | `SceneTreeTests` | `float LastDt` | `YamaEngine.Tests/SceneTreeTests.cs` | 45 |
+| `LastHeight` | `AdvancedLightingBridgeTests` | `int LastWidth, LastHeight` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 291 |
 | `LastMessage` | `RpcEchoTarget` | `string? LastMessage` | `YamaEngine.Tests/RpcEndToEndTests.cs` | 24 |
 | `LastMovement` | `RuntimeInputMoverComponent` | `Vector2 LastMovement` | `YamaEngine.Tests/TestHelpers.cs` | 123 |
 | `LastPosition` | `RpcEchoTarget` | `Vector3 LastPosition` | `YamaEngine.Tests/RpcEndToEndTests.cs` | 26 |
@@ -261,6 +267,8 @@
 | `ReceiveAsync` | `AiNpcIntegrationTests` | `async Task<string?> ReceiveAsync(CancellationToken ct)` | `YamaEngine.Tests/AiNpcIntegrationTests.cs` | 434 |
 | `RecordFailure` | `TestHelpers` | `static void RecordFailure()` | `YamaEngine.Tests/TestHelpers.cs` | 24 |
 | `RegularUpdateCount` | `RuntimeInputMoverComponent` | `int RegularUpdateCount` | `YamaEngine.Tests/TestHelpers.cs` | 122 |
+| `Render` | `AdvancedLightingBridgeTests` | `void Render(YamaEngine.RHI.RHICommandList cmdList, in Matrix4x4 view,` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 295 |
+| `RenderCalls` | `AdvancedLightingBridgeTests` | `int RenderCalls` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 290 |
 | `RenderGraphCompilesPassDependencies` | `RenderTests` | `void RenderGraphCompilesPassDependencies()` | `YamaEngine/Testing/RenderTests.cs` | 136 |
 | `RenderGraphDetectsCyclicResourceDependencies` | `RenderTests` | `void RenderGraphDetectsCyclicResourceDependencies()` | `YamaEngine/Testing/RenderTests.cs` | 162 |
 | `RenderSceneBuilderCreatesStableSnapshot` | `RenderTests` | `void RenderSceneBuilderCreatesStableSnapshot()` | `YamaEngine/Testing/RenderTests.cs` | 77 |
@@ -393,6 +401,11 @@
 | `TestAdvWorldBuoyancyStepIsFinite` | `RealityPhysicsAdvancedTests` | `static void TestAdvWorldBuoyancyStepIsFinite()` | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 181 |
 | `TestAdvancedLightingDiagnosticsParseable` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingDiagnosticsParseable()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 171 |
 | `TestAdvancedLightingDisabledSkips` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingDisabledSkips()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 83 |
+| `TestAdvancedLightingDriverDisabledSkips` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingDriverDisabledSkips()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 274 |
+| `TestAdvancedLightingDriverInvalidInputOrSizeSkips` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingDriverInvalidInputOrSizeSkips()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 261 |
+| `TestAdvancedLightingDriverNoSourceSkips` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingDriverNoSourceSkips()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 222 |
+| `TestAdvancedLightingDriverSourceRemovalSkips` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingDriverSourceRemovalSkips()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 249 |
+| `TestAdvancedLightingDriverValidSourceDrives` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingDriverValidSourceDrives()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 231 |
 | `TestAdvancedLightingExecuteChain` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingExecuteChain()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 94 |
 | `TestAdvancedLightingFrameAdvance` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingFrameAdvance()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 111 |
 | `TestAdvancedLightingInputValidation` | `AdvancedLightingBridgeTests` | `static void TestAdvancedLightingInputValidation()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 69 |
@@ -548,9 +561,9 @@
 | `TestApiSurface_Rendering_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3127 |
 | `TestApiSurface_Rendering_1` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_1()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3167 |
 | `TestApiSurface_Rendering_2` | `ApiSurfaceContractTests` | `static void TestApiSurface_Rendering_2()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3207 |
-| `TestApiSurface_UI_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_UI_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3236 |
-| `TestApiSurface_VisualScript_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_VisualScript_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3249 |
-| `TestApiSurface_World_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_World_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3258 |
+| `TestApiSurface_UI_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_UI_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3241 |
+| `TestApiSurface_VisualScript_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_VisualScript_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3254 |
+| `TestApiSurface_World_0` | `ApiSurfaceContractTests` | `static void TestApiSurface_World_0()` | `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3263 |
 | `TestApplyAngularImpulse` | `RigidBody2DRotationTests` | `static void TestApplyAngularImpulse()` | `YamaEngine.Tests/RigidBody2DRotationTests.cs` | 82 |
 | `TestApplyAngularImpulseThenStep` | `RigidBody2DRotationTests` | `static void TestApplyAngularImpulseThenStep()` | `YamaEngine.Tests/RigidBody2DRotationTests.cs` | 198 |
 | `TestApplyForce` | `RigidBody2DTests` | `static void TestApplyForce()` | `YamaEngine.Tests/RigidBody2DTests.cs` | 63 |
@@ -601,6 +614,8 @@
 | `TestAutoBindWeightsNormalized` | `SkinningDepthTests` | `static void TestAutoBindWeightsNormalized()` | `YamaEngine.Tests/SkinningDepthTests.cs` | 156 |
 | `TestAutoFillLayer` | `TileMapDepthTests` | `static void TestAutoFillLayer()` | `YamaEngine.Tests/TileMapDepthTests.cs` | 287 |
 | `TestAutoFillLayerNoRules` | `TileMapDepthTests` | `static void TestAutoFillLayerNoRules()` | `YamaEngine.Tests/TileMapDepthTests.cs` | 337 |
+| `TestAutoIdAfterHighExplicitId` | `MicroClusterVisibilityTests` | `static void TestAutoIdAfterHighExplicitId()` | `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 214 |
+| `TestAutoIdSkipsExplicitIds` | `MicroClusterVisibilityTests` | `static void TestAutoIdSkipsExplicitIds()` | `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 198 |
 | `TestAutoTilePickGreedy` | `TileMapDepthTests` | `static void TestAutoTilePickGreedy()` | `YamaEngine.Tests/TileMapDepthTests.cs` | 204 |
 | `TestAutoTilePickNoMatch` | `TileMapDepthTests` | `static void TestAutoTilePickNoMatch()` | `YamaEngine.Tests/TileMapDepthTests.cs` | 241 |
 | `TestAutomationRunnerFiltersRetriesAndReports` | `RuntimeInfrastructureTests` | `static void TestAutomationRunnerFiltersRetriesAndReports()` | `YamaEngine.Tests/RuntimeInfrastructureTests.cs` | 118 |
@@ -857,6 +872,16 @@
 | `TestCameraDefaults` | `CelCameraProjectionDepthTests` | `static void TestCameraDefaults()` | `YamaEngine.Tests/CelCameraProjectionDepthTests.cs` | 12 |
 | `TestCameraDefaults` | `CelRendering2DDepthTests` | `static void TestCameraDefaults()` | `YamaEngine.Tests/CelRendering2DDepthTests.cs` | 224 |
 | `TestCameraDirectLerp` | `CelRendering2DDepthTests` | `static void TestCameraDirectLerp()` | `YamaEngine.Tests/CelRendering2DDepthTests.cs` | 285 |
+| `TestCameraMotionDetectorHasNoRhiDependency` | `CameraMotionDetectorTests` | `static void TestCameraMotionDetectorHasNoRhiDependency()` | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 108 |
+| `TestCameraMotionFirstFrameResetsAndStoresHistory` | `CameraMotionDetectorTests` | `static void TestCameraMotionFirstFrameResetsAndStoresHistory()` | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 24 |
+| `TestCameraMotionHistoryAdvancesEveryFrame` | `CameraMotionDetectorTests` | `static void TestCameraMotionHistoryAdvancesEveryFrame()` | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 74 |
+| `TestCameraMotionProjectionChangeResets` | `CameraMotionDetectorTests` | `static void TestCameraMotionProjectionChangeResets()` | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 56 |
+| `TestCameraMotionRejectsInvalidEpsilon` | `CameraMotionDetectorTests` | `static void TestCameraMotionRejectsInvalidEpsilon()` | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 99 |
+| `TestCameraMotionResetClearsHistory` | `CameraMotionDetectorTests` | `static void TestCameraMotionResetClearsHistory()` | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 89 |
+| `TestCameraMotionStaticFrameDoesNotReset` | `CameraMotionDetectorTests` | `static void TestCameraMotionStaticFrameDoesNotReset()` | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 32 |
+| `TestCameraMotionSubEpsilonNoiseIgnored` | `CameraMotionDetectorTests` | `static void TestCameraMotionSubEpsilonNoiseIgnored()` | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 64 |
+| `TestCameraMotionTranslationResets` | `CameraMotionDetectorTests` | `static void TestCameraMotionTranslationResets()` | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 40 |
+| `TestCameraMotionViewChangeResets` | `CameraMotionDetectorTests` | `static void TestCameraMotionViewChangeResets()` | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 48 |
 | `TestCameraShakeDecay` | `CelRendering2DDepthTests` | `static void TestCameraShakeDecay()` | `YamaEngine.Tests/CelRendering2DDepthTests.cs` | 354 |
 | `TestCameraSnapToTarget` | `CelRendering2DDepthTests` | `static void TestCameraSnapToTarget()` | `YamaEngine.Tests/CelRendering2DDepthTests.cs` | 239 |
 | `TestCameraZeroDtNoOp` | `CelRendering2DDepthTests` | `static void TestCameraZeroDtNoOp()` | `YamaEngine.Tests/CelRendering2DDepthTests.cs` | 378 |
@@ -1242,6 +1267,7 @@
 | `TestDrawPolylineRecordsCommand` | `CanvasItemDrawTests` | `static void TestDrawPolylineRecordsCommand()` | `YamaEngine.Tests/CanvasItemDrawTests.cs` | 84 |
 | `TestDrawRectRecordsCommand` | `CanvasItemDrawTests` | `static void TestDrawRectRecordsCommand()` | `YamaEngine.Tests/CanvasItemDrawTests.cs` | 18 |
 | `TestDuckingStateMachine` | `AudioMixerDepthTests` | `static void TestDuckingStateMachine()` | `YamaEngine.Tests/AudioMixerDepthTests.cs` | 95 |
+| `TestDuplicateExplicitIdGetsUniqueId` | `MicroClusterVisibilityTests` | `static void TestDuplicateExplicitIdGetsUniqueId()` | `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 233 |
 | `TestDynamicAABBTreeInsertQueryRemove` | `BroadphaseRealTests` | `static void TestDynamicAABBTreeInsertQueryRemove()` | `YamaEngine.Tests/BroadphaseRealTests.cs` | 28 |
 | `TestDynamicAABBTreeOverlapPairs` | `BroadphaseRealTests` | `static void TestDynamicAABBTreeOverlapPairs()` | `YamaEngine.Tests/BroadphaseRealTests.cs` | 53 |
 | `TestDynamicObstacleContainsPoint` | `NavMeshQueryTests` | `static void TestDynamicObstacleContainsPoint()` | `YamaEngine.Tests/NavMeshQueryTests.cs` | 409 |
@@ -2004,6 +2030,11 @@
 | `TestPathOptimizationCornersAndTortuosity` | `AITests` | `static void TestPathOptimizationCornersAndTortuosity()` | `YamaEngine.Tests/AITests.cs` | 169 |
 | `TestPathReverse` | `UtilityAIAndPathSmootherTests` | `static void TestPathReverse()` | `YamaEngine.Tests/UtilityAIAndPathSmootherTests.cs` | 234 |
 | `TestPathTortuosity` | `UtilityAIAndPathSmootherTests` | `static void TestPathTortuosity()` | `YamaEngine.Tests/UtilityAIAndPathSmootherTests.cs` | 222 |
+| `TestPathTracerHookDiagnosticsReflectsRegistration` | `AdvancedLightingBridgeTests` | `static void TestPathTracerHookDiagnosticsReflectsRegistration()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 342 |
+| `TestPathTracerHookInterfaceIsImplementedByRealTracer` | `AdvancedLightingBridgeTests` | `static void TestPathTracerHookInterfaceIsImplementedByRealTracer()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 304 |
+| `TestPathTracerHookPolicyAcceptsConfiguredPath` | `AdvancedLightingBridgeTests` | `static void TestPathTracerHookPolicyAcceptsConfiguredPath()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 327 |
+| `TestPathTracerHookPolicyRejectsUnconfiguredPaths` | `AdvancedLightingBridgeTests` | `static void TestPathTracerHookPolicyRejectsUnconfiguredPaths()` | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 315 |
+| `TestPathTracerUsesCameraMotionDetector` | `CameraMotionDetectorTests` | `static void TestPathTracerUsesCameraMotionDetector()` | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 123 |
 | `TestPathfinderAvoidsRestricted` | `CelZoneGraphDepthTests` | `static void TestPathfinderAvoidsRestricted()` | `YamaEngine.Tests/CelZoneGraphDepthTests.cs` | 350 |
 | `TestPathfinderHeuristic` | `CelZoneGraphDepthTests` | `static void TestPathfinderHeuristic()` | `YamaEngine.Tests/CelZoneGraphDepthTests.cs` | 402 |
 | `TestPathfinderLaneCost` | `CelZoneGraphDepthTests` | `static void TestPathfinderLaneCost()` | `YamaEngine.Tests/CelZoneGraphDepthTests.cs` | 367 |
@@ -2625,6 +2656,7 @@
 | `TestRemoveAndClear` | `CelRenderLayers2DDepthTests` | `static void TestRemoveAndClear()` | `YamaEngine.Tests/CelRenderLayers2DDepthTests.cs` | 83 |
 | `TestRemoveAnimation` | `AnimatedSpriteEditorTests` | `static void TestRemoveAnimation()` | `YamaEngine.Tests/AnimatedSpriteEditorTests.cs` | 59 |
 | `TestRemoveAsset` | `UnityAssetDatabaseDepthTests` | `static void TestRemoveAsset()` | `YamaEngine.Tests/UnityAssetDatabaseDepthTests.cs` | 191 |
+| `TestRemoveClusterClearsVisibleState` | `MicroClusterVisibilityTests` | `static void TestRemoveClusterClearsVisibleState()` | `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 249 |
 | `TestRemoveFrame` | `AnimatedSpriteEditorTests` | `static void TestRemoveFrame()` | `YamaEngine.Tests/AnimatedSpriteEditorTests.cs` | 116 |
 | `TestRemoveNodeCascadesConnections` | `ShaderGraphDepthTests` | `static void TestRemoveNodeCascadesConnections()` | `YamaEngine.Tests/ShaderGraphDepthTests.cs` | 74 |
 | `TestRemoveParameter` | `ShaderMaterialTests` | `static void TestRemoveParameter()` | `YamaEngine.Tests/ShaderMaterialTests.cs` | 135 |

@@ -76,6 +76,15 @@
 - 口径：CLI 健壮性修复，**不新增引擎能力、不改 GPU 路径、不启用任何
   `ci/` 副本**；L4 仍 MISS，云端生效守卫仍 0/9。
 
+### 第 25 批：PR #195 后门禁覆盖口径纠偏（第 46 节）
+
+- PR #194 修 MicroCluster 可见性两处状态缺陷并纠正真机指南过时结论；
+  PR #195 补回 15 个漏登记用例、新增 `test_inventory_gate.py` 漂移门禁，
+  `docs/GATE_COVERAGE.md` 由 0/8 变 **0/9**。
+- README 第 201 行按台账真修为「9 套守卫云端生效 0/9、仅副本 9」，
+  「此前静态守卫全绿是本地镜像证据、非云端背书」；不改任何审计判据。
+- 无新警告、无新增能力面。
+
 ### 治理增量：补回漏登记的 15 个用例 + 测试清单漂移门禁（PR #195）
 
 - 核查两条测试执行路径后确认：`YamaEngine.Tests/Program.cs` 顶层语句有一份
@@ -178,6 +187,15 @@
   收敛速度与帧时间仍需 Windows + Vulkan 真机出图与 `docs/GPU_VALIDATION.md`
   帧时间基线背书；L4 仍 MISS。本轮不新增门禁脚本，防回退由云端 xUnit 反射断言承担。
 
+### 第 24 批：门禁覆盖台账合流后的 README 口径纠偏（第 45 节）
+
+- PR #190/#191 建立 L4 真机证据采集契约（`gpu_validation_capture.py --collect`），
+  PR #192 建立 `docs/GATE_COVERAGE.md`：8 套守卫云端生效 **0/8**、仅副本 8。
+- README 2 处滞后口径真修：工程历史「44 类警告」→ **35 类**；门禁落地
+  「3 个 gate + 4 份副本」→ **0/8 生效 + 6 份 `ci/` 副本**，并明确此前
+  「八套静态守卫全绿」是本地 main 镜像证据、非云端背书。不改审计判据。
+- 当前口径总表见 `docs/UNWIRED_SURFACE_LEDGER.md` 第 24 批；无新警告、无新增能力面。
+
 ### 治理增量：云端门禁覆盖审计，明确「副本存在 ≠ 云端生效」（PR #192）
 
 - 静态解析发现缺口：`.github/workflows/` 下只有 `build.yml`（dotnet restore/
@@ -270,6 +288,17 @@
   没有真机出图、帧时间基线或 minidump。升级仍需 Windows + Vulkan 真机跑完
   `PHASE1_GPU_VALIDATION_GUIDE.md` 流程并产出通过校验的证据。
 
+### 第 23 批：主循环接线完成后的文档口径纠偏（第 44 节）
+
+- PR #188/#189 把 ReSTIR/SVGF/PathTracer 接进 `SceneRendererReal.RenderScene`
+  主循环，接线层级门禁判定三条全 **L3 in_render_loop**；L4 gpu_integrated 仍 MISS。
+- README 4 处「尚未被 SceneRendererReal 调用 / 实现完整但未接入主管线」旧口径
+  按 `docs/PIPELINE_WIRING.md` 判据真修为「L3 已落地、L4 仍缺」，不夸大出图/性能；
+  前几批「GPU 主管线接线待办」统一注解见台账第 23 批。
+- 新输入下 `regen_all.py --full` 实测 PASS1(9 文件) → PASS2(5) → PASS3(1) →
+  PASS4 稳定，22 份生成器产物 catch-up，`bad_units 0` / 4233 项检查。
+- 无新警告、无新增能力面。
+
 ### 功能增量：PathTracer 挂点接进主循环，三条管线全部 L3（PR #189）
 
 - 新增 `YamaEngine/Rendering/IPathTracerRenderHook.cs`：
@@ -329,6 +358,14 @@
   因此 L3 达成不等于默认路径产出高级光照帧；L4 的 GPU command-list 集成、
   出图与帧时间基线仍需 Windows + Vulkan 真机。
 
+### 第 22 批：并发合流后的收敛实证与诊断常驻（第 43 节）
+
+- rebase 到 PR #187（主管线接线层级门禁）后，`regen_all.py --full` 在 3 趟上限下
+  **按设计失败**（"禁止静默交付"）；加逐文件变化清单后实测 PASS1/PASS2 各仅
+  `docs/EFFECTIVE_CODE_AUDIT.md` 变化、PASS3 稳定，振荡源唯一，`MAX_PASSES` 3 → 5。
+- 第 21 批的干净态结论是当时不动点，PR #187 改变 tracked 集合属新输入；
+  全部文档数字按新输入重新收敛，无源码/生成器漂移、无新增能力面。
+
 ### 功能增量：主管线接线层级门禁，M2 缺口可机器判定（PR #187）
 
 - 新增 `scripts/pipeline_wiring_gate.py`（纯 Python，无需 SDK / Windows / GPU）：
@@ -360,6 +397,24 @@
   本轮另实测确认：当前 `repo` scope 令牌对 `.github/workflows/` 的写入
   （Contents API 与 git tree API）均返回 404，`ci/` 副本启用仍需
   `workflow` scope 令牌或网页端移入。
+
+### 第 21 批：生成式遗留问题收口与生成器链路幂等自证（第 42 节）
+
+- **云端收口**：run 631 的 Build `-warnaserror` / dotnet test / Headless Smoke 全绿，
+  check-run 仅 2 条 Node.js 20 弃用 warning、0 条失败注解。4 类 NoWarn 存量、
+  CS1717 的 3 处自赋值、CS0109 的 13 处冗余 `new` 在 CI 编译面内全部清完。
+- **真修元缺陷**：`effective_code_audit.py` 按 `git ls-files` 实测全仓行数，包含
+  `regen_all.py` 链路后段才重写的文档产物（也含它自己），导致单趟读到上一轮数字、
+  需 2~3 趟才收敛；`regen_all.py` 新增 `touched_hash()` 与收敛循环（上限 5 趟，
+  不收敛即明确失败），不改任何审计口径。
+- 口径登记：`final_quality_audit.py` 的 `file:` 单元取 `git status` 属设计意图，
+  收敛判据为"生成器可触及产物哈希稳定（报告自身排除）"；判据首版后缀写成
+  `'*.md'` 导致 `endswith` 恒 False（假绿），已自修为真实后缀（命中 1931 文件），
+  干净态 PASS 1 变化 / PASS 2 稳定，提交不动点后一次调用 0 新增变化。
+- PR #186 并发合并造成的 10 份文档产物滞后已由干净态再生真实补齐。
+- 累计 21 批 / 164 条唯一实证警告处置 + 2 条自引入编译错误修复 + 4 处真实接回；
+  **生成式问题清尾线结束**，剩余为真机 GPU 主管线、0xC0000005、性能与出图基线、
+  workflow 落地与 35 类 NoWarn 的路线图级收敛。
 
 ### 功能增量：yama matrix 全平台契约包 + 跨平台配置总账（PR #186）
 
@@ -765,7 +820,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856362 行 / 广口径(A+T) = 869712 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856993 行 / 广口径(A+T) = 870343 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

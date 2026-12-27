@@ -7,21 +7,21 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 127 |
-| 类型声明 | 1165 |
-| 公开/受保护成员 | 9316 |
-| 源码行数 | 99159 |
+| C# 文件 | 130 |
+| 类型声明 | 1170 |
+| 公开/受保护成员 | 9329 |
+| 源码行数 | 99392 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 29 |
-| 平均成员/类型 | 8.0 |
+| 平均成员/类型 | 7.97 |
 
 ---
 
 ## 结构画像
 
-本组共 1165 个类型声明，类型形态分布：`class` 645、`struct` 342、`enum` 168、`interface` 7、`record` 3。
-公开/受保护成员 9316 个，平均每个类型 8.0 个。
-命名空间分布：`YamaEngine.Rendering` 1143、`YamaEngine.RHI` 11、`YamaEngine.Rendering.Water.Real` 10、`YamaEngine.Rendering.Water.Real.Tests` 1。
+本组共 1170 个类型声明，类型形态分布：`class` 648、`struct` 342、`enum` 168、`interface` 9、`record` 3。
+公开/受保护成员 9329 个，平均每个类型 7.97 个。
+命名空间分布：`YamaEngine.Rendering` 1148、`YamaEngine.RHI` 11、`YamaEngine.Rendering.Water.Real` 10、`YamaEngine.Rendering.Water.Real.Tests` 1。
 
 ## 文件清单（按行数降序）
 
@@ -36,8 +36,8 @@
 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1858 | 24 | 196 |
 | `YamaEngine/Rendering/SparseShadowAtlases.cs` | 1819 | 21 | 195 |
 | `YamaEngine/Rendering/VisibilityBufferRenderer.cs` | 1661 | 11 | 119 |
+| `YamaEngine/Rendering/SceneRendererReal.cs` | 1588 | 2 | 43 |
 | `YamaEngine/Rendering/RayTracingReflections.cs` | 1563 | 25 | 163 |
-| `YamaEngine/Rendering/SceneRendererReal.cs` | 1544 | 2 | 40 |
 | `YamaEngine/Rendering/ShadowSystem.cs` | 1507 | 22 | 169 |
 | `YamaEngine/Rendering/HairRenderer.cs` | 1492 | 11 | 115 |
 | `YamaEngine/Rendering/WaterRenderer.cs` | 1476 | 20 | 210 |
@@ -153,6 +153,9 @@
 | `YamaEngine/Rendering/TerrainShaders.cs` | 140 | 1 | 4 |
 | `YamaEngine/Rendering/AtmosphereShadersGLSL.cs` | 134 | 1 | 2 |
 | `YamaEngine/Rendering/VolumetricClouds.cs` | 113 | 3 | 14 |
+| `YamaEngine/Rendering/CameraMotionDetector.cs` | 90 | 1 | 5 |
+| `YamaEngine/Rendering/AdvancedLightingFrameSource.cs` | 59 | 2 | 4 |
+| `YamaEngine/Rendering/IPathTracerRenderHook.cs` | 40 | 2 | 1 |
 | `YamaEngine/Rendering/Matrix4x4Utility.cs` | 26 | 1 | 3 |
 
 ## 行数最高的十个文件
@@ -166,13 +169,13 @@
 - `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` — 1858 行
 - `YamaEngine/Rendering/SparseShadowAtlases.cs` — 1819 行
 - `YamaEngine/Rendering/VisibilityBufferRenderer.cs` — 1661 行
-- `YamaEngine/Rendering/RayTracingReflections.cs` — 1563 行
+- `YamaEngine/Rendering/SceneRendererReal.cs` — 1588 行
 
 ## 外部依赖面（using 命名空间，按出现次数）
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `System.Numerics` | 1064 |
+| `System.Numerics` | 1067 |
 | `System.Runtime.InteropServices` | 946 |
 | `System.Collections.Generic` | 870 |
 | `YamaEngine.Shaders` | 712 |
@@ -209,10 +212,10 @@
 | 符号 | 出现次数 |
 | --- | ---: |
 | `EngineApplication` | 1 |
-| `SceneRendererReal` | 24 |
+| `SceneRendererReal` | 26 |
 | `ReSTIRPipeline` | 5 |
 | `SVGFPipeline` | 5 |
-| `PathTracer` | 103 |
+| `PathTracer` | 122 |
 | `EntityComponentSystem` | 20 |
 | `MicroClusterVisibility` | 11 |
 
@@ -231,6 +234,8 @@
 | `AdvancedLightingFrameInput` | `class` | 9 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 19 |
 | `AdvancedLightingResult` | `class` | 8 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 50 |
 | `AdvancedLightingBridge` | `class` | 8 | `YamaEngine/Rendering/AdvancedLightingBridge.cs` | 74 |
+| `IAdvancedLightingFrameSource` | `interface` | 0 | `YamaEngine/Rendering/AdvancedLightingFrameSource.cs` | 22 |
+| `AdvancedLightingFrameDriver` | `class` | 4 | `YamaEngine/Rendering/AdvancedLightingFrameSource.cs` | 31 |
 | `PBRMath` | `class` | 7 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 34 |
 | `AdvancedMaterialParameters` | `struct` | 24 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 87 |
 | `GGXNDF` | `class` | 6 | `YamaEngine/Rendering/AdvancedPBRShading.cs` | 171 |
@@ -313,6 +318,7 @@
 | `ObjectConstants` | `struct` | 7 | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 53 |
 | `ShadowConstants` | `struct` | 4 | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 65 |
 | `LineConstants` | `struct` | 15 | `YamaEngine/Rendering/BuiltinShadersGLSL.cs` | 74 |
+| `CameraMotionDetector` | `class` | 5 | `YamaEngine/Rendering/CameraMotionDetector.cs` | 23 |
 | `CascadeSplitMode` | `enum` | 0 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 35 |
 | `CascadeQuality` | `enum` | 0 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 48 |
 | `ShadowFilterMethod` | `enum` | 0 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 61 |
@@ -666,6 +672,8 @@
 | `ShaderLibrary` | `class` | 14 | `YamaEngine/Rendering/HybridShading.cs` | 141 |
 | `GeometryHelpers` | `class` | 4 | `YamaEngine/Rendering/HybridShading.cs` | 229 |
 | `IBLShadersGLSL` | `class` | 4 | `YamaEngine/Rendering/IBLShadersGLSL.cs` | 19 |
+| `IPathTracerRenderHook` | `interface` | 0 | `YamaEngine/Rendering/IPathTracerRenderHook.cs` | 25 |
+| `PathTracerHookPolicy` | `class` | 1 | `YamaEngine/Rendering/IPathTracerRenderHook.cs` | 35 |
 | `LensFlareElementType` | `enum` | 0 | `YamaEngine/Rendering/LensFlareSystem.cs` | 33 |
 | `LensFlareElement` | `class` | 12 | `YamaEngine/Rendering/LensFlareSystem.cs` | 59 |
 | `LensFlareAsset` | `class` | 8 | `YamaEngine/Rendering/LensFlareSystem.cs` | 102 |
@@ -1069,7 +1077,7 @@
 | `RenderPrimitive` | `class` | 2 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 115 |
 | `SceneResourceManager` | `class` | 4 | `YamaEngine/Rendering/SceneRendererIntegrationTypes.cs` | 127 |
 | `MeshGPUResources` | `class` | 7 | `YamaEngine/Rendering/SceneRendererReal.cs` | 44 |
-| `SceneRendererReal` | `class` | 33 | `YamaEngine/Rendering/SceneRendererReal.cs` | 76 |
+| `SceneRendererReal` | `class` | 36 | `YamaEngine/Rendering/SceneRendererReal.cs` | 76 |
 | `AOAlgorithm` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 40 |
 | `AOQualityPreset` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 51 |
 | `AOBlurMode` | `enum` | 0 | `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs` | 64 |

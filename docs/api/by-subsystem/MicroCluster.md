@@ -11,7 +11,7 @@
 | 类型声明 | 23 |
 | 公开/受保护成员 | 191 |
 | 带 XML/行注释的类型 | 11 |
-| 源码行数（含注释与空行） | 3816 |
+| 源码行数（含注释与空行） | 3829 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -447,7 +447,7 @@
 
 ### 源文件 `YamaEngine/MicroCluster/MicroClusterVisibility.cs`
 
-该文件 422 行；下列 1 个类型声明。
+该文件 435 行；下列 1 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `YamaEngine.RHI`, `YamaEngine.Rendering`
 
 #### `YamaEngine.MicroCluster.MicroClusterVisibility`
@@ -480,19 +480,19 @@
 | `int TotalClusterCount` | 97 | summary>聚类总数。</summary> |
 | `int TotalPageCount` | 100 | summary>页总数。</summary> |
 | `void RegisterCluster(MicroClusterCluster cluster)` | 120 | summary> |
-| `void RegisterClusters(IEnumerable<MicroClusterCluster> clusters)` | 136 | summary>批量注册聚类。</summary> |
-| `bool RemoveCluster(int clusterId)` | 143 | summary>移除指定聚类 (按 ID)。</summary> |
-| `void ClearClusters()` | 155 | summary>清空全部聚类。</summary> |
-| `MicroClusterCluster? GetCluster(int clusterId)` | 165 | summary>按 ID 查询聚类。</summary> |
-| `bool IsClusterVisible(int clusterId)` | 169 | summary>查询某聚类在当前帧是否可见。</summary> |
-| `bool IsStreamedIn(int clusterId)` | 172 | summary>查询某聚类是否已流式加载 (未标记为流式卸载)。</summary> |
-| `void UpdateVisibility(Matrix4x4 view, Matrix4x4 proj, ViewFrustum frustum)` | 182 | summary> |
-| `void PopulateCullResult(SceneCullResult result)` | 238 | summary> |
-| `bool IsVisible(int clusterId)` | 246 | summary>查询当前帧是否可见 (供测试/调试)。</summary> |
-| `void RenderClusters(RHICommandList cmd, SceneRenderView renderView)` | 256 | summary> |
-| `void HandleStreamingRequest(SceneStreamingRequest request)` | 269 | summary> |
-| `void BeginFrame()` | 286 | summary>场景帧开始 (重置每帧可见性状态)。由 OnSceneBeginFrame 驱动。</summary> |
-| `void EndFrame()` | 295 | summary>场景帧结束 (推进缓冲/统计)。由 OnSceneEndFrame 驱动。</summary> |
-| `void BuildVisibilityTexture(RHICommandList cmd, Matrix4x4 viewProj, List<MicroClusterCluster> clusters)` | 378 | summary>构建/更新可见性纹理 (硬件光栅化可见性缓冲)。</summary> |
-| `void Dispose()` | 412 |  |
+| `void RegisterClusters(IEnumerable<MicroClusterCluster> clusters)` | 145 | summary>批量注册聚类。</summary> |
+| `bool RemoveCluster(int clusterId)` | 152 | summary>移除指定聚类 (按 ID)。</summary> |
+| `void ClearClusters()` | 168 | summary>清空全部聚类。</summary> |
+| `MicroClusterCluster? GetCluster(int clusterId)` | 178 | summary>按 ID 查询聚类。</summary> |
+| `bool IsClusterVisible(int clusterId)` | 182 | summary>查询某聚类在当前帧是否可见。</summary> |
+| `bool IsStreamedIn(int clusterId)` | 185 | summary>查询某聚类是否已流式加载 (未标记为流式卸载)。</summary> |
+| `void UpdateVisibility(Matrix4x4 view, Matrix4x4 proj, ViewFrustum frustum)` | 195 | summary> |
+| `void PopulateCullResult(SceneCullResult result)` | 251 | summary> |
+| `bool IsVisible(int clusterId)` | 259 | summary>查询当前帧是否可见 (供测试/调试)。</summary> |
+| `void RenderClusters(RHICommandList cmd, SceneRenderView renderView)` | 269 | summary> |
+| `void HandleStreamingRequest(SceneStreamingRequest request)` | 282 | summary> |
+| `void BeginFrame()` | 299 | summary>场景帧开始 (重置每帧可见性状态)。由 OnSceneBeginFrame 驱动。</summary> |
+| `void EndFrame()` | 308 | summary>场景帧结束 (推进缓冲/统计)。由 OnSceneEndFrame 驱动。</summary> |
+| `void BuildVisibilityTexture(RHICommandList cmd, Matrix4x4 viewProj, List<MicroClusterCluster> clusters)` | 391 | summary>构建/更新可见性纹理 (硬件光栅化可见性缓冲)。</summary> |
+| `void Dispose()` | 425 |  |
 

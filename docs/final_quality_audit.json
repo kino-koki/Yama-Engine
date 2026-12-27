@@ -4,12 +4,12 @@
    "exec": 500,
    "features": 82,
    "groups": 18,
-   "files": 13
+   "files": 24
   },
-  "sample_size": 614,
+  "sample_size": 625,
   "sample_ratio": "全量 (--full)",
   "mode": "full",
-  "checks_total": 4209,
+  "checks_total": 4242,
   "bad_units": 0,
   "bad_rate": 0.0,
   "threshold": 0.1,
@@ -7202,7 +7202,15 @@
    }
   },
   {
-   "unit": "file:YamaEngine/GameFramework/GameModeSystem.cs",
+   "unit": "file:README.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "文档数字与审计一致": true
+   }
+  },
+  {
+   "unit": "file:YamaEngine.Tests/ApiSurfaceContractTests.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7210,7 +7218,15 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Vulkan/VulkanCommandList.cs",
+   "unit": "file:YamaEngine/Diagnostics/CapabilityParityMatrix.cs",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/CAPABILITY_PARITY_MATRIX.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7234,14 +7250,6 @@
    }
   },
   {
-   "unit": "file:docs/NOWARN_DEFECT_SURFACE.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
    "unit": "file:docs/STATUS_ALIGNMENT_2026-12-23.md",
    "checks": {
     "非空": true,
@@ -7250,7 +7258,7 @@
    }
   },
   {
-   "unit": "file:docs/UNWIRED_SURFACE_LEDGER.md",
+   "unit": "file:docs/api/INDEX.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7258,7 +7266,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-subsystem/GameFramework.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.Rendering.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7266,7 +7274,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-subsystem/Vulkan.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.Tests.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7274,7 +7282,7 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.GameFramework.md",
+   "unit": "file:docs/api/by-subsystem/MicroCluster.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7282,7 +7290,87 @@
    }
   },
   {
-   "unit": "file:docs/api/signatures/YamaEngine.RHI.Vulkan.md",
+   "unit": "file:docs/api/by-subsystem/Rendering.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/api/by-subsystem/YamaEngine.Tests.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/api/signatures/YamaEngine.MicroCluster.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/api/signatures/YamaEngine.Rendering.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/api/signatures/YamaEngine.Tests.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/capability_parity_matrix.json",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/DEPENDENCY_GRAPH.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/MicroCluster.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/Rendering.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/deep-dive/YamaEngine.Tests.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/effective_code_ledger.csv",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,

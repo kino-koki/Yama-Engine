@@ -17,9 +17,9 @@
 
 | 源命名空间 | 引用命名空间 | 出现次数 |
 | --- | --- | ---: |
-| `YamaEngine.Rendering` | `YamaEngine.RHI` | 998 |
+| `YamaEngine.Rendering` | `YamaEngine.RHI` | 1000 |
 | `YamaEngine.Rendering` | `YamaEngine.Shaders` | 701 |
-| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 205 |
+| `YamaEngine.Tests` | `YamaEngine.Tests.TestHelpers` | 206 |
 | `YamaEngine.Bricks.AI` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Animation` | `YamaEngine.Bricks` | 200 |
 | `YamaEngine.Bricks.Audio` | `YamaEngine.Bricks` | 200 |
@@ -124,9 +124,9 @@
 | `YamaEngine.Modeling` | `YamaEngine.Assets` | 22 |
 | `YamaEngine.Animation.RuntimeGraph` | `YamaEngine.Skinning` | 21 |
 | `YamaEngine.Editor.Panels` | `YamaEngine.ECS` | 21 |
+| `YamaEngine.Tests` | `YamaEngine.Rendering` | 21 |
 | `YamaEngine.Gameplay` | `YamaEngine.Physics` | 20 |
 | `YamaEngine.Materials` | `Vortice.D3DCompiler` | 20 |
-| `YamaEngine.Tests` | `YamaEngine.Rendering` | 20 |
 | `YamaEngine.Editor` | `YamaEngine.Scenes` | 19 |
 | `YamaEngine.GameFramework` | `YamaEngine.Core` | 18 |
 | `YamaEngine.Gameplay` | `YamaEngine.Modeling` | 18 |
@@ -243,6 +243,8 @@
 | `YamaEngine.Tests` | `YamaEngine.CodeEditing` | 5 |
 | `YamaEngine.Tests` | `YamaEngine.Editor` | 5 |
 | `YamaEngine.Tests` | `YamaEngine.Scripting.Abi` | 5 |
+| `YamaCLI` | `YamaEngine.Assets` | 4 |
+| `YamaCLI` | `YamaEngine.Projects` | 4 |
 | `YamaEngine.Audio.MetaSounds` | `YamaEngine.Audio` | 4 |
 | `YamaEngine.DataSystem` | `YamaEngine.Sequencer` | 4 |
 | `YamaEngine.Diagnostics` | `YamaEngine.Rendering` | 4 |
@@ -261,8 +263,6 @@
 | `YamaEngine.Skinning` | `YamaEngine.Modeling` | 4 |
 | `YamaEngine.Tests` | `YamaEngine.Skinning` | 4 |
 | `PhysDiag` | `YamaEngine.Physics.Real` | 3 |
-| `YamaCLI` | `YamaEngine.Assets` | 3 |
-| `YamaCLI` | `YamaEngine.Projects` | 3 |
 | `YamaEditor.Controls` | `Windows.System` | 3 |
 | `YamaEditor.Controls` | `YamaEngine.Core` | 3 |
 | `YamaEngine.Assets` | `YamaEngine.Input` | 3 |

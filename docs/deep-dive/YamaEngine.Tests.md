@@ -7,27 +7,27 @@
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 224 |
-| 类型声明 | 249 |
-| 公开/受保护成员 | 3339 |
-| 源码行数 | 61725 |
+| C# 文件 | 225 |
+| 类型声明 | 250 |
+| 公开/受保护成员 | 3371 |
+| 源码行数 | 62094 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 76 |
-| 平均成员/类型 | 13.41 |
+| 平均成员/类型 | 13.48 |
 
 ---
 
 ## 结构画像
 
-本组共 249 个类型声明，类型形态分布：`class` 246、`struct` 3。
-公开/受保护成员 3339 个，平均每个类型 13.41 个。
-命名空间分布：`YamaEngine.Tests` 249。
+本组共 250 个类型声明，类型形态分布：`class` 247、`struct` 3。
+公开/受保护成员 3371 个，平均每个类型 13.48 个。
+命名空间分布：`YamaEngine.Tests` 250。
 
 ## 文件清单（按行数降序）
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3270 | 1 | 89 |
+| `YamaEngine.Tests/ApiSurfaceContractTests.cs` | 3275 | 1 | 89 |
 | `YamaEngine.Tests/BrickKitTests.cs` | 1184 | 1 | 89 |
 | `YamaEngine.Tests/SceneObjectTests.cs` | 983 | 2 | 49 |
 | `YamaEngine.Tests/RepoContractTests.cs` | 840 | 1 | 37 |
@@ -73,6 +73,7 @@
 | `YamaEngine.Tests/VisualBlueprintRuntimeTests.cs` | 363 | 1 | 8 |
 | `YamaEngine.Tests/RealityPhysicsTwelfthTests.cs` | 357 | 1 | 12 |
 | `YamaEngine.Tests/CelParticleSystem2DDepthTests.cs` | 352 | 1 | 20 |
+| `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 351 | 1 | 27 |
 | `YamaEngine.Tests/RealityPhysicsEleventhTests.cs` | 351 | 1 | 13 |
 | `YamaEngine.Tests/DeferredAdvancedPipelineTests.cs` | 349 | 1 | 15 |
 | `YamaEngine.Tests/RealityPhysicsFifteenthTests.cs` | 347 | 1 | 14 |
@@ -105,6 +106,7 @@
 | `YamaEngine.Tests/RealityPhysicsSeventhTests.cs` | 272 | 1 | 12 |
 | `YamaEngine.Tests/CelPhysics2DDepthTests.cs` | 270 | 1 | 23 |
 | `YamaEngine.Tests/SkinningDepthTests.cs` | 270 | 1 | 18 |
+| `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 269 | 1 | 11 |
 | `YamaEngine.Tests/RealityPhysicsFifthTests.cs` | 269 | 1 | 12 |
 | `YamaEngine.Tests/UILayoutDepthTests.cs` | 269 | 1 | 11 |
 | `YamaEngine.Tests/UnityPackageVersionDepthTests.cs` | 265 | 1 | 22 |
@@ -156,11 +158,9 @@
 | `YamaEngine.Tests/GpuPipelineTests.cs` | 202 | 1 | 10 |
 | `YamaEngine.Tests/RealityPhysicsAdvancedTests.cs` | 201 | 1 | 13 |
 | `YamaEngine.Tests/AITests.cs` | 200 | 1 | 8 |
-| `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 198 | 1 | 10 |
 | `YamaEngine.Tests/CelRenderLayers2DDepthTests.cs` | 196 | 1 | 12 |
 | `YamaEngine.Tests/RaycastShapeTests.cs` | 196 | 1 | 6 |
 | `YamaEngine.Tests/BrickCatalogWiringTests.cs` | 193 | 1 | 16 |
-| `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 192 | 1 | 7 |
 | `YamaEngine.Tests/GapAuditTests.cs` | 191 | 1 | 10 |
 | `YamaEngine.Tests/HostSessionTests.cs` | 191 | 1 | 8 |
 | `YamaEngine.Tests/TerrainDepthTests.cs` | 190 | 1 | 15 |
@@ -211,6 +211,7 @@
 | `YamaEngine.Tests/PoseAssetTests.cs` | 139 | 1 | 6 |
 | `YamaEngine.Tests/ScriptAbiTests.cs` | 138 | 1 | 16 |
 | `YamaEngine.Tests/PhysicsEmotionCrowdBridgeTests.cs` | 136 | 1 | 6 |
+| `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 134 | 1 | 11 |
 | `YamaEngine.Tests/FileSystemDepthTests.cs` | 134 | 1 | 5 |
 | `YamaEngine.Tests/ShaderCompileIntegrationTests.cs` | 130 | 1 | 6 |
 | `YamaEngine.Tests/MeshTests.cs` | 129 | 1 | 6 |
@@ -254,7 +255,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine.Tests/ApiSurfaceContractTests.cs` — 3270 行
+- `YamaEngine.Tests/ApiSurfaceContractTests.cs` — 3275 行
 - `YamaEngine.Tests/BrickKitTests.cs` — 1184 行
 - `YamaEngine.Tests/SceneObjectTests.cs` — 983 行
 - `YamaEngine.Tests/RepoContractTests.cs` — 840 行
@@ -269,15 +270,15 @@
 
 | 命名空间 | 出现次数 |
 | --- | ---: |
-| `YamaEngine.Tests.TestHelpers` | 205 |
-| `System.Numerics` | 147 |
+| `YamaEngine.Tests.TestHelpers` | 206 |
+| `System.Numerics` | 148 |
 | `System.Collections.Generic` | 114 |
 | `System.Linq` | 68 |
 | `System.IO` | 62 |
 | `YamaEngine.UI` | 29 |
 | `YamaEngine.AI` | 28 |
 | `YamaEngine.Assets` | 23 |
-| `YamaEngine.Rendering` | 20 |
+| `YamaEngine.Rendering` | 21 |
 | `YamaEngine.Reality` | 18 |
 | `System.Text.Json` | 17 |
 | `System.Text` | 13 |
@@ -299,10 +300,10 @@
 | `YamaEngine.Gameplay` | 8 |
 | `YamaEngine.Input` | 8 |
 | `YamaEngine.Diagnostics` | 7 |
+| `System.Reflection` | 6 |
 | `System.Net` | 6 |
 | `YamaEngine.Audio` | 6 |
 | `YamaEngine.Physics` | 6 |
-| `System.Reflection` | 5 |
 | `YamaEngine.Editor` | 5 |
 | `YamaEngine.CodeEditing` | 5 |
 | `YamaEngine.Scripting.Abi` | 5 |
@@ -318,9 +319,9 @@
 | --- | ---: |
 | `EngineApplication` | 1 |
 | `SceneRendererReal` | 1 |
-| `PathTracer` | 20 |
+| `PathTracer` | 56 |
 | `EntityComponentSystem` | 13 |
-| `MicroClusterVisibility` | 9 |
+| `MicroClusterVisibility` | 13 |
 
 ## 类型清单（按源文件顺序）
 
@@ -331,7 +332,7 @@
 | `AIControllerDepthTests` | `class` | 62 | `YamaEngine.Tests/AIControllerDepthTests.cs` | 16 |
 | `AIControllerTests` | `class` | 4 | `YamaEngine.Tests/AIControllerTests.cs` | 11 |
 | `AITests` | `class` | 8 | `YamaEngine.Tests/AITests.cs` | 14 |
-| `AdvancedLightingBridgeTests` | `class` | 10 | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 12 |
+| `AdvancedLightingBridgeTests` | `class` | 27 | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 12 |
 | `AiNpcIntegrationTests` | `class` | 24 | `YamaEngine.Tests/AiNpcIntegrationTests.cs` | 23 |
 | `KimodoTestJson` | `class` | 1 | `YamaEngine.Tests/AiNpcIntegrationTests.cs` | 455 |
 | `AnimGraphEditorTests` | `class` | 6 | `YamaEngine.Tests/AnimGraphEditorTests.cs` | 20 |
@@ -369,6 +370,7 @@
 | `Camera2DDragMarginTests` | `class` | 12 | `YamaEngine.Tests/Camera2DDragMarginTests.cs` | 10 |
 | `Camera2DSmoothingDepthTests` | `class` | 11 | `YamaEngine.Tests/Camera2DSmoothingDepthTests.cs` | 10 |
 | `Camera2DViewportDepthTests` | `class` | 12 | `YamaEngine.Tests/Camera2DViewportDepthTests.cs` | 10 |
+| `CameraMotionDetectorTests` | `class` | 11 | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 12 |
 | `CameraSyncTests` | `class` | 10 | `YamaEngine.Tests/CameraSyncTests.cs` | 14 |
 | `CanvasItemClipTests` | `class` | 19 | `YamaEngine.Tests/CanvasItemClipTests.cs` | 10 |
 | `CanvasItemDrawTests` | `class` | 10 | `YamaEngine.Tests/CanvasItemDrawTests.cs` | 12 |
@@ -449,7 +451,7 @@
 | `MaterialTests` | `class` | 3 | `YamaEngine.Tests/MaterialTests.cs` | 12 |
 | `MecanimDepthTests` | `class` | 20 | `YamaEngine.Tests/MecanimDepthTests.cs` | 22 |
 | `MeshTests` | `class` | 6 | `YamaEngine.Tests/MeshTests.cs` | 12 |
-| `MicroClusterVisibilityTests` | `class` | 7 | `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 20 |
+| `MicroClusterVisibilityTests` | `class` | 11 | `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 20 |
 | `MontageNotifyTests` | `class` | 12 | `YamaEngine.Tests/MontageNotifyTests.cs` | 19 |
 | `MovieRenderAndPngTests` | `class` | 28 | `YamaEngine.Tests/MovieRenderAndPngTests.cs` | 16 |
 | `NavMeshBakingRealDepthTests` | `class` | 31 | `YamaEngine.Tests/NavMeshBakingRealDepthTests.cs` | 14 |

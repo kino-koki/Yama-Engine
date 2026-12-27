@@ -17,7 +17,7 @@
 | --- | --- | --- | --- | ---: |
 | `Area` | `Triangle` | `float Area` | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 105 |
 | `AssetId` | `MicroClusterPage` | `string AssetId` | `YamaEngine/MicroCluster/MicroClusterStreaming.cs` | 132 |
-| `BeginFrame` | `MicroClusterVisibility` | `void BeginFrame()` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 286 |
+| `BeginFrame` | `MicroClusterVisibility` | `void BeginFrame()` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 299 |
 | `BitStream` | `BitStream` | `BitStream(int initialCapacityBytes = 256)` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 259 |
 | `BitStream` | `BitStream` | `BitStream(byte[] data)` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 269 |
 | `Bounds` | `MicroClusterCluster` | `YamaEngine.Rendering.BoundingBox Bounds` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 54 |
@@ -35,13 +35,13 @@
 | `BoundsMinY` | `MicroClusterMeshHeader` | `float BoundsMinY` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 753 |
 | `BoundsMinZ` | `MicroClusterMeshHeader` | `float BoundsMinZ` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 756 |
 | `BoundsRadius` | `MicroClusterCluster` | `float BoundsRadius` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 134 |
-| `BuildVisibilityTexture` | `MicroClusterVisibility` | `void BuildVisibilityTexture(RHICommandList cmd, Matrix4x4 viewProj, List<MicroClusterCluster> clusters)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 378 |
+| `BuildVisibilityTexture` | `MicroClusterVisibility` | `void BuildVisibilityTexture(RHICommandList cmd, Matrix4x4 viewProj, List<MicroClusterCluster> clusters)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 391 |
 | `CURRENT_VERSION` | `MicroClusterFileHeader` | `static readonly uint CURRENT_VERSION = 1` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 653 |
 | `CalculateBounds` | `MicroClusterCluster` | `void CalculateBounds()` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 93 |
 | `CalculateParentError` | `MicroClusterCluster` | `void CalculateParentError()` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 107 |
 | `Center` | `Triangle` | `Vector3 Center` | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 104 |
 | `ChildClusterIds` | `MicroClusterCluster` | `List<int> ChildClusterIds` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 58 |
-| `ClearClusters` | `MicroClusterVisibility` | `void ClearClusters()` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 155 |
+| `ClearClusters` | `MicroClusterVisibility` | `void ClearClusters()` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 168 |
 | `ClusterBuffer` | `MicroClusterVisibility` | `RHIBuffer? ClusterBuffer` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 85 |
 | `ClusterCount` | `MicroClusterFileHeader` | `uint ClusterCount` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 638 |
 | `ClusterCount` | `MicroClusterMeshHeader` | `uint ClusterCount` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 738 |
@@ -70,11 +70,11 @@
 | `Dequantize` | `PositionQuantizer` | `Vector3 Dequantize(ushort x, ushort y, ushort z)` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 465 |
 | `Dispose` | `MicroClusterClusterizer` | `void Dispose()` | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 35 |
 | `Dispose` | `MicroClusterStreaming` | `void Dispose()` | `YamaEngine/MicroCluster/MicroClusterStreaming.cs` | 124 |
-| `Dispose` | `MicroClusterVisibility` | `void Dispose()` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 412 |
+| `Dispose` | `MicroClusterVisibility` | `void Dispose()` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 425 |
 | `EdgeCollapseCS` | `PS_INPUT` | `const string EdgeCollapseCS =` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 957 |
 | `Encode` | `NormalOctahedralEncoder` | `static void Encode(Vector3 normal, out ushort octX, out ushort octY)` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 499 |
 | `EncodeToUInt32` | `NormalOctahedralEncoder` | `static uint EncodeToUInt32(Vector3 normal)` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 600 |
-| `EndFrame` | `MicroClusterVisibility` | `void EndFrame()` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 295 |
+| `EndFrame` | `MicroClusterVisibility` | `void EndFrame()` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 308 |
 | `EvictAll` | `MicroClusterStreaming` | `void EvictAll()` | `YamaEngine/MicroCluster/MicroClusterStreaming.cs` | 117 |
 | `FLAG_COMPRESSED_NORMALS` | `MicroClusterFileHeader` | `const uint FLAG_COMPRESSED_NORMALS = 0x01` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 656 |
 | `FLAG_DELTA_INDICES` | `MicroClusterFileHeader` | `const uint FLAG_DELTA_INDICES = 0x04` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 662 |
@@ -87,7 +87,7 @@
 | `GetAllShaderSources` | `IMPOSTOR_PS_INPUT` | `static string[] GetAllShaderSources()` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1598 |
 | `GetBoundsMax` | `MicroClusterMeshHeader` | `Vector3 GetBoundsMax()` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 816 |
 | `GetBoundsMin` | `MicroClusterMeshHeader` | `Vector3 GetBoundsMin()` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 813 |
-| `GetCluster` | `MicroClusterVisibility` | `MicroClusterCluster? GetCluster(int clusterId)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 165 |
+| `GetCluster` | `MicroClusterVisibility` | `MicroClusterCluster? GetCluster(int clusterId)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 178 |
 | `GetClusterCullCSSource` | `IMPOSTOR_PS_INPUT` | `static string GetClusterCullCSSource()` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1537 |
 | `GetClusterRenderPSSource` | `IMPOSTOR_PS_INPUT` | `static string GetClusterRenderPSSource()` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1553 |
 | `GetClusterRenderVSSource` | `IMPOSTOR_PS_INPUT` | `static string GetClusterRenderVSSource()` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1545 |
@@ -95,7 +95,7 @@
 | `GetEdgeCollapseCSSource` | `IMPOSTOR_PS_INPUT` | `static string GetEdgeCollapseCSSource()` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1561 |
 | `GetImpostorRenderPSSource` | `IMPOSTOR_PS_INPUT` | `static string GetImpostorRenderPSSource()` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1577 |
 | `GetImpostorRenderVSSource` | `IMPOSTOR_PS_INPUT` | `static string GetImpostorRenderVSSource()` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 1569 |
-| `HandleStreamingRequest` | `MicroClusterVisibility` | `void HandleStreamingRequest(SceneStreamingRequest request)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 269 |
+| `HandleStreamingRequest` | `MicroClusterVisibility` | `void HandleStreamingRequest(SceneStreamingRequest request)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 282 |
 | `HeaderSize` | `MicroClusterFileHeader` | `static readonly int HeaderSize = 28` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 647 |
 | `HeaderSize` | `MicroClusterMeshHeader` | `static readonly int HeaderSize = 56` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 768 |
 | `Id` | `MicroClusterCluster` | `int Id` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 77 |
@@ -104,12 +104,12 @@
 | `Index` | `Triangle` | `int Index` | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 106 |
 | `Indices` | `Mesh` | `List<int> Indices` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 213 |
 | `Indices` | `MicroClusterCluster` | `List<ushort> Indices` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 36 |
-| `IsClusterVisible` | `MicroClusterVisibility` | `bool IsClusterVisible(int clusterId)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 169 |
+| `IsClusterVisible` | `MicroClusterVisibility` | `bool IsClusterVisible(int clusterId)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 182 |
 | `IsCompressed` | `MicroClusterPage` | `bool IsCompressed` | `YamaEngine/MicroCluster/MicroClusterStreaming.cs` | 136 |
 | `IsRegistered` | `MicroClusterVisibility` | `bool IsRegistered` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 94 |
-| `IsStreamedIn` | `MicroClusterVisibility` | `bool IsStreamedIn(int clusterId)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 172 |
+| `IsStreamedIn` | `MicroClusterVisibility` | `bool IsStreamedIn(int clusterId)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 185 |
 | `IsValid` | `MicroClusterFileHeader` | `bool IsValid()` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 711 |
-| `IsVisible` | `MicroClusterVisibility` | `bool IsVisible(int clusterId)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 246 |
+| `IsVisible` | `MicroClusterVisibility` | `bool IsVisible(int clusterId)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 259 |
 | `LODCount` | `MicroClusterClusterData` | `int LODCount` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 38 |
 | `LODCount` | `MicroClusterMeshHeader` | `uint LODCount` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 741 |
 | `LODLevel` | `MicroClusterCluster` | `int LODLevel` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 45 |
@@ -151,7 +151,7 @@
 | `ParentClusterId` | `MicroClusterCluster` | `int ParentClusterId` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 48 |
 | `ParentClusterIndex` | `MicroClusterClusterData` | `int ParentClusterIndex` | `YamaEngine/MicroCluster/MicroClusterComputeShaders.cs` | 44 |
 | `ParentGroup` | `MicroClusterCluster` | `int ParentGroup` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 87 |
-| `PopulateCullResult` | `MicroClusterVisibility` | `void PopulateCullResult(SceneCullResult result)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 238 |
+| `PopulateCullResult` | `MicroClusterVisibility` | `void PopulateCullResult(SceneCullResult result)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 251 |
 | `Position` | `ClusterVertex` | `Vector3 Position` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 176 |
 | `PositionQuantizer` | `PositionQuantizer` | `PositionQuantizer(Vector3 boundsMin, Vector3 boundsMax)` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 424 |
 | `Positions` | `Mesh` | `List<Vector3> Positions` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 201 |
@@ -162,9 +162,9 @@
 | `ReadUInt16BE` | `BitStream` | `ushort ReadUInt16BE()` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 370 |
 | `ReadUInt32BE` | `BitStream` | `uint ReadUInt32BE()` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 380 |
 | `RegisterCluster` | `MicroClusterVisibility` | `void RegisterCluster(MicroClusterCluster cluster)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 120 |
-| `RegisterClusters` | `MicroClusterVisibility` | `void RegisterClusters(IEnumerable<MicroClusterCluster> clusters)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 136 |
-| `RemoveCluster` | `MicroClusterVisibility` | `bool RemoveCluster(int clusterId)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 143 |
-| `RenderClusters` | `MicroClusterVisibility` | `void RenderClusters(RHICommandList cmd, SceneRenderView renderView)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 256 |
+| `RegisterClusters` | `MicroClusterVisibility` | `void RegisterClusters(IEnumerable<MicroClusterCluster> clusters)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 145 |
+| `RemoveCluster` | `MicroClusterVisibility` | `bool RemoveCluster(int clusterId)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 152 |
+| `RenderClusters` | `MicroClusterVisibility` | `void RenderClusters(RHICommandList cmd, SceneRenderView renderView)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 269 |
 | `RequestPageAsync` | `MicroClusterStreaming` | `async Task<MicroClusterPage?> RequestPageAsync(string assetId, int pageIndex)` | `YamaEngine/MicroCluster/MicroClusterStreaming.cs` | 43 |
 | `ScreenErrorThreshold` | `MicroClusterVisibility` | `float ScreenErrorThreshold` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 65 |
 | `ScreenHeightPixels` | `MicroClusterVisibility` | `float ScreenHeightPixels` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 68 |
@@ -188,7 +188,7 @@
 | `Triangles` | `MicroClusterCluster` | `List<MicroCluster.Triangle> Triangles` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 90 |
 | `UV` | `ClusterVertex` | `Vector2 UV` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 178 |
 | `UVs` | `Mesh` | `List<Vector2> UVs` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 210 |
-| `UpdateVisibility` | `MicroClusterVisibility` | `void UpdateVisibility(Matrix4x4 view, Matrix4x4 proj, ViewFrustum frustum)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 182 |
+| `UpdateVisibility` | `MicroClusterVisibility` | `void UpdateVisibility(Matrix4x4 view, Matrix4x4 proj, ViewFrustum frustum)` | `YamaEngine/MicroCluster/MicroClusterVisibility.cs` | 195 |
 | `V2` | `Triangle` | `Vector3 V0, V1, V2` | `YamaEngine/MicroCluster/MicroClusterClusterizer.cs` | 102 |
 | `Version` | `MicroClusterFileHeader` | `uint Version` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 632 |
 | `VertexCount` | `Mesh` | `int VertexCount` | `YamaEngine/MicroCluster/MicroClusterDataCompression.cs` | 225 |

@@ -1,24 +1,24 @@
 # API 参考 · Rendering
 
-> 源码目录 `Rendering` 下 127 个 C# 文件、1165 个类型声明、9316 个公开/受保护成员签名。
+> 源码目录 `Rendering` 下 130 个 C# 文件、1170 个类型声明、9329 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 127 |
-| 类型声明 | 1165 |
-| 公开/受保护成员 | 9316 |
-| 带 XML/行注释的类型 | 762 |
-| 源码行数（含注释与空行） | 99159 |
+| C# 文件 | 130 |
+| 类型声明 | 1170 |
+| 公开/受保护成员 | 9329 |
+| 带 XML/行注释的类型 | 767 |
+| 源码行数（含注释与空行） | 99392 |
 | 涉及命名空间 | 4 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Rendering` — 1143 个类型
+- `YamaEngine.Rendering` — 1148 个类型
 - `YamaEngine.RHI` — 11 个类型
 - `YamaEngine.Rendering.Water.Real` — 10 个类型
 - `YamaEngine.Rendering.Water.Real.Tests` — 1 个类型
@@ -214,11 +214,41 @@
 | `bool Enabled` | 83 | summary>总开关：默认关闭，只有显式启用才会执行算法链。</summary> |
 | `int Executions` | 86 | summary>累计成功执行次数（禁用或输入无效时不增长）。</summary> |
 | `int RestirFrameIndex` | 89 | summary>ReSTIR 当前帧索引，用于验证时序复用确实推进。</summary> |
-| `PathTracer? PathTracerHook` | 92 | summary>PathTracer 显式挂点：Render 需要 RHICommandList，本接线层不自动调用。</summary> |
+| `IPathTracerRenderHook? PathTracerHook` | 92 | summary>PathTracer 显式挂点（接口契约，可纯 CPU 回归）；Render 需要 RHICommandList，本接线层不自动调用。</summary> |
 | `AdvancedLightingBridge(ReSTIRConfig restirConfig, SVGFConfig svgfConfig, int width, int height)` | 94 |  |
 | `AdvancedLightingResult? Execute(AdvancedLightingFrameInput input)` | 104 | summary>执行一帧：ReSTIR 直接光照 → SVGF 降噪。返回 null 表示未执行。</summary> |
 | `void Reset()` | 139 | summary>场景切换时重置降噪器历史；不重置 ReSTIR 帧索引与执行计数。</summary> |
 | `string Diagnostics()` | 142 | summary>登记口径的接线诊断文本（不是性能测量）。</summary> |
+
+### 源文件 `YamaEngine/Rendering/AdvancedLightingFrameSource.cs`
+
+该文件 59 行；下列 2 个类型声明。
+文件级 using（1）：`System`
+
+#### `YamaEngine.Rendering.IAdvancedLightingFrameSource`
+
+- 类别：`public interface`
+- 声明位置：`YamaEngine/Rendering/AdvancedLightingFrameSource.cs:22`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：0
+- 命名空间：`YamaEngine.Rendering`
+- 源码注释摘要：summary> / 高级光照一帧数据的来源。由真机侧 G-Buffer / 光照列表快照实现， / 返回 null 表示本帧无可用数据（驱动层跳过，不伪造）。
+
+#### `YamaEngine.Rendering.AdvancedLightingFrameDriver`
+
+- 类别：`public sealed class`
+- 声明位置：`YamaEngine/Rendering/AdvancedLightingFrameSource.cs:31`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：4
+- 命名空间：`YamaEngine.Rendering`
+- 源码注释摘要：summary> / 主循环驱动层：把「桥接层 + 可选帧数据源 + 视口尺寸」收敛到一个可测试的调用。 / 不持有 RHICommandList / RHIDevice，因此可在纯 CPU 的 xUnit 套件中完整回归。
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `AdvancedLightingResult? LastResult` | 37 | summary>最近一帧的执行结果；未执行时为 null。</summary> |
+| `AdvancedLightingFrameDriver(AdvancedLightingBridge bridge)` | 39 |  |
+| `void SetSource(IAdvancedLightingFrameSource? source)` | 45 | summary>登记/移除帧数据源；传 null 即关闭逐帧驱动。</summary> |
+| `AdvancedLightingResult? Drive(int width, int height)` | 48 | summary>由 RenderScene 每帧调用；未启用、无数据源或尺寸非法时返回 null。</summary> |
 
 ### 源文件 `YamaEngine/Rendering/AdvancedPBRShading.cs`
 
@@ -1876,6 +1906,28 @@
 | `static (string vs, string fs) GetLineShaders()` | 412 | summary>获取线段渲染的顶点+片段着色器。</summary> |
 | `static (string vs, string fs) GetGridShaders()` | 415 | summary>获取网格渲染的顶点+片段着色器。</summary> |
 | `static (string vs, string fs) GetFullScreenBlitShaders()` | 418 | summary>获取全屏 Blit 的顶点+片段着色器。</summary> |
+
+### 源文件 `YamaEngine/Rendering/CameraMotionDetector.cs`
+
+该文件 90 行；下列 1 个类型声明。
+文件级 using（2）：`System`, `System.Numerics`
+
+#### `YamaEngine.Rendering.CameraMotionDetector`
+
+- 类别：`public sealed class`
+- 声明位置：`YamaEngine/Rendering/CameraMotionDetector.cs:23`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：5
+- 命名空间：`YamaEngine.Rendering`
+- 源码注释摘要：summary> / 逐帧比较 view / proj 矩阵与相机位置，判定是否需要重置渐进式累积。 / 历史**每帧更新**（无论是否判定为移动），保证比较对象是上一帧而非首帧。
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `CameraMotionDetector(float epsilon = DefaultEpsilon)` | 33 |  |
+| `bool HasHistory` | 41 | summary>是否已记录上一帧相机状态。</summary> |
+| `float Epsilon` | 44 | summary>判定容差（矩阵元素与相机位置的绝对差阈值）。</summary> |
+| `void Reset()` | 47 | summary>清除历史；下一次 Detect 视为首帧。</summary> |
+| `bool Detect(in Matrix4x4 view, in Matrix4x4 proj, Vector3 cameraPos)` | 59 | summary> |
 
 ### 源文件 `YamaEngine/Rendering/CascadeShadowMapRenderer.cs`
 
@@ -8668,6 +8720,33 @@
 | `const string BrdfLutFragmentShader =` | 133 |  |
 | `const string AmbientFragmentShader =` | 200 |  |
 
+### 源文件 `YamaEngine/Rendering/IPathTracerRenderHook.cs`
+
+该文件 40 行；下列 2 个类型声明。
+文件级 using（2）：`System.Numerics`, `YamaEngine.RHI`
+
+#### `YamaEngine.Rendering.IPathTracerRenderHook`
+
+- 类别：`public interface`
+- 声明位置：`YamaEngine/Rendering/IPathTracerRenderHook.cs:25`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：0
+- 命名空间：`YamaEngine.Rendering`
+- 源码注释摘要：summary> / 可由 RenderScene 主循环逐帧调用的 PathTracer 挂点契约。 / 参数与主循环的真实数据一一对应（命令列表 / 相机矩阵 / 视口尺寸 / dt），
+
+#### `YamaEngine.Rendering.PathTracerHookPolicy`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine/Rendering/IPathTracerRenderHook.cs:35`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：1
+- 命名空间：`YamaEngine.Rendering`
+- 源码注释摘要：summary> / 主循环挂点门控策略：不持有 RHICommandList / RHIDevice，可在纯 CPU 测试中回归。 / 未启用高级光照、未登记 hook 或视口尺寸非法时一律不调用。
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static bool ShouldRender(AdvancedLightingBridge? bridge,` | 37 |  |
+
 ### 源文件 `YamaEngine/Rendering/LensFlareSystem.cs`
 
 该文件 852 行；下列 11 个类型声明。
@@ -11448,24 +11527,24 @@
 
 - 类别：`public sealed class`
 - 声明位置：`YamaEngine/Rendering/PathTracer.cs:489`
-- 继承/泛型尾缀：`: IDisposable`
+- 继承/泛型尾缀：`: IDisposable, IPathTracerRenderHook`
 - 公开/受保护成员：16
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary> / 路径追踪器主类。编排 BVH 构建、光线追踪、材质积分、降噪与累积。 / /summary>
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `PathTracerSettings Settings` | 522 | summary>配置。</summary> |
-| `PathTracerAccelerationStructure? AccelerationStructure` | 524 | summary>加速结构。</summary> |
-| `void RegisterMeshGeometry(Guid meshId, Vector3[] vertices, uint[] indices, in Matrix4x4 transform = default)` | 527 | summary>注册网格几何用于路径追踪 (CPU 侧数据; 注册后加速结构待重建)。</summary> |
-| `PathTracerEnvironmentSampler? EnvironmentSampler` | 530 | summary>环境采样器。</summary> |
-| `bool IsHardwareRTSupported` | 532 | summary>是否支持硬件 RT。</summary> |
-| `uint AccumulationFrame` | 534 | summary>累积帧数。</summary> |
-| `RHITexture? Result` | 536 | summary>最终输出 (降噪+色调映射后)。</summary> |
-| `PathTracer(RHIDevice device, PathTracerSettings? settings = null)` | 539 | summary>构造。</summary> |
-| `void Initialize()` | 547 | summary>初始化路径追踪器。</summary> |
-| `void Resize(int width, int height)` | 601 | summary>重建屏幕尺寸资源。</summary> |
-| `void Render(RHICommandList cmdList, in Matrix4x4 view, in Matrix4x4 proj,` | 636 | summary> |
+| `PathTracerSettings Settings` | 525 | summary>配置。</summary> |
+| `PathTracerAccelerationStructure? AccelerationStructure` | 527 | summary>加速结构。</summary> |
+| `void RegisterMeshGeometry(Guid meshId, Vector3[] vertices, uint[] indices, in Matrix4x4 transform = default)` | 530 | summary>注册网格几何用于路径追踪 (CPU 侧数据; 注册后加速结构待重建)。</summary> |
+| `PathTracerEnvironmentSampler? EnvironmentSampler` | 533 | summary>环境采样器。</summary> |
+| `bool IsHardwareRTSupported` | 535 | summary>是否支持硬件 RT。</summary> |
+| `uint AccumulationFrame` | 537 | summary>累积帧数。</summary> |
+| `RHITexture? Result` | 539 | summary>最终输出 (降噪+色调映射后)。</summary> |
+| `PathTracer(RHIDevice device, PathTracerSettings? settings = null)` | 542 | summary>构造。</summary> |
+| `void Initialize()` | 550 | summary>初始化路径追踪器。</summary> |
+| `void Resize(int width, int height)` | 604 | summary>重建屏幕尺寸资源。</summary> |
+| `void Render(RHICommandList cmdList, in Matrix4x4 view, in Matrix4x4 proj,` | 639 | summary> |
 | `static Vector3 SampleGGX(Vector2 uniform, float roughness, in Vector3 n)` | 790 | summary>GGX 微表面 BRDF 重要性采样方向 (CPU 侧参考实现)。</summary> |
 | `static float GGX_D(float nDotH, float roughness)` | 805 | summary>GGX 法线分布函数 D。</summary> |
 | `static float Smith_G2(float nDotL, float nDotV, float roughness)` | 814 | summary>Smith 几何遮蔽函数 G2。</summary> |
@@ -16442,7 +16521,7 @@
 
 ### 源文件 `YamaEngine/Rendering/SceneRendererReal.cs`
 
-该文件 1544 行；下列 2 个类型声明。
+该文件 1588 行；下列 2 个类型声明。
 文件级 using（7）：`System`, `System.Collections.Generic`, `System.Numerics`, `YamaEngine.Modeling`, `YamaEngine.Particles`, `YamaEngine.RHI`, `YamaEngine.VFX`
 
 #### `YamaEngine.Rendering.MeshGPUResources`
@@ -16469,7 +16548,7 @@
 - 类别：`public class`
 - 声明位置：`YamaEngine/Rendering/SceneRendererReal.cs:76`
 - 继承/泛型尾缀：`: IDisposable`
-- 公开/受保护成员：33
+- 公开/受保护成员：36
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary> / 真实场景渲染器: 通过 RHI API 录制 GPU 绘制命令，将 3D 网格渲染到渲染目标。 / 替代 NullRenderDevice 中仅统计 mesh 数量不发出任何 GPU 命令的 stub 行为。
 
@@ -16499,15 +16578,18 @@
 | `AdvancedLightingBridge? AdvancedLighting` | 278 | summary>当前启用的高级光照接线层；未启用时为 null。</summary> |
 | `AdvancedLightingBridge EnableAdvancedLighting(` | 281 | summary>创建并启用 ReSTIR → SVGF 接线层（默认不自动执行，由调用方逐帧驱动）。</summary> |
 | `AdvancedLightingResult? ExecuteAdvancedLighting(AdvancedLightingFrameInput input)` | 290 | summary>执行一帧高级光照链；未启用或输入无效时返回 null。</summary> |
-| `void Dispose()` | 320 | summary>释放所有 GPU 资源。</summary> |
-| `void EnsureDefaultTexture()` | 619 | summary> |
-| `void UploadMesh(string meshPath, EditableMesh mesh)` | 856 | summary> |
-| `void UploadSkinnedMesh(string meshPath, EditableMesh mesh)` | 869 | summary> |
-| `void RenderScene(RHICommandList cmd, IRenderScene scene, in CameraData camera, float dt)` | 995 | summary> |
-| `void RenderScene(RHICommandList cmd, IRenderScene scene, in CameraData camera, float dt, RHIDescriptorHandle outputRTV)` | 1009 | summary> |
-| `void RenderSkinnedMesh(RHICommandList cmd, EditableMesh mesh,` | 1266 | summary> |
-| `void RenderGrid(RHICommandList cmd, in CameraData camera, float gridSize, int gridDivisions)` | 1348 | summary> |
-| `void RenderLines(RHICommandList cmd, Vector3[] positions, Vector4[] colors, in CameraData camera)` | 1418 | summary> |
+| `AdvancedLightingResult? LastAdvancedLightingResult` | 297 | summary>最近一帧高级光照结果；未驱动时为 null。</summary> |
+| `void SetAdvancedLightingFrameSource(IAdvancedLightingFrameSource? source)` | 303 | summary> |
+| `AdvancedLightingResult? DriveAdvancedLighting()` | 321 | summary> |
+| `void Dispose()` | 351 | summary>释放所有 GPU 资源。</summary> |
+| `void EnsureDefaultTexture()` | 650 | summary> |
+| `void UploadMesh(string meshPath, EditableMesh mesh)` | 887 | summary> |
+| `void UploadSkinnedMesh(string meshPath, EditableMesh mesh)` | 900 | summary> |
+| `void RenderScene(RHICommandList cmd, IRenderScene scene, in CameraData camera, float dt)` | 1026 | summary> |
+| `void RenderScene(RHICommandList cmd, IRenderScene scene, in CameraData camera, float dt, RHIDescriptorHandle outputRTV)` | 1040 | summary> |
+| `void RenderSkinnedMesh(RHICommandList cmd, EditableMesh mesh,` | 1310 | summary> |
+| `void RenderGrid(RHICommandList cmd, in CameraData camera, float gridSize, int gridDivisions)` | 1392 | summary> |
+| `void RenderLines(RHICommandList cmd, Vector3[] positions, Vector4[] colors, in CameraData camera)` | 1462 | summary> |
 
 ### 源文件 `YamaEngine/Rendering/ScreenSpaceAmbientOcclusion.cs`
 

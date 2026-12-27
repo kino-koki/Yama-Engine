@@ -517,3 +517,231 @@ run 626（`cbf3f69`）报 **3 条唯一 CS0109**（各重复 2 次，共 6 条 f
 
 第 20 批后累计 **20 批 / 164 条唯一实证警告**处置，另修 2 条自引入编译错误，
 4 处真实功能/语义接回，60+ 项未接线缺口逐项登记。NoWarn 实数 35 类。
+
+## 第 21 批（run 631）：CI 编译面收口 + 生成器链路幂等自证
+
+### G1 云端收口证据
+
+run 631（`e689100`，第 20 批落地后）：`Build (Debug | x64 | -warnaserror)`、
+`Test (xUnit suite, regression gate)`、`Headless Engine Smoke` 全 success；
+check-run 只剩 2 条 Node.js 20 弃用 warning，**失败注解 0 条**。
+从 4 类 NoWarn 存量、并发拆 CS1717 释放的 3 处自赋值、拆 CS0109 释放的
+13 处冗余 `new`，到本批，**CI 实际编译面内的大范围生成遗留警告已全部收口**。
+限定：只覆盖 build.yml 的 3 个托管项目；35 类 NoWarn 中其余各组是路线图级
+（可空性存量 2928 条、CS0114 隐藏、Silk.NET 互操作惯用法等），非"生成式残留警告"。
+
+### G2 真修：生成器链路跨步读写导致幂等要 N 趟收敛
+
+**根因**（静态核对 `scripts/effective_code_audit.py:103/198-200` 与
+`scripts/regen_all.py` 的 STEPS 顺序）：`effective_code_audit.py` 的
+「文档/台账/配置文本」「全仓可计行文本」用 `git ls-files` 逐文件实测行数，
+其中**包含本链路后面几步才会重写的产物**（`gen_api_reference.py` 第 7 步的
+API 参考页、`sync_docs_figures.py` 第 11 步、`final_quality_audit.py` 末尾的
+`docs/final_quality_audit.json`），也包含它自己写的
+`docs/EFFECTIVE_CODE_AUDIT.md`。所以单趟 pass 读到的是**上一轮**的文档行数，
+报告数字落后一个周期。实测：并发 PR #186 合并后连续三趟的产物变更数
+**10 → 3 → 1 → 0**，即旧链路需要多次调用才到不动点。
+
+**处置**：`scripts/regen_all.py` 增加收敛循环——
+`touched_hash()` 对生成器可触及的 tracked 文本（后缀
+`.md/.json/.csv/.py/.cs/.yml/.props`）取顺序稳定的内容哈希，连续跑 pass 直至
+「一趟前后哈希不变」（上限 5 趟），稳定后打印「幂等收敛：第 N 趟后生成器产物
+哈希稳定」，不收敛则 `raise SystemExit('再生链路 3 趟后仍未收敛，禁止静默交付')`。
+用户自己的未提交改动在 pass 间保持不变，不会被误判为不收敛。
+报告自身（`docs/final_quality_audit.json`、`docs/FINAL_QUALITY_AUDIT.md`）按 G3
+口径从判据中排除。不改任何审计口径、不改用户要求的"抽取 1/10 验收"规则。
+
+**自修记录**：收敛判据第一版把后缀写成 `'*.md'` 这类 glob 字符串，
+`str.endswith(tuple)` 恒为 False，哈希恒为空串、判据形同虚设（假绿）；
+改为真实后缀后实测命中 **1931 个文件**，干净态 PASS 1 判"仍在变化"、
+PASS 2 判稳定，与手工观察的 10 → 3 → 1 → 0 收敛行为一致。
+
+### G3 口径说明（不修，明确登记）
+
+`final_quality_audit.py` 的 `file:` 单元按设计取自 `git status --porcelain`
+（"验收本轮变更文件"），而验收报告自己就是 tracked 文件 → 工作区脏时报告
+必然自指、样本数随状态变化。这是设计意图而非漂移。因此：
+- 收敛判据是 **G2 的生成器可触及产物哈希稳定**（报告自身排除在外）；
+- **最终验收**取"提交不动点后、干净态一次 `regen_all.py --full` 调用后
+  `git status` 无新增变化"，而不是"脏工作区里跑一次就 0 diff"。
+本批按这两条口径验收，实测 PASS 2 收敛且提交不动点后状态为 0。
+
+### G4 并发产物对齐
+
+PR #186（`ea072ac`，yama matrix 全平台契约包）在 rebase 期间合并，其 YamaCLI
+新增命令使已提交的文档产物滞后；干净态再生补齐 10 份真实 catch-up：
+README 39.17% → 39.16%，`docs/api/{INDEX,by-namespace/YamaCLI,
+by-subsystem/YamaCLI,signatures/YamaCLI}`，`docs/deep-dive/{DEPENDENCY_GRAPH,YamaCLI}`
+及三份审计文档。全部为 `GENERATOR_OUTPUTS` 登记的产物，无源码/生成器漂移。
+
+## 进度口径（最终）
+
+**21 批 / 164 条唯一实证警告**处置完毕（第 21 批为收口验证与链路修复，无新警告），
+另修 2 条自引入编译错误，4 处真实功能/语义接回，60+ 项未接线缺口逐项登记。
+NoWarn 实数 **35 类**。**「修好所有因为大范围生成的问题」这条线到此结束**：
+CI 编译面 0 失败注解、生成器链路单次调用自证幂等、全量验收 0 不达标单元。
+剩余全部为真机/环境工作：GPU 主管线接线（ReSTIR/SVGF/PathTracer、HZB 遮挡）、
+0xC0000005 根因、性能与出图基线、workflow 落地（缺 `workflow` scope）、
+35 类 NoWarn 的路线图级收敛。
+
+## 第 22 批（rebase 到 PR #187）：收敛循环真跑满、诊断清单与上限提升
+
+### 并发合流
+
+`fix(depth): batch 21` 提交待推期间，PR #187（`c4fa039`，主管线接线层级门禁
+`scripts/pipeline_wiring_gate.py` + `docs/PIPELINE_WIRING.md` +
+`docs/pipeline_wiring_baseline.json`）及其文档同步 `6403db2` 合并。
+rebase 保留双方 CHANGELOG 条目、未覆盖他人工作。PR #187 新增的 tracked 文本
+使 `effective_code_audit.py` 的全仓行数口径整体上移，必须重新收敛文档产物。
+
+### 收敛循环实证（不是调阈值假绿）
+
+rebase 后第一次 `regen_all.py --full` 在 3 趟上限下**明确失败**：
+`再生链路 3 趟后仍未收敛，禁止静默交付`。这正是 G2 设计的阻断行为生效——
+不静默交出半成品。随后给收敛判据加**逐文件变化清单**诊断，实测：
+
+| 趟 | 变化文件 | 结论 |
+| --- | --- | --- |
+| PASS 1 | `docs/EFFECTIVE_CODE_AUDIT.md` | 跨步读写顺序依赖 |
+| PASS 2 | `docs/EFFECTIVE_CODE_AUDIT.md` | 同上，继续 |
+| PASS 3 | 无 | 幂等收敛，生成器产物哈希稳定 |
+
+即振荡源只有一个文件（有效代码审计自身的全仓行数），3 趟到不动点。
+把 `MAX_PASSES` 由 3 提到 **5**（docstring 明写"实测通常 2~3 趟，上限 5 趟吸收
+并发合并带来的额外一轮"），逐文件变化清单保留为常驻诊断，便于以后定位新的
+顺序依赖而不是盲目提高上限。判据仍排除报告自身（G3 口径），不改任何审计口径。
+
+### 与前一节口径的关系（诚实登记）
+
+第 21 批记"干净态 PASS 1 变化 / PASS 2 稳定、提交不动点后一次调用 0 新增变化"
+是**当时的不动点**，成立。PR #187 合并改变了 tracked 文件集合，属于新的输入，
+收敛循环如实重新跑满 3 趟——不是前一批结论被推翻，也不是生成器漂移。
+
+## 进度口径（不变）
+
+**21 批 / 164 条唯一实证警告** + 2 条自引入编译错误修复 + 4 处真实接回；
+第 22 批为并发合流后的收敛验证与工具链稳健性，无新警告、无新增能力面。
+NoWarn 实数 35 类。剩余全部为真机/环境工作：GPU 主管线接线、0xC0000005 根因、
+性能与出图基线、workflow 落地、35 类 NoWarn 的路线图级收敛。
+
+## 第 23 批（rebase 到 PR #188/#189）：主循环接线完成后的文档口径纠偏
+
+### 并发合流带来的真实状态变化
+
+PR #188（`7d80fda`）把高级光照链接进 `SceneRendererReal.RenderScene` 主循环、
+PR #189（`4776e03`）把 PathTracer 挂点接进主循环；接线层级门禁
+（`scripts/pipeline_wiring_gate.py`）判定 ReSTIR / SVGF / PathTracer **三条全 L3
+in_render_loop**，下一级 L4 gpu_integrated 仍 MISS（缺 GPU command-list 级集成
+与 `docs/GPU_VALIDATION.md` 的真机出图 + 帧时间基线）。`docs/PIPELINE_WIRING.md`
+的逐层证据由 gate 从源码静态判定，逐条 PASS/MISS 可反查，不是宣称。
+
+### 真修：README 4 处口径滞后（并发合流型文档问题）
+
+README 仍写着「尚未被 SceneRendererReal 调用」「实现完整但未接入主管线」
+「让 SceneRendererReal 真正调用 …」，与已合流的 L3 事实冲突。按 gate 判据改为：
+
+| 位置 | 旧口径 → 新口径 |
+| --- | --- |
+| 61 行「接线缺口」 | 三条已接主循环（L3），未到 L4：缺 GPU command-list 集成与真机出图/帧时间基线 |
+| 85 行技术栈标题 | 「高级特性待接入主管线」→「已接主循环、待 L4 GPU 集成」 |
+| 90 行渲染管线行 | 「实现完整但未接入主管线」→「已接 RenderScene 主循环（L3），L4 仍缺」 |
+| 198 行下一步 | 「主管线接线」→「主管线 L4 集成」，并明写 L3 由 PR #188/#189 完成 |
+
+**不夸大**：L3 是「主循环内存在逐帧驱动调用点」，不等于 GPU 出图正确或性能达标；
+L4 与 `docs/GPU_VALIDATION.md` 仍缺，零公开性能数据这条边界保留。
+`sync_docs_figures.py` 只同步数字口径、不覆盖这些措辞，单脚本实跑已核对。
+
+### 对前几批「剩余待办」措辞的统一注解
+
+第 17/18/19/21/22 批末尾的「GPU 主管线接线仍是独立待办」是**当时成立**的快照；
+自 PR #188/#189 起应读作：
+- **已完成**：L2 → L3 主循环挂点接线（三条管线全 L3，门禁可机器判定）；
+- **仍缺**：L4 GPU command-list 级集成、`docs/GPU_VALIDATION.md` 真机出图与
+  帧时间基线、0xC0000005 根因、workflow 落地、35 类 NoWarn 路线图级收敛。
+
+历史段落原文保留不篡改，以本节为当前口径。
+
+### 生成器链路复验（新输入下的 4 趟收敛）
+
+PR #188/#189 新增 C# 文件使 API 参考、契约测试、能力矩阵、审计台账等
+22 份生成器产物需要 catch-up。`regen_all.py --full` 实测：
+PASS1 变化 9 文件 / PASS2 变化 5 / PASS3 变化 1（仅 `docs/EFFECTIVE_CODE_AUDIT.md`）
+/ **PASS4 稳定**，在 5 趟上限内自证收敛，逐文件变化清单由常驻诊断打印。
+验收每趟 `bad_units 0`、`checks_total 4233`，无源码/生成器漂移。
+
+## 进度口径（不变）
+
+21 批 / 164 条唯一实证警告 + 2 条自引入编译错误修复 + 4 处真实接回；
+第 23 批为并发合流后的口径纠偏与生成器 catch-up，无新警告、无新增能力面。
+
+## 第 24 批（rebase 到 PR #190/#191/#192）：门禁/证据契约落地后的 README 口径纠偏
+
+### 并发合流要点（均为他人工作，本批不抢改）
+
+| PR | 内容 |
+| --- | --- |
+| #190 | 堵住 L4「文件存在即升级」漏洞：`gpu_validation_capture.py` + `docs/GPU_VALIDATION_TEMPLATE.md`，L4 仍 MISS 且应继续 MISS |
+| #191 | 给 L4 真机采集补「真实产物 → 证据」转写器 `--collect`（self-test 18/18） |
+| #192 | `gate_coverage_audit.py` + `docs/GATE_COVERAGE.md`：静态解析 workflow 的 `run` 命令，**8 套守卫云端生效 0/8、仅副本 8**，明确「副本存在 ≠ 云端生效」；本 PR 不启用任何门禁 |
+
+### 真修：README 2 处与并发状态冲突的旧口径
+
+| 位置 | 旧 | 新（有据） |
+| --- | --- | --- |
+| 64 行工程历史 | 「显式抑制 44 类警告」 | **35 类**（PR #184/#185 与深度清尾逐类拆除），实数以 `docs/nowarn_baseline.json` / `nowarn_probe.py --gate` 为准；「抑制后口径」边界保留 |
+| 201 行门禁落地 | 「另 3 个静态 gate 与扩容版构建矩阵已备好落地副本」+ 4 份副本 | `docs/GATE_COVERAGE.md` 判定的 **0/8 生效、仅副本 8**，列全 6 份 `ci/` 副本；明确此前「八套静态守卫全绿」是**本地完整 main 镜像**证据、不是云端背书 |
+
+两处都只改措辞、不动任何生成器/审计口径，且 `sync_docs_figures.py` 实跑确认
+它只同步数字、不会覆盖这些文本。README 保留「`repo` scope 令牌写
+`.github/workflows/` 会被拒绝」「3 个 sln 外工程」「11 个孤儿源码」等仍成立的限制。
+
+### 当前口径总表（本批核对）
+
+- 主管线：三条管线 **L3 in_render_loop**（PR #188/#189），**L4 gpu_integrated MISS**；
+  L4 需 GPU command-list 集成 + `docs/GPU_VALIDATION.md` 真机出图与帧时间基线，
+  证据采集契约（PR #190/#191）已就位但**真机产物仍为零**。
+- 警告治理：NoWarn **35 类**；CI 编译面生成式存量已清（run 631 零失败注解）。
+- 云端门禁：**active 1 个 workflow（build.yml）**，8 套静态守卫 0/8 云端生效。
+- 生成器链路：`regen_all.py` 收敛自证，5 趟上限 + 逐文件变化清单。
+
+## 进度口径（不变）
+
+21 批 / 164 条唯一实证警告 + 2 条自引入编译错误修复 + 4 处真实接回；
+第 24 批为并发合流后的 README 口径纠偏，无新警告、无新增能力面。
+剩余全部为真机/环境工作：L4 GPU 集成与出图/帧时间基线、0xC0000005 根因、
+门禁落地（缺 `workflow` scope）、35 类 NoWarn 路线图级收敛。
+
+## 第 25 批（rebase 到 PR #194/#195）：门禁覆盖 0/8 → 0/9 的 README 口径纠偏
+
+### 并发合流（他人工作，本批不抢改）
+
+| PR | 内容 |
+| --- | --- |
+| #194 | 修 MicroCluster 可见性两处状态缺陷 + 纠正 `PHASE1_GPU_VALIDATION_GUIDE.md` 过时结论，新增 4 个纯 CPU 用例 |
+| #195 | 补回漏登记的 15 个用例，新增 `test_inventory_gate.py`（反射发现 vs 显式清单漂移门禁）、`docs/TEST_INVENTORY.md` 与 `test_inventory_baseline.json` |
+
+`docs/GATE_COVERAGE.md` 随之变为 **9 套守卫云端生效 0/9、仅副本 9**，
+6 份 `ci/` 落地副本清单不变。
+
+### 真修：README 第 201 行口径滞后
+
+第 24 批刚写入的「8 套守卫云端生效 0/8、仅副本 8」被 PR #195 变成旧口径，
+连同「此前八套静态守卫全绿」措辞一并真修为：
+**9 套守卫云端生效 0/9、仅副本 9**（注明新增 `test_inventory_gate.py`），
+「此前静态守卫全绿是本地完整 main 镜像证据、不是云端背书」。
+这是连续第 3 批因并发合流产生的文档口径滞后，处置方式与 23/24 批一致：
+以机器判定台账为唯一依据、不篡改历史段落、不夸大云端覆盖。
+
+### 节奏注记
+
+并发 PR 的落地速度已快于无头收敛循环（单次 `regen_all.py --full` 在 5 趟上限下
+约 30 分钟），每次 rebase 都会改变 tracked 集合并触发新一轮生成器 catch-up。
+这类追尾本身不产生新的引擎能力，属工具链卫生；
+`regen_all.py` 的哈希收敛 + 逐文件变化清单让每轮 catch-up 可核对、不静默交付。
+
+## 进度口径（不变）
+
+21 批 / 164 条唯一实证警告 + 2 条自引入编译错误修复 + 4 处真实接回；
+第 25 批为并发合流后的 README 口径纠偏，无新警告、无新增能力面。
+剩余全部为真机/环境工作：L4 GPU 集成与出图/帧时间基线、0xC0000005 根因、
+9 套门禁落地（缺 `workflow` scope）、35 类 NoWarn 路线图级收敛。

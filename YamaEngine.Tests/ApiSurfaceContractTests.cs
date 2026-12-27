@@ -3130,7 +3130,10 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Rendering.AdvancedLightingFrameInput"), "类型应存在: YamaEngine.Rendering.AdvancedLightingFrameInput (YamaEngine/Rendering/AdvancedLightingBridge.cs:19)");
         AssertTrue(TypeExists("YamaEngine.Rendering.AdvancedLightingResult"), "类型应存在: YamaEngine.Rendering.AdvancedLightingResult (YamaEngine/Rendering/AdvancedLightingBridge.cs:50)");
         AssertTrue(TypeExists("YamaEngine.Rendering.AdvancedLightingBridge"), "类型应存在: YamaEngine.Rendering.AdvancedLightingBridge (YamaEngine/Rendering/AdvancedLightingBridge.cs:74)");
+        AssertTrue(TypeExists("YamaEngine.Rendering.IAdvancedLightingFrameSource"), "类型应存在: YamaEngine.Rendering.IAdvancedLightingFrameSource (YamaEngine/Rendering/AdvancedLightingFrameSource.cs:22)");
+        AssertTrue(TypeExists("YamaEngine.Rendering.AdvancedLightingFrameDriver"), "类型应存在: YamaEngine.Rendering.AdvancedLightingFrameDriver (YamaEngine/Rendering/AdvancedLightingFrameSource.cs:31)");
         AssertTrue(TypeExists("YamaEngine.Rendering.AtmosphereShadersGLSL"), "类型应存在: YamaEngine.Rendering.AtmosphereShadersGLSL (YamaEngine/Rendering/AtmosphereShadersGLSL.cs:17)");
+        AssertTrue(TypeExists("YamaEngine.Rendering.CameraMotionDetector"), "类型应存在: YamaEngine.Rendering.CameraMotionDetector (YamaEngine/Rendering/CameraMotionDetector.cs:23)");
         AssertTrue(TypeExists("YamaEngine.Rendering.TonemapOperator"), "类型应存在: YamaEngine.Rendering.TonemapOperator (YamaEngine/Rendering/ColorGrading.cs:3)");
         AssertTrue(TypeExists("YamaEngine.Rendering.ColorSpace"), "类型应存在: YamaEngine.Rendering.ColorSpace (YamaEngine/Rendering/ColorGrading.cs:4)");
         AssertTrue(TypeExists("YamaEngine.Rendering.WhiteBalanceMode"), "类型应存在: YamaEngine.Rendering.WhiteBalanceMode (YamaEngine/Rendering/ColorGrading.cs:5)");
@@ -3158,14 +3161,14 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Rendering.GpuFramePlan"), "类型应存在: YamaEngine.Rendering.GpuFramePlan (YamaEngine/Rendering/GpuDeferredPipeline.cs:106)");
         AssertTrue(TypeExists("YamaEngine.Rendering.GpuDeferredPipeline"), "类型应存在: YamaEngine.Rendering.GpuDeferredPipeline (YamaEngine/Rendering/GpuDeferredPipeline.cs:160)");
         AssertTrue(TypeExists("YamaEngine.Rendering.GpuPipelineBridge"), "类型应存在: YamaEngine.Rendering.GpuPipelineBridge (YamaEngine/Rendering/GpuDeferredPipeline.cs:555)");
-        AssertTrue(TypeExists("YamaEngine.Rendering.GpuShaderCompileResult"), "类型应存在: YamaEngine.Rendering.GpuShaderCompileResult (YamaEngine/Rendering/GpuShaderCompiler.cs:19)");
-        AssertTrue(TypeExists("YamaEngine.Rendering.GpuShaderCompiler"), "类型应存在: YamaEngine.Rendering.GpuShaderCompiler (YamaEngine/Rendering/GpuShaderCompiler.cs:40)");
-        AssertTrue(TypeExists("YamaEngine.Rendering.GeometryBufferTexture"), "类型应存在: YamaEngine.Rendering.GeometryBufferTexture (YamaEngine/Rendering/HybridShading.cs:3)");
     }
 
     // 子系统 Rendering：35 个契约条目，源文件见各组声明位置。
     public static void TestApiSurface_Rendering_1()
     {
+        AssertTrue(TypeExists("YamaEngine.Rendering.GpuShaderCompileResult"), "类型应存在: YamaEngine.Rendering.GpuShaderCompileResult (YamaEngine/Rendering/GpuShaderCompiler.cs:19)");
+        AssertTrue(TypeExists("YamaEngine.Rendering.GpuShaderCompiler"), "类型应存在: YamaEngine.Rendering.GpuShaderCompiler (YamaEngine/Rendering/GpuShaderCompiler.cs:40)");
+        AssertTrue(TypeExists("YamaEngine.Rendering.GeometryBufferTexture"), "类型应存在: YamaEngine.Rendering.GeometryBufferTexture (YamaEngine/Rendering/HybridShading.cs:3)");
         AssertTrue(TypeExists("YamaEngine.Rendering.GeometryBuffer"), "类型应存在: YamaEngine.Rendering.GeometryBuffer (YamaEngine/Rendering/HybridShading.cs:6)");
         AssertTrue(TypeExists("YamaEngine.Rendering.PunctualLight"), "类型应存在: YamaEngine.Rendering.PunctualLight (YamaEngine/Rendering/HybridShading.cs:29)");
         AssertTrue(TypeExists("YamaEngine.Rendering.LightGridCell"), "类型应存在: YamaEngine.Rendering.LightGridCell (YamaEngine/Rendering/HybridShading.cs:36)");
@@ -3175,6 +3178,8 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Rendering.ShaderLibrary"), "类型应存在: YamaEngine.Rendering.ShaderLibrary (YamaEngine/Rendering/HybridShading.cs:141)");
         AssertTrue(TypeExists("YamaEngine.Rendering.GeometryHelpers"), "类型应存在: YamaEngine.Rendering.GeometryHelpers (YamaEngine/Rendering/HybridShading.cs:229)");
         AssertTrue(TypeExists("YamaEngine.Rendering.IBLShadersGLSL"), "类型应存在: YamaEngine.Rendering.IBLShadersGLSL (YamaEngine/Rendering/IBLShadersGLSL.cs:19)");
+        AssertTrue(TypeExists("YamaEngine.Rendering.IPathTracerRenderHook"), "类型应存在: YamaEngine.Rendering.IPathTracerRenderHook (YamaEngine/Rendering/IPathTracerRenderHook.cs:25)");
+        AssertTrue(TypeExists("YamaEngine.Rendering.PathTracerHookPolicy"), "类型应存在: YamaEngine.Rendering.PathTracerHookPolicy (YamaEngine/Rendering/IPathTracerRenderHook.cs:35)");
         AssertTrue(TypeExists("YamaEngine.Rendering.PostProcessStackGLSL"), "类型应存在: YamaEngine.Rendering.PostProcessStackGLSL (YamaEngine/Rendering/PostProcessStackGLSL.cs:13)");
         AssertTrue(TypeExists("YamaEngine.Rendering.GapStatus"), "类型应存在: YamaEngine.Rendering.GapStatus (YamaEngine/Rendering/RenderGapAudit.cs:17)");
         AssertTrue(TypeExists("YamaEngine.Rendering.RenderGapItem"), "类型应存在: YamaEngine.Rendering.RenderGapItem (YamaEngine/Rendering/RenderGapAudit.cs:20)");
@@ -3196,16 +3201,16 @@ public static class ApiSurfaceContractTests
         AssertTrue(TypeExists("YamaEngine.Rendering.FrameResourcePool"), "类型应存在: YamaEngine.Rendering.FrameResourcePool (YamaEngine/Rendering/RenderPipeline.cs:137)");
         AssertTrue(TypeExists("YamaEngine.Rendering.GPUDrivenCullingSystem"), "类型应存在: YamaEngine.Rendering.GPUDrivenCullingSystem (YamaEngine/Rendering/RenderPipeline.cs:153)");
         AssertTrue(TypeExists("YamaEngine.Rendering.IRenderPass"), "类型应存在: YamaEngine.Rendering.IRenderPass (YamaEngine/Rendering/RenderPipeline.cs:182)");
+    }
+
+    // 子系统 Rendering：29 个契约条目，源文件见各组声明位置。
+    public static void TestApiSurface_Rendering_2()
+    {
         AssertTrue(TypeExists("YamaEngine.Rendering.BaseRenderPass"), "类型应存在: YamaEngine.Rendering.BaseRenderPass (YamaEngine/Rendering/RenderPipeline.cs:184)");
         AssertTrue(TypeExists("YamaEngine.Rendering.ShadowMapPass"), "类型应存在: YamaEngine.Rendering.ShadowMapPass (YamaEngine/Rendering/RenderPipeline.cs:192)");
         AssertTrue(TypeExists("YamaEngine.Rendering.SSAOPass"), "类型应存在: YamaEngine.Rendering.SSAOPass (YamaEngine/Rendering/RenderPipeline.cs:214)");
         AssertTrue(TypeExists("YamaEngine.Rendering.BloomPass"), "类型应存在: YamaEngine.Rendering.BloomPass (YamaEngine/Rendering/RenderPipeline.cs:234)");
         AssertTrue(TypeExists("YamaEngine.Rendering.TonemappingPass"), "类型应存在: YamaEngine.Rendering.TonemappingPass (YamaEngine/Rendering/RenderPipeline.cs:242)");
-    }
-
-    // 子系统 Rendering：24 个契约条目，源文件见各组声明位置。
-    public static void TestApiSurface_Rendering_2()
-    {
         AssertTrue(TypeExists("YamaEngine.Rendering.DepthOfFieldPass"), "类型应存在: YamaEngine.Rendering.DepthOfFieldPass (YamaEngine/Rendering/RenderPipeline.cs:251)");
         AssertTrue(TypeExists("YamaEngine.Rendering.MotionBlurPass"), "类型应存在: YamaEngine.Rendering.MotionBlurPass (YamaEngine/Rendering/RenderPipeline.cs:252)");
         AssertTrue(TypeExists("YamaEngine.Rendering.ScreenSpaceReflectionPass"), "类型应存在: YamaEngine.Rendering.ScreenSpaceReflectionPass (YamaEngine/Rendering/RenderPipeline.cs:253)");

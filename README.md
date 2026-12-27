@@ -58,10 +58,10 @@
 - **音频 / ECS / 资产管线**：音频 DSP、Archetype ECS 原型、ProjectSystem/AssetDatabase 的逻辑与测试代码均为认真编写。
 
 **仍需补齐的真实短板（按 2026-12-23 实测口径）：**
-- **接线缺口**：基础渲染闭环已在真机验证（`docs/PHASE1_GPU_VALIDATION_GUIDE.md`），但 `ReSTIRPipeline`/`SVGFPipeline`/`PathTracer` 尚未被 `SceneRendererReal` 调用；`MicroClusterVisibility` 已有 CPU 剔除 + LOD + GPU pass 录制并接入事件，但无画面质量或性能数据。
+- **接线缺口**：基础渲染闭环已在真机验证（`docs/PHASE1_GPU_VALIDATION_GUIDE.md`）；`ReSTIRPipeline`/`SVGFPipeline`/`PathTracer` 已由 PR #188/#189 接入 `SceneRendererReal.RenderScene` 主循环（接线层级台账 `docs/PIPELINE_WIRING.md` 判定三条管线均达 **L3 in_render_loop**），但尚未到 **L4 gpu_integrated**：缺 GPU command-list 级集成与 `docs/GPU_VALIDATION.md` 的真机出图/帧时间基线；`MicroClusterVisibility` 已有 CPU 剔除 + LOD + GPU pass 录制并接入事件，但无画面质量或性能数据。
 - **运行时根因未定位**：`VulkanCommandList.SetPipelineState` 的空 PSO 句柄路径已转为托管异常（P0 防御落地），但 0xC0000005 在描述符/同步等未覆盖路径仍可能复现；编辑器/C++ 桥接不在无头门禁内。
 - **交付面**：已有首个 prerelease tag `v0.1.0-prototype`、声明式 `docs/SBOM.json`（CycloneDX 1.5）与 `docs/DEPENDENCY_LOCK.md`，并启用 GitHub Pages（`https://kino-koki.github.io/Yama-Engine/`，源 `/docs`）与仓库 homepage/description/topics；仍缺包分发、解析式 `packages.lock.json` 与传递依赖图。官网与文档的许可证口径曾长期滞后于 `LICENSE`（已统一为 MITNC-1.0）。
-- **工程历史**：2026-08-07 实测 1414 个编译错误、2026-11-01 清零；`Directory.Build.props` 显式抑制 44 类警告，「0 错误 0 警告」是抑制后口径；重复实现多组、活跃调用链很窄。
+- **工程历史**：2026-08-07 实测 1414 个编译错误、2026-11-01 清零；`Directory.Build.props` 显式抑制类别已由 44 收敛到 **35 类**（PR #184/#185 与深度清尾逐类拆除，实数以 `docs/nowarn_baseline.json` / `scripts/nowarn_probe.py --gate` 为准），「0 错误 0 警告」仍是抑制后口径；重复实现多组、活跃调用链很窄。
 
 ---
 
@@ -82,12 +82,12 @@
 
 ---
 
-## 技术栈（设计意图；算法层真实，基础渲染闭环已真机验证，高级特性待接入主管线）
+## 技术栈（设计意图；算法层真实，基础渲染闭环已真机验证，高级特性已接主循环、待 L4 GPU 集成）
 
 | 领域 | 技术 |
 |------|------|
 | 图形后端 | Vulkan 1.4 (Silk.NET) + RHI 抽象层（D3D12 后端已废弃并从 csproj 排除，仅有 `D3D12Device.cs` 1 个文件残留） |
-| 渲染管线 | PBR · 级联阴影 · 路径追踪（原型）· MicroCluster · TSR · 体积雾 —— 基础链路已真机验证；ReSTIR/SVGF/PathTracer 实现完整但未接入主管线 |
+| 渲染管线 | PBR · 级联阴影 · 路径追踪（原型）· MicroCluster · TSR · 体积雾 —— 基础链路已真机验证；ReSTIR/SVGF/PathTracer 已接 RenderScene 主循环（L3），L4 GPU command-list 集成与真机出图/帧时间基线仍缺 |
 | 物理 | 纯 C# 实现（GJK/EPA/SAT/9 种关节/流体/布料）——核心算法真实手写，编译通过 |
 | AI | GOAP · NavMesh · 行为树 · LLM 集成（开发中） |
 | 动画 | Motion Matching · IK · 动画图表 · 重定向 |
@@ -104,11 +104,11 @@
 > 规模口径（2026-12-26，`git ls-files` 实测）：全仓 tracked **2146 文件、约 218.12 万行可计行文本**（其中 C# 1286 文件 / 1012893 行、Markdown 540 文件 / 884472 行、JSON 35 文件 / 230556 行，含注释与空行）。增量来自三套可复现资产：`scripts/gen_api_reference.py` 生成的 API 参考、`scripts/gen_brick_kit.py` 生成的「搭积木」组件套件与开销治理文档、以及两者的回归测试；均从源码/目录同源生成，不是手写灌水，详见下文「API 参考与深度文档」与「Brick Kit」。下方 `YamaEngine/` 的 909 文件 / 59.3 万行为 2026-11 的引擎库快照，仅作目录结构参考，不作为当前规模基准。
 
 > **有效代码口径（2026-12-25 起作为主指标，已按强链分层）**：`python3 scripts/effective_code_audit.py` 实测
-> **856,362 行强有效代码**（= A1 调用链 791,918 + T 门禁实际执行的测试码 64,444），
-> 占「csproj 编译集 + 门禁测试码」的 **88.20%**、占全仓可计行文本 39.17%。
-> A1 进一步拆为 **A1a 原生业务/框架链 479,209** 与 **A1b 执行驱动链 312,709**（能力自检/运行时引导真实执行，单列披露）。
+> **856,993 行强有效代码**（= A1 调用链 792,164 + T 门禁实际执行的测试码 64,829），
+> 占「csproj 编译集 + 门禁测试码」的 **88.20%**、占全仓可计行文本 39.09%。
+> A1 进一步拆为 **A1a 原生业务/框架链 479,455** 与 **A1b 执行驱动链 312,709**（能力自检/运行时引导真实执行，单列披露）。
 > 仅剩 **13,350 行 A2 登记面**：主要是 `SubsystemRegistry.cs` 自身与 WinUI 面板/GPU 设备等宿主依赖文件，
-> 不强凑无头执行；含 A2 的广口径有效代码为 869,712 行（89.57%），仅作参考。
+> 不强凑无头执行；含 A2 的广口径有效代码为 870,343 行（89.58%），仅作参考。
 > 判定已剔除注释、字符串字面量与逐字字符串内容；`gen_subsystem_runtime.py`（150 条执行计划）与
 > `gen_runtime_deep.py`（350 条深度执行，每文件最多 12 条真实方法/属性调用）
 > 把 326,558 行 A2 中的大部分变成真实执行后升入 A1；`gen_execution_scheduler.py` 把两层共
@@ -195,10 +195,10 @@ dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
 
 ## 下一步（在"能编译"基础上继续）
 
-1. **主管线接线**：让 `SceneRendererReal` 真正调用 `ReSTIRPipeline`/`SVGFPipeline`/`PathTracer`，并留存出图与性能基线（目前零公开性能数据）。
+1. **主管线 L4 集成**：L3 主循环挂点接线已由 PR #188/#189 完成（`docs/PIPELINE_WIRING.md` 三条管线均 L3），下一步是 GPU command-list 级集成，并补齐 `docs/GPU_VALIDATION.md` 的真机出图与帧时间基线（目前零公开性能数据）。
 2. **运行时根因**：定位 0xC0000005 在描述符生命周期/同步原语/资源销毁竞态处的来源，而非只依赖空 PSO 句柄的托管防御。
 3. **分支合流收口**：已合入 20 个引擎实现文件（NPC/Runtime、Physics/Reality、YrDistributedCombustion）、20 个资产与文档、以及经云端 CI 逐个验证的 19 个深度测试；剩余 9 个判定失败/未获判定者隔离在 `ci/quarantine-tests/`，逐文件 sha 与结论见 `docs/DEPTH_TEST_LANDING.md`。
-4. **门禁落地**：`build.yml` 仍是唯一 active workflow；另 3 个静态 gate 与扩容版构建矩阵已备好落地副本（`ci/repo-guards.yml`、`ci/codeoss-gate.yml`、`ci/godot3-capability-gate.yml`、`ci/build.matrix.yml`），但推送令牌缺 `workflow` scope，`.github/workflows/` 变更会被 GitHub 拒绝，需在网页端上传/覆盖或换用带 `workflow` scope 的令牌（见 `docs/STATUS_ALIGNMENT_2026-12-23.md` 第 7 节）。落地后 3 个 sln 外工程将首次进 CI（信息项 job）；11 个孤儿源码的可选编译入口方案经 CI 实测导致 Restore 失败已撤回，改为静态判定 + 待具备 SDK 的环境验证；YamaEditor / YamaEngineBridge 仍受 Windows App SDK / VS MSBuild 环境限制；解析式 `packages.lock.json` 待具备 SDK 的环境生成。
+4. **门禁落地**：`build.yml` 仍是唯一 active workflow；`docs/GATE_COVERAGE.md`（由 `scripts/gate_coverage_audit.py` 静态解析）判定 **9 套守卫云端生效 0/9、仅副本 9**（PR #195 新增 `scripts/test_inventory_gate.py` 测试清单漂移门禁），6 份落地副本为 `ci/repo-guards.yml`、`ci/cli-e2e.yml`、`ci/codeoss-gate.yml`、`ci/godot3-capability-gate.yml`、`ci/npc-reality-ci.yml`、`ci/build.matrix.yml`。此前「静态守卫全绿」是本地完整 main 镜像证据、不是云端背书。启用需带 `workflow` scope 的令牌或网页端上传，当前 `repo` scope 令牌写 `.github/workflows/` 会被拒绝。落地后 3 个 sln 外工程将首次进 CI（信息项 job）；11 个孤儿源码的可选编译入口方案经 CI 实测导致 Restore 失败已撤回，改为静态判定 + 待具备 SDK 的环境验证；YamaEditor / YamaEngineBridge 仍受 Windows App SDK / VS MSBuild 环境限制；解析式 `packages.lock.json` 待具备 SDK 的环境生成。
 5. **重复实现收敛**：84 组近似重复实现中，静态判定无人调用的 19 份多于在用的 14 份，需逐组确认活跃实现并清理死代码。
 
 ## API 参考与深度文档（2026-12-24 新增）

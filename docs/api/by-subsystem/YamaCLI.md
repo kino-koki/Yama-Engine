@@ -1,24 +1,24 @@
 # API 参考 · YamaCLI
 
-> 源码目录 `YamaCLI` 下 5 个 C# 文件、5 个类型声明、15 个公开/受保护成员签名。
+> 源码目录 `YamaCLI` 下 6 个 C# 文件、6 个类型声明、16 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 5 |
-| 类型声明 | 5 |
-| 公开/受保护成员 | 15 |
-| 带 XML/行注释的类型 | 5 |
-| 源码行数（含注释与空行） | 918 |
+| C# 文件 | 6 |
+| 类型声明 | 6 |
+| 公开/受保护成员 | 16 |
+| 带 XML/行注释的类型 | 6 |
+| 源码行数（含注释与空行） | 1072 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaCLI` — 5 个类型
+- `YamaCLI` — 6 个类型
 
 ## 类型与成员
 
@@ -70,13 +70,13 @@
 
 ### 源文件 `YamaCLI/ExportCommand.cs`
 
-该文件 152 行；下列 1 个类型声明。
+该文件 158 行；下列 1 个类型声明。
 文件级 using（2）：`System.Text.Json`, `System.Text.Json.Nodes`
 
 #### `YamaCLI.ExportCommand`
 
 - 类别：`internal static class`
-- 声明位置：`YamaCLI/ExportCommand.cs:13`
+- 声明位置：`YamaCLI/ExportCommand.cs:16`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaCLI`
@@ -84,11 +84,29 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static int Run(string[] args)` | 15 |  |
+| `static int Run(string[] args)` | 18 |  |
+
+### 源文件 `YamaCLI/MatrixCommand.cs`
+
+该文件 146 行；下列 1 个类型声明。
+文件级 using（3）：`System.Text.Json.Nodes`, `YamaEngine.Assets`, `YamaEngine.Projects`
+
+#### `YamaCLI.MatrixCommand`
+
+- 类别：`internal static class`
+- 声明位置：`YamaCLI/MatrixCommand.cs:18`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：1
+- 命名空间：`YamaCLI`
+- 源码注释摘要：summary> / 多平台矩阵入口：一条命令对 <see cref="Cli.Platforms"/> 的全部平台产出导出契约包， / 并把分散在「导出契约模板 / 烘焙平台配置 / 资源清单」三处的数据合并成一份
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static int Run(string[] args)` | 25 |  |
 
 ### 源文件 `YamaCLI/Program.cs`
 
-该文件 248 行；下列 1 个类型声明。
+该文件 250 行；下列 1 个类型声明。
 文件级 using（4）：`YamaEngine.Assets`, `YamaEngine.Core`, `YamaEngine.Projects`, `YamaEngine.Runtime`
 
 #### `YamaCLI.Program`

@@ -7,9 +7,9 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 类型声明 | 265 |
-| 公开/受保护成员 | 3420 |
-| 涉及源文件 | 238 |
+| 类型声明 | 266 |
+| 公开/受保护成员 | 3452 |
+| 涉及源文件 | 239 |
 
 ---
 
@@ -18,7 +18,7 @@
 | `AIControllerDepthTests` | `class` | 62 | `YamaEngine.Tests/AIControllerDepthTests.cs` | 16 |
 | `AIControllerTests` | `class` | 4 | `YamaEngine.Tests/AIControllerTests.cs` | 11 |
 | `AITests` | `class` | 8 | `YamaEngine.Tests/AITests.cs` | 14 |
-| `AdvancedLightingBridgeTests` | `class` | 10 | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 12 |
+| `AdvancedLightingBridgeTests` | `class` | 27 | `YamaEngine.Tests/AdvancedLightingBridgeTests.cs` | 12 |
 | `AiNpcIntegrationTests` | `class` | 24 | `YamaEngine.Tests/AiNpcIntegrationTests.cs` | 23 |
 | `KimodoTestJson` | `class` | 1 | `YamaEngine.Tests/AiNpcIntegrationTests.cs` | 455 |
 | `AnimGraphEditorTests` | `class` | 6 | `YamaEngine.Tests/AnimGraphEditorTests.cs` | 20 |
@@ -56,6 +56,7 @@
 | `Camera2DDragMarginTests` | `class` | 12 | `YamaEngine.Tests/Camera2DDragMarginTests.cs` | 10 |
 | `Camera2DSmoothingDepthTests` | `class` | 11 | `YamaEngine.Tests/Camera2DSmoothingDepthTests.cs` | 10 |
 | `Camera2DViewportDepthTests` | `class` | 12 | `YamaEngine.Tests/Camera2DViewportDepthTests.cs` | 10 |
+| `CameraMotionDetectorTests` | `class` | 11 | `YamaEngine.Tests/CameraMotionDetectorTests.cs` | 12 |
 | `CameraSyncTests` | `class` | 10 | `YamaEngine.Tests/CameraSyncTests.cs` | 14 |
 | `CanvasItemClipTests` | `class` | 19 | `YamaEngine.Tests/CanvasItemClipTests.cs` | 10 |
 | `CanvasItemDrawTests` | `class` | 10 | `YamaEngine.Tests/CanvasItemDrawTests.cs` | 12 |
@@ -136,7 +137,7 @@
 | `MaterialTests` | `class` | 3 | `YamaEngine.Tests/MaterialTests.cs` | 12 |
 | `MecanimDepthTests` | `class` | 20 | `YamaEngine.Tests/MecanimDepthTests.cs` | 22 |
 | `MeshTests` | `class` | 6 | `YamaEngine.Tests/MeshTests.cs` | 12 |
-| `MicroClusterVisibilityTests` | `class` | 7 | `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 20 |
+| `MicroClusterVisibilityTests` | `class` | 11 | `YamaEngine.Tests/MicroClusterVisibilityTests.cs` | 20 |
 | `MontageNotifyTests` | `class` | 12 | `YamaEngine.Tests/MontageNotifyTests.cs` | 19 |
 | `MovieRenderAndPngTests` | `class` | 28 | `YamaEngine.Tests/MovieRenderAndPngTests.cs` | 16 |
 | `NavMeshBakingRealDepthTests` | `class` | 31 | `YamaEngine.Tests/NavMeshBakingRealDepthTests.cs` | 14 |

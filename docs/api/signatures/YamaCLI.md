@@ -1,15 +1,15 @@
 # 签名倒排索引 · `YamaCLI`
 
-> 15 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 16 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 15 |
+| 签名条数 | 16 |
 | 不同成员名 | 12 |
-| 涉及类型 | 5 |
+| 涉及类型 | 6 |
 
 ---
 
@@ -24,7 +24,8 @@
 | `PrepareOutput` | `Cli` | `static bool PrepareOutput(string destination)` | `YamaCLI/CliSupport.cs` | 80 |
 | `RequireProjectDir` | `Cli` | `static bool RequireProjectDir(string path)` | `YamaCLI/CliSupport.cs` | 60 |
 | `Run` | `CookCommand` | `static int Run(string[] args)` | `YamaCLI/CookCommand.cs` | 24 |
-| `Run` | `ExportCommand` | `static int Run(string[] args)` | `YamaCLI/ExportCommand.cs` | 15 |
+| `Run` | `ExportCommand` | `static int Run(string[] args)` | `YamaCLI/ExportCommand.cs` | 18 |
+| `Run` | `MatrixCommand` | `static int Run(string[] args)` | `YamaCLI/MatrixCommand.cs` | 25 |
 | `Run` | `SceneCommand` | `static int Run(string[] args)` | `YamaCLI/SceneCommand.cs` | 25 |
 | `TryParseOptions` | `Cli` | `static bool TryParseOptions(string[] args, int start, Dictionary<string, string> options,` | `YamaCLI/CliSupport.cs` | 26 |
 | `WriteManifest` | `Cli` | `static void WriteManifest(string path, JsonObject manifest)` | `YamaCLI/CliSupport.cs` | 149 |

@@ -1,24 +1,24 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 224 个 C# 文件、249 个类型声明、3339 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 225 个 C# 文件、250 个类型声明、3371 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| C# 文件 | 224 |
-| 类型声明 | 249 |
-| 公开/受保护成员 | 3339 |
+| C# 文件 | 225 |
+| 类型声明 | 250 |
+| 公开/受保护成员 | 3371 |
 | 带 XML/行注释的类型 | 85 |
-| 源码行数（含注释与空行） | 61725 |
+| 源码行数（含注释与空行） | 62094 |
 | 涉及命名空间 | 1 |
 
 ---
 
 ## 本组命名空间
 
-- `YamaEngine.Tests` — 249 个类型
+- `YamaEngine.Tests` — 250 个类型
 
 ## 类型与成员
 
@@ -148,7 +148,7 @@
 
 ### 源文件 `YamaEngine.Tests/AdvancedLightingBridgeTests.cs`
 
-该文件 198 行；下列 1 个类型声明。
+该文件 351 行；下列 1 个类型声明。
 文件级 using（5）：`System`, `System.Numerics`, `System.Reflection`, `YamaEngine.Rendering`, `static YamaEngine.Tests.TestHelpers`
 
 #### `YamaEngine.Tests.AdvancedLightingBridgeTests`
@@ -156,7 +156,7 @@
 - 类别：`public static class`
 - 声明位置：`YamaEngine.Tests/AdvancedLightingBridgeTests.cs:12`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：10
+- 公开/受保护成员：27
 - 命名空间：`YamaEngine.Tests`
 
 | 成员签名 | 行 | 摘要 |
@@ -171,6 +171,23 @@
 | `static void TestAdvancedLightingResetKeepsCounters()` | 159 |  |
 | `static void TestAdvancedLightingDiagnosticsParseable()` | 171 |  |
 | `static void TestAdvancedLightingSceneRendererWiring()` | 186 |  |
+| `int Calls` | 211 |  |
+| `FixedFrameSource(AdvancedLightingFrameInput? input)` | 212 |  |
+| `AdvancedLightingFrameInput? GetFrame(int width, int height)` | 213 |  |
+| `static void TestAdvancedLightingDriverNoSourceSkips()` | 222 |  |
+| `static void TestAdvancedLightingDriverValidSourceDrives()` | 231 |  |
+| `static void TestAdvancedLightingDriverSourceRemovalSkips()` | 249 |  |
+| `static void TestAdvancedLightingDriverInvalidInputOrSizeSkips()` | 261 |  |
+| `static void TestAdvancedLightingDriverDisabledSkips()` | 274 |  |
+| `int RenderCalls` | 290 |  |
+| `int LastWidth, LastHeight` | 291 |  |
+| `float LastDeltaTime` | 292 |  |
+| `Vector3 LastCameraPos` | 293 |  |
+| `void Render(YamaEngine.RHI.RHICommandList cmdList, in Matrix4x4 view,` | 295 |  |
+| `static void TestPathTracerHookInterfaceIsImplementedByRealTracer()` | 304 |  |
+| `static void TestPathTracerHookPolicyRejectsUnconfiguredPaths()` | 315 |  |
+| `static void TestPathTracerHookPolicyAcceptsConfiguredPath()` | 327 |  |
+| `static void TestPathTracerHookDiagnosticsReflectsRegistration()` | 342 |  |
 
 ### 源文件 `YamaEngine.Tests/AiNpcIntegrationTests.cs`
 
@@ -388,7 +405,7 @@
 
 ### 源文件 `YamaEngine.Tests/ApiSurfaceContractTests.cs`
 
-该文件 3270 行；下列 1 个类型声明。
+该文件 3275 行；下列 1 个类型声明。
 文件级 using（2）：`System.Reflection`, `static YamaEngine.Tests.TestHelpers`
 
 #### `YamaEngine.Tests.ApiSurfaceContractTests`
@@ -487,9 +504,9 @@
 | `static void TestApiSurface_Rendering_0()` | 3127 |  |
 | `static void TestApiSurface_Rendering_1()` | 3167 |  |
 | `static void TestApiSurface_Rendering_2()` | 3207 |  |
-| `static void TestApiSurface_UI_0()` | 3236 |  |
-| `static void TestApiSurface_VisualScript_0()` | 3249 |  |
-| `static void TestApiSurface_World_0()` | 3258 |  |
+| `static void TestApiSurface_UI_0()` | 3241 |  |
+| `static void TestApiSurface_VisualScript_0()` | 3254 |  |
+| `static void TestApiSurface_World_0()` | 3263 |  |
 
 ### 源文件 `YamaEngine.Tests/Area2DTests.cs`
 
@@ -1222,6 +1239,33 @@
 | `static void TestLimitClampsCamera()` | 123 |  |
 | `static void TestHalfDimensionsUnaffectedByRotation()` | 140 |  |
 | `static void TestProjectionLinearity()` | 149 |  |
+
+### 源文件 `YamaEngine.Tests/CameraMotionDetectorTests.cs`
+
+该文件 134 行；下列 1 个类型声明。
+文件级 using（5）：`System`, `System.Numerics`, `System.Reflection`, `YamaEngine.Rendering`, `static YamaEngine.Tests.TestHelpers`
+
+#### `YamaEngine.Tests.CameraMotionDetectorTests`
+
+- 类别：`public static class`
+- 声明位置：`YamaEngine.Tests/CameraMotionDetectorTests.cs:12`
+- 继承/泛型尾缀：（无）
+- 公开/受保护成员：11
+- 命名空间：`YamaEngine.Tests`
+
+| 成员签名 | 行 | 摘要 |
+| --- | ---: | --- |
+| `static void TestCameraMotionFirstFrameResetsAndStoresHistory()` | 24 |  |
+| `static void TestCameraMotionStaticFrameDoesNotReset()` | 32 |  |
+| `static void TestCameraMotionTranslationResets()` | 40 |  |
+| `static void TestCameraMotionViewChangeResets()` | 48 |  |
+| `static void TestCameraMotionProjectionChangeResets()` | 56 |  |
+| `static void TestCameraMotionSubEpsilonNoiseIgnored()` | 64 |  |
+| `static void TestCameraMotionHistoryAdvancesEveryFrame()` | 74 |  |
+| `static void TestCameraMotionResetClearsHistory()` | 89 |  |
+| `static void TestCameraMotionRejectsInvalidEpsilon()` | 99 |  |
+| `static void TestCameraMotionDetectorHasNoRhiDependency()` | 108 |  |
+| `static void TestPathTracerUsesCameraMotionDetector()` | 123 |  |
 
 ### 源文件 `YamaEngine.Tests/CameraSyncTests.cs`
 
@@ -3471,7 +3515,7 @@
 
 ### 源文件 `YamaEngine.Tests/MicroClusterVisibilityTests.cs`
 
-该文件 192 行；下列 1 个类型声明。
+该文件 269 行；下列 1 个类型声明。
 文件级 using（5）：`System`, `System.Numerics`, `YamaEngine.MicroCluster`, `YamaEngine.Rendering`, `static YamaEngine.Tests.TestHelpers`
 
 #### `YamaEngine.Tests.MicroClusterVisibilityTests`
@@ -3479,7 +3523,7 @@
 - 类别：`public sealed class`
 - 声明位置：`YamaEngine.Tests/MicroClusterVisibilityTests.cs:20`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：7
+- 公开/受保护成员：11
 - 命名空间：`YamaEngine.Tests`
 - 源码注释摘要：summary>MicroCluster 可见性系统验证套件（对齐 UE4.7 Nanite/MicroCluster 可见性缓冲）。</summary>
 
@@ -3492,6 +3536,10 @@
 | `static void TestStreamingOutMakesClusterInvisible()` | 124 | summary>流式加载: HandleStreamingRequest 卸载后即使视锥内也不可见。</summary> |
 | `static void TestRegisterRemoveClearClusters()` | 145 | summary>聚类注册/移除/清空: 自动分配 ID / RemoveCluster / ClearClusters。</summary> |
 | `static void TestEndToEndCullPipeline()` | 168 | summary>端到端剔除管线: 注册多聚类 → 剔除 → 验证可见集 + 剔除计数。</summary> |
+| `static void TestAutoIdSkipsExplicitIds()` | 198 | summary>自动分配的 ID 不得撞上已显式注册的小 ID 并覆盖字典。</summary> |
+| `static void TestAutoIdAfterHighExplicitId()` | 214 | summary>显式大 ID 之后连续自动分配，均不得冲突。</summary> |
+| `static void TestDuplicateExplicitIdGetsUniqueId()` | 233 | summary>重复显式 ID 应被重新分配，且不得覆盖先注册者。</summary> |
+| `static void TestRemoveClusterClearsVisibleState()` | 249 | summary>移除当前帧可见的聚类后，可见集合与剔除结果必须同步收敛。</summary> |
 
 ### 源文件 `YamaEngine.Tests/MontageNotifyTests.cs`
 
