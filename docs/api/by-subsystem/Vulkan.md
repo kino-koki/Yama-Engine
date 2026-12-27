@@ -421,8 +421,8 @@
 | `override void OMSetStencilRef(uint refValue)` | 1580 | summary>抽象方法实现：OMSetStencilRef</summary> |
 | `override void OMSetBlendFactor(in Vector4 blendFactor)` | 1586 | summary>抽象方法实现：OMSetBlendFactor (in Vector4)</summary> |
 | `void SetStencilRef(uint refValue)` | 1599 | summary>Vulkan 扩展：设置模板参考值</summary> |
-| `new void SetBlendFactor(Vector4 blendFactor)` | 1605 | summary>Vulkan 扩展：设置混合因子</summary> |
-| `new void SetPredication(RHIBuffer buffer, ulong alignedBufferOffset, bool opEqual)` | 1616 | summary>Vulkan 扩展：条件渲染（VK_EXT_conditional_rendering）</summary> |
+| `void SetBlendFactor(Vector4 blendFactor)` | 1605 | summary>Vulkan 扩展：设置混合因子</summary> |
+| `void SetPredication(RHIBuffer buffer, ulong alignedBufferOffset, bool opEqual)` | 1616 | summary>Vulkan 扩展：条件渲染（VK_EXT_conditional_rendering）</summary> |
 | `override void Dispose()` | 1693 |  |
 
 ### 源文件 `YamaEngine/Vulkan/VulkanCommandPoolManager.cs`

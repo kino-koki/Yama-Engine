@@ -789,7 +789,7 @@
 | `SamplerSet` | `VulkanDescriptorManager` | `DescriptorSet SamplerSet` | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 429 |
 | `Samples` | `VkComponentSwizzle` | `VkSampleCountFlags Samples` | `YamaEngine/Vulkan/VulkanInterop.cs` | 619 |
 | `ScissorCount` | `VkComponentSwizzle` | `uint ScissorCount` | `YamaEngine/Vulkan/VulkanInterop.cs` | 788 |
-| `SetBlendFactor` | `VulkanCommandList` | `new void SetBlendFactor(Vector4 blendFactor)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1605 |
+| `SetBlendFactor` | `VulkanCommandList` | `void SetBlendFactor(Vector4 blendFactor)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1605 |
 | `SetComputeRoot32BitConstants` | `VulkanCommandList` | `void SetComputeRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1403 |
 | `SetComputeRootConstantBufferView` | `VulkanCommandList` | `override void SetComputeRootConstantBufferView(uint rootParameterIndex, RHIBuffer buffer)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1303 |
 | `SetComputeRootConstantBufferView` | `VulkanCommandList` | `override void SetComputeRootConstantBufferView(uint rootParameterIndex, ulong gpuAddress)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1309 |
@@ -820,7 +820,7 @@
 | `SetGraphicsRootUnorderedAccessView` | `VulkanCommandList` | `void SetGraphicsRootUnorderedAccessView(int rootParamIndex, ulong gpuVA)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1285 |
 | `SetLayoutCount` | `VkComponentSwizzle` | `uint SetLayoutCount` | `YamaEngine/Vulkan/VulkanInterop.cs` | 895 |
 | `SetPipelineState` | `VulkanCommandList` | `override void SetPipelineState(RHIPipelineState pso)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1160 |
-| `SetPredication` | `VulkanCommandList` | `new void SetPredication(RHIBuffer buffer, ulong alignedBufferOffset, bool opEqual)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1616 |
+| `SetPredication` | `VulkanCommandList` | `void SetPredication(RHIBuffer buffer, ulong alignedBufferOffset, bool opEqual)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1616 |
 | `SetScissorRect` | `VulkanCommandList` | `new void SetScissorRect(RHIScissorRect rect)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1120 |
 | `SetScissorRects` | `VulkanCommandList` | `new void SetScissorRects(RHIScissorRect[] rects)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1127 |
 | `SetStencilRef` | `VulkanCommandList` | `void SetStencilRef(uint refValue)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1599 |

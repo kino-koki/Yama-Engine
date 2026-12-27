@@ -577,7 +577,7 @@
 | `SceneStreamingReal` | `SceneStreamingReal` | `SceneStreamingReal(SceneManagerReal sceneManager, float cellSize = 100f, Vector3? worldOrigin = null)` | `YamaEngine/GameFramework/SceneManagementReal.cs` | 838 |
 | `SceneUnloaded` | `SceneReal` | `event Action<SceneReal>? SceneUnloaded` | `YamaEngine/GameFramework/SceneManagementReal.cs` | 103 |
 | `Score` | `PlayerStateData` | `int Score` | `YamaEngine/GameFramework/GameModeSystem.cs` | 427 |
-| `ScoreLimit` | `GameModeDeathmatch` | `new int ScoreLimit` | `YamaEngine/GameFramework/GameModeSystem.cs` | 60 |
+| `ScoreLimit` | `GameModeDeathmatch` | `int ScoreLimit` | `YamaEngine/GameFramework/GameModeSystem.cs` | 60 |
 | `Seek` | `AnimationPlayerReal` | `void Seek(float position)` | `YamaEngine/GameFramework/AnimationPlayerReal.cs` | 315 |
 | `SendToServer` | `GameStateManager` | `virtual void SendToServer(string rpcName, object[] args)` | `YamaEngine/GameFramework/GameModeSystem.cs` | 612 |
 | `SensingComponent` | `AIController` | `PawnSensingComponent SensingComponent` | `YamaEngine/GameFramework/Controller.cs` | 259 |

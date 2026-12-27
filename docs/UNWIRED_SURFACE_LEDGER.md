@@ -492,3 +492,28 @@ Build/Test/Smoke 全绿」：注解来自 problem matcher，与 job 结论不是
 4 处真实功能/语义接回，60+ 项未接线缺口逐项登记。NoWarn 实数 **35 类**。
 剩余为真机 GPU 主管线、0xC0000005 根因、性能与出图基线、workflow 落地，
 以及各组 NoWarn 的路线图级工作（含本批显式区分的 CS0114）。
+
+## 第 20 批（run 626）：第 19 批预判被证实 + CS0109 线进入收口验证
+
+run 626（`cbf3f69`）报 **3 条唯一 CS0109**（各重复 2 次，共 6 条 failure）：
+
+| 位置 | 成员 | 说明 |
+| --- | --- | --- |
+| `Vulkan/VulkanCommandList.cs:1605` | `SetBlendFactor(Vector4)` | 第 19 批明确留给"云端下一批判定"的两处之一，被证实为 CS0109 |
+| `Vulkan/VulkanCommandList.cs:1616` | `SetPredication(RHIBuffer, ulong, bool)` | 同上 |
+| `GameFramework/GameModeSystem.cs:60` | `GameModeDeathmatch.ScoreLimit` | 新位置，属性上的冗余 `new` |
+
+三处均删除冗余 `new`，零语义变化（`ScoreLimit` 在同文件 159/175 行的读取不受影响）。
+`VulkanCommandList.cs` 至此 `public new void` **归零**：10（第 19 批）+ 2（本批）
+为 CS0109 已删，其余 6 处经基类 `RHICommandList` 核对属 CS0114（真隐藏，抑制仍在）。
+
+全仓静态扫描仍有约 30 处 `public new`（`Actor.cs` 的 `Id`/`Name`/`Position`、
+`AudioEffectsSystem.cs` 的 `Name`/`Enabled`/`Mix` 等），但本批注解总数 7
+（1 warning + 6 failure）**未触 10 条/run 上限**，说明编译器本次只产生这 3 条 CS0109，
+其余是 CS0114 隐藏（该类仍在 35 类 NoWarn 内，属另一条路线图）。
+不据此宣告清零：**以本批落地后的下一次云端 run 为收口证据**。
+
+## 进度口径（更新）
+
+第 20 批后累计 **20 批 / 164 条唯一实证警告**处置，另修 2 条自引入编译错误，
+4 处真实功能/语义接回，60+ 项未接线缺口逐项登记。NoWarn 实数 35 类。

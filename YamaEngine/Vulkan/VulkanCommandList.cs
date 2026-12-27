@@ -1602,7 +1602,7 @@ namespace YamaEngine.RHI.Vulkan
         }
 
         /// <summary>Vulkan 扩展：设置混合因子</summary>
-        public new void SetBlendFactor(Vector4 blendFactor)
+        public void SetBlendFactor(Vector4 blendFactor)
         {
             float* factors = stackalloc float[4];
             factors[0] = blendFactor.X;
@@ -1613,7 +1613,7 @@ namespace YamaEngine.RHI.Vulkan
         }
 
         /// <summary>Vulkan 扩展：条件渲染（VK_EXT_conditional_rendering）</summary>
-        public new void SetPredication(RHIBuffer buffer, ulong alignedBufferOffset, bool opEqual)
+        public void SetPredication(RHIBuffer buffer, ulong alignedBufferOffset, bool opEqual)
         {
             // VK_EXT_conditional_rendering
             var vkBuf = (VulkanBuffer)buffer;

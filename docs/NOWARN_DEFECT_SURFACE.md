@@ -343,3 +343,12 @@ run 594 又是 10 条 CS0169，但首次出现**不能用删除处置**的字段
 - 其余 8 处 `new` 保留：基类 `RHICommandList` 确有同名成员者属 CS0114（抑制仍在），
   其余由云端下一批注解判定，不靠静态推断抢改（F3 教训）。
 - 累计 **19 批 / 161 条唯一实证警告**处置。
+
+## 追加 20：第 20 批（run 626）
+
+- 3 条唯一 CS0109：`VulkanCommandList.SetBlendFactor/SetPredication`（第 19 批预判留待
+  云端判定的两处，被证实）、`GameModeDeathmatch.ScoreLimit`；三处冗余 `new` 已删。
+- `VulkanCommandList.cs` 的 `public new void` 归零；全仓其余约 30 处 `public new`
+  经注解总数未触上限推断为 CS0114 隐藏（抑制仍在），不静态抢改、不宣告清零，
+  以下一次云端 run 为收口证据。
+- 累计 **20 批 / 164 条唯一实证警告**处置。

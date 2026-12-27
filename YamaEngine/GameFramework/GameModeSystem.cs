@@ -57,7 +57,7 @@ namespace YamaEngine.GameFramework
         public float RespawnTime { get; set; } = 3f;
 
         /// <summary>分数上限。</summary>
-        public new int ScoreLimit { get; set; } = 30;
+        public int ScoreLimit { get; set; } = 30;
 
         /// <summary>击杀信息队列。</summary>
         public Queue<KillFeedEntry> KillFeed { get; } = new Queue<KillFeedEntry>();

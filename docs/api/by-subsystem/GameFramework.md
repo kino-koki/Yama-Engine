@@ -608,7 +608,7 @@
 | --- | ---: | --- |
 | `DeathmatchType DMType` | 54 | summary>死亡竞赛类型。</summary> |
 | `float RespawnTime` | 57 | summary>重生时间（秒）。</summary> |
-| `new int ScoreLimit` | 60 | summary>分数上限。</summary> |
+| `int ScoreLimit` | 60 | summary>分数上限。</summary> |
 | `Queue<KillFeedEntry> KillFeed` | 63 | summary>击杀信息队列。</summary> |
 | `int MaxKillFeedEntries` | 66 | summary>击杀信息最大队列长度。</summary> |
 | `Action<KillFeedEntry> OnKill` | 72 | summary>击杀信息事件。</summary> |

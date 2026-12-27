@@ -4,12 +4,12 @@
    "exec": 500,
    "features": 82,
    "groups": 18,
-   "files": 10
+   "files": 13
   },
-  "sample_size": 611,
+  "sample_size": 614,
   "sample_ratio": "全量 (--full)",
   "mode": "full",
-  "checks_total": 4200,
+  "checks_total": 4209,
   "bad_units": 0,
   "bad_rate": 0.0,
   "threshold": 0.1,
@@ -7202,6 +7202,14 @@
    }
   },
   {
+   "unit": "file:YamaEngine/GameFramework/GameModeSystem.cs",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
    "unit": "file:YamaEngine/Vulkan/VulkanCommandList.cs",
    "checks": {
     "非空": true,
@@ -7250,7 +7258,23 @@
    }
   },
   {
+   "unit": "file:docs/api/by-subsystem/GameFramework.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
    "unit": "file:docs/api/by-subsystem/Vulkan.md",
+   "checks": {
+    "非空": true,
+    "无代码级占位反模式": true,
+    "内容可核对": true
+   }
+  },
+  {
+   "unit": "file:docs/api/signatures/YamaEngine.GameFramework.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,

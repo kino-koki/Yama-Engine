@@ -32,6 +32,16 @@
   `阻断：无 GLES2`、`缺失适配层`），不美化。C# 命令运行实测仍待
   `ci/cli-e2e.yml` 启用（需 `workflow` scope 令牌或网页端移入 `.github/workflows/`）。
 
+### 第 20 批：CS0109 清尾第二轮与收口验证（第 41 节）
+
+- run 626 报 3 条唯一 CS0109：`VulkanCommandList.SetBlendFactor/SetPredication`
+  （第 19 批留待云端判定的两处被证实）与 `GameModeDeathmatch.ScoreLimit`；
+  三处冗余 `new` 删除，零语义变化。`VulkanCommandList.cs` 的 `public new void` 归零。
+- 注解总数 7 未触 10 条/run 上限，说明编译器本次只产生这 3 条；全仓其余约 30 处
+  `public new` 属 CS0114 隐藏（抑制仍在 35 类内），不抢改、不宣告清零，
+  以下一次云端 run 为收口证据。
+- 累计 20 批 / 164 条唯一实证警告处置；本轮未新增能力面。
+
 ### 第 19 批：CS0109 存量清尾首轮（第 40 节）
 
 - run 625 报 10 条唯一 CS0109（PR #185 拆抑制后释放的存量），全在
