@@ -428,7 +428,6 @@ namespace YamaEngine.Input.Enhanced
         private bool _pinchActive;
         private bool _rotateActive;
         private bool _swipeActive;
-        private bool _panActive;
 
         /// <summary>当前手势</summary>
         [System.Text.Json.Serialization.JsonIgnore]
@@ -622,7 +621,6 @@ namespace YamaEngine.Input.Enhanced
             _pinchActive = false;
             _rotateActive = false;
             _swipeActive = false;
-            _panActive = false;
             _longPressActive = false;
             CurrentGesture = GestureType.None;
         }

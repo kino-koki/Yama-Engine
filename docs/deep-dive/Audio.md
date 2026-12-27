@@ -10,7 +10,7 @@
 | C# 文件 | 40 |
 | 类型声明 | 389 |
 | 公开/受保护成员 | 2916 |
-| 源码行数 | 32476 |
+| 源码行数 | 32474 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 7.5 |
@@ -46,7 +46,7 @@
 | `YamaEngine/Audio/AudioMixerSystem.cs` | 800 | 12 | 106 |
 | `YamaEngine/Audio/AudioSpatialSystem.cs` | 785 | 16 | 122 |
 | `YamaEngine/Audio/AudioStreamingSystem.cs` | 772 | 12 | 80 |
-| `YamaEngine/Audio/AudioSyncSystem.cs` | 765 | 15 | 108 |
+| `YamaEngine/Audio/AudioSyncSystem.cs` | 763 | 15 | 108 |
 | `YamaEngine/Audio/FlacDecoder.cs` | 763 | 2 | 25 |
 | `YamaEngine/Audio/AudioBankSystem.cs` | 656 | 9 | 69 |
 | `YamaEngine/Audio/FMODAudioSystem.cs` | 589 | 7 | 90 |
@@ -402,16 +402,16 @@
 | `SMPTEFormat` | `enum` | 0 | `YamaEngine/Audio/AudioSyncSystem.cs` | 40 |
 | `AudioSyncMarker` | `class` | 13 | `YamaEngine/Audio/AudioSyncSystem.cs` | 59 |
 | `AudioBeatTracker` | `class` | 21 | `YamaEngine/Audio/AudioSyncSystem.cs` | 113 |
-| `TempoChangeEvent` | `class` | 4 | `YamaEngine/Audio/AudioSyncSystem.cs` | 252 |
-| `AudioTempoMap` | `class` | 8 | `YamaEngine/Audio/AudioSyncSystem.cs` | 268 |
-| `TimelineEvent` | `class` | 5 | `YamaEngine/Audio/AudioSyncSystem.cs` | 357 |
-| `AudioTimeline` | `class` | 13 | `YamaEngine/Audio/AudioSyncSystem.cs` | 376 |
-| `SyncCallbackType` | `enum` | 0 | `YamaEngine/Audio/AudioSyncSystem.cs` | 484 |
-| `SyncCallbackEntry` | `class` | 5 | `YamaEngine/Audio/AudioSyncSystem.cs` | 495 |
-| `AudioSyncCallbackManager` | `class` | 4 | `YamaEngine/Audio/AudioSyncSystem.cs` | 514 |
-| `MIDISync` | `class` | 15 | `YamaEngine/Audio/AudioSyncSystem.cs` | 567 |
-| `SMPTETimeCode` | `struct` | 12 | `YamaEngine/Audio/AudioSyncSystem.cs` | 652 |
-| `SMPTEClock` | `class` | 8 | `YamaEngine/Audio/AudioSyncSystem.cs` | 717 |
+| `TempoChangeEvent` | `class` | 4 | `YamaEngine/Audio/AudioSyncSystem.cs` | 250 |
+| `AudioTempoMap` | `class` | 8 | `YamaEngine/Audio/AudioSyncSystem.cs` | 266 |
+| `TimelineEvent` | `class` | 5 | `YamaEngine/Audio/AudioSyncSystem.cs` | 355 |
+| `AudioTimeline` | `class` | 13 | `YamaEngine/Audio/AudioSyncSystem.cs` | 374 |
+| `SyncCallbackType` | `enum` | 0 | `YamaEngine/Audio/AudioSyncSystem.cs` | 482 |
+| `SyncCallbackEntry` | `class` | 5 | `YamaEngine/Audio/AudioSyncSystem.cs` | 493 |
+| `AudioSyncCallbackManager` | `class` | 4 | `YamaEngine/Audio/AudioSyncSystem.cs` | 512 |
+| `MIDISync` | `class` | 15 | `YamaEngine/Audio/AudioSyncSystem.cs` | 565 |
+| `SMPTETimeCode` | `struct` | 12 | `YamaEngine/Audio/AudioSyncSystem.cs` | 650 |
+| `SMPTEClock` | `class` | 8 | `YamaEngine/Audio/AudioSyncSystem.cs` | 715 |
 | `OscillatorType` | `enum` | 0 | `YamaEngine/Audio/AudioSynthReal.cs` | 21 |
 | `Oscillator` | `class` | 12 | `YamaEngine/Audio/AudioSynthReal.cs` | 45 |
 | `EnvelopeState` | `enum` | 0 | `YamaEngine/Audio/AudioSynthReal.cs` | 248 |

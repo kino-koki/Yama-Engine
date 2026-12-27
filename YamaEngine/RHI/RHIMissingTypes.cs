@@ -257,9 +257,11 @@ namespace YamaEngine.RHI
     /// <summary>GPU 计时查询（用于动态分辨率缩放等性能采样）。</summary>
     public sealed class RHITimerQuery : IDisposable
     {
-        private bool _disposed;
         public double ElapsedMilliseconds { get; internal set; }
-        public void Dispose() => _disposed = true;
+        public void Dispose()
+        {
+            // 计时器查询无托管/非托管资源需释放，旧版只写未读的释放标志已移除。
+        }
     }
 
     /// <summary>时间戳查询堆（用于多阶段 GPU 耗时剖析）。</summary>

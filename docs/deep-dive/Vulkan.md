@@ -10,7 +10,7 @@
 | C# 文件 | 17 |
 | 类型声明 | 250 |
 | 公开/受保护成员 | 2152 |
-| 源码行数 | 20821 |
+| 源码行数 | 20819 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 8.61 |
@@ -31,7 +31,7 @@
 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1993 | 29 | 142 |
 | `YamaEngine/Vulkan/VulkanDevice.cs` | 1737 | 3 | 51 |
 | `YamaEngine/Vulkan/VulkanInterop.cs` | 1710 | 55 | 685 |
-| `YamaEngine/Vulkan/VulkanCommandList.cs` | 1709 | 5 | 98 |
+| `YamaEngine/Vulkan/VulkanCommandList.cs` | 1707 | 5 | 98 |
 | `YamaEngine/Vulkan/VulkanPipelineCache.cs` | 1427 | 18 | 107 |
 | `YamaEngine/Vulkan/VulkanShaderManager.cs` | 1193 | 22 | 124 |
 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 1131 | 18 | 128 |
@@ -51,7 +51,7 @@
 - `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` — 1993 行
 - `YamaEngine/Vulkan/VulkanDevice.cs` — 1737 行
 - `YamaEngine/Vulkan/VulkanInterop.cs` — 1710 行
-- `YamaEngine/Vulkan/VulkanCommandList.cs` — 1709 行
+- `YamaEngine/Vulkan/VulkanCommandList.cs` — 1707 行
 - `YamaEngine/Vulkan/VulkanPipelineCache.cs` — 1427 行
 - `YamaEngine/Vulkan/VulkanShaderManager.cs` — 1193 行
 - `YamaEngine/Vulkan/VulkanSyncManager.cs` — 1131 行

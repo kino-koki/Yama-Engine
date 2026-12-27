@@ -41,7 +41,7 @@
 | `AlignUp` | `RHICopyEngineUtil` | `static ulong AlignUp(ulong value, ulong alignment)` | `YamaEngine/RHI/RHICopyEngine.cs` | 1237 |
 | `AlignUp` | `RHICopyEngineUtil` | `static int AlignUp(int value, int alignment)` | `YamaEngine/RHI/RHICopyEngine.cs` | 1243 |
 | `AlignedByteOffset` | `RHIInputElement` | `int AlignedByteOffset` | `YamaEngine/RHI/RHICore.cs` | 767 |
-| `AlignedByteOffset` | `RHIInputLayoutDesc` | `int AlignedByteOffset` | `YamaEngine/RHI/RHIMissingTypes.cs` | 356 |
+| `AlignedByteOffset` | `RHIInputLayoutDesc` | `int AlignedByteOffset` | `YamaEngine/RHI/RHIMissingTypes.cs` | 358 |
 | `AllSubresources` | `RHIBarrierTracker` | `const int AllSubresources = -1` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 346 |
 | `AllocBuffer` | `ReadbackType` | `RHIResource AllocBuffer` | `YamaEngine/RHI/RHIReadbackManager.cs` | 639 |
 | `AllocOffset` | `ReadbackType` | `ulong AllocOffset` | `YamaEngine/RHI/RHIReadbackManager.cs` | 640 |
@@ -62,9 +62,9 @@
 | `AllowInputAssembler` | `RHIRootSignatureDesc` | `bool AllowInputAssembler` | `YamaEngine/RHI/RHICore.cs` | 1030 |
 | `AllowResourceOverride` | `RHIRootSignatureDesc` | `bool AllowResourceOverride` | `YamaEngine/RHI/RHICore.cs` | 1031 |
 | `AlphaBlend` | `RHIBlendDesc` | `static RHIBlendDesc AlphaBlend` | `YamaEngine/RHI/RHICore.cs` | 291 |
-| `AlphaTestEnable` | `RHIGraphicPipeDescriptor` | `bool AlphaTestEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 429 |
+| `AlphaTestEnable` | `RHIGraphicPipeDescriptor` | `bool AlphaTestEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 431 |
 | `AlphaToCoverageEnable` | `RHIBlendDesc` | `bool AlphaToCoverageEnable` | `YamaEngine/RHI/RHICore.cs` | 263 |
-| `AlphaToCoverageEnable` | `RHIBlendStateDesc` | `bool AlphaToCoverageEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 381 |
+| `AlphaToCoverageEnable` | `RHIBlendStateDesc` | `bool AlphaToCoverageEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 383 |
 | `AlphaToCoverageEnable` | `RHIGraphicsPipelineDesc` | `bool AlphaToCoverageEnable` | `YamaEngine/RHI/RHICore.cs` | 875 |
 | `AlphaToCoverageEnable` | `RHIPipelineStateDesc` | `bool AlphaToCoverageEnable = false` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 94 |
 | `AmplificationShader` | `RHIGraphicsPipelineDesc` | `RHIShader? AmplificationShader` | `YamaEngine/RHI/RHICore.cs` | 827 |
@@ -75,10 +75,10 @@
 | `AntialiasedLineEnable` | `RHIGraphicsPipelineDesc` | `bool AntialiasedLineEnable` | `YamaEngine/RHI/RHICore.cs` | 889 |
 | `AntialiasedLineEnable` | `RHIPipelineStateDesc` | `bool AntialiasedLineEnable = false` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 90 |
 | `AntialiasedLineEnable` | `RHIRasterizerDesc` | `bool AntialiasedLineEnable` | `YamaEngine/RHI/RHICore.cs` | 438 |
-| `AntialiasedLineEnable` | `RHIRasterizerState` | `bool AntialiasedLineEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 297 |
+| `AntialiasedLineEnable` | `RHIRasterizerState` | `bool AntialiasedLineEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 299 |
 | `AnyHitEntry` | `RHIHitGroupDesc` | `string? AnyHitEntry` | `YamaEngine/Rendering/RayTracingReflections.cs` | 61 |
 | `ApplicationName` | `RHIDeviceDescriptor` | `string ApplicationName = string.Empty` | `YamaEngine/RHI/RHIDevice.cs` | 757 |
-| `ArraySize` | `RHIDSVDesc` | `int ArraySize` | `YamaEngine/RHI/RHIMissingTypes.cs` | 530 |
+| `ArraySize` | `RHIDSVDesc` | `int ArraySize` | `YamaEngine/RHI/RHIMissingTypes.cs` | 532 |
 | `ArraySize` | `RHISRVDesc` | `uint ArraySize` | `YamaEngine/RHI/RHICore.cs` | 961 |
 | `ArraySize` | `RHITexture` | `virtual int ArraySize` | `YamaEngine/RHI/RHIDevice.cs` | 36 |
 | `ArraySize` | `RHITextureDesc` | `int ArraySize` | `YamaEngine/RHI/RHICore.cs` | 631 |
@@ -122,11 +122,11 @@
 | `BindUnorderedAccess` | `RHIDescriptorWriter` | `RHIDescriptorWriter BindUnorderedAccess(uint slot, RHIBuffer buffer,` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 363 |
 | `Black` | `ClearColorValue` | `static ClearColorValue Black` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 576 |
 | `BlendEnable` | `RHIRenderTargetBlend` | `bool BlendEnable` | `YamaEngine/RHI/RHICore.cs` | 312 |
-| `BlendEnable` | `RHIRenderTargetBlendDesc` | `bool BlendEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 368 |
+| `BlendEnable` | `RHIRenderTargetBlendDesc` | `bool BlendEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 370 |
 | `BlendOp` | `RHIRenderTargetBlend` | `RHIBlendOp BlendOp` | `YamaEngine/RHI/RHICore.cs` | 316 |
-| `BlendOp` | `RHIRenderTargetBlendDesc` | `RHIBlendOp BlendOp` | `YamaEngine/RHI/RHIMissingTypes.cs` | 371 |
+| `BlendOp` | `RHIRenderTargetBlendDesc` | `RHIBlendOp BlendOp` | `YamaEngine/RHI/RHIMissingTypes.cs` | 373 |
 | `BlendOpAlpha` | `RHIRenderTargetBlend` | `RHIBlendOp BlendOpAlpha` | `YamaEngine/RHI/RHICore.cs` | 319 |
-| `BlendOpAlpha` | `RHIRenderTargetBlendDesc` | `RHIBlendOp BlendOpAlpha` | `YamaEngine/RHI/RHIMissingTypes.cs` | 374 |
+| `BlendOpAlpha` | `RHIRenderTargetBlendDesc` | `RHIBlendOp BlendOpAlpha` | `YamaEngine/RHI/RHIMissingTypes.cs` | 376 |
 | `BlendState` | `RHIGraphicsPipelineDesc` | `RHIBlendDesc BlendState = RHIBlendDesc.Default` | `YamaEngine/RHI/RHICore.cs` | 800 |
 | `BlendState` | `RHIMeshPipelineDesc` | `RHIBlendDesc BlendState = RHIBlendDesc.Default` | `YamaEngine/RHI/RHICore.cs` | 907 |
 | `Blue` | `ClearColorValue` | `static ClearColorValue Blue` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 581 |
@@ -175,7 +175,7 @@
 | `Capacity` | `BarrierHistoryLogger` | `int Capacity` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 1308 |
 | `Capacity` | `DescriptorHeap` | `uint Capacity` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 128 |
 | `Capacity` | `RHIDescriptorHeap` | `virtual int Capacity` | `YamaEngine/RHI/RHIDevice.cs` | 53 |
-| `Capacity` | `RHITimestampQueryHeap` | `int Capacity` | `YamaEngine/RHI/RHIMissingTypes.cs` | 268 |
+| `Capacity` | `RHITimestampQueryHeap` | `int Capacity` | `YamaEngine/RHI/RHIMissingTypes.cs` | 270 |
 | `Category` | `OptimizationSuggestion` | `string Category` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 1571 |
 | `Category` | `RHIResourceEntry` | `RHIResourceCategory Category` | `YamaEngine/RHI/RHIResourceTracker.cs` | 59 |
 | `CheckRayTracingSupport` | `RHIDeviceImmediateExtensions` | `static bool CheckRayTracingSupport(this RHIDevice d)` | `YamaEngine/RHI/RHIDeviceImmediateExtensions.cs` | 157 |
@@ -222,9 +222,9 @@
 | `Color` | `RHIClearValueHelper` | `static RHIClearValue Color(RHIFormat fmt, Vector4 color)` | `YamaEngine/RHI/RHICore.cs` | 680 |
 | `ColorAttachmentCount` | `RHIRenderPassDesc` | `int ColorAttachmentCount` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 482 |
 | `ColorAttachments` | `RHIRenderPassDesc` | `RenderPassColorAttachment[] ColorAttachments` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 471 |
-| `ColorFormats` | `RHIGraphicPipeDescriptor` | `RHIFormat[] ColorFormats = Array.Empty<RHIFormat>()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 418 |
+| `ColorFormats` | `RHIGraphicPipeDescriptor` | `RHIFormat[] ColorFormats = Array.Empty<RHIFormat>()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 420 |
 | `ColorOnly` | `RHIRenderPassBuilder` | `static RHIRenderPassDesc ColorOnly(RHIResource color, RHIFormat format,` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 351 |
-| `ColorWriteMask` | `RHIGraphicPipeDescriptor` | `RHIColorWriteMask ColorWriteMask = RHIColorWriteMask.All` | `YamaEngine/RHI/RHIMissingTypes.cs` | 428 |
+| `ColorWriteMask` | `RHIGraphicPipeDescriptor` | `RHIColorWriteMask ColorWriteMask = RHIColorWriteMask.All` | `YamaEngine/RHI/RHIMissingTypes.cs` | 430 |
 | `CommonState` | `RHIBarrierTracker` | `RHIResourceState CommonState` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 49 |
 | `Compare` | `UploadPriorityComparer` | `int Compare(UploadPriority x, UploadPriority y)` | `YamaEngine/RHI/RHIResourceUploader.cs` | 723 |
 | `CompareFunction` | `RHISamplerDesc` | `RHICompareFunction CompareFunction` | `YamaEngine/RHI/RHICore.cs` | 496 |
@@ -239,12 +239,12 @@
 | `CompletedValue` | `RHIFence` | `abstract ulong CompletedValue` | `YamaEngine/RHI/RHIDevice.cs` | 94 |
 | `CompletionFrame` | `ReadbackType` | `ulong CompletionFrame` | `YamaEngine/RHI/RHIReadbackManager.cs` | 638 |
 | `ComputeKey` | `RHIPipelineStateDesc` | `RHIPipelineStateKey ComputeKey()` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 135 |
-| `ComputeShader` | `RHIComputePipeDescriptor` | `RHIShader? ComputeShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 494 |
+| `ComputeShader` | `RHIComputePipeDescriptor` | `RHIShader? ComputeShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 496 |
 | `ComputeShader` | `RHIComputePipelineDesc` | `RHIShader? ComputeShader` | `YamaEngine/RHI/RHICore.cs` | 898 |
 | `ConservativeRaster` | `RHIGraphicsPipelineDesc` | `bool ConservativeRaster` | `YamaEngine/RHI/RHICore.cs` | 885 |
 | `ConservativeRaster` | `RHIPipelineStateDesc` | `bool ConservativeRaster = false` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 91 |
 | `ConservativeRaster` | `RHIRasterizerDesc` | `bool ConservativeRaster` | `YamaEngine/RHI/RHICore.cs` | 439 |
-| `ConservativeRaster` | `RHIRasterizerState` | `bool ConservativeRaster` | `YamaEngine/RHI/RHIMissingTypes.cs` | 294 |
+| `ConservativeRaster` | `RHIRasterizerState` | `bool ConservativeRaster` | `YamaEngine/RHI/RHIMissingTypes.cs` | 296 |
 | `ConstantBuffers` | `RHIRootSignatureDesc` | `RHIRootDescriptorRange[]? ConstantBuffers` | `YamaEngine/RHI/RHICore.cs` | 1036 |
 | `Constants` | `RHIRootParameter` | `RHIRootConstants? Constants` | `YamaEngine/RHI/RHICore.cs` | 993 |
 | `Copy` | `CopyStats` | `void Copy(CopyStats other)` | `YamaEngine/RHI/RHICopyEngine.cs` | 1157 |
@@ -362,14 +362,14 @@
 | `CreatedAt` | `RHIResourceEntry` | `DateTime CreatedAt` | `YamaEngine/RHI/RHIResourceTracker.cs` | 63 |
 | `CreatedCount` | `RHIResourcePool` | `int CreatedCount(TKey key)` | `YamaEngine/RHI/RHIResourceTracker.cs` | 527 |
 | `CreatedFrame` | `RHIResourceEntry` | `long CreatedFrame` | `YamaEngine/RHI/RHIResourceTracker.cs` | 64 |
-| `CullBack` | `RHIRasterizerState` | `static RHIRasterizerState CullBack` | `YamaEngine/RHI/RHIMissingTypes.cs` | 301 |
-| `CullMode` | `RHIGraphicPipeDescriptor` | `RHICullMode CullMode = RHICullMode.Back` | `YamaEngine/RHI/RHIMissingTypes.cs` | 427 |
+| `CullBack` | `RHIRasterizerState` | `static RHIRasterizerState CullBack` | `YamaEngine/RHI/RHIMissingTypes.cs` | 303 |
+| `CullMode` | `RHIGraphicPipeDescriptor` | `RHICullMode CullMode = RHICullMode.Back` | `YamaEngine/RHI/RHIMissingTypes.cs` | 429 |
 | `CullMode` | `RHIGraphicsPipelineDesc` | `RHICullMode CullMode` | `YamaEngine/RHI/RHICore.cs` | 856 |
 | `CullMode` | `RHIPipelineStateDesc` | `RHICullMode CullMode = RHICullMode.Back` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 83 |
 | `CullMode` | `RHIRasterizerDesc` | `RHICullMode CullMode` | `YamaEngine/RHI/RHICore.cs` | 431 |
-| `CullMode` | `RHIRasterizerState` | `RHICullMode CullMode = RHICullMode.Back` | `YamaEngine/RHI/RHIMissingTypes.cs` | 288 |
-| `CullMode` | `RHIRasterizerStateDesc` | `RHICullMode CullMode` | `YamaEngine/RHI/RHIMissingTypes.cs` | 389 |
-| `CullNone` | `RHIRasterizerState` | `static RHIRasterizerState CullNone` | `YamaEngine/RHI/RHIMissingTypes.cs` | 300 |
+| `CullMode` | `RHIRasterizerState` | `RHICullMode CullMode = RHICullMode.Back` | `YamaEngine/RHI/RHIMissingTypes.cs` | 290 |
+| `CullMode` | `RHIRasterizerStateDesc` | `RHICullMode CullMode` | `YamaEngine/RHI/RHIMissingTypes.cs` | 391 |
+| `CullNone` | `RHIRasterizerState` | `static RHIRasterizerState CullNone` | `YamaEngine/RHI/RHIMissingTypes.cs` | 302 |
 | `CurrentBackBufferIndex` | `RHISwapChain` | `abstract int CurrentBackBufferIndex` | `YamaEngine/RHI/RHIDevice.cs` | 111 |
 | `CurrentFrameUploadBytes` | `RHIResourceUploader` | `ulong CurrentFrameUploadBytes` | `YamaEngine/RHI/RHIResourceUploader.cs` | 65 |
 | `CurrentInUse` | `DescriptorAllocatorStats` | `int CurrentInUse` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 95 |
@@ -396,9 +396,9 @@
 | `Default` | `RHIDepthDesc` | `static RHIDepthDesc Default` | `YamaEngine/RHI/RHICore.cs` | 415 |
 | `Default` | `RHIDepthStencilDesc` | `static RHIDepthDesc Default` | `YamaEngine/RHI/RHICore.cs` | 349 |
 | `Default` | `RHIDepthStencilOp` | `static RHIDepthStencilOp Default` | `YamaEngine/RHI/RHICore.cs` | 394 |
-| `Default` | `RHIDepthStencilState` | `static RHIDepthStencilState Default` | `YamaEngine/RHI/RHIMissingTypes.cs` | 329 |
+| `Default` | `RHIDepthStencilState` | `static RHIDepthStencilState Default` | `YamaEngine/RHI/RHIMissingTypes.cs` | 331 |
 | `Default` | `RHIRasterizerDesc` | `static RHIRasterizerDesc Default` | `YamaEngine/RHI/RHICore.cs` | 441 |
-| `Default` | `RHIRasterizerState` | `static RHIRasterizerState Default` | `YamaEngine/RHI/RHIMissingTypes.cs` | 299 |
+| `Default` | `RHIRasterizerState` | `static RHIRasterizerState Default` | `YamaEngine/RHI/RHIMissingTypes.cs` | 301 |
 | `DefaultReadbackBufferSize` | `RHIReadbackManager` | `const ulong DefaultReadbackBufferSize = 64 * 1024 * 1024` | `YamaEngine/RHI/RHIReadbackManager.cs` | 42 |
 | `DefaultUploadBufferSize` | `RHICopyEngine` | `const ulong DefaultUploadBufferSize = 256 * 1024 * 1024` | `YamaEngine/RHI/RHICopyEngine.cs` | 38 |
 | `Depth` | `RHIClearValue` | `float Depth` | `YamaEngine/RHI/RHICore.cs` | 674 |
@@ -408,36 +408,36 @@
 | `Depth` | `TextureCopyFootprint` | `int Depth` | `YamaEngine/RHI/RHICopyEngine.cs` | 756 |
 | `Depth` | `TextureCopyFootprint` | `int Depth` | `YamaEngine/RHI/RHICopyEngine.cs` | 1262 |
 | `DepthAttachment` | `RHIRenderPassDesc` | `RenderPassDepthAttachment DepthAttachment` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 473 |
-| `DepthBias` | `RHIGraphicPipeDescriptor` | `int DepthBias` | `YamaEngine/RHI/RHIMissingTypes.cs` | 430 |
+| `DepthBias` | `RHIGraphicPipeDescriptor` | `int DepthBias` | `YamaEngine/RHI/RHIMissingTypes.cs` | 432 |
 | `DepthBias` | `RHIGraphicsPipelineDesc` | `int DepthBias` | `YamaEngine/RHI/RHICore.cs` | 862 |
 | `DepthBias` | `RHIPipelineStateDesc` | `int DepthBias = 0` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 85 |
 | `DepthBias` | `RHIRasterizerDesc` | `int DepthBias` | `YamaEngine/RHI/RHICore.cs` | 433 |
-| `DepthBias` | `RHIRasterizerState` | `int DepthBias` | `YamaEngine/RHI/RHIMissingTypes.cs` | 290 |
-| `DepthBias` | `RHIRasterizerStateDesc` | `int DepthBias` | `YamaEngine/RHI/RHIMissingTypes.cs` | 391 |
-| `DepthBiasClamp` | `RHIGraphicPipeDescriptor` | `float DepthBiasClamp` | `YamaEngine/RHI/RHIMissingTypes.cs` | 432 |
+| `DepthBias` | `RHIRasterizerState` | `int DepthBias` | `YamaEngine/RHI/RHIMissingTypes.cs` | 292 |
+| `DepthBias` | `RHIRasterizerStateDesc` | `int DepthBias` | `YamaEngine/RHI/RHIMissingTypes.cs` | 393 |
+| `DepthBiasClamp` | `RHIGraphicPipeDescriptor` | `float DepthBiasClamp` | `YamaEngine/RHI/RHIMissingTypes.cs` | 434 |
 | `DepthBiasClamp` | `RHIGraphicsPipelineDesc` | `float DepthBiasClamp` | `YamaEngine/RHI/RHICore.cs` | 868 |
 | `DepthBiasClamp` | `RHIPipelineStateDesc` | `float DepthBiasClamp = 0` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 86 |
 | `DepthBiasClamp` | `RHIRasterizerDesc` | `float DepthBiasClamp` | `YamaEngine/RHI/RHICore.cs` | 434 |
-| `DepthBiasClamp` | `RHIRasterizerState` | `float DepthBiasClamp` | `YamaEngine/RHI/RHIMissingTypes.cs` | 291 |
-| `DepthBiasClamp` | `RHIRasterizerStateDesc` | `float DepthBiasClamp` | `YamaEngine/RHI/RHIMissingTypes.cs` | 392 |
-| `DepthBiasSlopeScale` | `RHIGraphicPipeDescriptor` | `float DepthBiasSlopeScale` | `YamaEngine/RHI/RHIMissingTypes.cs` | 431 |
+| `DepthBiasClamp` | `RHIRasterizerState` | `float DepthBiasClamp` | `YamaEngine/RHI/RHIMissingTypes.cs` | 293 |
+| `DepthBiasClamp` | `RHIRasterizerStateDesc` | `float DepthBiasClamp` | `YamaEngine/RHI/RHIMissingTypes.cs` | 394 |
+| `DepthBiasSlopeScale` | `RHIGraphicPipeDescriptor` | `float DepthBiasSlopeScale` | `YamaEngine/RHI/RHIMissingTypes.cs` | 433 |
 | `DepthClipEnable` | `RHIGraphicsPipelineDesc` | `bool DepthClipEnable = true` | `YamaEngine/RHI/RHICore.cs` | 887 |
 | `DepthClipEnable` | `RHIPipelineStateDesc` | `bool DepthClipEnable = true` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 88 |
 | `DepthClipEnable` | `RHIRasterizerDesc` | `bool DepthClipEnable` | `YamaEngine/RHI/RHICore.cs` | 436 |
-| `DepthClipEnable` | `RHIRasterizerState` | `bool DepthClipEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 293 |
-| `DepthClipEnable` | `RHIRasterizerStateDesc` | `bool DepthClipEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 394 |
-| `DepthCompare` | `RHIGraphicPipeDescriptor` | `RHICompareFunction DepthCompare = RHICompareFunction.Less` | `YamaEngine/RHI/RHIMissingTypes.cs` | 426 |
+| `DepthClipEnable` | `RHIRasterizerState` | `bool DepthClipEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 295 |
+| `DepthClipEnable` | `RHIRasterizerStateDesc` | `bool DepthClipEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 396 |
+| `DepthCompare` | `RHIGraphicPipeDescriptor` | `RHICompareFunction DepthCompare = RHICompareFunction.Less` | `YamaEngine/RHI/RHIMissingTypes.cs` | 428 |
 | `DepthEnable` | `RHIDepthDesc` | `bool DepthEnable` | `YamaEngine/RHI/RHICore.cs` | 406 |
 | `DepthEnable` | `RHIDepthStencilDesc` | `bool DepthEnable` | `YamaEngine/RHI/RHICore.cs` | 340 |
-| `DepthEnable` | `RHIDepthStencilState` | `bool DepthEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 322 |
-| `DepthEnable` | `RHIDepthStencilStateDesc` | `bool DepthEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 400 |
-| `DepthEnable` | `RHIGraphicPipeDescriptor` | `bool DepthEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 424 |
+| `DepthEnable` | `RHIDepthStencilState` | `bool DepthEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 324 |
+| `DepthEnable` | `RHIDepthStencilStateDesc` | `bool DepthEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 402 |
+| `DepthEnable` | `RHIGraphicPipeDescriptor` | `bool DepthEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 426 |
 | `DepthEnable` | `RHIGraphicsPipelineDesc` | `bool DepthEnable = true` | `YamaEngine/RHI/RHICore.cs` | 878 |
 | `DepthEnable` | `RHIPipelineStateDesc` | `bool DepthEnable = true` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 99 |
 | `DepthFunc` | `RHIDepthDesc` | `RHIComparison DepthFunc` | `YamaEngine/RHI/RHICore.cs` | 408 |
 | `DepthFunc` | `RHIDepthStencilDesc` | `RHIComparison DepthFunc` | `YamaEngine/RHI/RHICore.cs` | 342 |
-| `DepthFunc` | `RHIDepthStencilState` | `RHIComparisonFunction DepthFunc = RHIComparisonFunction.Less` | `YamaEngine/RHI/RHIMissingTypes.cs` | 324 |
-| `DepthFunc` | `RHIDepthStencilStateDesc` | `RHIComparisonFunction DepthFunc = RHIComparisonFunction.Less` | `YamaEngine/RHI/RHIMissingTypes.cs` | 402 |
+| `DepthFunc` | `RHIDepthStencilState` | `RHIComparisonFunction DepthFunc = RHIComparisonFunction.Less` | `YamaEngine/RHI/RHIMissingTypes.cs` | 326 |
+| `DepthFunc` | `RHIDepthStencilStateDesc` | `RHIComparisonFunction DepthFunc = RHIComparisonFunction.Less` | `YamaEngine/RHI/RHIMissingTypes.cs` | 404 |
 | `DepthFunc` | `RHIGraphicsPipelineDesc` | `RHICompareFunction DepthFunc = RHICompareFunction.Less` | `YamaEngine/RHI/RHICore.cs` | 880 |
 | `DepthFunc` | `RHIPipelineStateDesc` | `RHICompareFunction DepthFunc = RHICompareFunction.Less` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 101 |
 | `DepthLoadOp` | `RenderPassDepthAttachment` | `RHILoadOp DepthLoadOp` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 555 |
@@ -445,21 +445,21 @@
 | `DepthOrArraySize` | `RHITextureDesc` | `int DepthOrArraySize` | `YamaEngine/RHI/RHICore.cs` | 613 |
 | `DepthRead` | `RHIDepthDesc` | `static RHIDepthDesc DepthRead` | `YamaEngine/RHI/RHICore.cs` | 423 |
 | `DepthRead` | `RHIDepthStencilDesc` | `static RHIDepthDesc DepthRead` | `YamaEngine/RHI/RHICore.cs` | 369 |
-| `DepthStencilFormat` | `RHIGraphicPipeDescriptor` | `RHIFormat DepthStencilFormat = RHIFormat.Unknown` | `YamaEngine/RHI/RHIMissingTypes.cs` | 419 |
+| `DepthStencilFormat` | `RHIGraphicPipeDescriptor` | `RHIFormat DepthStencilFormat = RHIFormat.Unknown` | `YamaEngine/RHI/RHIMissingTypes.cs` | 421 |
 | `DepthStencilFormat` | `RHIGraphicsPipelineDesc` | `RHIFormat DepthStencilFormat` | `YamaEngine/RHI/RHICore.cs` | 821 |
 | `DepthStencilFormat` | `RHIPipelineStateDesc` | `RHIPixelFormat? DepthStencilFormat` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 126 |
-| `DepthStencilState` | `RHIGraphicPipeDescriptor` | `RHIDepthStencilState DepthStencilState = RHIDepthStencilState.Default` | `YamaEngine/RHI/RHIMissingTypes.cs` | 421 |
+| `DepthStencilState` | `RHIGraphicPipeDescriptor` | `RHIDepthStencilState DepthStencilState = RHIDepthStencilState.Default` | `YamaEngine/RHI/RHIMissingTypes.cs` | 423 |
 | `DepthStencilState` | `RHIGraphicsPipelineDesc` | `RHIDepthDesc DepthStencilState = RHIDepthDesc.Default` | `YamaEngine/RHI/RHICore.cs` | 801 |
 | `DepthStencilState` | `RHIMeshPipelineDesc` | `RHIDepthDesc DepthStencilState = RHIDepthDesc.Default` | `YamaEngine/RHI/RHICore.cs` | 908 |
 | `DepthStencilState` | `RHIPipelineStateDesc` | `RHIDepthStencilState? DepthStencilState` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 120 |
 | `DepthStoreOp` | `RenderPassDepthAttachment` | `RHIStoreOp DepthStoreOp` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 556 |
 | `DepthWrite` | `RHIDepthDesc` | `static RHIDepthDesc DepthWrite` | `YamaEngine/RHI/RHICore.cs` | 424 |
 | `DepthWrite` | `RHIDepthStencilDesc` | `static RHIDepthDesc DepthWrite` | `YamaEngine/RHI/RHICore.cs` | 377 |
-| `DepthWrite` | `RHIGraphicPipeDescriptor` | `bool DepthWrite = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 425 |
+| `DepthWrite` | `RHIGraphicPipeDescriptor` | `bool DepthWrite = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 427 |
 | `DepthWriteEnable` | `RHIDepthDesc` | `bool DepthWriteEnable` | `YamaEngine/RHI/RHICore.cs` | 407 |
 | `DepthWriteEnable` | `RHIDepthStencilDesc` | `bool DepthWriteEnable` | `YamaEngine/RHI/RHICore.cs` | 341 |
-| `DepthWriteEnable` | `RHIDepthStencilState` | `bool DepthWriteEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 323 |
-| `DepthWriteEnable` | `RHIDepthStencilStateDesc` | `bool DepthWriteEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 401 |
+| `DepthWriteEnable` | `RHIDepthStencilState` | `bool DepthWriteEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 325 |
+| `DepthWriteEnable` | `RHIDepthStencilStateDesc` | `bool DepthWriteEnable = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 403 |
 | `DepthWriteEnable` | `RHIGraphicsPipelineDesc` | `bool DepthWriteEnable = true` | `YamaEngine/RHI/RHICore.cs` | 879 |
 | `DepthWriteEnable` | `RHIPipelineStateDesc` | `bool DepthWriteEnable = true` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 100 |
 | `Dequeue` | `PriorityQueue` | `TElement Dequeue()` | `YamaEngine/RHI/RHIResourceUploader.cs` | 764 |
@@ -473,16 +473,16 @@
 | `DescriptorSize` | `RHIDescriptorHeap` | `virtual uint DescriptorSize` | `YamaEngine/RHI/RHIDevice.cs` | 54 |
 | `DescriptorTable` | `RHIRootParameter` | `RHIRootDescriptorTable? DescriptorTable` | `YamaEngine/RHI/RHICore.cs` | 992 |
 | `DestBlend` | `RHIRenderTargetBlend` | `RHIBlend DestBlend` | `YamaEngine/RHI/RHICore.cs` | 315 |
-| `DestBlend` | `RHIRenderTargetBlendDesc` | `RHIBlendOp DestBlend` | `YamaEngine/RHI/RHIMissingTypes.cs` | 370 |
+| `DestBlend` | `RHIRenderTargetBlendDesc` | `RHIBlendOp DestBlend` | `YamaEngine/RHI/RHIMissingTypes.cs` | 372 |
 | `DestBlendAlpha` | `RHIRenderTargetBlend` | `RHIBlend DestBlendAlpha` | `YamaEngine/RHI/RHICore.cs` | 318 |
-| `DestBlendAlpha` | `RHIRenderTargetBlendDesc` | `RHIBlendOp DestBlendAlpha` | `YamaEngine/RHI/RHIMissingTypes.cs` | 373 |
+| `DestBlendAlpha` | `RHIRenderTargetBlendDesc` | `RHIBlendOp DestBlendAlpha` | `YamaEngine/RHI/RHIMissingTypes.cs` | 375 |
 | `DestroyDeferred` | `RHIResourceTracker` | `void DestroyDeferred(RHIResource resource, ulong framesToWait = DefaultDeferredFrames)` | `YamaEngine/RHI/RHIResourceTracker.cs` | 192 |
 | `DestroyResource` | `RHIDevice` | `virtual void DestroyResource(RHIResource resource)` | `YamaEngine/RHI/RHIDevice.cs` | 658 |
 | `DeviceName` | `RHIDeviceInfo` | `string DeviceName` | `YamaEngine/RHI/RHIMissingTypes.cs` | 183 |
 | `Dimension` | `RHISRVDesc` | `RHIResourceDimension Dimension` | `YamaEngine/RHI/RHICore.cs` | 956 |
 | `Dimension` | `RHITextureDesc` | `RHIResourceDimension Dimension` | `YamaEngine/RHI/RHICore.cs` | 609 |
 | `Dimension` | `RHIUAVDesc` | `RHIResourceDimension Dimension` | `YamaEngine/RHI/RHICore.cs` | 971 |
-| `Disabled` | `RHIDepthStencilState` | `static RHIDepthStencilState Disabled` | `YamaEngine/RHI/RHIMissingTypes.cs` | 333 |
+| `Disabled` | `RHIDepthStencilState` | `static RHIDepthStencilState Disabled` | `YamaEngine/RHI/RHIMissingTypes.cs` | 335 |
 | `Disabled` | `RHIRenderTargetBlend` | `static RHIRenderTargetBlend Disabled` | `YamaEngine/RHI/RHICore.cs` | 322 |
 | `Dispatch` | `RHICommandList` | `virtual void Dispatch(uint groupCountX, uint groupCountY, uint groupCountZ)` | `YamaEngine/RHI/RHIDevice.cs` | 271 |
 | `Dispatch` | `RHICommandList` | `virtual void Dispatch(int x, int y, int z)` | `YamaEngine/RHI/RHIDevice.cs` | 362 |
@@ -501,7 +501,7 @@
 | `Dispose` | `RHIBarrierTracker` | `void Dispose()` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 135 |
 | `Dispose` | `RHICommandList` | `abstract void Dispose()` | `YamaEngine/RHI/RHIDevice.cs` | 429 |
 | `Dispose` | `RHICommandQueue` | `abstract void Dispose()` | `YamaEngine/RHI/RHIDevice.cs` | 135 |
-| `Dispose` | `RHIConstantBuffer` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 511 |
+| `Dispose` | `RHIConstantBuffer` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 513 |
 | `Dispose` | `RHICopyEngine` | `void Dispose()` | `YamaEngine/RHI/RHICopyEngine.cs` | 96 |
 | `Dispose` | `RHIDescriptorAllocator` | `void Dispose()` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 306 |
 | `Dispose` | `RHIDescriptorHeap` | `abstract void Dispose()` | `YamaEngine/RHI/RHIDevice.cs` | 62 |
@@ -509,7 +509,7 @@
 | `Dispose` | `RHIEventScope` | `void Dispose()` | `YamaEngine/RHI/RHIDeviceExtensions.cs` | 842 |
 | `Dispose` | `RHIFence` | `abstract void Dispose()` | `YamaEngine/RHI/RHIDevice.cs` | 98 |
 | `Dispose` | `RHIFrameDescriptorAllocator` | `void Dispose()` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 440 |
-| `Dispose` | `RHIMesh` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 541 |
+| `Dispose` | `RHIMesh` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 543 |
 | `Dispose` | `RHIPipeline` | `void Dispose()` | `YamaEngine/RHI/RHICore.cs` | 1089 |
 | `Dispose` | `RHIPipelineState` | `abstract void Dispose()` | `YamaEngine/RHI/RHIDevice.cs` | 84 |
 | `Dispose` | `RHIPipelineStateManager` | `void Dispose()` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 443 |
@@ -526,16 +526,16 @@
 | `Dispose` | `RHIRootSignature` | `abstract void Dispose()` | `YamaEngine/RHI/RHIDevice.cs` | 73 |
 | `Dispose` | `RHISampler` | `void Dispose()` | `YamaEngine/RHI/RHICore.cs` | 1097 |
 | `Dispose` | `RHIShaderBindingTable` | `void Dispose()` | `YamaEngine/Rendering/RayTracingReflections.cs` | 186 |
-| `Dispose` | `RHIShaderResourceView` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 518 |
+| `Dispose` | `RHIShaderResourceView` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 520 |
 | `Dispose` | `RHISwapChain` | `abstract void Dispose()` | `YamaEngine/RHI/RHIDevice.cs` | 120 |
-| `Dispose` | `RHITimerQuery` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 262 |
-| `Dispose` | `RHITimestampQueryHeap` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 270 |
+| `Dispose` | `RHITimerQuery` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 261 |
+| `Dispose` | `RHITimestampQueryHeap` | `void Dispose()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 272 |
 | `Dispose` | `ReadbackFrameBuffer` | `void Dispose()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 745 |
 | `Dispose` | `RenderPassScope` | `void Dispose()` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 866 |
 | `Dispose` | `RenderPassSequence` | `void Dispose()` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 987 |
 | `Dispose` | `UploadAllocation` | `void Dispose()` | `YamaEngine/RHI/RHICopyEngine.cs` | 977 |
 | `Dispose` | `UploadRingBuffer` | `void Dispose()` | `YamaEngine/RHI/RHICopyEngine.cs` | 950 |
-| `DomainShader` | `RHIGraphicPipeDescriptor` | `RHIShader? DomainShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 414 |
+| `DomainShader` | `RHIGraphicPipeDescriptor` | `RHIShader? DomainShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 416 |
 | `DomainShader` | `RHIGraphicsPipelineDesc` | `RHIShader? DomainShader` | `YamaEngine/RHI/RHICore.cs` | 835 |
 | `DomainShader` | `RHIPipelineStateDesc` | `RHIShader? DomainShader` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 71 |
 | `Draw` | `RHICommandList` | `virtual void Draw(uint vertexCount, uint instanceCount = 1)` | `YamaEngine/RHI/RHIDevice.cs` | 219 |
@@ -562,7 +562,7 @@
 | `DstResource` | `StreamingTextureState` | `RHIResource DstResource` | `YamaEngine/RHI/RHIResourceUploader.cs` | 641 |
 | `DumpLeaks` | `RHIResourceTracker` | `void DumpLeaks(System.IO.TextWriter writer)` | `YamaEngine/RHI/RHIResourceTracker.cs` | 303 |
 | `EdgeCount` | `PassDependencyGraph` | `int EdgeCount` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 1010 |
-| `ElapsedMilliseconds` | `RHITimerQuery` | `double ElapsedMilliseconds` | `YamaEngine/RHI/RHIMissingTypes.cs` | 261 |
+| `ElapsedMilliseconds` | `RHITimerQuery` | `double ElapsedMilliseconds` | `YamaEngine/RHI/RHIMissingTypes.cs` | 260 |
 | `EnableAutoDecay` | `RHIBarrierTracker` | `bool EnableAutoDecay` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 98 |
 | `EnableBarrierMerging` | `RHIBarrierTracker` | `bool EnableBarrierMerging` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 101 |
 | `EnableDebugLayer` | `RHIDeviceDescriptor` | `bool EnableDebugLayer` | `YamaEngine/RHI/RHIDevice.cs` | 753 |
@@ -613,15 +613,15 @@
 | `FillMode` | `RHIGraphicsPipelineDesc` | `RHIFillMode FillMode` | `YamaEngine/RHI/RHICore.cs` | 850 |
 | `FillMode` | `RHIPipelineStateDesc` | `RHIFillMode FillMode = RHIFillMode.Solid` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 82 |
 | `FillMode` | `RHIRasterizerDesc` | `RHIFillMode FillMode` | `YamaEngine/RHI/RHICore.cs` | 430 |
-| `FillMode` | `RHIRasterizerState` | `RHIFillMode FillMode = RHIFillMode.Solid` | `YamaEngine/RHI/RHIMissingTypes.cs` | 289 |
-| `FillMode` | `RHIRasterizerStateDesc` | `RHIFillMode FillMode` | `YamaEngine/RHI/RHIMissingTypes.cs` | 390 |
+| `FillMode` | `RHIRasterizerState` | `RHIFillMode FillMode = RHIFillMode.Solid` | `YamaEngine/RHI/RHIMissingTypes.cs` | 291 |
+| `FillMode` | `RHIRasterizerStateDesc` | `RHIFillMode FillMode` | `YamaEngine/RHI/RHIMissingTypes.cs` | 392 |
 | `Filter` | `RHISamplerDesc` | `RHIFilter Filter` | `YamaEngine/RHI/RHICore.cs` | 474 |
 | `FinalState` | `RenderPassColorAttachment` | `RHIResourceState FinalState` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 545 |
 | `FinalState` | `RenderPassDepthAttachment` | `RHIResourceState FinalState` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 562 |
 | `FindEntry` | `RHIResourceTracker` | `RHIResourceEntry FindEntry(RHIResource resource)` | `YamaEngine/RHI/RHIResourceTracker.cs` | 280 |
 | `FinishRenderTarget` | `BarrierTrackerExtensions` | `static void FinishRenderTarget(this RHIBarrierTracker tracker,` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 1138 |
 | `First2DArraySlice` | `RHISRVDesc` | `uint First2DArraySlice` | `YamaEngine/RHI/RHICore.cs` | 960 |
-| `FirstArraySlice` | `RHIDSVDesc` | `int FirstArraySlice` | `YamaEngine/RHI/RHIMissingTypes.cs` | 529 |
+| `FirstArraySlice` | `RHIDSVDesc` | `int FirstArraySlice` | `YamaEngine/RHI/RHIMissingTypes.cs` | 531 |
 | `FirstArraySlice` | `RHIUAVDesc` | `uint FirstArraySlice` | `YamaEngine/RHI/RHICore.cs` | 975 |
 | `FirstElement` | `RHISRVDesc` | `uint FirstElement` | `YamaEngine/RHI/RHICore.cs` | 958 |
 | `FirstElement` | `RHIUAVDesc` | `uint FirstElement` | `YamaEngine/RHI/RHICore.cs` | 972 |
@@ -634,13 +634,13 @@
 | `Format` | `RHIBufferDesc` | `RHIFormat Format` | `YamaEngine/RHI/RHICore.cs` | 555 |
 | `Format` | `RHIClearValue` | `RHIFormat Format` | `YamaEngine/RHI/RHICore.cs` | 672 |
 | `Format` | `RHICopyEngine` | `RHIFormat Format` | `YamaEngine/RHI/RHICopyEngine.cs` | 741 |
-| `Format` | `RHIDSVDesc` | `RHIFormat Format` | `YamaEngine/RHI/RHIMissingTypes.cs` | 527 |
+| `Format` | `RHIDSVDesc` | `RHIFormat Format` | `YamaEngine/RHI/RHIMissingTypes.cs` | 529 |
 | `Format` | `RHIDepthStencilView` | `RHIFormat Format` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 1093 |
 | `Format` | `RHIInputElement` | `RHIFormat Format` | `YamaEngine/RHI/RHICore.cs` | 765 |
-| `Format` | `RHIInputLayoutDesc` | `RHIPixelFormat Format` | `YamaEngine/RHI/RHIMissingTypes.cs` | 354 |
+| `Format` | `RHIInputLayoutDesc` | `RHIPixelFormat Format` | `YamaEngine/RHI/RHIMissingTypes.cs` | 356 |
 | `Format` | `RHIRenderTargetView` | `RHIFormat Format` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 1086 |
 | `Format` | `RHISRVDesc` | `RHIFormat Format` | `YamaEngine/RHI/RHICore.cs` | 955 |
-| `Format` | `RHIShaderResourceView` | `RHIFormat Format` | `YamaEngine/RHI/RHIMissingTypes.cs` | 517 |
+| `Format` | `RHIShaderResourceView` | `RHIFormat Format` | `YamaEngine/RHI/RHIMissingTypes.cs` | 519 |
 | `Format` | `RHISwapChain` | `virtual RHIFormat Format` | `YamaEngine/RHI/RHIDevice.cs` | 109 |
 | `Format` | `RHISwapChainDesc` | `RHIFormat Format` | `YamaEngine/RHI/RHICore.cs` | 1060 |
 | `Format` | `RHITexture` | `virtual RHIFormat Format` | `YamaEngine/RHI/RHIDevice.cs` | 37 |
@@ -668,10 +668,10 @@
 | `FrontCounterClockwise` | `RHIGraphicsPipelineDesc` | `bool FrontCounterClockwise = true` | `YamaEngine/RHI/RHICore.cs` | 884 |
 | `FrontCounterClockwise` | `RHIPipelineStateDesc` | `bool FrontCounterClockwise = true` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 84 |
 | `FrontCounterClockwise` | `RHIRasterizerDesc` | `bool FrontCounterClockwise` | `YamaEngine/RHI/RHICore.cs` | 432 |
-| `FrontCounterClockwise` | `RHIRasterizerState` | `bool FrontCounterClockwise = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 295 |
+| `FrontCounterClockwise` | `RHIRasterizerState` | `bool FrontCounterClockwise = true` | `YamaEngine/RHI/RHIMissingTypes.cs` | 297 |
 | `FrontFace` | `RHIDepthDesc` | `RHIDepthStencilOp FrontFace` | `YamaEngine/RHI/RHICore.cs` | 412 |
 | `FrontFace` | `RHIDepthStencilDesc` | `RHIDepthStencilOp FrontFace` | `YamaEngine/RHI/RHICore.cs` | 346 |
-| `FrontFace` | `RHIDepthStencilState` | `RHIStencilOpDesc FrontFace` | `YamaEngine/RHI/RHIMissingTypes.cs` | 326 |
+| `FrontFace` | `RHIDepthStencilState` | `RHIStencilOpDesc FrontFace` | `YamaEngine/RHI/RHIMissingTypes.cs` | 328 |
 | `FrontFace` | `RHIGraphicsPipelineDesc` | `RHIStencilOpDesc FrontFace` | `YamaEngine/RHI/RHICore.cs` | 882 |
 | `FrontFace` | `RHIPipelineStateDesc` | `RHIStencilOpDesc FrontFace` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 103 |
 | `GPUValidationLevel` | `RHIDeviceDescriptor` | `int GPUValidationLevel` | `YamaEngine/RHI/RHIDevice.cs` | 755 |
@@ -684,7 +684,7 @@
 | `GenerateReport` | `RHICopyEngine` | `string GenerateReport()` | `YamaEngine/RHI/RHICopyEngine.cs` | 677 |
 | `GenerateReport` | `RHIReadbackManager` | `string GenerateReport()` | `YamaEngine/RHI/RHIReadbackManager.cs` | 576 |
 | `GenerateReport` | `StreamingTextureState` | `string GenerateReport()` | `YamaEngine/RHI/RHIResourceUploader.cs` | 588 |
-| `GeometryShader` | `RHIGraphicPipeDescriptor` | `RHIShader? GeometryShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 412 |
+| `GeometryShader` | `RHIGraphicPipeDescriptor` | `RHIShader? GeometryShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 414 |
 | `GeometryShader` | `RHIGraphicsPipelineDesc` | `RHIShader? GeometryShader` | `YamaEngine/RHI/RHICore.cs` | 833 |
 | `GeometryShader` | `RHIPipelineStateDesc` | `RHIShader? GeometryShader` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 69 |
 | `GeometryType` | `RHIHitGroupDesc` | `RHIRayTracingGeometryType GeometryType` | `YamaEngine/Rendering/RayTracingReflections.cs` | 65 |
@@ -747,7 +747,7 @@
 | `GlobalRootSignature` | `RHIRayTracingPipelineDesc` | `RHIRootSignature? GlobalRootSignature` | `YamaEngine/Rendering/RayTracingReflections.cs` | 94 |
 | `GpuHandle` | `RHIDescriptorHandle` | `ulong GpuHandle` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 51 |
 | `GpuVirtualAddress` | `RHIAccelerationStructure` | `override ulong GpuVirtualAddress` | `YamaEngine/Rendering/RayTracingReflections.cs` | 128 |
-| `GpuVirtualAddress` | `RHIConstantBuffer` | `ulong GpuVirtualAddress` | `YamaEngine/RHI/RHIMissingTypes.cs` | 506 |
+| `GpuVirtualAddress` | `RHIConstantBuffer` | `ulong GpuVirtualAddress` | `YamaEngine/RHI/RHIMissingTypes.cs` | 508 |
 | `GpuVirtualAddress` | `RHIResource` | `virtual ulong GpuVirtualAddress` | `YamaEngine/RHI/RHIDevice.cs` | 13 |
 | `Green` | `ClearColorValue` | `static ClearColorValue Green` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 580 |
 | `HWND` | `RHISwapChainDesc` | `IntPtr OutputWindow; // HWND` | `YamaEngine/RHI/RHICore.cs` | 1065 |
@@ -778,7 +778,7 @@
 | `HitGroups` | `RHIRayTracingPipelineDesc` | `RHIHitGroupDesc[] HitGroups = Array.Empty<RHIHitGroupDesc>()` | `YamaEngine/Rendering/RayTracingReflections.cs` | 86 |
 | `HitRate` | `PipelineStateManagerStats` | `float HitRate` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 51 |
 | `HoldResource` | `RHIResourceLifetimeExtensions` | `static IDisposable HoldResource(this RHIDevice device, RHIResource resource)` | `YamaEngine/RHI/RHIDeviceExtensions.cs` | 616 |
-| `HullShader` | `RHIGraphicPipeDescriptor` | `RHIShader? HullShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 413 |
+| `HullShader` | `RHIGraphicPipeDescriptor` | `RHIShader? HullShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 415 |
 | `HullShader` | `RHIGraphicsPipelineDesc` | `RHIShader? HullShader` | `YamaEngine/RHI/RHICore.cs` | 834 |
 | `HullShader` | `RHIPipelineStateDesc` | `RHIShader? HullShader` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 70 |
 | `IASetIndexBuffer` | `RHICommandList` | `abstract void IASetIndexBuffer(RHIBuffer buffer, ulong offset, uint sizeInBytes, RHIFormat format)` | `YamaEngine/RHI/RHIDevice.cs` | 264 |
@@ -798,12 +798,12 @@
 | `InFlightTaskCount` | `RHIResourceUploader` | `int InFlightTaskCount` | `YamaEngine/RHI/RHIResourceUploader.cs` | 86 |
 | `InPass` | `RHIRenderPassExecutor` | `bool InPass` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 625 |
 | `IndependentBlendEnable` | `RHIBlendDesc` | `bool IndependentBlendEnable` | `YamaEngine/RHI/RHICore.cs` | 264 |
-| `IndependentBlendEnable` | `RHIBlendStateDesc` | `bool IndependentBlendEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 382 |
+| `IndependentBlendEnable` | `RHIBlendStateDesc` | `bool IndependentBlendEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 384 |
 | `IndependentBlendEnable` | `RHIGraphicsPipelineDesc` | `bool IndependentBlendEnable` | `YamaEngine/RHI/RHICore.cs` | 876 |
 | `IndependentBlendEnable` | `RHIPipelineStateDesc` | `bool IndependentBlendEnable = false` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 95 |
 | `Index` | `RHIDescriptorHandle` | `int Index` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 53 |
-| `IndexBuffer` | `RHIMesh` | `RHIBuffer? IndexBuffer` | `YamaEngine/RHI/RHIMissingTypes.cs` | 537 |
-| `IndexCount` | `RHIMesh` | `int IndexCount` | `YamaEngine/RHI/RHIMissingTypes.cs` | 540 |
+| `IndexBuffer` | `RHIMesh` | `RHIBuffer? IndexBuffer` | `YamaEngine/RHI/RHIMissingTypes.cs` | 539 |
+| `IndexCount` | `RHIMesh` | `int IndexCount` | `YamaEngine/RHI/RHIMissingTypes.cs` | 542 |
 | `InitialState` | `RenderPassColorAttachment` | `RHIResourceState InitialState` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 544 |
 | `InitialState` | `RenderPassDepthAttachment` | `RHIResourceState InitialState` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 561 |
 | `InitialValue` | `RHIFenceDesc` | `ulong InitialValue` | `YamaEngine/RHI/RHIMissingTypes.cs` | 196 |
@@ -814,7 +814,7 @@
 | `InputLayout` | `RHIGraphicsPipelineDesc` | `RHIInputElement[] InputLayout = Array.Empty<RHIInputElement>()` | `YamaEngine/RHI/RHICore.cs` | 798 |
 | `InputLayout` | `RHIPipelineStateDesc` | `RHIInputLayoutDesc[]? InputLayout` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 122 |
 | `InputSlot` | `RHIInputElement` | `int InputSlot` | `YamaEngine/RHI/RHICore.cs` | 766 |
-| `InputSlot` | `RHIInputLayoutDesc` | `int InputSlot` | `YamaEngine/RHI/RHIMissingTypes.cs` | 355 |
+| `InputSlot` | `RHIInputLayoutDesc` | `int InputSlot` | `YamaEngine/RHI/RHIMissingTypes.cs` | 357 |
 | `InstanceDataStepRate` | `RHIInputElement` | `int InstanceDataStepRate` | `YamaEngine/RHI/RHICore.cs` | 769 |
 | `IntersectionEntry` | `RHIHitGroupDesc` | `string? IntersectionEntry` | `YamaEngine/Rendering/RayTracingReflections.cs` | 63 |
 | `Invalidate` | `RHIPipelineStateManager` | `void Invalidate(RHIPipelineStateKey key)` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 318 |
@@ -839,7 +839,7 @@
 | `IsUnorderedAccess` | `RHIBufferDesc` | `bool IsUnorderedAccess` | `YamaEngine/RHI/RHICore.cs` | 583 |
 | `IsValid` | `RHIDescriptorHandle` | `bool IsValid` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 55 |
 | `IsValid` | `RHIDescriptorTable` | `bool IsValid` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 79 |
-| `IsValid` | `RHIMaterial` | `bool IsValid` | `YamaEngine/RHI/RHIMissingTypes.cs` | 278 |
+| `IsValid` | `RHIMaterial` | `bool IsValid` | `YamaEngine/RHI/RHIMissingTypes.cs` | 280 |
 | `IsValid` | `RHIShaderBytecode` | `bool IsValid` | `YamaEngine/RHI/RHICore.cs` | 753 |
 | `IsValid` | `ReadbackAllocation` | `bool IsValid` | `YamaEngine/RHI/RHIReadbackManager.cs` | 755 |
 | `IsVertexBuffer` | `RHIBufferDesc` | `bool IsVertexBuffer` | `YamaEngine/RHI/RHICore.cs` | 582 |
@@ -903,7 +903,7 @@
 | `MaxUAVBindings` | `RHIDeviceCapabilities` | `int MaxUAVBindings` | `YamaEngine/RHI/RHIMissingTypes.cs` | 209 |
 | `MaxUniformBufferSize` | `RHIDeviceCapabilities` | `long MaxUniformBufferSize` | `YamaEngine/RHI/RHIMissingTypes.cs` | 210 |
 | `MergedBarriers` | `BarrierStats` | `int MergedBarriers` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 948 |
-| `MeshShader` | `RHIGraphicPipeDescriptor` | `RHIShader? MeshShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 415 |
+| `MeshShader` | `RHIGraphicPipeDescriptor` | `RHIShader? MeshShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 417 |
 | `MeshShader` | `RHIGraphicsPipelineDesc` | `RHIShader? MeshShader` | `YamaEngine/RHI/RHICore.cs` | 836 |
 | `MeshShader` | `RHIPipelineStateDesc` | `RHIShader? MeshShader` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 72 |
 | `Message` | `OptimizationSuggestion` | `string Message` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 1572 |
@@ -926,20 +926,20 @@
 | `MultisampleEnable` | `RHIGraphicsPipelineDesc` | `bool MultisampleEnable` | `YamaEngine/RHI/RHICore.cs` | 888 |
 | `MultisampleEnable` | `RHIPipelineStateDesc` | `bool MultisampleEnable = false` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 89 |
 | `MultisampleEnable` | `RHIRasterizerDesc` | `bool MultisampleEnable` | `YamaEngine/RHI/RHICore.cs` | 437 |
-| `MultisampleEnable` | `RHIRasterizerState` | `bool MultisampleEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 296 |
+| `MultisampleEnable` | `RHIRasterizerState` | `bool MultisampleEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 298 |
 | `Name` | `RHIBufferDesc` | `string? Name` | `YamaEngine/RHI/RHICore.cs` | 572 |
 | `Name` | `RHICommandList` | `abstract string Name` | `YamaEngine/RHI/RHIDevice.cs` | 144 |
 | `Name` | `RHICommandQueue` | `virtual string Name` | `YamaEngine/RHI/RHIDevice.cs` | 130 |
-| `Name` | `RHIComputePipeDescriptor` | `string? Name` | `YamaEngine/RHI/RHIMissingTypes.cs` | 496 |
+| `Name` | `RHIComputePipeDescriptor` | `string? Name` | `YamaEngine/RHI/RHIMissingTypes.cs` | 498 |
 | `Name` | `RHIComputePipelineDesc` | `string Name = ""` | `YamaEngine/RHI/RHICore.cs` | 895 |
 | `Name` | `RHIDescriptorHeap` | `virtual string Name` | `YamaEngine/RHI/RHIDevice.cs` | 57 |
 | `Name` | `RHIDevice` | `virtual string Name` | `YamaEngine/RHI/RHIDevice.cs` | 450 |
 | `Name` | `RHIFence` | `virtual string Name` | `YamaEngine/RHI/RHIDevice.cs` | 93 |
 | `Name` | `RHIFenceDesc` | `string Name` | `YamaEngine/RHI/RHIMissingTypes.cs` | 197 |
-| `Name` | `RHIGraphicPipeDescriptor` | `string Name = ""` | `YamaEngine/RHI/RHIMissingTypes.cs` | 409 |
+| `Name` | `RHIGraphicPipeDescriptor` | `string Name = ""` | `YamaEngine/RHI/RHIMissingTypes.cs` | 411 |
 | `Name` | `RHIGraphicsPipelineDesc` | `string Name = ""` | `YamaEngine/RHI/RHICore.cs` | 793 |
 | `Name` | `RHIHitGroupDesc` | `string Name` | `YamaEngine/Rendering/RayTracingReflections.cs` | 57 |
-| `Name` | `RHIMaterial` | `string Name` | `YamaEngine/RHI/RHIMissingTypes.cs` | 276 |
+| `Name` | `RHIMaterial` | `string Name` | `YamaEngine/RHI/RHIMissingTypes.cs` | 278 |
 | `Name` | `RHIMeshPipelineDesc` | `string Name = ""` | `YamaEngine/RHI/RHICore.cs` | 905 |
 | `Name` | `RHIPipeline` | `string Name` | `YamaEngine/RHI/RHICore.cs` | 1087 |
 | `Name` | `RHIPipelineState` | `abstract string Name` | `YamaEngine/RHI/RHIDevice.cs` | 82 |
@@ -1012,7 +1012,7 @@
 | `Pipeline` | `RHIShaderBindingTableDesc` | `RHIRayTracingPipeline? Pipeline` | `YamaEngine/Rendering/RayTracingReflections.cs` | 144 |
 | `PipelineType` | `RHIPipelineState` | `abstract RHIPipelineType PipelineType` | `YamaEngine/RHI/RHIDevice.cs` | 83 |
 | `PipelineType` | `RHIRayTracingPipeline` | `override RHIPipelineType PipelineType` | `YamaEngine/Rendering/RayTracingReflections.cs` | 106 |
-| `PixelShader` | `RHIGraphicPipeDescriptor` | `RHIShader? PixelShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 411 |
+| `PixelShader` | `RHIGraphicPipeDescriptor` | `RHIShader? PixelShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 413 |
 | `PixelShader` | `RHIGraphicsPipelineDesc` | `RHIShader? PixelShader` | `YamaEngine/RHI/RHICore.cs` | 797 |
 | `PixelShader` | `RHIPipelineStateDesc` | `RHIShader? PixelShader` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 68 |
 | `PlaneSlice` | `RHISRVDesc` | `uint PlaneSlice` | `YamaEngine/RHI/RHICore.cs` | 964 |
@@ -1029,7 +1029,7 @@
 | `PrepareForRender` | `RHIBarrierTracker` | `void PrepareForRender(IRHICommandList cmdList, params RHIResource[] renderTargets)` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 747 |
 | `PrepareUAVWrite` | `RHIBarrierTracker` | `void PrepareUAVWrite(IRHICommandList cmdList, params RHIResource[] uavs)` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 796 |
 | `Present` | `RHISwapChain` | `abstract void Present(bool vsync)` | `YamaEngine/RHI/RHIDevice.cs` | 118 |
-| `PrimitiveTopology` | `RHIGraphicPipeDescriptor` | `RHIPrimitiveTopology PrimitiveTopology = RHIPrimitiveTopology.TriangleList` | `YamaEngine/RHI/RHIMissingTypes.cs` | 422 |
+| `PrimitiveTopology` | `RHIGraphicPipeDescriptor` | `RHIPrimitiveTopology PrimitiveTopology = RHIPrimitiveTopology.TriangleList` | `YamaEngine/RHI/RHIMissingTypes.cs` | 424 |
 | `PrimitiveTopology` | `RHIGraphicsPipelineDesc` | `RHIPrimitiveTopology PrimitiveTopology = RHIPrimitiveTopology.TriangleList` | `YamaEngine/RHI/RHICore.cs` | 799 |
 | `PrimitiveTopology` | `RHIPipelineStateDesc` | `RHIPrimitiveTopology PrimitiveTopology` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 128 |
 | `Priority` | `StreamingTextureState` | `UploadPriority Priority` | `YamaEngine/RHI/RHIResourceUploader.cs` | 649 |
@@ -1042,22 +1042,22 @@
 | `RHIBarrierTracker` | `RHIBarrierTracker` | `RHIBarrierTracker()` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 125 |
 | `RHICommandListAdapter` | `RHICommandListAdapter` | `RHICommandListAdapter(RHICommandList inner)` | `YamaEngine/RHI/RHIDeviceImmediateExtensions.cs` | 246 |
 | `RHICopyEngine` | `RHICopyEngine` | `RHICopyEngine(RHIDevice device, RHIBarrierTracker barrierTracker = null,` | `YamaEngine/RHI/RHICopyEngine.cs` | 80 |
-| `RHIDepthDesc` | `RHIDepthStencilState` | `static implicit operator RHIDepthDesc(RHIDepthStencilState s)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 336 |
+| `RHIDepthDesc` | `RHIDepthStencilState` | `static implicit operator RHIDepthDesc(RHIDepthStencilState s)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 338 |
 | `RHIDescriptorAllocator` | `RHIDescriptorAllocator` | `RHIDescriptorAllocator()` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 201 |
 | `RHIDescriptorHandle` | `RHIDescriptorHandle` | `RHIDescriptorHandle(ulong n, RHIDescriptorType t)` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 59 |
 | `RHIDescriptorTable` | `RHIDescriptorTable` | `RHIDescriptorTable(ulong start, uint count, RHIDescriptorType type)` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 82 |
 | `RHIDeviceDescriptor` | `RHIDeviceDescriptor` | `RHIDeviceDescriptor()` | `YamaEngine/RHI/RHIDevice.cs` | 764 |
 | `RHIEventScope` | `RHIEventScope` | `RHIEventScope(RHICommandList cmd, string name)` | `YamaEngine/RHI/RHIDeviceExtensions.cs` | 837 |
 | `RHIFrameDescriptorAllocator` | `RHIFrameDescriptorAllocator` | `RHIFrameDescriptorAllocator(int framesInFlight = 2)` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 419 |
-| `RHIGraphicsPipelineDesc` | `RHIGraphicPipeDescriptor` | `static implicit operator RHIGraphicsPipelineDesc(RHIGraphicPipeDescriptor d)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 435 |
+| `RHIGraphicsPipelineDesc` | `RHIGraphicPipeDescriptor` | `static implicit operator RHIGraphicsPipelineDesc(RHIGraphicPipeDescriptor d)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 437 |
 | `RHIGraphicsPipelineDesc` | `RHIPipelineStateDesc` | `static implicit operator RHIGraphicsPipelineDesc(RHIPipelineStateDesc d)` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 191 |
 | `RHIInputElement` | `RHIInputElement` | `RHIInputElement(string semantic, RHIFormat format, int slot = 0, int offset = -1)` | `YamaEngine/RHI/RHICore.cs` | 771 |
 | `RHIInputElement` | `RHIInputElement` | `RHIInputElement(string semantic, int semanticIndex, RHIFormat format,` | `YamaEngine/RHI/RHICore.cs` | 778 |
-| `RHIInputLayoutDesc` | `RHIInputLayoutDesc` | `RHIInputLayoutDesc(string semantic, int index, RHIPixelFormat format, int slot = 0, int offset = -1)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 358 |
-| `RHIMaterial` | `RHIMaterial` | `RHIMaterial(string name)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 277 |
+| `RHIInputLayoutDesc` | `RHIInputLayoutDesc` | `RHIInputLayoutDesc(string semantic, int index, RHIPixelFormat format, int slot = 0, int offset = -1)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 360 |
+| `RHIMaterial` | `RHIMaterial` | `RHIMaterial(string name)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 279 |
 | `RHIPipelineStateKey` | `RHIPipelineStateKey` | `RHIPipelineStateKey(ulong hash)` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 33 |
 | `RHIPipelineStateManager` | `RHIPipelineStateManager` | `RHIPipelineStateManager(RHIDevice device)` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 257 |
-| `RHIRasterizerDesc` | `RHIRasterizerState` | `static implicit operator RHIRasterizerDesc(RHIRasterizerState s)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 304 |
+| `RHIRasterizerDesc` | `RHIRasterizerState` | `static implicit operator RHIRasterizerDesc(RHIRasterizerState s)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 306 |
 | `RHIReadbackManager` | `RHIReadbackManager` | `RHIReadbackManager(RHIDevice device, RHICopyEngine copyEngine,` | `YamaEngine/RHI/RHIReadbackManager.cs` | 164 |
 | `RHIRect` | `RHIRect` | `RHIRect(int l, int t, int r, int b)` | `YamaEngine/RHI/RHICore.cs` | 730 |
 | `RHIRenderPass` | `RHIRenderPass` | `RHIRenderPass(RHIRenderPassDesc desc)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 240 |
@@ -1074,7 +1074,7 @@
 | `RHIResourceUploader` | `RHIResourceUploader` | `RHIResourceUploader(RHIDevice device, RHICopyEngine copyEngine,` | `YamaEngine/RHI/RHIResourceUploader.cs` | 92 |
 | `RHIScissorRect` | `RHIScissorRect` | `RHIScissorRect(int l, int t, int r, int b)` | `YamaEngine/RHI/RHICore.cs` | 716 |
 | `RHIShaderBytecode` | `RHIShaderBytecode` | `RHIShaderBytecode(byte[] bytecode, string entryPoint, RHIShaderStage stage, string name = "")` | `YamaEngine/RHI/RHICore.cs` | 750 |
-| `RHITimestampQueryHeap` | `RHITimestampQueryHeap` | `RHITimestampQueryHeap(int capacity)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 269 |
+| `RHITimestampQueryHeap` | `RHITimestampQueryHeap` | `RHITimestampQueryHeap(int capacity)` | `YamaEngine/RHI/RHIMissingTypes.cs` | 271 |
 | `RHIViewport` | `RHIViewport` | `RHIViewport(float w, float h) : this(0, 0, w, h, 0, 1)` | `YamaEngine/RHI/RHICore.cs` | 702 |
 | `RHIViewport` | `RHIViewport` | `RHIViewport(float x, float y, float w, float h) : this(x, y, w, h, 0, 1)` | `YamaEngine/RHI/RHICore.cs` | 703 |
 | `RHIViewport` | `RHIViewport` | `RHIViewport(float x, float y, float w, float h, float minZ, float maxZ)` | `YamaEngine/RHI/RHICore.cs` | 704 |
@@ -1089,14 +1089,14 @@
 | `RTVFormats` | `RHIPipelineStateDesc` | `RHIFormat[]? RTVFormats` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 107 |
 | `RangeType` | `RHIRootDescriptorRange` | `RHIDescriptorRangeType RangeType` | `YamaEngine/RHI/RHICore.cs` | 1004 |
 | `Ranges` | `RHIRootDescriptorTable` | `RHIRootDescriptorRange[] Ranges` | `YamaEngine/RHI/RHICore.cs` | 999 |
-| `RasterizerState` | `RHIGraphicPipeDescriptor` | `RHIRasterizerState RasterizerState = RHIRasterizerState.Default` | `YamaEngine/RHI/RHIMissingTypes.cs` | 420 |
+| `RasterizerState` | `RHIGraphicPipeDescriptor` | `RHIRasterizerState RasterizerState = RHIRasterizerState.Default` | `YamaEngine/RHI/RHIMissingTypes.cs` | 422 |
 | `RasterizerState` | `RHIGraphicsPipelineDesc` | `RHIRasterizerDesc RasterizerState = RHIRasterizerDesc.Default` | `YamaEngine/RHI/RHICore.cs` | 802 |
 | `RasterizerState` | `RHIMeshPipelineDesc` | `RHIRasterizerDesc RasterizerState = RHIRasterizerDesc.Default` | `YamaEngine/RHI/RHICore.cs` | 909 |
 | `RasterizerState` | `RHIPipelineStateDesc` | `RHIRasterizerState? RasterizerState` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 118 |
 | `RayGenBuffer` | `RHIShaderBindingTable` | `RHIBuffer? RayGenBuffer` | `YamaEngine/Rendering/RayTracingReflections.cs` | 167 |
 | `RayGenEntry` | `RHIRayTracingPipelineDesc` | `string RayGenEntry = "RayGen"` | `YamaEngine/Rendering/RayTracingReflections.cs` | 82 |
 | `RayGenGpuVA` | `RHIShaderBindingTable` | `ulong RayGenGpuVA` | `YamaEngine/Rendering/RayTracingReflections.cs` | 173 |
-| `ReadOnly` | `RHIDepthStencilState` | `static RHIDepthStencilState ReadOnly` | `YamaEngine/RHI/RHIMissingTypes.cs` | 330 |
+| `ReadOnly` | `RHIDepthStencilState` | `static RHIDepthStencilState ReadOnly` | `YamaEngine/RHI/RHIMissingTypes.cs` | 332 |
 | `ReadOnlyDepth` | `RHIDepthStencilView` | `bool ReadOnlyDepth` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 1094 |
 | `ReadOnlyDepth` | `RenderPassDepthAttachment` | `bool ReadOnlyDepth` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 563 |
 | `ReadResources` | `RenderPassSequence` | `List<RHIResource> ReadResources` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 997 |
@@ -1129,12 +1129,12 @@
 | `RenderPassSequence` | `RenderPassSequence` | `RenderPassSequence(RHIRenderPassExecutor executor, RHIBarrierTracker barrierTracker = null)` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 906 |
 | `RenderTargetBlends` | `RHIGraphicsPipelineDesc` | `RHIRenderTargetBlend[] RenderTargetBlends = Array.Empty<RHIRenderTargetBlend>()` | `YamaEngine/RHI/RHICore.cs` | 877 |
 | `RenderTargetBlends` | `RHIPipelineStateDesc` | `RHIRenderTargetBlend[]? RenderTargetBlends` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 96 |
-| `RenderTargetFormats` | `RHIGraphicPipeDescriptor` | `RHIFormat[] RenderTargetFormats = Array.Empty<RHIFormat>()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 417 |
+| `RenderTargetFormats` | `RHIGraphicPipeDescriptor` | `RHIFormat[] RenderTargetFormats = Array.Empty<RHIFormat>()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 419 |
 | `RenderTargetFormats` | `RHIGraphicsPipelineDesc` | `RHIFormat[] RenderTargetFormats` | `YamaEngine/RHI/RHICore.cs` | 816 |
 | `RenderTargetFormats` | `RHIPipelineStateDesc` | `RHIPixelFormat[]? RenderTargetFormats` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 124 |
 | `RenderTargetWriteMask` | `RHIRenderTargetBlend` | `byte RenderTargetWriteMask` | `YamaEngine/RHI/RHICore.cs` | 320 |
 | `RenderTargets` | `RHIBlendDesc` | `RHIRenderTargetBlend[] RenderTargets` | `YamaEngine/RHI/RHICore.cs` | 265 |
-| `RenderTargets` | `RHIBlendStateDesc` | `RHIRenderTargetBlendDesc[] RenderTargets = Array.Empty<RHIRenderTargetBlendDesc>()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 383 |
+| `RenderTargets` | `RHIBlendStateDesc` | `RHIRenderTargetBlendDesc[] RenderTargets = Array.Empty<RHIRenderTargetBlendDesc>()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 385 |
 | `RequestBufferReadback` | `RHIReadbackManager` | `long RequestBufferReadback(RHIResource srcBuffer, ulong offset, ulong size)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 247 |
 | `RequestFrame` | `ReadbackType` | `ulong RequestFrame` | `YamaEngine/RHI/RHIReadbackManager.cs` | 636 |
 | `RequestId` | `ReadbackAllocation` | `long RequestId` | `YamaEngine/RHI/RHIReadbackManager.cs` | 759 |
@@ -1169,7 +1169,7 @@
 | `Return` | `CopyCommandListPool` | `void Return(CopyCommandList cmdList)` | `YamaEngine/RHI/RHICopyEngine.cs` | 1028 |
 | `Right` | `RHIRect` | `int Right` | `YamaEngine/RHI/RHICore.cs` | 727 |
 | `Right` | `RHIScissorRect` | `int Right` | `YamaEngine/RHI/RHICore.cs` | 713 |
-| `RootSignature` | `RHIComputePipeDescriptor` | `RHIRootSignatureDesc? RootSignature` | `YamaEngine/RHI/RHIMissingTypes.cs` | 495 |
+| `RootSignature` | `RHIComputePipeDescriptor` | `RHIRootSignatureDesc? RootSignature` | `YamaEngine/RHI/RHIMissingTypes.cs` | 497 |
 | `RootSignature` | `RHIComputePipelineDesc` | `RHIRootSignature? RootSignature` | `YamaEngine/RHI/RHICore.cs` | 900 |
 | `RootSignature` | `RHIGraphicsPipelineDesc` | `RHIRootSignature? RootSignature` | `YamaEngine/RHI/RHICore.cs` | 812 |
 | `RootSignature` | `RHIMeshPipelineDesc` | `RHIRootSignature? RootSignature` | `YamaEngine/RHI/RHICore.cs` | 914 |
@@ -1194,9 +1194,9 @@
 | `SaveScreenshot` | `RHIReadbackManager` | `bool SaveScreenshot(long requestId, string filePath)` | `YamaEngine/RHI/RHIReadbackManager.cs` | 524 |
 | `Scope` | `RenderPassExecutorExtensions` | `static RenderPassScope Scope(this RHIRenderPassExecutor executor, RHIRenderPassDesc desc)` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 878 |
 | `SemanticIndex` | `RHIInputElement` | `int SemanticIndex` | `YamaEngine/RHI/RHICore.cs` | 764 |
-| `SemanticIndex` | `RHIInputLayoutDesc` | `int SemanticIndex` | `YamaEngine/RHI/RHIMissingTypes.cs` | 353 |
+| `SemanticIndex` | `RHIInputLayoutDesc` | `int SemanticIndex` | `YamaEngine/RHI/RHIMissingTypes.cs` | 355 |
 | `SemanticName` | `RHIInputElement` | `string SemanticName` | `YamaEngine/RHI/RHICore.cs` | 763 |
-| `SemanticName` | `RHIInputLayoutDesc` | `string SemanticName` | `YamaEngine/RHI/RHIMissingTypes.cs` | 352 |
+| `SemanticName` | `RHIInputLayoutDesc` | `string SemanticName` | `YamaEngine/RHI/RHIMissingTypes.cs` | 354 |
 | `SetAccelerationStructure` | `RHICommandList` | `virtual void SetAccelerationStructure(uint rootParameterIndex, object accel)` | `YamaEngine/RHI/RHIDevice.cs` | 250 |
 | `SetAdditiveBlend` | `RHIPipelineStateBuilder` | `RHIPipelineStateBuilder SetAdditiveBlend()` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 559 |
 | `SetAlphaBlend` | `RHIPipelineStateBuilder` | `RHIPipelineStateBuilder SetAlphaBlend()` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 542 |
@@ -1353,8 +1353,8 @@
 | `SlopeScaledDepthBias` | `RHIGraphicsPipelineDesc` | `float SlopeScaledDepthBias` | `YamaEngine/RHI/RHICore.cs` | 886 |
 | `SlopeScaledDepthBias` | `RHIPipelineStateDesc` | `float SlopeScaledDepthBias = 0` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 87 |
 | `SlopeScaledDepthBias` | `RHIRasterizerDesc` | `float SlopeScaledDepthBias` | `YamaEngine/RHI/RHICore.cs` | 435 |
-| `SlopeScaledDepthBias` | `RHIRasterizerState` | `float SlopeScaledDepthBias` | `YamaEngine/RHI/RHIMissingTypes.cs` | 292 |
-| `SlopeScaledDepthBias` | `RHIRasterizerStateDesc` | `float SlopeScaledDepthBias` | `YamaEngine/RHI/RHIMissingTypes.cs` | 393 |
+| `SlopeScaledDepthBias` | `RHIRasterizerState` | `float SlopeScaledDepthBias` | `YamaEngine/RHI/RHIMissingTypes.cs` | 294 |
+| `SlopeScaledDepthBias` | `RHIRasterizerStateDesc` | `float SlopeScaledDepthBias` | `YamaEngine/RHI/RHIMissingTypes.cs` | 395 |
 | `Slot` | `RHIDescriptorBinding` | `uint Slot` | `YamaEngine/RHI/RHIDescriptorAllocator.cs` | 396 |
 | `Source` | `RHIShaderDesc` | `string Source` | `YamaEngine/RHI/RHIMissingTypes.cs` | 248 |
 | `SourceState` | `RHIBarrier` | `RHIResourceState SourceState` | `YamaEngine/RHI/RHIBarrierTracker.cs` | 923 |
@@ -1363,9 +1363,9 @@
 | `SrcArraySlice` | `RHICopyEngine` | `int SrcMip, SrcArraySlice` | `YamaEngine/RHI/RHICopyEngine.cs` | 738 |
 | `SrcArraySlice` | `ReadbackType` | `int SrcMip, SrcArraySlice` | `YamaEngine/RHI/RHIReadbackManager.cs` | 631 |
 | `SrcBlend` | `RHIRenderTargetBlend` | `RHIBlend SrcBlend` | `YamaEngine/RHI/RHICore.cs` | 314 |
-| `SrcBlend` | `RHIRenderTargetBlendDesc` | `RHIBlendOp SrcBlend` | `YamaEngine/RHI/RHIMissingTypes.cs` | 369 |
+| `SrcBlend` | `RHIRenderTargetBlendDesc` | `RHIBlendOp SrcBlend` | `YamaEngine/RHI/RHIMissingTypes.cs` | 371 |
 | `SrcBlendAlpha` | `RHIRenderTargetBlend` | `RHIBlend SrcBlendAlpha` | `YamaEngine/RHI/RHICore.cs` | 317 |
-| `SrcBlendAlpha` | `RHIRenderTargetBlendDesc` | `RHIBlendOp SrcBlendAlpha` | `YamaEngine/RHI/RHIMissingTypes.cs` | 372 |
+| `SrcBlendAlpha` | `RHIRenderTargetBlendDesc` | `RHIBlendOp SrcBlendAlpha` | `YamaEngine/RHI/RHIMissingTypes.cs` | 374 |
 | `SrcOffset` | `RHICopyEngine` | `ulong SrcOffset` | `YamaEngine/RHI/RHICopyEngine.cs` | 734 |
 | `SrcOffset` | `ReadbackType` | `ulong SrcOffset` | `YamaEngine/RHI/RHIReadbackManager.cs` | 630 |
 | `SrcResource` | `RHICopyEngine` | `RHIResource SrcResource` | `YamaEngine/RHI/RHICopyEngine.cs` | 731 |
@@ -1395,8 +1395,8 @@
 | `StencilDepthFailOp` | `RHIStencilOpDesc` | `RHIStencilOp StencilDepthFailOp` | `YamaEngine/RHI/RHICore.cs` | 1104 |
 | `StencilEnable` | `RHIDepthDesc` | `bool StencilEnable` | `YamaEngine/RHI/RHICore.cs` | 409 |
 | `StencilEnable` | `RHIDepthStencilDesc` | `bool StencilEnable` | `YamaEngine/RHI/RHICore.cs` | 343 |
-| `StencilEnable` | `RHIDepthStencilState` | `bool StencilEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 325 |
-| `StencilEnable` | `RHIDepthStencilStateDesc` | `bool StencilEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 403 |
+| `StencilEnable` | `RHIDepthStencilState` | `bool StencilEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 327 |
+| `StencilEnable` | `RHIDepthStencilStateDesc` | `bool StencilEnable` | `YamaEngine/RHI/RHIMissingTypes.cs` | 405 |
 | `StencilEnable` | `RHIGraphicsPipelineDesc` | `bool StencilEnable` | `YamaEngine/RHI/RHICore.cs` | 881 |
 | `StencilEnable` | `RHIPipelineStateDesc` | `bool StencilEnable = false` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 102 |
 | `StencilFailOp` | `RHIDepthStencilOp` | `RHIStencilOp StencilFailOp` | `YamaEngine/RHI/RHICore.cs` | 389 |
@@ -1583,13 +1583,13 @@
 | `Version` | `RHIDeviceExtensionsVersion` | `const string Version = "1.0.0"` | `YamaEngine/RHI/RHIDeviceExtensions.cs` | 851 |
 | `Version` | `RHIPipelineStateManagerVersion` | `const string Version = "1.0.0"` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 588 |
 | `Version` | `RHIResourceTrackerVersion` | `const string Version = "1.0.0"` | `YamaEngine/RHI/RHIResourceTracker.cs` | 552 |
-| `VertexBuffer` | `RHIMesh` | `RHIBuffer? VertexBuffer` | `YamaEngine/RHI/RHIMissingTypes.cs` | 536 |
-| `VertexCount` | `RHIMesh` | `int VertexCount` | `YamaEngine/RHI/RHIMissingTypes.cs` | 539 |
-| `VertexShader` | `RHIGraphicPipeDescriptor` | `RHIShader? VertexShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 410 |
+| `VertexBuffer` | `RHIMesh` | `RHIBuffer? VertexBuffer` | `YamaEngine/RHI/RHIMissingTypes.cs` | 538 |
+| `VertexCount` | `RHIMesh` | `int VertexCount` | `YamaEngine/RHI/RHIMissingTypes.cs` | 541 |
+| `VertexShader` | `RHIGraphicPipeDescriptor` | `RHIShader? VertexShader` | `YamaEngine/RHI/RHIMissingTypes.cs` | 412 |
 | `VertexShader` | `RHIGraphicsPipelineDesc` | `RHIShader? VertexShader` | `YamaEngine/RHI/RHICore.cs` | 796 |
 | `VertexShader` | `RHIPipelineStateDesc` | `RHIShader? VertexShader` | `YamaEngine/RHI/RHIPipelineStateManager.cs` | 67 |
-| `VertexStride` | `RHIMesh` | `int VertexStride` | `YamaEngine/RHI/RHIMissingTypes.cs` | 538 |
-| `ViewDimension` | `RHIDSVDesc` | `RHIDSVDimension ViewDimension` | `YamaEngine/RHI/RHIMissingTypes.cs` | 528 |
+| `VertexStride` | `RHIMesh` | `int VertexStride` | `YamaEngine/RHI/RHIMissingTypes.cs` | 540 |
+| `ViewDimension` | `RHIDSVDesc` | `RHIDSVDimension ViewDimension` | `YamaEngine/RHI/RHIMissingTypes.cs` | 530 |
 | `ViewDimension` | `RHISRVDesc` | `RHISRVDimension ViewDimension` | `YamaEngine/RHI/RHICore.cs` | 957 |
 | `Wait` | `RHICommandQueue` | `abstract void Wait(RHIFence fence, ulong value)` | `YamaEngine/RHI/RHIDevice.cs` | 133 |
 | `Wait` | `RHIFence` | `abstract void Wait(ulong value, uint timeoutMs = uint.MaxValue)` | `YamaEngine/RHI/RHIDevice.cs` | 97 |
@@ -1611,7 +1611,7 @@
 | `Width` | `TextureCopyFootprint` | `int Width` | `YamaEngine/RHI/RHICopyEngine.cs` | 1260 |
 | `Windowed` | `RHISwapChainDesc` | `bool Windowed` | `YamaEngine/RHI/RHICore.cs` | 1062 |
 | `Wireframe` | `RHIRasterizerDesc` | `static RHIRasterizerDesc Wireframe` | `YamaEngine/RHI/RHICore.cs` | 456 |
-| `WriteMask` | `RHIRenderTargetBlendDesc` | `RHIColorWriteMask WriteMask` | `YamaEngine/RHI/RHIMissingTypes.cs` | 375 |
+| `WriteMask` | `RHIRenderTargetBlendDesc` | `RHIColorWriteMask WriteMask` | `YamaEngine/RHI/RHIMissingTypes.cs` | 377 |
 | `Writes` | `RenderPassSequence` | `RenderPassSequence Writes(RHIResource resource)` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 936 |
 | `WrittenResources` | `RenderPassSequence` | `List<RHIResource> WrittenResources` | `YamaEngine/RHI/RHIRenderPassBuilder.cs` | 998 |
 | `X` | `RHIRect` | `int X` | `YamaEngine/RHI/RHICore.cs` | 733 |
@@ -1627,7 +1627,7 @@
 | `destOffsetIn32BitValues` | `RHICommandList` | `virtual void SetGraphicsRoot32BitConstants<T>(uint rootParameterIndex, ref T data, uint destOffsetIn32BitValues = 0) where T : struct` | `YamaEngine/RHI/RHIDevice.cs` | 256 |
 | `destOffsetIn32BitValues` | `RHICommandList` | `virtual void SetComputeRoot32BitConstants<T>(uint rootParameterIndex, ref T data, uint destOffsetIn32BitValues = 0) where T : struct` | `YamaEngine/RHI/RHIDevice.cs` | 258 |
 | `dstOffset` | `RHICopyEngine` | `void UploadToBuffer<T>(RHIResource dstBuffer, ulong dstOffset,` | `YamaEngine/RHI/RHICopyEngine.cs` | 207 |
-| `new` | `RHIDepthStencilState` | `RHIStencilOpDesc BackFace = new()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 327 |
+| `new` | `RHIDepthStencilState` | `RHIStencilOpDesc BackFace = new()` | `YamaEngine/RHI/RHIMissingTypes.cs` | 329 |
 | `new` | `RHIGraphicsPipelineDesc` | `RHIStencilOpDesc BackFace = new()` | `YamaEngine/RHI/RHICore.cs` | 883 |
 | `new` | `RHISamplerDesc` | `static readonly RHISamplerDesc LinearClamp = new()` | `YamaEngine/RHI/RHICore.cs` | 503 |
 | `new` | `RHIShaderBindingTableDesc` | `RHISBTEntry RayGen = new()` | `YamaEngine/Rendering/RayTracingReflections.cs` | 146 |
@@ -1640,8 +1640,8 @@
 | `struct` | `RHICommandList` | `virtual void UpdateSubresources<T>(RHIResource dst, int subresource, T[] data) where T : struct` | `YamaEngine/RHI/RHIDevice.cs` | 163 |
 | `struct` | `RHICommandList` | `abstract unsafe void SetGraphicsRoot32BitConstants<T>(uint rootParameterIndex, uint num32BitValues, in T data, uint destOffsetIn32BitValues) where T : struct` | `YamaEngine/RHI/RHIDevice.cs` | 253 |
 | `struct` | `RHICommandList` | `abstract unsafe void SetComputeRoot32BitConstants<T>(uint rootParameterIndex, uint num32BitValues, in T data, uint destOffsetIn32BitValues) where T : struct` | `YamaEngine/RHI/RHIDevice.cs` | 254 |
-| `struct` | `RHIConstantBuffer` | `void UpdateData<T>(ref T data) where T : struct` | `YamaEngine/RHI/RHIMissingTypes.cs` | 508 |
-| `struct` | `RHIConstantBuffer` | `void UpdateData<T>(T data) where T : struct` | `YamaEngine/RHI/RHIMissingTypes.cs` | 510 |
+| `struct` | `RHIConstantBuffer` | `void UpdateData<T>(ref T data) where T : struct` | `YamaEngine/RHI/RHIMissingTypes.cs` | 510 |
+| `struct` | `RHIConstantBuffer` | `void UpdateData<T>(T data) where T : struct` | `YamaEngine/RHI/RHIMissingTypes.cs` | 512 |
 | `struct` | `RHICopyEngine` | `void UploadToBuffer<T>(RHIResource dstBuffer, ulong dstOffset, in T data) where T : struct` | `YamaEngine/RHI/RHICopyEngine.cs` | 218 |
 | `struct` | `RHIDeviceImmediateExtensions` | `static void SetConstantBuffer<T>(this RHIDevice d, int slot, RHIConstantBuffer<T> buffer) where T : struct` | `YamaEngine/RHI/RHIDeviceImmediateExtensions.cs` | 71 |
 | `struct` | `RHIDeviceImmediateExtensions` | `static void SetRootConstantBuffer<T>(this RHIDevice d, int slot, RHIConstantBuffer<T> buffer) where T : struct` | `YamaEngine/RHI/RHIDeviceImmediateExtensions.cs` | 73 |

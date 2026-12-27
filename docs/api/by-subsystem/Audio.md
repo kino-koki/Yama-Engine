@@ -11,7 +11,7 @@
 | 类型声明 | 389 |
 | 公开/受保护成员 | 2916 |
 | 带 XML/行注释的类型 | 329 |
-| 源码行数（含注释与空行） | 32476 |
+| 源码行数（含注释与空行） | 32474 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -5321,7 +5321,7 @@
 
 ### 源文件 `YamaEngine/Audio/AudioSyncSystem.cs`
 
-该文件 765 行；下列 15 个类型声明。
+该文件 763 行；下列 15 个类型声明。
 文件级 using（2）：`System`, `System.Collections.Generic`
 
 #### `YamaEngine.Audio.SyncMarkerType`
@@ -5400,19 +5400,19 @@
 | `event BeatCallback? OnBeat` | 153 |  |
 | `event Action<int, int, double>? OnBar;  // (bar, beat, time)` | 154 |  |
 | `event Action? OnBeatMissed` | 155 |  |
-| `AudioBeatTracker()` | 161 |  |
-| `void SetBPM(float bpm)` | 164 | summary>设置速度。</summary> |
-| `void Reset()` | 174 | summary>重置。</summary> |
-| `void SetPosition(double timeSeconds)` | 185 | summary>手动设置位置。</summary> |
-| `void Update(double deltaTime)` | 197 | summary>每帧更新。</summary> |
-| `(int bar, int beat, double time) GetBeatInfo(double time)` | 220 | summary>获取指定时间对应的拍号信息。</summary> |
-| `double GetTimeToNextBeat()` | 229 | summary>获取从当前时间到下一拍的时间。</summary> |
-| `double GetTimeToNextBar()` | 237 | summary>获取从当前时间到下一小节的时间。</summary> |
+| `AudioBeatTracker()` | 160 |  |
+| `void SetBPM(float bpm)` | 163 | summary>设置速度。</summary> |
+| `void Reset()` | 173 | summary>重置。</summary> |
+| `void SetPosition(double timeSeconds)` | 183 | summary>手动设置位置。</summary> |
+| `void Update(double deltaTime)` | 195 | summary>每帧更新。</summary> |
+| `(int bar, int beat, double time) GetBeatInfo(double time)` | 218 | summary>获取指定时间对应的拍号信息。</summary> |
+| `double GetTimeToNextBeat()` | 227 | summary>获取从当前时间到下一拍的时间。</summary> |
+| `double GetTimeToNextBar()` | 235 | summary>获取从当前时间到下一小节的时间。</summary> |
 
 #### `YamaEngine.Audio.TempoChangeEvent`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:252`
+- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:250`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Audio`
@@ -5420,15 +5420,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `double TimePosition` | 255 | summary>变化时间位置 (秒)。</summary> |
-| `float BPM` | 258 | summary>新的 BPM。</summary> |
-| `int Numerator` | 261 | summary>拍号分子。</summary> |
-| `int Denominator` | 264 | summary>拍号分母。</summary> |
+| `double TimePosition` | 253 | summary>变化时间位置 (秒)。</summary> |
+| `float BPM` | 256 | summary>新的 BPM。</summary> |
+| `int Numerator` | 259 | summary>拍号分子。</summary> |
+| `int Denominator` | 262 | summary>拍号分母。</summary> |
 
 #### `YamaEngine.Audio.AudioTempoMap`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:268`
+- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:266`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Audio`
@@ -5436,19 +5436,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float DefaultBPM` | 271 | summary>全局默认 BPM。</summary> |
-| `int DefaultNumerator` | 274 | summary>全局默认拍号分子。</summary> |
-| `int DefaultDenominator` | 277 | summary>全局默认拍号分母。</summary> |
-| `List<TempoChangeEvent> TempoChanges` | 280 | summary>速度变化事件列表 (按时间排序)。</summary> |
-| `void AddTempoChange(double timePosition, float bpm, int numerator = 4, int denominator = 4)` | 283 | summary>添加速度变化事件。</summary> |
-| `float GetBPMAt(double time)` | 297 | summary>获取指定时间的 BPM。</summary> |
-| `(int numerator, int denominator) GetTimeSignatureAt(double time)` | 311 | summary>获取指定时间的拍号。</summary> |
-| `double CalculateBeatRange(double start, double end)` | 327 | summary>计算从 start 到 end 的节拍数 (考虑 BPM 变化)。</summary> |
+| `float DefaultBPM` | 269 | summary>全局默认 BPM。</summary> |
+| `int DefaultNumerator` | 272 | summary>全局默认拍号分子。</summary> |
+| `int DefaultDenominator` | 275 | summary>全局默认拍号分母。</summary> |
+| `List<TempoChangeEvent> TempoChanges` | 278 | summary>速度变化事件列表 (按时间排序)。</summary> |
+| `void AddTempoChange(double timePosition, float bpm, int numerator = 4, int denominator = 4)` | 281 | summary>添加速度变化事件。</summary> |
+| `float GetBPMAt(double time)` | 295 | summary>获取指定时间的 BPM。</summary> |
+| `(int numerator, int denominator) GetTimeSignatureAt(double time)` | 309 | summary>获取指定时间的拍号。</summary> |
+| `double CalculateBeatRange(double start, double end)` | 325 | summary>计算从 start 到 end 的节拍数 (考虑 BPM 变化)。</summary> |
 
 #### `YamaEngine.Audio.TimelineEvent`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:357`
+- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:355`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Audio`
@@ -5456,16 +5456,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `double TriggerTime` | 360 | summary>触发时间 (秒)。</summary> |
-| `AudioSyncMarker? Marker` | 363 | summary>关联的标记。</summary> |
-| `Action<double>? Action` | 366 | summary>回调动作。</summary> |
-| `bool Fired` | 369 | summary>是否已触发。</summary> |
-| `bool LoopTrigger` | 372 | summary>是否循环触发 (每次播放到此处都触发)。</summary> |
+| `double TriggerTime` | 358 | summary>触发时间 (秒)。</summary> |
+| `AudioSyncMarker? Marker` | 361 | summary>关联的标记。</summary> |
+| `Action<double>? Action` | 364 | summary>回调动作。</summary> |
+| `bool Fired` | 367 | summary>是否已触发。</summary> |
+| `bool LoopTrigger` | 370 | summary>是否循环触发 (每次播放到此处都触发)。</summary> |
 
 #### `YamaEngine.Audio.AudioTimeline`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:376`
+- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:374`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：13
 - 命名空间：`YamaEngine.Audio`
@@ -5473,24 +5473,24 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 379 | summary>时间线名称。</summary> |
-| `List<TimelineEvent> Events` | 382 | summary>时间线上的事件列表。</summary> |
-| `double CurrentTime` | 385 | summary>当前播放位置 (秒)。</summary> |
-| `double Duration` | 388 | summary>时长 (秒)。</summary> |
-| `bool Looping` | 391 | summary>是否循环播放。</summary> |
-| `bool IsPlaying` | 394 | summary>是否正在播放。</summary> |
-| `event Action? OnComplete` | 397 | summary>时间线完成回调。</summary> |
-| `void AddEvent(double triggerTime, Action<double> action, AudioSyncMarker? marker = null)` | 400 | summary>添加事件。</summary> |
-| `void Update(double deltaTime)` | 413 | summary>每帧更新。</summary> |
-| `void Play()` | 447 | summary>播放。</summary> |
-| `void Stop()` | 453 | summary>停止。</summary> |
-| `void Reset()` | 460 | summary>重置所有事件的触发状态。</summary> |
-| `TimelineEvent? GetNextEvent(double afterTime)` | 468 | summary>查找指定时间之后的下一个事件。</summary> |
+| `string Name` | 377 | summary>时间线名称。</summary> |
+| `List<TimelineEvent> Events` | 380 | summary>时间线上的事件列表。</summary> |
+| `double CurrentTime` | 383 | summary>当前播放位置 (秒)。</summary> |
+| `double Duration` | 386 | summary>时长 (秒)。</summary> |
+| `bool Looping` | 389 | summary>是否循环播放。</summary> |
+| `bool IsPlaying` | 392 | summary>是否正在播放。</summary> |
+| `event Action? OnComplete` | 395 | summary>时间线完成回调。</summary> |
+| `void AddEvent(double triggerTime, Action<double> action, AudioSyncMarker? marker = null)` | 398 | summary>添加事件。</summary> |
+| `void Update(double deltaTime)` | 411 | summary>每帧更新。</summary> |
+| `void Play()` | 445 | summary>播放。</summary> |
+| `void Stop()` | 451 | summary>停止。</summary> |
+| `void Reset()` | 458 | summary>重置所有事件的触发状态。</summary> |
+| `TimelineEvent? GetNextEvent(double afterTime)` | 466 | summary>查找指定时间之后的下一个事件。</summary> |
 
 #### `YamaEngine.Audio.SyncCallbackType`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:484`
+- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:482`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Audio`
@@ -5499,7 +5499,7 @@
 #### `YamaEngine.Audio.SyncCallbackEntry`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:495`
+- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:493`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Audio`
@@ -5507,16 +5507,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `SyncCallbackType Type` | 498 | summary>回调类型。</summary> |
-| `string? Filter` | 501 | summary>筛选条件 (如标记名称, Beat 编号等)。</summary> |
-| `Action<double, string>? Callback` | 504 | summary>回调函数。</summary> |
-| `bool Once` | 507 | summary>是否只触发一次。</summary> |
-| `bool Fired` | 510 | summary>是否已触发 (仅 Once 模式有效)。</summary> |
+| `SyncCallbackType Type` | 496 | summary>回调类型。</summary> |
+| `string? Filter` | 499 | summary>筛选条件 (如标记名称, Beat 编号等)。</summary> |
+| `Action<double, string>? Callback` | 502 | summary>回调函数。</summary> |
+| `bool Once` | 505 | summary>是否只触发一次。</summary> |
+| `bool Fired` | 508 | summary>是否已触发 (仅 Once 模式有效)。</summary> |
 
 #### `YamaEngine.Audio.AudioSyncCallbackManager`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:514`
+- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:512`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Audio`
@@ -5524,15 +5524,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `void Register(SyncCallbackType type, Action<double, string> callback, string? filter = null, bool once = false)` | 519 | summary>注册回调。</summary> |
-| `void Fire(SyncCallbackType type, double time, string info = "")` | 531 | summary>触发指定类型的回调。</summary> |
-| `void Clear()` | 550 | summary>清除所有回调。</summary> |
-| `void ClearByType(SyncCallbackType type)` | 556 | summary>按类型清除。</summary> |
+| `void Register(SyncCallbackType type, Action<double, string> callback, string? filter = null, bool once = false)` | 517 | summary>注册回调。</summary> |
+| `void Fire(SyncCallbackType type, double time, string info = "")` | 529 | summary>触发指定类型的回调。</summary> |
+| `void Clear()` | 548 | summary>清除所有回调。</summary> |
+| `void ClearByType(SyncCallbackType type)` | 554 | summary>按类型清除。</summary> |
 
 #### `YamaEngine.Audio.MIDISync`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:567`
+- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:565`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.Audio`
@@ -5540,26 +5540,26 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `MIDIClockMode ClockMode` | 570 | summary>时钟模式。</summary> |
-| `const int PPQN = 24` | 573 | summary>MIDI 时钟速率 (24 PPQ - 每四分音符 24 个时钟)。</summary> |
-| `float CurrentBPM` | 576 | summary>当前 BPM (通过 MIDI 同步)。</summary> |
-| `int SongPosition` | 579 | summary>SPP (Song Position Pointer, 以 16 分音符为单位)。</summary> |
-| `event Action? OnStart` | 585 | summary>MIDI Start 回调。</summary> |
-| `event Action? OnStop` | 588 | summary>MIDI Stop 回调。</summary> |
-| `event Action? OnContinue` | 591 | summary>MIDI Continue 回调。</summary> |
-| `event Action? OnClockTick` | 594 | summary>MIDI 时钟 Tick 回调。</summary> |
-| `event Action<int>? OnSongPositionPointer` | 597 | summary>SPP 变更回调。</summary> |
-| `void HandleStart()` | 600 | summary>处理 MIDI Start 消息。</summary> |
-| `void HandleStop()` | 608 | summary>处理 MIDI Stop 消息。</summary> |
-| `void HandleContinue()` | 614 | summary>处理 MIDI Continue 消息。</summary> |
-| `void HandleClockTick()` | 620 | summary>处理 MIDI Clock Tick。</summary> |
-| `void HandleSPP(int position)` | 632 | summary>处理 Song Position Pointer。</summary> |
-| `void UpdateBPMFromClockInterval(double secondsPerClock)` | 640 | summary>通过 MIDI 时钟间隔计算 BPM。</summary> |
+| `MIDIClockMode ClockMode` | 568 | summary>时钟模式。</summary> |
+| `const int PPQN = 24` | 571 | summary>MIDI 时钟速率 (24 PPQ - 每四分音符 24 个时钟)。</summary> |
+| `float CurrentBPM` | 574 | summary>当前 BPM (通过 MIDI 同步)。</summary> |
+| `int SongPosition` | 577 | summary>SPP (Song Position Pointer, 以 16 分音符为单位)。</summary> |
+| `event Action? OnStart` | 583 | summary>MIDI Start 回调。</summary> |
+| `event Action? OnStop` | 586 | summary>MIDI Stop 回调。</summary> |
+| `event Action? OnContinue` | 589 | summary>MIDI Continue 回调。</summary> |
+| `event Action? OnClockTick` | 592 | summary>MIDI 时钟 Tick 回调。</summary> |
+| `event Action<int>? OnSongPositionPointer` | 595 | summary>SPP 变更回调。</summary> |
+| `void HandleStart()` | 598 | summary>处理 MIDI Start 消息。</summary> |
+| `void HandleStop()` | 606 | summary>处理 MIDI Stop 消息。</summary> |
+| `void HandleContinue()` | 612 | summary>处理 MIDI Continue 消息。</summary> |
+| `void HandleClockTick()` | 618 | summary>处理 MIDI Clock Tick。</summary> |
+| `void HandleSPP(int position)` | 630 | summary>处理 Song Position Pointer。</summary> |
+| `void UpdateBPMFromClockInterval(double secondsPerClock)` | 638 | summary>通过 MIDI 时钟间隔计算 BPM。</summary> |
 
 #### `YamaEngine.Audio.SMPTETimeCode`
 
 - 类别：`public readonly struct`
-- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:652`
+- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:650`
 - 继承/泛型尾缀：`: IEquatable<SMPTETimeCode>`
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Audio`
@@ -5567,23 +5567,23 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `readonly int Hours` | 655 | summary>小时。</summary> |
-| `readonly int Minutes` | 657 | summary>分钟。</summary> |
-| `readonly int Seconds` | 659 | summary>秒。</summary> |
-| `readonly int Frames` | 661 | summary>帧。</summary> |
-| `SMPTETimeCode(int hours, int minutes, int seconds, int frames)` | 663 |  |
-| `long ToTotalFrames(SMPTEFormat format)` | 669 | summary>转换为总帧数。</summary> |
-| `double ToTotalSeconds(SMPTEFormat format)` | 676 | summary>转换为总秒数。</summary> |
-| `static SMPTETimeCode FromTotalFrames(long totalFrames, SMPTEFormat format)` | 682 | summary>从总帧数创建。</summary> |
-| `override string ToString()` | 694 |  |
-| `bool Equals(SMPTETimeCode other)` | 699 |  |
-| `override bool Equals(object? obj)` | 702 |  |
-| `override int GetHashCode()` | 703 |  |
+| `readonly int Hours` | 653 | summary>小时。</summary> |
+| `readonly int Minutes` | 655 | summary>分钟。</summary> |
+| `readonly int Seconds` | 657 | summary>秒。</summary> |
+| `readonly int Frames` | 659 | summary>帧。</summary> |
+| `SMPTETimeCode(int hours, int minutes, int seconds, int frames)` | 661 |  |
+| `long ToTotalFrames(SMPTEFormat format)` | 667 | summary>转换为总帧数。</summary> |
+| `double ToTotalSeconds(SMPTEFormat format)` | 674 | summary>转换为总秒数。</summary> |
+| `static SMPTETimeCode FromTotalFrames(long totalFrames, SMPTEFormat format)` | 680 | summary>从总帧数创建。</summary> |
+| `override string ToString()` | 692 |  |
+| `bool Equals(SMPTETimeCode other)` | 697 |  |
+| `override bool Equals(object? obj)` | 700 |  |
+| `override int GetHashCode()` | 701 |  |
 
 #### `YamaEngine.Audio.SMPTEClock`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:717`
+- 声明位置：`YamaEngine/Audio/AudioSyncSystem.cs:715`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Audio`
@@ -5591,14 +5591,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `SMPTEFormat Format` | 720 | summary>时间码格式。</summary> |
-| `SMPTETimeCode CurrentTimeCode` | 723 | summary>当前时间码。</summary> |
-| `bool IsRunning` | 726 | summary>是否正在运行。</summary> |
-| `float FPS` | 729 | summary>帧率。</summary> |
-| `void Start(SMPTETimeCode startTimeCode)` | 734 | summary>开始。</summary> |
-| `void Stop()` | 742 | summary>停止。</summary> |
-| `void Update(double deltaTime)` | 748 | summary>每帧更新。</summary> |
-| `static SMPTETimeCode FromSeconds(double seconds, SMPTEFormat format)` | 758 | summary>从秒数创建 SMPTE 时间码。</summary> |
+| `SMPTEFormat Format` | 718 | summary>时间码格式。</summary> |
+| `SMPTETimeCode CurrentTimeCode` | 721 | summary>当前时间码。</summary> |
+| `bool IsRunning` | 724 | summary>是否正在运行。</summary> |
+| `float FPS` | 727 | summary>帧率。</summary> |
+| `void Start(SMPTETimeCode startTimeCode)` | 732 | summary>开始。</summary> |
+| `void Stop()` | 740 | summary>停止。</summary> |
+| `void Update(double deltaTime)` | 746 | summary>每帧更新。</summary> |
+| `static SMPTETimeCode FromSeconds(double seconds, SMPTEFormat format)` | 756 | summary>从秒数创建 SMPTE 时间码。</summary> |
 
 ### 源文件 `YamaEngine/Audio/AudioSynthReal.cs`
 

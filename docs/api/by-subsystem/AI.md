@@ -11,7 +11,7 @@
 | 类型声明 | 595 |
 | 公开/受保护成员 | 4034 |
 | 带 XML/行注释的类型 | 526 |
-| 源码行数（含注释与空行） | 40079 |
+| 源码行数（含注释与空行） | 40076 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -2667,7 +2667,7 @@
 
 ### 源文件 `YamaEngine/AI/CrowdSimulationReal.cs`
 
-该文件 1290 行；下列 10 个类型声明。
+该文件 1287 行；下列 10 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Text`
 
 #### `YamaEngine.AI.ORCAPlane`
@@ -2775,24 +2775,24 @@
 | `float MaxSpeed` | 193 |  |
 | `List<RVOAgent> Agents` | 195 |  |
 | `List<RVOObstacle> Obstacles` | 196 |  |
-| `RVOSimulator()` | 204 |  |
-| `RVOSimulator(float worldSize)` | 206 |  |
-| `int AddAgent(Vector3 position, float radius = 0.3f, float maxSpeed = 3.0f)` | 213 | summary>添加代理</summary> |
-| `int AddAgent(RVOAgent agent)` | 222 | summary>添加已有代理</summary> |
-| `void RemoveAgent(int id)` | 233 | summary>移除代理</summary> |
-| `void AddObstacle(Vector2 a, Vector2 b)` | 242 | summary>添加障碍物 (线段)</summary> |
-| `void AddObstacle(Vector3 a, Vector3 b)` | 251 | summary>添加障碍物 (3D点)</summary> |
-| `void ClearObstacles()` | 257 | summary>清除所有障碍物</summary> |
-| `void ComputeORCAPlanes()` | 362 | summary> |
-| `Vector2 SolveLinearProgram(List<ORCAPlane> constraints, Vector2 preferredVelocity, float maxSpeed)` | 493 | summary> |
-| `void Step(float dt)` | 668 | summary> |
-| `void SetDefaults(float agentRadius, float maxSpeed, float timeHorizon)` | 724 | summary>设置全局默认值</summary> |
-| `int GetAgentCount()` | 732 | summary>获取代理数量</summary> |
+| `RVOSimulator()` | 203 |  |
+| `RVOSimulator(float worldSize)` | 205 |  |
+| `int AddAgent(Vector3 position, float radius = 0.3f, float maxSpeed = 3.0f)` | 212 | summary>添加代理</summary> |
+| `int AddAgent(RVOAgent agent)` | 221 | summary>添加已有代理</summary> |
+| `void RemoveAgent(int id)` | 232 | summary>移除代理</summary> |
+| `void AddObstacle(Vector2 a, Vector2 b)` | 241 | summary>添加障碍物 (线段)</summary> |
+| `void AddObstacle(Vector3 a, Vector3 b)` | 249 | summary>添加障碍物 (3D点)</summary> |
+| `void ClearObstacles()` | 255 | summary>清除所有障碍物</summary> |
+| `void ComputeORCAPlanes()` | 359 | summary> |
+| `Vector2 SolveLinearProgram(List<ORCAPlane> constraints, Vector2 preferredVelocity, float maxSpeed)` | 490 | summary> |
+| `void Step(float dt)` | 665 | summary> |
+| `void SetDefaults(float agentRadius, float maxSpeed, float timeHorizon)` | 721 | summary>设置全局默认值</summary> |
+| `int GetAgentCount()` | 729 | summary>获取代理数量</summary> |
 
 #### `YamaEngine.AI.KaptchaAgent`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:749`
+- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:746`
 - 继承/泛型尾缀：`: RVOAgent`
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.AI`
@@ -2800,18 +2800,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float LookAheadTime` | 751 |  |
-| `float PersonalSpace` | 752 |  |
-| `float RelaxationTime` | 753 |  |
-| `KaptchaAgent() : base()` | 755 |  |
-| `KaptchaAgent(int id, Vector3 position, float radius = 0.3f, float maxSpeed = 3.0f)` | 757 |  |
-| `float ComputeDT(RVOAgent agent, float dt)` | 763 | summary>Kaptcha DT计算: 计算动力学时间 (与RVO共享基础)</summary> |
-| `Vector3 ComputeAvoidanceForce(List<RVOAgent> neighbors)` | 771 | summary>计算Kaptcha避障力</summary> |
+| `float LookAheadTime` | 748 |  |
+| `float PersonalSpace` | 749 |  |
+| `float RelaxationTime` | 750 |  |
+| `KaptchaAgent() : base()` | 752 |  |
+| `KaptchaAgent(int id, Vector3 position, float radius = 0.3f, float maxSpeed = 3.0f)` | 754 |  |
+| `float ComputeDT(RVOAgent agent, float dt)` | 760 | summary>Kaptcha DT计算: 计算动力学时间 (与RVO共享基础)</summary> |
+| `Vector3 ComputeAvoidanceForce(List<RVOAgent> neighbors)` | 768 | summary>计算Kaptcha避障力</summary> |
 
 #### `YamaEngine.AI.FormationType`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:821`
+- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:818`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.AI`
@@ -2820,7 +2820,7 @@
 #### `YamaEngine.AI.FormationSlot`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:848`
+- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:845`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：14
 - 命名空间：`YamaEngine.AI`
@@ -2828,25 +2828,25 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Offset` | 850 |  |
-| `float Weight` | 851 |  |
-| `RVOAgent Agent` | 852 |  |
-| `int SlotIndex` | 853 |  |
-| `bool Filled` | 854 |  |
-| `int Index` | 858 | summary>槽位索引。</summary> |
-| `Vector3 LocalPosition` | 860 | summary>槽位局部位置。</summary> |
-| `float LocalRotation` | 862 | summary>槽位局部旋转（弧度）。</summary> |
-| `string? Role` | 864 | summary>槽位角色（如 tank/ranged/leader）。</summary> |
-| `Vector3 WorldPosition` | 866 | summary>槽位世界位置（每帧由 leader 计算）。</summary> |
-| `int AssignedAgentId` | 868 | summary>分配到的代理 Id（0 表示未分配）。</summary> |
-| `int Priority` | 870 | summary>分配优先级。</summary> |
-| `FormationSlot()` | 872 |  |
-| `FormationSlot(Vector3 offset, float weight = 1.0f, int index = 0)` | 874 |  |
+| `Vector3 Offset` | 847 |  |
+| `float Weight` | 848 |  |
+| `RVOAgent Agent` | 849 |  |
+| `int SlotIndex` | 850 |  |
+| `bool Filled` | 851 |  |
+| `int Index` | 855 | summary>槽位索引。</summary> |
+| `Vector3 LocalPosition` | 857 | summary>槽位局部位置。</summary> |
+| `float LocalRotation` | 859 | summary>槽位局部旋转（弧度）。</summary> |
+| `string? Role` | 861 | summary>槽位角色（如 tank/ranged/leader）。</summary> |
+| `Vector3 WorldPosition` | 863 | summary>槽位世界位置（每帧由 leader 计算）。</summary> |
+| `int AssignedAgentId` | 865 | summary>分配到的代理 Id（0 表示未分配）。</summary> |
+| `int Priority` | 867 | summary>分配优先级。</summary> |
+| `FormationSlot()` | 869 |  |
+| `FormationSlot(Vector3 offset, float weight = 1.0f, int index = 0)` | 871 |  |
 
 #### `YamaEngine.AI.Formation`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:885`
+- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:882`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：24
 - 命名空间：`YamaEngine.AI`
@@ -2854,35 +2854,35 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `FormationType Type` | 887 |  |
-| `List<FormationSlot> Slots` | 888 |  |
-| `float Spacing` | 889 |  |
-| `float CircleRadius` | 890 |  |
-| `Vector3 CustomOffset` | 891 |  |
-| `string? Name` | 895 | summary>阵型名称。</summary> |
-| `int Id` | 897 | summary>阵型 Id。</summary> |
-| `FormationTemplate? Template` | 899 | summary>阵型模板。</summary> |
-| `bool IsActive` | 901 | summary>是否激活。</summary> |
-| `int LeaderAgentId` | 903 | summary>队长代理 Id。</summary> |
-| `Vector3 LeaderPosition` | 905 | summary>队长位置。</summary> |
-| `float LeaderRotation` | 907 | summary>队长旋转（弧度）。</summary> |
-| `Vector3 LeaderVelocity` | 909 | summary>队长速度。</summary> |
-| `Dictionary<int, int> AgentToSlot` | 911 | summary>代理 Id -> 槽位索引。</summary> |
-| `Formation()` | 913 |  |
-| `Formation(int id, FormationTemplate template)` | 916 | summary>基于模板构造阵型实例（FormationSystem 使用）。</summary> |
-| `bool AddAgent(int agentId, string? role = null)` | 939 | summary>添加代理到阵型（FormationSystem 使用）。</summary> |
-| `void AddAgentToSlot(int agentId, int slotIdx)` | 959 | summary>将代理绑定到指定槽位（FormationSystem 使用）。</summary> |
-| `void RemoveAgent(int agentId)` | 970 | summary>从阵型移除代理（FormationSystem 使用）。</summary> |
-| `IEnumerable<(int slotIdx, int agentId)> GetOccupiedSlots()` | 984 | summary>枚举已占用的槽位（FormationSystem 使用）。</summary> |
-| `Vector3? GetAgentTargetPosition(int agentId)` | 993 | summary>获取代理在阵型中的目标世界位置（FormationSystem 使用）。</summary> |
-| `void Update(float dt)` | 1003 | summary>更新槽位世界位置（FormationSystem 使用）。</summary> |
-| `void GenerateSlots(int memberCount)` | 1017 | summary>根据队形类型生成槽位</summary> |
-| `Vector3 GetSlotWorldPosition(int slotIndex, Vector3 leaderPosition, Vector3 leaderForward)` | 1133 | summary>计算指定槽位在世界空间的目标位置</summary> |
+| `FormationType Type` | 884 |  |
+| `List<FormationSlot> Slots` | 885 |  |
+| `float Spacing` | 886 |  |
+| `float CircleRadius` | 887 |  |
+| `Vector3 CustomOffset` | 888 |  |
+| `string? Name` | 892 | summary>阵型名称。</summary> |
+| `int Id` | 894 | summary>阵型 Id。</summary> |
+| `FormationTemplate? Template` | 896 | summary>阵型模板。</summary> |
+| `bool IsActive` | 898 | summary>是否激活。</summary> |
+| `int LeaderAgentId` | 900 | summary>队长代理 Id。</summary> |
+| `Vector3 LeaderPosition` | 902 | summary>队长位置。</summary> |
+| `float LeaderRotation` | 904 | summary>队长旋转（弧度）。</summary> |
+| `Vector3 LeaderVelocity` | 906 | summary>队长速度。</summary> |
+| `Dictionary<int, int> AgentToSlot` | 908 | summary>代理 Id -> 槽位索引。</summary> |
+| `Formation()` | 910 |  |
+| `Formation(int id, FormationTemplate template)` | 913 | summary>基于模板构造阵型实例（FormationSystem 使用）。</summary> |
+| `bool AddAgent(int agentId, string? role = null)` | 936 | summary>添加代理到阵型（FormationSystem 使用）。</summary> |
+| `void AddAgentToSlot(int agentId, int slotIdx)` | 956 | summary>将代理绑定到指定槽位（FormationSystem 使用）。</summary> |
+| `void RemoveAgent(int agentId)` | 967 | summary>从阵型移除代理（FormationSystem 使用）。</summary> |
+| `IEnumerable<(int slotIdx, int agentId)> GetOccupiedSlots()` | 981 | summary>枚举已占用的槽位（FormationSystem 使用）。</summary> |
+| `Vector3? GetAgentTargetPosition(int agentId)` | 990 | summary>获取代理在阵型中的目标世界位置（FormationSystem 使用）。</summary> |
+| `void Update(float dt)` | 1000 | summary>更新槽位世界位置（FormationSystem 使用）。</summary> |
+| `void GenerateSlots(int memberCount)` | 1014 | summary>根据队形类型生成槽位</summary> |
+| `Vector3 GetSlotWorldPosition(int slotIndex, Vector3 leaderPosition, Vector3 leaderForward)` | 1130 | summary>计算指定槽位在世界空间的目标位置</summary> |
 
 #### `YamaEngine.AI.LeaderAgent`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:1166`
+- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:1163`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.AI`
@@ -2890,22 +2890,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RVOAgent Agent` | 1168 |  |
-| `Formation Formation` | 1169 |  |
-| `Vector3 Forward` | 1170 |  |
-| `float Speed` | 1171 |  |
-| `List<FollowerAgent> Followers` | 1172 |  |
-| `LeaderAgent()` | 1174 |  |
-| `LeaderAgent(RVOAgent agent, FormationType formationType, int memberCount)` | 1176 |  |
-| `void Update(float dt)` | 1184 | summary>更新队长: 跟随路径, 更新朝向, 广播队形位置</summary> |
-| `void SetFormation(FormationType type, int memberCount)` | 1203 | summary>设置队形</summary> |
-| `void AssignFollowers()` | 1211 | summary>分配队员到槽位</summary> |
-| `void AddFollower(FollowerAgent follower)` | 1221 | summary>添加队员</summary> |
+| `RVOAgent Agent` | 1165 |  |
+| `Formation Formation` | 1166 |  |
+| `Vector3 Forward` | 1167 |  |
+| `float Speed` | 1168 |  |
+| `List<FollowerAgent> Followers` | 1169 |  |
+| `LeaderAgent()` | 1171 |  |
+| `LeaderAgent(RVOAgent agent, FormationType formationType, int memberCount)` | 1173 |  |
+| `void Update(float dt)` | 1181 | summary>更新队长: 跟随路径, 更新朝向, 广播队形位置</summary> |
+| `void SetFormation(FormationType type, int memberCount)` | 1200 | summary>设置队形</summary> |
+| `void AssignFollowers()` | 1208 | summary>分配队员到槽位</summary> |
+| `void AddFollower(FollowerAgent follower)` | 1218 | summary>添加队员</summary> |
 
 #### `YamaEngine.AI.FollowerAgent`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:1245`
+- 声明位置：`YamaEngine/AI/CrowdSimulationReal.cs:1242`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.AI`
@@ -2913,14 +2913,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RVOAgent Agent` | 1247 |  |
-| `Vector3 TargetPosition` | 1248 |  |
-| `float SlotWeight` | 1249 |  |
-| `float ArrivalRadius` | 1250 |  |
-| `bool IsAssigned` | 1251 |  |
-| `FollowerAgent()` | 1253 |  |
-| `FollowerAgent(RVOAgent agent)` | 1255 |  |
-| `void Update(float dt, RVOSimulator simulator)` | 1261 | summary>更新队员: 计算到队形槽位的目标速度, RVO避障</summary> |
+| `RVOAgent Agent` | 1244 |  |
+| `Vector3 TargetPosition` | 1245 |  |
+| `float SlotWeight` | 1246 |  |
+| `float ArrivalRadius` | 1247 |  |
+| `bool IsAssigned` | 1248 |  |
+| `FollowerAgent()` | 1250 |  |
+| `FollowerAgent(RVOAgent agent)` | 1252 |  |
+| `void Update(float dt, RVOSimulator simulator)` | 1258 | summary>更新队员: 计算到队形槽位的目标速度, RVO避障</summary> |
 
 ### 源文件 `YamaEngine/AI/CrowdSimulationSystem.cs`
 

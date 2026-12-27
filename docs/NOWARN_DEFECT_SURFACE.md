@@ -276,3 +276,11 @@ run 594 又是 10 条 CS0169，但首次出现**不能用删除处置**的字段
 - 空壳 API（`CameraNoise()`、`InvalidateHighlighting()`、`Initialize()`）保留并
   注明"未接线"，不伪装成有实现。逐项缺口见 `docs/UNWIRED_SURFACE_LEDGER.md` 第 12 批表。
 - 累计 **12 批 / 119 条**云端实证警告处置 + 1 条编译错误修复。
+
+## 追加 13：第 13 批（run 605）
+
+- 10 条全为 CS0414 第三批；删除字段及全部赋值，逐项登记
+  `docs/UNWIRED_SURFACE_LEDGER.md` 第 13 批表；`RHITimerQuery.Dispose()` 改空壳注明。
+- 尝试直接下载 run/job 日志以一次拿到全部警告：run logs 与 job logs 端点均 403，
+  故仍只能按 10 条/run 的 check-run annotations 逐批取证。
+- 累计 **13 批 / 129 条**云端实证警告处置 + 1 条编译错误修复。

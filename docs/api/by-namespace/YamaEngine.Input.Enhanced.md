@@ -52,7 +52,7 @@
 | `GestureType` | `enum` | 0 | `YamaEngine/Input/InputBrushSystem.cs` | 342 |
 | `SwipeDirection` | `enum` | 0 | `YamaEngine/Input/InputBrushSystem.cs` | 363 |
 | `GestureInfo` | `struct` | 21 | `YamaEngine/Input/InputBrushSystem.cs` | 378 |
-| `BrushManager` | `class` | 12 | `YamaEngine/Input/InputBrushSystem.cs` | 644 |
+| `BrushManager` | `class` | 12 | `YamaEngine/Input/InputBrushSystem.cs` | 642 |
 | `InputDeviceType` | `enum` | 0 | `YamaEngine/Input/InputDeviceSystem.cs` | 12 |
 | `DeviceConnectionState` | `enum` | 0 | `YamaEngine/Input/InputDeviceSystem.cs` | 45 |
 | `InputDevice` | `class` | 21 | `YamaEngine/Input/InputDeviceSystem.cs` | 65 |

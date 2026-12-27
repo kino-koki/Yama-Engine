@@ -11,7 +11,7 @@
 | 类型声明 | 142 |
 | 公开/受保护成员 | 1098 |
 | 带 XML/行注释的类型 | 119 |
-| 源码行数（含注释与空行） | 10792 |
+| 源码行数（含注释与空行） | 10790 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -1426,7 +1426,7 @@
 
 ### 源文件 `YamaEngine/World/StreamingSystem.cs`
 
-该文件 1421 行；下列 14 个类型声明。
+该文件 1419 行；下列 14 个类型声明。
 文件级 using（10）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.IO`, `System.Linq`, `System.Numerics`, `System.Threading`, `System.Threading.Tasks`, `YamaEngine.ECS`, `YamaEngine.Modeling`
 
 #### `YamaEngine.World.StreamingLevelState`
@@ -1659,13 +1659,13 @@
 | `bool EnableFrustumCulling` | 657 | summary>是否启用视锥剔除。</summary> |
 | `int HysteresisFrames` | 660 | summary>可见性迟滞帧数（连续 N 帧不可见才判定为不可见）。</summary> |
 | `float MaxVisibilityDistance` | 663 | summary>最大可见距离（超出此距离即使视锥内也不可见）。</summary> |
-| `void SetViewProjection(Matrix4x4 viewProj)` | 675 | summary>设置视锥矩阵。</summary> |
-| `bool UpdateVisibility(StreamingLevel level, Vector3 viewer)` | 685 | summary> |
+| `void SetViewProjection(Matrix4x4 viewProj)` | 674 | summary>设置视锥矩阵。</summary> |
+| `bool UpdateVisibility(StreamingLevel level, Vector3 viewer)` | 683 | summary> |
 
 #### `YamaEngine.World.StreamingSystem`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/World/StreamingSystem.cs:770`
+- 声明位置：`YamaEngine/World/StreamingSystem.cs:768`
 - 继承/泛型尾缀：`: ISystem`
 - 公开/受保护成员：40
 - 命名空间：`YamaEngine.World`
@@ -1673,46 +1673,46 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `event Action<StreamingLevel>? OnLevelLoaded` | 775 | summary>流送级别加载完成事件。</summary> |
-| `event Action<StreamingLevel>? OnLevelUnloaded` | 777 | summary>流送级别卸载完成事件。</summary> |
-| `event Action<StreamingLevel>? OnLevelVisible` | 779 | summary>流送级别变为可见事件。</summary> |
-| `event Action<StreamingLevel>? OnLevelHidden` | 781 | summary>流送级别变为不可见事件。</summary> |
-| `event Action<StreamingLevel, string>? OnLevelLoadFailed` | 783 | summary>流送级别加载失败事件。</summary> |
-| `event Action<float>? OnMemoryPressure` | 785 | summary>内存压力事件。</summary> |
-| `float MaxLoadTimePerFrameMs` | 813 | summary>每帧主线程实例化预算（毫秒）。</summary> |
-| `int MaxConcurrentLoads` | 816 | summary>最大并发后台加载作业数。</summary> |
-| `bool EnablePredictiveLoading` | 819 | summary>是否启用预测加载。</summary> |
-| `float PredictiveLookAheadSeconds` | 822 | summary>预测加载前瞻时间（秒）。</summary> |
-| `long MemoryBudgetBytes` | 829 | summary>内存预算上限（字节）。</summary> |
-| `string Name` | 840 | summary>系统名称。</summary> |
-| `WorldComposition Composition` | 843 | summary>世界组合。</summary> |
-| `StreamingMetrics Metrics` | 846 | summary>性能指标。</summary> |
-| `MemoryBudgetManager MemoryManager` | 849 | summary>内存预算管理器。</summary> |
-| `VisibilityManager Visibility` | 852 | summary>可见性管理器。</summary> |
-| `PredictiveStreamingLoader Predictor` | 855 | summary>预测加载器。</summary> |
-| `ResourcePriorityScheduler Scheduler` | 858 | summary>资源优先级调度器。</summary> |
-| `StreamingSystem(WorldComposition composition, YamaEngine.Assets.AssetDatabase? assetDb = null)` | 864 |  |
-| `void Update(float dt, YamaEngine.ECS.World world)` | 880 | summary>ISystem.Update — 通过 World 获取 ECS 并委托到内部更新。</summary> |
-| `void Update(float dt, EntityComponentSystem ecs)` | 894 | summary> |
-| `void SetViewerPosition(Vector3 position)` | 943 |  |
-| `void ClearViewerPosition()` | 949 |  |
-| `void SetViewProjection(Matrix4x4 viewProj)` | 952 | summary>设置视锥矩阵（用于可见性剔除）。</summary> |
-| `void RequestLoad(Guid levelId)` | 959 |  |
-| `void RequestUnload(Guid levelId)` | 960 |  |
-| `Guid LevelId` | 1401 |  |
-| `float Priority` | 1402 |  |
-| `StreamingLodQuality Lod` | 1403 |  |
-| `Guid LevelId` | 1408 |  |
-| `StreamingLodQuality Lod` | 1409 |  |
-| `long StartMs` | 1410 |  |
-| `CancellationTokenSource Cts = new()` | 1411 |  |
-| `Task Task = Task.CompletedTask` | 1412 |  |
-| `List<string> AssetPaths = new()` | 1413 |  |
-| `List<EditableMesh> LoadedMeshes = new()` | 1414 |  |
-| `long LoadedBytes` | 1415 |  |
-| `Exception? Error` | 1416 |  |
-| `bool IsCancelled` | 1417 |  |
-| `string? ErrorMessage` | 1418 |  |
+| `event Action<StreamingLevel>? OnLevelLoaded` | 773 | summary>流送级别加载完成事件。</summary> |
+| `event Action<StreamingLevel>? OnLevelUnloaded` | 775 | summary>流送级别卸载完成事件。</summary> |
+| `event Action<StreamingLevel>? OnLevelVisible` | 777 | summary>流送级别变为可见事件。</summary> |
+| `event Action<StreamingLevel>? OnLevelHidden` | 779 | summary>流送级别变为不可见事件。</summary> |
+| `event Action<StreamingLevel, string>? OnLevelLoadFailed` | 781 | summary>流送级别加载失败事件。</summary> |
+| `event Action<float>? OnMemoryPressure` | 783 | summary>内存压力事件。</summary> |
+| `float MaxLoadTimePerFrameMs` | 811 | summary>每帧主线程实例化预算（毫秒）。</summary> |
+| `int MaxConcurrentLoads` | 814 | summary>最大并发后台加载作业数。</summary> |
+| `bool EnablePredictiveLoading` | 817 | summary>是否启用预测加载。</summary> |
+| `float PredictiveLookAheadSeconds` | 820 | summary>预测加载前瞻时间（秒）。</summary> |
+| `long MemoryBudgetBytes` | 827 | summary>内存预算上限（字节）。</summary> |
+| `string Name` | 838 | summary>系统名称。</summary> |
+| `WorldComposition Composition` | 841 | summary>世界组合。</summary> |
+| `StreamingMetrics Metrics` | 844 | summary>性能指标。</summary> |
+| `MemoryBudgetManager MemoryManager` | 847 | summary>内存预算管理器。</summary> |
+| `VisibilityManager Visibility` | 850 | summary>可见性管理器。</summary> |
+| `PredictiveStreamingLoader Predictor` | 853 | summary>预测加载器。</summary> |
+| `ResourcePriorityScheduler Scheduler` | 856 | summary>资源优先级调度器。</summary> |
+| `StreamingSystem(WorldComposition composition, YamaEngine.Assets.AssetDatabase? assetDb = null)` | 862 |  |
+| `void Update(float dt, YamaEngine.ECS.World world)` | 878 | summary>ISystem.Update — 通过 World 获取 ECS 并委托到内部更新。</summary> |
+| `void Update(float dt, EntityComponentSystem ecs)` | 892 | summary> |
+| `void SetViewerPosition(Vector3 position)` | 941 |  |
+| `void ClearViewerPosition()` | 947 |  |
+| `void SetViewProjection(Matrix4x4 viewProj)` | 950 | summary>设置视锥矩阵（用于可见性剔除）。</summary> |
+| `void RequestLoad(Guid levelId)` | 957 |  |
+| `void RequestUnload(Guid levelId)` | 958 |  |
+| `Guid LevelId` | 1399 |  |
+| `float Priority` | 1400 |  |
+| `StreamingLodQuality Lod` | 1401 |  |
+| `Guid LevelId` | 1406 |  |
+| `StreamingLodQuality Lod` | 1407 |  |
+| `long StartMs` | 1408 |  |
+| `CancellationTokenSource Cts = new()` | 1409 |  |
+| `Task Task = Task.CompletedTask` | 1410 |  |
+| `List<string> AssetPaths = new()` | 1411 |  |
+| `List<EditableMesh> LoadedMeshes = new()` | 1412 |  |
+| `long LoadedBytes` | 1413 |  |
+| `Exception? Error` | 1414 |  |
+| `bool IsCancelled` | 1415 |  |
+| `string? ErrorMessage` | 1416 |  |
 
 ### 源文件 `YamaEngine/World/TerrainSystem.cs`
 

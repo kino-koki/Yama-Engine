@@ -11,7 +11,7 @@
 | 类型声明 | 214 |
 | 公开/受保护成员 | 1596 |
 | 带 XML/行注释的类型 | 130 |
-| 源码行数（含注释与空行） | 11049 |
+| 源码行数（含注释与空行） | 11051 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -2483,7 +2483,7 @@
 
 ### 源文件 `YamaEngine/RHI/RHIMissingTypes.cs`
 
-该文件 543 行；下列 31 个类型声明。
+该文件 545 行；下列 31 个类型声明。
 文件级 using（1）：`System`
 
 #### `YamaEngine.RHI.RHITextureUsage`
@@ -2685,13 +2685,13 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `double ElapsedMilliseconds` | 261 |  |
-| `void Dispose()` | 262 |  |
+| `double ElapsedMilliseconds` | 260 |  |
+| `void Dispose()` | 261 |  |
 
 #### `YamaEngine.RHI.RHITimestampQueryHeap`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:266`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:268`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.RHI`
@@ -2699,14 +2699,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Capacity` | 268 |  |
-| `RHITimestampQueryHeap(int capacity)` | 269 |  |
-| `void Dispose()` | 270 |  |
+| `int Capacity` | 270 |  |
+| `RHITimestampQueryHeap(int capacity)` | 271 |  |
+| `void Dispose()` | 272 |  |
 
 #### `YamaEngine.RHI.RHIMaterial`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:274`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:276`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.RHI`
@@ -2714,14 +2714,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 276 |  |
-| `RHIMaterial(string name)` | 277 |  |
-| `bool IsValid` | 278 |  |
+| `string Name` | 278 |  |
+| `RHIMaterial(string name)` | 279 |  |
+| `bool IsValid` | 280 |  |
 
 #### `YamaEngine.RHI.RHIRasterizerState`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:286`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:288`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：14
 - 命名空间：`YamaEngine.RHI`
@@ -2729,25 +2729,25 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHICullMode CullMode = RHICullMode.Back` | 288 |  |
-| `RHIFillMode FillMode = RHIFillMode.Solid` | 289 |  |
-| `int DepthBias` | 290 |  |
-| `float DepthBiasClamp` | 291 |  |
-| `float SlopeScaledDepthBias` | 292 |  |
-| `bool DepthClipEnable = true` | 293 |  |
-| `bool ConservativeRaster` | 294 |  |
-| `bool FrontCounterClockwise = true` | 295 |  |
-| `bool MultisampleEnable` | 296 |  |
-| `bool AntialiasedLineEnable` | 297 |  |
-| `static RHIRasterizerState Default` | 299 |  |
-| `static RHIRasterizerState CullNone` | 300 |  |
-| `static RHIRasterizerState CullBack` | 301 |  |
-| `static implicit operator RHIRasterizerDesc(RHIRasterizerState s)` | 304 | summary>隐式转换为底层 <see cref="RHIRasterizerDesc"/>（供 RHIGraphicsPipelineDesc 赋值用）。</summary> |
+| `RHICullMode CullMode = RHICullMode.Back` | 290 |  |
+| `RHIFillMode FillMode = RHIFillMode.Solid` | 291 |  |
+| `int DepthBias` | 292 |  |
+| `float DepthBiasClamp` | 293 |  |
+| `float SlopeScaledDepthBias` | 294 |  |
+| `bool DepthClipEnable = true` | 295 |  |
+| `bool ConservativeRaster` | 296 |  |
+| `bool FrontCounterClockwise = true` | 297 |  |
+| `bool MultisampleEnable` | 298 |  |
+| `bool AntialiasedLineEnable` | 299 |  |
+| `static RHIRasterizerState Default` | 301 |  |
+| `static RHIRasterizerState CullNone` | 302 |  |
+| `static RHIRasterizerState CullBack` | 303 |  |
+| `static implicit operator RHIRasterizerDesc(RHIRasterizerState s)` | 306 | summary>隐式转换为底层 <see cref="RHIRasterizerDesc"/>（供 RHIGraphicsPipelineDesc 赋值用）。</summary> |
 
 #### `YamaEngine.RHI.RHIDepthStencilState`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:320`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:322`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.RHI`
@@ -2755,21 +2755,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool DepthEnable = true` | 322 |  |
-| `bool DepthWriteEnable = true` | 323 |  |
-| `RHIComparisonFunction DepthFunc = RHIComparisonFunction.Less` | 324 |  |
-| `bool StencilEnable` | 325 |  |
-| `RHIStencilOpDesc FrontFace` | 326 |  |
-| `RHIStencilOpDesc BackFace = new()` | 327 |  |
-| `static RHIDepthStencilState Default` | 329 |  |
-| `static RHIDepthStencilState ReadOnly` | 330 |  |
-| `static RHIDepthStencilState Disabled` | 333 | summary>禁用深度读写（等价于混合前不进行深度测试）。</summary> |
-| `static implicit operator RHIDepthDesc(RHIDepthStencilState s)` | 336 | summary>隐式转换为底层 <see cref="RHIDepthDesc"/>（供 RHIGraphicsPipelineDesc 赋值用）。</summary> |
+| `bool DepthEnable = true` | 324 |  |
+| `bool DepthWriteEnable = true` | 325 |  |
+| `RHIComparisonFunction DepthFunc = RHIComparisonFunction.Less` | 326 |  |
+| `bool StencilEnable` | 327 |  |
+| `RHIStencilOpDesc FrontFace` | 328 |  |
+| `RHIStencilOpDesc BackFace = new()` | 329 |  |
+| `static RHIDepthStencilState Default` | 331 |  |
+| `static RHIDepthStencilState ReadOnly` | 332 |  |
+| `static RHIDepthStencilState Disabled` | 335 | summary>禁用深度读写（等价于混合前不进行深度测试）。</summary> |
+| `static implicit operator RHIDepthDesc(RHIDepthStencilState s)` | 338 | summary>隐式转换为底层 <see cref="RHIDepthDesc"/>（供 RHIGraphicsPipelineDesc 赋值用）。</summary> |
 
 #### `YamaEngine.RHI.RHIInputLayoutDesc`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:350`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:352`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.RHI`
@@ -2777,17 +2777,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string SemanticName` | 352 |  |
-| `int SemanticIndex` | 353 |  |
-| `RHIPixelFormat Format` | 354 |  |
-| `int InputSlot` | 355 |  |
-| `int AlignedByteOffset` | 356 |  |
-| `RHIInputLayoutDesc(string semantic, int index, RHIPixelFormat format, int slot = 0, int offset = -1)` | 358 |  |
+| `string SemanticName` | 354 |  |
+| `int SemanticIndex` | 355 |  |
+| `RHIPixelFormat Format` | 356 |  |
+| `int InputSlot` | 357 |  |
+| `int AlignedByteOffset` | 358 |  |
+| `RHIInputLayoutDesc(string semantic, int index, RHIPixelFormat format, int slot = 0, int offset = -1)` | 360 |  |
 
 #### `YamaEngine.RHI.RHIRenderTargetBlendDesc`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:366`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:368`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.RHI`
@@ -2795,19 +2795,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool BlendEnable` | 368 |  |
-| `RHIBlendOp SrcBlend` | 369 |  |
-| `RHIBlendOp DestBlend` | 370 |  |
-| `RHIBlendOp BlendOp` | 371 |  |
-| `RHIBlendOp SrcBlendAlpha` | 372 |  |
-| `RHIBlendOp DestBlendAlpha` | 373 |  |
-| `RHIBlendOp BlendOpAlpha` | 374 |  |
-| `RHIColorWriteMask WriteMask` | 375 |  |
+| `bool BlendEnable` | 370 |  |
+| `RHIBlendOp SrcBlend` | 371 |  |
+| `RHIBlendOp DestBlend` | 372 |  |
+| `RHIBlendOp BlendOp` | 373 |  |
+| `RHIBlendOp SrcBlendAlpha` | 374 |  |
+| `RHIBlendOp DestBlendAlpha` | 375 |  |
+| `RHIBlendOp BlendOpAlpha` | 376 |  |
+| `RHIColorWriteMask WriteMask` | 377 |  |
 
 #### `YamaEngine.RHI.RHIBlendStateDesc`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:379`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:381`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.RHI`
@@ -2815,14 +2815,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool AlphaToCoverageEnable` | 381 |  |
-| `bool IndependentBlendEnable` | 382 |  |
-| `RHIRenderTargetBlendDesc[] RenderTargets = Array.Empty<RHIRenderTargetBlendDesc>()` | 383 |  |
+| `bool AlphaToCoverageEnable` | 383 |  |
+| `bool IndependentBlendEnable` | 384 |  |
+| `RHIRenderTargetBlendDesc[] RenderTargets = Array.Empty<RHIRenderTargetBlendDesc>()` | 385 |  |
 
 #### `YamaEngine.RHI.RHIRasterizerStateDesc`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:387`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:389`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.RHI`
@@ -2830,17 +2830,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHICullMode CullMode` | 389 |  |
-| `RHIFillMode FillMode` | 390 |  |
-| `int DepthBias` | 391 |  |
-| `float DepthBiasClamp` | 392 |  |
-| `float SlopeScaledDepthBias` | 393 |  |
-| `bool DepthClipEnable` | 394 |  |
+| `RHICullMode CullMode` | 391 |  |
+| `RHIFillMode FillMode` | 392 |  |
+| `int DepthBias` | 393 |  |
+| `float DepthBiasClamp` | 394 |  |
+| `float SlopeScaledDepthBias` | 395 |  |
+| `bool DepthClipEnable` | 396 |  |
 
 #### `YamaEngine.RHI.RHIDepthStencilStateDesc`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:398`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:400`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.RHI`
@@ -2848,15 +2848,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool DepthEnable = true` | 400 |  |
-| `bool DepthWriteEnable = true` | 401 |  |
-| `RHIComparisonFunction DepthFunc = RHIComparisonFunction.Less` | 402 |  |
-| `bool StencilEnable` | 403 |  |
+| `bool DepthEnable = true` | 402 |  |
+| `bool DepthWriteEnable = true` | 403 |  |
+| `RHIComparisonFunction DepthFunc = RHIComparisonFunction.Less` | 404 |  |
+| `bool StencilEnable` | 405 |  |
 
 #### `YamaEngine.RHI.RHIGraphicPipeDescriptor`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:407`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:409`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：23
 - 命名空间：`YamaEngine.RHI`
@@ -2864,34 +2864,34 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name = ""` | 409 |  |
-| `RHIShader? VertexShader` | 410 |  |
-| `RHIShader? PixelShader` | 411 |  |
-| `RHIShader? GeometryShader` | 412 |  |
-| `RHIShader? HullShader` | 413 |  |
-| `RHIShader? DomainShader` | 414 |  |
-| `RHIShader? MeshShader` | 415 |  |
-| `RHIFormat[] RenderTargetFormats = Array.Empty<RHIFormat>()` | 417 |  |
-| `RHIFormat[] ColorFormats = Array.Empty<RHIFormat>()` | 418 |  |
-| `RHIFormat DepthStencilFormat = RHIFormat.Unknown` | 419 |  |
-| `RHIRasterizerState RasterizerState = RHIRasterizerState.Default` | 420 |  |
-| `RHIDepthStencilState DepthStencilState = RHIDepthStencilState.Default` | 421 |  |
-| `RHIPrimitiveTopology PrimitiveTopology = RHIPrimitiveTopology.TriangleList` | 422 |  |
-| `bool DepthEnable = true` | 424 |  |
-| `bool DepthWrite = true` | 425 |  |
-| `RHICompareFunction DepthCompare = RHICompareFunction.Less` | 426 |  |
-| `RHICullMode CullMode = RHICullMode.Back` | 427 |  |
-| `RHIColorWriteMask ColorWriteMask = RHIColorWriteMask.All` | 428 |  |
-| `bool AlphaTestEnable` | 429 |  |
-| `int DepthBias` | 430 |  |
-| `float DepthBiasSlopeScale` | 431 |  |
-| `float DepthBiasClamp` | 432 |  |
-| `static implicit operator RHIGraphicsPipelineDesc(RHIGraphicPipeDescriptor d)` | 435 | summary>隐式转换为 <see cref="RHIGraphicsPipelineDesc"/>（映射到底层 RHI 管线描述）。</summary> |
+| `string Name = ""` | 411 |  |
+| `RHIShader? VertexShader` | 412 |  |
+| `RHIShader? PixelShader` | 413 |  |
+| `RHIShader? GeometryShader` | 414 |  |
+| `RHIShader? HullShader` | 415 |  |
+| `RHIShader? DomainShader` | 416 |  |
+| `RHIShader? MeshShader` | 417 |  |
+| `RHIFormat[] RenderTargetFormats = Array.Empty<RHIFormat>()` | 419 |  |
+| `RHIFormat[] ColorFormats = Array.Empty<RHIFormat>()` | 420 |  |
+| `RHIFormat DepthStencilFormat = RHIFormat.Unknown` | 421 |  |
+| `RHIRasterizerState RasterizerState = RHIRasterizerState.Default` | 422 |  |
+| `RHIDepthStencilState DepthStencilState = RHIDepthStencilState.Default` | 423 |  |
+| `RHIPrimitiveTopology PrimitiveTopology = RHIPrimitiveTopology.TriangleList` | 424 |  |
+| `bool DepthEnable = true` | 426 |  |
+| `bool DepthWrite = true` | 427 |  |
+| `RHICompareFunction DepthCompare = RHICompareFunction.Less` | 428 |  |
+| `RHICullMode CullMode = RHICullMode.Back` | 429 |  |
+| `RHIColorWriteMask ColorWriteMask = RHIColorWriteMask.All` | 430 |  |
+| `bool AlphaTestEnable` | 431 |  |
+| `int DepthBias` | 432 |  |
+| `float DepthBiasSlopeScale` | 433 |  |
+| `float DepthBiasClamp` | 434 |  |
+| `static implicit operator RHIGraphicsPipelineDesc(RHIGraphicPipeDescriptor d)` | 437 | summary>隐式转换为 <see cref="RHIGraphicsPipelineDesc"/>（映射到底层 RHI 管线描述）。</summary> |
 
 #### `YamaEngine.RHI.RHIComputePipeDescriptor`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:492`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:494`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.RHI`
@@ -2899,14 +2899,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHIShader? ComputeShader` | 494 |  |
-| `RHIRootSignatureDesc? RootSignature` | 495 |  |
-| `string? Name` | 496 |  |
+| `RHIShader? ComputeShader` | 496 |  |
+| `RHIRootSignatureDesc? RootSignature` | 497 |  |
+| `string? Name` | 498 |  |
 
 #### `YamaEngine.RHI.RHIConstantBuffer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:504`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:506`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.RHI`
@@ -2914,15 +2914,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ulong GpuVirtualAddress` | 506 |  |
-| `void UpdateData<T>(ref T data) where T : struct` | 508 | summary>更新常量数据（高层便捷入口；默认空实现，后端可接收数据）。</summary> |
-| `void UpdateData<T>(T data) where T : struct` | 510 | summary>更新常量数据（值语义重载）。</summary> |
-| `void Dispose()` | 511 |  |
+| `ulong GpuVirtualAddress` | 508 |  |
+| `void UpdateData<T>(ref T data) where T : struct` | 510 | summary>更新常量数据（高层便捷入口；默认空实现，后端可接收数据）。</summary> |
+| `void UpdateData<T>(T data) where T : struct` | 512 | summary>更新常量数据（值语义重载）。</summary> |
+| `void Dispose()` | 513 |  |
 
 #### `YamaEngine.RHI.RHIShaderResourceView`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:515`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:517`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.RHI`
@@ -2930,13 +2930,13 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHIFormat Format` | 517 |  |
-| `void Dispose()` | 518 |  |
+| `RHIFormat Format` | 519 |  |
+| `void Dispose()` | 520 |  |
 
 #### `YamaEngine.RHI.RHIDSVDimension`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:522`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:524`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.RHI`
@@ -2945,7 +2945,7 @@
 #### `YamaEngine.RHI.RHIDSVDesc`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:525`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:527`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.RHI`
@@ -2953,15 +2953,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHIFormat Format` | 527 |  |
-| `RHIDSVDimension ViewDimension` | 528 |  |
-| `int FirstArraySlice` | 529 |  |
-| `int ArraySize` | 530 |  |
+| `RHIFormat Format` | 529 |  |
+| `RHIDSVDimension ViewDimension` | 530 |  |
+| `int FirstArraySlice` | 531 |  |
+| `int ArraySize` | 532 |  |
 
 #### `YamaEngine.RHI.RHIMesh`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:534`
+- 声明位置：`YamaEngine/RHI/RHIMissingTypes.cs:536`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.RHI`
@@ -2969,12 +2969,12 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RHIBuffer? VertexBuffer` | 536 |  |
-| `RHIBuffer? IndexBuffer` | 537 |  |
-| `int VertexStride` | 538 |  |
-| `int VertexCount` | 539 |  |
-| `int IndexCount` | 540 |  |
-| `void Dispose()` | 541 |  |
+| `RHIBuffer? VertexBuffer` | 538 |  |
+| `RHIBuffer? IndexBuffer` | 539 |  |
+| `int VertexStride` | 540 |  |
+| `int VertexCount` | 541 |  |
+| `int IndexCount` | 542 |  |
+| `void Dispose()` | 543 |  |
 
 ### 源文件 `YamaEngine/RHI/RHIPipelineStateManager.cs`
 

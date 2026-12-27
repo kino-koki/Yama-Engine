@@ -34,17 +34,17 @@
 | `NativeExtension` | `PluginSystem`, `DCC`, `Projects` | 25 | 7 | 7768 | 1879 | 126 | `executed` |
 | `Dedicated2D` | `Cel2D`, `UI` | 46 | 50 | 14385 | 3344 | 0 | `executed` |
 | `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 72 | 97103 | 21889 | 3069 | `executed` |
-| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 71 | 86818 | 22176 | 3069 | `executed` |
+| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 71 | 86816 | 22176 | 3069 | `executed` |
 | `ShaderAuthoring` | `Rendering`, `Scripting` | 217 | 66 | 73952 | 16662 | 3069 | `executed` |
 | `AnimationEditor` | `Animation`, `Skinning`, `Character` | 43 | 20 | 23750 | 4306 | 43 | `executed` |
 | `Physics3D2D` | `Physics`, `Reality` | 100 | 71 | 48596 | 10124 | 768 | `executed` |
-| `NavigationPathfinding` | `AI`, `NPC` | 96 | 40 | 38600 | 4793 | 706 | `executed` |
-| `AudioBusEffects` | `Audio` | 83 | 27 | 21581 | 4818 | 0 | `executed` |
+| `NavigationPathfinding` | `AI`, `NPC` | 96 | 40 | 38597 | 4793 | 706 | `executed` |
+| `AudioBusEffects` | `Audio` | 83 | 27 | 21581 | 4816 | 0 | `executed` |
 | `Internationalization` | `Localization` | 19 | 5 | 4107 | 1858 | 0 | `executed` |
 | `ProfilerDebugger` | `Diagnostics`, `Testing` | 32 | 8 | 6360 | 1574 | 3545 | `executed` |
-| `MultiplayerNetworking` | `Network` | 13 | 18 | 20488 | 2216 | 0 | `executed` |
-| `CrossPlatformEditor` | `Editor`, `Platform`, `Input` | 45 | 16 | 33861 | 4183 | 3391 | `executed` |
-| `XRTools` | `Platform`, `RHI` | 37 | 4 | 12803 | 3113 | 0 | `executed` |
+| `MultiplayerNetworking` | `Network` | 13 | 18 | 20483 | 2216 | 0 | `executed` |
+| `CrossPlatformEditor` | `Editor`, `Platform`, `Input` | 45 | 16 | 33858 | 4180 | 3391 | `executed` |
+| `XRTools` | `Platform`, `RHI` | 37 | 4 | 12805 | 3113 | 0 | `executed` |
 | `ExportAndPackaging` | `Build`, `Assets`, `Memory` | 83 | 19 | 32533 | 8842 | 0 | `executed` |
 | `AssetAndContentTools` | `Assets`, `Modeling`, `Particles`, `DataSystem` | 94 | 29 | 39078 | 11312 | 0 | `executed` |
 

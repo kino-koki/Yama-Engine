@@ -335,7 +335,6 @@ namespace YamaEngine.Editor
         // ── 缓存网格 ──
 
         private GizmoMeshData _cachedMesh;
-        private bool _meshDirty = true;
 
         // ── 构造 ──
 
@@ -798,7 +797,6 @@ namespace YamaEngine.Editor
             AddPlaneSelector(ref _cachedMesh, GizmoAxisHit.XZ, GizmoColors.PlaneXZ);
             AddPlaneSelector(ref _cachedMesh, GizmoAxisHit.YZ, GizmoColors.PlaneYZ);
 
-            _meshDirty = false;
             return _cachedMesh;
         }
 
@@ -1328,7 +1326,6 @@ namespace YamaEngine.Editor
         public void Dispose()
         {
             _cachedMesh?.Clear();
-            _meshDirty = true;
         }
     }
 }

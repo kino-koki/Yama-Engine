@@ -199,7 +199,6 @@ namespace YamaEngine.AI
         private float _worldSize = 1000.0f;
         private float _cellSize = 15.0f;
         private Dictionary<(int, int), List<int>> _spatialGrid = new Dictionary<(int, int), List<int>>();
-        private bool _obstaclesDirty = true;
 
         public RVOSimulator() { }
 
@@ -244,7 +243,6 @@ namespace YamaEngine.AI
             var obs = new RVOObstacle(a, b);
             obs.Radius = AgentRadius;
             Obstacles.Add(obs);
-            _obstaclesDirty = true;
         }
 
         /// <summary>添加障碍物 (3D点)</summary>
@@ -257,7 +255,6 @@ namespace YamaEngine.AI
         public void ClearObstacles()
         {
             Obstacles.Clear();
-            _obstaclesDirty = true;
         }
 
         /// <summary>更新空间分区网格</summary>

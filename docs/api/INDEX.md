@@ -7,12 +7,12 @@
 
 | 指标 | 值 |
 | --- | --- |
-| tracked C# 文件 | 1271 |
-| 类型声明 | 11436 |
-| 公开 / 受保护成员签名 | 106946 |
+| tracked C# 文件 | 1273 |
+| 类型声明 | 11438 |
+| 公开 / 受保护成员签名 | 106948 |
 | 命名空间 | 114 |
 | 源码子系统分组 | 64 |
-| 命名空间依赖边（去重） | 348 |
+| 命名空间依赖边（去重） | 349 |
 
 ---
 
@@ -27,10 +27,10 @@
 
 | 子系统 | 文件数 | 类型数 | 成员签名数 | 源码行数 |
 | --- | ---: | ---: | ---: | ---: |
-| [AI](by-subsystem/AI.md) | 34 | 595 | 4034 | 40079 |
+| [AI](by-subsystem/AI.md) | 34 | 595 | 4034 | 40076 |
 | [Animation](by-subsystem/Animation.md) | 40 | 374 | 2682 | 28386 |
 | [Assets](by-subsystem/Assets.md) | 34 | 295 | 1714 | 30586 |
-| [Audio](by-subsystem/Audio.md) | 40 | 389 | 2916 | 32476 |
+| [Audio](by-subsystem/Audio.md) | 40 | 389 | 2916 | 32474 |
 | [Build](by-subsystem/Build.md) | 14 | 136 | 909 | 13660 |
 | [Cel2D](by-subsystem/Cel2D.md) | 14 | 61 | 456 | 3876 |
 | [Character](by-subsystem/Character.md) | 6 | 49 | 359 | 2627 |
@@ -42,11 +42,11 @@
 | [DataSystem](by-subsystem/DataSystem.md) | 9 | 66 | 595 | 5916 |
 | [Diagnostics](by-subsystem/Diagnostics.md) | 24 | 123 | 886 | 10804 |
 | [ECS](by-subsystem/ECS.md) | 19 | 130 | 968 | 10535 |
-| [Editor](by-subsystem/Editor.md) | 55 | 299 | 2368 | 30100 |
+| [Editor](by-subsystem/Editor.md) | 55 | 299 | 2368 | 30096 |
 | [GameFramework](by-subsystem/GameFramework.md) | 19 | 77 | 726 | 7022 |
 | [Gameplay](by-subsystem/Gameplay.md) | 82 | 2798 | 40868 | 256619 |
 | [IO](by-subsystem/IO.md) | 1 | 8 | 46 | 521 |
-| [Input](by-subsystem/Input.md) | 14 | 178 | 1448 | 13121 |
+| [Input](by-subsystem/Input.md) | 14 | 178 | 1448 | 13117 |
 | [Jobs](by-subsystem/Jobs.md) | 1 | 11 | 39 | 551 |
 | [Localization](by-subsystem/Localization.md) | 8 | 77 | 544 | 5965 |
 | [Materials](by-subsystem/Materials.md) | 8 | 98 | 697 | 8771 |
@@ -55,7 +55,7 @@
 | [Modeling](by-subsystem/Modeling.md) | 10 | 89 | 466 | 9783 |
 | [NPC](by-subsystem/NPC.md) | 25 | 118 | 701 | 6338 |
 | [NativeInterop](by-subsystem/NativeInterop.md) | 4 | 4 | 13 | 120 |
-| [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26868 |
+| [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26863 |
 | [Networking](by-subsystem/Networking.md) | 3 | 98 | 820 | 6976 |
 | [Packages](by-subsystem/Packages.md) | 2 | 18 | 111 | 856 |
 | [Particles](by-subsystem/Particles.md) | 16 | 266 | 1824 | 15670 |
@@ -67,7 +67,7 @@
 | [Prefabs](by-subsystem/Prefabs.md) | 1 | 7 | 44 | 563 |
 | [Processing](by-subsystem/Processing.md) | 3 | 50 | 247 | 4605 |
 | [Projects](by-subsystem/Projects.md) | 1 | 2 | 11 | 126 |
-| [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11049 |
+| [RHI](by-subsystem/RHI.md) | 13 | 214 | 1596 | 11051 |
 | [Reality](by-subsystem/Reality.md) | 45 | 80 | 688 | 7967 |
 | [Rendering](by-subsystem/Rendering.md) | 127 | 1165 | 9316 | 99160 |
 | [Runtime](by-subsystem/Runtime.md) | 13 | 100 | 641 | 10537 |
@@ -81,9 +81,9 @@
 | [UI](by-subsystem/UI.md) | 31 | 230 | 1753 | 14482 |
 | [VFX](by-subsystem/VFX.md) | 11 | 177 | 1509 | 9469 |
 | [VisualScript](by-subsystem/VisualScript.md) | 9 | 100 | 831 | 12580 |
-| [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2152 | 20821 |
-| [World](by-subsystem/World.md) | 8 | 142 | 1098 | 10792 |
-| [YamaCLI](by-subsystem/YamaCLI.md) | 2 | 2 | 2 | 482 |
+| [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2152 | 20819 |
+| [World](by-subsystem/World.md) | 8 | 142 | 1098 | 10790 |
+| [YamaCLI](by-subsystem/YamaCLI.md) | 4 | 4 | 4 | 983 |
 | [YamaCel2DSandbox](by-subsystem/YamaCel2DSandbox.md) | 4 | 4 | 4 | 537 |
 | [YamaEditor](by-subsystem/YamaEditor.md) | 20 | 49 | 328 | 6056 |
 | [YamaEngine(root)](by-subsystem/YamaEngine_root_.md) | 3 | 29 | 182 | 2501 |
@@ -100,7 +100,7 @@
 | `PhysDiag` | 3 | 3 |
 | `System.Numerics` | 2 | 5 |
 | `Vortice.D3DCompiler` | 5 | 12 |
-| `YamaCLI` | 2 | 2 |
+| `YamaCLI` | 4 | 4 |
 | `YamaCel2DSandbox` | 4 | 4 |
 | `YamaEditor` | 10 | 54 |
 | `YamaEditor.Controls` | 11 | 121 |

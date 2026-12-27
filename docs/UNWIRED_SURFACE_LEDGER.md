@@ -207,3 +207,28 @@ run 601 的 10 条全部 CS0414。按第 10/11 批口径：无低风险接回点
 第 12 批后累计 **12 批 / 119 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误），
 含 1 处真实功能接回（查询缓存失效）。注解上限 10 条/run，剩余总量仍不静态估计；
 继续按 run 推进，不提前宣告清零。
+
+## 第 13 批（run 605）：CS0414 第三批
+
+10 条全为 CS0414，按既定口径删除字段与全部赋值语句，逐项登记缺口。
+`RHITimerQuery.Dispose()` 由表达式体改为带诚实注释的空壳；其它赋值行删后
+所在方法仍有其它语句，无空方法产生。
+
+| 位置（run 605 行号） | 字段 | 剩余缺口（登记） |
+| --- | --- | --- |
+| `Audio/AudioSyncSystem.cs:159` | `AudioBeatTracker._started` | 节拍追踪启动标志写 false 从未读；首拍门控未接 |
+| `Editor/LevelEditor/TerrainEditor.cs:487` | `NoiseBrushMode._seed` | 噪声笔刷种子只初始化 42，未参与噪声生成 |
+| `AI/CrowdSimulationReal.cs:202` | `RVOSimulator._obstaclesDirty` | 增删障碍时写 true，从未读；空间分区失效门控未接 |
+| `World/StreamingSystem.cs:672` | `VisibilityManager._planesCached` | SetViewProjection 写 false，从未读；视锥平面缓存门控未接 |
+| `Input/InputSystemReal.cs:1303` | `InputActionReal._intValue` | 动作整型值在 Reset 写 0，从未读；当前走 float/bool/Vector2 通道 |
+| `Network/NetworkPredictionReal.cs:507` | `RollbackNetcodeReal._isRollingBack` | RollbackTo 写 true、结束写 false，从未读；回滚期输入抑制门控未接（涉及预测语义，不猜修） |
+| `Editor/GizmoSystem.cs:338` | `TransformGizmo._meshDirty` | 网格重建写 false、Dispose 写 true，从未读；脏标记缓存未接 |
+| `Input/InputBrushSystem.cs:431` | `InputGestureSystem._panActive` | 平移手势标志在重置写 false，从未读 |
+| `Vulkan/VulkanCommandList.cs:383` | `_pushConstantsDirty` | Reset 写 false，从未读；push constant 刷新门控未接（GPU 路径，需真机验证） |
+| `RHI/RHIMissingTypes.cs:260` | `RHITimerQuery._disposed` | 表达式体 Dispose 只写标志；改为带注释空壳 |
+
+## 进度口径（更新）
+
+第 13 批后累计 **13 批 / 129 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误），
+含 1 处真实功能接回（查询缓存失效）。注解上限 10 条/run、日志正文 403，
+剩余总量仍不静态估计；继续按 run 推进，不提前宣告清零。

@@ -484,7 +484,6 @@ namespace YamaEngine.Editor.LevelEditor
         public float Lacunarity { get; set; } = 2f;
 
         /// <summary>伪随机种子。</summary>
-        private int _seed = 42;
 
         public override void Apply(TerrainData data, float worldX, float worldZ, TerrainBrush brush)
         {

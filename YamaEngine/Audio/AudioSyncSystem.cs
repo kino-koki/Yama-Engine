@@ -156,7 +156,6 @@ namespace YamaEngine.Audio
 
         private int _totalBeats;
         private float _prevBPM;
-        private bool _started;
 
         public AudioBeatTracker() { }
 
@@ -178,7 +177,6 @@ namespace YamaEngine.Audio
             CurrentTime = StartOffset;
             LastBeatTime = StartOffset;
             _totalBeats = 0;
-            _started = false;
         }
 
         /// <summary>手动设置位置。</summary>

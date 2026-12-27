@@ -51,7 +51,7 @@
 | `AlignZ` | `AlignTools` | `static void AlignZ(List<Vector3> positions, AlignAxis mode)` | `YamaEngine/Editor/LevelEditor/QuickActionsBar.cs` | 146 |
 | `Alt` | `EditorMouseEvent` | `bool Alt` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 241 |
 | `Amplitude` | `NoiseBrushMode` | `float Amplitude` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 478 |
-| `Apply` | `NoiseBrushMode` | `override void Apply(TerrainData data, float worldX, float worldZ, TerrainBrush brush)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 489 |
+| `Apply` | `NoiseBrushMode` | `override void Apply(TerrainData data, float worldX, float worldZ, TerrainBrush brush)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 488 |
 | `Apply` | `PaintBrushMode` | `override void Apply(TerrainData data, float worldX, float worldZ, TerrainBrush brush)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 452 |
 | `Apply` | `SculptBrushMode` | `override void Apply(TerrainData data, float worldX, float worldZ, TerrainBrush brush)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 404 |
 | `Apply` | `TerrainBrushModeBase` | `abstract void Apply(TerrainData data, float worldX, float worldZ, TerrainBrush brush)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 392 |
@@ -79,7 +79,7 @@
 | `BeginTransaction` | `SceneUndoStack` | `void BeginTransaction()` | `YamaEngine/Editor/LevelEditor/SceneEditorWorkflow.cs` | 421 |
 | `Bookmarks` | `SceneEditor` | `SceneBookmarkManager Bookmarks` | `YamaEngine/Editor/LevelEditor/SceneEditorWorkflow.cs` | 36 |
 | `Boundary` | `WorldStreamingGridEditor` | `WorldBoundary Boundary` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 538 |
-| `Bounds` | `TerrainLodNode` | `(Vector3 Min, Vector3 Max) Bounds` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 711 |
+| `Bounds` | `TerrainLodNode` | `(Vector3 Min, Vector3 Max) Bounds` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 710 |
 | `BoxSelectEnd` | `SelectTool` | `Vector2? BoxSelectEnd` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 494 |
 | `BoxSelectStart` | `SelectTool` | `Vector2? BoxSelectStart` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 493 |
 | `BoxSize` | `StreamingVolume` | `Vector3 BoxSize` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 187 |
@@ -94,7 +94,7 @@
 | `BuildCellGridLines` | `PartitionCellVisualization` | `List<(Vector3 A, Vector3 B, Vector3 Color)> BuildCellGridLines(` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 131 |
 | `BuildGridLines` | `GridRenderer` | `List<(Vector3 A, Vector3 B, Vector3 Color)> BuildGridLines(` | `YamaEngine/Editor/LevelEditor/GridSnappingSystem.cs` | 97 |
 | `BuildOriginMarker` | `GridRenderer` | `List<(Vector3 A, Vector3 B, Vector3 Color)> BuildOriginMarker(float yPlane)` | `YamaEngine/Editor/LevelEditor/GridSnappingSystem.cs` | 172 |
-| `BuildPreviewLines` | `TerrainBrushPreview` | `List<(Vector3 A, Vector3 B)> BuildPreviewLines(float terrainHeight)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 657 |
+| `BuildPreviewLines` | `TerrainBrushPreview` | `List<(Vector3 A, Vector3 B)> BuildPreviewLines(float terrainHeight)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 656 |
 | `BuildRangeCircles` | `LoadRangeDebugVisualizer` | `List<(Vector3 A, Vector3 B, Vector3 Color)> BuildRangeCircles(float yPlane)` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 301 |
 | `BuildSelectionBoundsLines` | `OutlineRenderer` | `List<(Vector3 a, Vector3 b, Vector3 color)> BuildSelectionBoundsLines(` | `YamaEngine/Editor/LevelEditor/SelectionSystem.cs` | 408 |
 | `BuildViewMatrix` | `SceneBookmark` | `Matrix4x4 BuildViewMatrix()` | `YamaEngine/Editor/LevelEditor/SceneEditorWorkflow.cs` | 74 |
@@ -124,7 +124,7 @@
 | `CellVisualization` | `WorldStreamingGridEditor` | `PartitionCellVisualization CellVisualization` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 530 |
 | `Center` | `WorldBoundary` | `Vector3 Center` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 474 |
 | `Character` | `EditorKeyEvent` | `char Character` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 248 |
-| `Children` | `TerrainLodNode` | `TerrainLodNode[] Children` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 715 |
+| `Children` | `TerrainLodNode` | `TerrainLodNode[] Children` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 714 |
 | `ClampPosition` | `WorldBoundary` | `Vector3 ClampPosition(Vector3 position)` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 477 |
 | `Clear` | `EnhancedSelectionSystem` | `void Clear()` | `YamaEngine/Editor/LevelEditor/SelectionSystem.cs` | 1079 |
 | `Clear` | `LevelEditorClipboard` | `void Clear()` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1894 |
@@ -173,7 +173,7 @@
 | `Ctrl` | `EditorMouseEvent` | `bool Ctrl` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 240 |
 | `CurrentDragAssetPath` | `DragDropManager` | `string? CurrentDragAssetPath` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1388 |
 | `CurrentDragAssetType` | `DragDropManager` | `string? CurrentDragAssetType` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1390 |
-| `CurrentLod` | `TerrainLodNode` | `int CurrentLod` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 713 |
+| `CurrentLod` | `TerrainLodNode` | `int CurrentLod` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 712 |
 | `CurrentMode` | `LevelEditorCore` | `LevelEditorMode CurrentMode` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 2043 |
 | `CurrentMode` | `ToolbarManager` | `LevelEditorMode CurrentMode` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1938 |
 | `CurrentSceneName` | `LevelEditorCore` | `string CurrentSceneName` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 2048 |
@@ -255,7 +255,7 @@
 | `ExitAndApply` | `PrefabEditModeController` | `void ExitAndApply()` | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 156 |
 | `ExitAndDiscard` | `PrefabEditModeController` | `void ExitAndDiscard()` | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 165 |
 | `ExpandAll` | `HierarchyTreeManager` | `void ExpandAll()` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1238 |
-| `Export` | `TerrainExporter` | `static bool Export(TerrainData data, TerrainExportFormat format, string filePath)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 770 |
+| `Export` | `TerrainExporter` | `static bool Export(TerrainData data, TerrainExportFormat format, string filePath)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 769 |
 | `ExtractToVariant` | `PrefabOverrideExtractor` | `string ExtractToVariant(` | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 258 |
 | `Extractor` | `PrefabWorkflowManager` | `PrefabOverrideExtractor Extractor` | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 414 |
 | `Falloff` | `TerrainBrush` | `float Falloff` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 293 |
@@ -383,7 +383,7 @@
 | `IsInTransaction` | `LevelEditorUndoSystem` | `bool IsInTransaction` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 309 |
 | `IsInside` | `WorldBoundary` | `bool IsInside(Vector3 position)` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 484 |
 | `IsKeyframe` | `PathPoint` | `bool IsKeyframe` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 952 |
-| `IsLeaf` | `TerrainLodNode` | `bool IsLeaf` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 744 |
+| `IsLeaf` | `TerrainLodNode` | `bool IsLeaf` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 743 |
 | `IsLoaded` | `DataLayer` | `bool IsLoaded` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 352 |
 | `IsLoadedInScene` | `PrefabInstance` | `bool IsLoadedInScene` | `YamaEngine/Editor/LevelEditor/PrefabEditorWorkflow.cs` | 50 |
 | `IsLocked` | `ObjectVisibilityState` | `bool IsLocked(Guid id)` | `YamaEngine/Editor/LevelEditor/SelectionSystem.cs` | 619 |
@@ -397,7 +397,7 @@
 | `IsScatterMode` | `PlaceTool` | `bool IsScatterMode` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 745 |
 | `IsSelectable` | `ObjectVisibilityState` | `bool IsSelectable(Guid id)` | `YamaEngine/Editor/LevelEditor/SelectionSystem.cs` | 623 |
 | `IsSupportedAssetType` | `DragDropManager` | `static bool IsSupportedAssetType(string type)` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1481 |
-| `IsValid` | `TerrainBrushPreview` | `bool IsValid` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 651 |
+| `IsValid` | `TerrainBrushPreview` | `bool IsValid` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 650 |
 | `IsVisible` | `DataLayer` | `bool IsVisible` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 354 |
 | `IsVisible` | `LevelEditorPieStateMachine` | `bool IsVisible` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1610 |
 | `IsVisible` | `ObjectSnapshotRecord` | `bool IsVisible` | `YamaEngine/Editor/LevelEditor/SceneEditorWorkflow.cs` | 150 |
@@ -414,7 +414,7 @@
 | `LayerCount` | `TerrainComponent` | `int LayerCount` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 166 |
 | `LayerGroup` | `DataLayer` | `string LayerGroup` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 360 |
 | `LayerIndex` | `TerrainLayer` | `int LayerIndex` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 244 |
-| `Level` | `TerrainLodNode` | `int Level` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 707 |
+| `Level` | `TerrainLodNode` | `int Level` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 706 |
 | `LevelEditorClipboard` | `LevelEditorClipboard` | `LevelEditorClipboard(AssetDatabase assets, LevelEditorUndoSystem undo)` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1834 |
 | `LevelEditorCore` | `LevelEditorCore` | `LevelEditorCore(AssetDatabase assets, EntityComponentSystem ecs)` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 2063 |
 | `LevelEditorPieStateMachine` | `LevelEditorPieStateMachine` | `LevelEditorPieStateMachine(AssetDatabase assets, EntityComponentSystem ecs)` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1510 |
@@ -454,7 +454,7 @@
 | `MaxHistory` | `SelectionHistory` | `int MaxHistory` | `YamaEngine/Editor/LevelEditor/SelectionSystem.cs` | 472 |
 | `MaxPlayTime` | `EditorPreferences` | `float MaxPlayTime` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1691 |
 | `MaxUndoSteps` | `SceneUndoStack` | `int MaxUndoSteps` | `YamaEngine/Editor/LevelEditor/SceneEditorWorkflow.cs` | 352 |
-| `Merge` | `TerrainLodNode` | `void Merge()` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 738 |
+| `Merge` | `TerrainLodNode` | `void Merge()` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 737 |
 | `MeshAssetPath` | `LevelEditorPieStateMachine` | `string? MeshAssetPath` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1605 |
 | `MeshAssetPath` | `ObjectSnapshotRecord` | `string MeshAssetPath` | `YamaEngine/Editor/LevelEditor/SceneEditorWorkflow.cs` | 151 |
 | `Metallic` | `LevelEditorPieStateMachine` | `float Metallic` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1607 |
@@ -828,7 +828,7 @@
 | `SubMode` | `SelectTool` | `SelectSubMode SubMode` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 492 |
 | `SubOp` | `SculptBrushMode` | `SculptSubOp SubOp` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 400 |
 | `SubType` | `TransformTool` | `TransformSubType SubType` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 591 |
-| `Subdivide` | `TerrainLodNode` | `void Subdivide()` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 724 |
+| `Subdivide` | `TerrainLodNode` | `void Subdivide()` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 723 |
 | `SubdivisionSize` | `GridSettings` | `float SubdivisionSize` | `YamaEngine/Editor/LevelEditor/GridSnappingSystem.cs` | 44 |
 | `SubdivisionsPerPrimary` | `GridSettings` | `int SubdivisionsPerPrimary` | `YamaEngine/Editor/LevelEditor/GridSnappingSystem.cs` | 73 |
 | `SurfaceOffset` | `PlaceTool` | `float SurfaceOffset` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 741 |
@@ -839,13 +839,13 @@
 | `TargetLayer` | `LandscapeTool` | `int TargetLayer` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 825 |
 | `TargetLayerIndex` | `PaintBrushMode` | `int TargetLayerIndex` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 448 |
 | `Technique` | `SelectionHighlight` | `OutlineTechnique Technique` | `YamaEngine/Editor/LevelEditor/SelectionSystem.cs` | 245 |
-| `TerrainBrushPreview` | `TerrainBrushPreview` | `TerrainBrushPreview(TerrainBrush brush)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 686 |
+| `TerrainBrushPreview` | `TerrainBrushPreview` | `TerrainBrushPreview(TerrainBrush brush)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 685 |
 | `TerrainComponent` | `TerrainComponent` | `TerrainComponent(TerrainData data)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 181 |
 | `TerrainData` | `TerrainData` | `TerrainData(int width, int height)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 55 |
 | `TerrainLayer` | `TerrainLayer` | `TerrainLayer(string name, int index)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 271 |
-| `TerrainLodNode` | `TerrainLodNode` | `TerrainLodNode(int level, (int, int) index)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 717 |
+| `TerrainLodNode` | `TerrainLodNode` | `TerrainLodNode(int level, (int, int) index)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 716 |
 | `ThemeName` | `EditorPreferences` | `string ThemeName` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1699 |
-| `TileIndex` | `TerrainLodNode` | `(int X, int Z) TileIndex` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 709 |
+| `TileIndex` | `TerrainLodNode` | `(int X, int Z) TileIndex` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 708 |
 | `TilingX` | `TerrainLayer` | `float TilingX` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 254 |
 | `TilingY` | `TerrainLayer` | `float TilingY` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 256 |
 | `ToStreamingOptions` | `WorldStreamingGridEditorConfig` | `StreamingOptions ToStreamingOptions()` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 47 |
@@ -897,21 +897,21 @@
 | `UpdateDragPosition` | `DragDropManager` | `void UpdateDragPosition(Vector2 screenPos, Vector3 worldPos)` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1431 |
 | `UpdateHover` | `EnhancedSelectionSystem` | `void UpdateHover(Guid hoveredId)` | `YamaEngine/Editor/LevelEditor/SelectionSystem.cs` | 1150 |
 | `UpdatePoint` | `PathTool` | `void UpdatePoint(int index, Vector3 position)` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 1002 |
-| `UpdatePosition` | `TerrainBrushPreview` | `void UpdatePosition(Vector3 worldPos, bool isValid)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 692 |
+| `UpdatePosition` | `TerrainBrushPreview` | `void UpdatePosition(Vector3 worldPos, bool isValid)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 691 |
 | `UsePreciseInput` | `TransformTool` | `bool UsePreciseInput` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 600 |
 | `UseSnapping` | `TransformTool` | `bool UseSnapping` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 608 |
 | `UseSphere` | `VolumeTool` | `bool UseSphere` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 929 |
 | `Viewpoint` | `LoadRangeDebugVisualizer` | `Vector3 Viewpoint` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 288 |
 | `ViewportSize` | `ToolRenderContext` | `Vector2 ViewportSize` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 256 |
 | `Visible` | `LoadRangeDebugVisualizer` | `bool Visible` | `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs` | 285 |
-| `Visible` | `TerrainBrushPreview` | `bool Visible` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 646 |
+| `Visible` | `TerrainBrushPreview` | `bool Visible` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 645 |
 | `VolumeKind` | `VolumeTool` | `VolumeType VolumeKind` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 927 |
 | `VolumeSize` | `VolumeTool` | `Vector3 VolumeSize` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 928 |
 | `WheelDelta` | `EditorMouseEvent` | `float WheelDelta` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 237 |
 | `Width` | `TerrainData` | `int Width` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 29 |
 | `WorldPosition` | `DragDropEventArgs` | `Vector3 WorldPosition` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 268 |
 | `WorldPosition` | `EditorMouseEvent` | `Vector2 WorldPosition` | `YamaEngine/Editor/LevelEditor/LevelEditorCore.cs` | 233 |
-| `WorldPosition` | `TerrainBrushPreview` | `Vector3 WorldPosition` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 649 |
+| `WorldPosition` | `TerrainBrushPreview` | `Vector3 WorldPosition` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 648 |
 | `WorldSizeX` | `TerrainData` | `float WorldSizeX` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 43 |
 | `WorldSizeZ` | `TerrainData` | `float WorldSizeZ` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 45 |
 | `WorldToHeightmap` | `TerrainData` | `(int X, int Y) WorldToHeightmap(float worldX, float worldZ)` | `YamaEngine/Editor/LevelEditor/TerrainEditor.cs` | 95 |

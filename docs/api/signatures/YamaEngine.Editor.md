@@ -36,8 +36,8 @@
 | `ApplyOverrides` | `PrefabEditMode` | `bool ApplyOverrides(string prefabPath)` | `YamaEngine/Editor/EditorWorld.cs` | 394 |
 | `ApplyPreset` | `EditorTheme` | `void ApplyPreset(EditorThemePreset preset)` | `YamaEngine/Editor/EditorUI.cs` | 58 |
 | `ApplyToImGuiStyle` | `EditorTheme` | `void ApplyToImGuiStyle()` | `YamaEngine/Editor/EditorUI.cs` | 91 |
-| `ApplyTransform` | `TransformGizmo` | `static Matrix4x4 ApplyTransform(` | `YamaEngine/Editor/GizmoSystem.cs` | 1037 |
-| `ApplyTransform` | `TransformGizmo` | `static Matrix4x4 ApplyTransform(` | `YamaEngine/Editor/GizmoSystem.cs` | 1074 |
+| `ApplyTransform` | `TransformGizmo` | `static Matrix4x4 ApplyTransform(` | `YamaEngine/Editor/GizmoSystem.cs` | 1035 |
+| `ApplyTransform` | `TransformGizmo` | `static Matrix4x4 ApplyTransform(` | `YamaEngine/Editor/GizmoSystem.cs` | 1072 |
 | `Aspect` | `EditorCamera` | `float Aspect = 1.777f; // 16:9` | `YamaEngine/Editor/EditorCameraController.cs` | 128 |
 | `Aspect` | `EditorCameraController` | `float Aspect` | `YamaEngine/Editor/EditorCameraController.cs` | 243 |
 | `Aspect` | `OrthoView` | `float Aspect` | `YamaEngine/Editor/EditorViewport.cs` | 249 |
@@ -61,18 +61,18 @@
 | `BaseColor` | `PieStateMachine` | `float[] BaseColor` | `YamaEngine/Editor/EditorWorld.cs` | 641 |
 | `BatchTransformCommand` | `BatchTransformCommand` | `BatchTransformCommand(` | `YamaEngine/Editor/EditorCommands.cs` | 364 |
 | `BeginDrag` | `GizmoSystem` | `void BeginDrag(Vector2 screenPos, ViewportCamera cam, Vector2 viewportSize, List<SceneObject> selection)` | `YamaEngine/Editor/EditorViewport.cs` | 431 |
-| `BeginDrag` | `TransformGizmo` | `void BeginDrag(GizmoAxisHit axis, Vector3 worldPos, Vector2 mousePos, Matrix4x4 objectTransform)` | `YamaEngine/Editor/GizmoSystem.cs` | 1109 |
+| `BeginDrag` | `TransformGizmo` | `void BeginDrag(GizmoAxisHit axis, Vector3 worldPos, Vector2 mousePos, Matrix4x4 objectTransform)` | `YamaEngine/Editor/GizmoSystem.cs` | 1107 |
 | `Bind` | `InspectorSession` | `InspectorProperty Bind(string path, Type type, object? value)` | `YamaEngine/Editor/EditorWorkflowSuite.cs` | 246 |
 | `BlueprintEditor` | `MainEditorWindow` | `BlueprintEditorPanel BlueprintEditor` | `YamaEngine/Editor/MainEditorWindow.cs` | 69 |
 | `BoostMultiplier` | `ViewportCamera` | `float BoostMultiplier = 3.0f` | `YamaEngine/Editor/EditorViewport.cs` | 220 |
 | `BoxSelect` | `SelectionSystem` | `void BoxSelect(IEnumerable<SceneObject> candidates, bool additive = false)` | `YamaEngine/Editor/EditorWorld.cs` | 191 |
 | `BoxSelectMax` | `GizmoDelta` | `Vector2 BoxSelectMax` | `YamaEngine/Editor/EditorViewport.cs` | 550 |
 | `BoxSelectMin` | `GizmoDelta` | `Vector2 BoxSelectMin` | `YamaEngine/Editor/EditorViewport.cs` | 549 |
-| `BuildGizmoMeshes` | `TransformGizmo` | `GizmoMeshData BuildGizmoMeshes()` | `YamaEngine/Editor/GizmoSystem.cs` | 785 |
+| `BuildGizmoMeshes` | `TransformGizmo` | `GizmoMeshData BuildGizmoMeshes()` | `YamaEngine/Editor/GizmoSystem.cs` | 784 |
 | `BuildGridLines` | `ViewportOverlay` | `List<(Vector3 a, Vector3 b)> BuildGridLines(ViewportCamera cam)` | `YamaEngine/Editor/EditorViewport.cs` | 577 |
 | `BuildSelectionBounds` | `ViewportOverlay` | `List<(Vector3 a, Vector3 b)> BuildSelectionBounds(List<SceneObject> selection)` | `YamaEngine/Editor/EditorViewport.cs` | 608 |
 | `BuildWorldAxes` | `ViewportOverlay` | `List<(Vector3 a, Vector3 b, Vector3 color)> BuildWorldAxes()` | `YamaEngine/Editor/EditorViewport.cs` | 596 |
-| `CalculateDragDelta` | `TransformGizmo` | `(Vector3 Translation, Quaternion Rotation, Vector3 Scale) CalculateDragDelta(` | `YamaEngine/Editor/GizmoSystem.cs` | 507 |
+| `CalculateDragDelta` | `TransformGizmo` | `(Vector3 Translation, Quaternion Rotation, Vector3 Scale) CalculateDragDelta(` | `YamaEngine/Editor/GizmoSystem.cs` | 506 |
 | `Camera` | `EditorCameraController` | `EditorCamera Camera` | `YamaEngine/Editor/EditorCameraController.cs` | 232 |
 | `Camera` | `EditorContext` | `EditorCamera? Camera` | `YamaEngine/Editor/EditorUI.cs` | 408 |
 | `Camera` | `EditorEngineBridge` | `EditorCameraController? Camera` | `YamaEngine/Editor/EditorEngineBridge.cs` | 214 |
@@ -119,7 +119,7 @@
 | `CompileScriptFiles` | `PieIntegration` | `CompileResult CompileScriptFiles(IEnumerable<string> filePaths, string assemblyName = "YamaScripts")` | `YamaEngine/Editor/PieIntegration.cs` | 434 |
 | `CompleteHotReload` | `EditorPlayModeController` | `void CompleteHotReload(ScriptStateSnapshot? previousState = null)` | `YamaEngine/Editor/EditorPlayModeController.cs` | 369 |
 | `CompleteHotReload` | `PieIntegration` | `void CompleteHotReload(ScriptStateSnapshot? previousState = null)` | `YamaEngine/Editor/PieIntegration.cs` | 287 |
-| `Compose` | `TransformGizmo` | `static Matrix4x4 Compose(Vector3 translation, Quaternion rotation, Vector3 scale)` | `YamaEngine/Editor/GizmoSystem.cs` | 1320 |
+| `Compose` | `TransformGizmo` | `static Matrix4x4 Compose(Vector3 translation, Quaternion rotation, Vector3 scale)` | `YamaEngine/Editor/GizmoSystem.cs` | 1318 |
 | `ComputePickableMask` | `LayerSystem` | `uint ComputePickableMask()` | `YamaEngine/Editor/EditorWorld.cs` | 123 |
 | `ComputeSelectionBounds` | `EditorGizmo` | `BoundingBox ComputeSelectionBounds(List<SceneObject> selection)` | `YamaEngine/Editor/EditorGizmo.cs` | 357 |
 | `ComputeVisibleMask` | `LayerSystem` | `uint ComputeVisibleMask()` | `YamaEngine/Editor/EditorWorld.cs` | 115 |
@@ -155,7 +155,7 @@
 | `Cut` | `EditorWorld` | `void Cut()` | `YamaEngine/Editor/EditorWorld.cs` | 987 |
 | `CylinderSegments` | `TransformGizmo` | `const int CylinderSegments = 8` | `YamaEngine/Editor/GizmoSystem.cs` | 292 |
 | `DSV` | `ViewportRenderTarget` | `RHIDescriptorHandle DSV` | `YamaEngine/Editor/EditorViewport.cs` | 104 |
-| `Decompose` | `TransformGizmo` | `static void Decompose(Matrix4x4 m, out Vector3 translation, out Quaternion rotation, out Vector3 scale)` | `YamaEngine/Editor/GizmoSystem.cs` | 1311 |
+| `Decompose` | `TransformGizmo` | `static void Decompose(Matrix4x4 m, out Vector3 translation, out Quaternion rotation, out Vector3 scale)` | `YamaEngine/Editor/GizmoSystem.cs` | 1309 |
 | `DefaultFormat` | `EditorSceneController` | `SceneFormat DefaultFormat` | `YamaEngine/Editor/EditorSceneController.cs` | 128 |
 | `Delete` | `EditorWorld` | `void Delete()` | `YamaEngine/Editor/EditorWorld.cs` | 1011 |
 | `DeleteActor` | `EditorEngineBridge` | `void DeleteActor(Guid actorId)` | `YamaEngine/Editor/EditorEngineBridge.cs` | 751 |
@@ -197,7 +197,7 @@
 | `Dispose` | `PieStateMachine` | `void Dispose()` | `YamaEngine/Editor/EditorWorld.cs` | 546 |
 | `Dispose` | `PrefabEditMode` | `void Dispose()` | `YamaEngine/Editor/EditorWorld.cs` | 368 |
 | `Dispose` | `SelectionSystem` | `void Dispose()` | `YamaEngine/Editor/EditorWorld.cs` | 148 |
-| `Dispose` | `TransformGizmo` | `void Dispose()` | `YamaEngine/Editor/GizmoSystem.cs` | 1328 |
+| `Dispose` | `TransformGizmo` | `void Dispose()` | `YamaEngine/Editor/GizmoSystem.cs` | 1326 |
 | `Dispose` | `ViewportRenderTarget` | `void Dispose()` | `YamaEngine/Editor/EditorViewport.cs` | 181 |
 | `DistributeX` | `TransformTools` | `static void DistributeX(SelectionSystem selection, EditorCommandStack undo)` | `YamaEngine/Editor/EditorWorld.cs` | 488 |
 | `Dock` | `DockSpace` | `void Dock(IEditorPanel panel, DockNode target, DockDirection dir)` | `YamaEngine/Editor/EditorUI.cs` | 313 |
@@ -244,7 +244,7 @@
 | `Enabled` | `ViewportOverlay` | `bool Enabled = true` | `YamaEngine/Editor/EditorViewport.cs` | 562 |
 | `Enabled` | `ViewportPostProcessPreview` | `bool Enabled = true` | `YamaEngine/Editor/EditorViewport.cs` | 644 |
 | `EndDrag` | `GizmoSystem` | `void EndDrag()` | `YamaEngine/Editor/EditorViewport.cs` | 498 |
-| `EndDrag` | `TransformGizmo` | `void EndDrag()` | `YamaEngine/Editor/GizmoSystem.cs` | 1133 |
+| `EndDrag` | `TransformGizmo` | `void EndDrag()` | `YamaEngine/Editor/GizmoSystem.cs` | 1131 |
 | `Enter` | `PrefabEditMode` | `void Enter(SceneObject instance)` | `YamaEngine/Editor/EditorWorld.cs` | 381 |
 | `EnterTime` | `ModeContext` | `DateTime EnterTime` | `YamaEngine/Editor/UnifiedEditorModeSystem.cs` | 57 |
 | `EntityCount` | `SceneLoadResult` | `int EntityCount` | `YamaEngine/Editor/EditorSceneController.cs` | 53 |
@@ -318,11 +318,11 @@
 | `GetCurrentSpeed` | `EditorCameraController` | `float GetCurrentSpeed()` | `YamaEngine/Editor/EditorCameraController.cs` | 913 |
 | `GetCvar` | `CommandRegistry` | `string GetCvar(string name, string def = "")` | `YamaEngine/Editor/EditorUI.cs` | 529 |
 | `GetCvars` | `CommandRegistry` | `IEnumerable<KeyValuePair<string, string>> GetCvars()` | `YamaEngine/Editor/EditorUI.cs` | 530 |
-| `GetDragPlaneNormal` | `TransformGizmo` | `Vector3 GetDragPlaneNormal(GizmoAxisHit axis, Vector3 cameraForward, Quaternion gizmoRotation)` | `YamaEngine/Editor/GizmoSystem.cs` | 1161 |
+| `GetDragPlaneNormal` | `TransformGizmo` | `Vector3 GetDragPlaneNormal(GizmoAxisHit axis, Vector3 cameraForward, Quaternion gizmoRotation)` | `YamaEngine/Editor/GizmoSystem.cs` | 1159 |
 | `GetGizmoPosition` | `EditorGizmo` | `Vector3 GetGizmoPosition(List<SceneObject> selection, ViewportCamera cam)` | `YamaEngine/Editor/EditorGizmo.cs` | 396 |
 | `GetGizmoPosition` | `GizmoSystem` | `Vector3 GetGizmoPosition(List<SceneObject> selection, ViewportCamera cam)` | `YamaEngine/Editor/EditorViewport.cs` | 420 |
-| `GetGizmoRotation` | `TransformGizmo` | `Quaternion GetGizmoRotation(Matrix4x4 objectWorldMatrix)` | `YamaEngine/Editor/GizmoSystem.cs` | 1013 |
-| `GetGizmoTransform` | `TransformGizmo` | `Matrix4x4 GetGizmoTransform(Matrix4x4 objectWorldMatrix)` | `YamaEngine/Editor/GizmoSystem.cs` | 994 |
+| `GetGizmoRotation` | `TransformGizmo` | `Quaternion GetGizmoRotation(Matrix4x4 objectWorldMatrix)` | `YamaEngine/Editor/GizmoSystem.cs` | 1011 |
+| `GetGizmoTransform` | `TransformGizmo` | `Matrix4x4 GetGizmoTransform(Matrix4x4 objectWorldMatrix)` | `YamaEngine/Editor/GizmoSystem.cs` | 992 |
 | `GetHashCode` | `TextureHandle` | `override int GetHashCode()` | `YamaEngine/Editor/EditorEngineBridge.cs` | 95 |
 | `GetLayer` | `LayerSystem` | `EditorLayer? GetLayer(string name)` | `YamaEngine/Editor/EditorWorld.cs` | 100 |
 | `GetLayer` | `LayerSystem` | `EditorLayer? GetLayer(int index)` | `YamaEngine/Editor/EditorWorld.cs` | 104 |
@@ -352,7 +352,7 @@
 | `HistoryCount` | `UnifiedEditorModeSystem` | `int HistoryCount` | `YamaEngine/Editor/UnifiedEditorModeSystem.cs` | 95 |
 | `HitTest` | `EditorGizmo` | `GizmoAxis HitTest(Vector2 screenPx, ViewportCamera cam, Vector2 viewportSize, List<SceneObject> selection)` | `YamaEngine/Editor/EditorGizmo.cs` | 390 |
 | `HitTest` | `GizmoSystem` | `GizmoAxis HitTest(Vector2 screenPx, ViewportCamera cam, Vector2 viewportSize, List<SceneObject> selection)` | `YamaEngine/Editor/EditorViewport.cs` | 510 |
-| `HitTest` | `TransformGizmo` | `GizmoAxisHit HitTest(` | `YamaEngine/Editor/GizmoSystem.cs` | 364 |
+| `HitTest` | `TransformGizmo` | `GizmoAxisHit HitTest(` | `YamaEngine/Editor/GizmoSystem.cs` | 363 |
 | `HitTolerance` | `TransformGizmo` | `const float HitTolerance = 8.0f` | `YamaEngine/Editor/GizmoSystem.cs` | 298 |
 | `HotReloadScriptsFromDisk` | `PieIntegration` | `CompileResult? HotReloadScriptsFromDisk()` | `YamaEngine/Editor/PieIntegration.cs` | 426 |
 | `HoverAxis` | `GizmoState` | `GizmoAxisHit HoverAxis` | `YamaEngine/Editor/GizmoSystem.cs` | 102 |
@@ -605,7 +605,7 @@
 | `QuickSave` | `EditorSceneController` | `bool QuickSave()` | `YamaEngine/Editor/EditorSceneController.cs` | 202 |
 | `RTV` | `ViewportRenderTarget` | `RHIDescriptorHandle RTV` | `YamaEngine/Editor/EditorViewport.cs` | 103 |
 | `Ray` | `Ray` | `Ray(Vector3 origin, Vector3 dir)` | `YamaEngine/Editor/EditorViewport.cs` | 395 |
-| `RayPlaneIntersect` | `TransformGizmo` | `static Vector3 RayPlaneIntersect(` | `YamaEngine/Editor/GizmoSystem.cs` | 1264 |
+| `RayPlaneIntersect` | `TransformGizmo` | `static Vector3 RayPlaneIntersect(` | `YamaEngine/Editor/GizmoSystem.cs` | 1262 |
 | `RecalculateVectors` | `EditorCamera` | `void RecalculateVectors()` | `YamaEngine/Editor/EditorCameraController.cs` | 133 |
 | `ReceiveShadow` | `RuntimeObject` | `bool ReceiveShadow` | `YamaEngine/Editor/PieIntegration.cs` | 572 |
 | `RecoverLastAutoSave` | `EditorSceneController` | `SceneLoadResult RecoverLastAutoSave()` | `YamaEngine/Editor/EditorSceneController.cs` | 402 |
@@ -730,13 +730,13 @@
 | `Serialize` | `LayerSystem` | `string Serialize()` | `YamaEngine/Editor/EditorWorld.cs` | 131 |
 | `Services` | `EditorWorkspace` | `Dictionary<string, object> Services` | `YamaEngine/Editor/EditorWorkflowSuite.cs` | 276 |
 | `SetActive` | `EditorThemeManager` | `void SetActive(string name)` | `YamaEngine/Editor/EditorUI.cs` | 205 |
-| `SetActive` | `TransformGizmo` | `void SetActive(bool active)` | `YamaEngine/Editor/GizmoSystem.cs` | 1147 |
+| `SetActive` | `TransformGizmo` | `void SetActive(bool active)` | `YamaEngine/Editor/GizmoSystem.cs` | 1145 |
 | `SetActorTransform` | `EditorEngineBridge` | `void SetActorTransform(Guid actorId, Vector3 pos, Quaternion rot, Vector3 scale)` | `YamaEngine/Editor/EditorEngineBridge.cs` | 832 |
 | `SetAspect` | `OrthoView` | `void SetAspect(float aspect)` | `YamaEngine/Editor/EditorViewport.cs` | 246 |
 | `SetCvar` | `CommandRegistry` | `void SetCvar(string name, string value)` | `YamaEngine/Editor/EditorUI.cs` | 528 |
 | `SetEulerImmediate` | `EditorCameraController` | `void SetEulerImmediate(float yaw, float pitch, float roll)` | `YamaEngine/Editor/EditorCameraController.cs` | 819 |
 | `SetFieldOfViewImmediate` | `EditorCameraController` | `void SetFieldOfViewImmediate(float fovDegrees)` | `YamaEngine/Editor/EditorCameraController.cs` | 845 |
-| `SetHoverAxis` | `TransformGizmo` | `void SetHoverAxis(GizmoAxisHit axis)` | `YamaEngine/Editor/GizmoSystem.cs` | 1141 |
+| `SetHoverAxis` | `TransformGizmo` | `void SetHoverAxis(GizmoAxisHit axis)` | `YamaEngine/Editor/GizmoSystem.cs` | 1139 |
 | `SetMode` | `EditorGizmo` | `void SetMode(GizmoMode mode)` | `YamaEngine/Editor/EditorGizmo.cs` | 89 |
 | `SetObjectPropertyCommand` | `SetObjectPropertyCommand` | `SetObjectPropertyCommand(` | `YamaEngine/Editor/EditorCommands.cs` | 174 |
 | `SetOrbitDistanceImmediate` | `EditorCameraController` | `void SetOrbitDistanceImmediate(float distance)` | `YamaEngine/Editor/EditorCameraController.cs` | 838 |
@@ -821,7 +821,7 @@
 | `Tonemap` | `ViewportPostProcessPreview` | `TonemapOperator Tonemap = TonemapOperator.ACES` | `YamaEngine/Editor/EditorViewport.cs` | 648 |
 | `Toolbar` | `MainEditorWindow` | `ToolbarPanel Toolbar` | `YamaEngine/Editor/MainEditorWindow.cs` | 62 |
 | `TotalClipCount` | `AudioDebugStats` | `int TotalClipCount` | `YamaEngine/Editor/EditorAudioBridge.cs` | 330 |
-| `TransformGizmo` | `TransformGizmo` | `TransformGizmo()` | `YamaEngine/Editor/GizmoSystem.cs` | 342 |
+| `TransformGizmo` | `TransformGizmo` | `TransformGizmo()` | `YamaEngine/Editor/GizmoSystem.cs` | 341 |
 | `TransformSnapshot` | `TransformSnapshot` | `TransformSnapshot(Vector3 position, Quaternion rotation, Vector3 scale)` | `YamaEngine/Editor/EditorPlayModeController.cs` | 74 |
 | `Transforms` | `EditorStateSnapshot` | `Dictionary<int, TransformSnapshot> Transforms` | `YamaEngine/Editor/EditorPlayModeController.cs` | 58 |
 | `Translation` | `EditorMatrixExtensions` | `static Vector3 Translation(this Matrix4x4 m)` | `YamaEngine/Editor/EditorWorld.cs` | 1057 |
@@ -867,7 +867,7 @@
 | `Update` | `EditorWorld` | `void Update(float dt)` | `YamaEngine/Editor/EditorWorld.cs` | 954 |
 | `Update` | `OrthoView` | `void Update(InputSystem input, float dt, bool viewportFocused)` | `YamaEngine/Editor/EditorViewport.cs` | 290 |
 | `UpdateDrag` | `GizmoSystem` | `GizmoDelta UpdateDrag(Vector2 screenPos, ViewportCamera cam, Vector2 viewportSize)` | `YamaEngine/Editor/EditorViewport.cs` | 446 |
-| `UpdateDrag` | `TransformGizmo` | `void UpdateDrag(Vector3 currentWorldPos)` | `YamaEngine/Editor/GizmoSystem.cs` | 1127 |
+| `UpdateDrag` | `TransformGizmo` | `void UpdateDrag(Vector3 currentWorldPos)` | `YamaEngine/Editor/GizmoSystem.cs` | 1125 |
 | `UseWorldSpace` | `EditorGizmo` | `bool UseWorldSpace` | `YamaEngine/Editor/EditorGizmo.cs` | 65 |
 | `UseWorldSpace` | `GizmoSystem` | `bool UseWorldSpace = false` | `YamaEngine/Editor/EditorViewport.cs` | 413 |
 | `Validate` | `SceneHierarchyModel` | `IReadOnlyList<string> Validate()` | `YamaEngine/Editor/EditorWorkflowSuite.cs` | 192 |

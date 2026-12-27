@@ -380,7 +380,6 @@ namespace YamaEngine.RHI.Vulkan
 
         // Push constants
         private byte[] _pushConstants = new byte[128];
-        private bool _pushConstantsDirty;
 
         // Render targets (for clearing)
         private RHIDescriptorHandle[] _currentRTVs = Array.Empty<RHIDescriptorHandle>();
@@ -480,7 +479,6 @@ namespace YamaEngine.RHI.Vulkan
             _currentGraphicsRoot = null;
             _currentComputeRoot = null;
             _pushConstants.AsSpan().Clear();
-            _pushConstantsDirty = false;
             _currentRTVs = Array.Empty<RHIDescriptorHandle>();
             _currentDSV = null;
             _viewportDirty = true;

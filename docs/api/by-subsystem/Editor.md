@@ -11,7 +11,7 @@
 | 类型声明 | 299 |
 | 公开/受保护成员 | 2368 |
 | 带 XML/行注释的类型 | 257 |
-| 源码行数（含注释与空行） | 30100 |
+| 源码行数（含注释与空行） | 30096 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -2429,7 +2429,7 @@
 
 ### 源文件 `YamaEngine/Editor/GizmoSystem.cs`
 
-该文件 1334 行；下列 8 个类型声明。
+该文件 1331 行；下列 8 个类型声明。
 文件级 using（3）：`System`, `System.Collections.Generic`, `System.Numerics`
 
 #### `YamaEngine.Editor.GizmoTransformMode`
@@ -2566,24 +2566,24 @@
 | `float RotationSnapDegrees = 15.0f` | 327 | summary>旋转捕捉步长 (度)。</summary> |
 | `bool ScaleSnapEnabled` | 330 | summary>缩放捕捉启用。</summary> |
 | `float ScaleSnapSize = 0.1f` | 333 | summary>缩放捕捉步长。</summary> |
-| `TransformGizmo()` | 342 |  |
-| `GizmoAxisHit HitTest(` | 364 | summary> |
-| `(Vector3 Translation, Quaternion Rotation, Vector3 Scale) CalculateDragDelta(` | 507 | summary> |
-| `GizmoMeshData BuildGizmoMeshes()` | 785 | summary> |
-| `Matrix4x4 GetGizmoTransform(Matrix4x4 objectWorldMatrix)` | 994 | summary> |
-| `Quaternion GetGizmoRotation(Matrix4x4 objectWorldMatrix)` | 1013 | summary> |
-| `static Matrix4x4 ApplyTransform(` | 1037 | summary> |
-| `static Matrix4x4 ApplyTransform(` | 1074 | summary> |
-| `void BeginDrag(GizmoAxisHit axis, Vector3 worldPos, Vector2 mousePos, Matrix4x4 objectTransform)` | 1109 | summary>开始拖拽。</summary> |
-| `void UpdateDrag(Vector3 currentWorldPos)` | 1127 | summary>更新拖拽 (每帧调用)。</summary> |
-| `void EndDrag()` | 1133 | summary>结束拖拽。</summary> |
-| `void SetHoverAxis(GizmoAxisHit axis)` | 1141 | summary>设置悬停轴。</summary> |
-| `void SetActive(bool active)` | 1147 | summary>激活/停用 Gizmo。</summary> |
-| `Vector3 GetDragPlaneNormal(GizmoAxisHit axis, Vector3 cameraForward, Quaternion gizmoRotation)` | 1161 | summary> |
-| `static Vector3 RayPlaneIntersect(` | 1264 | summary> |
-| `static void Decompose(Matrix4x4 m, out Vector3 translation, out Quaternion rotation, out Vector3 scale)` | 1311 | summary>分解矩阵为TRS。</summary> |
-| `static Matrix4x4 Compose(Vector3 translation, Quaternion rotation, Vector3 scale)` | 1320 | summary>从TRS构建矩阵。</summary> |
-| `void Dispose()` | 1328 |  |
+| `TransformGizmo()` | 341 |  |
+| `GizmoAxisHit HitTest(` | 363 | summary> |
+| `(Vector3 Translation, Quaternion Rotation, Vector3 Scale) CalculateDragDelta(` | 506 | summary> |
+| `GizmoMeshData BuildGizmoMeshes()` | 784 | summary> |
+| `Matrix4x4 GetGizmoTransform(Matrix4x4 objectWorldMatrix)` | 992 | summary> |
+| `Quaternion GetGizmoRotation(Matrix4x4 objectWorldMatrix)` | 1011 | summary> |
+| `static Matrix4x4 ApplyTransform(` | 1035 | summary> |
+| `static Matrix4x4 ApplyTransform(` | 1072 | summary> |
+| `void BeginDrag(GizmoAxisHit axis, Vector3 worldPos, Vector2 mousePos, Matrix4x4 objectTransform)` | 1107 | summary>开始拖拽。</summary> |
+| `void UpdateDrag(Vector3 currentWorldPos)` | 1125 | summary>更新拖拽 (每帧调用)。</summary> |
+| `void EndDrag()` | 1131 | summary>结束拖拽。</summary> |
+| `void SetHoverAxis(GizmoAxisHit axis)` | 1139 | summary>设置悬停轴。</summary> |
+| `void SetActive(bool active)` | 1145 | summary>激活/停用 Gizmo。</summary> |
+| `Vector3 GetDragPlaneNormal(GizmoAxisHit axis, Vector3 cameraForward, Quaternion gizmoRotation)` | 1159 | summary> |
+| `static Vector3 RayPlaneIntersect(` | 1262 | summary> |
+| `static void Decompose(Matrix4x4 m, out Vector3 translation, out Quaternion rotation, out Vector3 scale)` | 1309 | summary>分解矩阵为TRS。</summary> |
+| `static Matrix4x4 Compose(Vector3 translation, Quaternion rotation, Vector3 scale)` | 1318 | summary>从TRS构建矩阵。</summary> |
+| `void Dispose()` | 1326 |  |
 
 ### 源文件 `YamaEngine/Editor/LevelEditor/GridSnappingSystem.cs`
 
@@ -4544,7 +4544,7 @@
 
 ### 源文件 `YamaEngine/Editor/LevelEditor/TerrainEditor.cs`
 
-该文件 896 行；下列 15 个类型声明。
+该文件 895 行；下列 15 个类型声明。
 文件级 using（3）：`System`, `System.Collections.Generic`, `System.Numerics`
 
 #### `YamaEngine.Editor.LevelEditor.TerrainData`
@@ -4745,12 +4745,12 @@
 | `int Octaves` | 480 | summary>fBm 八度数。</summary> |
 | `float Persistence` | 482 | summary>fBm 持久度。</summary> |
 | `float Lacunarity` | 484 | summary>fBm 间隙度。</summary> |
-| `override void Apply(TerrainData data, float worldX, float worldZ, TerrainBrush brush)` | 489 |  |
+| `override void Apply(TerrainData data, float worldX, float worldZ, TerrainBrush brush)` | 488 |  |
 
 #### `YamaEngine.Editor.LevelEditor.TerrainBrushPreview`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Editor/LevelEditor/TerrainEditor.cs:643`
+- 声明位置：`YamaEngine/Editor/LevelEditor/TerrainEditor.cs:642`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Editor.LevelEditor`
@@ -4758,17 +4758,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool Visible` | 646 | summary>是否显示预览。</summary> |
-| `Vector3 WorldPosition` | 649 | summary>预览世界位置。</summary> |
-| `bool IsValid` | 651 | summary>是否在地面以下 (不显示)。</summary> |
-| `List<(Vector3 A, Vector3 B)> BuildPreviewLines(float terrainHeight)` | 657 | summary>预览线段 (用于渲染叠加层)。</summary> |
-| `TerrainBrushPreview(TerrainBrush brush)` | 686 |  |
-| `void UpdatePosition(Vector3 worldPos, bool isValid)` | 692 | summary>更新预览位置。</summary> |
+| `bool Visible` | 645 | summary>是否显示预览。</summary> |
+| `Vector3 WorldPosition` | 648 | summary>预览世界位置。</summary> |
+| `bool IsValid` | 650 | summary>是否在地面以下 (不显示)。</summary> |
+| `List<(Vector3 A, Vector3 B)> BuildPreviewLines(float terrainHeight)` | 656 | summary>预览线段 (用于渲染叠加层)。</summary> |
+| `TerrainBrushPreview(TerrainBrush brush)` | 685 |  |
+| `void UpdatePosition(Vector3 worldPos, bool isValid)` | 691 | summary>更新预览位置。</summary> |
 
 #### `YamaEngine.Editor.LevelEditor.TerrainLodNode`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Editor/LevelEditor/TerrainEditor.cs:704`
+- 声明位置：`YamaEngine/Editor/LevelEditor/TerrainEditor.cs:703`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Editor.LevelEditor`
@@ -4776,20 +4776,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Level` | 707 | summary>节点层级 (0 = 最高精度)。</summary> |
-| `(int X, int Z) TileIndex` | 709 | summary>XZ 索引。</summary> |
-| `(Vector3 Min, Vector3 Max) Bounds` | 711 | summary>包围盒 (世界空间)。</summary> |
-| `int CurrentLod` | 713 | summary>当前 LOD 等级。</summary> |
-| `TerrainLodNode[] Children` | 715 | summary>子节点 (Level+1)。</summary> |
-| `TerrainLodNode(int level, (int, int) index)` | 717 |  |
-| `void Subdivide()` | 724 | summary>细分节点 (创建 4 个子节点)。</summary> |
-| `void Merge()` | 738 | summary>合并子节点。</summary> |
-| `bool IsLeaf` | 744 | summary>是否为叶节点。</summary> |
+| `int Level` | 706 | summary>节点层级 (0 = 最高精度)。</summary> |
+| `(int X, int Z) TileIndex` | 708 | summary>XZ 索引。</summary> |
+| `(Vector3 Min, Vector3 Max) Bounds` | 710 | summary>包围盒 (世界空间)。</summary> |
+| `int CurrentLod` | 712 | summary>当前 LOD 等级。</summary> |
+| `TerrainLodNode[] Children` | 714 | summary>子节点 (Level+1)。</summary> |
+| `TerrainLodNode(int level, (int, int) index)` | 716 |  |
+| `void Subdivide()` | 723 | summary>细分节点 (创建 4 个子节点)。</summary> |
+| `void Merge()` | 737 | summary>合并子节点。</summary> |
+| `bool IsLeaf` | 743 | summary>是否为叶节点。</summary> |
 
 #### `YamaEngine.Editor.LevelEditor.TerrainExportFormat`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Editor/LevelEditor/TerrainEditor.cs:752`
+- 声明位置：`YamaEngine/Editor/LevelEditor/TerrainEditor.cs:751`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Editor.LevelEditor`
@@ -4798,7 +4798,7 @@
 #### `YamaEngine.Editor.LevelEditor.TerrainExporter`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Editor/LevelEditor/TerrainEditor.cs:767`
+- 声明位置：`YamaEngine/Editor/LevelEditor/TerrainEditor.cs:766`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.Editor.LevelEditor`
@@ -4806,7 +4806,7 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static bool Export(TerrainData data, TerrainExportFormat format, string filePath)` | 770 | summary>导出地形数据到文件。</summary> |
+| `static bool Export(TerrainData data, TerrainExportFormat format, string filePath)` | 769 | summary>导出地形数据到文件。</summary> |
 
 ### 源文件 `YamaEngine/Editor/LevelEditor/WorldStreamingGridEditor.cs`
 

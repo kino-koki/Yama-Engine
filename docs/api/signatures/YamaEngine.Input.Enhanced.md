@@ -28,7 +28,7 @@
 | `Actions` | `InputActionMap` | `Dictionary<string, EnhancedInputAction> Actions` | `YamaEngine/Input/InputActionSystem.cs` | 882 |
 | `Actions` | `InputActionMapDTO` | `List<EnhancedInputActionDTO> Actions` | `YamaEngine/Input/InputActionAssetSerialization.cs` | 557 |
 | `ActiveActionCount` | `InputActionMap` | `int ActiveActionCount` | `YamaEngine/Input/InputActionSystem.cs` | 973 |
-| `ActiveBrush` | `BrushManager` | `InputBrush ActiveBrush` | `YamaEngine/Input/InputBrushSystem.cs` | 650 |
+| `ActiveBrush` | `BrushManager` | `InputBrush ActiveBrush` | `YamaEngine/Input/InputBrushSystem.cs` | 648 |
 | `ActiveScheme` | `InputRebindingManager` | `string? ActiveScheme` | `YamaEngine/Input/InputRebindingSystem.cs` | 326 |
 | `ActiveTouches` | `TouchPhase` | `Dictionary<int, TouchPoint> ActiveTouches` | `YamaEngine/Input/InputDeviceSystem.cs` | 694 |
 | `Add` | `ModifierPipeline` | `ModifierPipeline Add(InputModifier modifier)` | `YamaEngine/Input/InputModifierSystem.cs` | 988 |
@@ -38,7 +38,7 @@
 | `AddBinding` | `EnhancedInputAction` | `EnhancedInputAction AddBinding(InputBinding binding)` | `YamaEngine/Input/InputActionSystem.cs` | 529 |
 | `AddBinding` | `EnhancedInputAction` | `EnhancedInputAction AddBinding(string path, string? groups = null)` | `YamaEngine/Input/InputActionSystem.cs` | 536 |
 | `AddBindingOverride` | `ControlScheme` | `ControlScheme AddBindingOverride(BindingOverride bindingOverride)` | `YamaEngine/Input/InputRebindingSystem.cs` | 48 |
-| `AddBrush` | `BrushManager` | `InputBrush AddBrush(string name, BrushType type = BrushType.Paint)` | `YamaEngine/Input/InputBrushSystem.cs` | 661 |
+| `AddBrush` | `BrushManager` | `InputBrush AddBrush(string name, BrushType type = BrushType.Paint)` | `YamaEngine/Input/InputBrushSystem.cs` | 659 |
 | `AddComposite` | `EnhancedInputAction` | `EnhancedInputAction AddComposite(string name, InputBindingComposite composite, params (string partName, string path)[] parts)` | `YamaEngine/Input/InputActionSystem.cs` | 544 |
 | `AddControlScheme` | `InputRebindingManager` | `void AddControlScheme(ControlScheme scheme)` | `YamaEngine/Input/InputRebindingSystem.cs` | 345 |
 | `AddGlobalProcessor` | `InputActionManager` | `void AddGlobalProcessor(InputProcessor processor)` | `YamaEngine/Input/InputActionSystem.cs` | 1604 |
@@ -53,7 +53,7 @@
 | `AxisComposite` | `AxisComposite` | `AxisComposite(string name = "Axis") : base(name, InputActionType.Axis)` | `YamaEngine/Input/InputActionSystem.cs` | 231 |
 | `AxisCount` | `InputDeviceCapabilities` | `int AxisCount` | `YamaEngine/Input/InputDeviceSystem.cs` | 225 |
 | `Begin` | `InputBrush` | `void Begin(Vector3 worldPosition, float pressure = 1f)` | `YamaEngine/Input/InputBrushSystem.cs` | 123 |
-| `BeginActiveBrush` | `BrushManager` | `void BeginActiveBrush(Vector3 worldPosition, float pressure = 1f)` | `YamaEngine/Input/InputBrushSystem.cs` | 699 |
+| `BeginActiveBrush` | `BrushManager` | `void BeginActiveBrush(Vector3 worldPosition, float pressure = 1f)` | `YamaEngine/Input/InputBrushSystem.cs` | 697 |
 | `BindArrowKeys` | `EnhancedInputAction` | `EnhancedInputAction BindArrowKeys(string? groups = null)` | `YamaEngine/Input/InputActionSystem.cs` | 568 |
 | `BindGamepadLeftStick` | `EnhancedInputAction` | `EnhancedInputAction BindGamepadLeftStick(string? groups = null)` | `YamaEngine/Input/InputActionSystem.cs` | 576 |
 | `BindWASD` | `EnhancedInputAction` | `EnhancedInputAction BindWASD(string? groups = null)` | `YamaEngine/Input/InputActionSystem.cs` | 560 |
@@ -71,8 +71,8 @@
 | `Bindings` | `EnhancedInputAction` | `List<InputBinding> Bindings` | `YamaEngine/Input/InputActionSystem.cs` | 457 |
 | `Bindings` | `EnhancedInputActionDTO` | `List<InputBindingDTO> Bindings` | `YamaEngine/Input/InputActionAssetSerialization.cs` | 567 |
 | `BlockDuringWait` | `WaitInteraction` | `bool BlockDuringWait` | `YamaEngine/Input/InputInteractionSystem.cs` | 418 |
-| `BrushManager` | `BrushManager` | `BrushManager()` | `YamaEngine/Input/InputBrushSystem.cs` | 658 |
-| `Brushes` | `BrushManager` | `Dictionary<string, InputBrush> Brushes` | `YamaEngine/Input/InputBrushSystem.cs` | 647 |
+| `BrushManager` | `BrushManager` | `BrushManager()` | `YamaEngine/Input/InputBrushSystem.cs` | 656 |
+| `Brushes` | `BrushManager` | `Dictionary<string, InputBrush> Brushes` | `YamaEngine/Input/InputBrushSystem.cs` | 645 |
 | `ButtonA` | `GamepadDevice` | `const string ButtonA = "ButtonSouth"` | `YamaEngine/Input/InputDeviceSystem.cs` | 483 |
 | `ButtonB` | `GamepadDevice` | `const string ButtonB = "ButtonEast"` | `YamaEngine/Input/InputDeviceSystem.cs` | 484 |
 | `ButtonBack` | `GamepadDevice` | `const string ButtonBack = "Select"` | `YamaEngine/Input/InputDeviceSystem.cs` | 489 |
@@ -134,7 +134,7 @@
 | `CreateTriggerFromType` | `ActionBindingResolver` | `static InputTrigger CreateTriggerFromType(string typeName, Dictionary<string, float>? parameters = null)` | `YamaEngine/Input/InputActionSystem.cs` | 1364 |
 | `CtrlPressed` | `KeyboardDevice` | `bool CtrlPressed` | `YamaEngine/Input/InputDeviceSystem.cs` | 244 |
 | `CurrentContext` | `InputRebindingManager` | `InputRebindingContext? CurrentContext` | `YamaEngine/Input/InputRebindingSystem.cs` | 332 |
-| `CurrentGesture` | `GestureInfo` | `GestureType CurrentGesture` | `YamaEngine/Input/InputBrushSystem.cs` | 435 |
+| `CurrentGesture` | `GestureInfo` | `GestureType CurrentGesture` | `YamaEngine/Input/InputBrushSystem.cs` | 434 |
 | `CurrentHoldTime` | `HoldModifier` | `float CurrentHoldTime` | `YamaEngine/Input/InputModifierSystem.cs` | 58 |
 | `CurrentHoldTime` | `PressModifier` | `float CurrentHoldTime` | `YamaEngine/Input/InputModifierSystem.cs` | 208 |
 | `CurrentHoldTime` | `TapModifier` | `float CurrentHoldTime` | `YamaEngine/Input/InputModifierSystem.cs` | 103 |
@@ -206,7 +206,7 @@
 | `Enabled` | `InputModifier` | `bool Enabled` | `YamaEngine/Input/InputModifierSystem.cs` | 20 |
 | `Enabled` | `InputProcessor` | `bool Enabled` | `YamaEngine/Input/InputProcessorSystem.cs` | 24 |
 | `End` | `InputBrush` | `void End()` | `YamaEngine/Input/InputBrushSystem.cs` | 160 |
-| `EndActiveBrush` | `BrushManager` | `void EndActiveBrush()` | `YamaEngine/Input/InputBrushSystem.cs` | 705 |
+| `EndActiveBrush` | `BrushManager` | `void EndActiveBrush()` | `YamaEngine/Input/InputBrushSystem.cs` | 703 |
 | `EndTouch` | `TouchPhase` | `void EndTouch(int id)` | `YamaEngine/Input/InputDeviceSystem.cs` | 743 |
 | `EndedTouches` | `TouchPhase` | `List<TouchPoint> EndedTouches` | `YamaEngine/Input/InputDeviceSystem.cs` | 700 |
 | `EnhancedInputAction` | `EnhancedInputAction` | `EnhancedInputAction(string name, InputActionType type = InputActionType.Button, string description = "")` | `YamaEngine/Input/InputActionSystem.cs` | 521 |
@@ -265,7 +265,7 @@
 | `FirstTapTime` | `DoubleTapModifier` | `float FirstTapTime` | `YamaEngine/Input/InputModifierSystem.cs` | 135 |
 | `Flow` | `InputBrush` | `float Flow` | `YamaEngine/Input/InputBrushSystem.cs` | 81 |
 | `GamepadDevice` | `GamepadDevice` | `GamepadDevice() : base("Gamepad", InputDeviceType.Gamepad)` | `YamaEngine/Input/InputDeviceSystem.cs` | 529 |
-| `GestureSystem` | `BrushManager` | `InputGestureSystem GestureSystem` | `YamaEngine/Input/InputBrushSystem.cs` | 656 |
+| `GestureSystem` | `BrushManager` | `InputGestureSystem GestureSystem` | `YamaEngine/Input/InputBrushSystem.cs` | 654 |
 | `GetAction` | `InputActionMap` | `EnhancedInputAction? GetAction(string name)` | `YamaEngine/Input/InputActionSystem.cs` | 923 |
 | `GetActionMap` | `InputActionAsset` | `InputActionMap? GetActionMap(string name)` | `YamaEngine/Input/InputActionSystem.cs` | 1018 |
 | `GetActionNames` | `InputActionMap` | `IEnumerable<string> GetActionNames()` | `YamaEngine/Input/InputActionSystem.cs` | 970 |
@@ -273,7 +273,7 @@
 | `GetAllDevices` | `InputDeviceManager` | `IReadOnlyList<InputDevice> GetAllDevices()` | `YamaEngine/Input/InputDeviceSystem.cs` | 1104 |
 | `GetAllMaps` | `InputActionAsset` | `IEnumerable<InputActionMap> GetAllMaps()` | `YamaEngine/Input/InputActionSystem.cs` | 1060 |
 | `GetAssets` | `InputActionManager` | `IReadOnlyList<InputActionAsset> GetAssets()` | `YamaEngine/Input/InputActionSystem.cs` | 1684 |
-| `GetBrushNames` | `BrushManager` | `IEnumerable<string> GetBrushNames()` | `YamaEngine/Input/InputBrushSystem.cs` | 711 |
+| `GetBrushNames` | `BrushManager` | `IEnumerable<string> GetBrushNames()` | `YamaEngine/Input/InputBrushSystem.cs` | 709 |
 | `GetButton` | `GamepadDevice` | `bool GetButton(string button)` | `YamaEngine/Input/InputDeviceSystem.cs` | 605 |
 | `GetButton` | `MouseDevice` | `bool GetButton(int button)` | `YamaEngine/Input/InputDeviceSystem.cs` | 440 |
 | `GetCurrentRebinding` | `RebindingState` | `InputRebinding? GetCurrentRebinding()` | `YamaEngine/Input/InputRebindingSystem.cs` | 237 |
@@ -345,7 +345,7 @@
 | `InputBrush` | `InputBrush` | `InputBrush(string name, BrushType type = BrushType.Paint)` | `YamaEngine/Input/InputBrushSystem.cs` | 116 |
 | `InputDevice` | `InputDevice` | `InputDevice(string name, InputDeviceType type, string? deviceId = null)` | `YamaEngine/Input/InputDeviceSystem.cs` | 117 |
 | `InputDeviceManager` | `InputDeviceManager` | `InputDeviceManager()` | `YamaEngine/Input/InputDeviceSystem.cs` | 1051 |
-| `InputGestureSystem` | `GestureInfo` | `InputGestureSystem()` | `YamaEngine/Input/InputBrushSystem.cs` | 437 |
+| `InputGestureSystem` | `GestureInfo` | `InputGestureSystem()` | `YamaEngine/Input/InputBrushSystem.cs` | 436 |
 | `InputInteraction` | `InputInteraction` | `InputInteraction(string name = "Interaction")` | `YamaEngine/Input/InputInteractionSystem.cs` | 21 |
 | `InputMode` | `InputBrush` | `BrushInputMode InputMode` | `YamaEngine/Input/InputBrushSystem.cs` | 69 |
 | `InputModifier` | `InputModifier` | `InputModifier(string name = "Modifier")` | `YamaEngine/Input/InputModifierSystem.cs` | 37 |
@@ -466,7 +466,7 @@
 | `OnActionStarted` | `InputActionManager` | `event Action<EnhancedInputAction>? OnActionStarted` | `YamaEngine/Input/InputActionSystem.cs` | 1510 |
 | `OnActionStarted` | `InputActionMap` | `event Action<EnhancedInputAction>? OnActionStarted` | `YamaEngine/Input/InputActionSystem.cs` | 892 |
 | `OnActionTriggered` | `InputActionMap` | `event Action<EnhancedInputAction>? OnActionTriggered` | `YamaEngine/Input/InputActionSystem.cs` | 890 |
-| `OnBrushChanged` | `BrushManager` | `event Action<InputBrush, InputBrush> OnBrushChanged` | `YamaEngine/Input/InputBrushSystem.cs` | 653 |
+| `OnBrushChanged` | `BrushManager` | `event Action<InputBrush, InputBrush> OnBrushChanged` | `YamaEngine/Input/InputBrushSystem.cs` | 651 |
 | `OnBrushEnd` | `InputBrush` | `event Action<InputBrush> OnBrushEnd` | `YamaEngine/Input/InputBrushSystem.cs` | 114 |
 | `OnBrushStart` | `InputBrush` | `event Action<InputBrush, Vector3> OnBrushStart` | `YamaEngine/Input/InputBrushSystem.cs` | 110 |
 | `OnBrushStroke` | `InputBrush` | `event Action<InputBrush, Vector3, float> OnBrushStroke` | `YamaEngine/Input/InputBrushSystem.cs` | 112 |
@@ -593,7 +593,7 @@
 | `Process` | `TapInteraction` | `override InteractionResult Process(EnhancedInputAction action, float controlValue, float deltaTime)` | `YamaEngine/Input/InputInteractionSystem.cs` | 201 |
 | `Process` | `WaitInteraction` | `override InteractionResult Process(EnhancedInputAction action, float controlValue, float deltaTime)` | `YamaEngine/Input/InputInteractionSystem.cs` | 428 |
 | `ProcessFloat` | `CustomModifier` | `Func<float, float> ProcessFloat` | `YamaEngine/Input/InputModifierSystem.cs` | 920 |
-| `ProcessTouches` | `GestureInfo` | `void ProcessTouches(Dictionary<int, TouchDevice.TouchPoint> touches, float currentTime)` | `YamaEngine/Input/InputBrushSystem.cs` | 440 |
+| `ProcessTouches` | `GestureInfo` | `void ProcessTouches(Dictionary<int, TouchDevice.TouchPoint> touches, float currentTime)` | `YamaEngine/Input/InputBrushSystem.cs` | 439 |
 | `ProcessValue` | `ClampModifier` | `override float ProcessValue(float value)` | `YamaEngine/Input/InputModifierSystem.cs` | 885 |
 | `ProcessValue` | `ClampModifier` | `override Vector2 ProcessValue(Vector2 value)` | `YamaEngine/Input/InputModifierSystem.cs` | 890 |
 | `ProcessValue` | `ClampModifier` | `override Vector3 ProcessValue(Vector3 value)` | `YamaEngine/Input/InputModifierSystem.cs` | 899 |
@@ -658,7 +658,7 @@
 | `RemoveAction` | `InputActionMap` | `bool RemoveAction(string name)` | `YamaEngine/Input/InputActionSystem.cs` | 935 |
 | `RemoveActionMap` | `InputActionAsset` | `bool RemoveActionMap(string name)` | `YamaEngine/Input/InputActionSystem.cs` | 1030 |
 | `RemoveBindingOverride` | `ControlScheme` | `bool RemoveBindingOverride(BindingOverride bindingOverride)` | `YamaEngine/Input/InputRebindingSystem.cs` | 55 |
-| `RemoveBrush` | `BrushManager` | `bool RemoveBrush(string name)` | `YamaEngine/Input/InputBrushSystem.cs` | 670 |
+| `RemoveBrush` | `BrushManager` | `bool RemoveBrush(string name)` | `YamaEngine/Input/InputBrushSystem.cs` | 668 |
 | `RemoveControlScheme` | `InputRebindingManager` | `bool RemoveControlScheme(string name)` | `YamaEngine/Input/InputRebindingSystem.cs` | 351 |
 | `RemoveGlobalProcessor` | `InputActionManager` | `bool RemoveGlobalProcessor(InputProcessor processor)` | `YamaEngine/Input/InputActionSystem.cs` | 1611 |
 | `RequiredDeviceTypes` | `ControlScheme` | `List<string> RequiredDeviceTypes` | `YamaEngine/Input/InputRebindingSystem.cs` | 25 |
@@ -667,7 +667,7 @@
 | `Reset` | `DoubleTapModifier` | `void Reset()` | `YamaEngine/Input/InputModifierSystem.cs` | 180 |
 | `Reset` | `EnhancedInputAction` | `void Reset()` | `YamaEngine/Input/InputActionSystem.cs` | 596 |
 | `Reset` | `GamepadDevice` | `override void Reset()` | `YamaEngine/Input/InputDeviceSystem.cs` | 623 |
-| `Reset` | `GestureInfo` | `void Reset()` | `YamaEngine/Input/InputBrushSystem.cs` | 631 |
+| `Reset` | `GestureInfo` | `void Reset()` | `YamaEngine/Input/InputBrushSystem.cs` | 629 |
 | `Reset` | `HandRole` | `override void Reset()` | `YamaEngine/Input/InputDeviceSystem.cs` | 875 |
 | `Reset` | `HoldInteraction` | `override void Reset()` | `YamaEngine/Input/InputInteractionSystem.cs` | 168 |
 | `Reset` | `HoldTrigger` | `override void Reset()` | `YamaEngine/Input/InputTriggerSystem.cs` | 157 |
@@ -717,7 +717,7 @@
 | `SerializeToBinary` | `InputActionAssetSerialization` | `static byte[] SerializeToBinary(InputActionAsset asset)` | `YamaEngine/Input/InputActionAssetSerialization.cs` | 58 |
 | `SerializeToFile` | `InputActionAssetSerialization` | `static void SerializeToFile(InputActionAsset asset, string filePath)` | `YamaEngine/Input/InputActionAssetSerialization.cs` | 49 |
 | `SerializeToJson` | `InputActionAssetSerialization` | `static string SerializeToJson(InputActionAsset asset)` | `YamaEngine/Input/InputActionAssetSerialization.cs` | 38 |
-| `SetActiveBrush` | `BrushManager` | `void SetActiveBrush(string name)` | `YamaEngine/Input/InputBrushSystem.cs` | 682 |
+| `SetActiveBrush` | `BrushManager` | `void SetActiveBrush(string name)` | `YamaEngine/Input/InputBrushSystem.cs` | 680 |
 | `SetButton` | `GamepadDevice` | `void SetButton(string button, bool pressed)` | `YamaEngine/Input/InputDeviceSystem.cs` | 555 |
 | `SetButton` | `MouseDevice` | `void SetButton(int button, bool pressed)` | `YamaEngine/Input/InputDeviceSystem.cs` | 407 |
 | `SetButtonValue` | `GamepadDevice` | `void SetButtonValue(string button, float value)` | `YamaEngine/Input/InputDeviceSystem.cs` | 563 |
@@ -836,7 +836,7 @@
 | `Update` | `MouseDevice` | `override void Update(float deltaTime)` | `YamaEngine/Input/InputDeviceSystem.cs` | 442 |
 | `Update` | `RebindingState` | `void Update(float deltaTime)` | `YamaEngine/Input/InputRebindingSystem.cs` | 222 |
 | `Update` | `TouchPhase` | `override void Update(float deltaTime)` | `YamaEngine/Input/InputDeviceSystem.cs` | 773 |
-| `UpdateActiveBrush` | `BrushManager` | `void UpdateActiveBrush(Vector3 worldPosition, float pressure, float deltaTime)` | `YamaEngine/Input/InputBrushSystem.cs` | 693 |
+| `UpdateActiveBrush` | `BrushManager` | `void UpdateActiveBrush(Vector3 worldPosition, float pressure, float deltaTime)` | `YamaEngine/Input/InputBrushSystem.cs` | 691 |
 | `UpdateProgress` | `DefaultRebindingUI` | `void UpdateProgress(float elapsedTime, float timeout)` | `YamaEngine/Input/InputRebindingSystem.cs` | 279 |
 | `UpdateStroke` | `InputBrush` | `void UpdateStroke(Vector3 worldPosition, float pressure, float deltaTime)` | `YamaEngine/Input/InputBrushSystem.cs` | 134 |
 | `UpdateTouch` | `TouchPhase` | `void UpdateTouch(int id, float x, float y, float pressure = 1f, float radius = 0f)` | `YamaEngine/Input/InputDeviceSystem.cs` | 728 |

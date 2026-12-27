@@ -135,13 +135,13 @@
 | `AddAgent` | `AdvancedCrowdManager` | `CrowdAgent AddAgent(Vector3 position, float radius = 0.5f, float maxSpeed = 3.5f, int entityId = -1)` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1648 |
 | `AddAgent` | `CrowdManager` | `CrowdAgent AddAgent(Vector3 position, float radius = 0.5f, float maxSpeed = 3.5f)` | `YamaEngine/AI/NavigationSystem.cs` | 799 |
 | `AddAgent` | `CrowdSimulationSystem` | `CrowdAgent AddAgent(int id, Vector3 position, CrowdAgentParams? parameters = null)` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 400 |
-| `AddAgent` | `Formation` | `bool AddAgent(int agentId, string? role = null)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 939 |
+| `AddAgent` | `Formation` | `bool AddAgent(int agentId, string? role = null)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 936 |
 | `AddAgent` | `NavCrowd` | `NavAgent AddAgent(Vector3 position, NavAgentProperties properties = null)` | `YamaEngine/AI/NavigationMeshSystem.cs` | 541 |
-| `AddAgent` | `RVOSimulator` | `int AddAgent(Vector3 position, float radius = 0.3f, float maxSpeed = 3.0f)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 213 |
-| `AddAgent` | `RVOSimulator` | `int AddAgent(RVOAgent agent)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 222 |
+| `AddAgent` | `RVOSimulator` | `int AddAgent(Vector3 position, float radius = 0.3f, float maxSpeed = 3.0f)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 212 |
+| `AddAgent` | `RVOSimulator` | `int AddAgent(RVOAgent agent)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 221 |
 | `AddAgent` | `SwarmCommander` | `void AddAgent(SwarmAgent a)` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 636 |
 | `AddAgentToFormation` | `FormationSystem` | `bool AddAgentToFormation(int formationId, int agentId, string? role = null)` | `YamaEngine/AI/FormationSystem.cs` | 520 |
-| `AddAgentToSlot` | `Formation` | `void AddAgentToSlot(int agentId, int slotIdx)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 959 |
+| `AddAgentToSlot` | `Formation` | `void AddAgentToSlot(int agentId, int slotIdx)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 956 |
 | `AddArrival` | `SteeringSystem` | `ArrivalBehavior AddArrival(int agentId, Vector3 target)` | `YamaEngine/AI/SteeringSystem.cs` | 667 |
 | `AddBehavior` | `SteeringSystem` | `void AddBehavior(int agentId, ISteeringBehavior behavior)` | `YamaEngine/AI/SteeringSystem.cs` | 642 |
 | `AddBoid` | `BoidFlock` | `Boid AddBoid(Vector3 pos, float maxSpeed = 5f)` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 63 |
@@ -152,7 +152,7 @@
 | `AddDesiredState` | `GOAPGoal` | `GOAPGoal AddDesiredState(string key, object value)` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 496 |
 | `AddEffect` | `GOAPAction` | `GOAPAction AddEffect(string key, object value)` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 205 |
 | `AddFlocking` | `SteeringSystem` | `void AddFlocking(int agentId, float sepW, float aliW, float cohW)` | `YamaEngine/AI/SteeringSystem.cs` | 690 |
-| `AddFollower` | `LeaderAgent` | `void AddFollower(FollowerAgent follower)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1221 |
+| `AddFollower` | `LeaderAgent` | `void AddFollower(FollowerAgent follower)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1218 |
 | `AddGoal` | `GOAPAgent` | `void AddGoal(GOAPGoal goal)` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 751 |
 | `AddInfluence` | `InfluenceMap` | `void AddInfluence(Vector3 world, float value, float radius)` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 461 |
 | `AddKey` | `BTBlackboardDefinition` | `void AddKey(BTBlackboardKeyDef key)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 159 |
@@ -175,8 +175,8 @@
 | `AddObstacle` | `NavCrowd` | `void AddObstacle(NavMeshObstacle obstacle)` | `YamaEngine/AI/NavigationMeshSystem.cs` | 560 |
 | `AddObstacle` | `NavMesh` | `void AddObstacle(NavMeshObstacle obstacle)` | `YamaEngine/AI/NavMeshQueryReal.cs` | 425 |
 | `AddObstacle` | `NavigationSystem` | `void AddObstacle(Vector3 position, float radius)` | `YamaEngine/AI/NavigationSystem.cs` | 1625 |
-| `AddObstacle` | `RVOSimulator` | `void AddObstacle(Vector2 a, Vector2 b)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 242 |
-| `AddObstacle` | `RVOSimulator` | `void AddObstacle(Vector3 a, Vector3 b)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 251 |
+| `AddObstacle` | `RVOSimulator` | `void AddObstacle(Vector2 a, Vector2 b)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 241 |
+| `AddObstacle` | `RVOSimulator` | `void AddObstacle(Vector3 a, Vector3 b)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 249 |
 | `AddObstacleAvoidance` | `SteeringSystem` | `ObstacleAvoidanceBehavior AddObstacleAvoidance(int agentId, List<SteeringObstacle> obstacles)` | `YamaEngine/AI/SteeringSystem.cs` | 681 |
 | `AddObstaclePolygon` | `CrowdSimulationSystem` | `void AddObstaclePolygon(List<Vector3> verts)` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 449 |
 | `AddPathFollow` | `SteeringSystem` | `PathFollowBehavior AddPathFollow(int agentId, List<Vector3> path)` | `YamaEngine/AI/SteeringSystem.cs` | 700 |
@@ -222,9 +222,9 @@
 | `Affinity` | `NPCMemoryEntry` | `float Affinity = 0.5f; // 好感度 0~1` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 1165 |
 | `Age` | `AIStimulus` | `float Age` | `YamaEngine/AI/AIPerceptionSystem.cs` | 91 |
 | `AgeDecayRate` | `AISense_Hearing` | `float AgeDecayRate` | `YamaEngine/AI/AIPerceptionSystem.cs` | 393 |
-| `Agent` | `FollowerAgent` | `RVOAgent Agent` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1247 |
-| `Agent` | `FormationSlot` | `RVOAgent Agent` | `YamaEngine/AI/CrowdSimulationReal.cs` | 852 |
-| `Agent` | `LeaderAgent` | `RVOAgent Agent` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1168 |
+| `Agent` | `FollowerAgent` | `RVOAgent Agent` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1244 |
+| `Agent` | `FormationSlot` | `RVOAgent Agent` | `YamaEngine/AI/CrowdSimulationReal.cs` | 849 |
+| `Agent` | `LeaderAgent` | `RVOAgent Agent` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1165 |
 | `AgentCount` | `AdvancedCrowdManager` | `int AgentCount` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1639 |
 | `AgentCount` | `CrowdManager` | `int AgentCount` | `YamaEngine/AI/NavigationSystem.cs` | 789 |
 | `AgentCount` | `CrowdSimulationSystem` | `int AgentCount` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 388 |
@@ -253,7 +253,7 @@
 | `AgentRadius` | `NavMeshBuildConfig` | `float AgentRadius = 0.5f` | `YamaEngine/AI/NavMeshGenerator.cs` | 383 |
 | `AgentRadius` | `NavMeshBuildSettings` | `float AgentRadius = 0.5f` | `YamaEngine/AI/NavMeshGenerator.cs` | 36 |
 | `AgentRadius` | `RVOSimulator` | `float AgentRadius` | `YamaEngine/AI/CrowdSimulationReal.cs` | 192 |
-| `AgentToSlot` | `Formation` | `Dictionary<int, int> AgentToSlot` | `YamaEngine/AI/CrowdSimulationReal.cs` | 911 |
+| `AgentToSlot` | `Formation` | `Dictionary<int, int> AgentToSlot` | `YamaEngine/AI/CrowdSimulationReal.cs` | 908 |
 | `Agents` | `RVOSimulator` | `List<RVOAgent> Agents` | `YamaEngine/AI/CrowdSimulationReal.cs` | 195 |
 | `Algorithm` | `PathfindingOptions` | `PathfindingAlgorithm Algorithm` | `YamaEngine/AI/PathfindingSystem.cs` | 81 |
 | `AlignmentWeight` | `BoidFlock` | `float AlignmentWeight = 1.0f` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 51 |
@@ -314,7 +314,7 @@
 | `Areas` | `PolyMesh` | `List<int> Areas = new List<int>();        // 多边形区域` | `YamaEngine/AI/NavMeshBakingReal.cs` | 442 |
 | `ArrivalBehavior` | `ArrivalBehavior` | `ArrivalBehavior(Vector3 target)` | `YamaEngine/AI/SteeringSystem.cs` | 178 |
 | `ArrivalRadius` | `CrowdAgent` | `float ArrivalRadius = 0.5f` | `YamaEngine/AI/NavigationSystem.cs` | 761 |
-| `ArrivalRadius` | `FollowerAgent` | `float ArrivalRadius` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1250 |
+| `ArrivalRadius` | `FollowerAgent` | `float ArrivalRadius` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1247 |
 | `ArrivalRadius` | `NavAgent` | `float ArrivalRadius` | `YamaEngine/AI/NavigationMeshSystem.cs` | 375 |
 | `ArrivalSlowRadius` | `PathFollowBehavior` | `float ArrivalSlowRadius = 2f` | `YamaEngine/AI/SteeringSystem.cs` | 563 |
 | `ArrivalWeight` | `SteeringBehaviorsConfig` | `float ArrivalWeight = 1f` | `YamaEngine/AI/SteeringSystem.cs` | 110 |
@@ -327,12 +327,12 @@
 | `AssetName` | `StateTreeInstance` | `string AssetName = ""` | `YamaEngine/AI/StateTreeSystem.cs` | 1375 |
 | `Assign` | `SlotAssigner` | `static void Assign(Formation formation, Dictionary<int, Vector3> agentPositions,` | `YamaEngine/AI/FormationSystem.cs` | 341 |
 | `AssignByRole` | `TargetAssigner` | `Dictionary<int, int> AssignByRole(List<SquadMember> allies, List<ThreatAssessment> threats)` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 557 |
-| `AssignFollowers` | `LeaderAgent` | `void AssignFollowers()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1211 |
+| `AssignFollowers` | `LeaderAgent` | `void AssignFollowers()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1208 |
 | `AssignRoles` | `TacticalCommander` | `void AssignRoles(List<SquadMember> members)` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 609 |
 | `AssignStateTree` | `StateTreeSystem` | `void AssignStateTree(EntityComponentSystem ecs, int entityId,` | `YamaEngine/AI/StateTreeSystem.cs` | 1902 |
 | `AssignTargets` | `TargetAssigner` | `Dictionary<int, int> AssignTargets(List<SquadMember> allies, List<int> enemies, Dictionary<int, Vector3> positions)` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 531 |
 | `AssignTask` | `SwarmCommander` | `void AssignTask(SwarmTask task)` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 647 |
-| `AssignedAgentId` | `FormationSlot` | `int AssignedAgentId` | `YamaEngine/AI/CrowdSimulationReal.cs` | 868 |
+| `AssignedAgentId` | `FormationSlot` | `int AssignedAgentId` | `YamaEngine/AI/CrowdSimulationReal.cs` | 865 |
 | `AssociatedActor` | `EQSQueryItem` | `YamaEngine.GameFramework.Actor AssociatedActor` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 43 |
 | `Attack` | `GOAPActionPresets` | `static GOAPActionV2 Attack(string targetKey)` | `YamaEngine/AI/GOAPPlanner.cs` | 775 |
 | `Attack` | `UtilityActionPresets` | `static UtilityAction Attack(` | `YamaEngine/AI/UtilityAISystem.cs` | 574 |
@@ -650,7 +650,7 @@
 | `ChunkCount` | `MassEntityManager` | `int ChunkCount` | `YamaEngine/AI/MassCrowdSystem.cs` | 269 |
 | `ChunkIndex` | `MassAgentChunk` | `int ChunkIndex` | `YamaEngine/AI/MassCrowdSystem.cs` | 209 |
 | `Chunks` | `MassEntityManager` | `IReadOnlyList<MassAgentChunk> Chunks` | `YamaEngine/AI/MassCrowdSystem.cs` | 272 |
-| `CircleRadius` | `Formation` | `float CircleRadius` | `YamaEngine/AI/CrowdSimulationReal.cs` | 890 |
+| `CircleRadius` | `Formation` | `float CircleRadius` | `YamaEngine/AI/CrowdSimulationReal.cs` | 887 |
 | `CircleRadius` | `SwarmFormation` | `float CircleRadius = 4f` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 358 |
 | `Clamp` | `RcMath` | `static int Clamp(int v, int lo, int hi)` | `YamaEngine/AI/NavMeshBakingReal.cs` | 46 |
 | `Clamp` | `RcMath` | `static float Clamp(float v, float lo, float hi)` | `YamaEngine/AI/NavMeshBakingReal.cs` | 47 |
@@ -693,7 +693,7 @@
 | `ClearExpiredCache` | `EQSManager` | `void ClearExpiredCache(float currentTime)` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 876 |
 | `ClearFrame` | `StateTreeDebugger` | `void ClearFrame()` | `YamaEngine/AI/StateTreeSystem.cs` | 1940 |
 | `ClearObstacles` | `CrowdSimulationSystem` | `void ClearObstacles()` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 459 |
-| `ClearObstacles` | `RVOSimulator` | `void ClearObstacles()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 257 |
+| `ClearObstacles` | `RVOSimulator` | `void ClearObstacles()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 255 |
 | `ClearPlan` | `GOAPAgent` | `void ClearPlan()` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 881 |
 | `ClearPool` | `BehaviorTreeManager` | `void ClearPool()` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1866 |
 | `ClearTargets` | `PerceptionComponent` | `void ClearTargets()` | `YamaEngine/AI/PerceptionSystem.cs` | 647 |
@@ -740,13 +740,13 @@
 | `ComponentCount` | `PerceptionSystem` | `int ComponentCount` | `YamaEngine/AI/PerceptionSystem.cs` | 672 |
 | `Compute` | `LineOfSightField` | `void Compute()` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 423 |
 | `ComputeAvoidance` | `NavAgent` | `Vector3 ComputeAvoidance(List<NavAgent> otherAgents, List<NavMeshObstacle> obstacles)` | `YamaEngine/AI/NavigationMeshSystem.cs` | 480 |
-| `ComputeAvoidanceForce` | `KaptchaAgent` | `Vector3 ComputeAvoidanceForce(List<RVOAgent> neighbors)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 771 |
+| `ComputeAvoidanceForce` | `KaptchaAgent` | `Vector3 ComputeAvoidanceForce(List<RVOAgent> neighbors)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 768 |
 | `ComputeAvoidanceVelocity` | `RVOAvoidance` | `static Vector2 ComputeAvoidanceVelocity(` | `YamaEngine/AI/MassCrowdSystem.cs` | 860 |
 | `ComputeBounds` | `NavMeshGeometry` | `void ComputeBounds()` | `YamaEngine/AI/NavMeshBakingReal.cs` | 186 |
-| `ComputeDT` | `KaptchaAgent` | `float ComputeDT(RVOAgent agent, float dt)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 763 |
+| `ComputeDT` | `KaptchaAgent` | `float ComputeDT(RVOAgent agent, float dt)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 760 |
 | `ComputeFormationOffset` | `MassFormationManager` | `Vector3 ComputeFormationOffset(MassFormationType type, int index, int count, float spacing)` | `YamaEngine/AI/MassCrowdSystem.cs` | 1115 |
 | `ComputeNormals` | `NavMeshGeometry` | `void ComputeNormals()` | `YamaEngine/AI/NavMeshBakingReal.cs` | 170 |
-| `ComputeORCAPlanes` | `RVOSimulator` | `void ComputeORCAPlanes()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 362 |
+| `ComputeORCAPlanes` | `RVOSimulator` | `void ComputeORCAPlanes()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 359 |
 | `ComputePathLength` | `PathfindingSystem` | `static float ComputePathLength(PathResult path)` | `YamaEngine/AI/PathfindingSystem.cs` | 1184 |
 | `ComputePreferredVelocity` | `RVOAgent` | `void ComputePreferredVelocity(float dt)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 100 |
 | `Con` | `CompactSpan` | `int[] Con = new int[MaxConnections]` | `YamaEngine/AI/NavMeshBakingReal.cs` | 377 |
@@ -906,7 +906,7 @@
 | `CurveType` | `EQSTest` | `EQSCurveType CurveType` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 411 |
 | `Custom` | `ResponseCurve` | `static ResponseCurve Custom(Func<float, float> fn)` | `YamaEngine/AI/UtilityAISystem.cs` | 78 |
 | `CustomFn` | `ResponseCurve` | `Func<float, float>? CustomFn` | `YamaEngine/AI/UtilityAISystem.cs` | 55 |
-| `CustomOffset` | `Formation` | `Vector3 CustomOffset` | `YamaEngine/AI/CrowdSimulationReal.cs` | 891 |
+| `CustomOffset` | `Formation` | `Vector3 CustomOffset` | `YamaEngine/AI/CrowdSimulationReal.cs` | 888 |
 | `DStarLitePathfinder` | `DStarLitePathfinder` | `DStarLitePathfinder(IPathGraph graph)` | `YamaEngine/AI/PathfindingSystem.cs` | 527 |
 | `DamageAmount` | `GOAPAction_Attack` | `float DamageAmount` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 257 |
 | `DamageConfig` | `AIPerceptionConfig` | `AISenseConfig DamageConfig` | `YamaEngine/AI/AIPerceptionSystem.cs` | 190 |
@@ -1314,7 +1314,7 @@
 | `Field` | `FlowFieldFollowBehavior` | `Vector3[,]? Field` | `YamaEngine/AI/SteeringSystem.cs` | 525 |
 | `FieldOfView` | `AISense_Sight` | `float FieldOfView` | `YamaEngine/AI/AIPerceptionSystem.cs` | 249 |
 | `FieldOfView` | `EnhancedSightSense` | `float FieldOfView = 90f;    // 度` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 257 |
-| `Filled` | `FormationSlot` | `bool Filled` | `YamaEngine/AI/CrowdSimulationReal.cs` | 854 |
+| `Filled` | `FormationSlot` | `bool Filled` | `YamaEngine/AI/CrowdSimulationReal.cs` | 851 |
 | `Filter` | `NavAgentComponent` | `NavQueryFilter? Filter` | `YamaEngine/AI/NavigationSystem.cs` | 1284 |
 | `FilterLedgeSpans` | `NavMeshBakerReal` | `void FilterLedgeSpans(RcHeightfield hf, VoxelizationConfig config)` | `YamaEngine/AI/NavMeshBakingReal.cs` | 803 |
 | `FilterLowHangingSpans` | `NavMeshBakerReal` | `void FilterLowHangingSpans(RcHeightfield hf)` | `YamaEngine/AI/NavMeshBakingReal.cs` | 758 |
@@ -1386,9 +1386,9 @@
 | `FocalPoint` | `MassCrowdSystem` | `Vector3 FocalPoint` | `YamaEngine/AI/MassCrowdSystem.cs` | 1523 |
 | `FocusTarget` | `AttentionSystem` | `EnhancedPerceptionTarget? FocusTarget` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 594 |
 | `FocusThreshold` | `AttentionSystem` | `float FocusThreshold = 0.3f` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 592 |
-| `FollowerAgent` | `FollowerAgent` | `FollowerAgent()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1253 |
-| `FollowerAgent` | `FollowerAgent` | `FollowerAgent(RVOAgent agent)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1255 |
-| `Followers` | `LeaderAgent` | `List<FollowerAgent> Followers` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1172 |
+| `FollowerAgent` | `FollowerAgent` | `FollowerAgent()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1250 |
+| `FollowerAgent` | `FollowerAgent` | `FollowerAgent(RVOAgent agent)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1252 |
+| `Followers` | `LeaderAgent` | `List<FollowerAgent> Followers` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1169 |
 | `ForEachChunk` | `MassEntityManager` | `void ForEachChunk(Action<MassAgentChunk> callback)` | `YamaEngine/AI/MassCrowdSystem.cs` | 428 |
 | `ForceAction` | `AIDecisionMaker` | `void ForceAction(AIAction? action, AIController controller)` | `YamaEngine/AI/AIControllerSystem.cs` | 621 |
 | `ForceAction` | `UtilityAIBrain` | `void ForceAction(string name)` | `YamaEngine/AI/UtilityAISystem.cs` | 478 |
@@ -1401,17 +1401,17 @@
 | `Forget` | `ShortTermMemory` | `void Forget(int targetId)` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 484 |
 | `ForgetDuration` | `PerceptionComponent` | `float ForgetDuration = 10f` | `YamaEngine/AI/PerceptionSystem.cs` | 514 |
 | `ForgetTarget` | `AIPerceptionComponent` | `void ForgetTarget(YamaEngine.GameFramework.Actor target)` | `YamaEngine/AI/AIPerceptionSystem.cs` | 844 |
-| `Formation` | `Formation` | `Formation()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 913 |
-| `Formation` | `Formation` | `Formation(int id, FormationTemplate template)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 916 |
-| `Formation` | `LeaderAgent` | `Formation Formation` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1169 |
+| `Formation` | `Formation` | `Formation()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 910 |
+| `Formation` | `Formation` | `Formation(int id, FormationTemplate template)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 913 |
+| `Formation` | `LeaderAgent` | `Formation Formation` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1166 |
 | `Formation` | `MassGroup` | `MassFormationType Formation = MassFormationType.None` | `YamaEngine/AI/MassCrowdSystem.cs` | 1049 |
 | `FormationCount` | `FormationSystem` | `int FormationCount` | `YamaEngine/AI/FormationSystem.cs` | 480 |
 | `FormationManager` | `MassCrowdSystem` | `MassFormationManager FormationManager` | `YamaEngine/AI/MassCrowdSystem.cs` | 1505 |
-| `FormationSlot` | `FormationSlot` | `FormationSlot()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 872 |
-| `FormationSlot` | `FormationSlot` | `FormationSlot(Vector3 offset, float weight = 1.0f, int index = 0)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 874 |
+| `FormationSlot` | `FormationSlot` | `FormationSlot()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 869 |
+| `FormationSlot` | `FormationSlot` | `FormationSlot(Vector3 offset, float weight = 1.0f, int index = 0)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 871 |
 | `FormationSystem` | `FormationSystem` | `FormationSystem()` | `YamaEngine/AI/FormationSystem.cs` | 484 |
 | `FormationTemplate` | `FormationTemplate` | `FormationTemplate(string name, FormationType type)` | `YamaEngine/AI/FormationSystem.cs` | 48 |
-| `Forward` | `LeaderAgent` | `Vector3 Forward` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1170 |
+| `Forward` | `LeaderAgent` | `Vector3 Forward` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1167 |
 | `Forward` | `MassAgent` | `Vector3 Forward` | `YamaEngine/AI/MassCrowdSystem.cs` | 122 |
 | `Forward` | `SmartObjectDebugSlot` | `readonly Vector3 Forward` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1507 |
 | `Forward` | `SteeringAgent` | `Vector3 Forward` | `YamaEngine/AI/SteeringSystem.cs` | 41 |
@@ -1468,7 +1468,7 @@
 | `GenerateObjectives` | `TacticalCommander` | `List<TacticalObjective> GenerateObjectives(TacticalReport report)` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 669 |
 | `GenerateReport` | `TacticalAnalyzer` | `TacticalReport GenerateReport(SquadStatus ownStatus, List<ThreatAssessment> threats, float currentTime)` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 372 |
 | `GenerateRing` | `CrowdSceneGenerator` | `static void GenerateRing(CrowdSimulationSystem crowd, Vector3 center, float innerR, float outerR,` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 752 |
-| `GenerateSlots` | `Formation` | `void GenerateSlots(int memberCount)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1017 |
+| `GenerateSlots` | `Formation` | `void GenerateSlots(int memberCount)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1014 |
 | `GenerateSlots` | `FormationTemplate` | `void GenerateSlots(int count, float spacing = 1.5f)` | `YamaEngine/AI/FormationSystem.cs` | 51 |
 | `GenerateUniformGrid` | `CrowdSceneGenerator` | `static void GenerateUniformGrid(CrowdSimulationSystem crowd, Vector3 min, Vector3 max,` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 736 |
 | `GeneratedTime` | `TacticalReport` | `float GeneratedTime` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 504 |
@@ -1482,13 +1482,13 @@
 | `GetAgent` | `CrowdSimulationSystem` | `CrowdAgent? GetAgent(int id)` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 412 |
 | `GetAgent` | `MassEntityManager` | `MassAgent GetAgent(int agentId)` | `YamaEngine/AI/MassCrowdSystem.cs` | 373 |
 | `GetAgent` | `SteeringSystem` | `SteeringAgent? GetAgent(int id)` | `YamaEngine/AI/SteeringSystem.cs` | 640 |
-| `GetAgentCount` | `RVOSimulator` | `int GetAgentCount()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 732 |
+| `GetAgentCount` | `RVOSimulator` | `int GetAgentCount()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 729 |
 | `GetAgentFormation` | `FormationSystem` | `Formation? GetAgentFormation(int agentId)` | `YamaEngine/AI/FormationSystem.cs` | 538 |
 | `GetAgentIdByLocation` | `MassEntityManager` | `int GetAgentIdByLocation(MassAgentChunk chunk, int slot)` | `YamaEngine/AI/MassCrowdSystem.cs` | 451 |
 | `GetAgentIdByLocation` | `MassEntityManagerExtensions` | `static int GetAgentIdByLocation(this MassEntityManager mgr, MassAgentChunk chunk, int slot)` | `YamaEngine/AI/MassCrowdSystem.cs` | 1731 |
 | `GetAgentPosition` | `BTContext` | `Vector3 GetAgentPosition()` | `YamaEngine/AI/BehaviorTreeV2.cs` | 904 |
 | `GetAgentPositionFn` | `BTContext` | `Func<Vector3>? GetAgentPositionFn` | `YamaEngine/AI/BehaviorTreeV2.cs` | 895 |
-| `GetAgentTargetPosition` | `Formation` | `Vector3? GetAgentTargetPosition(int agentId)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 993 |
+| `GetAgentTargetPosition` | `Formation` | `Vector3? GetAgentTargetPosition(int agentId)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 990 |
 | `GetAgentTargetPosition` | `FormationSystem` | `Vector3? GetAgentTargetPosition(int agentId)` | `YamaEngine/AI/FormationSystem.cs` | 542 |
 | `GetAgents` | `AdvancedCrowdManager` | `List<CrowdAgent> GetAgents()` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1678 |
 | `GetAgents` | `CrowdManager` | `List<CrowdAgent> GetAgents()` | `YamaEngine/AI/NavigationSystem.cs` | 828 |
@@ -1584,7 +1584,7 @@
 | `GetNextStateName` | `StateTreeAsset` | `string? GetNextStateName(string currentName)` | `YamaEngine/AI/StateTreeSystem.cs` | 1289 |
 | `GetNodePosition` | `GridGraph` | `Vector3 GetNodePosition(int node)` | `YamaEngine/AI/PathfindingSystem.cs` | 957 |
 | `GetNodePosition` | `NavMeshGraphAdapter` | `Vector3 GetNodePosition(int node)` | `YamaEngine/AI/PathfindingSystem.cs` | 1047 |
-| `GetOccupiedSlots` | `Formation` | `IEnumerable<(int slotIdx, int agentId)> GetOccupiedSlots()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 984 |
+| `GetOccupiedSlots` | `Formation` | `IEnumerable<(int slotIdx, int agentId)> GetOccupiedSlots()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 981 |
 | `GetOwnerForward` | `EnhancedPerceptionComponent` | `Vector3 GetOwnerForward()` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 701 |
 | `GetOwnerPosition` | `EnhancedPerceptionComponent` | `Vector3 GetOwnerPosition()` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 699 |
 | `GetPath` | `MassEntityManager` | `List<Vector3>? GetPath(int agentId)` | `YamaEngine/AI/MassCrowdSystem.cs` | 408 |
@@ -1609,7 +1609,7 @@
 | `GetShapesNear` | `ZoneSpatialHash` | `List<int> GetShapesNear(Vector3 pos)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 643 |
 | `GetShapesNear` | `ZoneSpatialHash` | `List<int> GetShapesNear(Vector3 pos, float radius)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 652 |
 | `GetSlot` | `SmartObjectDatabase` | `SmartObjectSlot? GetSlot(SlotRef slotRef)` | `YamaEngine/AI/SmartObjectsSystem.cs` | 414 |
-| `GetSlotWorldPosition` | `Formation` | `Vector3 GetSlotWorldPosition(int slotIndex, Vector3 leaderPosition, Vector3 leaderForward)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1133 |
+| `GetSlotWorldPosition` | `Formation` | `Vector3 GetSlotWorldPosition(int slotIndex, Vector3 leaderPosition, Vector3 leaderForward)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1130 |
 | `GetSmellAt` | `SmellSense` | `float GetSmellAt(Vector3 pos)` | `YamaEngine/AI/PerceptionSystem.cs` | 427 |
 | `GetSnapshot` | `StateTreeDebugger` | `StateTreeDebugSnapshot? GetSnapshot(int entityId)` | `YamaEngine/AI/StateTreeSystem.cs` | 1977 |
 | `GetSpan` | `Heightfield` | `VoxelSpan? GetSpan(int x, int z)` | `YamaEngine/AI/NavMeshGenerator.cs` | 172 |
@@ -1764,7 +1764,7 @@
 | `Id` | `CrowdObstacle` | `int Id` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 74 |
 | `Id` | `EnhancedPerceptionTarget` | `int Id` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 56 |
 | `Id` | `FlankingRoute` | `int Id` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 576 |
-| `Id` | `Formation` | `int Id` | `YamaEngine/AI/CrowdSimulationReal.cs` | 897 |
+| `Id` | `Formation` | `int Id` | `YamaEngine/AI/CrowdSimulationReal.cs` | 894 |
 | `Id` | `NavArea` | `byte Id` | `YamaEngine/AI/NavigationSystem.cs` | 21 |
 | `Id` | `NavLink` | `int Id` | `YamaEngine/AI/NavigationSystem.cs` | 50 |
 | `Id` | `NavMeshArea` | `int Id` | `YamaEngine/AI/NavigationMeshSystem.cs` | 114 |
@@ -1787,7 +1787,7 @@
 | `Index` | `BTBlackboardKeyDef` | `int Index` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 108 |
 | `Index` | `CompactHeightfield` | `int Index(int x, int z)` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 198 |
 | `Index` | `FlowField` | `int Index(int x, int y)` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 217 |
-| `Index` | `FormationSlot` | `int Index` | `YamaEngine/AI/CrowdSimulationReal.cs` | 858 |
+| `Index` | `FormationSlot` | `int Index` | `YamaEngine/AI/CrowdSimulationReal.cs` | 855 |
 | `Index` | `Heightfield` | `int Index(int x, int z)` | `YamaEngine/AI/NavMeshGenerator.cs` | 132 |
 | `Index` | `InfluenceMap` | `int Index(int x, int y)` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 455 |
 | `Index` | `NavPoly` | `int Index` | `YamaEngine/AI/NavigationSystem.cs` | 95 |
@@ -1842,7 +1842,7 @@
 | `IsAborted` | `TacticalObjective` | `bool IsAborted` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 164 |
 | `IsActive` | `BehaviorTreeV2` | `bool IsActive = true` | `YamaEngine/AI/BehaviorTreeV2.cs` | 922 |
 | `IsActive` | `CrowdAgent` | `bool IsActive = true` | `YamaEngine/AI/NavigationSystem.cs` | 751 |
-| `IsActive` | `Formation` | `bool IsActive` | `YamaEngine/AI/CrowdSimulationReal.cs` | 901 |
+| `IsActive` | `Formation` | `bool IsActive` | `YamaEngine/AI/CrowdSimulationReal.cs` | 898 |
 | `IsActive` | `MassAgent` | `bool IsActive` | `YamaEngine/AI/MassCrowdSystem.cs` | 153 |
 | `IsActive` | `NavMeshModifierVolume` | `bool IsActive` | `YamaEngine/AI/NavigationMeshSystem.cs` | 207 |
 | `IsActive` | `NavMeshObstacle` | `bool IsActive` | `YamaEngine/AI/NavigationMeshSystem.cs` | 177 |
@@ -1850,7 +1850,7 @@
 | `IsAlive` | `SquadMember` | `bool IsAlive` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 211 |
 | `IsAnimationFinished` | `BTContext` | `Func<string?, bool>? IsAnimationFinished` | `YamaEngine/AI/BehaviorTreeV2.cs` | 899 |
 | `IsAreaPassable` | `NavQueryFilter` | `bool IsAreaPassable(byte areaId, ushort flags)` | `YamaEngine/AI/NavigationSystem.cs` | 286 |
-| `IsAssigned` | `FollowerAgent` | `bool IsAssigned` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1251 |
+| `IsAssigned` | `FollowerAgent` | `bool IsAssigned` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1248 |
 | `IsAvailable` | `AIAction` | `bool IsAvailable` | `YamaEngine/AI/AIControllerSystem.cs` | 155 |
 | `IsAvailable` | `GOAPAction` | `virtual bool IsAvailable(GOAPAgent agent)` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 186 |
 | `IsBidirectional` | `NavLink` | `bool IsBidirectional = true` | `YamaEngine/AI/NavigationSystem.cs` | 62 |
@@ -1945,8 +1945,8 @@
 | `J` | `LLMProviderBase` | `static string J(Dictionary<string, object> o)` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 311 |
 | `JPSPlusPathfinder` | `JPSPlusPathfinder` | `JPSPlusPathfinder(GridGraph grid)` | `YamaEngine/AI/PathfindingSystem.cs` | 720 |
 | `JumpFilter` | `JumpFilter` | `JumpFilter()` | `YamaEngine/AI/NavMeshQueryReal.cs` | 225 |
-| `KaptchaAgent` | `KaptchaAgent` | `KaptchaAgent() : base()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 755 |
-| `KaptchaAgent` | `KaptchaAgent` | `KaptchaAgent(int id, Vector3 position, float radius = 0.3f, float maxSpeed = 3.0f)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 757 |
+| `KaptchaAgent` | `KaptchaAgent` | `KaptchaAgent() : base()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 752 |
+| `KaptchaAgent` | `KaptchaAgent` | `KaptchaAgent(int id, Vector3 position, float radius = 0.3f, float maxSpeed = 3.0f)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 754 |
 | `KeepCondition` | `KeepRunning` | `Func<BTNodeContext, bool>? KeepCondition` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1084 |
 | `KeepRunning` | `KeepRunning` | `KeepRunning()` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1086 |
 | `Key` | `BTBlackboardCheck` | `string Key` | `YamaEngine/AI/BehaviorTreeV2.cs` | 595 |
@@ -2003,16 +2003,16 @@
 | `LastUpdated` | `ThreatAssessment` | `float LastUpdated` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 114 |
 | `LastUsedTime` | `CoverPoint` | `float LastUsedTime` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 84 |
 | `Leader` | `OffsetPursuitBehavior` | `SteeringAgent Leader` | `YamaEngine/AI/SteeringSystem.cs` | 287 |
-| `LeaderAgent` | `LeaderAgent` | `LeaderAgent()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1174 |
-| `LeaderAgent` | `LeaderAgent` | `LeaderAgent(RVOAgent agent, FormationType formationType, int memberCount)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1176 |
-| `LeaderAgentId` | `Formation` | `int LeaderAgentId` | `YamaEngine/AI/CrowdSimulationReal.cs` | 903 |
+| `LeaderAgent` | `LeaderAgent` | `LeaderAgent()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1171 |
+| `LeaderAgent` | `LeaderAgent` | `LeaderAgent(RVOAgent agent, FormationType formationType, int memberCount)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1173 |
+| `LeaderAgentId` | `Formation` | `int LeaderAgentId` | `YamaEngine/AI/CrowdSimulationReal.cs` | 900 |
 | `LeaderAgentId` | `MassGroup` | `int LeaderAgentId` | `YamaEngine/AI/MassCrowdSystem.cs` | 1045 |
 | `LeaderFollowDistance` | `NavCrowd` | `float LeaderFollowDistance` | `YamaEngine/AI/NavigationMeshSystem.cs` | 531 |
 | `LeaderForward` | `SwarmCommander` | `Vector3 LeaderForward = Vector3.UnitZ` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 631 |
-| `LeaderPosition` | `Formation` | `Vector3 LeaderPosition` | `YamaEngine/AI/CrowdSimulationReal.cs` | 905 |
+| `LeaderPosition` | `Formation` | `Vector3 LeaderPosition` | `YamaEngine/AI/CrowdSimulationReal.cs` | 902 |
 | `LeaderPosition` | `SwarmCommander` | `Vector3 LeaderPosition` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 630 |
-| `LeaderRotation` | `Formation` | `float LeaderRotation` | `YamaEngine/AI/CrowdSimulationReal.cs` | 907 |
-| `LeaderVelocity` | `Formation` | `Vector3 LeaderVelocity` | `YamaEngine/AI/CrowdSimulationReal.cs` | 909 |
+| `LeaderRotation` | `Formation` | `float LeaderRotation` | `YamaEngine/AI/CrowdSimulationReal.cs` | 904 |
+| `LeaderVelocity` | `Formation` | `Vector3 LeaderVelocity` | `YamaEngine/AI/CrowdSimulationReal.cs` | 906 |
 | `LeaveDistance` | `CoverInteraction` | `float LeaveDistance = 3f` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1156 |
 | `LeaveDistance` | `PatrolSentryInteraction` | `float LeaveDistance = 2.5f` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1273 |
 | `Left` | `FunnelPortal` | `Vector3 Left` | `YamaEngine/AI/PathSmoother.cs` | 33 |
@@ -2038,9 +2038,9 @@
 | `Load` | `BehaviorTree` | `void Load(Dictionary<string, object> data)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1625 |
 | `LoadedCount` | `NavMeshTileCache` | `int LoadedCount` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 524 |
 | `LocalOllama` | `LLMConfigFactory` | `static LLMConfig LocalOllama(string model = "llama3",` | `YamaEngine/AI/LLMConfigFactory.cs` | 34 |
-| `LocalPosition` | `FormationSlot` | `Vector3 LocalPosition` | `YamaEngine/AI/CrowdSimulationReal.cs` | 860 |
+| `LocalPosition` | `FormationSlot` | `Vector3 LocalPosition` | `YamaEngine/AI/CrowdSimulationReal.cs` | 857 |
 | `LocalPosition` | `SmartObjectSlot` | `Vector3 LocalPosition` | `YamaEngine/AI/SmartObjectsSystem.cs` | 155 |
-| `LocalRotation` | `FormationSlot` | `float LocalRotation` | `YamaEngine/AI/CrowdSimulationReal.cs` | 862 |
+| `LocalRotation` | `FormationSlot` | `float LocalRotation` | `YamaEngine/AI/CrowdSimulationReal.cs` | 859 |
 | `LocalRotation` | `SmartObjectSlot` | `Quaternion LocalRotation = Quaternion.Identity` | `YamaEngine/AI/SmartObjectsSystem.cs` | 157 |
 | `LocalUserEntryOffset` | `SmartObjectSlot` | `Vector3 LocalUserEntryOffset` | `YamaEngine/AI/SmartObjectsSystem.cs` | 159 |
 | `LocalUserEntryRotation` | `SmartObjectSlot` | `Quaternion LocalUserEntryRotation = Quaternion.Identity` | `YamaEngine/AI/SmartObjectsSystem.cs` | 161 |
@@ -2062,7 +2062,7 @@
 | `Logarithmic` | `ResponseCurve` | `static ResponseCurve Logarithmic()` | `YamaEngine/AI/UtilityAISystem.cs` | 66 |
 | `Logistic` | `ResponseCurve` | `static ResponseCurve Logistic(float slope = 4f, float center = 0.5f)` | `YamaEngine/AI/UtilityAISystem.cs` | 60 |
 | `LookAheadDistance` | `ZoneLaneFollowing` | `float LookAheadDistance = 3f` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1416 |
-| `LookAheadTime` | `KaptchaAgent` | `float LookAheadTime` | `YamaEngine/AI/CrowdSimulationReal.cs` | 751 |
+| `LookAheadTime` | `KaptchaAgent` | `float LookAheadTime` | `YamaEngine/AI/CrowdSimulationReal.cs` | 748 |
 | `LookAtTask` | `LookAtTask` | `LookAtTask()` | `YamaEngine/AI/StateTreeSystem.cs` | 636 |
 | `LookDuration` | `PatrolSentryInteraction` | `float LookDuration = 4f` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1270 |
 | `LookSweepAngle` | `PatrolSentryInteraction` | `float LookSweepAngle = MathF.PI * 0.6f; // 约 108°` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1271 |
@@ -2244,7 +2244,7 @@
 | `Name` | `BTNodeV2` | `string Name = "Node"` | `YamaEngine/AI/BehaviorTreeV2.cs` | 114 |
 | `Name` | `BehaviorTreeV2` | `string Name = ""` | `YamaEngine/AI/BehaviorTreeV2.cs` | 919 |
 | `Name` | `Consideration` | `string Name` | `YamaEngine/AI/UtilityAISystem.cs` | 112 |
-| `Name` | `Formation` | `string? Name` | `YamaEngine/AI/CrowdSimulationReal.cs` | 895 |
+| `Name` | `Formation` | `string? Name` | `YamaEngine/AI/CrowdSimulationReal.cs` | 892 |
 | `Name` | `FormationTemplate` | `string Name` | `YamaEngine/AI/FormationSystem.cs` | 36 |
 | `Name` | `GOAPActionV2` | `string Name` | `YamaEngine/AI/GOAPPlanner.cs` | 129 |
 | `Name` | `GOAPGoalV2` | `string Name` | `YamaEngine/AI/GOAPPlanner.cs` | 184 |
@@ -2366,7 +2366,7 @@
 | `Occupy` | `CoverSystem` | `bool Occupy(int coverId, int agentId)` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 214 |
 | `OffMeshConCount` | `NavMeshHeader` | `int OffMeshConCount` | `YamaEngine/AI/NavMeshQueryReal.cs` | 42 |
 | `OffMeshConCount` | `NavMeshTileHeader` | `int OffMeshConCount` | `YamaEngine/AI/NavMeshQueryReal.cs` | 137 |
-| `Offset` | `FormationSlot` | `Vector3 Offset` | `YamaEngine/AI/CrowdSimulationReal.cs` | 850 |
+| `Offset` | `FormationSlot` | `Vector3 Offset` | `YamaEngine/AI/CrowdSimulationReal.cs` | 847 |
 | `Offset` | `OffsetPursuitBehavior` | `Vector3 Offset` | `YamaEngine/AI/SteeringSystem.cs` | 288 |
 | `Offset` | `PathFollowing` | `float Offset` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1981 |
 | `Offset` | `SwarmFormationSlot` | `Vector3 Offset` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 348 |
@@ -2514,7 +2514,7 @@
 | `PerformService` | `BTService_Default` | `override void PerformService(BTNodeContext ctx)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1211 |
 | `PerformService` | `BTService_UpdateBlackboard` | `override void PerformService(BTNodeContext ctx)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1196 |
 | `PeripheralVision` | `AISense_Sight` | `float PeripheralVision` | `YamaEngine/AI/AIPerceptionSystem.cs` | 251 |
-| `PersonalSpace` | `KaptchaAgent` | `float PersonalSpace` | `YamaEngine/AI/CrowdSimulationReal.cs` | 752 |
+| `PersonalSpace` | `KaptchaAgent` | `float PersonalSpace` | `YamaEngine/AI/CrowdSimulationReal.cs` | 749 |
 | `Personality` | `NPCPersona` | `string Personality = "友善、健谈"` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 1152 |
 | `Phase` | `TrafficLightRuntime` | `TrafficLightPhase Phase` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1739 |
 | `PhaseOffset` | `TrafficLightRuntime` | `float PhaseOffset` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1743 |
@@ -2622,7 +2622,7 @@
 | `PrimaryTarget` | `EngagementDecision` | `int? PrimaryTarget` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 187 |
 | `Priority` | `AIAction` | `int Priority` | `YamaEngine/AI/AIControllerSystem.cs` | 154 |
 | `Priority` | `AIStateTransition` | `int Priority` | `YamaEngine/AI/AIControllerSystem.cs` | 111 |
-| `Priority` | `FormationSlot` | `int Priority` | `YamaEngine/AI/CrowdSimulationReal.cs` | 870 |
+| `Priority` | `FormationSlot` | `int Priority` | `YamaEngine/AI/CrowdSimulationReal.cs` | 867 |
 | `Priority` | `GOAPGoal` | `float Priority` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 486 |
 | `Priority` | `GOAPGoalV2` | `float Priority = 1f` | `YamaEngine/AI/GOAPPlanner.cs` | 188 |
 | `Priority` | `NavAgentProperties` | `int Priority` | `YamaEngine/AI/NavigationMeshSystem.cs` | 343 |
@@ -2687,8 +2687,8 @@
 | `RVOInvTimeHorizonObstacles` | `RVOSimulator` | `const float RVOInvTimeHorizonObstacles = 1.0f / RVOTimeHorizonObstacles` | `YamaEngine/AI/CrowdSimulationReal.cs` | 181 |
 | `RVOObstacle` | `RVOObstacle` | `RVOObstacle()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 148 |
 | `RVOObstacle` | `RVOObstacle` | `RVOObstacle(Vector2 a, Vector2 b)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 150 |
-| `RVOSimulator` | `RVOSimulator` | `RVOSimulator()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 204 |
-| `RVOSimulator` | `RVOSimulator` | `RVOSimulator(float worldSize)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 206 |
+| `RVOSimulator` | `RVOSimulator` | `RVOSimulator()` | `YamaEngine/AI/CrowdSimulationReal.cs` | 203 |
+| `RVOSimulator` | `RVOSimulator` | `RVOSimulator(float worldSize)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 205 |
 | `RVOTimeHorizon` | `RVOSimulator` | `const float RVOTimeHorizon = 5.0f;        // RVO时间视野` | `YamaEngine/AI/CrowdSimulationReal.cs` | 178 |
 | `RVOTimeHorizonObstacles` | `RVOSimulator` | `const float RVOTimeHorizonObstacles = 3.0f; // 障碍物时间视野` | `YamaEngine/AI/CrowdSimulationReal.cs` | 179 |
 | `Radii` | `MassAgentChunk` | `readonly float[] Radii = new float[ChunkCapacity]` | `YamaEngine/AI/MassCrowdSystem.cs` | 181 |
@@ -2795,7 +2795,7 @@
 | `RegisterTree` | `BehaviorTreeManager` | `void RegisterTree(BehaviorTree tree)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1762 |
 | `RegisteredTargets` | `AIPerceptionComponent` | `List<YamaEngine.GameFramework.Actor> RegisteredTargets` | `YamaEngine/AI/AIPerceptionSystem.cs` | 709 |
 | `Reinforce` | `ForgettingCurve` | `static float Reinforce(float currentStrength, int reviewCount)` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 510 |
-| `RelaxationTime` | `KaptchaAgent` | `float RelaxationTime` | `YamaEngine/AI/CrowdSimulationReal.cs` | 753 |
+| `RelaxationTime` | `KaptchaAgent` | `float RelaxationTime` | `YamaEngine/AI/CrowdSimulationReal.cs` | 750 |
 | `Release` | `BTInstancePool` | `void Release(BehaviorTreeInstance? instance)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1912 |
 | `Release` | `CoverSystem` | `void Release(int coverId, int agentId)` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 226 |
 | `Release` | `SmartObjectDatabase` | `bool Release(SlotRef slotRef, int userId)` | `YamaEngine/AI/SmartObjectsSystem.cs` | 473 |
@@ -2808,9 +2808,9 @@
 | `RemoveAgent` | `AdvancedCrowdManager` | `bool RemoveAgent(int agentId)` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 1665 |
 | `RemoveAgent` | `CrowdManager` | `bool RemoveAgent(int agentId)` | `YamaEngine/AI/NavigationSystem.cs` | 814 |
 | `RemoveAgent` | `CrowdSimulationSystem` | `bool RemoveAgent(int id)` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 411 |
-| `RemoveAgent` | `Formation` | `void RemoveAgent(int agentId)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 970 |
+| `RemoveAgent` | `Formation` | `void RemoveAgent(int agentId)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 967 |
 | `RemoveAgent` | `NavCrowd` | `void RemoveAgent(NavAgent agent)` | `YamaEngine/AI/NavigationMeshSystem.cs` | 553 |
-| `RemoveAgent` | `RVOSimulator` | `void RemoveAgent(int id)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 233 |
+| `RemoveAgent` | `RVOSimulator` | `void RemoveAgent(int id)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 232 |
 | `RemoveAgent` | `SteeringSystem` | `void RemoveAgent(int id)` | `YamaEngine/AI/SteeringSystem.cs` | 634 |
 | `RemoveAgentFromFormation` | `FormationSystem` | `void RemoveAgentFromFormation(int agentId)` | `YamaEngine/AI/FormationSystem.cs` | 529 |
 | `RemoveFormation` | `FormationSystem` | `bool RemoveFormation(int id)` | `YamaEngine/AI/FormationSystem.cs` | 506 |
@@ -2911,7 +2911,7 @@
 | `RightVec` | `ZoneLane` | `Vector3 RightVec` | `YamaEngine/AI/ZoneGraphSystem.cs` | 181 |
 | `Road` | `NavArea` | `static NavArea Road` | `YamaEngine/AI/NavigationSystem.cs` | 34 |
 | `Road` | `NavMeshArea` | `static NavMeshArea Road` | `YamaEngine/AI/NavigationMeshSystem.cs` | 128 |
-| `Role` | `FormationSlot` | `string? Role` | `YamaEngine/AI/CrowdSimulationReal.cs` | 864 |
+| `Role` | `FormationSlot` | `string? Role` | `YamaEngine/AI/CrowdSimulationReal.cs` | 861 |
 | `Role` | `LLMMessage` | `LLMRole Role` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 87 |
 | `Role` | `SquadMember` | `TacticalRole Role` | `YamaEngine/AI/TacticalAnalysisSystem.cs` | 206 |
 | `RoleName` | `LLMMessage` | `string RoleName` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 95 |
@@ -3023,7 +3023,7 @@
 | `SetContext` | `GOAPExecutor` | `void SetContext(GOAPContext context)` | `YamaEngine/AI/GOAPPlanner.cs` | 497 |
 | `SetContext` | `UtilityAIBrain` | `void SetContext(UtilityAIContext context)` | `YamaEngine/AI/UtilityAISystem.cs` | 391 |
 | `SetCost` | `GridGraph` | `void SetCost(int x, int z, float cost)` | `YamaEngine/AI/PathfindingSystem.cs` | 908 |
-| `SetDefaults` | `RVOSimulator` | `void SetDefaults(float agentRadius, float maxSpeed, float timeHorizon)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 724 |
+| `SetDefaults` | `RVOSimulator` | `void SetDefaults(float agentRadius, float maxSpeed, float timeHorizon)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 721 |
 | `SetDirection` | `ZoneGraphBuilder` | `void SetDirection(int laneId, ZoneLaneDirection direction)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1854 |
 | `SetDynamicValue` | `Blackboard` | `void SetDynamicValue(string name, object? value)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 251 |
 | `SetEntityId` | `Blackboard` | `void SetEntityId(string key, int value)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 428 |
@@ -3031,7 +3031,7 @@
 | `SetFloat` | `Blackboard` | `void SetFloat(string key, float value)` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 400 |
 | `SetFloat` | `WorldState` | `void SetFloat(string key, float v)` | `YamaEngine/AI/GOAPPlanner.cs` | 55 |
 | `SetFocalPoint` | `MassCrowdSystem` | `void SetFocalPoint(Vector3 p)` | `YamaEngine/AI/MassCrowdSystem.cs` | 1557 |
-| `SetFormation` | `LeaderAgent` | `void SetFormation(FormationType type, int memberCount)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1203 |
+| `SetFormation` | `LeaderAgent` | `void SetFormation(FormationType type, int memberCount)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1200 |
 | `SetFormationScale` | `FormationSystem` | `void SetFormationScale(int formationId, float scale)` | `YamaEngine/AI/FormationSystem.cs` | 635 |
 | `SetGraph` | `PathfindingSystem` | `void SetGraph(IPathGraph graph)` | `YamaEngine/AI/PathfindingSystem.cs` | 1089 |
 | `SetGraph` | `ZoneGraphSystem` | `void SetGraph(ZoneGraphData graph)` | `YamaEngine/AI/ZoneGraphSystem.cs` | 1230 |
@@ -3115,12 +3115,12 @@
 | `Slot` | `MassAgent` | `readonly int Slot` | `YamaEngine/AI/MassCrowdSystem.cs` | 103 |
 | `Slot` | `SmartObjectQueryResult` | `readonly SlotRef Slot` | `YamaEngine/AI/SmartObjectsSystem.cs` | 298 |
 | `Slot` | `SwarmAgent` | `SwarmFormationSlot? Slot` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 602 |
-| `SlotIndex` | `FormationSlot` | `int SlotIndex` | `YamaEngine/AI/CrowdSimulationReal.cs` | 853 |
+| `SlotIndex` | `FormationSlot` | `int SlotIndex` | `YamaEngine/AI/CrowdSimulationReal.cs` | 850 |
 | `SlotIndex` | `SlotRef` | `readonly int SlotIndex` | `YamaEngine/AI/SmartObjectsSystem.cs` | 118 |
 | `SlotRef` | `SlotRef` | `SlotRef(int objectId, int slotIndex)` | `YamaEngine/AI/SmartObjectsSystem.cs` | 120 |
-| `SlotWeight` | `FollowerAgent` | `float SlotWeight` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1249 |
+| `SlotWeight` | `FollowerAgent` | `float SlotWeight` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1246 |
 | `SlotWorldPosition` | `SwarmFormation` | `Vector3 SlotWorldPosition(int slot, Vector3 leaderPos, Vector3 leaderForward)` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 415 |
-| `Slots` | `Formation` | `List<FormationSlot> Slots` | `YamaEngine/AI/CrowdSimulationReal.cs` | 888 |
+| `Slots` | `Formation` | `List<FormationSlot> Slots` | `YamaEngine/AI/CrowdSimulationReal.cs` | 885 |
 | `SlowRadius` | `ArrivalBehavior` | `float SlowRadius = 3f` | `YamaEngine/AI/SteeringSystem.cs` | 175 |
 | `SlowdownRadius` | `PathFollowing` | `float SlowdownRadius` | `YamaEngine/AI/NavMeshQueryReal.cs` | 1979 |
 | `SmartObjectDatabase` | `SmartObjectDatabase` | `SmartObjectDatabase(float cellSize = 16f)` | `YamaEngine/AI/SmartObjectsSystem.cs` | 356 |
@@ -3137,7 +3137,7 @@
 | `SmoothPath` | `PathSmoother` | `static List<Vector3> SmoothPath(NavMeshData navData, List<int> polyPath,` | `YamaEngine/AI/NavigationSystem.cs` | 569 |
 | `Snapshots` | `StateTreeDebugger` | `IReadOnlyList<StateTreeDebugSnapshot> Snapshots` | `YamaEngine/AI/StateTreeSystem.cs` | 1937 |
 | `Solve` | `ORCASolver` | `Vector3 Solve(CrowdAgent agent, List<CrowdAgent> neighbors, List<CrowdObstacle> obstacles, float dt)` | `YamaEngine/AI/CrowdSimulationSystem.cs` | 135 |
-| `SolveLinearProgram` | `RVOSimulator` | `Vector2 SolveLinearProgram(List<ORCAPlane> constraints, Vector2 preferredVelocity, float maxSpeed)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 493 |
+| `SolveLinearProgram` | `RVOSimulator` | `Vector2 SolveLinearProgram(List<ORCAPlane> constraints, Vector2 preferredVelocity, float maxSpeed)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 490 |
 | `SortMode` | `BTTask_UseSmartObject` | `SmartObjectQuerySortMode SortMode = SmartObjectQuerySortMode.Nearest` | `YamaEngine/AI/SmartObjectsSystem.cs` | 1382 |
 | `SortMode` | `SmartObjectSlotQuery` | `SmartObjectQuerySortMode SortMode = SmartObjectQuerySortMode.Nearest` | `YamaEngine/AI/SmartObjectsSystem.cs` | 285 |
 | `SortTransitions` | `StateTreeState` | `void SortTransitions()` | `YamaEngine/AI/StateTreeSystem.cs` | 1240 |
@@ -3146,7 +3146,7 @@
 | `SourceBoundsMin` | `BakedNavMeshData` | `Vector3 SourceBoundsMin` | `YamaEngine/AI/NavMeshBaker.cs` | 637 |
 | `SourceId` | `PerceptionEvent` | `int SourceId` | `YamaEngine/AI/PerceptionSystem.cs` | 99 |
 | `SourceTriangleCount` | `BakedNavMeshData` | `int SourceTriangleCount` | `YamaEngine/AI/NavMeshBaker.cs` | 642 |
-| `Spacing` | `Formation` | `float Spacing` | `YamaEngine/AI/CrowdSimulationReal.cs` | 889 |
+| `Spacing` | `Formation` | `float Spacing` | `YamaEngine/AI/CrowdSimulationReal.cs` | 886 |
 | `Spacing` | `FormationTemplate` | `float Spacing = 1.5f` | `YamaEngine/AI/FormationSystem.cs` | 40 |
 | `Spacing` | `MassGroup` | `float Spacing = 1.5f` | `YamaEngine/AI/MassCrowdSystem.cs` | 1051 |
 | `Spacing` | `SwarmFormation` | `float Spacing = 2.5f` | `YamaEngine/AI/SwarmIntelligenceSystem.cs` | 357 |
@@ -3176,7 +3176,7 @@
 | `SpeakingStyle` | `NPCPersona` | `string SpeakingStyle = "口语化"` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 1154 |
 | `Speed` | `BTTask_MoveTo` | `float Speed` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 1265 |
 | `Speed` | `CrowdAgent` | `float Speed` | `YamaEngine/AI/NavigationSystem.cs` | 763 |
-| `Speed` | `LeaderAgent` | `float Speed` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1171 |
+| `Speed` | `LeaderAgent` | `float Speed` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1168 |
 | `SpeedLimit` | `ZoneLane` | `float SpeedLimit` | `YamaEngine/AI/ZoneGraphSystem.cs` | 189 |
 | `SphereRange` | `EnhancedSightSense` | `float SphereRange = 50f;    // 近距全向感知` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 258 |
 | `SplinePoints` | `ZoneLane` | `List<Vector3> SplinePoints` | `YamaEngine/AI/ZoneGraphSystem.cs` | 175 |
@@ -3232,7 +3232,7 @@
 | `SteeringForce` | `SteeringAgent` | `Vector3 SteeringForce` | `YamaEngine/AI/SteeringSystem.cs` | 53 |
 | `SteeringSystem` | `SteeringSystem` | `SteeringSystem()` | `YamaEngine/AI/SteeringSystem.cs` | 620 |
 | `SteeringWall` | `SteeringWall` | `SteeringWall()` | `YamaEngine/AI/SteeringSystem.cs` | 99 |
-| `Step` | `RVOSimulator` | `void Step(float dt)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 668 |
+| `Step` | `RVOSimulator` | `void Step(float dt)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 665 |
 | `Step` | `ResponseCurve` | `static ResponseCurve Step(float threshold = 0.5f)` | `YamaEngine/AI/UtilityAISystem.cs` | 72 |
 | `StepHeight` | `NavAgentProperties` | `float StepHeight` | `YamaEngine/AI/NavigationMeshSystem.cs` | 338 |
 | `Stimulus` | `AIPerceptionEvent` | `AIStimulus Stimulus` | `YamaEngine/AI/AIPerceptionSystem.cs` | 142 |
@@ -3335,7 +3335,7 @@
 | `TargetLocationKey` | `LookAtTask` | `string TargetLocationKey = "TargetLocation"` | `YamaEngine/AI/StateTreeSystem.cs` | 628 |
 | `TargetLocationKey` | `MoveToTask` | `string TargetLocationKey = "TargetLocation"` | `YamaEngine/AI/StateTreeSystem.cs` | 240 |
 | `TargetLocationKey` | `RotateToTask` | `string TargetLocationKey = "TargetLocation"` | `YamaEngine/AI/StateTreeSystem.cs` | 409 |
-| `TargetPosition` | `FollowerAgent` | `Vector3 TargetPosition` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1248 |
+| `TargetPosition` | `FollowerAgent` | `Vector3 TargetPosition` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1245 |
 | `TargetPosition` | `GOAPAction_MoveTo` | `Vector3 TargetPosition` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 219 |
 | `TargetPosition` | `MassAgent` | `Vector3 TargetPosition` | `YamaEngine/AI/MassCrowdSystem.cs` | 126 |
 | `TargetPosition` | `NavAgent` | `Vector3 TargetPosition` | `YamaEngine/AI/NavigationMeshSystem.cs` | 365 |
@@ -3355,7 +3355,7 @@
 | `TeamId` | `AIPerceptionComponent` | `AITeamId TeamId` | `YamaEngine/AI/AIPerceptionSystem.cs` | 706 |
 | `TempHierarchicalWrapper` | `HierarchicalStateMachine` | `TempHierarchicalWrapper(StateMachine<T> machine)` | `YamaEngine/AI/FiniteStateMachineSystem.cs` | 664 |
 | `Temperature` | `LLMConfig` | `float Temperature = 0.7f` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 66 |
-| `Template` | `Formation` | `FormationTemplate? Template` | `YamaEngine/AI/CrowdSimulationReal.cs` | 899 |
+| `Template` | `Formation` | `FormationTemplate? Template` | `YamaEngine/AI/CrowdSimulationReal.cs` | 896 |
 | `TestName` | `EQSTest` | `string TestName` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 406 |
 | `Tests` | `EQSQuery` | `List<EQSTest> Tests` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 738 |
 | `Text` | `LLMBehaviorNode` | `string Text = "";       // Task 的描述文本 / Condition 的判断文本` | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 1039 |
@@ -3505,7 +3505,7 @@
 | `Type` | `AIMessage` | `MessageType Type` | `YamaEngine/AI/AIControllerSystem.cs` | 805 |
 | `Type` | `BlackboardEntry` | `BlackboardKeyType Type` | `YamaEngine/AI/BehaviorTreeV2.cs` | 59 |
 | `Type` | `CoverPoint` | `CoverType Type` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 75 |
-| `Type` | `Formation` | `FormationType Type` | `YamaEngine/AI/CrowdSimulationReal.cs` | 887 |
+| `Type` | `Formation` | `FormationType Type` | `YamaEngine/AI/CrowdSimulationReal.cs` | 884 |
 | `Type` | `FormationTemplate` | `FormationType Type` | `YamaEngine/AI/FormationSystem.cs` | 37 |
 | `Type` | `NavLink` | `LinkType Type` | `YamaEngine/AI/NavigationSystem.cs` | 64 |
 | `Type` | `NavMeshLink` | `NavMeshLinkType Type = NavMeshLinkType.Jump` | `YamaEngine/AI/AdvancedNavigationSystem.cs` | 411 |
@@ -3570,14 +3570,14 @@
 | `Update` | `EnhancedSightSense` | `override void Update(EnhancedPerceptionComponent comp, float dt, float time)` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 263 |
 | `Update` | `EnhancedSmellSense` | `override void Update(EnhancedPerceptionComponent comp, float dt, float time)` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 358 |
 | `Update` | `EnhancedTouchSense` | `override void Update(EnhancedPerceptionComponent comp, float dt, float time)` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 412 |
-| `Update` | `FollowerAgent` | `void Update(float dt, RVOSimulator simulator)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1261 |
-| `Update` | `Formation` | `void Update(float dt)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1003 |
+| `Update` | `FollowerAgent` | `void Update(float dt, RVOSimulator simulator)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1258 |
+| `Update` | `Formation` | `void Update(float dt)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1000 |
 | `Update` | `FormationSystem` | `void Update(float dt)` | `YamaEngine/AI/FormationSystem.cs` | 579 |
 | `Update` | `GOAPAgent` | `void Update(float deltaTime)` | `YamaEngine/AI/GoalOrientedActionPlanningSystem.cs` | 820 |
 | `Update` | `GOAPExecutor` | `void Update(float dt)` | `YamaEngine/AI/GOAPPlanner.cs` | 500 |
 | `Update` | `HearingSense` | `override void Update(PerceptionComponent owner, List<PerceptionStimulus> stimuli, float dt)` | `YamaEngine/AI/PerceptionSystem.cs` | 310 |
 | `Update` | `HierarchicalStateMachine` | `void Update(float deltaTime)` | `YamaEngine/AI/FiniteStateMachineSystem.cs` | 597 |
-| `Update` | `LeaderAgent` | `void Update(float dt)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1184 |
+| `Update` | `LeaderAgent` | `void Update(float dt)` | `YamaEngine/AI/CrowdSimulationReal.cs` | 1181 |
 | `Update` | `LongTermMemory` | `void Update(float currentTime)` | `YamaEngine/AI/EnhancedPerceptionSystem.cs` | 544 |
 | `Update` | `MassCrowdLifecycle` | `void Update(float dt, Vector3 focalPoint, MassCrowdConfig config)` | `YamaEngine/AI/MassCrowdSystem.cs` | 1339 |
 | `Update` | `MassCrowdSystem` | `void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/AI/MassCrowdSystem.cs` | 1572 |
@@ -3747,7 +3747,7 @@
 | `Waypoints` | `FlankingRoute` | `List<Vector3> Waypoints` | `YamaEngine/AI/SpatialReasoningSystem.cs` | 570 |
 | `Weight` | `Consideration` | `float Weight = 1f` | `YamaEngine/AI/UtilityAISystem.cs` | 118 |
 | `Weight` | `EQSTest` | `float Weight` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 408 |
-| `Weight` | `FormationSlot` | `float Weight` | `YamaEngine/AI/CrowdSimulationReal.cs` | 851 |
+| `Weight` | `FormationSlot` | `float Weight` | `YamaEngine/AI/CrowdSimulationReal.cs` | 848 |
 | `Weight` | `SteeringBehaviorBase` | `float Weight` | `YamaEngine/AI/SteeringSystem.cs` | 139 |
 | `WeightedScore` | `EQSQueryItem` | `float WeightedScore` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 41 |
 | `Weights` | `BTWeightedSelector` | `List<float> Weights` | `YamaEngine/AI/BehaviorTreeSystem.cs` | 897 |
@@ -3763,7 +3763,7 @@
 | `WindowSize` | `SmoothMethod` | `int WindowSize` | `YamaEngine/AI/PathSmoother.cs` | 361 |
 | `With` | `ConsiderationExtensions` | `static Consideration With(this Consideration c, Action<Consideration> config)` | `YamaEngine/AI/UtilityAISystem.cs` | 652 |
 | `WorldActors` | `EQSContext` | `List<YamaEngine.GameFramework.Actor> WorldActors` | `YamaEngine/AI/EnvironmentQuerySystem.cs` | 84 |
-| `WorldPosition` | `FormationSlot` | `Vector3 WorldPosition` | `YamaEngine/AI/CrowdSimulationReal.cs` | 866 |
+| `WorldPosition` | `FormationSlot` | `Vector3 WorldPosition` | `YamaEngine/AI/CrowdSimulationReal.cs` | 863 |
 | `WorldPosition` | `SmartObjectQueryResult` | `readonly Vector3 WorldPosition` | `YamaEngine/AI/SmartObjectsSystem.cs` | 302 |
 | `WorldPosition` | `SmartObjectSlot` | `Vector3 WorldPosition` | `YamaEngine/AI/SmartObjectsSystem.cs` | 166 |
 | `WorldRotation` | `SmartObjectSlot` | `Quaternion WorldRotation = Quaternion.Identity` | `YamaEngine/AI/SmartObjectsSystem.cs` | 168 |

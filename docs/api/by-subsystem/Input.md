@@ -11,7 +11,7 @@
 | 类型声明 | 178 |
 | 公开/受保护成员 | 1448 |
 | 带 XML/行注释的类型 | 171 |
-| 源码行数（含注释与空行） | 13121 |
+| 源码行数（含注释与空行） | 13117 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -1358,7 +1358,7 @@
 
 ### 源文件 `YamaEngine/Input/InputBrushSystem.cs`
 
-该文件 715 行；下列 11 个类型声明。
+该文件 713 行；下列 11 个类型声明。
 文件级 using（3）：`System`, `System.Collections.Generic`, `System.Numerics`
 
 #### `YamaEngine.Input.Enhanced.BrushType`
@@ -1511,15 +1511,15 @@
 | `event Action<GestureInfo> OnGestureStarted` | 414 | summary>手势开始</summary> |
 | `event Action<GestureInfo> OnGestureChanged` | 416 | summary>手势进行中</summary> |
 | `event Action<GestureInfo> OnGestureEnded` | 418 | summary>手势结束</summary> |
-| `GestureType CurrentGesture` | 435 |  |
-| `InputGestureSystem()` | 437 |  |
-| `void ProcessTouches(Dictionary<int, TouchDevice.TouchPoint> touches, float currentTime)` | 440 | summary>处理触摸输入 (由 TouchDevice 驱动)</summary> |
-| `void Reset()` | 631 | summary>重置手势状态</summary> |
+| `GestureType CurrentGesture` | 434 |  |
+| `InputGestureSystem()` | 436 |  |
+| `void ProcessTouches(Dictionary<int, TouchDevice.TouchPoint> touches, float currentTime)` | 439 | summary>处理触摸输入 (由 TouchDevice 驱动)</summary> |
+| `void Reset()` | 629 | summary>重置手势状态</summary> |
 
 #### `YamaEngine.Input.Enhanced.BrushManager`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Input/InputBrushSystem.cs:644`
+- 声明位置：`YamaEngine/Input/InputBrushSystem.cs:642`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Input.Enhanced`
@@ -1527,18 +1527,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Dictionary<string, InputBrush> Brushes` | 647 | summary>笔刷集合</summary> |
-| `InputBrush ActiveBrush` | 650 | summary>当前活动笔刷</summary> |
-| `event Action<InputBrush, InputBrush> OnBrushChanged` | 653 | summary>笔刷切换事件</summary> |
-| `InputGestureSystem GestureSystem` | 656 | summary>手势识别器</summary> |
-| `BrushManager()` | 658 |  |
-| `InputBrush AddBrush(string name, BrushType type = BrushType.Paint)` | 661 | summary>添加笔刷</summary> |
-| `bool RemoveBrush(string name)` | 670 | summary>移除笔刷</summary> |
-| `void SetActiveBrush(string name)` | 682 | summary>切换活动笔刷</summary> |
-| `void UpdateActiveBrush(Vector3 worldPosition, float pressure, float deltaTime)` | 693 | summary>更新当前笔刷</summary> |
-| `void BeginActiveBrush(Vector3 worldPosition, float pressure = 1f)` | 699 | summary>开始使用当前笔刷</summary> |
-| `void EndActiveBrush()` | 705 | summary>结束使用当前笔刷</summary> |
-| `IEnumerable<string> GetBrushNames()` | 711 | summary>获取笔刷名称列表</summary> |
+| `Dictionary<string, InputBrush> Brushes` | 645 | summary>笔刷集合</summary> |
+| `InputBrush ActiveBrush` | 648 | summary>当前活动笔刷</summary> |
+| `event Action<InputBrush, InputBrush> OnBrushChanged` | 651 | summary>笔刷切换事件</summary> |
+| `InputGestureSystem GestureSystem` | 654 | summary>手势识别器</summary> |
+| `BrushManager()` | 656 |  |
+| `InputBrush AddBrush(string name, BrushType type = BrushType.Paint)` | 659 | summary>添加笔刷</summary> |
+| `bool RemoveBrush(string name)` | 668 | summary>移除笔刷</summary> |
+| `void SetActiveBrush(string name)` | 680 | summary>切换活动笔刷</summary> |
+| `void UpdateActiveBrush(Vector3 worldPosition, float pressure, float deltaTime)` | 691 | summary>更新当前笔刷</summary> |
+| `void BeginActiveBrush(Vector3 worldPosition, float pressure = 1f)` | 697 | summary>开始使用当前笔刷</summary> |
+| `void EndActiveBrush()` | 703 | summary>结束使用当前笔刷</summary> |
+| `IEnumerable<string> GetBrushNames()` | 709 | summary>获取笔刷名称列表</summary> |
 
 ### 源文件 `YamaEngine/Input/InputDeviceSystem.cs`
 
@@ -2982,7 +2982,7 @@
 
 ### 源文件 `YamaEngine/Input/InputSystemReal.cs`
 
-该文件 1453 行；下列 21 个类型声明。
+该文件 1451 行；下列 21 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Text`
 
 #### `YamaEngine.Input.InputDeviceTypeReal`
@@ -3338,20 +3338,20 @@
 | `InputActionValueType ValueType` | 1294 |  |
 | `List<InputActionBinding> Bindings` | 1295 |  |
 | `InputActionPhase Phase` | 1296 |  |
-| `event Action<InputActionReal>? OnStarted` | 1309 | summary>事件回调</summary> |
-| `event Action<InputActionReal>? OnPerformed` | 1310 |  |
-| `event Action<InputActionReal>? OnCanceled` | 1311 |  |
-| `bool IsPressed` | 1314 | summary>是否按住</summary> |
-| `bool IsReleased` | 1317 | summary>是否释放</summary> |
-| `bool WasPressedThisFrame` | 1320 | summary>当前帧是否刚按下</summary> |
-| `bool WasReleasedThisFrame` | 1323 | summary>当前帧是否刚释放</summary> |
-| `float HoldTime` | 1326 | summary>按住时长</summary> |
-| `void ProcessInput(float inputValue, Vector2 vectorValue, bool boolValue, float deltaTime)` | 1329 | summary>处理输入事件</summary> |
-| `float ReadValue()` | 1362 | summary>读取浮点值</summary> |
-| `Vector2 ReadValueVector2()` | 1368 | summary>读取Vector2值</summary> |
-| `bool ReadValueBool()` | 1374 | summary>读取布尔值</summary> |
-| `void Reset()` | 1405 | summary>重置动作状态</summary> |
-| `void AddBinding(string path, float scale = 1.0f)` | 1417 | summary>添加绑定</summary> |
+| `event Action<InputActionReal>? OnStarted` | 1308 | summary>事件回调</summary> |
+| `event Action<InputActionReal>? OnPerformed` | 1309 |  |
+| `event Action<InputActionReal>? OnCanceled` | 1310 |  |
+| `bool IsPressed` | 1313 | summary>是否按住</summary> |
+| `bool IsReleased` | 1316 | summary>是否释放</summary> |
+| `bool WasPressedThisFrame` | 1319 | summary>当前帧是否刚按下</summary> |
+| `bool WasReleasedThisFrame` | 1322 | summary>当前帧是否刚释放</summary> |
+| `float HoldTime` | 1325 | summary>按住时长</summary> |
+| `void ProcessInput(float inputValue, Vector2 vectorValue, bool boolValue, float deltaTime)` | 1328 | summary>处理输入事件</summary> |
+| `float ReadValue()` | 1361 | summary>读取浮点值</summary> |
+| `Vector2 ReadValueVector2()` | 1367 | summary>读取Vector2值</summary> |
+| `bool ReadValueBool()` | 1373 | summary>读取布尔值</summary> |
+| `void Reset()` | 1404 | summary>重置动作状态</summary> |
+| `void AddBinding(string path, float scale = 1.0f)` | 1415 | summary>添加绑定</summary> |
 
 ### 源文件 `YamaEngine/Input/InputTriggerSystem.cs`
 

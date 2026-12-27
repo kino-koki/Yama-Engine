@@ -10,7 +10,7 @@
 | C# 文件 | 34 |
 | 类型声明 | 595 |
 | 公开/受保护成员 | 4034 |
-| 源码行数 | 40079 |
+| 源码行数 | 40076 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 17 |
 | 平均成员/类型 | 6.78 |
@@ -38,7 +38,7 @@
 | `YamaEngine/AI/NavigationSystem.cs` | 1670 | 15 | 155 |
 | `YamaEngine/AI/SmartObjectsSystem.cs` | 1578 | 20 | 131 |
 | `YamaEngine/AI/LLMIntelligenceSystem.cs` | 1436 | 32 | 157 |
-| `YamaEngine/AI/CrowdSimulationReal.cs` | 1290 | 10 | 135 |
+| `YamaEngine/AI/CrowdSimulationReal.cs` | 1287 | 10 | 135 |
 | `YamaEngine/AI/NavMeshBaker.cs` | 1279 | 12 | 69 |
 | `YamaEngine/AI/PathfindingSystem.cs` | 1278 | 14 | 78 |
 | `YamaEngine/AI/AIControllerSystem.cs` | 1244 | 18 | 155 |
@@ -262,12 +262,12 @@
 | `RVOAgent` | `class` | 24 | `YamaEngine/AI/CrowdSimulationReal.cs` | 55 |
 | `RVOObstacle` | `class` | 12 | `YamaEngine/AI/CrowdSimulationReal.cs` | 137 |
 | `RVOSimulator` | `class` | 30 | `YamaEngine/AI/CrowdSimulationReal.cs` | 176 |
-| `KaptchaAgent` | `class` | 7 | `YamaEngine/AI/CrowdSimulationReal.cs` | 749 |
-| `FormationType` | `enum` | 0 | `YamaEngine/AI/CrowdSimulationReal.cs` | 821 |
-| `FormationSlot` | `class` | 14 | `YamaEngine/AI/CrowdSimulationReal.cs` | 848 |
-| `Formation` | `class` | 24 | `YamaEngine/AI/CrowdSimulationReal.cs` | 885 |
-| `LeaderAgent` | `class` | 11 | `YamaEngine/AI/CrowdSimulationReal.cs` | 1166 |
-| `FollowerAgent` | `class` | 8 | `YamaEngine/AI/CrowdSimulationReal.cs` | 1245 |
+| `KaptchaAgent` | `class` | 7 | `YamaEngine/AI/CrowdSimulationReal.cs` | 746 |
+| `FormationType` | `enum` | 0 | `YamaEngine/AI/CrowdSimulationReal.cs` | 818 |
+| `FormationSlot` | `class` | 14 | `YamaEngine/AI/CrowdSimulationReal.cs` | 845 |
+| `Formation` | `class` | 24 | `YamaEngine/AI/CrowdSimulationReal.cs` | 882 |
+| `LeaderAgent` | `class` | 11 | `YamaEngine/AI/CrowdSimulationReal.cs` | 1163 |
+| `FollowerAgent` | `class` | 8 | `YamaEngine/AI/CrowdSimulationReal.cs` | 1242 |
 | `CrowdAgentParams` | `struct` | 13 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 33 |
 | `CrowdObstacle` | `struct` | 3 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 70 |
 | `AgentGroup` | `class` | 6 | `YamaEngine/AI/CrowdSimulationSystem.cs` | 78 |

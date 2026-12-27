@@ -108,7 +108,7 @@
 | `PriorityRequest` | `class` | 8 | `YamaEngine/World/StreamingSystem.cs` | 551 |
 | `WorldComposition` | `class` | 11 | `YamaEngine/World/StreamingSystem.cs` | 570 |
 | `VisibilityManager` | `class` | 5 | `YamaEngine/World/StreamingSystem.cs` | 654 |
-| `StreamingSystem` | `class` | 40 | `YamaEngine/World/StreamingSystem.cs` | 770 |
+| `StreamingSystem` | `class` | 40 | `YamaEngine/World/StreamingSystem.cs` | 768 |
 | `TerrainConfig` | `struct` | 7 | `YamaEngine/World/TerrainSystem.cs` | 3 |
 | `TerrainHeightmap` | `class` | 18 | `YamaEngine/World/TerrainSystem.cs` | 14 |
 | `TerrainSplatmap` | `class` | 5 | `YamaEngine/World/TerrainSystem.cs` | 114 |

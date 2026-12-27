@@ -10,7 +10,7 @@
 | C# 文件 | 14 |
 | 类型声明 | 178 |
 | 公开/受保护成员 | 1448 |
-| 源码行数 | 13121 |
+| 源码行数 | 13117 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 8 |
 | 平均成员/类型 | 8.13 |
@@ -29,12 +29,12 @@
 | --- | ---: | ---: | ---: |
 | `YamaEngine/Input/EnhancedInputSystem.cs` | 2035 | 17 | 236 |
 | `YamaEngine/Input/InputActionSystem.cs` | 1721 | 18 | 228 |
-| `YamaEngine/Input/InputSystemReal.cs` | 1453 | 21 | 149 |
+| `YamaEngine/Input/InputSystemReal.cs` | 1451 | 21 | 149 |
 | `YamaEngine/Input/InputDeviceSystem.cs` | 1172 | 17 | 190 |
 | `YamaEngine/Input/InputModifierSystem.cs` | 1118 | 18 | 115 |
 | `YamaEngine/Input/InputRebindingReal.cs` | 1013 | 7 | 57 |
 | `YamaEngine/Input/InputActionMapReal.cs` | 886 | 18 | 81 |
-| `YamaEngine/Input/InputBrushSystem.cs` | 715 | 11 | 65 |
+| `YamaEngine/Input/InputBrushSystem.cs` | 713 | 11 | 65 |
 | `YamaEngine/Input/InputActionAssetSerialization.cs` | 614 | 9 | 54 |
 | `YamaEngine/Input/InputTriggerSystem.cs` | 530 | 12 | 45 |
 | `YamaEngine/Input/InputSystem.cs` | 509 | 7 | 70 |
@@ -46,12 +46,12 @@
 
 - `YamaEngine/Input/EnhancedInputSystem.cs` — 2035 行
 - `YamaEngine/Input/InputActionSystem.cs` — 1721 行
-- `YamaEngine/Input/InputSystemReal.cs` — 1453 行
+- `YamaEngine/Input/InputSystemReal.cs` — 1451 行
 - `YamaEngine/Input/InputDeviceSystem.cs` — 1172 行
 - `YamaEngine/Input/InputModifierSystem.cs` — 1118 行
 - `YamaEngine/Input/InputRebindingReal.cs` — 1013 行
 - `YamaEngine/Input/InputActionMapReal.cs` — 886 行
-- `YamaEngine/Input/InputBrushSystem.cs` — 715 行
+- `YamaEngine/Input/InputBrushSystem.cs` — 713 行
 - `YamaEngine/Input/InputActionAssetSerialization.cs` — 614 行
 - `YamaEngine/Input/InputTriggerSystem.cs` — 530 行
 
@@ -153,7 +153,7 @@
 | `GestureType` | `enum` | 0 | `YamaEngine/Input/InputBrushSystem.cs` | 342 |
 | `SwipeDirection` | `enum` | 0 | `YamaEngine/Input/InputBrushSystem.cs` | 363 |
 | `GestureInfo` | `struct` | 21 | `YamaEngine/Input/InputBrushSystem.cs` | 378 |
-| `BrushManager` | `class` | 12 | `YamaEngine/Input/InputBrushSystem.cs` | 644 |
+| `BrushManager` | `class` | 12 | `YamaEngine/Input/InputBrushSystem.cs` | 642 |
 | `InputDeviceType` | `enum` | 0 | `YamaEngine/Input/InputDeviceSystem.cs` | 12 |
 | `DeviceConnectionState` | `enum` | 0 | `YamaEngine/Input/InputDeviceSystem.cs` | 45 |
 | `InputDevice` | `class` | 21 | `YamaEngine/Input/InputDeviceSystem.cs` | 65 |

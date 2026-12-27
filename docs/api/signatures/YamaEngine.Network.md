@@ -45,8 +45,8 @@
 | `AddSnapshot` | `ReplayFrameData` | `void AddSnapshot(ObjectSnapshot snapshot)` | `YamaEngine/Network/NetworkReplaySystem.cs` | 73 |
 | `AddSnapshot` | `StateHistoryBuffer` | `void AddSnapshot(StateSnapshot snapshot)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 255 |
 | `Advance` | `NetworkSimulatedTime` | `void Advance(float deltaTime)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 771 |
-| `AdvanceFrame` | `RollbackNetcodeReal` | `void AdvanceFrame(int tick, TInput[] inputs)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 630 |
-| `AdvanceFrameWithLocalInput` | `RollbackNetcodeReal` | `void AdvanceFrameWithLocalInput(TInput localInput)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 659 |
+| `AdvanceFrame` | `RollbackNetcodeReal` | `void AdvanceFrame(int tick, TInput[] inputs)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 629 |
+| `AdvanceFrameWithLocalInput` | `RollbackNetcodeReal` | `void AdvanceFrameWithLocalInput(TInput localInput)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 658 |
 | `AdvanceTick` | `ServerReconciliation` | `void AdvanceTick()` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 405 |
 | `AlignToByte` | `NetworkReaderReal` | `void AlignToByte()` | `YamaEngine/Network/NetworkReaderReal.cs` | 595 |
 | `AllocateBandwidthBudget` | `BandwidthOptimizer` | `static int AllocateBandwidthBudget(` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 1021 |
@@ -170,7 +170,7 @@
 | `Clear` | `RPCRegistryReal` | `void Clear()` | `YamaEngine/Network/NetworkRPCReal.cs` | 218 |
 | `Clear` | `ReplicationGraphReal` | `void Clear()` | `YamaEngine/Network/ReplicationGraphReal.cs` | 228 |
 | `Clear` | `ReplicationPriorityQueue` | `void Clear()` | `YamaEngine/Network/NetworkReplicationReal.cs` | 694 |
-| `Clear` | `RollbackNetcodeReal` | `void Clear()` | `YamaEngine/Network/NetworkPredictionReal.cs` | 849 |
+| `Clear` | `RollbackNetcodeReal` | `void Clear()` | `YamaEngine/Network/NetworkPredictionReal.cs` | 844 |
 | `Clear` | `RpcRegistry` | `void Clear()` | `YamaEngine/Network/RPCSystem.cs` | 625 |
 | `Clear` | `TickBuffer` | `void Clear()` | `YamaEngine/Network/NetworkPredictionReal.cs` | 122 |
 | `ClearAll` | `DeltaSerializer` | `void ClearAll()` | `YamaEngine/Network/NetworkReplicationReal.cs` | 585 |
@@ -205,7 +205,7 @@
 | `ComputeCRC32` | `CRC32Utility` | `static uint ComputeCRC32(byte[] data, int offset = 0, int count = -1)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 917 |
 | `ComputeCRC32` | `CRC32Utility` | `static uint ComputeCRC32(ReadOnlySpan<byte> data)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 937 |
 | `ComputeCRC32Incremental` | `CRC32Utility` | `static uint ComputeCRC32Incremental(uint previousCRC, byte[] data, int offset, int count)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 956 |
-| `ComputeCurrentChecksum` | `RollbackNetcodeReal` | `uint ComputeCurrentChecksum()` | `YamaEngine/Network/NetworkPredictionReal.cs` | 826 |
+| `ComputeCurrentChecksum` | `RollbackNetcodeReal` | `uint ComputeCurrentChecksum()` | `YamaEngine/Network/NetworkPredictionReal.cs` | 821 |
 | `ComputeRelevance` | `ReplicationGraphReal` | `Dictionary<ulong, HashSet<IPEndPoint>> ComputeRelevance()` | `YamaEngine/Network/ReplicationGraphReal.cs` | 209 |
 | `ComputeRelevantConnections` | `ReplicationGraphReal` | `HashSet<IPEndPoint> ComputeRelevantConnections(ulong objectId)` | `YamaEngine/Network/ReplicationGraphReal.cs` | 197 |
 | `ComputeSignedVarIntSize` | `VarIntUtility` | `static int ComputeSignedVarIntSize(int value)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 665 |
@@ -286,10 +286,10 @@
 | `CurrentRotation` | `SmoothingMode` | `Quaternion CurrentRotation` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 571 |
 | `CurrentSequence` | `SequencedChannel` | `ushort CurrentSequence` | `YamaEngine/Network/NetworkFramingReal.cs` | 993 |
 | `CurrentSequence` | `UnreliableChannel` | `ushort CurrentSequence` | `YamaEngine/Network/NetworkFramingReal.cs` | 911 |
-| `CurrentState` | `RollbackNetcodeReal` | `TGameState CurrentState` | `YamaEngine/Network/NetworkPredictionReal.cs` | 834 |
+| `CurrentState` | `RollbackNetcodeReal` | `TGameState CurrentState` | `YamaEngine/Network/NetworkPredictionReal.cs` | 829 |
 | `CurrentTick` | `ClientPredictorReal` | `int CurrentTick` | `YamaEngine/Network/NetworkPredictionReal.cs` | 213 |
 | `CurrentTick` | `LagCompensatorReal` | `int CurrentTick` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 121 |
-| `CurrentTick` | `RollbackNetcodeReal` | `int CurrentTick` | `YamaEngine/Network/NetworkPredictionReal.cs` | 525 |
+| `CurrentTick` | `RollbackNetcodeReal` | `int CurrentTick` | `YamaEngine/Network/NetworkPredictionReal.cs` | 524 |
 | `CurrentTick` | `ServerReconciliation` | `int CurrentTick` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 395 |
 | `CurrentTime` | `NetworkSimulatedTime` | `float CurrentTime` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 748 |
 | `CurrentTime` | `ReplayPlayer` | `float CurrentTime` | `YamaEngine/Network/NetworkReplaySystem.cs` | 585 |
@@ -474,7 +474,7 @@
 | `FrameNumber` | `ReplayFrameData` | `int FrameNumber` | `YamaEngine/Network/NetworkReplaySystem.cs` | 34 |
 | `FrameType` | `NetworkFrameHeader` | `NetworkFrameType FrameType` | `YamaEngine/Network/NetworkFramingReal.cs` | 91 |
 | `Frames` | `ReplayHeader` | `List<ReplayFrameData> Frames` | `YamaEngine/Network/NetworkReplaySystem.cs` | 254 |
-| `FramesSimulated` | `RollbackNetcodeReal` | `int FramesSimulated` | `YamaEngine/Network/NetworkPredictionReal.cs` | 519 |
+| `FramesSimulated` | `RollbackNetcodeReal` | `int FramesSimulated` | `YamaEngine/Network/NetworkPredictionReal.cs` | 518 |
 | `FreeCameraPosition` | `ReplayViewer` | `Vector3 FreeCameraPosition` | `YamaEngine/Network/NetworkReplaySystem.cs` | 741 |
 | `FreeCameraRotation` | `ReplayViewer` | `Quaternion FreeCameraRotation` | `YamaEngine/Network/NetworkReplaySystem.cs` | 744 |
 | `FriendlyFire` | `RoomSettings` | `bool FriendlyFire` | `YamaEngine/Network/RoomSystem.cs` | 112 |
@@ -630,9 +630,9 @@
 | `Info` | `PropertyMetadata` | `PropertyInfo Info = null!` | `YamaEngine/Network/NetworkReplicationReal.cs` | 360 |
 | `InitialCongestionWindow` | `TransportConfig` | `int InitialCongestionWindow` | `YamaEngine/Network/NetworkTransportLayer.cs` | 162 |
 | `Initialize` | `NetworkDriver` | `bool Initialize()` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1347 |
-| `Initialize` | `RollbackNetcodeReal` | `void Initialize(TGameState initialState, int startTick = 0)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 568 |
+| `Initialize` | `RollbackNetcodeReal` | `void Initialize(TGameState initialState, int startTick = 0)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 567 |
 | `InitializePool` | `NetworkSpawner` | `void InitializePool(string typeName, int initialCount, int maxCount)` | `YamaEngine/Network/NetworkObjectSystem.cs` | 797 |
-| `InputDelay` | `RollbackNetcodeReal` | `int InputDelay` | `YamaEngine/Network/NetworkPredictionReal.cs` | 528 |
+| `InputDelay` | `RollbackNetcodeReal` | `int InputDelay` | `YamaEngine/Network/NetworkPredictionReal.cs` | 527 |
 | `InputHistory` | `ClientPrediction` | `InputHistoryBuffer InputHistory` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 285 |
 | `InputHistoryBuffer` | `InputHistoryBuffer` | `InputHistoryBuffer(int capacity = 120)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 159 |
 | `InputState` | `InputState` | `InputState(int tickNumber)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 104 |
@@ -773,7 +773,7 @@
 | `Level` | `LogEntry` | `LogLevel Level` | `YamaEngine/Network/NetworkDebugSystem.cs` | 203 |
 | `Load` | `ReplayPlayer` | `bool Load(ReplayStream stream)` | `YamaEngine/Network/NetworkReplaySystem.cs` | 601 |
 | `LoadFromBytes` | `ReplayPlayer` | `bool LoadFromBytes(byte[] data)` | `YamaEngine/Network/NetworkReplaySystem.cs` | 612 |
-| `LoadState` | `RollbackNetcodeReal` | `void LoadState(int tick)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 610 |
+| `LoadState` | `RollbackNetcodeReal` | `void LoadState(int tick)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 609 |
 | `LobbyEventArgs` | `LobbyEventArgs` | `LobbyEventArgs(LobbyRoom room, LobbyPlayer? player = null)` | `YamaEngine/Network/NetworkLobbySystem.cs` | 306 |
 | `LobbyPlayer` | `LobbyPlayer` | `LobbyPlayer(string id, string name, LobbyPlayerRole role = LobbyPlayerRole.Client)` | `YamaEngine/Network/NetworkLobbySystem.cs` | 147 |
 | `LobbyRoom` | `LobbyRoom` | `LobbyRoom(string id, string name, string? password, int maxPlayers, string hostId)` | `YamaEngine/Network/NetworkLobbySystem.cs` | 222 |
@@ -875,7 +875,7 @@
 | `MinRTT` | `ReliableChannel` | `float MinRTT` | `YamaEngine/Network/NetworkFramingReal.cs` | 451 |
 | `MinSyncInterval` | `ReplicatedAttribute` | `float MinSyncInterval` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 106 |
 | `MinSyncInterval` | `ReplicatedProperty` | `float MinSyncInterval` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 158 |
-| `Mispredictions` | `RollbackNetcodeReal` | `int Mispredictions` | `YamaEngine/Network/NetworkPredictionReal.cs` | 522 |
+| `Mispredictions` | `RollbackNetcodeReal` | `int Mispredictions` | `YamaEngine/Network/NetworkPredictionReal.cs` | 521 |
 | `Miss` | `HitResult` | `static HitResult Miss` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 85 |
 | `Mode` | `MatchConfig` | `GameMode Mode = GameMode.TeamDeathmatch` | `YamaEngine/Network/NetworkMatchmaking.cs` | 19 |
 | `Mode` | `NetworkPropertyAttribute` | `ReplicationMode Mode` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 52 |
@@ -1001,7 +1001,7 @@
 | `OnPropertyChanged` | `NetworkReplicationSystem` | `event Action<uint, int, object?>? OnPropertyChanged` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 673 |
 | `OnRecordingStarted` | `ReplayRecorder` | `event Action? OnRecordingStarted` | `YamaEngine/Network/NetworkReplaySystem.cs` | 478 |
 | `OnRecordingStopped` | `ReplayRecorder` | `event Action<ReplayStream>? OnRecordingStopped` | `YamaEngine/Network/NetworkReplaySystem.cs` | 479 |
-| `OnRemoteInput` | `RollbackNetcodeReal` | `bool OnRemoteInput(int tick, TInput remoteInput, int playerId)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 720 |
+| `OnRemoteInput` | `RollbackNetcodeReal` | `bool OnRemoteInput(int tick, TInput remoteInput, int playerId)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 719 |
 | `OnRoleChanged` | `NetworkObject` | `event Action<NetworkObject, NetworkRole, NetworkRole>? OnRoleChanged` | `YamaEngine/Network/NetworkObjectSystem.cs` | 164 |
 | `OnRollback` | `RollbackNetcode` | `event Action<int, int>? OnRollback` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 431 |
 | `OnRoomCreated` | `RoomManager` | `event Action<Room>? OnRoomCreated` | `YamaEngine/Network/RoomSystem.cs` | 554 |
@@ -1427,8 +1427,8 @@
 | `Role` | `RoomPlayer` | `string Role` | `YamaEngine/Network/RoomSystem.cs` | 205 |
 | `RollbackCount` | `ClientPredictorReal` | `int RollbackCount` | `YamaEngine/Network/NetworkPredictionReal.cs` | 210 |
 | `RollbackCount` | `RollbackNetcode` | `int RollbackCount` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 434 |
-| `RollbackCount` | `RollbackNetcodeReal` | `int RollbackCount` | `YamaEngine/Network/NetworkPredictionReal.cs` | 516 |
-| `RollbackNetcodeReal` | `RollbackNetcodeReal` | `RollbackNetcodeReal(` | `YamaEngine/Network/NetworkPredictionReal.cs` | 542 |
+| `RollbackCount` | `RollbackNetcodeReal` | `int RollbackCount` | `YamaEngine/Network/NetworkPredictionReal.cs` | 515 |
+| `RollbackNetcodeReal` | `RollbackNetcodeReal` | `RollbackNetcodeReal(` | `YamaEngine/Network/NetworkPredictionReal.cs` | 541 |
 | `RollbackTo` | `RollbackNetcode` | `StateSnapshot RollbackTo(int targetTick, int currentTick,` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 451 |
 | `Room` | `LobbyEventArgs` | `LobbyRoom Room` | `YamaEngine/Network/NetworkLobbySystem.cs` | 298 |
 | `Room` | `PlayerLeftEventArgs` | `LobbyRoom Room` | `YamaEngine/Network/NetworkLobbySystem.cs` | 330 |
@@ -1465,7 +1465,7 @@
 | `SampleCount` | `ObjectInterpolator` | `int SampleCount` | `YamaEngine/Network/NetworkInterpolator.cs` | 770 |
 | `SaveInput` | `RollbackNetcode` | `void SaveInput(InputState input)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 443 |
 | `SaveState` | `RollbackNetcode` | `void SaveState(StateSnapshot snapshot)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 437 |
-| `SaveState` | `RollbackNetcodeReal` | `void SaveState(int tick)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 593 |
+| `SaveState` | `RollbackNetcodeReal` | `void SaveState(int tick)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 592 |
 | `Scale` | `InterpolationResult` | `System.Numerics.Vector3 Scale` | `YamaEngine/Network/NetworkInterpolator.cs` | 197 |
 | `Scale` | `NetworkObject` | `Vector3 Scale` | `YamaEngine/Network/NetworkObjectSystem.cs` | 116 |
 | `Scale` | `NumericTransform` | `Vector3 Scale` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1450 |
@@ -1557,10 +1557,10 @@
 | `SetConnectionRTT` | `LagCompensatorReal` | `void SetConnectionRTT(IPEndPoint connection, double rttSeconds)` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 182 |
 | `SetEnabled` | `SimulationConfig` | `void SetEnabled(bool enabled)` | `YamaEngine/Network/NetworkDebugSystem.cs` | 373 |
 | `SetFixedStep` | `ClientPredictorReal` | `void SetFixedStep(float dt)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 437 |
-| `SetFixedStep` | `RollbackNetcodeReal` | `void SetFixedStep(float dt)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 582 |
+| `SetFixedStep` | `RollbackNetcodeReal` | `void SetFixedStep(float dt)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 581 |
 | `SetFullSyncInterval` | `NetworkSynchronizer` | `void SetFullSyncInterval(int intervalMs)` | `YamaEngine/Network/NetworkSynchronizer.cs` | 290 |
 | `SetGlobalBudget` | `ReplicationFrequencyController` | `void SetGlobalBudget(float budgetSeconds)` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 1062 |
-| `SetInputDelay` | `RollbackNetcodeReal` | `void SetInputDelay(int frames)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 576 |
+| `SetInputDelay` | `RollbackNetcodeReal` | `void SetInputDelay(int frames)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 575 |
 | `SetInterestGraph` | `NetworkObjectReplicator` | `void SetInterestGraph(ReplicationGraphReal graph)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 881 |
 | `SetInterval` | `ReplicationFrequencyController` | `void SetInterval(int propertyIndex, float intervalSeconds)` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 1056 |
 | `SetLocalConnectionId` | `NetworkReplicationSystem` | `void SetLocalConnectionId(int connectionId)` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 754 |
@@ -1780,9 +1780,9 @@
 | `TryDequeue` | `NetMessageQueue` | `bool TryDequeue(out NetworkMessage message, out int connectionId)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1268 |
 | `TryDequeue` | `ReplicationPriorityQueue` | `bool TryDequeue(out ReplicationEntry entry)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 654 |
 | `TryGet` | `TickBuffer` | `bool TryGet(int tick, out T value)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 84 |
-| `TryGetChecksum` | `RollbackNetcodeReal` | `bool TryGetChecksum(int tick, out uint checksum)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 808 |
+| `TryGetChecksum` | `RollbackNetcodeReal` | `bool TryGetChecksum(int tick, out uint checksum)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 803 |
 | `TryGetInput` | `ClientPredictorReal` | `bool TryGetInput(int tick, out TInput input)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 451 |
-| `TryGetInputs` | `RollbackNetcodeReal` | `bool TryGetInputs(int tick, out TInput[] inputs)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 843 |
+| `TryGetInputs` | `RollbackNetcodeReal` | `bool TryGetInputs(int tick, out TInput[] inputs)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 838 |
 | `TryGetLatest` | `InterpolationBuffer` | `bool TryGetLatest(out Vector3 position, out Quaternion rotation)` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 881 |
 | `TryGetMethod` | `RPCRegistryReal` | `bool TryGetMethod(uint methodId, out RPCMethodEntry? entry)` | `YamaEngine/Network/NetworkRPCReal.cs` | 209 |
 | `TryGetObject` | `NetworkObjectReplicator` | `bool TryGetObject(ulong objectId, out object? obj)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 830 |
@@ -1793,7 +1793,7 @@
 | `TryGetPredictedState` | `ClientPredictorReal` | `bool TryGetPredictedState(int tick, out TState state)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 445 |
 | `TryGetRewindState` | `LagCompensatorReal` | `bool TryGetRewindState(ulong playerId, out PlayerSnapshot snapshot)` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 294 |
 | `TryGetRoom` | `NetworkLobbySystem` | `bool TryGetRoom(string roomId, out LobbyRoom? room)` | `YamaEngine/Network/NetworkLobbySystem.cs` | 717 |
-| `TryGetState` | `RollbackNetcodeReal` | `bool TryGetState(int tick, out TGameState state)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 837 |
+| `TryGetState` | `RollbackNetcodeReal` | `bool TryGetState(int tick, out TGameState state)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 832 |
 | `TryReceive` | `NetworkTransportLayer` | `bool TryReceive(out NetworkPacket packet)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 2133 |
 | `TrySetTime` | `NetworkSimulatedTime` | `bool TrySetTime(float newTime)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 798 |
 | `Type` | `ChatMessage` | `ChatMessageType Type` | `YamaEngine/Network/RoomSystem.cs` | 240 |
@@ -1860,7 +1860,7 @@
 | `Verify` | `NetworkCRC32` | `static bool Verify(NetworkReader reader, byte[] data, int offset, int count)` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 528 |
 | `VerifyCRC32` | `CRC32Utility` | `static bool VerifyCRC32(byte[] data, int offset, int count, uint expectedCRC)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 995 |
 | `VerifyCRC32` | `CRC32Utility` | `static bool VerifyCRC32(ReadOnlySpan<byte> data, uint expectedCRC)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 1002 |
-| `VerifyChecksums` | `RollbackNetcodeReal` | `bool VerifyChecksums(int tickA, int tickB)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 816 |
+| `VerifyChecksums` | `RollbackNetcodeReal` | `bool VerifyChecksums(int tickA, int tickB)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 811 |
 | `VerifyMethodId` | `RPCRegistryReal` | `static bool VerifyMethodId(string methodName, Type[] paramTypes, uint expectedId)` | `YamaEngine/Network/NetworkRPCReal.cs` | 262 |
 | `Version` | `ReplayHeader` | `const int Version = 1` | `YamaEngine/Network/NetworkReplaySystem.cs` | 197 |
 | `ViewRadius` | `ReplicationConnectionView` | `float ViewRadius` | `YamaEngine/Network/ReplicationGraphReal.cs` | 31 |

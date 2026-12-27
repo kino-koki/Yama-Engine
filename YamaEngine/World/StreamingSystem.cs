@@ -669,13 +669,11 @@ namespace YamaEngine.World
         private Vector4[] _cachedPlanes = new Vector4[6];
 
         /// <summary>是否已缓存视锥平面。</summary>
-        private bool _planesCached;
 
         /// <summary>设置视锥矩阵。</summary>
         public void SetViewProjection(Matrix4x4 viewProj)
         {
             _viewProjection = viewProj;
-            _planesCached = false;
         }
 
         /// <summary>

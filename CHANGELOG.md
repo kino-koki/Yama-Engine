@@ -21,6 +21,14 @@
 - 口径不变：`Cooked/` 含时间戳不纳入确定性清单、scene 仅字段级、
   `runtimeReady=false`、S3/S11/S12 终态仍需真机。
 
+### 第 13 批：CS0414 第三批（第 34 节）
+
+- run 605 的 10 条全为 CS0414；删除字段及全部赋值语句、逐项登记缺口于
+  `docs/UNWIRED_SURFACE_LEDGER.md`；`RHITimerQuery.Dispose()` 由表达式体改为诚实空壳。
+- 尝试直接下载 CI 日志以一次取全量警告，run/job logs 端点均 403，故仍按
+  10 条/run 的 check-run annotations 逐批取证。
+- 累计 13 批 / 129 条实证警告处置 + 1 条编译错误修复；本轮未新增能力面。
+
 ### 功能增量：M1 无头验收入口（yama cook / scene + 契约包静态门禁）
 
 - `yama cook <项目> --platform <平台>`：以 `MD5(UTF8("yama-cook:" + 相对路径)) -> Guid`
@@ -235,7 +243,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856393 行 / 广口径(A+T) = 869743 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856375 行 / 广口径(A+T) = 869725 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

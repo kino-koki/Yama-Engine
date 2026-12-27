@@ -7,7 +7,7 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 依赖边 | 348 |
+| 依赖边 | 349 |
 | 涉及源命名空间 | 80 |
 | 涉及目标命名空间 | 79 |
 
@@ -261,6 +261,7 @@
 | `YamaEngine.Skinning` | `YamaEngine.Modeling` | 4 |
 | `YamaEngine.Tests` | `YamaEngine.Skinning` | 4 |
 | `PhysDiag` | `YamaEngine.Physics.Real` | 3 |
+| `YamaCLI` | `YamaEngine.Projects` | 3 |
 | `YamaEditor.Controls` | `Windows.System` | 3 |
 | `YamaEditor.Controls` | `YamaEngine.Core` | 3 |
 | `YamaEngine.Assets` | `YamaEngine.Input` | 3 |
@@ -278,6 +279,7 @@
 | `YamaEngine.Tests` | `YamaEngine.Physics.Real` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.RHI` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.Vulkan` | 3 |
+| `YamaCLI` | `YamaEngine.Assets` | 2 |
 | `YamaEditor.Dialogs` | `Windows.Storage.Pickers` | 2 |
 | `YamaEngine` | `YamaEngine.AI` | 2 |
 | `YamaEngine` | `YamaEngine.Animation` | 2 |
@@ -323,10 +325,9 @@
 | `YamaEngine.VFX` | `YamaEngine.Particles` | 2 |
 | `YamaEngine.VFX` | `YamaEngine.RHI` | 2 |
 | `(global)` | `YamaEngine.Physics.Real` | 1 |
-| `YamaCLI` | `YamaEngine.Assets` | 1 |
 | `YamaCLI` | `YamaEngine.Core` | 1 |
-| `YamaCLI` | `YamaEngine.Projects` | 1 |
 | `YamaCLI` | `YamaEngine.Runtime` | 1 |
+| `YamaCLI` | `YamaEngine.Scenes` | 1 |
 | `YamaCel2DSandbox` | `YamaEngine.Cel2D` | 1 |
 | `YamaCel2DSandbox` | `YamaEngine.RHI` | 1 |
 | `YamaEditor` | `Windows.System` | 1 |

@@ -11,7 +11,7 @@
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
 | 带 XML/行注释的类型 | 192 |
-| 源码行数（含注释与空行） | 26868 |
+| 源码行数（含注释与空行） | 26863 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -1557,7 +1557,7 @@
 
 ### 源文件 `YamaEngine/Network/NetworkPredictionReal.cs`
 
-该文件 860 行；下列 3 个类型声明。
+该文件 855 行；下列 3 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Numerics`, `System.Runtime.CompilerServices`
 
 #### `YamaEngine.Network.TickBuffer`
@@ -1630,27 +1630,27 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int RollbackCount` | 516 | summary>回滚次数。</summary> |
-| `int FramesSimulated` | 519 | summary>模拟帧数。</summary> |
-| `int Mispredictions` | 522 | summary>预测错误次数。</summary> |
-| `int CurrentTick` | 525 | summary>当前 tick。</summary> |
-| `int InputDelay` | 528 | summary>输入延迟 (帧)。</summary> |
-| `RollbackNetcodeReal(` | 542 | summary> |
-| `void Initialize(TGameState initialState, int startTick = 0)` | 568 | summary>设置初始状态。</summary> |
-| `void SetInputDelay(int frames)` | 576 | summary>设置输入延迟 (帧数)。</summary> |
-| `void SetFixedStep(float dt)` | 582 | summary>设置固定步长。</summary> |
-| `void SaveState(int tick)` | 593 | summary> |
-| `void LoadState(int tick)` | 610 | summary> |
-| `void AdvanceFrame(int tick, TInput[] inputs)` | 630 | summary> |
-| `void AdvanceFrameWithLocalInput(TInput localInput)` | 659 | summary> |
-| `bool OnRemoteInput(int tick, TInput remoteInput, int playerId)` | 720 | summary> |
-| `bool TryGetChecksum(int tick, out uint checksum)` | 808 | summary> |
-| `bool VerifyChecksums(int tickA, int tickB)` | 816 | summary> |
-| `uint ComputeCurrentChecksum()` | 826 | summary>计算当前状态的校验和。</summary> |
-| `TGameState CurrentState` | 834 | summary>获取当前游戏状态 (只读引用)。</summary> |
-| `bool TryGetState(int tick, out TGameState state)` | 837 | summary>获取指定 tick 的状态快照。</summary> |
-| `bool TryGetInputs(int tick, out TInput[] inputs)` | 843 | summary>获取指定 tick 的输入。</summary> |
-| `void Clear()` | 849 | summary>清除所有历史 (重置)。</summary> |
+| `int RollbackCount` | 515 | summary>回滚次数。</summary> |
+| `int FramesSimulated` | 518 | summary>模拟帧数。</summary> |
+| `int Mispredictions` | 521 | summary>预测错误次数。</summary> |
+| `int CurrentTick` | 524 | summary>当前 tick。</summary> |
+| `int InputDelay` | 527 | summary>输入延迟 (帧)。</summary> |
+| `RollbackNetcodeReal(` | 541 | summary> |
+| `void Initialize(TGameState initialState, int startTick = 0)` | 567 | summary>设置初始状态。</summary> |
+| `void SetInputDelay(int frames)` | 575 | summary>设置输入延迟 (帧数)。</summary> |
+| `void SetFixedStep(float dt)` | 581 | summary>设置固定步长。</summary> |
+| `void SaveState(int tick)` | 592 | summary> |
+| `void LoadState(int tick)` | 609 | summary> |
+| `void AdvanceFrame(int tick, TInput[] inputs)` | 629 | summary> |
+| `void AdvanceFrameWithLocalInput(TInput localInput)` | 658 | summary> |
+| `bool OnRemoteInput(int tick, TInput remoteInput, int playerId)` | 719 | summary> |
+| `bool TryGetChecksum(int tick, out uint checksum)` | 803 | summary> |
+| `bool VerifyChecksums(int tickA, int tickB)` | 811 | summary> |
+| `uint ComputeCurrentChecksum()` | 821 | summary>计算当前状态的校验和。</summary> |
+| `TGameState CurrentState` | 829 | summary>获取当前游戏状态 (只读引用)。</summary> |
+| `bool TryGetState(int tick, out TGameState state)` | 832 | summary>获取指定 tick 的状态快照。</summary> |
+| `bool TryGetInputs(int tick, out TInput[] inputs)` | 838 | summary>获取指定 tick 的输入。</summary> |
+| `void Clear()` | 844 | summary>清除所有历史 (重置)。</summary> |
 
 ### 源文件 `YamaEngine/Network/NetworkPredictionSystem.cs`
 

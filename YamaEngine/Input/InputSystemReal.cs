@@ -1300,7 +1300,6 @@ namespace YamaEngine.Input
         private Vector2 _vector2Value;
         private bool _boolValue;
         private bool _prevBoolValue;
-        private int _intValue;
 
         // 时间追踪
         private float _currentHoldTime;
@@ -1408,7 +1407,6 @@ namespace YamaEngine.Input
             _vector2Value = Vector2.Zero;
             _boolValue = false;
             _prevBoolValue = false;
-            _intValue = 0;
             _currentHoldTime = 0;
             Phase = InputActionPhase.Waiting;
         }

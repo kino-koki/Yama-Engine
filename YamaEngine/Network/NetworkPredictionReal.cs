@@ -504,7 +504,6 @@ namespace YamaEngine.Network
         // ── 状态 ──────────────────────────────────────────────────
 
         private TGameState _currentState;
-        private bool _isRollingBack;
 
         // ── 统计 ──────────────────────────────────────────────────
 
@@ -756,8 +755,6 @@ namespace YamaEngine.Network
         private void RollbackTo(int targetTick)
         {
             _rollbackCount++;
-            _isRollingBack = true;
-
             // 加载目标 tick 之前的状态
             int loadTick = targetTick - 1;
             if (loadTick >= 0 && _stateHistory.TryGet(loadTick, out var savedState))
@@ -795,8 +792,6 @@ namespace YamaEngine.Network
                 // 保存更新后的状态
                 SaveState(t);
             }
-
-            _isRollingBack = false;
         }
 
         // ── 校验 ──────────────────────────────────────────────────
