@@ -67,6 +67,14 @@
 - 通过标准：默认开关可复现地跑出至少一张 PBR 帧截图 + 一份帧时间/显存基线，
   归档到 `docs/GPU_VALIDATION.md`；`0xC0000005` 有 minidump 与根因定位，而非仅托管异常兜底。
 - 这一步是「从原型到引擎」的分水岭，也是当前最久没动的一项。**除真机外无替代路径**。
+- 静态判定进展（PR #187）：`scripts/pipeline_wiring_gate.py` 把接线状态判成
+  L0–L4 层级台账（`docs/PIPELINE_WIRING.md`），实测三条管线**全部停在 L2 bridged**：
+  类型已实现、已实例化、CPU 桥接层已暴露入口且有 xUnit 覆盖，但
+  `RenderScene` 主循环（1009–1164 行）内零调用，`PathTracer.Render(cmd, ...)`
+  亦未接入。L3 的达成标准是主循环内逐帧驱动 `ExecuteAdvancedLighting`；
+  L4 还需 `PathTracer.Render` GPU command-list 集成 + 真机出图与帧时间基线。
+  `--gate` 把级别锁成「只升不降、升级须显式登记」，防止台账与源码漂移。
+  这使 M2 的缺口可被机器追问，而非停留在「除真机外无替代路径」的笼统判断。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 

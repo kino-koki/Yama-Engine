@@ -5,6 +5,38 @@
 
 ## [Unreleased]
 
+### 功能增量：主管线接线层级门禁，M2 缺口可机器判定（PR #187）
+
+- 新增 `scripts/pipeline_wiring_gate.py`（纯 Python，无需 SDK / Windows / GPU）：
+  把 ReSTIR / SVGF / PathTracer 三条管线的接线状态判成 L0–L4 五个层级——
+  `implemented` / `instantiated` / `bridged` / `in_render_loop` / `gpu_integrated`。
+  用花括号配对提取 `SceneRendererReal.RenderScene(cmd, ..., outputRTV)` 方法体
+  （实测 1009–1164 行）作为 L3/L4 判定边界；层级按「从 L0 起连续通过」计算，
+  低层被删不会因高层遗留代码而误算达成。
+- **当前实测：三条管线全部停在 L2 bridged，L3/L4 均为 MISS。**
+  L0/L1/L2 有精确证据（`ReSTIRDirectIllumination.cs:683 class ReSTIRPipeline`、
+  `AdvancedLightingBridge.cs:96 new ReSTIRPipeline`、`_restir.Execute` /
+  `_svgf.Denoise`、`SceneRendererReal.cs:290 ExecuteAdvancedLighting`）；
+  `RenderScene` 主循环内对 `ExecuteAdvancedLighting` / `_advancedLighting` /
+  `PathTracerHook` 的调用为 **0**，`PathTracer.Render(cmd, ...)` 亦为 0。
+  这把项目最久没动的一项从「需要真机」量化成明确的下一级缺口。
+- 产出 `docs/PIPELINE_WIRING.md`（可读台账 + 逐层证据）、
+  `artifacts/pipeline_wiring.json`，`docs/pipeline_wiring_baseline.json` 固化
+  `{'ReSTIR':2,'SVGF':2,'PathTracer':2}`。`--gate` 级别**只升不降**：
+  回退红灯；上升须显式 `--init-baseline` 并附云端/真机证据。
+- `ci/repo-guards.yml` 落地副本接入门禁并上传 JSON 报告。
+- 反例实测（证明非空转）：注释掉 `new ReSTIRPipeline` 后 gate 报
+  `ReSTIR 接线级别回退: L2 → L0` 退出 1；人为降低基线后报
+  `级别上升 L1 → L2，须显式 --init-baseline 登记` 退出 1；恢复后 PASS。
+- 云端证据：PR #187 的 `Build & Verify` 绿灯；本地完整镜像七套静态守卫全绿
+  （含 `cli_contract_gate` 65/65、`verify_package --self-test` 6 用例）。
+- 口径：L2 是「数组进、数组出」的 CPU 算法桥接，有 xUnit 回归覆盖，
+  **不是 GPU 渲染管线的一部分**；`PathTracerHook` 仅登记不自动调用。
+  L4 达成必须同时有真机出图与帧时间基线背书。
+  本轮另实测确认：当前 `repo` scope 令牌对 `.github/workflows/` 的写入
+  （Contents API 与 git tree API）均返回 404，`ci/` 副本启用仍需
+  `workflow` scope 令牌或网页端移入。
+
 ### 功能增量：yama matrix 全平台契约包 + 跨平台配置总账（PR #186）
 
 - 新增 `yama matrix <项目> [--out <目录>]`（`YamaCLI/MatrixCommand.cs`）：对
