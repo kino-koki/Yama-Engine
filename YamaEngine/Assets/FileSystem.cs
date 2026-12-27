@@ -376,7 +376,7 @@ namespace YamaEngine.Assets
                                 if (entry != null)
                                 {
                                     matchedMount = mount;
-                                    relativePath = relativePath; // 保持相对路径
+                                    // PakFile 命中：relativePath 已是相对路径，无需改写
                                 }
                             }
                             break;
