@@ -518,6 +518,9 @@ namespace YamaEngine.Rendering
         private uint _accumulationFrame;
         private int _frameIndex;
 
+        // 相机状态逐帧差异检测（纯 CPU，无 RHI 依赖，可在 xUnit 套件中回归）
+        private readonly CameraMotionDetector _cameraMotion = new();
+
         /// <summary>配置。</summary>
         public PathTracerSettings Settings => _settings;
         /// <summary>加速结构。</summary>
@@ -643,7 +646,7 @@ namespace YamaEngine.Rendering
                 _accelStructure.BuildAll();
 
             // 检测相机移动 -> 重置累积
-            bool cameraMoved = DetectCameraMovement(view, proj);
+            bool cameraMoved = DetectCameraMovement(view, proj, cameraPos);
             if (cameraMoved) _accumulationFrame = 0;
             if (_accumulationFrame >= _settings.MaxAccumulationFrames) _accumulationFrame = 0;
 
@@ -672,11 +675,8 @@ namespace YamaEngine.Rendering
         }
 
         /// <summary>检测相机是否移动 (用于重置累积)。</summary>
-        private bool DetectCameraMovement(in Matrix4x4 view, in Matrix4x4 proj)
-        {
-            // 简化: 始终假设移动 (实际应比较与上帧的差异)
-            return _frameIndex == 1;
-        }
+        private bool DetectCameraMovement(in Matrix4x4 view, in Matrix4x4 proj, Vector3 cameraPos)
+            => _cameraMotion.Detect(view, proj, cameraPos);
 
         /// <summary>运行路径追踪主光线生成 Pass。</summary>
         private void RunPathTrace(RHICommandList cmdList, in Matrix4x4 view, in Matrix4x4 proj,
