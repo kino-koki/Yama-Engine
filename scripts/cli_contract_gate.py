@@ -394,23 +394,33 @@ class Gate:
             ("allowed.Contains(args[i + 1])", "不得把参数名当作值吞掉"),
             ("EnumerateFileSystemEntries", "空目录须允许复用"),
             ("KnownMarkers", "已知清单集合须保留供文案/契约核对"),
+            ("EnsureReportOutput", "报告型命令须有不删目录的输出守卫"),
+            ("拒绝写入", "报告守卫须明确区分「拒绝写入」而非「拒绝覆盖」"),
         ):
             self.check(token in support, "cli-hardening",
                        f"CliSupport 含 {why}" if token in support else
                        f"CliSupport 缺修复 token: {token}")
 
-        # 每个命令必须把自己的清单名传给 PrepareOutput
+        # 报告守卫必须保持「不删除任何目录」：这是 PR #196 有意保留 SceneCommand 差异的原因。
+        body = re.search(r"EnsureReportOutput\(.*?\n\s*\{(.*?)\n\s*\}", support, re.S)
+        self.check(body is not None and "Directory.Delete" not in body.group(1), "cli-hardening",
+                   "EnsureReportOutput 不删除目录（保持无数据丢失风险）"
+                   if body and "Directory.Delete" not in body.group(1) else
+                   "EnsureReportOutput 缺失或意外含 Directory.Delete")
+
+        # 每个命令必须把自己的清单名传给输出守卫
         own = {
-            "YamaCLI/ExportCommand.cs": "yama-export-manifest.json",
-            "YamaCLI/CookCommand.cs": "cook-manifest.json",
-            "YamaCLI/MatrixCommand.cs": "platform-matrix.json",
+            "YamaCLI/ExportCommand.cs": ("PrepareOutput", "yama-export-manifest.json"),
+            "YamaCLI/CookCommand.cs": ("PrepareOutput", "cook-manifest.json"),
+            "YamaCLI/MatrixCommand.cs": ("PrepareOutput", "platform-matrix.json"),
+            "YamaCLI/SceneCommand.cs": ("EnsureReportOutput", "scene-roundtrip.json"),
         }
-        for rel, marker in own.items():
+        for rel, (fn, marker) in own.items():
             s = self.text(rel)
-            m = re.search(r'PrepareOutput\(destination,\s*"([^"]+)"\)', s)
+            m = re.search(rf'{fn}\(destination,\s*"([^"]+)"\)', s)
             self.check(m is not None and m.group(1) == marker, "cli-hardening",
-                       f"{rel} PrepareOutput 标记正确 ({marker})" if m and m.group(1) == marker else
-                       f"{rel} PrepareOutput 应传 {marker}，实际 {m.group(1) if m else '缺失'}")
+                       f"{rel} {fn} 标记正确 ({marker})" if m and m.group(1) == marker else
+                       f"{rel} {fn} 应传 {marker}，实际 {m.group(1) if m else '缺失'}")
 
         def parse(args, start, allowed):
             """等价模拟修复后的 TryParseOptions 语义。"""
@@ -472,6 +482,28 @@ class Gate:
             got, reason = prepare(entries, marker)
             self.check(got == want, "cli-hardening",
                        f"{name}: {'PASS' if got == want else f'FAIL reason={reason}'}")
+
+        def ensure_report(entries, marker):
+            """等价模拟 EnsureReportOutput：返回 (allowed, deleted, reason)。deleted 恒为 False。"""
+            if entries and marker not in entries:
+                return False, False, "非本命令生成，拒绝写入"
+            return True, False, "空目录或本命令生成，允许覆盖写报告"
+
+        for name, entries, marker, want in (
+            ("scene 空目录允许写入", set(), "scene-roundtrip.json", True),
+            ("scene 拒绝向无关非空目录塞报告", {"yama.project.json", "Scenes"},
+             "scene-roundtrip.json", False),
+            ("scene 允许覆盖自己上次的报告", {"scene-roundtrip.json"},
+             "scene-roundtrip.json", True),
+            ("scene 拒绝把其他命令清单当自己的", {"yama-export-manifest.json"},
+             "scene-roundtrip.json", False),
+            ("scene 含自己标记与其他文件也允许", {"scene-roundtrip.json", "keep.txt"},
+             "scene-roundtrip.json", True),
+        ):
+            got, deleted, reason = ensure_report(entries, marker)
+            good = got == want and not deleted
+            self.check(good, "cli-hardening",
+                       f"{name}: {'PASS' if good else f'FAIL reason={reason}, deleted={deleted}'}（不删目录）")
 
     def report(self):
         passed = sum(1 for c in self.checks if c["pass"])
