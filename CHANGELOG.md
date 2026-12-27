@@ -5,6 +5,28 @@
 
 ## [Unreleased]
 
+### 质量轴：拆除 CS1717 抑制 + 修复真实自赋值（PR #184）
+
+- **真修缺陷**：`YamaEngine/Assets/FileSystem.cs` 的 PakFile 命中分支写着
+  `relativePath = relativePath; // 保持相对路径`——自赋值本就是 no-op，却触发
+  CS1717 并被 `Directory.Build.props` 的全局抑制掩盖。改为显式注释说明
+  「已是相对路径，无需改写」，语义不变，消除全仓唯一触发点。
+- **拆除抑制**：`<NoWarn>` 移除 CS1717，类别数 **37 → 36**。云端 PR #184 的
+  `Build + Test + Smoke (.NET 10 / Windows)`（含 `-warnaserror`）绿灯实测：
+  拆掉抑制后仍 0 警告，构成「修缺陷 + 拆抑制」的净减少，而非抑制后口径的又一轮记账。
+- **防回退**：新增 `scripts/nowarn_probe.py`（纯 Python 静态探测每个 NoWarn 类别的
+  真实代码模式命中数）与 `docs/nowarn_baseline.json`（36 类基线）；
+  `--gate` 禁止新增抑制类别、总数只减不增；`ci/repo-guards.yml` 落地副本接入。
+- **探测口径诚实**：CS0465(38 处 Finalize)、CS0109(2 处 new)、CS0420(0 处) 可静态识别；
+  CS1717 正则必须排除 `clone.X = X;` 成员访问（未修正时误报 19306 处，修正后 1 处）；
+  CS0472/CS0067 等 33 类依赖编译器语义，明确标 `unprobeable` 不猜测；
+  CS0420 的同行近似配 `volatile=33 / ref-out=10013` 佐证，不谎报 0 风险。
+- 本地完整仓库镜像实测六套静态守卫全绿：path_guard / capability_audit /
+  verify_package --self-test(6 用例) / cli_contract_gate(39/39) /
+  nowarn_probe --gate / assembly_boundary_check。
+- 口径：0 命中不等于编译器保证 0 警告，最终以 `-warnaserror` 云端实测为准；
+  `ci/` 副本启用仍需带 `workflow` scope 的令牌或网页端移入 `.github/workflows/`。
+
 ### 第 16 批：测试工程与 TestRow 双存储消除（第 37 节）
 
 - run 614 的 8 条注解去重后为 4 条唯一警告（各重复 2 次），本批起按唯一警告计进度；
