@@ -72,6 +72,8 @@ PIPELINES = {
         "bridge_call": r"PathTracerHook",
         "exposed": "PathTracerHook",
         "loop_pattern": r"\b(?:PathTracerHook|_pathTracer|PathTracer\.Render)\b",
+        # 主循环内仅「读取挂点」不算接线，必须出现真实的 hook.Render(...) 调用
+        "loop_extra": r"\b(?:ptHook|hook|_pathTracer|PathTracerHook)\s*[!?]*\.\s*Render\s*\(",
     },
 }
 
@@ -112,6 +114,11 @@ def method_body(text, signature_regex):
     return line_of(text, m.start()), line_of(text, len(text)), text[open_pos:]
 
 
+def code_only(text):
+    """剔除 // 行注释，避免把注释掉的代码当成真实调用点（反例实测过）。"""
+    return "\n".join(line.split("//", 1)[0] for line in text.splitlines())
+
+
 def evidence(texts, pattern, limit=4):
     """返回 [(文件:行, 行文本)]，按文件排序，排除注释行。"""
     rx = re.compile(pattern)
@@ -131,7 +138,7 @@ def measure(texts):
     renderer = texts.get(RENDERER.relative_to(ROOT).as_posix(), "")
     bridge = texts.get(BRIDGE.relative_to(ROOT).as_posix(), "")
     main = method_body(renderer, r"public\s+void\s+RenderScene\s*\([^)]*outputRTV[^)]*\)")
-    main_body = main[2] if main else ""
+    main_body = code_only(main[2]) if main else ""
     main_span = f"SceneRendererReal.cs:{main[0]}-{main[1]}" if main else "未找到"
 
     # 是否存在生产侧（非测试）帧数据源实现：这是 L3 调用点能否真正产出帧的前提。
@@ -141,11 +148,19 @@ def measure(texts):
         rel.startswith("YamaEngine/") and ": IAdvancedLightingFrameSource" in t
         for rel, t in texts.items())
 
+    hook_text = texts.get("YamaEngine/Rendering/IPathTracerRenderHook.cs", "")
+    hook_iface = "interface IPathTracerRenderHook" in hook_text
+    real_tracer_implements = any(
+        rel == "YamaEngine/Rendering/PathTracer.cs" and ": IDisposable, IPathTracerRenderHook" in t
+        for rel, t in texts.items())
+
     out = {"formatVersion": 1, "kind": "yama-pipeline-wiring",
            "renderLoop": main_span, "scanScope": "YamaEngine + YamaEngine.Tests",
            "levelNames": LEVEL_NAMES,
            "frameSourceInterface": "IAdvancedLightingFrameSource" in driver_text,
            "productionFrameSource": prod_source,
+           "pathTracerHookInterface": hook_iface,
+           "realTracerImplementsHook": real_tracer_implements,
            "gpuValidationDoc": (ROOT / "docs" / "GPU_VALIDATION.md").is_file(),
            "pipelines": {}}
     for name, cfg in PIPELINES.items():
@@ -174,9 +189,14 @@ def measure(texts):
         # L3 主循环内逐帧驱动调用点（按管线精确判定，不含共享驱动层的连带升级）
         e3 = list(re.finditer(cfg["loop_pattern"], main_body))
         ev3 = [f"RenderScene 主循环: {x.group(0)}" for x in e3[:4]]
-        if e3 and driver_text:
+        extra_ok = True
+        if "loop_extra" in cfg:
+            ex = list(re.finditer(cfg["loop_extra"], main_body))
+            extra_ok = bool(ex)
+            ev3 += [f"RenderScene 主循环: {x.group(0)}" for x in ex[:3]]
+        if e3 and driver_text and "loop_extra" not in cfg:
             ev3.append("驱动层: AdvancedLightingFrameSource.cs 的 Drive() 调用 _bridge.Execute")
-        steps.append({"level": 3, "pass": bool(main) and bool(e3), "evidence": ev3})
+        steps.append({"level": 3, "pass": bool(main) and bool(e3) and extra_ok, "evidence": ev3})
 
         # L4 GPU command-list 级集成 + 真机出图/帧时间基线文档
         e4 = list(re.finditer(r"\b(?:PathTracerHook\??\.|pathTracer\??\.|_pathTracer\??\.)?Render\s*\(\s*cmd\b", main_body))
@@ -231,16 +251,22 @@ def write_doc(report):
         "",
         f"- 帧数据源接口 `IAdvancedLightingFrameSource` 已登记：**{report['frameSourceInterface']}**；"
         f"生产侧（非测试）实现存在：**{report['productionFrameSource']}**；"
+        f"`IPathTracerRenderHook` 挂点接口已解耦：**{report['pathTracerHookInterface']}**"
+        f"（真实 PathTracer 实现：**{report['realTracerImplementsHook']}**）；"
         f"`docs/GPU_VALIDATION.md` 真机证据存在：**{report['gpuValidationDoc']}**。",
-        "- **L3 达成不等于默认路径会产出高级光照帧**：主循环调用点由"
-        " `SetAdvancedLightingFrameSource` 显式登记数据源后才执行；当前无生产侧实现"
-        "（需要真机 G-Buffer 回读），未登记时 `DriveAdvancedLighting()` 是显式 no-op。",
-        "引擎不伪造 G-Buffer / 光源快照，也不会用合成数组冒充一帧渲染结果。",
+        "- **L3 达成不等于默认路径会产出高级光照帧或出图**：ReSTIR/SVGF 的调用点"
+        "需 `SetAdvancedLightingFrameSource` 显式登记数据源（当前无生产侧实现，"
+        "需要真机 G-Buffer 回读）；PathTracer 的 2c 挂点需显式登记 `PathTracerHook`。"
+        "两者默认均为 null，对应分支是显式 no-op。",
+        "引擎不伪造 G-Buffer / 光源快照，也不会用合成数组冒充一帧渲染结果。"
+        "挂点解耦成接口后，主循环调用路径可用 `FakePathTracerHook` 在纯 CPU 套件中回归，"
+        "但**这不等于 GPU 出图已验证**。",
         "- L2 的 CPU 桥接层是**数组进、数组出**的算法链路，有 xUnit 回归覆盖，",
-        "但不是 GPU 渲染管线的一部分；`PathTracerHook` 目前仅登记不自动调用。",
-        "- L3/L4 的达成必须由 `SceneRendererReal.RenderScene` 方法体内的真实调用证明，",
-        "且 L4 还需真机出图与帧时间基线背书。本台账不把「有实现 / 有测试」",
-        "等同于「接进了主管线」。",
+        "但不是 GPU 渲染管线的一部分；ReSTIR/SVGF 经驱动层执行，PathTracer 经主循环",
+        "2c 挂点以真实 `cmd` / 相机矩阵 / `dt` 调用，三者都需外部显式登记才生效。",
+        "- L3/L4 的达成必须由 `SceneRendererReal.RenderScene` 方法体内的真实调用证明"
+        "（门禁会剔除注释，防止注释掉的代码冒充接线）；L4 还需真机出图与帧时间基线背书。"
+        "本台账不把「有实现 / 有测试」等同于「接进了主管线」。",
         "",
     ]
     DOC.write_text("\n".join(lines), encoding="utf-8")

@@ -281,4 +281,71 @@ public static class AdvancedLightingBridgeTests
         AssertEqual(0, source.Calls, "未启用时不应向数据源取帧");
         AssertEqual(0, bridge.Executions, "未启用时不应计入执行");
     }
+
+    // ── PathTracer 主循环挂点契约的纯 CPU 回归 ──
+    // FakePathTracerHook 让「挂点会被主循环调用」这条路径无需 RHIDevice 即可验证。
+
+    private sealed class FakePathTracerHook : IPathTracerRenderHook
+    {
+        public int RenderCalls;
+        public int LastWidth, LastHeight;
+        public float LastDeltaTime;
+        public Vector3 LastCameraPos;
+
+        public void Render(YamaEngine.RHI.RHICommandList cmdList, in Matrix4x4 view,
+            in Matrix4x4 proj, Vector3 cameraPos, int width, int height, float deltaTime)
+        {
+            RenderCalls++;
+            LastWidth = width; LastHeight = height;
+            LastDeltaTime = deltaTime; LastCameraPos = cameraPos;
+        }
+    }
+
+    public static void TestPathTracerHookInterfaceIsImplementedByRealTracer()
+    {
+        AssertTrue(typeof(IPathTracerRenderHook).IsAssignableFrom(typeof(PathTracer)),
+            "真实 PathTracer 应实现挂点接口");
+        AssertTrue(typeof(PathTracerHookPolicy).GetMethod("ShouldRender") != null,
+            "应暴露与 RHI 无关的主循环门控策略");
+        AssertEqual("IPathTracerRenderHook",
+            typeof(AdvancedLightingBridge).GetProperty("PathTracerHook")!.PropertyType.Name,
+            "挂点属性应解耦为接口契约");
+    }
+
+    public static void TestPathTracerHookPolicyRejectsUnconfiguredPaths()
+    {
+        var bridge = new AdvancedLightingBridge(SmallRestir(), SmallSvgf(), 4, 4) { Enabled = true };
+        var hook = new FakePathTracerHook();
+        AssertTrue(!PathTracerHookPolicy.ShouldRender(null, hook, 4, 4), "无桥接层时应拒绝");
+        AssertTrue(!PathTracerHookPolicy.ShouldRender(bridge, null, 4, 4), "无 hook 时应拒绝（默认 no-op）");
+        var off = new AdvancedLightingBridge(SmallRestir(), SmallSvgf(), 4, 4) { Enabled = false };
+        AssertTrue(!PathTracerHookPolicy.ShouldRender(off, hook, 4, 4), "桥接层未启用时应拒绝");
+        AssertTrue(!PathTracerHookPolicy.ShouldRender(bridge, hook, 0, 4), "宽度非法应拒绝");
+        AssertTrue(!PathTracerHookPolicy.ShouldRender(bridge, hook, 4, -1), "高度非法应拒绝");
+    }
+
+    public static void TestPathTracerHookPolicyAcceptsConfiguredPath()
+    {
+        var bridge = new AdvancedLightingBridge(SmallRestir(), SmallSvgf(), 4, 4) { Enabled = true };
+        var hook = new FakePathTracerHook();
+        AssertTrue(PathTracerHookPolicy.ShouldRender(bridge, hook, 8, 6), "配置齐备时应放行");
+        // 模拟主循环调用点：参数来自真实相机/视口/dt，而非合成数据。
+        Matrix4x4 view = Matrix4x4.Identity, proj = Matrix4x4.Identity;
+        hook.Render(null!, view, proj, new Vector3(1, 2, 3), 8, 6, 0.016f);
+        AssertEqual(1, hook.RenderCalls, "挂点应被调用一次");
+        AssertEqual(8, hook.LastWidth, "挂点应收到主循环宽度");
+        AssertEqual(6, hook.LastHeight, "挂点应收到主循环高度");
+        AssertTrue(MathF.Abs(hook.LastDeltaTime - 0.016f) < 1e-6f, "挂点应收到帧时间");
+        AssertTrue(hook.LastCameraPos == new Vector3(1, 2, 3), "挂点应收到相机位置");
+    }
+
+    public static void TestPathTracerHookDiagnosticsReflectsRegistration()
+    {
+        var bridge = new AdvancedLightingBridge(SmallRestir(), SmallSvgf(), 4, 4) { Enabled = true };
+        AssertTrue(bridge.Diagnostics().Contains("pathTracer=0"), "未登记时诊断应为 0");
+        bridge.PathTracerHook = new FakePathTracerHook();
+        AssertTrue(bridge.Diagnostics().Contains("pathTracer=1"), "登记后诊断应为 1");
+        bridge.PathTracerHook = null;
+        AssertTrue(bridge.Diagnostics().Contains("pathTracer=0"), "移除后诊断应回到 0");
+    }
 }

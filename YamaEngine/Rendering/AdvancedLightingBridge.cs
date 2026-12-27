@@ -88,8 +88,8 @@ public sealed class AdvancedLightingBridge
     /// <summary>ReSTIR 当前帧索引，用于验证时序复用确实推进。</summary>
     public int RestirFrameIndex => _restir.FrameIndex;
 
-    /// <summary>PathTracer 显式挂点：Render 需要 RHICommandList，本接线层不自动调用。</summary>
-    public PathTracer? PathTracerHook { get; set; }
+    /// <summary>PathTracer 显式挂点（接口契约，可纯 CPU 回归）；Render 需要 RHICommandList，本接线层不自动调用。</summary>
+    public IPathTracerRenderHook? PathTracerHook { get; set; }
 
     public AdvancedLightingBridge(ReSTIRConfig restirConfig, SVGFConfig svgfConfig, int width, int height)
     {

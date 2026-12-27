@@ -486,7 +486,7 @@ namespace YamaEngine.Rendering
     /// <summary>
     /// 路径追踪器主类。编排 BVH 构建、光线追踪、材质积分、降噪与累积。
     /// </summary>
-    public sealed class PathTracer : IDisposable
+    public sealed class PathTracer : IDisposable, IPathTracerRenderHook
     {
         private readonly RHIDevice _device;
         private readonly PathTracerSettings _settings;
