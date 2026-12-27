@@ -10,7 +10,7 @@
 | C# 文件 | 19 |
 | 类型声明 | 130 |
 | 公开/受保护成员 | 968 |
-| 源码行数 | 10535 |
+| 源码行数 | 10533 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 13 |
 | 平均成员/类型 | 7.45 |
@@ -37,7 +37,7 @@
 | `YamaEngine/ECS/SystemBaseReal.cs` | 643 | 10 | 40 |
 | `YamaEngine/ECS/EntityManagerReal.cs` | 622 | 4 | 51 |
 | `YamaEngine/ECS/EntitySparseSet.cs` | 602 | 4 | 40 |
-| `YamaEngine/ECS/EntityQueryCache.cs` | 553 | 5 | 55 |
+| `YamaEngine/ECS/EntityQueryCache.cs` | 551 | 5 | 55 |
 | `YamaEngine/ECS/ComponentDataAccessor.cs` | 526 | 12 | 79 |
 | `YamaEngine/ECS/WorldManagementReal.cs` | 511 | 3 | 43 |
 | `YamaEngine/ECS/ArchetypeGraph.cs` | 480 | 4 | 26 |
@@ -184,10 +184,10 @@
 | `EntityManagerReal` | `class` | 24 | `YamaEngine/ECS/EntityManagerReal.cs` | 94 |
 | `QueryDescription` | `class` | 6 | `YamaEngine/ECS/EntityManagerReal.cs` | 607 |
 | `EntityQueryCache` | `class` | 19 | `YamaEngine/ECS/EntityQueryCache.cs` | 30 |
-| `QueryCacheStats` | `class` | 13 | `YamaEngine/ECS/EntityQueryCache.cs` | 320 |
-| `CacheEntryInfo` | `struct` | 8 | `YamaEngine/ECS/EntityQueryCache.cs` | 373 |
-| `LayeredQueryCache` | `class` | 8 | `YamaEngine/ECS/EntityQueryCache.cs` | 398 |
-| `QueryCacheManager` | `class` | 7 | `YamaEngine/ECS/EntityQueryCache.cs` | 491 |
+| `QueryCacheStats` | `class` | 13 | `YamaEngine/ECS/EntityQueryCache.cs` | 318 |
+| `CacheEntryInfo` | `struct` | 8 | `YamaEngine/ECS/EntityQueryCache.cs` | 371 |
+| `LayeredQueryCache` | `class` | 8 | `YamaEngine/ECS/EntityQueryCache.cs` | 396 |
+| `QueryCacheManager` | `class` | 7 | `YamaEngine/ECS/EntityQueryCache.cs` | 489 |
 | `EntitySparseSet` | `class` | 22 | `YamaEngine/ECS/EntitySparseSet.cs` | 36 |
 | `IComponentStorage` | `interface` | 0 | `YamaEngine/ECS/EntitySparseSet.cs` | 486 |
 | `ComponentStorage` | `class` | 9 | `YamaEngine/ECS/EntitySparseSet.cs` | 497 |

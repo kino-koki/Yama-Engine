@@ -37,7 +37,6 @@ namespace YamaEngine.ECS
         private readonly LinkedList<QueryDesc> _lruList = new();
         private readonly object _lock = new();
         private ulong _currentVersion;
-        private bool _disposed;
 
         /// <summary>最大缓存条目数</summary>
         public int MaxCacheSize { get; set; } = 256;
@@ -74,7 +73,6 @@ namespace YamaEngine.ECS
             {
                 _cache.Clear();
                 _lruList.Clear();
-                _disposed = true;
             }
         }
 

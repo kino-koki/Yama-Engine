@@ -5,6 +5,15 @@
 
 ## [Unreleased]
 
+### 第 15 批：修复漏删赋值、全量出现校验（第 36 节）
+
+- 第 14 批删 `SubmitInfoBuilder._useTimeline` 声明时上下文抽样截断，漏删三处赋值，
+  run 613 Build 红（6 条重复 CS0103）；本轮删除三处赋值真修，并把
+  「删除字段前取全量出现」固化为台账教训。
+- 11 条注解里 6 条是编译错误重复占位，实际 5 条新 CS0414 逐条处置并登记
+  `docs/UNWIRED_SURFACE_LEDGER.md` 第 15 批表；多变量声明中在用的 `_sampleRate` 保留。
+- 累计 15 批 / 144 条实证警告处置 + 2 条自引入编译错误修复；本轮未新增能力面。
+
 ### 功能增量：真实模板数据驱动的 CLI 契约门禁（PR #183）
 
 - 新增 `scripts/cli_contract_gate.py`（纯 Python，39 项检查）：6 平台导出契约 +
@@ -270,7 +279,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856369 行 / 广口径(A+T) = 869719 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856364 行 / 广口径(A+T) = 869714 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

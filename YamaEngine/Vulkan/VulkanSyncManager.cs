@@ -510,7 +510,6 @@ namespace YamaEngine.Vulkan
 
         public SubmitInfoBuilder AddWaitTimeline(Semaphore sem, PipelineStageFlags stage, ulong value)
         {
-            _useTimeline = true;
             _waitSemaphores.Add(sem);
             _waitStages.Add(stage);
             _timelineWaitValues.Add(value);
@@ -525,7 +524,6 @@ namespace YamaEngine.Vulkan
 
         public SubmitInfoBuilder AddSignalTimeline(Semaphore sem, ulong value)
         {
-            _useTimeline = true;
             _signalSemaphores.Add(sem);
             _timelineSignalValues.Add(value);
             return this;
@@ -568,7 +566,6 @@ namespace YamaEngine.Vulkan
             _commandBuffers.Clear();
             _timelineWaitValues.Clear();
             _timelineSignalValues.Clear();
-            _useTimeline = false;
         }
     }
 

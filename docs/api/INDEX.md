@@ -41,8 +41,8 @@
 | [DCC](by-subsystem/DCC.md) | 7 | 61 | 388 | 5830 |
 | [DataSystem](by-subsystem/DataSystem.md) | 9 | 66 | 595 | 5916 |
 | [Diagnostics](by-subsystem/Diagnostics.md) | 24 | 123 | 886 | 10804 |
-| [ECS](by-subsystem/ECS.md) | 19 | 130 | 968 | 10535 |
-| [Editor](by-subsystem/Editor.md) | 55 | 299 | 2368 | 30095 |
+| [ECS](by-subsystem/ECS.md) | 19 | 130 | 968 | 10533 |
+| [Editor](by-subsystem/Editor.md) | 55 | 299 | 2368 | 30093 |
 | [GameFramework](by-subsystem/GameFramework.md) | 19 | 77 | 726 | 7022 |
 | [Gameplay](by-subsystem/Gameplay.md) | 82 | 2798 | 40868 | 256617 |
 | [IO](by-subsystem/IO.md) | 1 | 8 | 46 | 521 |
@@ -55,8 +55,8 @@
 | [Modeling](by-subsystem/Modeling.md) | 10 | 89 | 466 | 9783 |
 | [NPC](by-subsystem/NPC.md) | 25 | 118 | 701 | 6338 |
 | [NativeInterop](by-subsystem/NativeInterop.md) | 4 | 4 | 13 | 120 |
-| [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26861 |
-| [Networking](by-subsystem/Networking.md) | 3 | 98 | 820 | 6976 |
+| [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26858 |
+| [Networking](by-subsystem/Networking.md) | 3 | 98 | 820 | 6975 |
 | [Packages](by-subsystem/Packages.md) | 2 | 18 | 111 | 856 |
 | [Particles](by-subsystem/Particles.md) | 16 | 266 | 1824 | 15670 |
 | [Physics](by-subsystem/Physics.md) | 88 | 696 | 6325 | 67250 |
@@ -81,7 +81,7 @@
 | [UI](by-subsystem/UI.md) | 31 | 230 | 1753 | 14479 |
 | [VFX](by-subsystem/VFX.md) | 11 | 177 | 1509 | 9469 |
 | [VisualScript](by-subsystem/VisualScript.md) | 9 | 100 | 831 | 12580 |
-| [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2152 | 20818 |
+| [Vulkan](by-subsystem/Vulkan.md) | 17 | 250 | 2152 | 20815 |
 | [World](by-subsystem/World.md) | 8 | 142 | 1098 | 10790 |
 | [YamaCLI](by-subsystem/YamaCLI.md) | 5 | 5 | 15 | 918 |
 | [YamaCel2DSandbox](by-subsystem/YamaCel2DSandbox.md) | 4 | 4 | 4 | 537 |

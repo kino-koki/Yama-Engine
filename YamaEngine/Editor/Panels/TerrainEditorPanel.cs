@@ -67,7 +67,6 @@ namespace YamaEngine.Editor.Panels
 
         // ── 笔刷预览纹理 (简化版) ──────────────────────────────────────────────
 
-        private bool _brushPreviewDirty = true;
 
         // ── UI 颜色 ──────────────────────────────────────────────────────────
 
@@ -88,7 +87,6 @@ namespace YamaEngine.Editor.Panels
         {
             _terrainComponent = component;
             _terrainData = component?.Data;
-            _brushPreviewDirty = true;
         }
 
         // ══════════════════════════ 主绘制 ══════════════════════════

@@ -10,7 +10,7 @@
 | C# 文件 | 26 |
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
-| 源码行数 | 26861 |
+| 源码行数 | 26858 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 17 |
 | 平均成员/类型 | 9.56 |
@@ -39,7 +39,7 @@
 | `YamaEngine/Network/RPCSystem.cs` | 1063 | 11 | 91 |
 | `YamaEngine/Network/NetworkInterpolator.cs` | 994 | 8 | 59 |
 | `YamaEngine/Network/NetworkRPCReal.cs` | 944 | 5 | 52 |
-| `YamaEngine/Network/NetworkDebugSystem.cs` | 927 | 8 | 88 |
+| `YamaEngine/Network/NetworkDebugSystem.cs` | 924 | 8 | 88 |
 | `YamaEngine/Network/NetworkLobbySystem.cs` | 909 | 11 | 72 |
 | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 894 | 4 | 47 |
 | `YamaEngine/Network/NetworkPredictionReal.cs` | 855 | 3 | 56 |
@@ -126,9 +126,9 @@
 | `LogEntry` | `class` | 19 | `YamaEngine/Network/NetworkDebugSystem.cs` | 200 |
 | `NetworkConditionSimulator` | `class` | 0 | `YamaEngine/Network/NetworkDebugSystem.cs` | 321 |
 | `SimulationConfig` | `class` | 18 | `YamaEngine/Network/NetworkDebugSystem.cs` | 324 |
-| `NetworkConsole` | `class` | 7 | `YamaEngine/Network/NetworkDebugSystem.cs` | 456 |
-| `NetworkVisualizer` | `class` | 10 | `YamaEngine/Network/NetworkDebugSystem.cs` | 702 |
-| `NetworkProfilerBridge` | `class` | 8 | `YamaEngine/Network/NetworkDebugSystem.cs` | 862 |
+| `NetworkConsole` | `class` | 7 | `YamaEngine/Network/NetworkDebugSystem.cs` | 453 |
+| `NetworkVisualizer` | `class` | 10 | `YamaEngine/Network/NetworkDebugSystem.cs` | 699 |
+| `NetworkProfilerBridge` | `class` | 8 | `YamaEngine/Network/NetworkDebugSystem.cs` | 859 |
 | `NetworkFrameType` | `enum` | 0 | `YamaEngine/Network/NetworkFramingReal.cs` | 30 |
 | `ChannelId` | `enum` | 0 | `YamaEngine/Network/NetworkFramingReal.cs` | 51 |
 | `NetworkFrameHeader` | `struct` | 13 | `YamaEngine/Network/NetworkFramingReal.cs` | 79 |

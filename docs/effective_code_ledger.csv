@@ -262,7 +262,7 @@ YamaEngine/ECS/Components.cs,A,A1,A1a,123,3,2,0,0,0,1
 YamaEngine/ECS/EntityCommandBufferSystem.cs,C,C,C,661,10,0,0,0,0,1
 YamaEngine/ECS/EntityComponentSystem.cs,A,A1,A1a,1312,26,137,1,3,13,7
 YamaEngine/ECS/EntityManagerReal.cs,A,A1,A1a,622,4,8,0,0,1,1
-YamaEngine/ECS/EntityQueryCache.cs,C,C,C,553,6,0,0,0,0,1
+YamaEngine/ECS/EntityQueryCache.cs,C,C,C,551,6,0,0,0,0,1
 YamaEngine/ECS/EntitySparseSet.cs,A,A1,A1b,602,4,2,1,1,1,0
 YamaEngine/ECS/NavComponents.cs,C,C,C,103,4,0,0,0,0,1
 YamaEngine/ECS/ParticleComponents.cs,A,A1,A1a,86,2,3,0,0,0,0
@@ -320,7 +320,7 @@ YamaEngine/Editor/Panels/ModelingPanel.cs,A,A1,A1a,414,4,1,0,0,0,0
 YamaEngine/Editor/Panels/OutlinerPanel.cs,A,A1,A1a,363,1,1,0,0,0,0
 YamaEngine/Editor/Panels/ParticleEditorPanel.cs,A,A2,A2,365,1,1,1,0,0,0
 YamaEngine/Editor/Panels/StatsPanel.cs,A,A1,A1a,371,4,1,0,0,0,1
-YamaEngine/Editor/Panels/TerrainEditorPanel.cs,A,A1,A1a,539,1,1,0,0,0,0
+YamaEngine/Editor/Panels/TerrainEditorPanel.cs,A,A1,A1a,537,1,1,0,0,0,0
 YamaEngine/Editor/Panels/TimelineEditorPanel.cs,A,A2,A2,267,1,1,1,0,0,0
 YamaEngine/Editor/Panels/ToolbarPanel.cs,A,A1,A1a,216,3,2,0,0,0,0
 YamaEngine/Editor/Panels/UIEditorPanel.cs,A,A2,A2,505,1,1,1,0,0,0
@@ -504,7 +504,7 @@ YamaEngine/NPC/Runtime/NpcRuntimeScale.cs,A,A1,A1b,167,4,2,1,1,0,0
 YamaEngine/NPC/Runtime/NpcRuntimeScheduler.cs,A,A1,A1a,363,1,3,0,0,2,0
 YamaEngine/NPC/Runtime/SimulationCoordinator.cs,A,A1,A1b,302,6,2,1,1,1,0
 YamaEngine/Network/NetworkCoreSystem.cs,A,A1,A1a,1889,20,10,0,0,1,2
-YamaEngine/Network/NetworkDebugSystem.cs,C,C,C,927,8,0,0,0,0,1
+YamaEngine/Network/NetworkDebugSystem.cs,C,C,C,924,8,0,0,0,0,1
 YamaEngine/Network/NetworkFramingReal.cs,A,A1,A1a,1510,13,1,0,0,1,2
 YamaEngine/Network/NetworkInterpolator.cs,A,A1,A1b,994,8,2,1,1,0,0
 YamaEngine/Network/NetworkLagCompensationReal.cs,C,C,C,894,5,0,0,0,0,1
@@ -529,7 +529,7 @@ YamaEngine/Network/PropertyReplicationSystem.cs,A,A1,A1a,1120,14,3,0,0,0,1
 YamaEngine/Network/RPCSystem.cs,A,A1,A1a,1063,11,2,0,0,3,1
 YamaEngine/Network/ReplicationGraphReal.cs,A,A1,A1a,234,3,2,0,0,2,0
 YamaEngine/Network/RoomSystem.cs,A,A1,A1a,776,8,1,0,0,0,1
-YamaEngine/Networking/NetworkReplication.cs,C,C,C,2490,32,0,0,0,0,6
+YamaEngine/Networking/NetworkReplication.cs,C,C,C,2489,32,0,0,0,0,6
 YamaEngine/Networking/NetworkSystem.cs,A,A1,A1a,2323,18,3,0,0,0,7
 YamaEngine/Networking/OnlineSubsystem.cs,C,C,C,2163,51,0,0,0,0,1
 YamaEngine/Packages/AssetBundle.cs,A,A1,A1a,174,4,1,0,0,1,1
@@ -966,7 +966,7 @@ YamaEngine/Vulkan/VulkanResources.cs,A,A1,A1a,1092,9,5,0,0,0,1
 YamaEngine/Vulkan/VulkanShaderManager.cs,A,A1,A1a,1193,22,86,0,0,3,1
 YamaEngine/Vulkan/VulkanSwapchain.cs,A,A1,A1a,688,3,1,0,0,0,0
 YamaEngine/Vulkan/VulkanSwapchainManager.cs,A,A1,A1a,776,13,1,0,0,1,0
-YamaEngine/Vulkan/VulkanSyncManager.cs,A,A1,A1b,1130,18,2,1,1,1,0
+YamaEngine/Vulkan/VulkanSyncManager.cs,A,A1,A1b,1127,18,2,1,1,1,0
 YamaEngine/World/LandscapeGrassSystem.cs,A,A1,A1a,1499,19,2,0,0,0,0
 YamaEngine/World/ProceduralGenerationSystem.cs,A,A1,A1a,2222,51,69,0,0,12,1
 YamaEngine/World/SceneStreamingSystem.cs,A,A1,A1a,1085,9,3,0,0,1,1

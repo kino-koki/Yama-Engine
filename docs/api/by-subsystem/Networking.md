@@ -11,7 +11,7 @@
 | 类型声明 | 98 |
 | 公开/受保护成员 | 820 |
 | 带 XML/行注释的类型 | 96 |
-| 源码行数（含注释与空行） | 6976 |
+| 源码行数（含注释与空行） | 6975 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -24,7 +24,7 @@
 
 ### 源文件 `YamaEngine/Networking/NetworkReplication.cs`
 
-该文件 2490 行；下列 30 个类型声明。
+该文件 2489 行；下列 30 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Reflection`, `System.Text`, `YamaEngine.Core`
 
 #### `YamaEngine.Networking.NetRPCAttribute`
@@ -280,20 +280,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float InterpolationDelay` | 783 | summary>插值延迟 (秒), 通常略大于平均往返时延的一半。</summary> |
-| `float MaxExtrapolationTime` | 790 | summary>最大外插时间 (秒)。</summary> |
-| `bool ExtrapolationEnabled` | 797 | summary>是否启用外插 (速度预测)。</summary> |
-| `void PushSnapshot(EntitySnapshot snap)` | 804 | summary>推入一帧服务器快照。</summary> |
-| `bool TryGetInterpolated(int networkId, float renderTime, out EntitySnapshot result)` | 815 | summary>取插值后的当前状态。</summary> |
-| `bool TryGetLatest(int networkId, out EntitySnapshot snapshot)` | 905 | summary>获取指定实体的最新快照。</summary> |
-| `void RemoveEntity(int networkId)` | 915 | summary>移除指定实体的快照缓冲。</summary> |
-| `void Clear()` | 918 | summary>清空所有快照缓冲。</summary> |
-| `int TrackedCount` | 921 | summary>当前追踪的实体数量。</summary> |
+| `float InterpolationDelay` | 782 | summary>插值延迟 (秒), 通常略大于平均往返时延的一半。</summary> |
+| `float MaxExtrapolationTime` | 789 | summary>最大外插时间 (秒)。</summary> |
+| `bool ExtrapolationEnabled` | 796 | summary>是否启用外插 (速度预测)。</summary> |
+| `void PushSnapshot(EntitySnapshot snap)` | 803 | summary>推入一帧服务器快照。</summary> |
+| `bool TryGetInterpolated(int networkId, float renderTime, out EntitySnapshot result)` | 814 | summary>取插值后的当前状态。</summary> |
+| `bool TryGetLatest(int networkId, out EntitySnapshot snapshot)` | 904 | summary>获取指定实体的最新快照。</summary> |
+| `void RemoveEntity(int networkId)` | 914 | summary>移除指定实体的快照缓冲。</summary> |
+| `void Clear()` | 917 | summary>清空所有快照缓冲。</summary> |
+| `int TrackedCount` | 920 | summary>当前追踪的实体数量。</summary> |
 
 #### `YamaEngine.Networking.PredictedMove`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:931`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:930`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Networking`
@@ -301,17 +301,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `uint InputSequence` | 934 | summary>输入序列号。</summary> |
-| `float Timestamp` | 936 | summary>时间戳。</summary> |
-| `Vector3 InputDirection` | 938 | summary>输入方向。</summary> |
-| `float DeltaTime` | 940 | summary>帧间隔。</summary> |
-| `Vector3 PredictedPosition` | 942 | summary>预测位置。</summary> |
-| `Quaternion PredictedRotation` | 944 | summary>预测旋转。</summary> |
+| `uint InputSequence` | 933 | summary>输入序列号。</summary> |
+| `float Timestamp` | 935 | summary>时间戳。</summary> |
+| `Vector3 InputDirection` | 937 | summary>输入方向。</summary> |
+| `float DeltaTime` | 939 | summary>帧间隔。</summary> |
+| `Vector3 PredictedPosition` | 941 | summary>预测位置。</summary> |
+| `Quaternion PredictedRotation` | 943 | summary>预测旋转。</summary> |
 
 #### `YamaEngine.Networking.ClientPredictionSystem`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:951`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:950`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Networking`
@@ -319,19 +319,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `uint LastAckedSequence` | 964 | summary>已确认的最新序列号。</summary> |
-| `int PendingMoveCount` | 966 | summary>待确认的预测帧数量。</summary> |
-| `int CorrectionCount` | 968 | summary>累计纠正次数。</summary> |
-| `uint RecordMove(Vector3 input, float dt, Vector3 predictedPos, Quaternion predictedRot)` | 971 | summary>记录一次本地预测移动。</summary> |
-| `bool ReceiveServerState(uint ackedSequence, Vector3 serverPos, Quaternion serverRot,` | 994 | summary> |
-| `void ReplayPendingInputs(Action<PredictedMove> applyInput)` | 1023 | summary>重放所有未确认的输入帧。</summary> |
-| `void SetErrorTolerance(float tolerance)` | 1036 | summary>设置误差容差。</summary> |
-| `void Reset()` | 1039 | summary>重置预测状态。</summary> |
+| `uint LastAckedSequence` | 963 | summary>已确认的最新序列号。</summary> |
+| `int PendingMoveCount` | 965 | summary>待确认的预测帧数量。</summary> |
+| `int CorrectionCount` | 967 | summary>累计纠正次数。</summary> |
+| `uint RecordMove(Vector3 input, float dt, Vector3 predictedPos, Quaternion predictedRot)` | 970 | summary>记录一次本地预测移动。</summary> |
+| `bool ReceiveServerState(uint ackedSequence, Vector3 serverPos, Quaternion serverRot,` | 993 | summary> |
+| `void ReplayPendingInputs(Action<PredictedMove> applyInput)` | 1022 | summary>重放所有未确认的输入帧。</summary> |
+| `void SetErrorTolerance(float tolerance)` | 1035 | summary>设置误差容差。</summary> |
+| `void Reset()` | 1038 | summary>重置预测状态。</summary> |
 
 #### `YamaEngine.Networking.HitboxSnapshot`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1055`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1054`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Networking`
@@ -339,16 +339,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int NetworkId` | 1058 | summary>实体网络 ID。</summary> |
-| `float Timestamp` | 1060 | summary>时间戳。</summary> |
-| `Vector3 Position` | 1062 | summary>位置。</summary> |
-| `Vector3 HalfExtents` | 1064 | summary>半尺寸 (AABB)。</summary> |
-| `float Health` | 1066 | summary>生命值。</summary> |
+| `int NetworkId` | 1057 | summary>实体网络 ID。</summary> |
+| `float Timestamp` | 1059 | summary>时间戳。</summary> |
+| `Vector3 Position` | 1061 | summary>位置。</summary> |
+| `Vector3 HalfExtents` | 1063 | summary>半尺寸 (AABB)。</summary> |
+| `float Health` | 1065 | summary>生命值。</summary> |
 
 #### `YamaEngine.Networking.LagCompensator`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1073`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1072`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Networking`
@@ -356,15 +356,15 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool Enabled` | 1081 | summary>是否启用延迟补偿。</summary> |
-| `void RecordSnapshot(int networkId, float time, Vector3 pos, Vector3 halfExtents, float health)` | 1088 | summary>每帧记录实体碰撞体快照。</summary> |
-| `List<int> RaycastAtTime(Vector3 rayOrigin, Vector3 rayDir, float targetTime, float maxDist)` | 1113 | summary> |
-| `void Clear()` | 1167 | summary>清空所有历史记录。</summary> |
+| `bool Enabled` | 1080 | summary>是否启用延迟补偿。</summary> |
+| `void RecordSnapshot(int networkId, float time, Vector3 pos, Vector3 halfExtents, float health)` | 1087 | summary>每帧记录实体碰撞体快照。</summary> |
+| `List<int> RaycastAtTime(Vector3 rayOrigin, Vector3 rayDir, float targetTime, float maxDist)` | 1112 | summary> |
+| `void Clear()` | 1166 | summary>清空所有历史记录。</summary> |
 
 #### `YamaEngine.Networking.DeltaCompressor`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1180`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1179`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Networking`
@@ -372,13 +372,13 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool SerializeDelta(ReplicatedObject obj, BitWriter writer)` | 1186 | summary> |
-| `static void MarkDirty(ReplicatedObject obj, string propertyName)` | 1288 | summary>标记某属性为脏 (发生变化, 待同步)。</summary> |
+| `bool SerializeDelta(ReplicatedObject obj, BitWriter writer)` | 1185 | summary> |
+| `static void MarkDirty(ReplicatedObject obj, string propertyName)` | 1287 | summary>标记某属性为脏 (发生变化, 待同步)。</summary> |
 
 #### `YamaEngine.Networking.ConnectionManager`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1303`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1302`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Networking`
@@ -386,20 +386,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `event Action<NetworkConnection>? OnConnectionTimeout` | 1312 | summary>连接超时事件。</summary> |
-| `event Action<NetworkConnection>? OnConnectionKicked` | 1314 | summary>连接被踢出事件。</summary> |
-| `void AddConnection(NetworkConnection conn)` | 1317 | summary>注册一条连接进入管理。</summary> |
-| `void RemoveConnection(Guid id)` | 1320 | summary>移除连接。</summary> |
-| `void Update(float dt)` | 1323 | summary>每帧更新: 心跳与超时检测。</summary> |
-| `void ProcessAck(NetworkConnection conn, int ack, uint ackBits)` | 1364 | summary>处理收到的 ACK, 滑动窗口确认。</summary> |
-| `int ActiveCount` | 1398 | summary>活跃连接数。</summary> |
-| `IReadOnlyList<NetworkConnection> Connections` | 1409 | summary>获取所有已注册连接的只读快照。</summary> |
-| `void Clear()` | 1412 | summary>移除所有连接 (不触发超时事件)。</summary> |
+| `event Action<NetworkConnection>? OnConnectionTimeout` | 1311 | summary>连接超时事件。</summary> |
+| `event Action<NetworkConnection>? OnConnectionKicked` | 1313 | summary>连接被踢出事件。</summary> |
+| `void AddConnection(NetworkConnection conn)` | 1316 | summary>注册一条连接进入管理。</summary> |
+| `void RemoveConnection(Guid id)` | 1319 | summary>移除连接。</summary> |
+| `void Update(float dt)` | 1322 | summary>每帧更新: 心跳与超时检测。</summary> |
+| `void ProcessAck(NetworkConnection conn, int ack, uint ackBits)` | 1363 | summary>处理收到的 ACK, 滑动窗口确认。</summary> |
+| `int ActiveCount` | 1397 | summary>活跃连接数。</summary> |
+| `IReadOnlyList<NetworkConnection> Connections` | 1408 | summary>获取所有已注册连接的只读快照。</summary> |
+| `void Clear()` | 1411 | summary>移除所有连接 (不触发超时事件)。</summary> |
 
 #### `YamaEngine.Networking.RoomState`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1420`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1419`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Networking`
@@ -408,7 +408,7 @@
 #### `YamaEngine.Networking.NetworkRoom`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1423`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1422`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.Networking`
@@ -416,26 +416,26 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Guid RoomId = Guid.NewGuid()` | 1426 | summary>房间 ID。</summary> |
-| `string Name = "Room"` | 1428 | summary>房间名称。</summary> |
-| `string MapName = "Default"` | 1430 | summary>地图名称。</summary> |
-| `int MaxPlayers = 16` | 1432 | summary>最大玩家数。</summary> |
-| `RoomState State = RoomState.Lobby` | 1434 | summary>房间状态。</summary> |
-| `readonly Dictionary<Guid, NetworkConnection> Members = new()` | 1436 | summary>房间成员。</summary> |
-| `readonly Dictionary<string, string> Properties = new()` | 1438 | summary>房间自定义属性。</summary> |
-| `DateTime CreatedAt = DateTime.Now` | 1440 | summary>创建时间。</summary> |
-| `Guid HostConnectionId` | 1442 | summary>主机连接 ID。</summary> |
-| `int PlayerCount` | 1445 | summary>当前玩家数。</summary> |
-| `bool IsFull` | 1447 | summary>房间是否已满。</summary> |
-| `bool HasMember(Guid connId)` | 1449 | summary>是否包含指定成员。</summary> |
-| `bool Join(NetworkConnection conn)` | 1452 | summary>加入房间。</summary> |
-| `void Leave(Guid connId)` | 1460 | summary>离开房间。</summary> |
-| `void Broadcast(NetworkPacket packet, Guid? except = null)` | 1463 | summary>广播房间内消息给所有成员 (除发送者)。</summary> |
+| `Guid RoomId = Guid.NewGuid()` | 1425 | summary>房间 ID。</summary> |
+| `string Name = "Room"` | 1427 | summary>房间名称。</summary> |
+| `string MapName = "Default"` | 1429 | summary>地图名称。</summary> |
+| `int MaxPlayers = 16` | 1431 | summary>最大玩家数。</summary> |
+| `RoomState State = RoomState.Lobby` | 1433 | summary>房间状态。</summary> |
+| `readonly Dictionary<Guid, NetworkConnection> Members = new()` | 1435 | summary>房间成员。</summary> |
+| `readonly Dictionary<string, string> Properties = new()` | 1437 | summary>房间自定义属性。</summary> |
+| `DateTime CreatedAt = DateTime.Now` | 1439 | summary>创建时间。</summary> |
+| `Guid HostConnectionId` | 1441 | summary>主机连接 ID。</summary> |
+| `int PlayerCount` | 1444 | summary>当前玩家数。</summary> |
+| `bool IsFull` | 1446 | summary>房间是否已满。</summary> |
+| `bool HasMember(Guid connId)` | 1448 | summary>是否包含指定成员。</summary> |
+| `bool Join(NetworkConnection conn)` | 1451 | summary>加入房间。</summary> |
+| `void Leave(Guid connId)` | 1459 | summary>离开房间。</summary> |
+| `void Broadcast(NetworkPacket packet, Guid? except = null)` | 1462 | summary>广播房间内消息给所有成员 (除发送者)。</summary> |
 
 #### `YamaEngine.Networking.LobbySystem`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1476`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1475`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Networking`
@@ -443,20 +443,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `event Action<NetworkRoom>? OnRoomCreated` | 1483 | summary>房间创建事件。</summary> |
-| `event Action<NetworkRoom>? OnRoomDestroyed` | 1485 | summary>房间销毁事件。</summary> |
-| `NetworkRoom CreateRoom(string name, string map, int maxPlayers, Guid hostConnId)` | 1488 | summary>创建一个新房间。</summary> |
-| `NetworkRoom Matchmake(NetworkConnection conn, string map, int maxPlayers)` | 1503 | summary>按匹配规则寻找一个可加入的房间, 找不到则创建。</summary> |
-| `void DestroyRoom(Guid roomId)` | 1523 | summary>销毁房间。</summary> |
-| `NetworkRoom? GetRoomOfConnection(Guid connId)` | 1535 | summary>获取连接所在房间。</summary> |
-| `List<NetworkRoom> ListRooms()` | 1543 | summary>列出所有房间。</summary> |
-| `int RoomCount` | 1546 | summary>房间数量。</summary> |
-| `void ClearRooms()` | 1549 | summary>销毁所有房间, 触发 OnRoomDestroyed 事件。</summary> |
+| `event Action<NetworkRoom>? OnRoomCreated` | 1482 | summary>房间创建事件。</summary> |
+| `event Action<NetworkRoom>? OnRoomDestroyed` | 1484 | summary>房间销毁事件。</summary> |
+| `NetworkRoom CreateRoom(string name, string map, int maxPlayers, Guid hostConnId)` | 1487 | summary>创建一个新房间。</summary> |
+| `NetworkRoom Matchmake(NetworkConnection conn, string map, int maxPlayers)` | 1502 | summary>按匹配规则寻找一个可加入的房间, 找不到则创建。</summary> |
+| `void DestroyRoom(Guid roomId)` | 1522 | summary>销毁房间。</summary> |
+| `NetworkRoom? GetRoomOfConnection(Guid connId)` | 1534 | summary>获取连接所在房间。</summary> |
+| `List<NetworkRoom> ListRooms()` | 1542 | summary>列出所有房间。</summary> |
+| `int RoomCount` | 1545 | summary>房间数量。</summary> |
+| `void ClearRooms()` | 1548 | summary>销毁所有房间, 触发 OnRoomDestroyed 事件。</summary> |
 
 #### `YamaEngine.Networking.TransportStats`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1564`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1563`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Networking`
@@ -464,16 +464,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ulong BytesSent` | 1567 | summary>已发送字节数。</summary> |
-| `ulong BytesReceived` | 1569 | summary>已接收字节数。</summary> |
-| `ulong PacketsSent` | 1571 | summary>已发送包数。</summary> |
-| `ulong PacketsReceived` | 1573 | summary>已接收包数。</summary> |
-| `ulong PacketsLost` | 1575 | summary>丢包数。</summary> |
+| `ulong BytesSent` | 1566 | summary>已发送字节数。</summary> |
+| `ulong BytesReceived` | 1568 | summary>已接收字节数。</summary> |
+| `ulong PacketsSent` | 1570 | summary>已发送包数。</summary> |
+| `ulong PacketsReceived` | 1572 | summary>已接收包数。</summary> |
+| `ulong PacketsLost` | 1574 | summary>丢包数。</summary> |
 
 #### `YamaEngine.Networking.INetworkTransport`
 
 - 类别：`public interface`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1586`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1585`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Networking`
@@ -482,7 +482,7 @@
 #### `YamaEngine.Networking.TransportEventType`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1614`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1613`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Networking`
@@ -491,7 +491,7 @@
 #### `YamaEngine.Networking.TransportEvent`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1617`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1616`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Networking`
@@ -499,16 +499,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `TransportEventType Type` | 1620 | summary>事件类型。</summary> |
-| `Guid ConnectionId` | 1622 | summary>连接 ID。</summary> |
-| `byte[] Data` | 1624 | summary>负载数据。</summary> |
-| `int DataLength` | 1626 | summary>负载长度。</summary> |
-| `string Message` | 1628 | summary>附加消息。</summary> |
+| `TransportEventType Type` | 1619 | summary>事件类型。</summary> |
+| `Guid ConnectionId` | 1621 | summary>连接 ID。</summary> |
+| `byte[] Data` | 1623 | summary>负载数据。</summary> |
+| `int DataLength` | 1625 | summary>负载长度。</summary> |
+| `string Message` | 1627 | summary>附加消息。</summary> |
 
 #### `YamaEngine.Networking.EnetTransportStub`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1638`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1637`
 - 继承/泛型尾缀：`: INetworkTransport`
 - 公开/受保护成员：17
 - 命名空间：`YamaEngine.Networking`
@@ -516,28 +516,28 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Guid Id` | 1642 |  |
-| `bool IsConnected` | 1643 |  |
-| `uint SendSeq` | 1644 |  |
-| `uint RecvSeq` | 1645 |  |
-| `bool Loopback` | 1656 | summary>是否将发送数据环回到本地接收队列 (单进程端到端测试)。默认开启。</summary> |
-| `float SimulatedLoss` | 1658 | summary>模拟丢包率 [0,1], 0 表示不丢包。仅作用于不可靠数据包。</summary> |
-| `float SimulatedLatency` | 1660 | summary>模拟延迟 (毫秒), 0 表示无延迟。</summary> |
-| `bool IsServer` | 1663 | summary>是否为服务器。</summary> |
-| `bool IsRunning` | 1665 | summary>是否正在运行。</summary> |
-| `bool StartServer(int port, int maxConnections)` | 1668 | summary>启动服务器。</summary> |
-| `bool Connect(string host, int port)` | 1676 | summary>作为客户端连接。</summary> |
-| `void Disconnect(Guid connectionId)` | 1687 | summary>断开指定连接。</summary> |
-| `void Stop()` | 1694 | summary>停止传输层。</summary> |
-| `void Send(Guid connectionId, byte[] data, int length, DeliveryMode mode)` | 1703 | summary>发送数据。</summary> |
-| `void Broadcast(byte[] data, int length, DeliveryMode mode)` | 1743 | summary>广播数据。</summary> |
-| `bool Poll(out TransportEvent evt)` | 1751 | summary>轮询事件。</summary> |
-| `TransportStats GetStats()` | 1759 | summary>获取统计。</summary> |
+| `Guid Id` | 1641 |  |
+| `bool IsConnected` | 1642 |  |
+| `uint SendSeq` | 1643 |  |
+| `uint RecvSeq` | 1644 |  |
+| `bool Loopback` | 1655 | summary>是否将发送数据环回到本地接收队列 (单进程端到端测试)。默认开启。</summary> |
+| `float SimulatedLoss` | 1657 | summary>模拟丢包率 [0,1], 0 表示不丢包。仅作用于不可靠数据包。</summary> |
+| `float SimulatedLatency` | 1659 | summary>模拟延迟 (毫秒), 0 表示无延迟。</summary> |
+| `bool IsServer` | 1662 | summary>是否为服务器。</summary> |
+| `bool IsRunning` | 1664 | summary>是否正在运行。</summary> |
+| `bool StartServer(int port, int maxConnections)` | 1667 | summary>启动服务器。</summary> |
+| `bool Connect(string host, int port)` | 1675 | summary>作为客户端连接。</summary> |
+| `void Disconnect(Guid connectionId)` | 1686 | summary>断开指定连接。</summary> |
+| `void Stop()` | 1693 | summary>停止传输层。</summary> |
+| `void Send(Guid connectionId, byte[] data, int length, DeliveryMode mode)` | 1702 | summary>发送数据。</summary> |
+| `void Broadcast(byte[] data, int length, DeliveryMode mode)` | 1742 | summary>广播数据。</summary> |
+| `bool Poll(out TransportEvent evt)` | 1750 | summary>轮询事件。</summary> |
+| `TransportStats GetStats()` | 1758 | summary>获取统计。</summary> |
 
 #### `YamaEngine.Networking.ServerInputQueue`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1771`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1770`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Networking`
@@ -545,22 +545,22 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `uint Sequence` | 1775 |  |
-| `Guid SenderConnection` | 1776 |  |
-| `float Timestamp` | 1777 |  |
-| `Vector3 InputDirection` | 1778 |  |
-| `float DeltaTime` | 1779 |  |
-| `byte[]? ExtraData` | 1780 |  |
-| `void PushInput(Guid connectionId, uint sequence, Vector3 inputDir, float dt, byte[]? extraData = null)` | 1788 | summary>推入一个客户端输入。</summary> |
-| `bool TryDequeue(Guid connectionId, out uint sequence, out Vector3 inputDir, out float dt, out byte[]? extraData)` | 1819 | summary>尝试取出下一个待处理的输入 (按序列号顺序)。</summary> |
-| `uint GetLastProcessedSequence(Guid connectionId)` | 1841 | summary>获取指定连接最后处理的输入序列号。</summary> |
-| `void ClearConnection(Guid connectionId)` | 1847 | summary>清空指定连接的输入队列。</summary> |
-| `void Clear()` | 1854 | summary>清空所有输入队列。</summary> |
+| `uint Sequence` | 1774 |  |
+| `Guid SenderConnection` | 1775 |  |
+| `float Timestamp` | 1776 |  |
+| `Vector3 InputDirection` | 1777 |  |
+| `float DeltaTime` | 1778 |  |
+| `byte[]? ExtraData` | 1779 |  |
+| `void PushInput(Guid connectionId, uint sequence, Vector3 inputDir, float dt, byte[]? extraData = null)` | 1787 | summary>推入一个客户端输入。</summary> |
+| `bool TryDequeue(Guid connectionId, out uint sequence, out Vector3 inputDir, out float dt, out byte[]? extraData)` | 1818 | summary>尝试取出下一个待处理的输入 (按序列号顺序)。</summary> |
+| `uint GetLastProcessedSequence(Guid connectionId)` | 1840 | summary>获取指定连接最后处理的输入序列号。</summary> |
+| `void ClearConnection(Guid connectionId)` | 1846 | summary>清空指定连接的输入队列。</summary> |
+| `void Clear()` | 1853 | summary>清空所有输入队列。</summary> |
 
 #### `YamaEngine.Networking.NetworkReplicationSystem`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1874`
+- 声明位置：`YamaEngine/Networking/NetworkReplication.cs:1873`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：33
 - 命名空间：`YamaEngine.Networking`
@@ -568,39 +568,39 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `RPCRegistry RPCs` | 1905 | summary>RPC 注册表。</summary> |
-| `SnapshotInterpolator Interpolator` | 1907 | summary>插值器 (客户端用于平滑远程实体)。</summary> |
-| `ClientPredictionSystem Prediction` | 1909 | summary>客户端预测系统。</summary> |
-| `LagCompensator LagCompensation` | 1911 | summary>延迟补偿器。</summary> |
-| `ConnectionManager Connections` | 1913 | summary>连接管理器。</summary> |
-| `LobbySystem Lobby` | 1915 | summary>大厅系统。</summary> |
-| `NetworkClock Clock` | 1917 | summary>网络时钟。</summary> |
-| `ServerInputQueue ServerInputs` | 1919 | summary>服务器输入队列 (仅服务器使用)。</summary> |
-| `bool IsServer` | 1922 | summary>是否为服务器。</summary> |
-| `bool IsClient` | 1924 | summary>是否为客户端。</summary> |
-| `int ObjectCount` | 1926 | summary>复制对象数量。</summary> |
-| `float ReplicationRate` | 1928 | summary>复制速率 (Hz)。</summary> |
-| `NetworkReplicationSystem()` | 1935 | summary>构造网络复制系统。</summary> |
-| `void Initialize(YamaEngine.Core.NetworkConfig config)` | 1944 | summary> |
-| `void Update(float dt)` | 1967 | summary>以秒为步长驱动复制管线。</summary> |
-| `void Dispose()` | 1978 | summary>释放复制系统资源。</summary> |
-| `void SetTransport(INetworkTransport transport)` | 1990 | summary>注入自定义传输层实现。</summary> |
-| `void StartServer(int port, int maxPlayers)` | 1993 | summary>作为服务器启动复制系统。</summary> |
-| `void StartClient(string host, int port)` | 2000 | summary>作为客户端启动并连接服务器。</summary> |
-| `void Stop()` | 2007 | summary>停止复制系统。</summary> |
-| `int RegisterObject(object target)` | 2021 | summary>注册一个可复制对象, 通过反射收集其 [Replicated] 字段。</summary> |
-| `void UnregisterObject(int networkId)` | 2037 | summary>注销可复制对象。</summary> |
-| `ReplicatedObject? GetObject(int networkId)` | 2044 | summary>获取可复制对象。</summary> |
-| `void MarkDirty(int networkId, string propertyName)` | 2102 | summary>标记某对象的某属性为脏。</summary> |
-| `void CallServerRPC(string name, Action<BitWriter>? writeArgs = null, DeliveryMode mode = DeliveryMode.ReliableOrdered)` | 2111 | summary>调用一个 Server RPC (客户端 -> 服务器)。</summary> |
-| `void CallClientRPC(Guid targetConn, string name, Action<BitWriter>? writeArgs = null, DeliveryMode mode = DeliveryMode.ReliableOrdered)` | 2122 | summary>调用一个 Client RPC (服务器 -> 拥有者客户端)。</summary> |
-| `void CallMulticastRPC(string name, Action<BitWriter>? writeArgs = null, DeliveryMode mode = DeliveryMode.ReliableOrdered)` | 2133 | summary>调用一个 Multicast RPC (服务器 -> 所有客户端)。</summary> |
-| `void SendPlayerInput(uint inputSequence, Vector3 inputDir, float dt, byte[]? extraData = null)` | 2150 | summary> |
-| `void SendTimeSyncRequest()` | 2179 | summary>客户端发送时间同步请求。</summary> |
-| `void Update(EngineTime time)` | 2195 | summary>每帧驱动复制管线。</summary> |
-| `void SetRelevanceQuery(RelevanceQuery query)` | 2460 | summary>设置相关性查询参数。</summary> |
-| `void SetInterpolationDelay(float delay)` | 2463 | summary>设置插值延迟。</summary> |
-| `string GetStatsSummary()` | 2470 | summary>获取统计摘要字符串。</summary> |
+| `RPCRegistry RPCs` | 1904 | summary>RPC 注册表。</summary> |
+| `SnapshotInterpolator Interpolator` | 1906 | summary>插值器 (客户端用于平滑远程实体)。</summary> |
+| `ClientPredictionSystem Prediction` | 1908 | summary>客户端预测系统。</summary> |
+| `LagCompensator LagCompensation` | 1910 | summary>延迟补偿器。</summary> |
+| `ConnectionManager Connections` | 1912 | summary>连接管理器。</summary> |
+| `LobbySystem Lobby` | 1914 | summary>大厅系统。</summary> |
+| `NetworkClock Clock` | 1916 | summary>网络时钟。</summary> |
+| `ServerInputQueue ServerInputs` | 1918 | summary>服务器输入队列 (仅服务器使用)。</summary> |
+| `bool IsServer` | 1921 | summary>是否为服务器。</summary> |
+| `bool IsClient` | 1923 | summary>是否为客户端。</summary> |
+| `int ObjectCount` | 1925 | summary>复制对象数量。</summary> |
+| `float ReplicationRate` | 1927 | summary>复制速率 (Hz)。</summary> |
+| `NetworkReplicationSystem()` | 1934 | summary>构造网络复制系统。</summary> |
+| `void Initialize(YamaEngine.Core.NetworkConfig config)` | 1943 | summary> |
+| `void Update(float dt)` | 1966 | summary>以秒为步长驱动复制管线。</summary> |
+| `void Dispose()` | 1977 | summary>释放复制系统资源。</summary> |
+| `void SetTransport(INetworkTransport transport)` | 1989 | summary>注入自定义传输层实现。</summary> |
+| `void StartServer(int port, int maxPlayers)` | 1992 | summary>作为服务器启动复制系统。</summary> |
+| `void StartClient(string host, int port)` | 1999 | summary>作为客户端启动并连接服务器。</summary> |
+| `void Stop()` | 2006 | summary>停止复制系统。</summary> |
+| `int RegisterObject(object target)` | 2020 | summary>注册一个可复制对象, 通过反射收集其 [Replicated] 字段。</summary> |
+| `void UnregisterObject(int networkId)` | 2036 | summary>注销可复制对象。</summary> |
+| `ReplicatedObject? GetObject(int networkId)` | 2043 | summary>获取可复制对象。</summary> |
+| `void MarkDirty(int networkId, string propertyName)` | 2101 | summary>标记某对象的某属性为脏。</summary> |
+| `void CallServerRPC(string name, Action<BitWriter>? writeArgs = null, DeliveryMode mode = DeliveryMode.ReliableOrdered)` | 2110 | summary>调用一个 Server RPC (客户端 -> 服务器)。</summary> |
+| `void CallClientRPC(Guid targetConn, string name, Action<BitWriter>? writeArgs = null, DeliveryMode mode = DeliveryMode.ReliableOrdered)` | 2121 | summary>调用一个 Client RPC (服务器 -> 拥有者客户端)。</summary> |
+| `void CallMulticastRPC(string name, Action<BitWriter>? writeArgs = null, DeliveryMode mode = DeliveryMode.ReliableOrdered)` | 2132 | summary>调用一个 Multicast RPC (服务器 -> 所有客户端)。</summary> |
+| `void SendPlayerInput(uint inputSequence, Vector3 inputDir, float dt, byte[]? extraData = null)` | 2149 | summary> |
+| `void SendTimeSyncRequest()` | 2178 | summary>客户端发送时间同步请求。</summary> |
+| `void Update(EngineTime time)` | 2194 | summary>每帧驱动复制管线。</summary> |
+| `void SetRelevanceQuery(RelevanceQuery query)` | 2459 | summary>设置相关性查询参数。</summary> |
+| `void SetInterpolationDelay(float delay)` | 2462 | summary>设置插值延迟。</summary> |
+| `string GetStatsSummary()` | 2469 | summary>获取统计摘要字符串。</summary> |
 
 ### 源文件 `YamaEngine/Networking/NetworkSystem.cs`
 

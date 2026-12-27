@@ -11,7 +11,7 @@
 | 类型声明 | 130 |
 | 公开/受保护成员 | 968 |
 | 带 XML/行注释的类型 | 94 |
-| 源码行数（含注释与空行） | 10535 |
+| 源码行数（含注释与空行） | 10533 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -1718,7 +1718,7 @@
 
 ### 源文件 `YamaEngine/ECS/EntityQueryCache.cs`
 
-该文件 553 行；下列 5 个类型声明。
+该文件 551 行；下列 5 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Runtime.CompilerServices`, `System.Text`, `System.Threading`
 
 #### `YamaEngine.ECS.EntityQueryCache`
@@ -1732,30 +1732,30 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int MaxCacheSize` | 43 | summary>最大缓存条目数</summary> |
-| `int Count` | 46 | summary>当前缓存大小</summary> |
-| `ulong CurrentVersion` | 58 | summary>当前版本号</summary> |
-| `QueryCacheStats Stats` | 61 |  |
-| `EntityQueryCache()` | 67 |  |
-| `void Dispose()` | 71 |  |
-| `bool TryGet(QueryDesc desc, out QueryResult result)` | 91 | summary> |
-| `void Put(QueryDesc desc, QueryResult result)` | 127 | summary> |
-| `QueryResult GetOrAdd(QueryDesc desc, Func<QueryDesc, QueryResult> factory)` | 172 | summary> |
-| `void InvalidateAll()` | 197 | summary> |
-| `void Clear()` | 210 | summary> |
-| `void Warmup(IEnumerable<QueryDesc> queries, Func<QueryDesc, QueryResult> factory)` | 240 | summary> |
-| `string GetStats()` | 259 | summary> |
-| `List<CacheEntryInfo> GetEntries()` | 276 | summary> |
-| `QueryResult Result` | 305 |  |
-| `ulong Version` | 306 |  |
-| `int HitCount` | 307 |  |
-| `LinkedListNode<QueryDesc> LruNode` | 308 |  |
-| `long CreatedFrame` | 309 |  |
+| `int MaxCacheSize` | 42 | summary>最大缓存条目数</summary> |
+| `int Count` | 45 | summary>当前缓存大小</summary> |
+| `ulong CurrentVersion` | 57 | summary>当前版本号</summary> |
+| `QueryCacheStats Stats` | 60 |  |
+| `EntityQueryCache()` | 66 |  |
+| `void Dispose()` | 70 |  |
+| `bool TryGet(QueryDesc desc, out QueryResult result)` | 89 | summary> |
+| `void Put(QueryDesc desc, QueryResult result)` | 125 | summary> |
+| `QueryResult GetOrAdd(QueryDesc desc, Func<QueryDesc, QueryResult> factory)` | 170 | summary> |
+| `void InvalidateAll()` | 195 | summary> |
+| `void Clear()` | 208 | summary> |
+| `void Warmup(IEnumerable<QueryDesc> queries, Func<QueryDesc, QueryResult> factory)` | 238 | summary> |
+| `string GetStats()` | 257 | summary> |
+| `List<CacheEntryInfo> GetEntries()` | 274 | summary> |
+| `QueryResult Result` | 303 |  |
+| `ulong Version` | 304 |  |
+| `int HitCount` | 305 |  |
+| `LinkedListNode<QueryDesc> LruNode` | 306 |  |
+| `long CreatedFrame` | 307 |  |
 
 #### `YamaEngine.ECS.QueryCacheStats`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/ECS/EntityQueryCache.cs:320`
+- 声明位置：`YamaEngine/ECS/EntityQueryCache.cs:318`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：13
 - 命名空间：`YamaEngine.ECS`
@@ -1763,24 +1763,24 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `long Hits` | 323 | summary>命中次数</summary> |
-| `long Misses` | 326 | summary>未命中次数</summary> |
-| `long Expired` | 329 | summary>过期次数</summary> |
-| `long TotalEvicted` | 332 | summary>驱逐次数</summary> |
-| `long TotalCached` | 335 | summary>总缓存次数</summary> |
-| `long TotalQueries` | 338 | summary>总查询次数</summary> |
-| `double TotalMatchTimeMs` | 341 | summary>总匹配时间（毫秒）</summary> |
-| `long TotalInvalidations` | 344 | summary>总失效次数</summary> |
-| `long TotalClears` | 347 | summary>总清除次数</summary> |
-| `long TotalWarmups` | 350 | summary>总预热次数</summary> |
-| `float HitRate` | 353 | summary>命中率</summary> |
-| `double AvgMatchTimeMs` | 358 | summary>平均匹配时间</summary> |
-| `override string ToString()` | 362 |  |
+| `long Hits` | 321 | summary>命中次数</summary> |
+| `long Misses` | 324 | summary>未命中次数</summary> |
+| `long Expired` | 327 | summary>过期次数</summary> |
+| `long TotalEvicted` | 330 | summary>驱逐次数</summary> |
+| `long TotalCached` | 333 | summary>总缓存次数</summary> |
+| `long TotalQueries` | 336 | summary>总查询次数</summary> |
+| `double TotalMatchTimeMs` | 339 | summary>总匹配时间（毫秒）</summary> |
+| `long TotalInvalidations` | 342 | summary>总失效次数</summary> |
+| `long TotalClears` | 345 | summary>总清除次数</summary> |
+| `long TotalWarmups` | 348 | summary>总预热次数</summary> |
+| `float HitRate` | 351 | summary>命中率</summary> |
+| `double AvgMatchTimeMs` | 356 | summary>平均匹配时间</summary> |
+| `override string ToString()` | 360 |  |
 
 #### `YamaEngine.ECS.CacheEntryInfo`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/ECS/EntityQueryCache.cs:373`
+- 声明位置：`YamaEngine/ECS/EntityQueryCache.cs:371`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.ECS`
@@ -1788,19 +1788,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 375 |  |
-| `int Hash` | 376 |  |
-| `ulong Version` | 377 |  |
-| `int HitCount` | 378 |  |
-| `int EntityCount` | 379 |  |
-| `int ChunkCount` | 380 |  |
-| `long CreatedFrame` | 381 |  |
-| `override string ToString()` | 383 |  |
+| `string Name` | 373 |  |
+| `int Hash` | 374 |  |
+| `ulong Version` | 375 |  |
+| `int HitCount` | 376 |  |
+| `int EntityCount` | 377 |  |
+| `int ChunkCount` | 378 |  |
+| `long CreatedFrame` | 379 |  |
+| `override string ToString()` | 381 |  |
 
 #### `YamaEngine.ECS.LayeredQueryCache`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/ECS/EntityQueryCache.cs:398`
+- 声明位置：`YamaEngine/ECS/EntityQueryCache.cs:396`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.ECS`
@@ -1808,19 +1808,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int LayerCount` | 405 | summary>层数</summary> |
-| `int MaxSizePerLayer` | 417 | summary>每层最大缓存数</summary> |
-| `LayeredQueryCache(int maxSizePerLayer = 128)` | 419 |  |
-| `EntityQueryCache GetLayer(string layerName)` | 425 | summary>获取或创建指定层的缓存。</summary> |
-| `void InvalidateAll()` | 439 | summary>使所有层的缓存失效。</summary> |
-| `void Clear()` | 449 | summary>清除所有层的缓存。</summary> |
-| `string GetStats()` | 459 | summary>获取所有层的统计信息。</summary> |
-| `void Dispose()` | 473 |  |
+| `int LayerCount` | 403 | summary>层数</summary> |
+| `int MaxSizePerLayer` | 415 | summary>每层最大缓存数</summary> |
+| `LayeredQueryCache(int maxSizePerLayer = 128)` | 417 |  |
+| `EntityQueryCache GetLayer(string layerName)` | 423 | summary>获取或创建指定层的缓存。</summary> |
+| `void InvalidateAll()` | 437 | summary>使所有层的缓存失效。</summary> |
+| `void Clear()` | 447 | summary>清除所有层的缓存。</summary> |
+| `string GetStats()` | 457 | summary>获取所有层的统计信息。</summary> |
+| `void Dispose()` | 471 |  |
 
 #### `YamaEngine.ECS.QueryCacheManager`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/ECS/EntityQueryCache.cs:491`
+- 声明位置：`YamaEngine/ECS/EntityQueryCache.cs:489`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.ECS`
@@ -1828,13 +1828,13 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `EntityQueryCache GlobalCache` | 500 | summary>全局缓存</summary> |
-| `LayeredQueryCache LayeredCache` | 503 | summary>分层缓存</summary> |
-| `QueryCacheManager(ArchetypeManager archetypeManager)` | 505 |  |
-| `void Update()` | 515 | summary> |
-| `QueryResult ExecuteQuery(QueryDesc desc,` | 529 | summary> |
-| `QueryResult ExecuteQuery(string layer, QueryDesc desc,` | 538 | summary> |
-| `void Dispose()` | 545 |  |
+| `EntityQueryCache GlobalCache` | 498 | summary>全局缓存</summary> |
+| `LayeredQueryCache LayeredCache` | 501 | summary>分层缓存</summary> |
+| `QueryCacheManager(ArchetypeManager archetypeManager)` | 503 |  |
+| `void Update()` | 513 | summary> |
+| `QueryResult ExecuteQuery(QueryDesc desc,` | 527 | summary> |
+| `QueryResult ExecuteQuery(string layer, QueryDesc desc,` | 536 | summary> |
+| `void Dispose()` | 543 |  |
 
 ### 源文件 `YamaEngine/ECS/EntitySparseSet.cs`
 

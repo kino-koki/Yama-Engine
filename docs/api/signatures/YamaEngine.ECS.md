@@ -78,7 +78,7 @@
 | `AutoPlay` | `TimelineComponent` | `bool AutoPlay` | `YamaEngine/ECS/Components.cs` | 106 |
 | `AvgFPS` | `FrameTimeProfiler` | `float AvgFPS` | `YamaEngine/ECS/WorldTimeSystem.cs` | 624 |
 | `AvgFrameTime` | `FrameTimeProfiler` | `float AvgFrameTime` | `YamaEngine/ECS/WorldTimeSystem.cs` | 621 |
-| `AvgMatchTimeMs` | `QueryCacheStats` | `double AvgMatchTimeMs` | `YamaEngine/ECS/EntityQueryCache.cs` | 358 |
+| `AvgMatchTimeMs` | `QueryCacheStats` | `double AvgMatchTimeMs` | `YamaEngine/ECS/EntityQueryCache.cs` | 356 |
 | `AvoidancePriority` | `NavAgentComponent` | `int AvoidancePriority` | `YamaEngine/ECS/NavComponents.cs` | 35 |
 | `BackgroundColor` | `UIElementComponent` | `Vector4 BackgroundColor` | `YamaEngine/ECS/UIComponents.cs` | 129 |
 | `BatchQueryExecutor` | `BatchQueryExecutor` | `BatchQueryExecutor(ArchetypeQuerySystem system)` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 701 |
@@ -112,7 +112,7 @@
 | `Chunk` | `EntityManager` | `Chunk Chunk` | `YamaEngine/ECS/EntityComponentSystem.cs` | 364 |
 | `Chunk` | `EntityRecord` | `ArchetypeChunk Chunk` | `YamaEngine/ECS/EntityManagerReal.cs` | 78 |
 | `ChunkCount` | `ArchetypeChunkArray` | `int ChunkCount` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 526 |
-| `ChunkCount` | `CacheEntryInfo` | `int ChunkCount` | `YamaEngine/ECS/EntityQueryCache.cs` | 380 |
+| `ChunkCount` | `CacheEntryInfo` | `int ChunkCount` | `YamaEngine/ECS/EntityQueryCache.cs` | 378 |
 | `ChunkCount` | `ComponentChunkIterator` | `int ChunkCount` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 58 |
 | `ChunkCount` | `QueryResult` | `int ChunkCount` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 402 |
 | `ChunkFilter` | `ChunkFilter` | `ChunkFilter(ComponentChunkIterator iterator, Func<ArchetypeChunk, bool> filter)` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 717 |
@@ -124,9 +124,9 @@
 | `Clear` | `ComponentBuffer` | `void Clear()` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 503 |
 | `Clear` | `ComponentStorage` | `void Clear()` | `YamaEngine/ECS/EntitySparseSet.cs` | 554 |
 | `Clear` | `EntityComponentSystem` | `void Clear()` | `YamaEngine/ECS/EntityComponentSystem.cs` | 1295 |
-| `Clear` | `EntityQueryCache` | `void Clear()` | `YamaEngine/ECS/EntityQueryCache.cs` | 210 |
+| `Clear` | `EntityQueryCache` | `void Clear()` | `YamaEngine/ECS/EntityQueryCache.cs` | 208 |
 | `Clear` | `EntitySparseSet` | `void Clear()` | `YamaEngine/ECS/EntitySparseSet.cs` | 437 |
-| `Clear` | `LayeredQueryCache` | `void Clear()` | `YamaEngine/ECS/EntityQueryCache.cs` | 449 |
+| `Clear` | `LayeredQueryCache` | `void Clear()` | `YamaEngine/ECS/EntityQueryCache.cs` | 447 |
 | `Clear` | `SystemGroup` | `void Clear()` | `YamaEngine/ECS/EntityComponentSystem.cs` | 926 |
 | `ClearCache` | `ArchetypeQuerySystem` | `void ClearCache()` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 272 |
 | `ColliderSize` | `RigidbodyComponent` | `Vector3 ColliderSize` | `YamaEngine/ECS/EntityComponentSystem.cs` | 91 |
@@ -163,7 +163,7 @@
 | `Count` | `ChunkFilter` | `int Count()` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 749 |
 | `Count` | `ChunkIterator` | `int Count` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 541 |
 | `Count` | `ComponentBuffer` | `int Count` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 470 |
-| `Count` | `EntityQueryCache` | `int Count` | `YamaEngine/ECS/EntityQueryCache.cs` | 46 |
+| `Count` | `EntityQueryCache` | `int Count` | `YamaEngine/ECS/EntityQueryCache.cs` | 45 |
 | `Count` | `EntitySparseSet` | `int Count` | `YamaEngine/ECS/EntitySparseSet.cs` | 66 |
 | `Create` | `WorldReal` | `static WorldReal Create(string name = "DefaultWorld", int initialEntityCapacity = 4096)` | `YamaEngine/ECS/WorldManagementReal.cs` | 110 |
 | `CreateCommandBuffer` | `EntityCommandBufferSystem` | `EntityCommandBuffer CreateCommandBuffer()` | `YamaEngine/ECS/EntityCommandBufferSystem.cs` | 102 |
@@ -183,8 +183,8 @@
 | `CreateQueryAll` | `ArchetypeQuerySystem` | `QueryDesc CreateQueryAll(params ComponentTypeReal[] required)` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 85 |
 | `CreateScope` | `ECBSystemExtensions` | `static CommandBufferScope CreateScope(this EntityCommandBufferSystem system,` | `YamaEngine/ECS/EntityCommandBufferSystem.cs` | 634 |
 | `CreateWorld` | `WorldSystemManager` | `WorldReal CreateWorld(string name, int initialEntityCapacity = 4096)` | `YamaEngine/ECS/WorldManagementReal.cs` | 359 |
-| `CreatedFrame` | `CacheEntryInfo` | `long CreatedFrame` | `YamaEngine/ECS/EntityQueryCache.cs` | 381 |
-| `CreatedFrame` | `EntityQueryCache` | `long CreatedFrame` | `YamaEngine/ECS/EntityQueryCache.cs` | 309 |
+| `CreatedFrame` | `CacheEntryInfo` | `long CreatedFrame` | `YamaEngine/ECS/EntityQueryCache.cs` | 379 |
+| `CreatedFrame` | `EntityQueryCache` | `long CreatedFrame` | `YamaEngine/ECS/EntityQueryCache.cs` | 307 |
 | `Current` | `ChunkIterator` | `ArchetypeChunk Current` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 523 |
 | `CurrentAlive` | `SparseSetStats` | `int CurrentAlive` | `YamaEngine/ECS/EntitySparseSet.cs` | 586 |
 | `CurrentSamples` | `FrameTimeProfiler` | `int CurrentSamples` | `YamaEngine/ECS/WorldTimeSystem.cs` | 612 |
@@ -195,7 +195,7 @@
 | `CurrentTime` | `TimelineComponent` | `float CurrentTime` | `YamaEngine/ECS/Components.cs` | 112 |
 | `CurrentValue` | `UIElementComponent` | `float CurrentValue` | `YamaEngine/ECS/UIComponents.cs` | 140 |
 | `CurrentVersion` | `ArchetypeQuerySystem` | `ulong CurrentVersion` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 42 |
-| `CurrentVersion` | `EntityQueryCache` | `ulong CurrentVersion` | `YamaEngine/ECS/EntityQueryCache.cs` | 58 |
+| `CurrentVersion` | `EntityQueryCache` | `ulong CurrentVersion` | `YamaEngine/ECS/EntityQueryCache.cs` | 57 |
 | `DefaultWorld` | `WorldSystemManager` | `WorldReal DefaultWorld` | `YamaEngine/ECS/WorldManagementReal.cs` | 334 |
 | `Delay` | `WorldTimeSystem` | `float Delay` | `YamaEngine/ECS/WorldTimeSystem.cs` | 422 |
 | `DeltaTime` | `SystemScheduler` | `float DeltaTime` | `YamaEngine/ECS/SystemScheduler.cs` | 60 |
@@ -224,12 +224,12 @@
 | `Dispose` | `EntityComponentSystem` | `void Dispose()` | `YamaEngine/ECS/EntityComponentSystem.cs` | 1303 |
 | `Dispose` | `EntityManager` | `void Dispose()` | `YamaEngine/ECS/EntityComponentSystem.cs` | 664 |
 | `Dispose` | `EntityManagerReal` | `void Dispose()` | `YamaEngine/ECS/EntityManagerReal.cs` | 582 |
-| `Dispose` | `EntityQueryCache` | `void Dispose()` | `YamaEngine/ECS/EntityQueryCache.cs` | 71 |
+| `Dispose` | `EntityQueryCache` | `void Dispose()` | `YamaEngine/ECS/EntityQueryCache.cs` | 70 |
 | `Dispose` | `EntitySparseSet` | `void Dispose()` | `YamaEngine/ECS/EntitySparseSet.cs` | 91 |
 | `Dispose` | `FrameTimeProfiler` | `void Dispose()` | `YamaEngine/ECS/WorldTimeSystem.cs` | 688 |
-| `Dispose` | `LayeredQueryCache` | `void Dispose()` | `YamaEngine/ECS/EntityQueryCache.cs` | 473 |
+| `Dispose` | `LayeredQueryCache` | `void Dispose()` | `YamaEngine/ECS/EntityQueryCache.cs` | 471 |
 | `Dispose` | `NativeArray` | `void Dispose()` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 642 |
-| `Dispose` | `QueryCacheManager` | `void Dispose()` | `YamaEngine/ECS/EntityQueryCache.cs` | 545 |
+| `Dispose` | `QueryCacheManager` | `void Dispose()` | `YamaEngine/ECS/EntityQueryCache.cs` | 543 |
 | `Dispose` | `SystemGroupReal` | `void Dispose()` | `YamaEngine/ECS/SystemBaseReal.cs` | 614 |
 | `Dispose` | `SystemScheduler` | `void Dispose()` | `YamaEngine/ECS/SystemScheduler.cs` | 76 |
 | `Dispose` | `Timeline` | `void Dispose()` | `YamaEngine/ECS/WorldTimeSystem.cs` | 586 |
@@ -269,7 +269,7 @@
 | `EntityCount` | `ArchetypeChunk` | `int EntityCount` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 189 |
 | `EntityCount` | `ArchetypeChunkArray` | `int EntityCount` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 529 |
 | `EntityCount` | `ArchetypeReal` | `int EntityCount` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 466 |
-| `EntityCount` | `CacheEntryInfo` | `int EntityCount` | `YamaEngine/ECS/EntityQueryCache.cs` | 379 |
+| `EntityCount` | `CacheEntryInfo` | `int EntityCount` | `YamaEngine/ECS/EntityQueryCache.cs` | 377 |
 | `EntityCount` | `ComponentChunkIterator` | `int EntityCount` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 61 |
 | `EntityCount` | `EntityComponentSystem` | `int EntityCount` | `YamaEngine/ECS/EntityComponentSystem.cs` | 1175 |
 | `EntityCount` | `EntityManager` | `int EntityCount` | `YamaEngine/ECS/EntityComponentSystem.cs` | 376 |
@@ -288,7 +288,7 @@
 | `EntityManager` | `WorldReal` | `EntityManagerReal EntityManager` | `YamaEngine/ECS/WorldManagementReal.cs` | 38 |
 | `EntityManagerReal` | `EntityManagerReal` | `EntityManagerReal(int initialCapacity = 4096)` | `YamaEngine/ECS/EntityManagerReal.cs` | 135 |
 | `EntityQuery` | `EntityQuery` | `EntityQuery(EntityManager entityManager, ComponentType[] all = null, ComponentType[] any = null, ComponentType[] none = null)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 691 |
-| `EntityQueryCache` | `EntityQueryCache` | `EntityQueryCache()` | `YamaEngine/ECS/EntityQueryCache.cs` | 67 |
+| `EntityQueryCache` | `EntityQueryCache` | `EntityQueryCache()` | `YamaEngine/ECS/EntityQueryCache.cs` | 66 |
 | `EntityQueryReal` | `EntityQueryReal` | `EntityQueryReal(` | `YamaEngine/ECS/SystemBaseReal.cs` | 55 |
 | `EntityQueryReal` | `EntityQueryReal` | `EntityQueryReal(` | `YamaEngine/ECS/SystemBaseReal.cs` | 77 |
 | `EntityReal` | `EntityReal` | `EntityReal(int id, uint version, long generation = 0)` | `YamaEngine/ECS/EntityManagerReal.cs` | 36 |
@@ -317,9 +317,9 @@
 | `Execute` | `ParallelSystemBase` | `abstract void Execute(Entity entity, ref T1 component1, ref T2 component2)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 1120 |
 | `Execute` | `ParallelSystemBase` | `abstract void Execute(Entity entity, ref T1 component1, ref T2 component2, ref T3 component3)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 1163 |
 | `ExecuteChanged` | `ChangeFilteredQuery` | `QueryResult ExecuteChanged()` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 638 |
-| `ExecuteQuery` | `QueryCacheManager` | `QueryResult ExecuteQuery(QueryDesc desc,` | `YamaEngine/ECS/EntityQueryCache.cs` | 529 |
-| `ExecuteQuery` | `QueryCacheManager` | `QueryResult ExecuteQuery(string layer, QueryDesc desc,` | `YamaEngine/ECS/EntityQueryCache.cs` | 538 |
-| `Expired` | `QueryCacheStats` | `long Expired` | `YamaEngine/ECS/EntityQueryCache.cs` | 329 |
+| `ExecuteQuery` | `QueryCacheManager` | `QueryResult ExecuteQuery(QueryDesc desc,` | `YamaEngine/ECS/EntityQueryCache.cs` | 527 |
+| `ExecuteQuery` | `QueryCacheManager` | `QueryResult ExecuteQuery(string layer, QueryDesc desc,` | `YamaEngine/ECS/EntityQueryCache.cs` | 536 |
+| `Expired` | `QueryCacheStats` | `long Expired` | `YamaEngine/ECS/EntityQueryCache.cs` | 327 |
 | `FOV` | `CameraComponent` | `float FOV` | `YamaEngine/ECS/EntityComponentSystem.cs` | 82 |
 | `FPS` | `WorldTimeSystem` | `float FPS` | `YamaEngine/ECS/WorldTimeSystem.cs` | 109 |
 | `FarClip` | `CameraComponent` | `float FarClip` | `YamaEngine/ECS/EntityComponentSystem.cs` | 76 |
@@ -392,7 +392,7 @@
 | `GetEntityCount` | `EntityQueryReal` | `int GetEntityCount()` | `YamaEngine/ECS/SystemBaseReal.cs` | 241 |
 | `GetEntityName` | `EntityComponentSystem` | `string GetEntityName(int id)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 1219 |
 | `GetEntityOffset` | `ArchetypeChunkArray` | `int GetEntityOffset(int chunkIndex)` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 549 |
-| `GetEntries` | `EntityQueryCache` | `List<CacheEntryInfo> GetEntries()` | `YamaEngine/ECS/EntityQueryCache.cs` | 276 |
+| `GetEntries` | `EntityQueryCache` | `List<CacheEntryInfo> GetEntries()` | `YamaEngine/ECS/EntityQueryCache.cs` | 274 |
 | `GetEnumerator` | `ComponentChunkIterator` | `List<ArchetypeChunk>.Enumerator GetEnumerator()` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 500 |
 | `GetExecutionTimes` | `SystemScheduler` | `List<(string name, double timeMs, int errorCount)> GetExecutionTimes()` | `YamaEngine/ECS/SystemScheduler.cs` | 553 |
 | `GetFirst` | `ComponentDataAccessor` | `ref T GetFirst()` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 109 |
@@ -406,12 +406,12 @@
 | `GetHashCode` | `QueryDesc` | `override int GetHashCode()` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 332 |
 | `GetHashCode` | `TypeSet` | `override int GetHashCode()` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 166 |
 | `GetLast` | `ComponentDataAccessor` | `ref T GetLast()` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 114 |
-| `GetLayer` | `LayeredQueryCache` | `EntityQueryCache GetLayer(string layerName)` | `YamaEngine/ECS/EntityQueryCache.cs` | 425 |
+| `GetLayer` | `LayeredQueryCache` | `EntityQueryCache GetLayer(string layerName)` | `YamaEngine/ECS/EntityQueryCache.cs` | 423 |
 | `GetLocalIndex` | `ArchetypeChunk` | `int GetLocalIndex(EntityReal entity)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 276 |
 | `GetMatchedArchetypes` | `EntityQueryReal` | `IReadOnlyList<ArchetypeReal> GetMatchedArchetypes()` | `YamaEngine/ECS/SystemBaseReal.cs` | 248 |
 | `GetName` | `EntityManager` | `string GetName(Entity entity)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 464 |
 | `GetName` | `EntityManagerReal` | `string GetName(EntityReal entity)` | `YamaEngine/ECS/EntityManagerReal.cs` | 252 |
-| `GetOrAdd` | `EntityQueryCache` | `QueryResult GetOrAdd(QueryDesc desc, Func<QueryDesc, QueryResult> factory)` | `YamaEngine/ECS/EntityQueryCache.cs` | 172 |
+| `GetOrAdd` | `EntityQueryCache` | `QueryResult GetOrAdd(QueryDesc desc, Func<QueryDesc, QueryResult> factory)` | `YamaEngine/ECS/EntityQueryCache.cs` | 170 |
 | `GetOrCreateArchetype` | `ArchetypeManager` | `ArchetypeReal GetOrCreateArchetype(IReadOnlyList<ComponentTypeReal> componentTypes)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 660 |
 | `GetOrCreateArchetype` | `ArchetypeManager` | `ArchetypeReal GetOrCreateArchetype(params ComponentTypeReal[] componentTypes)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 679 |
 | `GetOrCreateQuery` | `WorldReal` | `EntityQueryReal GetOrCreateQuery(` | `YamaEngine/ECS/WorldManagementReal.cs` | 149 |
@@ -423,14 +423,14 @@
 | `GetResult` | `BatchQueryExecutor` | `QueryResult GetResult(int index)` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 730 |
 | `GetSharedComponentIndices` | `ArchetypeManager` | `static List<int> GetSharedComponentIndices(ArchetypeReal a, ArchetypeReal b)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 774 |
 | `GetSingletonEntity` | `ArchetypeQuerySystem` | `EntityReal GetSingletonEntity(QueryDesc desc)` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 166 |
-| `GetStats` | `EntityQueryCache` | `string GetStats()` | `YamaEngine/ECS/EntityQueryCache.cs` | 259 |
-| `GetStats` | `LayeredQueryCache` | `string GetStats()` | `YamaEngine/ECS/EntityQueryCache.cs` | 459 |
+| `GetStats` | `EntityQueryCache` | `string GetStats()` | `YamaEngine/ECS/EntityQueryCache.cs` | 257 |
+| `GetStats` | `LayeredQueryCache` | `string GetStats()` | `YamaEngine/ECS/EntityQueryCache.cs` | 457 |
 | `GetSubGroups` | `ComponentSystemGroup` | `IReadOnlyList<ComponentSystemGroup> GetSubGroups()` | `YamaEngine/ECS/ComponentSystemGroup.cs` | 136 |
 | `GetSystems` | `ComponentSystemGroup` | `IReadOnlyList<SystemBaseReal> GetSystems()` | `YamaEngine/ECS/ComponentSystemGroup.cs` | 131 |
 | `GetUnsafePtr` | `ComponentDataAccessor` | `unsafe T* GetUnsafePtr()` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 101 |
 | `GetWorld` | `WorldSystemManager` | `WorldReal GetWorld(string name)` | `YamaEngine/ECS/WorldManagementReal.cs` | 409 |
 | `GetWorldAt` | `WorldSystemManager` | `WorldReal GetWorldAt(int index)` | `YamaEngine/ECS/WorldManagementReal.cs` | 420 |
-| `GlobalCache` | `QueryCacheManager` | `EntityQueryCache GlobalCache` | `YamaEngine/ECS/EntityQueryCache.cs` | 500 |
+| `GlobalCache` | `QueryCacheManager` | `EntityQueryCache GlobalCache` | `YamaEngine/ECS/EntityQueryCache.cs` | 498 |
 | `Gravity` | `ParticleEmitterComponent` | `float Gravity` | `YamaEngine/ECS/ParticleComponents.cs` | 50 |
 | `GroupName` | `ComponentSystemGroup` | `string GroupName` | `YamaEngine/ECS/ComponentSystemGroup.cs` | 49 |
 | `GroupType` | `UpdateInGroupAttribute` | `Type GroupType` | `YamaEngine/ECS/SystemBaseReal.cs` | 343 |
@@ -444,13 +444,13 @@
 | `HasReachedDestination` | `NavAgentComponent` | `bool HasReachedDestination` | `YamaEngine/ECS/NavComponents.cs` | 44 |
 | `HasValue` | `OptionalComponentDataAccessor` | `bool HasValue` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 253 |
 | `Hash` | `Archetype` | `readonly int Hash` | `YamaEngine/ECS/EntityComponentSystem.cs` | 274 |
-| `Hash` | `CacheEntryInfo` | `int Hash` | `YamaEngine/ECS/EntityQueryCache.cs` | 376 |
+| `Hash` | `CacheEntryInfo` | `int Hash` | `YamaEngine/ECS/EntityQueryCache.cs` | 374 |
 | `Height` | `NavAgentComponent` | `float Height` | `YamaEngine/ECS/NavComponents.cs` | 20 |
-| `HitCount` | `CacheEntryInfo` | `int HitCount` | `YamaEngine/ECS/EntityQueryCache.cs` | 378 |
-| `HitCount` | `EntityQueryCache` | `int HitCount` | `YamaEngine/ECS/EntityQueryCache.cs` | 307 |
+| `HitCount` | `CacheEntryInfo` | `int HitCount` | `YamaEngine/ECS/EntityQueryCache.cs` | 376 |
+| `HitCount` | `EntityQueryCache` | `int HitCount` | `YamaEngine/ECS/EntityQueryCache.cs` | 305 |
 | `HitRate` | `GraphStats` | `float HitRate` | `YamaEngine/ECS/ArchetypeGraph.cs` | 474 |
-| `HitRate` | `QueryCacheStats` | `float HitRate` | `YamaEngine/ECS/EntityQueryCache.cs` | 353 |
-| `Hits` | `QueryCacheStats` | `long Hits` | `YamaEngine/ECS/EntityQueryCache.cs` | 323 |
+| `HitRate` | `QueryCacheStats` | `float HitRate` | `YamaEngine/ECS/EntityQueryCache.cs` | 351 |
+| `Hits` | `QueryCacheStats` | `long Hits` | `YamaEngine/ECS/EntityQueryCache.cs` | 321 |
 | `HoverColor` | `UIElementComponent` | `Vector4 HoverColor` | `YamaEngine/ECS/UIComponents.cs` | 133 |
 | `IComponent` | `Chunk` | `ref T GetComponent<T>(int indexInChunk, int componentIndex) where T : struct, IComponent` | `YamaEngine/ECS/EntityComponentSystem.cs` | 235 |
 | `IComponent` | `Chunk` | `void SetComponent<T>(int indexInChunk, int componentIndex, in T value) where T : struct, IComponent` | `YamaEngine/ECS/EntityComponentSystem.cs` | 241 |
@@ -481,8 +481,8 @@
 | `Intensity` | `LightType` | `float Intensity` | `YamaEngine/ECS/EntityComponentSystem.cs` | 63 |
 | `Invalidate` | `EntityQuery` | `void Invalidate()` | `YamaEngine/ECS/EntityComponentSystem.cs` | 699 |
 | `Invalidate` | `EntityQueryReal` | `void Invalidate()` | `YamaEngine/ECS/SystemBaseReal.cs` | 88 |
-| `InvalidateAll` | `EntityQueryCache` | `void InvalidateAll()` | `YamaEngine/ECS/EntityQueryCache.cs` | 197 |
-| `InvalidateAll` | `LayeredQueryCache` | `void InvalidateAll()` | `YamaEngine/ECS/EntityQueryCache.cs` | 439 |
+| `InvalidateAll` | `EntityQueryCache` | `void InvalidateAll()` | `YamaEngine/ECS/EntityQueryCache.cs` | 195 |
+| `InvalidateAll` | `LayeredQueryCache` | `void InvalidateAll()` | `YamaEngine/ECS/EntityQueryCache.cs` | 437 |
 | `IsActive` | `NavAgentComponent` | `bool IsActive` | `YamaEngine/ECS/NavComponents.cs` | 47 |
 | `IsActive` | `NavObstacleComponent` | `bool IsActive` | `YamaEngine/ECS/NavComponents.cs` | 66 |
 | `IsChecked` | `UIElementComponent` | `bool IsChecked` | `YamaEngine/ECS/UIComponents.cs` | 144 |
@@ -527,10 +527,10 @@
 | `LastExecutionTime` | `SystemScheduler` | `double LastExecutionTime` | `YamaEngine/ECS/SystemScheduler.cs` | 573 |
 | `LastUpdateTimeMs` | `SystemGroupReal` | `double LastUpdateTimeMs` | `YamaEngine/ECS/SystemBaseReal.cs` | 456 |
 | `Layer` | `TagComponent` | `int Layer` | `YamaEngine/ECS/EntityComponentSystem.cs` | 99 |
-| `LayerCount` | `LayeredQueryCache` | `int LayerCount` | `YamaEngine/ECS/EntityQueryCache.cs` | 405 |
+| `LayerCount` | `LayeredQueryCache` | `int LayerCount` | `YamaEngine/ECS/EntityQueryCache.cs` | 403 |
 | `LayerMask` | `TagComponent` | `uint LayerMask` | `YamaEngine/ECS/EntityComponentSystem.cs` | 100 |
-| `LayeredCache` | `QueryCacheManager` | `LayeredQueryCache LayeredCache` | `YamaEngine/ECS/EntityQueryCache.cs` | 503 |
-| `LayeredQueryCache` | `LayeredQueryCache` | `LayeredQueryCache(int maxSizePerLayer = 128)` | `YamaEngine/ECS/EntityQueryCache.cs` | 419 |
+| `LayeredCache` | `QueryCacheManager` | `LayeredQueryCache LayeredCache` | `YamaEngine/ECS/EntityQueryCache.cs` | 501 |
+| `LayeredQueryCache` | `LayeredQueryCache` | `LayeredQueryCache(int maxSizePerLayer = 128)` | `YamaEngine/ECS/EntityQueryCache.cs` | 417 |
 | `Length` | `ComponentDataAccessor` | `int Length` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 39 |
 | `Length` | `ComponentDataAccessor` | `int Length` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 149 |
 | `Length` | `ComponentDataAccessor` | `int Length` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 173 |
@@ -547,7 +547,7 @@
 | `Loop` | `Timeline` | `bool Loop` | `YamaEngine/ECS/WorldTimeSystem.cs` | 501 |
 | `Loop` | `TimelineComponent` | `bool Loop` | `YamaEngine/ECS/Components.cs` | 109 |
 | `Looping` | `ParticleEmitterComponent` | `bool Looping` | `YamaEngine/ECS/ParticleComponents.cs` | 56 |
-| `LruNode` | `EntityQueryCache` | `LinkedListNode<QueryDesc> LruNode` | `YamaEngine/ECS/EntityQueryCache.cs` | 308 |
+| `LruNode` | `EntityQueryCache` | `LinkedListNode<QueryDesc> LruNode` | `YamaEngine/ECS/EntityQueryCache.cs` | 306 |
 | `Mass` | `RigidbodyComponent` | `float Mass` | `YamaEngine/ECS/EntityComponentSystem.cs` | 93 |
 | `MatchesQuery` | `Archetype` | `bool MatchesQuery(ComponentType[] all, ComponentType[] any, ComponentType[] none)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 326 |
 | `MatchesQuery` | `ArchetypeReal` | `bool MatchesQuery(int[] allTypes, int[] anyTypes, int[] noneTypes)` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 541 |
@@ -555,14 +555,14 @@
 | `MaterialIndex` | `MeshComponent` | `int MaterialIndex` | `YamaEngine/ECS/EntityComponentSystem.cs` | 55 |
 | `Matrix` | `TransformComponent` | `Matrix4x4 Matrix` | `YamaEngine/ECS/EntityComponentSystem.cs` | 28 |
 | `MaxAcceleration` | `NavAgentComponent` | `float MaxAcceleration` | `YamaEngine/ECS/NavComponents.cs` | 26 |
-| `MaxCacheSize` | `EntityQueryCache` | `int MaxCacheSize` | `YamaEngine/ECS/EntityQueryCache.cs` | 43 |
+| `MaxCacheSize` | `EntityQueryCache` | `int MaxCacheSize` | `YamaEngine/ECS/EntityQueryCache.cs` | 42 |
 | `MaxDegreeOfParallelism` | `SystemScheduler` | `int MaxDegreeOfParallelism` | `YamaEngine/ECS/SystemScheduler.cs` | 57 |
 | `MaxDeltaTime` | `WorldReal` | `float MaxDeltaTime` | `YamaEngine/ECS/WorldManagementReal.cs` | 59 |
 | `MaxDeltaTime` | `WorldTimeSystem` | `float MaxDeltaTime` | `YamaEngine/ECS/WorldTimeSystem.cs` | 99 |
 | `MaxFrameTime` | `FrameTimeProfiler` | `float MaxFrameTime` | `YamaEngine/ECS/WorldTimeSystem.cs` | 618 |
 | `MaxLength` | `UIElementComponent` | `int MaxLength` | `YamaEngine/ECS/UIComponents.cs` | 149 |
 | `MaxParticles` | `ParticleEmitterComponent` | `int MaxParticles` | `YamaEngine/ECS/ParticleComponents.cs` | 29 |
-| `MaxSizePerLayer` | `LayeredQueryCache` | `int MaxSizePerLayer` | `YamaEngine/ECS/EntityQueryCache.cs` | 417 |
+| `MaxSizePerLayer` | `LayeredQueryCache` | `int MaxSizePerLayer` | `YamaEngine/ECS/EntityQueryCache.cs` | 415 |
 | `MaxSpeed` | `NavAgentComponent` | `float MaxSpeed` | `YamaEngine/ECS/NavComponents.cs` | 23 |
 | `MaxStepsPerFrame` | `FixedStepSimulationSystemGroup` | `int MaxStepsPerFrame` | `YamaEngine/ECS/ComponentSystemGroup.cs` | 323 |
 | `MaxValue` | `UIElementComponent` | `float MaxValue` | `YamaEngine/ECS/UIComponents.cs` | 139 |
@@ -571,9 +571,9 @@
 | `MinFrameTime` | `FrameTimeProfiler` | `float MinFrameTime` | `YamaEngine/ECS/WorldTimeSystem.cs` | 615 |
 | `MinValue` | `UIElementComponent` | `float MinValue` | `YamaEngine/ECS/UIComponents.cs` | 138 |
 | `Misses` | `GraphStats` | `long Misses` | `YamaEngine/ECS/ArchetypeGraph.cs` | 468 |
-| `Misses` | `QueryCacheStats` | `long Misses` | `YamaEngine/ECS/EntityQueryCache.cs` | 326 |
+| `Misses` | `QueryCacheStats` | `long Misses` | `YamaEngine/ECS/EntityQueryCache.cs` | 324 |
 | `MoveNext` | `ChunkIterator` | `bool MoveNext()` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 528 |
-| `Name` | `CacheEntryInfo` | `string Name` | `YamaEngine/ECS/EntityQueryCache.cs` | 375 |
+| `Name` | `CacheEntryInfo` | `string Name` | `YamaEngine/ECS/EntityQueryCache.cs` | 373 |
 | `Name` | `QueryDesc` | `string Name` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 309 |
 | `Name` | `SystemBase` | `abstract string Name` | `YamaEngine/ECS/EntityComponentSystem.cs` | 903 |
 | `Name` | `SystemBaseReal` | `string Name` | `YamaEngine/ECS/SystemBaseReal.cs` | 374 |
@@ -632,8 +632,8 @@
 | `Priority` | `SystemBaseReal` | `int Priority` | `YamaEngine/ECS/SystemBaseReal.cs` | 389 |
 | `Progress` | `Timeline` | `float Progress` | `YamaEngine/ECS/WorldTimeSystem.cs` | 508 |
 | `PushTime` | `WorldReal` | `void PushTime(float newTime)` | `YamaEngine/ECS/WorldManagementReal.cs` | 166 |
-| `Put` | `EntityQueryCache` | `void Put(QueryDesc desc, QueryResult result)` | `YamaEngine/ECS/EntityQueryCache.cs` | 127 |
-| `QueryCacheManager` | `QueryCacheManager` | `QueryCacheManager(ArchetypeManager archetypeManager)` | `YamaEngine/ECS/EntityQueryCache.cs` | 505 |
+| `Put` | `EntityQueryCache` | `void Put(QueryDesc desc, QueryResult result)` | `YamaEngine/ECS/EntityQueryCache.cs` | 125 |
+| `QueryCacheManager` | `QueryCacheManager` | `QueryCacheManager(ArchetypeManager archetypeManager)` | `YamaEngine/ECS/EntityQueryCache.cs` | 503 |
 | `QueryCount` | `ArchetypeQuerySystem` | `int QueryCount` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 45 |
 | `QueryDesc` | `QueryDesc` | `QueryDesc()` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 311 |
 | `Radius` | `DynamicNavObstacleComponent` | `float Radius` | `YamaEngine/ECS/NavComponents.cs` | 98 |
@@ -666,7 +666,7 @@
 | `Reset` | `FrameTimeProfiler` | `void Reset()` | `YamaEngine/ECS/WorldTimeSystem.cs` | 650 |
 | `Reset` | `Timeline` | `void Reset()` | `YamaEngine/ECS/WorldTimeSystem.cs` | 548 |
 | `ResetTime` | `WorldReal` | `void ResetTime()` | `YamaEngine/ECS/WorldManagementReal.cs` | 249 |
-| `Result` | `EntityQueryCache` | `QueryResult Result` | `YamaEngine/ECS/EntityQueryCache.cs` | 305 |
+| `Result` | `EntityQueryCache` | `QueryResult Result` | `YamaEngine/ECS/EntityQueryCache.cs` | 303 |
 | `ResultPath` | `PathRequestComponent` | `List<Vector3>? ResultPath` | `YamaEngine/ECS/NavComponents.cs` | 85 |
 | `Resume` | `WorldTimeSystem` | `void Resume()` | `YamaEngine/ECS/WorldTimeSystem.cs` | 232 |
 | `Right` | `TransformComponent` | `Vector3 Right` | `YamaEngine/ECS/EntityComponentSystem.cs` | 39 |
@@ -721,7 +721,7 @@
 | `StateMachineId` | `AnimatorStateComponent` | `Guid StateMachineId` | `YamaEngine/ECS/Components.cs` | 66 |
 | `Stats` | `ArchetypeGraph` | `GraphStats Stats` | `YamaEngine/ECS/ArchetypeGraph.cs` | 62 |
 | `Stats` | `EntityCommandBufferSystem` | `ECBStats Stats` | `YamaEngine/ECS/EntityCommandBufferSystem.cs` | 75 |
-| `Stats` | `EntityQueryCache` | `QueryCacheStats Stats` | `YamaEngine/ECS/EntityQueryCache.cs` | 61 |
+| `Stats` | `EntityQueryCache` | `QueryCacheStats Stats` | `YamaEngine/ECS/EntityQueryCache.cs` | 60 |
 | `Stats` | `EntitySparseSet` | `SparseSetStats Stats` | `YamaEngine/ECS/EntitySparseSet.cs` | 63 |
 | `Stats` | `SystemScheduler` | `SchedulerStats Stats` | `YamaEngine/ECS/SystemScheduler.cs` | 51 |
 | `StepMode` | `WorldReal` | `FixedStepMode StepMode` | `YamaEngine/ECS/WorldManagementReal.cs` | 53 |
@@ -784,14 +784,14 @@
 | `ToEntityArray` | `EntityQueryReal` | `EntityReal[] ToEntityArray()` | `YamaEngine/ECS/SystemBaseReal.cs` | 201 |
 | `ToEntityList` | `EntityQuery` | `List<Entity> ToEntityList()` | `YamaEngine/ECS/EntityComponentSystem.cs` | 798 |
 | `ToEntityList` | `EntityQueryReal` | `List<EntityReal> ToEntityList()` | `YamaEngine/ECS/SystemBaseReal.cs` | 221 |
-| `ToString` | `CacheEntryInfo` | `override string ToString()` | `YamaEngine/ECS/EntityQueryCache.cs` | 383 |
+| `ToString` | `CacheEntryInfo` | `override string ToString()` | `YamaEngine/ECS/EntityQueryCache.cs` | 381 |
 | `ToString` | `ComponentTypeReal` | `override string ToString()` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 44 |
 | `ToString` | `ECBStats` | `override string ToString()` | `YamaEngine/ECS/EntityCommandBufferSystem.cs` | 535 |
 | `ToString` | `Entity` | `override string ToString()` | `YamaEngine/ECS/EntityComponentSystem.cs` | 133 |
 | `ToString` | `EntityReal` | `override string ToString()` | `YamaEngine/ECS/EntityManagerReal.cs` | 63 |
 | `ToString` | `GraphStats` | `override string ToString()` | `YamaEngine/ECS/ArchetypeGraph.cs` | 478 |
 | `ToString` | `MigrationStep` | `override string ToString()` | `YamaEngine/ECS/ArchetypeGraph.cs` | 455 |
-| `ToString` | `QueryCacheStats` | `override string ToString()` | `YamaEngine/ECS/EntityQueryCache.cs` | 362 |
+| `ToString` | `QueryCacheStats` | `override string ToString()` | `YamaEngine/ECS/EntityQueryCache.cs` | 360 |
 | `ToString` | `QueryDesc` | `override string ToString()` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 363 |
 | `ToString` | `QueryResult` | `override string ToString()` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 413 |
 | `ToString` | `SchedulerStats` | `override string ToString()` | `YamaEngine/ECS/SystemScheduler.cs` | 599 |
@@ -799,8 +799,8 @@
 | `ToString` | `TimeSnapshot` | `override string ToString()` | `YamaEngine/ECS/WorldTimeSystem.cs` | 460 |
 | `ToTreeString` | `ComponentSystemGroup` | `string ToTreeString(int indent = 0)` | `YamaEngine/ECS/ComponentSystemGroup.cs` | 242 |
 | `TotalBuffersPlayed` | `ECBStats` | `long TotalBuffersPlayed` | `YamaEngine/ECS/EntityCommandBufferSystem.cs` | 533 |
-| `TotalCached` | `QueryCacheStats` | `long TotalCached` | `YamaEngine/ECS/EntityQueryCache.cs` | 335 |
-| `TotalClears` | `QueryCacheStats` | `long TotalClears` | `YamaEngine/ECS/EntityQueryCache.cs` | 347 |
+| `TotalCached` | `QueryCacheStats` | `long TotalCached` | `YamaEngine/ECS/EntityQueryCache.cs` | 333 |
+| `TotalClears` | `QueryCacheStats` | `long TotalClears` | `YamaEngine/ECS/EntityQueryCache.cs` | 345 |
 | `TotalCommandsPlayed` | `ECBStats` | `long TotalCommandsPlayed` | `YamaEngine/ECS/EntityCommandBufferSystem.cs` | 532 |
 | `TotalCommandsRecorded` | `ECBStats` | `long TotalCommandsRecorded` | `YamaEngine/ECS/EntityCommandBufferSystem.cs` | 531 |
 | `TotalComponentsAdded` | `SparseSetStats` | `long TotalComponentsAdded` | `YamaEngine/ECS/EntitySparseSet.cs` | 591 |
@@ -810,19 +810,19 @@
 | `TotalCreatedIds` | `SparseSetStats` | `long TotalCreatedIds` | `YamaEngine/ECS/EntitySparseSet.cs` | 589 |
 | `TotalDestroyed` | `SparseSetStats` | `long TotalDestroyed` | `YamaEngine/ECS/EntitySparseSet.cs` | 588 |
 | `TotalErrors` | `SchedulerStats` | `int TotalErrors` | `YamaEngine/ECS/SystemScheduler.cs` | 597 |
-| `TotalEvicted` | `QueryCacheStats` | `long TotalEvicted` | `YamaEngine/ECS/EntityQueryCache.cs` | 332 |
+| `TotalEvicted` | `QueryCacheStats` | `long TotalEvicted` | `YamaEngine/ECS/EntityQueryCache.cs` | 330 |
 | `TotalFrames` | `SchedulerStats` | `long TotalFrames` | `YamaEngine/ECS/SystemScheduler.cs` | 591 |
-| `TotalInvalidations` | `QueryCacheStats` | `long TotalInvalidations` | `YamaEngine/ECS/EntityQueryCache.cs` | 344 |
-| `TotalMatchTimeMs` | `QueryCacheStats` | `double TotalMatchTimeMs` | `YamaEngine/ECS/EntityQueryCache.cs` | 341 |
-| `TotalQueries` | `QueryCacheStats` | `long TotalQueries` | `YamaEngine/ECS/EntityQueryCache.cs` | 338 |
+| `TotalInvalidations` | `QueryCacheStats` | `long TotalInvalidations` | `YamaEngine/ECS/EntityQueryCache.cs` | 342 |
+| `TotalMatchTimeMs` | `QueryCacheStats` | `double TotalMatchTimeMs` | `YamaEngine/ECS/EntityQueryCache.cs` | 339 |
+| `TotalQueries` | `QueryCacheStats` | `long TotalQueries` | `YamaEngine/ECS/EntityQueryCache.cs` | 336 |
 | `TotalSystemUpdates` | `SchedulerStats` | `int TotalSystemUpdates` | `YamaEngine/ECS/SystemScheduler.cs` | 594 |
-| `TotalWarmups` | `QueryCacheStats` | `long TotalWarmups` | `YamaEngine/ECS/EntityQueryCache.cs` | 350 |
+| `TotalWarmups` | `QueryCacheStats` | `long TotalWarmups` | `YamaEngine/ECS/EntityQueryCache.cs` | 348 |
 | `TrackedTypes` | `ChangeFilteredQuery` | `IReadOnlyCollection<int> TrackedTypes` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 623 |
 | `TransferEntity` | `WorldSystemManager` | `EntityReal TransferEntity(WorldReal sourceWorld, EntityReal sourceEntity, WorldReal destWorld)` | `YamaEngine/ECS/WorldManagementReal.cs` | 448 |
 | `TriangleCount` | `MeshComponent` | `int TriangleCount` | `YamaEngine/ECS/EntityComponentSystem.cs` | 50 |
 | `TriggerTime` | `WorldTimeSystem` | `float TriggerTime` | `YamaEngine/ECS/WorldTimeSystem.cs` | 421 |
 | `Triggers` | `AnimatorStateComponent` | `HashSet<string> Triggers` | `YamaEngine/ECS/Components.cs` | 90 |
-| `TryGet` | `EntityQueryCache` | `bool TryGet(QueryDesc desc, out QueryResult result)` | `YamaEngine/ECS/EntityQueryCache.cs` | 91 |
+| `TryGet` | `EntityQueryCache` | `bool TryGet(QueryDesc desc, out QueryResult result)` | `YamaEngine/ECS/EntityQueryCache.cs` | 89 |
 | `TryGet` | `OptionalComponentDataAccessor` | `bool TryGet(out ComponentDataAccessor<T> accessor)` | `YamaEngine/ECS/ComponentDataAccessor.cs` | 266 |
 | `Type` | `ComponentType` | `readonly Type Type` | `YamaEngine/ECS/EntityComponentSystem.cs` | 143 |
 | `Type` | `ComponentTypeReal` | `readonly Type Type` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 26 |
@@ -842,7 +842,7 @@
 | `Update` | `ParallelSystemBase` | `sealed override void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 1049 |
 | `Update` | `ParallelSystemBase` | `sealed override void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 1088 |
 | `Update` | `ParallelSystemBase` | `sealed override void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 1128 |
-| `Update` | `QueryCacheManager` | `void Update()` | `YamaEngine/ECS/EntityQueryCache.cs` | 515 |
+| `Update` | `QueryCacheManager` | `void Update()` | `YamaEngine/ECS/EntityQueryCache.cs` | 513 |
 | `Update` | `SystemBase` | `abstract void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 907 |
 | `Update` | `SystemGroup` | `void Update(float dt, EntityComponentSystem ecs)` | `YamaEngine/ECS/EntityComponentSystem.cs` | 928 |
 | `Update` | `SystemGroupReal` | `void Update(float dt, WorldReal world)` | `YamaEngine/ECS/SystemBaseReal.cs` | 489 |
@@ -858,13 +858,13 @@
 | `Value` | `T1Like` | `T Value` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 508 |
 | `Velocity` | `NavAgentComponent` | `Vector3 Velocity` | `YamaEngine/ECS/NavComponents.cs` | 38 |
 | `Version` | `ArchetypeManager` | `ulong Version` | `YamaEngine/ECS/ArchetypeECSReal.cs` | 655 |
-| `Version` | `CacheEntryInfo` | `ulong Version` | `YamaEngine/ECS/EntityQueryCache.cs` | 377 |
-| `Version` | `EntityQueryCache` | `ulong Version` | `YamaEngine/ECS/EntityQueryCache.cs` | 306 |
+| `Version` | `CacheEntryInfo` | `ulong Version` | `YamaEngine/ECS/EntityQueryCache.cs` | 375 |
+| `Version` | `EntityQueryCache` | `ulong Version` | `YamaEngine/ECS/EntityQueryCache.cs` | 304 |
 | `Version` | `EntityReal` | `readonly uint Version` | `YamaEngine/ECS/EntityManagerReal.cs` | 31 |
 | `Version` | `EntityRecord` | `uint Version` | `YamaEngine/ECS/EntityManagerReal.cs` | 72 |
 | `Version` | `QueryResult` | `ulong Version` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 405 |
 | `VertexCount` | `MeshComponent` | `int VertexCount` | `YamaEngine/ECS/EntityComponentSystem.cs` | 51 |
-| `Warmup` | `EntityQueryCache` | `void Warmup(IEnumerable<QueryDesc> queries, Func<QueryDesc, QueryResult> factory)` | `YamaEngine/ECS/EntityQueryCache.cs` | 240 |
+| `Warmup` | `EntityQueryCache` | `void Warmup(IEnumerable<QueryDesc> queries, Func<QueryDesc, QueryResult> factory)` | `YamaEngine/ECS/EntityQueryCache.cs` | 238 |
 | `Where` | `ChunkIteratorExtensions` | `static ChunkFilter Where(this ComponentChunkIterator iterator,` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 767 |
 | `WithIndex` | `ChunkIteratorExtensions` | `static IndexedChunkIterator WithIndex(this ComponentChunkIterator iterator)` | `YamaEngine/ECS/ComponentChunkIterator.cs` | 783 |
 | `WithName` | `QueryDescBuilder` | `QueryDescBuilder WithName(string name)` | `YamaEngine/ECS/ArchetypeQuerySystem.cs` | 482 |

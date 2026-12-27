@@ -10,7 +10,7 @@
 | C# 文件 | 17 |
 | 类型声明 | 250 |
 | 公开/受保护成员 | 2152 |
-| 源码行数 | 20818 |
+| 源码行数 | 20815 |
 | 命名空间 | 2 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 8.61 |
@@ -34,7 +34,7 @@
 | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1707 | 5 | 98 |
 | `YamaEngine/Vulkan/VulkanPipelineCache.cs` | 1427 | 18 | 107 |
 | `YamaEngine/Vulkan/VulkanShaderManager.cs` | 1193 | 22 | 124 |
-| `YamaEngine/Vulkan/VulkanSyncManager.cs` | 1130 | 18 | 128 |
+| `YamaEngine/Vulkan/VulkanSyncManager.cs` | 1127 | 18 | 128 |
 | `YamaEngine/Vulkan/VulkanQueryPool.cs` | 1095 | 19 | 104 |
 | `YamaEngine/Vulkan/VulkanResources.cs` | 1092 | 8 | 69 |
 | `YamaEngine/Vulkan/VulkanDescriptors.cs` | 824 | 6 | 33 |
@@ -54,7 +54,7 @@
 - `YamaEngine/Vulkan/VulkanCommandList.cs` — 1707 行
 - `YamaEngine/Vulkan/VulkanPipelineCache.cs` — 1427 行
 - `YamaEngine/Vulkan/VulkanShaderManager.cs` — 1193 行
-- `YamaEngine/Vulkan/VulkanSyncManager.cs` — 1130 行
+- `YamaEngine/Vulkan/VulkanSyncManager.cs` — 1127 行
 - `YamaEngine/Vulkan/VulkanQueryPool.cs` — 1095 行
 - `YamaEngine/Vulkan/VulkanResources.cs` — 1092 行
 
@@ -331,12 +331,12 @@
 | `FrameFenceManager` | `class` | 7 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 390 |
 | `SwapchainSemaphoreManager` | `class` | 6 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 454 |
 | `SubmitInfoBuilder` | `class` | 8 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 495 |
-| `VulkanSyncManager` | `class` | 28 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 582 |
-| `BarrierHelper` | `class` | 8 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 765 |
-| `VulkanEventManager` | `class` | 7 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 883 |
-| `SyncStrategy` | `enum` | 0 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 951 |
-| `SyncConfig` | `class` | 5 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 964 |
-| `SyncMonitor` | `class` | 4 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 977 |
-| `SyncDebugger` | `class` | 6 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 1025 |
-| `SyncManagerVersion` | `class` | 2 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 1078 |
-| `SyncManagerTestStub` | `class` | 3 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 1117 |
+| `VulkanSyncManager` | `class` | 28 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 579 |
+| `BarrierHelper` | `class` | 8 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 762 |
+| `VulkanEventManager` | `class` | 7 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 880 |
+| `SyncStrategy` | `enum` | 0 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 948 |
+| `SyncConfig` | `class` | 5 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 961 |
+| `SyncMonitor` | `class` | 4 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 974 |
+| `SyncDebugger` | `class` | 6 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 1022 |
+| `SyncManagerVersion` | `class` | 2 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 1075 |
+| `SyncManagerTestStub` | `class` | 3 | `YamaEngine/Vulkan/VulkanSyncManager.cs` | 1114 |

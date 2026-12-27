@@ -774,7 +774,6 @@ namespace YamaEngine.Networking
     {
         private readonly Dictionary<int, RingBuffer<EntitySnapshot>> _buffers = new();
         private float _interpDelay = 0.1f;
-        private float _maxBufferTime = 1.0f;
         private float _maxExtrapolationTime = 0.5f;
         private bool _extrapolationEnabled = true;
         private const int BufferCapacity = 64;

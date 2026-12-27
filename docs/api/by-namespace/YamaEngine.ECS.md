@@ -107,10 +107,10 @@
 | `EntityManagerReal` | `class` | 24 | `YamaEngine/ECS/EntityManagerReal.cs` | 94 |
 | `QueryDescription` | `class` | 6 | `YamaEngine/ECS/EntityManagerReal.cs` | 607 |
 | `EntityQueryCache` | `class` | 19 | `YamaEngine/ECS/EntityQueryCache.cs` | 30 |
-| `QueryCacheStats` | `class` | 13 | `YamaEngine/ECS/EntityQueryCache.cs` | 320 |
-| `CacheEntryInfo` | `struct` | 8 | `YamaEngine/ECS/EntityQueryCache.cs` | 373 |
-| `LayeredQueryCache` | `class` | 8 | `YamaEngine/ECS/EntityQueryCache.cs` | 398 |
-| `QueryCacheManager` | `class` | 7 | `YamaEngine/ECS/EntityQueryCache.cs` | 491 |
+| `QueryCacheStats` | `class` | 13 | `YamaEngine/ECS/EntityQueryCache.cs` | 318 |
+| `CacheEntryInfo` | `struct` | 8 | `YamaEngine/ECS/EntityQueryCache.cs` | 371 |
+| `LayeredQueryCache` | `class` | 8 | `YamaEngine/ECS/EntityQueryCache.cs` | 396 |
+| `QueryCacheManager` | `class` | 7 | `YamaEngine/ECS/EntityQueryCache.cs` | 489 |
 | `EntitySparseSet` | `class` | 22 | `YamaEngine/ECS/EntitySparseSet.cs` | 36 |
 | `IComponentStorage` | `interface` | 0 | `YamaEngine/ECS/EntitySparseSet.cs` | 486 |
 | `ComponentStorage` | `class` | 9 | `YamaEngine/ECS/EntitySparseSet.cs` | 497 |

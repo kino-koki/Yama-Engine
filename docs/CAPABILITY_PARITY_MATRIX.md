@@ -33,8 +33,8 @@
 | `ScriptingLanguages` | `Scripting`, `VisualScript`, `CodeEditing` | 12 | 18 | 20493 | 1978 | 0 | `executed` |
 | `NativeExtension` | `PluginSystem`, `DCC`, `Projects` | 25 | 7 | 7768 | 1879 | 126 | `executed` |
 | `Dedicated2D` | `Cel2D`, `UI` | 46 | 50 | 14384 | 3342 | 0 | `executed` |
-| `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 72 | 97103 | 21888 | 3069 | `executed` |
-| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 71 | 86816 | 22175 | 3069 | `executed` |
+| `3DRendering` | `Rendering`, `RHI`, `Vulkan`, `MicroCluster` | 292 | 72 | 97103 | 21885 | 3069 | `executed` |
+| `RendererVariants` | `Rendering`, `Vulkan`, `Platform` | 282 | 71 | 86816 | 22172 | 3069 | `executed` |
 | `ShaderAuthoring` | `Rendering`, `Scripting` | 217 | 66 | 73952 | 16662 | 3069 | `executed` |
 | `AnimationEditor` | `Animation`, `Skinning`, `Character` | 43 | 20 | 23750 | 4306 | 43 | `executed` |
 | `Physics3D2D` | `Physics`, `Reality` | 100 | 71 | 48596 | 10124 | 768 | `executed` |
@@ -43,7 +43,7 @@
 | `Internationalization` | `Localization` | 19 | 5 | 4107 | 1858 | 0 | `executed` |
 | `ProfilerDebugger` | `Diagnostics`, `Testing` | 32 | 8 | 6360 | 1574 | 3545 | `executed` |
 | `MultiplayerNetworking` | `Network` | 13 | 18 | 20481 | 2216 | 0 | `executed` |
-| `CrossPlatformEditor` | `Editor`, `Platform`, `Input` | 45 | 16 | 33854 | 4180 | 3391 | `executed` |
+| `CrossPlatformEditor` | `Editor`, `Platform`, `Input` | 45 | 16 | 33852 | 4180 | 3391 | `executed` |
 | `XRTools` | `Platform`, `RHI` | 37 | 4 | 12805 | 3113 | 0 | `executed` |
 | `ExportAndPackaging` | `Build`, `Assets`, `Memory` | 83 | 19 | 32539 | 8842 | 0 | `executed` |
 | `AssetAndContentTools` | `Assets`, `Modeling`, `Particles`, `DataSystem` | 94 | 29 | 39084 | 11312 | 0 | `executed` |

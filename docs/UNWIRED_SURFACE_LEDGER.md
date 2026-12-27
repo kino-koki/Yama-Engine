@@ -265,3 +265,33 @@ run 609 报 `AssetDatabase.OnAssetUpdated` 为 CS0414（公共事件只在 `Disp
 第 14 批后累计 **14 批 / 139 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误），
 含 **2 处真实功能接回**（查询缓存失效、OnAssetUpdated 事件）。注解上限 10 条/run、
 日志正文 403，剩余总量仍不静态估计；继续按 run 推进，不提前宣告清零。
+
+## 第 15 批（run 613）：自引入编译错误的真修 + 5 条新警告
+
+### 先认错：第 14 批漏删赋值导致 Build 红
+
+`SubmitInfoBuilder._useTimeline` 被判 CS0414 后，第 14 批删了字段声明，但当时
+上下文 grep 用了 `hits[:6]` 截断，漏看 513/528/571 三处赋值，run 613 报 6 条
+重复 CS0103（`The name '_useTimeline' does not exist`）。本轮删掉三处赋值真修：
+`AddWaitTimeline` / `AddSignalTimeline` / `Clear` 删后仍有其它语句，无空方法。
+**教训已固化**：删除多变量/字段前必须取全量出现，不能截断抽样。
+
+同文件 256 行起的 `_useTimeline`（另一类的成员，有 `UseTimeline` 属性与 6 处真实读取）
+未动；`EntityQueryCache.cs` 495 行 `QueryCacheManager._disposed` 同理未动。
+
+### 本批 5 条新 CS0414（另 6 条注解是同一编译错误的重复占位）
+
+| 位置（run 613 行号） | 字段 | 处置 / 剩余缺口 |
+| --- | --- | --- |
+| `Networking/NetworkReplication.cs:777` | `SnapshotInterpolator._maxBufferTime` | 纯声明删除；同伴 `_interpDelay`/`_maxExtrapolationTime` 均有属性在用，不动。快照缓冲上限未接 |
+| `Editor/Panels/TerrainEditorPanel.cs:70` | `_brushPreviewDirty` | 声明 + `BindTerrain` 赋值删除；笔刷预览脏标记未接 |
+| `Audio/AudioMixer.cs:119` | `VoiceChatManager._frameSize` | 多变量声明中只去掉 `_frameSize = 480`；`_sampleRate` 由 `SampleRate` 属性在用，保留。语音帧大小配置未接 |
+| `Network/NetworkDebugSystem.cs:344` | `NetworkConditionSimulator._bytesSentThisSecond` | 声明 + 两处清零赋值删除；带宽窗口只按时间推进，字节计数未接 |
+| `ECS/EntityQueryCache.cs:40` | `EntityQueryCache._disposed` | 声明 + Dispose 内赋值删除（lock 块仍有两行 Clear）；释放标志未读 |
+
+## 进度口径（更新）
+
+第 15 批后累计 **15 批 / 144 条**云端逐条实证警告已处置，另有 **2 条自引入编译错误**
+真修（第 9 批的 `Buffer.MemoryCopy`、本批的漏删赋值），含 2 处真实功能接回。
+注解上限 10 条/run 且编译错误会重复占位，单批有效推进量可能低于 10；
+剩余总量仍不静态估计，不提前宣告清零。

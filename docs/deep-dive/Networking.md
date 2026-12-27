@@ -10,7 +10,7 @@
 | C# 文件 | 3 |
 | 类型声明 | 98 |
 | 公开/受保护成员 | 820 |
-| 源码行数 | 6976 |
+| 源码行数 | 6975 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 10 |
 | 平均成员/类型 | 8.37 |
@@ -27,13 +27,13 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Networking/NetworkReplication.cs` | 2490 | 30 | 231 |
+| `YamaEngine/Networking/NetworkReplication.cs` | 2489 | 30 | 231 |
 | `YamaEngine/Networking/NetworkSystem.cs` | 2323 | 17 | 215 |
 | `YamaEngine/Networking/OnlineSubsystem.cs` | 2163 | 51 | 374 |
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Networking/NetworkReplication.cs` — 2490 行
+- `YamaEngine/Networking/NetworkReplication.cs` — 2489 行
 - `YamaEngine/Networking/NetworkSystem.cs` — 2323 行
 - `YamaEngine/Networking/OnlineSubsystem.cs` — 2163 行
 
@@ -79,22 +79,22 @@
 | `NetworkClock` | `class` | 17 | `YamaEngine/Networking/NetworkReplication.cs` | 572 |
 | `EntitySnapshot` | `struct` | 7 | `YamaEngine/Networking/NetworkReplication.cs` | 750 |
 | `SnapshotInterpolator` | `class` | 9 | `YamaEngine/Networking/NetworkReplication.cs` | 773 |
-| `PredictedMove` | `struct` | 6 | `YamaEngine/Networking/NetworkReplication.cs` | 931 |
-| `ClientPredictionSystem` | `class` | 8 | `YamaEngine/Networking/NetworkReplication.cs` | 951 |
-| `HitboxSnapshot` | `struct` | 5 | `YamaEngine/Networking/NetworkReplication.cs` | 1055 |
-| `LagCompensator` | `class` | 4 | `YamaEngine/Networking/NetworkReplication.cs` | 1073 |
-| `DeltaCompressor` | `class` | 2 | `YamaEngine/Networking/NetworkReplication.cs` | 1180 |
-| `ConnectionManager` | `class` | 9 | `YamaEngine/Networking/NetworkReplication.cs` | 1303 |
-| `RoomState` | `enum` | 0 | `YamaEngine/Networking/NetworkReplication.cs` | 1420 |
-| `NetworkRoom` | `class` | 15 | `YamaEngine/Networking/NetworkReplication.cs` | 1423 |
-| `LobbySystem` | `class` | 9 | `YamaEngine/Networking/NetworkReplication.cs` | 1476 |
-| `TransportStats` | `struct` | 5 | `YamaEngine/Networking/NetworkReplication.cs` | 1564 |
-| `INetworkTransport` | `interface` | 0 | `YamaEngine/Networking/NetworkReplication.cs` | 1586 |
-| `TransportEventType` | `enum` | 0 | `YamaEngine/Networking/NetworkReplication.cs` | 1614 |
-| `TransportEvent` | `struct` | 5 | `YamaEngine/Networking/NetworkReplication.cs` | 1617 |
-| `EnetTransportStub` | `class` | 17 | `YamaEngine/Networking/NetworkReplication.cs` | 1638 |
-| `ServerInputQueue` | `class` | 11 | `YamaEngine/Networking/NetworkReplication.cs` | 1771 |
-| `NetworkReplicationSystem` | `class` | 33 | `YamaEngine/Networking/NetworkReplication.cs` | 1874 |
+| `PredictedMove` | `struct` | 6 | `YamaEngine/Networking/NetworkReplication.cs` | 930 |
+| `ClientPredictionSystem` | `class` | 8 | `YamaEngine/Networking/NetworkReplication.cs` | 950 |
+| `HitboxSnapshot` | `struct` | 5 | `YamaEngine/Networking/NetworkReplication.cs` | 1054 |
+| `LagCompensator` | `class` | 4 | `YamaEngine/Networking/NetworkReplication.cs` | 1072 |
+| `DeltaCompressor` | `class` | 2 | `YamaEngine/Networking/NetworkReplication.cs` | 1179 |
+| `ConnectionManager` | `class` | 9 | `YamaEngine/Networking/NetworkReplication.cs` | 1302 |
+| `RoomState` | `enum` | 0 | `YamaEngine/Networking/NetworkReplication.cs` | 1419 |
+| `NetworkRoom` | `class` | 15 | `YamaEngine/Networking/NetworkReplication.cs` | 1422 |
+| `LobbySystem` | `class` | 9 | `YamaEngine/Networking/NetworkReplication.cs` | 1475 |
+| `TransportStats` | `struct` | 5 | `YamaEngine/Networking/NetworkReplication.cs` | 1563 |
+| `INetworkTransport` | `interface` | 0 | `YamaEngine/Networking/NetworkReplication.cs` | 1585 |
+| `TransportEventType` | `enum` | 0 | `YamaEngine/Networking/NetworkReplication.cs` | 1613 |
+| `TransportEvent` | `struct` | 5 | `YamaEngine/Networking/NetworkReplication.cs` | 1616 |
+| `EnetTransportStub` | `class` | 17 | `YamaEngine/Networking/NetworkReplication.cs` | 1637 |
+| `ServerInputQueue` | `class` | 11 | `YamaEngine/Networking/NetworkReplication.cs` | 1770 |
+| `NetworkReplicationSystem` | `class` | 33 | `YamaEngine/Networking/NetworkReplication.cs` | 1873 |
 | `PacketType` | `enum` | 0 | `YamaEngine/Networking/NetworkSystem.cs` | 32 |
 | `ReplicationFlags` | `enum` | 0 | `YamaEngine/Networking/NetworkSystem.cs` | 57 |
 | `NetMode` | `enum` | 0 | `YamaEngine/Networking/NetworkSystem.cs` | 74 |

@@ -341,7 +341,6 @@ namespace YamaEngine.Network
 
         private SimulationConfig _config = new SimulationConfig();
         private readonly Random _random = new Random();
-        private long _bytesSentThisSecond;
         private DateTime _bandwidthWindowStart = DateTime.UtcNow;
 
         /// <summary>当前模拟配置。</summary>
@@ -415,7 +414,6 @@ namespace YamaEngine.Network
             double elapsed = (DateTime.UtcNow - _bandwidthWindowStart).TotalSeconds;
             if (elapsed >= 1.0)
             {
-                _bytesSentThisSecond = 0;
                 _bandwidthWindowStart = DateTime.UtcNow;
             }
         }
@@ -423,7 +421,6 @@ namespace YamaEngine.Network
         /// <summary>重置带宽窗口。</summary>
         public void ResetBandwidthWindow()
         {
-            _bytesSentThisSecond = 0;
             _bandwidthWindowStart = DateTime.UtcNow;
         }
 

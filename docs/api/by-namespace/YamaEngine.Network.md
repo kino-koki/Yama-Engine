@@ -39,9 +39,9 @@
 | `LogEntry` | `class` | 19 | `YamaEngine/Network/NetworkDebugSystem.cs` | 200 |
 | `NetworkConditionSimulator` | `class` | 0 | `YamaEngine/Network/NetworkDebugSystem.cs` | 321 |
 | `SimulationConfig` | `class` | 18 | `YamaEngine/Network/NetworkDebugSystem.cs` | 324 |
-| `NetworkConsole` | `class` | 7 | `YamaEngine/Network/NetworkDebugSystem.cs` | 456 |
-| `NetworkVisualizer` | `class` | 10 | `YamaEngine/Network/NetworkDebugSystem.cs` | 702 |
-| `NetworkProfilerBridge` | `class` | 8 | `YamaEngine/Network/NetworkDebugSystem.cs` | 862 |
+| `NetworkConsole` | `class` | 7 | `YamaEngine/Network/NetworkDebugSystem.cs` | 453 |
+| `NetworkVisualizer` | `class` | 10 | `YamaEngine/Network/NetworkDebugSystem.cs` | 699 |
+| `NetworkProfilerBridge` | `class` | 8 | `YamaEngine/Network/NetworkDebugSystem.cs` | 859 |
 | `NetworkFrameType` | `enum` | 0 | `YamaEngine/Network/NetworkFramingReal.cs` | 30 |
 | `ChannelId` | `enum` | 0 | `YamaEngine/Network/NetworkFramingReal.cs` | 51 |
 | `NetworkFrameHeader` | `struct` | 13 | `YamaEngine/Network/NetworkFramingReal.cs` | 79 |

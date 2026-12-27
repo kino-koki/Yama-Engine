@@ -11,7 +11,7 @@
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
 | 带 XML/行注释的类型 | 192 |
-| 源码行数（含注释与空行） | 26861 |
+| 源码行数（含注释与空行） | 26858 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -406,7 +406,7 @@
 
 ### 源文件 `YamaEngine/Network/NetworkDebugSystem.cs`
 
-该文件 927 行；下列 8 个类型声明。
+该文件 924 行；下列 8 个类型声明。
 文件级 using（9）：`System`, `System.Collections.Concurrent`, `System.Collections.Generic`, `System.Diagnostics`, `System.Linq`, `System.Numerics`, `System.Text`, `System.Threading`, `YamaEngine.Config.LogLevel = LogLevel`
 
 #### `YamaEngine.Network.NetworkStats`
@@ -515,24 +515,24 @@
 | `float PacketLossRate` | 333 | summary>丢包率 (0~1)。</summary> |
 | `float BandwidthLimitBps` | 336 | summary>上行带宽限制 (字节/秒), 0=无限制。</summary> |
 | `bool IsEnabled` | 339 | summary>是否启用模拟。</summary> |
-| `SimulationConfig Config` | 348 | summary>当前模拟配置。</summary> |
-| `bool IsEnabled` | 351 | summary>是否启用模拟。</summary> |
-| `static readonly SimulationConfig Perfect = new SimulationConfig` | 354 | summary>预设条件。</summary> |
-| `static readonly SimulationConfig Good3G = new SimulationConfig` | 357 |  |
-| `static readonly SimulationConfig Poor3G = new SimulationConfig` | 360 |  |
-| `static readonly SimulationConfig EdgeCase = new SimulationConfig` | 363 |  |
-| `void SetConfig(SimulationConfig config)` | 367 | summary>设置模拟配置。</summary> |
-| `void SetEnabled(bool enabled)` | 373 | summary>启用/禁用模拟。</summary> |
-| `void ApplyPreset(SimulationConfig preset)` | 376 | summary>使用预设配置。</summary> |
-| `float SimulateSendDelay()` | 388 | summary> |
-| `bool ShouldDrop()` | 404 | summary>检查是否应该丢弃包。</summary> |
-| `void ResetBandwidthWindow()` | 424 | summary>重置带宽窗口。</summary> |
-| `string GetDescription()` | 431 | summary>获取模拟条件描述。</summary> |
+| `SimulationConfig Config` | 347 | summary>当前模拟配置。</summary> |
+| `bool IsEnabled` | 350 | summary>是否启用模拟。</summary> |
+| `static readonly SimulationConfig Perfect = new SimulationConfig` | 353 | summary>预设条件。</summary> |
+| `static readonly SimulationConfig Good3G = new SimulationConfig` | 356 |  |
+| `static readonly SimulationConfig Poor3G = new SimulationConfig` | 359 |  |
+| `static readonly SimulationConfig EdgeCase = new SimulationConfig` | 362 |  |
+| `void SetConfig(SimulationConfig config)` | 366 | summary>设置模拟配置。</summary> |
+| `void SetEnabled(bool enabled)` | 372 | summary>启用/禁用模拟。</summary> |
+| `void ApplyPreset(SimulationConfig preset)` | 375 | summary>使用预设配置。</summary> |
+| `float SimulateSendDelay()` | 387 | summary> |
+| `bool ShouldDrop()` | 403 | summary>检查是否应该丢弃包。</summary> |
+| `void ResetBandwidthWindow()` | 422 | summary>重置带宽窗口。</summary> |
+| `string GetDescription()` | 428 | summary>获取模拟条件描述。</summary> |
 
 #### `YamaEngine.Network.NetworkConsole`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:456`
+- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:453`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Network`
@@ -540,18 +540,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static NetworkConsole Instance` | 462 | summary>单例。</summary> |
-| `NetworkStats Stats` | 469 | summary>网络统计。</summary> |
-| `NetworkConditionSimulator Simulator` | 472 | summary>网络模拟器。</summary> |
-| `bool IsTraceEnabled` | 475 | summary>是否启用追踪。</summary> |
-| `event Action<string, string>? OnCommandExecuted` | 478 | summary>命令执行事件。</summary> |
-| `string ExecuteCommand(string command)` | 483 | summary>执行控制台命令。</summary> |
-| `void Update(float deltaTime)` | 689 | summary>每帧更新统计。</summary> |
+| `static NetworkConsole Instance` | 459 | summary>单例。</summary> |
+| `NetworkStats Stats` | 466 | summary>网络统计。</summary> |
+| `NetworkConditionSimulator Simulator` | 469 | summary>网络模拟器。</summary> |
+| `bool IsTraceEnabled` | 472 | summary>是否启用追踪。</summary> |
+| `event Action<string, string>? OnCommandExecuted` | 475 | summary>命令执行事件。</summary> |
+| `string ExecuteCommand(string command)` | 480 | summary>执行控制台命令。</summary> |
+| `void Update(float deltaTime)` | 686 | summary>每帧更新统计。</summary> |
 
 #### `YamaEngine.Network.NetworkVisualizer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:702`
+- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:699`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Network`
@@ -559,21 +559,21 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `IReadOnlyList<float> RTTHistory` | 711 | summary>RTT 历史数据。</summary> |
-| `IReadOnlyList<float> SendBandwidthHistory` | 714 | summary>上行带宽历史。</summary> |
-| `IReadOnlyList<float> RecvBandwidthHistory` | 717 | summary>下行带宽历史。</summary> |
-| `IReadOnlyList<float> LossHistory` | 720 | summary>丢包率历史。</summary> |
-| `int MaxHistorySize` | 723 | summary>最大历史数据点数。</summary> |
-| `void Sample(float rttMs, float sendBw, float recvBw, float lossRate)` | 730 | summary>采样当前数据。</summary> |
-| `string GenerateRTTChart(int width = 60, int height = 10)` | 749 | summary>生成 ASCII 延迟图。</summary> |
-| `string GenerateBandwidthChart(int width = 60, int height = 10)` | 782 | summary>生成 ASCII 带宽图。</summary> |
-| `string GenerateConnectionSummary()` | 819 | summary>生成连接状态摘要。</summary> |
-| `void ClearHistory()` | 846 | summary>清空历史数据。</summary> |
+| `IReadOnlyList<float> RTTHistory` | 708 | summary>RTT 历史数据。</summary> |
+| `IReadOnlyList<float> SendBandwidthHistory` | 711 | summary>上行带宽历史。</summary> |
+| `IReadOnlyList<float> RecvBandwidthHistory` | 714 | summary>下行带宽历史。</summary> |
+| `IReadOnlyList<float> LossHistory` | 717 | summary>丢包率历史。</summary> |
+| `int MaxHistorySize` | 720 | summary>最大历史数据点数。</summary> |
+| `void Sample(float rttMs, float sendBw, float recvBw, float lossRate)` | 727 | summary>采样当前数据。</summary> |
+| `string GenerateRTTChart(int width = 60, int height = 10)` | 746 | summary>生成 ASCII 延迟图。</summary> |
+| `string GenerateBandwidthChart(int width = 60, int height = 10)` | 779 | summary>生成 ASCII 带宽图。</summary> |
+| `string GenerateConnectionSummary()` | 816 | summary>生成连接状态摘要。</summary> |
+| `void ClearHistory()` | 843 | summary>清空历史数据。</summary> |
 
 #### `YamaEngine.Network.NetworkProfilerBridge`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:862`
+- 声明位置：`YamaEngine/Network/NetworkDebugSystem.cs:859`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Network`
@@ -581,14 +581,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static NetworkProfilerBridge Instance` | 868 | summary>单例。</summary> |
-| `NetworkStats Stats` | 875 | summary>网络统计。</summary> |
-| `NetworkVisualizer Visualizer` | 878 | summary>可视化器。</summary> |
-| `bool IsProfiling` | 881 | summary>是否正在分析。</summary> |
-| `void StartProfiling()` | 886 | summary>开始分析。</summary> |
-| `void StopProfiling()` | 894 | summary>停止分析。</summary> |
-| `void Sample(float rtt, float sendBw, float recvBw, float lossRate)` | 900 | summary>每帧采样。</summary> |
-| `string GenerateReport()` | 908 | summary>生成完整报告。</summary> |
+| `static NetworkProfilerBridge Instance` | 865 | summary>单例。</summary> |
+| `NetworkStats Stats` | 872 | summary>网络统计。</summary> |
+| `NetworkVisualizer Visualizer` | 875 | summary>可视化器。</summary> |
+| `bool IsProfiling` | 878 | summary>是否正在分析。</summary> |
+| `void StartProfiling()` | 883 | summary>开始分析。</summary> |
+| `void StopProfiling()` | 891 | summary>停止分析。</summary> |
+| `void Sample(float rtt, float sendBw, float recvBw, float lossRate)` | 897 | summary>每帧采样。</summary> |
+| `string GenerateReport()` | 905 | summary>生成完整报告。</summary> |
 
 ### 源文件 `YamaEngine/Network/NetworkFramingReal.cs`
 
