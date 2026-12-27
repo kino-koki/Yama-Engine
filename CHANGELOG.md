@@ -5,6 +5,22 @@
 
 ## [Unreleased]
 
+### 重构：CLI 共享基建 + 流式哈希（功能不丢）
+
+- PR #182（合并 `930fde4e`，云端 `Build & Verify` 绿灯）：新增 `YamaCLI/CliSupport.cs`，
+  收拢 export / cook / scene 三份重复的参数与平台校验、项目与输出目录守卫、
+  确定性文件收集、SHA256、清单写出与 `runtimeReady` 诚实标注；三个命令只留业务语义。
+  `scripts/verify_package.py` 合并公共校验、收敛自测样板。
+- 性能：旧实现 `File.ReadAllBytes` 算哈希 + `File.Copy` 再读一遍，改为 1 MB 缓冲的
+  `IncrementalHash` 流式哈希，export 走单遍「边拷边算」；验收脚本一次读取同时得
+  hash 与字节数；cook 的 `AssetDatabase` 改 try/finally 统一释放。
+- 行数：5 个相关文件合计 1071 → 977 行（净减 94），且重复逻辑集中到一处。
+- 不丢功能：逐文件比对重构前后全部清单字段、错误文案与输出关键词，缺失 0；
+  `verify_package.py --self-test` 6 用例（好包放行 + 5 类坏包拦截）全过；
+  命令分派与帮助文本保持不变。
+- 口径不变：`Cooked/` 含时间戳不纳入确定性清单、scene 仅字段级、
+  `runtimeReady=false`、S3/S11/S12 终态仍需真机。
+
 ### 功能增量：M1 无头验收入口（yama cook / scene + 契约包静态门禁）
 
 - `yama cook <项目> --platform <平台>`：以 `MD5(UTF8("yama-cook:" + 相对路径)) -> Guid`
