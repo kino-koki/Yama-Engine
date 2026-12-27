@@ -194,5 +194,91 @@ public static class AdvancedLightingBridgeTests
             "渲染器应暴露 AdvancedLighting 属性");
         AssertTrue(typeof(AdvancedLightingBridge).GetProperty("PathTracerHook") != null,
             "接线层应暴露 PathTracer 显式挂点");
+        AssertTrue(t.GetMethod("DriveAdvancedLighting", BindingFlags.Public | BindingFlags.Instance) != null,
+            "渲染器应暴露主循环驱动入口 DriveAdvancedLighting");
+        AssertTrue(t.GetMethod("SetAdvancedLightingFrameSource", BindingFlags.Public | BindingFlags.Instance) != null,
+            "渲染器应暴露帧数据源登记入口");
+        AssertTrue(t.GetProperty("LastAdvancedLightingResult", BindingFlags.Public | BindingFlags.Instance) != null,
+            "渲染器应暴露最近一帧结果");
+    }
+
+    // ── 主循环驱动接缝（AdvancedLightingFrameDriver）的纯 CPU 回归 ──
+    // 不创建 RHIDevice：驱动层不持有 RHICommandList，可直接回归「主循环调用点」的行为。
+
+    private sealed class FixedFrameSource : IAdvancedLightingFrameSource
+    {
+        private readonly AdvancedLightingFrameInput? _input;
+        public int Calls;
+        public FixedFrameSource(AdvancedLightingFrameInput? input) => _input = input;
+        public AdvancedLightingFrameInput? GetFrame(int width, int height)
+        {
+            Calls++;
+            AssertEqual(4, width, "驱动层应传入视口宽度");
+            AssertEqual(4, height, "驱动层应传入视口高度");
+            return _input;
+        }
+    }
+
+    public static void TestAdvancedLightingDriverNoSourceSkips()
+    {
+        var bridge = new AdvancedLightingBridge(SmallRestir(), SmallSvgf(), 4, 4) { Enabled = true };
+        var driver = new AdvancedLightingFrameDriver(bridge);
+        AssertTrue(driver.Drive(4, 4) == null, "无帧数据源时应跳过");
+        AssertTrue(driver.LastResult == null, "无帧数据源时 LastResult 应为 null");
+        AssertEqual(0, bridge.Executions, "无帧数据源不应计入执行");
+    }
+
+    public static void TestAdvancedLightingDriverValidSourceDrives()
+    {
+        var bridge = new AdvancedLightingBridge(SmallRestir(), SmallSvgf(), 4, 4) { Enabled = true };
+        var source = new FixedFrameSource(MakeInput(4, 4));
+        var driver = new AdvancedLightingFrameDriver(bridge);
+        driver.SetSource(source);
+        var r = driver.Drive(4, 4);
+        AssertTrue(r != null, "有效帧数据应产出结果");
+        AssertEqual(1, bridge.Executions, "应执行一次");
+        AssertEqual(1, source.Calls, "应向数据源取一次帧");
+        AssertTrue(AllFinite(r!.Denoised), "降噪结果应为有限值");
+        AssertTrue(driver.LastResult == r, "LastResult 应与返回值一致");
+        var r2 = driver.Drive(4, 4);
+        AssertTrue(r2 != null, "第二帧仍应执行");
+        AssertEqual(2, bridge.Executions, "逐帧驱动应累计执行");
+        AssertEqual(2, source.Calls, "逐帧驱动应累计取帧");
+    }
+
+    public static void TestAdvancedLightingDriverSourceRemovalSkips()
+    {
+        var bridge = new AdvancedLightingBridge(SmallRestir(), SmallSvgf(), 4, 4) { Enabled = true };
+        var driver = new AdvancedLightingFrameDriver(bridge);
+        driver.SetSource(new FixedFrameSource(MakeInput(4, 4)));
+        AssertTrue(driver.Drive(4, 4) != null, "登记数据源后应可驱动");
+        driver.SetSource(null);
+        AssertTrue(driver.Drive(4, 4) == null, "移除数据源后应跳过");
+        AssertTrue(driver.LastResult == null, "移除数据源后 LastResult 应清空");
+        AssertEqual(1, bridge.Executions, "跳过帧不应计入执行");
+    }
+
+    public static void TestAdvancedLightingDriverInvalidInputOrSizeSkips()
+    {
+        var bridge = new AdvancedLightingBridge(SmallRestir(), SmallSvgf(), 4, 4) { Enabled = true };
+        var driver = new AdvancedLightingFrameDriver(bridge);
+        driver.SetSource(new FixedFrameSource(null));
+        AssertTrue(driver.Drive(4, 4) == null, "数据源返回 null 时应跳过");
+        AssertEqual(0, bridge.Executions, "null 帧不应计入执行");
+        driver.SetSource(new FixedFrameSource(MakeInput(4, 4)));
+        AssertTrue(driver.Drive(0, 4) == null, "非法尺寸应跳过");
+        AssertTrue(driver.Drive(4, -1) == null, "非法尺寸应跳过");
+        AssertEqual(0, bridge.Executions, "非法尺寸不应向数据源取帧");
+    }
+
+    public static void TestAdvancedLightingDriverDisabledSkips()
+    {
+        var bridge = new AdvancedLightingBridge(SmallRestir(), SmallSvgf(), 4, 4) { Enabled = false };
+        var source = new FixedFrameSource(MakeInput(4, 4));
+        var driver = new AdvancedLightingFrameDriver(bridge);
+        driver.SetSource(source);
+        AssertTrue(driver.Drive(4, 4) == null, "桥接层未启用时应跳过");
+        AssertEqual(0, source.Calls, "未启用时不应向数据源取帧");
+        AssertEqual(0, bridge.Executions, "未启用时不应计入执行");
     }
 }
