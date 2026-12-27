@@ -58,7 +58,7 @@ internal static class MatrixCommand
         string destination = outDir is null
             ? Path.Combine(projectPath, "Builds", "platform-matrix")
             : Path.GetFullPath(outDir);
-        if (!Cli.PrepareOutput(destination)) return 1;
+        if (!Cli.PrepareOutput(destination, "platform-matrix.json")) return 1;
 
         var rows = new JsonArray();
         long totalBytes = 0;

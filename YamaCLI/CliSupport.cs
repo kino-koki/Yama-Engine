@@ -16,7 +16,8 @@ internal static class Cli
     public static readonly string[] Platforms = { "windows", "linux", "macos", "web", "android", "ios" };
 
     private static readonly JsonSerializerOptions ManifestOptions = new() { WriteIndented = true };
-    private static readonly string[] GeneratedMarkers =
+    /// <summary>本工具已知的清单文件名，仅用于错误文案与契约核对，不再作为「任一即删」的判据。</summary>
+    public static readonly string[] KnownMarkers =
         { "yama-export-manifest.json", "cook-manifest.json", "scene-roundtrip.json", "platform-matrix.json" };
     private const int BufferSize = 1 << 20;
 
@@ -28,12 +29,24 @@ internal static class Cli
     {
         for (int i = start; i < args.Length; i++)
         {
-            if (!allowed.Contains(args[i]) || i + 1 >= args.Length)
+            string key = args[i];
+            if (!allowed.Contains(key))
             {
-                error = $"无法识别的参数: {args[i]}";
+                error = $"无法识别的参数: {key}";
                 return false;
             }
-            options[args[i]] = args[++i];
+            // 缺值 / 下一个 token 仍是参数名：明确报「缺少值」，不把 --out 当成 --platform 的值。
+            if (i + 1 >= args.Length || allowed.Contains(args[i + 1]))
+            {
+                error = $"参数 {key} 缺少值";
+                return false;
+            }
+            if (options.ContainsKey(key))
+            {
+                error = $"参数 {key} 重复";
+                return false;
+            }
+            options[key] = args[++i];
         }
         error = null;
         return true;
@@ -76,14 +89,20 @@ internal static class Cli
 
     // ── 输出目录 ────────────────────────────────────────────────────
 
-    /// <summary>仅在目录为空或由本工具生成时才复用，拒绝覆盖无关目录。</summary>
-    public static bool PrepareOutput(string destination)
+    /// <summary>
+    /// 仅在目录为空或由**本命令**生成（含 expectedMarker）时才复用，拒绝覆盖无关目录。
+    /// 原先「任一已知清单文件即整体删除」会让 export 误删 matrix 目录（反之亦然），
+    /// 因此每个命令必须传入自己的清单文件名。
+    /// </summary>
+    public static bool PrepareOutput(string destination, string expectedMarker)
     {
-        if (Directory.Exists(destination))
+        // 空目录直接复用（原实现会误拒已存在的空目录，与「目录为空可复用」的注释不符）。
+        if (Directory.Exists(destination) && Directory.EnumerateFileSystemEntries(destination).Any())
         {
-            if (!GeneratedMarkers.Any(m => File.Exists(Path.Combine(destination, m))))
+            if (!File.Exists(Path.Combine(destination, expectedMarker)))
             {
-                Console.Error.WriteLine($"输出目录已存在且非本工具生成，拒绝覆盖: {destination}");
+                Console.Error.WriteLine($"输出目录已存在且非本命令生成（缺 {expectedMarker}），拒绝覆盖: {destination}");
+                Console.Error.WriteLine("已知清单: " + string.Join(", ", KnownMarkers));
                 return false;
             }
             Directory.Delete(destination, true);
