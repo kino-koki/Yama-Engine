@@ -5,6 +5,44 @@
 
 ## [Unreleased]
 
+### 缺陷修复：MicroCluster 可见性两处状态一致性缺陷 + 真机指南纠偏（PR #194）
+
+- 从既有 `MicroClusterVisibilityTests.cs` 的**测试盲区**入手，用等价 Python 模拟
+  复现两处确定性状态缺陷（纯 CPU 可判定，非真机问题）：
+  - **自动 ID 撞显式 ID 并静默覆盖**：`RegisterCluster` 在 `id<=0` 或冲突时直接
+    `id = ++_nextAutoId;`，而游标只在自动分配时递增、不感知显式注册的大 ID。
+    复现：先显式注册 id=1，再注册未分配 ID 的簇 → 自动又给出 1 →
+    `_clusters` 里两个对象共用 ClusterId=1、`_clusterById[1]` 被后者覆盖，
+    `TotalClusterCount=2` 但字典只有 1 条。
+    修法：`do { id = ++_nextAutoId; } while (_clusterById.ContainsKey(id));`
+    跳过所有已占用 ID；显式注册时把 `_nextAutoId` 推进到该 ID 之上。
+    修复后等价模拟 ids 为 1,2,7,8，列表与字典条目数一致。
+  - **RemoveCluster 未同步清理当前帧可见状态**：移除当前帧可见簇后，
+    `_visibleClusters` / `_visibleClusterSet` 仍保留其 ID 直到下帧 `BeginFrame`；
+    期间 `VisibleClusterCount` / `IsClusterVisible` / `IsVisible` /
+    `VisibleClusterIds` / `PopulateCullResult` 都会把已删除 ID 当作有效图元
+    交给渲染面。修法：移除时同步 `_visibleClusterSet.Remove` 与
+    `_visibleClusters.Remove`（`AddVisible` 保证每个 ID 只出现一次）。
+    不改 `_frustumCulledCount`——它是本帧剔除统计快照、下帧清零，无逐簇记录可回退。
+- 回归追加到既有 `MicroClusterVisibilityTests.cs`，用例 **7 → 11**
+  （由 XunitAdapter 反射发现）：自动 ID 跳过显式小 ID、显式大 ID 后连续自动分配、
+  重复显式 ID 重分配且不覆盖先注册者、移除可见簇后可见集合与剔除结果同步收敛。
+  全部纯 CPU、空设备容忍，不触碰 GPU。
+- 文档纠偏：`docs/PHASE1_GPU_VALIDATION_GUIDE.md` §4 原写「MicroCluster 可见性
+  ❌ 桩实现 / `BeginFrame/EndFrame` 空方法；已实例化+订阅但无功能」，
+  系 2026-11-02 的静态结论、已与实现漂移：`BeginFrame` 现做帧重置、
+  `UpdateVisibility` 有 Gribb-Hartmann 六平面剔除 + 投影 LOD 选择、
+  `PopulateCullResult` / `HandleStreamingRequest` / `RenderClusters` 均已落地。
+  改为「CPU 管线已落地，GPU 侧待真机」并新增 §4 更新表，逐项区分已实现与
+  仍为占位/空方法的部位（`EndFrame` 统计占位、`RenderClusterToVisibility` 空），
+  明确 **CPU 套件绿灯不能替代真机出图**。
+- 云端证据：PR #194 的 `Build + Test + Smoke (.NET 10 / Windows)` 绿灯
+  （含 `-warnaserror` 构建与 xUnit 套件）；新增 4 个用例由 CI 真实执行。
+  本地完整 main 镜像十项静态守卫全绿。
+- 口径：这是 CPU 侧**状态一致性**修复与文档纠偏，**不等于 GPU 可见性缓冲已验证**；
+  `EndFrame` / `RenderClusterToVisibility` 仍是占位/空方法，L4 保持 MISS，
+  真机 §3 出图检查仍是唯一判定依据。本轮不新增门禁脚本，防回退由云端 xUnit 承担。
+
 ### 缺陷修复：渐进式累积相机运动检测桩，消除相机移动拖影根因（PR #193）
 
 - 查出 `PathTracer.DetectCameraMovement` **注释与代码矛盾**：注释写「简化: 始终假设

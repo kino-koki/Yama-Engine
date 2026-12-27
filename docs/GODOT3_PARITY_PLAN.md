@@ -110,6 +110,12 @@
   PathTracer 仅委托判定、GPU 管线不变；11 个纯 CPU 用例进入云端 xUnit 套件。
   这属于**渐进式累积正确性**的实质改进，但仍不是画质验证：拖影改善与帧时间
   需真机出图，L4 保持 MISS。
+- 状态一致性修复（PR #194）：从既有 MicroCluster 测试的盲区复现并修掉两处
+  CPU 缺陷——自动 ID 撞显式 ID 静默覆盖字典、`RemoveCluster` 未清当前帧可见集合
+  （已删除 ID 会被 `PopulateCullResult` 当有效图元消费）；用例 7 → 11。
+  同时纠正 `PHASE1_GPU_VALIDATION_GUIDE.md` §4 中 2026-11-02 的过时结论
+  （原称 BeginFrame/EndFrame 空方法），逐项区分 CPU 已落地与仍占位/空方法的部位。
+  口径不变：**CPU 套件绿灯不能替代真机出图**，L4 保持 MISS。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 
