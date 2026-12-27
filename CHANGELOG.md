@@ -5,6 +5,39 @@
 
 ## [Unreleased]
 
+### 治理增量：补回漏登记的 15 个用例 + 测试清单漂移门禁（PR #195）
+
+- 核查两条测试执行路径后确认：`YamaEngine.Tests/Program.cs` 顶层语句有一份
+  **显式调用清单**（第二 runner 路径），而 `XunitAdapter.cs` 反射发现所有
+  `public static void Test*()`（`dotnet test` 走这条）；二者历史上就不同步。
+  本会话前两轮新增的 **15 个用例全部漏登记**到 Program.cs：
+  11 个 `CameraMotionDetectorTests` + 4 个 `MicroClusterVisibilityTests`。
+- **口径澄清**：`dotnet test` 由 XunitAdapter 反射发现，这些用例此前**确实被
+  云端执行**，前几轮「由云端 xUnit 套件真实执行」的说法成立；缺口在
+  `dotnet run --project YamaEngine.Tests` 这条显式清单路径。本轮补齐 15 行，
+  全部为纯 CPU 无 RHI 依赖用例、无参数需求。
+- 新增 `scripts/test_inventory_gate.py`（纯静态）：扫描 `YamaEngine.Tests/**/*.cs`
+  与 `ci/quarantine-tests/` 的 Test* 声明、Program.cs 的 `Class.Test*(` 调用；
+  逐类记录**「声明但未登记」集合哈希**写入 `docs/test_inventory_baseline.json`；
+  `--gate` 断言哈希不变（**新增未登记用例即红灯**）、声明数/显式调用数只增不减、
+  新类不许带欠账、补登记历史欠账须显式 `--init-baseline`。
+  `--self-test` 8 例（无变化放行 / 新增未登记拦截 / 新增并同步登记放行 /
+  补欠账拦截 / 补欠账+重算基线放行 / 删调用拦截 / 删声明拦截 / 新类带欠账拦截）。
+- **如实标注历史欠账**：声明 3451 / 显式登记 1728 / 未登记 1775（230 类）。
+  欠账由 XunitAdapter 反射覆盖、`dotnet test` 仍会执行；台账
+  `docs/TEST_INVENTORY.md` **不假装修平**历史欠账，只保证两条路径的差距
+  不再悄悄扩大。反例实测：往 `CameraMotionDetectorTests` 加一个未登记的
+  `TestUnregisteredDriftProbe()` → `--gate` 退出 1 并报「集合发生变化 (0 → 1 条)」，
+  撤销后恢复 PASS。
+- `gate_coverage_audit.py` 纳入第 9 套守卫，`docs/GATE_COVERAGE.md` 更新为
+  **云端生效 0/9、仅副本 9、两处皆无 0**；`ci/repo-guards.yml` 副本接入
+  `--gate` / `--self-test` 并上传 `artifacts/test_inventory.json`。
+- 云端证据：PR #195 的 `Build & Verify` 绿灯（Program.cs 15 行真实编译）；
+  本地完整 main 镜像 12 项检查全绿（含 `cli_contract_gate` 65/65、
+  `gpu_validation_capture --self-test` 18/18、`test_inventory_gate --self-test` 8/8）。
+- 口径：测试清单一致性与防漂移，**不新增引擎能力、不改 GPU 路径**；
+  `ci/` 副本仍未启用，L4 仍 MISS。
+
 ### 缺陷修复：MicroCluster 可见性两处状态一致性缺陷 + 真机指南纠偏（PR #194）
 
 - 从既有 `MicroClusterVisibilityTests.cs` 的**测试盲区**入手，用等价 Python 模拟
