@@ -135,6 +135,13 @@
   改为大括号配对的 class 块归属，并把 orphanHash 纳管。基线显式重算：
   类 230→228、欠账 1775→1723、无声明调用 52→0，声明/登记数不变——
   **解析精度提升，不是修平欠账**。L4 保持 MISS。
+- 门禁判据加固（PR #198）：复现并修掉 `pipeline_wiring_gate.code_only()` 只剔
+  `//` 的三类虚假升级（块注释里的假调用冒充 L3 接线）与两类假回退（字符串里
+  `//` 误截、注释里 `}` 截断方法体），改为 C# 词法级等长屏蔽；补 `--self-test`
+  12 例。`cli_contract_gate` 新增 G 组锁定 `KnownMarkers` ↔ `GENERATED` ↔
+  命令 marker 表 ↔ `CLI_CONTRACT`（95 → 99 项）。
+  **收紧判据后三条管线仍是 L3，基线无需重算** —— 当前 L3 是真实调用点。
+  口径：无 C# 改动，L4 保持 MISS。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 

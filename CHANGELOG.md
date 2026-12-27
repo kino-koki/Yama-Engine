@@ -5,6 +5,41 @@
 
 ## [Unreleased]
 
+### 治理增量：堵住 L3 判据的注释绕过 + 锁定跨语言清单常量（PR #198）
+
+- **门禁自身漏洞复现**：`pipeline_wiring_gate.code_only()` 只按行剔 `//`，
+  在真实镜像上实测三类**虚假升级**（`/* */` 行内块注释、逐行 `*` 风格块注释、
+  跨行块注释里的假 `hook.Render(` 被判为 L3 接线点）与两类**假回退**
+  （`"http://x"` 里的 `//` 截断同行真实调用、方法体内注释含 `}` 让
+  `method_body` 花括号配对提前闭合吞掉真实调用）。L3 是三条管线当前达成
+  层级，判据被注释骗过等于台账失真。
+- 修法：新增 `mask_noncode()` 做 C# 词法级等长屏蔽（`//`、`/* */`、普通字符串、
+  逐字字符串 `@"..."`（`""` 转义）、字符字面量，`$"..."` / `$@"..."` 的
+  引号部分同样识别）；`code_only` / `method_body` / `evidence` 全部改在 clean
+  文本上判定，不再依赖「行首是否以 `//` / `*` 开头」的近似。
+  新增 `--self-test`（此前 9 套守卫里**只有它没有自测**），12 例覆盖全部形态；
+  `ci/repo-guards.yml` 副本接入。
+- **重要结论：收紧判据后重测主循环，ReSTIR / SVGF / PathTracer 仍是 L3，
+  `docs/pipeline_wiring_baseline.json` 无需 `--init-baseline`。**
+  当前三个 L3 是真实代码调用点、不是注释假象；本轮加固的是防回退。
+- **G 组锁定清单常量**：探查确认四处各自维护一份名单且当前一致但无门禁保证：
+  `Cli.KnownMarkers`(C#) ↔ `verify_package.GENERATED` ↔ `cli_contract_gate` 的
+  `own` 命令→marker 表 ↔ `CLI_CONTRACT` token。加第 5 个命令漏改任一处即静默漂移。
+  新增 G 组 **95 → 99 项**：解析真实源码还原四处集合，断言 C# == verify_package、
+  own 表恰好覆盖 KnownMarkers、CLI_CONTRACT 覆盖全部 KnownMarkers
+  （方向为「须覆盖」，因契约里本就有 `template.json` / `cook-report.json` 等产物名）。
+- 三组真实镜像反例实测（撤销后均恢复）：把 `SceneRendererReal.cs:1059` 的
+  `ptHook!.Render(` 用 `/* */` 注释掉 → `--gate` 报 `PathTracer 接线级别回退:
+  L3 → L2`；`KnownMarkers` 删一项 → G 组报清单名漂移；`own` 表加未登记
+  `extra-manifest.json` → F 组与 G 组同时红灯。
+- 云端证据：PR #198 的 `Build & Verify` 绿灯；在**含所有方 batch 21-25 提交的
+  最新 main 镜像**上 13 项静态守卫全绿（含 `cli_contract_gate` 99/99、
+  `pipeline_wiring_gate --self-test` 12/12、`gpu_validation_capture --self-test`
+  18/18、`test_inventory_gate --self-test` 10/10）。
+- 口径：门禁判据加固 + 常量一致性，**本轮无 C# 改动**，不新增引擎能力、
+  不改 GPU 路径、不启用任何 `ci/` 副本；L4 仍 MISS，云端生效守卫仍 0/9，
+  `docs/PIPELINE_WIRING.md` / `GATE_COVERAGE.md` 内容未变。
+
 ### 治理增量：报告型输出守卫 + 清单门禁解析精度修正（PR #197）
 
 - **A. SceneCommand 输出目录**：PR #196 修掉 `PrepareOutput` 跨命令误删后明确写了
