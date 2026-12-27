@@ -5,6 +5,35 @@
 
 ## [Unreleased]
 
+### 功能增量：高级光照链接进 RenderScene 主循环，L2 → L3（PR #188）
+
+- 新增 `YamaEngine/Rendering/AdvancedLightingFrameSource.cs`：
+  `IAdvancedLightingFrameSource` 帧数据源接口 + `AdvancedLightingFrameDriver` 驱动层。
+  驱动层不持有 `RHICommandList` / `RHIDevice`，可在纯 CPU xUnit 套件完整回归；
+  **引擎不伪造 G-Buffer / 光源快照**，无 source 时 `Drive()` 是显式 no-op。
+- `SceneRendererReal.cs` 新增 `SetAdvancedLightingFrameSource` /
+  `LastAdvancedLightingResult` / `DriveAdvancedLighting`；在
+  `RenderScene(cmd, scene, camera, dt, outputRTV)` 的「2. 更新 FrameConstants」后
+  插入 `DriveAdvancedLighting()` 作为 2b 步，成为主循环内真实逐帧调用点。
+  尺寸取自既有 `SetViewport` 的 `_viewportWidth/_viewportHeight`，不引入新状态源。
+  此前该主循环对桥接层的调用为 0（PR #187 门禁实测结论），本轮把缺口补上。
+- `AdvancedLightingBridgeTests.cs` 新增 5 个纯 CPU 用例：无 source 跳过、
+  有效 source 逐帧驱动且计数累计、移除 source 后清空、null 帧与非法尺寸跳过、
+  桥接层未启用跳过；反射核验扩到三个新入口。
+- `pipeline_wiring_gate.py` 防虚假升级：L3 改为**按管线精确判定**
+  （PathTracer 不因共享驱动层存在而连带升级）；L4 增加
+  `docs/GPU_VALIDATION.md` 真机证据约束；报告新增 `frameSourceInterface` /
+  `productionFrameSource` / `gpuValidationDoc` 三个诚实标记。
+- 实测：ReSTIR **L3**、SVGF **L3**、**PathTracer 仍 L2**；基线从
+  `{'ReSTIR':2,'SVGF':2,'PathTracer':2}` 显式升级为 `{'ReSTIR':3,'SVGF':3,'PathTracer':2}`。
+  升级前 `--gate` 确实报「级别上升 L2 → L3，须显式登记」并红灯，证明门禁非空转。
+  `docs/PIPELINE_WIRING.md` 同步逐层证据与口径。
+- 云端证据：PR #188 的 `Build + Test + Smoke (.NET 10 / Windows)`（含
+  `-warnaserror` + xUnit + smoke 60）绿灯；本地完整 main 镜像七套静态守卫全绿。
+- 口径：**当前无生产侧 `IAdvancedLightingFrameSource` 实现**（需真机 G-Buffer 回读），
+  因此 L3 达成不等于默认路径产出高级光照帧；L4 的 GPU command-list 集成、
+  出图与帧时间基线仍需 Windows + Vulkan 真机。
+
 ### 功能增量：主管线接线层级门禁，M2 缺口可机器判定（PR #187）
 
 - 新增 `scripts/pipeline_wiring_gate.py`（纯 Python，无需 SDK / Windows / GPU）：

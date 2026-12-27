@@ -75,6 +75,14 @@
   L4 还需 `PathTracer.Render` GPU command-list 集成 + 真机出图与帧时间基线。
   `--gate` 把级别锁成「只升不降、升级须显式登记」，防止台账与源码漂移。
   这使 M2 的缺口可被机器追问，而非停留在「除真机外无替代路径」的笼统判断。
+- 实质进展（PR #188）：补上主循环接缝——`IAdvancedLightingFrameSource` +
+  `AdvancedLightingFrameDriver`（不依赖 GPU，纯 CPU 可回归），并在
+  `RenderScene` 内插入 `DriveAdvancedLighting()` 逐帧调用点；新增 5 个 xUnit 用例。
+  台账实测升级为 **ReSTIR L3 / SVGF L3 / PathTracer L2**（PathTracer 不连带升级，
+  仍需主循环内挂点调用或 `Render(cmd, ...)`）。
+  **L3 达成 ≠ 默认路径产出帧**：当前无生产侧帧数据源实现，未登记时是显式 no-op；
+  L4 还要求 `docs/GPU_VALIDATION.md` 的真机出图与帧时间基线。M2 的剩余缺口
+  因此被收窄为「真机 G-Buffer 帧源 + GPU command-list 集成 + 出图/帧时间」。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 
