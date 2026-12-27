@@ -124,8 +124,17 @@ namespace YamaEngine.MicroCluster
             int id = cluster.ClusterId;
             if (id <= 0 || _clusterById.ContainsKey(id))
             {
-                id = ++_nextAutoId;
+                // 自动 ID 必须跳过所有已占用 (含显式注册) 的 ID：
+                // 原先 `++_nextAutoId` 可能撞上显式 ID，静默覆盖 _clusterById，
+                // 使 _clusters 与字典不一致、已注册聚类再也查不到。
+                do { id = ++_nextAutoId; }
+                while (_clusterById.ContainsKey(id));
                 cluster.ClusterId = id;
+            }
+            else if (id > _nextAutoId)
+            {
+                // 显式大 ID 同样推进游标，后续自动分配不会从低位重新开始。
+                _nextAutoId = id;
             }
 
             _clusters.Add(cluster);
@@ -148,6 +157,10 @@ namespace YamaEngine.MicroCluster
             _clusterById.Remove(clusterId);
             _clusters.Remove(cluster);
             _streamedOutClusters.Remove(clusterId);
+            // 同步清除当前帧可见状态：否则已删除聚类会残留在 VisibleClusterIds /
+            // IsClusterVisible / PopulateCullResult 中，被渲染面当作有效图元消费。
+            _visibleClusterSet.Remove(clusterId);
+            _visibleClusters.Remove(clusterId);
             return true;
         }
 
