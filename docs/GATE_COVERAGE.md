@@ -3,7 +3,7 @@
 由 `scripts/gate_coverage_audit.py` 静态解析 workflow 的 `run` 命令生成，非人工宣称。
 **口径：`ci/` 副本存在 ≠ 云端生效**；只有 `.github/workflows/*.yml` 中的调用算 active。
 
-云端生效守卫：**0/8**；仅副本待启用：**8**；两处皆无：**0**。
+云端生效守卫：**0/9**；仅副本待启用：**9**；两处皆无：**0**。
 
 | 守卫 | 说明 | 状态 | 云端生效 | 副本落地 |
 |---|---|---|---|---|
@@ -14,6 +14,7 @@
 | `scripts/nowarn_probe.py` | NoWarn 收敛门禁 | `pending-copy` | 否 | 是 |
 | `scripts/pipeline_wiring_gate.py` | 主管线接线层级门禁 | `pending-copy` | 否 | 是 |
 | `scripts/gpu_validation_capture.py` | L4 证据契约校验（--self-test） | `pending-copy` | 否 | 是 |
+| `scripts/test_inventory_gate.py` | 测试清单漂移门禁（反射 vs 显式清单） | `pending-copy` | 否 | 是 |
 | `scripts/assembly_boundary_check.py` | 程序集边界检查（信息项） | `pending-copy` | 否 | 是 |
 
 ## 生效范围

@@ -2529,6 +2529,22 @@ try
     MicroClusterVisibilityTests.TestStreamingOutMakesClusterInvisible();
     MicroClusterVisibilityTests.TestRegisterRemoveClearClusters();
     MicroClusterVisibilityTests.TestEndToEndCullPipeline();
+    MicroClusterVisibilityTests.TestAutoIdSkipsExplicitIds();
+    MicroClusterVisibilityTests.TestAutoIdAfterHighExplicitId();
+    MicroClusterVisibilityTests.TestDuplicateExplicitIdGetsUniqueId();
+    MicroClusterVisibilityTests.TestRemoveClusterClearsVisibleState();
+    // ── 路径追踪渐进式累积：相机运动检测（纯 CPU，无 RHI 依赖） ──
+    CameraMotionDetectorTests.TestCameraMotionFirstFrameResetsAndStoresHistory();
+    CameraMotionDetectorTests.TestCameraMotionStaticFrameDoesNotReset();
+    CameraMotionDetectorTests.TestCameraMotionTranslationResets();
+    CameraMotionDetectorTests.TestCameraMotionViewChangeResets();
+    CameraMotionDetectorTests.TestCameraMotionProjectionChangeResets();
+    CameraMotionDetectorTests.TestCameraMotionSubEpsilonNoiseIgnored();
+    CameraMotionDetectorTests.TestCameraMotionHistoryAdvancesEveryFrame();
+    CameraMotionDetectorTests.TestCameraMotionResetClearsHistory();
+    CameraMotionDetectorTests.TestCameraMotionRejectsInvalidEpsilon();
+    CameraMotionDetectorTests.TestCameraMotionDetectorHasNoRhiDependency();
+    CameraMotionDetectorTests.TestPathTracerUsesCameraMotionDetector();
     // ── 打包崩溃上报集成 (CrashReporterConfig → PackageBuilder → ConfigureFromFile → 报告落盘) ──
     PackageCrashReportingTests.TestCrashReporterConfigRoundtrip();
     PackageCrashReportingTests.TestPackageGeneratesCrashReporterConfig();

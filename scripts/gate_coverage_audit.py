@@ -41,6 +41,7 @@ GUARDS = {
     "scripts/nowarn_probe.py": "NoWarn 收敛门禁",
     "scripts/pipeline_wiring_gate.py": "主管线接线层级门禁",
     "scripts/gpu_validation_capture.py": "L4 证据契约校验（--self-test）",
+    "scripts/test_inventory_gate.py": "测试清单漂移门禁（反射 vs 显式清单）",
     "scripts/assembly_boundary_check.py": "程序集边界检查（信息项）",
 }
 
