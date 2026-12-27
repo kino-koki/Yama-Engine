@@ -12,7 +12,8 @@
   D. 多平台一致性交叉核对：Cli.Platforms ↔ MapCookPlatform ↔
      CookPlatformConfig.ForPlatform ↔ Templates/Export ↔ ci/cli-e2e.yml，
      防止「加平台时漏一处」
-  F. CLI 健壮性契约：输出目录按命令区分清单标记、参数解析边界的源码断言 + 等价语义回归
+  G. 清单文件名常量跨语言/跨脚本一致性：C# KnownMarkers ↔ verify_package.GENERATED ↔ 命令 marker 表
+F. CLI 健壮性契约：输出目录按命令区分清单标记、参数解析边界的源码断言 + 等价语义回归
 E. platform-matrix.json 报告校验器：用真实模板 + 真实引擎配置构造报告，
      断言放行、篡改配置列被拦截；若 ci/cli-e2e 产出的报告存在则实地核对
 
@@ -505,6 +506,62 @@ class Gate:
             self.check(good, "cli-hardening",
                        f"{name}: {'PASS' if good else f'FAIL reason={reason}, deleted={deleted}'}（不删目录）")
 
+    def g_manifest_consistency(self):
+        """G. 清单文件名常量跨语言/跨脚本一致性（像 D 组锁平台一样锁清单名）。
+
+        当前四处各自维护一份名单：C# `Cli.KnownMarkers`、`verify_package.py` 的
+        `GENERATED`、本文件 F 组的 `own` 命令→marker 表、`CLI_CONTRACT` 里的 token。
+        加第 5 个命令却漏改其中一处就会静默漂移，故交叉核对。
+        """
+        support = self.text("YamaCLI/CliSupport.cs")
+        m = re.search(r"KnownMarkers\s*=\s*\{([^}]*)\}", support, re.S)
+        cs = set(re.findall(r'"([\w.-]+\.json)"', m.group(1))) if m else set()
+
+        vp = self.text("scripts/verify_package.py")
+        consts = {}
+        cm = re.search(r'(\w+),\s*(\w+),\s*(\w+)\s*=\s*\(\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)"\s*\)', vp)
+        if cm:
+            consts = {cm.group(1): cm.group(4), cm.group(2): cm.group(5), cm.group(3): cm.group(6)}
+        gm = re.search(r"GENERATED\s*=\s*\{([^}]*)\}", vp, re.S)
+        # 按 token 还原：字符串字面量直接取，常量名走映射
+        vp_set = set()
+        if gm:
+            body_txt = gm.group(1)
+            for lit in re.findall(r'"([\w.-]+\.json)"', body_txt):
+                vp_set.add(lit)
+            for name in consts:
+                if re.search(r"\b" + re.escape(name) + r"\b", body_txt):
+                    vp_set.add(consts[name])
+
+        # F 组 own 表：从本文件源码解析，避免与手写常量表二次漂移
+        gate_src = self.text("scripts/cli_contract_gate.py")
+        own = re.findall(r'"YamaCLI/\w+\.cs":\s*\("(?:PrepareOutput|EnsureReportOutput)",\s*"([\w.-]+\.json)"\)', gate_src)
+        own_set = set(own)
+
+        contract_jsons = set()
+        for tok in CLI_CONTRACT.values():
+            for t in tok:
+                if isinstance(t, str) and t.endswith(".json"):
+                    contract_jsons.add(t)
+
+        self.check(bool(cs), "manifest-consistency",
+                   f"Cli.KnownMarkers 解析到 {len(cs)} 个清单名" if cs else "Cli.KnownMarkers 解析失败")
+        self.check(cs == vp_set, "manifest-consistency",
+                   f"KnownMarkers 与 verify_package.GENERATED 一致 ({len(cs)})"
+                   if cs == vp_set else
+                   f"清单名漂移: C#={sorted(cs)} vs verify_package={sorted(vp_set)}")
+        self.check(own_set == cs, "manifest-consistency",
+                   f"{len(own)} 个命令的 marker 恰好覆盖 KnownMarkers"
+                   if own_set == cs else
+                   f"命令 marker 与 KnownMarkers 不一致: own={sorted(own_set)} vs C#={sorted(cs)}")
+        # 方向是「契约须覆盖全部已知清单名」，而非「契约里不能有别的 .json」：
+        # CLI_CONTRACT 还含 cook-report.json / template.json 等产物名，本就不属于标记集合。
+        uncovered = cs - contract_jsons
+        self.check(not uncovered, "manifest-consistency",
+                   f"CLI_CONTRACT 覆盖全部 {len(cs)} 个 KnownMarkers"
+                   if not uncovered else
+                   f"CLI_CONTRACT 未覆盖清单名: {sorted(uncovered)}（加命令须同步登记）")
+
     def report(self):
         passed = sum(1 for c in self.checks if c["pass"])
         out = {"total": len(self.checks), "passed": passed,
@@ -527,6 +584,7 @@ def main():
         configs, pmap, fallback = g.d_platform_consistency()
         g.c_real_data(configs, pmap, fallback)
         g.f_cli_hardening()
+        g.g_manifest_consistency()
     except Exception as ex:
         g.check(False, "fatal", f"{type(ex).__name__}: {ex}")
     return g.report()
