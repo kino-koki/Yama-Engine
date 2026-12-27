@@ -124,6 +124,14 @@ yama export <项目路径> --platform windows|linux|macos|web|android|ios [--out
 按 `Templates/Export/<平台>/template.json`（6 平台齐备）产出「资源 + 逐文件 SHA256 清单 +
 平台契约」包；manifest 的 `runtimeReady` 固定 `false`，**不谎报为可运行发行包**。
 
+多平台进展（2026-12-27，PR #186 已合入）：`yama matrix <项目>` 一条命令即产出
+全部 6 平台的 `export-<平台>/` 契约包与 `platform-matrix.json` 总账；总账配置列取自
+真实 `CookPlatformConfig.ForPlatform`，并可由 `verify_package.py --kind matrix` 与
+`cli_contract_gate.py` 的 D 组（5 数据源一致性）机器判定。
+`ci/cli-e2e.yml` 落地副本已备好 6 平台 export/cook 循环与矩阵校验（信息项）。
+注意：矩阵是**契约/配置产物**，平台 `templateStatus` 如实照抄模板
+（`阻断：无 GLES2`、`缺失适配层` 等），不等于 6 平台已能运行。
+
 仍缺（S12 终态验收的前置）：真机编译 `YamaRuntime` 与各平台运行时二进制、
 `requiredNative` 落地、签名 / 商店分发，以及「干净机器解压即运行」的实测，
 见 `PLATFORM_MATRIX.md` 与 `docs/GODOT3_PARITY_PLAN.md` 的 M4。
