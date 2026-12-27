@@ -33,6 +33,11 @@ python3 scripts/assembly_boundary_check.py
 期望：`capability_audit_report.json` 中 `errors=0`，81 项矩阵的文件存在性全部可判定；
 输出 `placeholder_inventory.csv` 供逐条处置。归属：**本轮已可跑**。
 
+补充（2026-12-27，PR #183）：`python3 scripts/cli_contract_gate.py` 把 6 平台导出契约、
+3 项目清单与 CLI 入口的一致性做成 39 项机器判定，并用 `Templates/Basic3D` 真实数据
+验证契约包验收脚本的放行/拦截能力；报告落 `artifacts/cli_contract_gate.json`。
+归属：静态、无需 SDK；`ci/repo-guards.yml` 落地副本已接入。
+
 ## Gate 1 · 编辑器闭环（真机）
 
 ### S3 项目 → 场景 → 保存 → 重启

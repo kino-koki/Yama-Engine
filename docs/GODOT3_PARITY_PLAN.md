@@ -33,7 +33,12 @@
   `yama cook`（确定性登记 + 真实依赖图 + 引擎烘焙器 + 无时间戳清单）；
   `yama scene`（16 字段 roundtrip 断言）；`scripts/verify_package.py --self-test` 6 用例，
   并接入 `ci/repo-guards.yml` 落地副本。S3/S11 的字段级与清单级判定已无头化。
-- 下一步：在真机产出的包上跑 `verify_package.py --package <包> --project <项目>` 做实地核对；
+- 已完成（PR #183）：`scripts/cli_contract_gate.py` 用真实模板数据做 39 项契约核对，
+  在 Basic3D 造包上验证「好包放行 / 篡改与未登记文件被拦截 / 恢复后重新 PASS」；
+  `ci/cli-e2e.yml` 落地副本备好「真调用三个命令并核对产物」的门禁（信息项）。
+- 下一步：启用 `ci/cli-e2e.yml` 取得 C# 命令的运行实测证据，移除
+  `continue-on-error` 转阻断；在真机产出的包上跑
+  `verify_package.py --package <包> --project <项目>` 做实地核对；
   补 `yama build` 的运行时编译入口，让 S12 从契约包走向可运行包。
 - 通过标准：同一输入两次运行产出完全一致的 manifest；每个平台契约的
   `formatVersion`/`platform`/`resourceRoot`/`startupScene` 可被机器校验；破坏任一文件后校验失败。

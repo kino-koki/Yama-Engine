@@ -5,6 +5,24 @@
 
 ## [Unreleased]
 
+### 功能增量：真实模板数据驱动的 CLI 契约门禁（PR #183）
+
+- 新增 `scripts/cli_contract_gate.py`（纯 Python，39 项检查）：6 平台导出契约 +
+  3 项目清单的字段/`startupScene` 实存性；CLI 分派/基建/清单字段与
+  `runtimeReady` 标注齐备性；用 `Templates/Basic3D` 真实数据按 export/cook
+  清单规则造包，复用 `verify_package.Verifier` 断言 PASS、篡改被 SHA256 拦截、
+  未登记文件被 `[EXTRA]` 拦截、恢复后重新 PASS，cook 包以 `--project` 做实地核对。
+  报告落 `artifacts/cli_contract_gate.json`。
+- `ci/repo-guards.yml` 落地副本接入门禁并上传报告；新增 `ci/cli-e2e.yml` 落地副本，
+  启用后会真正调用 `yama export/cook/scene` 并核对产物（当前标为信息项
+  `continue-on-error`，运行行为确认后转阻断）。
+- 云端证据：PR #183 的 `Build & Verify` 绿灯，合并 `0d919a59`；
+  本地与「远端 main 27 文件镜像」均 39/39 PASS，`verify_package.py --self-test`
+  6 用例通过，两个 yml 经 PyYAML 解析通过。
+- 口径：这是契约与验收脚本在真实模板数据上的核对，**不是 C# 命令的运行实测**；
+  后者需 .NET 10 环境，且 `ci/` 副本启用仍需带 `workflow` scope 的令牌或网页端移入
+  `.github/workflows/`。S3/S11/S12 终态仍需真机。
+
 ### 重构：CLI 共享基建 + 流式哈希（功能不丢）
 
 - PR #182（合并 `930fde4e`，云端 `Build & Verify` 绿灯）：新增 `YamaCLI/CliSupport.cs`，
