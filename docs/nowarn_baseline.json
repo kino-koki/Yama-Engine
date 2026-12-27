@@ -2,10 +2,9 @@
   "formatVersion": 1,
   "kind": "yama-nowarn-baseline",
   "note": "质量轴收敛基线：类别数只减不增；更新须显式 --init-baseline 并经云端 -warnaserror 验证。",
-  "suppressed_count": 36,
+  "suppressed_count": 35,
   "suppressed": [
     "CS0067",
-    "CS0109",
     "CS0114",
     "CS0417",
     "CS0420",

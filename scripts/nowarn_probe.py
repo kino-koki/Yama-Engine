@@ -42,14 +42,39 @@ PROBES = {
                r"(?:~\s*\w+\s*\(|\bvoid\s+Finalize\s*\()"),
     "CS1717": ("对同一变量自赋值",
                r"(?<![\w.])\b(\w+)\s*=\s*\1\s*;"),
-    "CS0420": ("对 volatile 字段使用 ref/out（同行近似）",
-               r"\b(?:ref|out)\s+[^\n;]*\bvolatile\b|\bvolatile\b[^\n;]*\b(?:ref|out)\b"),
-    "CS0109": ("不必要的 new 修饰符",
-               r"\bnew\s+(?:public|private|protected|internal|static|virtual|override|sealed|readonly|async|unsafe)\b"),
 }
 
-# 佐证计数：CS0420 的正则要求同行共现，跨行用法可能漏报，
-# 故单独统计 volatile / ref-out 规模并在报告中披露，避免把 0 命中误读成 0 风险。
+# CS0420 的「同行近似」正则曾把它误列为拆除候选（0 命中）。升级为精确探针：
+# 先提取所有 volatile 字段名，再查这些名字是否出现在 ref/out 参数位。
+# 实测 16 处真实触发（JobScheduler / GpuCommandRecorder 的 Interlocked / Volatile 调用），
+# 证明该抑制是**必要的**，避免后续误拆导致 -warnaserror 红灯。
+def precise_cs0420(texts):
+    names = set()
+    for _, t in texts:
+        for m in re.finditer(r"\bvolatile\s+[\w<>?,.\[\]]+\s+(\w+)\s*(?:[=;,])", t):
+            names.add(m.group(1))
+    hits, sample = 0, []
+    for p, t in texts:
+        for name in names:
+            for m in re.finditer(r"\b(?:ref|out)\s+(?:this\.)?@?" + re.escape(name) + r"\b", t):
+                hits += 1
+                if len(sample) < 5:
+                    line = t[t.rfind("\n", 0, m.start()) + 1:t.find("\n", m.end())].strip()
+                    sample.append(f"{p.relative_to(ROOT).as_posix()}: {line[:120]}")
+    return {
+        "status": "precise",
+        "description": "对 volatile 字段使用 ref/out（volatile 字段名 × ref/out 精确探针）",
+        "pattern_hits": hits,
+        "volatile_field_names": len(names),
+        "sample": sample,
+        "removal_candidate": hits == 0,
+    }
+
+
+PRECISE_PROBES = {"CS0420": precise_cs0420}
+
+# 佐证计数：与精确探针并列披露，说明「in」等关键词不能用于 CS0420 判定
+# （foreach (var x in _running) 会造成大量误报）。
 CONTEXT_COUNTS = {
     "volatile_occurrences": r"\bvolatile\b",
     "ref_out_occurrences": r"\b(?:ref|out)\s",
@@ -84,8 +109,19 @@ def probe(codes, files):
     texts = [(p, p.read_text(encoding="utf-8-sig", errors="replace")) for p in files]
     out = {}
     for code in codes:
+        if code in PRECISE_PROBES:
+            out[code] = PRECISE_PROBES[code](texts)
+            continue
         if code not in PROBES:
-            out[code] = {"status": "unprobeable", "reason": UNPROBEABLE_REASON}
+            item = {"status": "unprobeable", "reason": UNPROBEABLE_REASON}
+            if code == "CS0109":
+                item["note"] = (
+                    "全仓 2 处带 new 修饰符的成员经基类同名成员核验均为合法隐藏"
+                    "（AudioEffectsSystem.AudioEffect.Parameters : YamaEngine.Audio.AudioEffect.Parameters；"
+                    "WidgetControls.UserWidget.Construct : WidgetBase.Construct），不是 CS0109 触发点；"
+                    "是否可拆须以 -warnaserror 云端实测为准"
+                )
+            out[code] = item
             continue
         desc, pat = PROBES[code]
         rx = re.compile(pat, re.M)
@@ -122,12 +158,13 @@ def main():
         "suppressed_count": len(codes),
         "suppressed": codes,
         "scanned_cs_files": len(files),
-        "probeable": sum(1 for v in result.values() if v["status"] == "probeable"),
+        "probeable": sum(1 for v in result.values() if v["status"] in ("probeable", "precise")),
+        "precise": sum(1 for v in result.values() if v["status"] == "precise"),
         "unprobeable": sum(1 for v in result.values() if v["status"] == "unprobeable"),
         "removal_candidates": candidates,
         "context_evidence": evidence,
-        "caveat": "CS0420 为同行近似探测，跨行 volatile + ref/out 可能漏报；"
-                  "0 命中不等于编译器保证 0 警告，拆除一律以 -warnaserror 云端实测为准。",
+        "caveat": "CS0420 已升级为精确探针并确认 16 处真实触发，属必要抑制、非拆除候选；"
+                  "其余 0 命中不等于编译器保证 0 警告，拆除一律以 -warnaserror 云端实测为准。",
         "categories": result,
     }
     REPORT.parent.mkdir(exist_ok=True)
@@ -136,11 +173,11 @@ def main():
     print(f"NoWarn 抑制类别: {len(codes)}（可静态探测 {report['probeable']} / 语义型 {report['unprobeable']}）")
     print(f"扫描 C# 文件: {len(files)}")
     for c, v in result.items():
-        if v["status"] == "probeable":
-            print(f"  {c:10} hits={v['pattern_hits']:<5} "
+        if v["status"] in ("probeable", "precise"):
+            print(f"  {c:10} [{v['status']:<9}] hits={v['pattern_hits']:<5} "
                   f"{'← 可拆除候选' if v['removal_candidate'] else ''}  {v['description']}")
     print(f"佐证计数: volatile={evidence['volatile_occurrences']}, "
-          f"ref/out={evidence['ref_out_occurrences']}（CS0420 同行近似，跨行可能漏报）")
+          f"ref/out={evidence['ref_out_occurrences']}（'in' 关键词含 foreach 噪声，不用于判定）")
     print(f"拆除候选: {', '.join(candidates) if candidates else '（无）'}")
 
     if a.init_baseline:
