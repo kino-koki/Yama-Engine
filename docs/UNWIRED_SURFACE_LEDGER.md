@@ -295,3 +295,31 @@ run 609 报 `AssetDatabase.OnAssetUpdated` 为 CS0414（公共事件只在 `Disp
 真修（第 9 批的 `Buffer.MemoryCopy`、本批的漏删赋值），含 2 处真实功能接回。
 注解上限 10 条/run 且编译错误会重复占位，单批有效推进量可能低于 10；
 剩余总量仍不静态估计，不提前宣告清零。
+
+## 第 16 批（run 614）：首次进入测试工程 + 注解去重口径
+
+run 614 的 8 条 failure 注解实际是 **4 条唯一警告各重复 2 次**（此前按条数计会重复计数）。
+本批起按「唯一警告」计进度，重复注解不计入。也是首次清到 `YamaEngine.Tests/` 工程。
+
+### E1 真实语义修复：`TestRow` 的隐藏 + 双存储
+
+`DataTableDepthTests.cs` 的 `TestRow : DataTableRow` 重声明了
+`Name` / `RowIndex`，而基类 `DataTableRow`（`DataSystem/DataTableSystem.cs:25`）
+已提供同名属性（`string.Empty` / `-1`）。`DataTable<TRow>` 以 `TRow : DataTableRow`
+约束按基类引用读取，子类属性写入不会生效——与第 25 节 `gen_brick_kit.py` 的
+`Enabled` 双存储同类。本轮删除两个重复声明，测试行复用基类属性（全仓无直接读写
+`TestRow.Name/RowIndex` 的代码），并留注释说明。
+
+### E2 两条纯未用局部变量（CS0219）
+
+| 位置 | 变量 | 处置 |
+| --- | --- | --- |
+| `CoroutineTests.cs:243` | `object? received` | 只声明未用，删除（全量出现 1 次） |
+| `ImporterDepthTests.cs:45` | `int nodeHeader = 13` | 注释性常量，实际二进制写入用 BitConverter 直接写，删除 |
+
+## 进度口径（更新）
+
+第 16 批后累计 **16 批 / 148 条唯一实证警告**已处置（另修 2 条自引入编译错误），
+含 3 处真实功能/语义接回（查询缓存失效、OnAssetUpdated 事件、TestRow 双存储消除）。
+本批 ann 总数 9（低于上限 11）且出现重复注解，但**不据此推断剩余总量**；
+日志正文 403 与 10 条/run 上限仍是硬约束，继续按 run 推进，不提前宣告清零。

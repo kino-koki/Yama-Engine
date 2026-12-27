@@ -42,7 +42,6 @@ namespace YamaEngine.Tests
             // 属性内容: 'a' + elemType('i') + arrayLen + encoding + compressedLen
             int propBytes = 1 + 1 + 4 + 4 + 4;
             int nameLen = 0;
-            int nodeHeader = 13; // endOffset + numProps + propListLen + nameLen(1)
 
             node.Write(BitConverter.GetBytes(endOffset), 0, 4);     // endOffset（绝对偏移）
             node.Write(BitConverter.GetBytes(1u), 0, 4);            // numProperties

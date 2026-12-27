@@ -4,12 +4,12 @@
    "exec": 500,
    "features": 82,
    "groups": 18,
-   "files": 39
+   "files": 16
   },
-  "sample_size": 640,
+  "sample_size": 617,
   "sample_ratio": "全量 (--full)",
   "mode": "full",
-  "checks_total": 4287,
+  "checks_total": 4218,
   "bad_units": 0,
   "bad_rate": 0.0,
   "threshold": 0.1,
@@ -7210,7 +7210,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Audio/AudioMixer.cs",
+   "unit": "file:YamaEngine.Tests/CoroutineTests.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7218,7 +7218,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/Diagnostics/CapabilityParityMatrix.cs",
+   "unit": "file:YamaEngine.Tests/DataTableDepthTests.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7226,47 +7226,7 @@
    }
   },
   {
-   "unit": "file:YamaEngine/ECS/EntityQueryCache.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Editor/Panels/TerrainEditorPanel.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Network/NetworkDebugSystem.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Networking/NetworkReplication.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:YamaEngine/Vulkan/VulkanSyncManager.cs",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/CAPABILITY_PARITY_MATRIX.md",
+   "unit": "file:YamaEngine.Tests/ImporterDepthTests.cs",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7322,7 +7282,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.ECS.md",
+   "unit": "file:docs/api/by-namespace/YamaEngine.Tests.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7330,7 +7290,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Network.md",
+   "unit": "file:docs/api/by-subsystem/YamaEngine.Tests.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7338,7 +7298,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Networking.md",
+   "unit": "file:docs/api/signatures/YamaEngine.Tests.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,
@@ -7346,151 +7306,7 @@
    }
   },
   {
-   "unit": "file:docs/api/by-namespace/YamaEngine.Vulkan.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-subsystem/ECS.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-subsystem/Editor.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-subsystem/Network.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-subsystem/Networking.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/by-subsystem/Vulkan.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.ECS.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.Editor.Panels.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.Network.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.Networking.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/api/signatures/YamaEngine.Vulkan.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/capability_parity_matrix.json",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/deep-dive/ECS.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/deep-dive/Editor.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/deep-dive/Network.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/deep-dive/Networking.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/deep-dive/Vulkan.md",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/duplicate_group_ledger.csv",
-   "checks": {
-    "非空": true,
-    "无代码级占位反模式": true,
-    "内容可核对": true
-   }
-  },
-  {
-   "unit": "file:docs/effective_code_ledger.csv",
+   "unit": "file:docs/deep-dive/YamaEngine.Tests.md",
    "checks": {
     "非空": true,
     "无代码级占位反模式": true,

@@ -9,7 +9,7 @@
 | --- | --- |
 | tracked C# 文件 | 1274 |
 | 类型声明 | 11439 |
-| 公开 / 受保护成员签名 | 106959 |
+| 公开 / 受保护成员签名 | 106957 |
 | 命名空间 | 114 |
 | 源码子系统分组 | 64 |
 | 命名空间依赖边（去重） | 349 |
@@ -87,7 +87,7 @@
 | [YamaCel2DSandbox](by-subsystem/YamaCel2DSandbox.md) | 4 | 4 | 4 | 537 |
 | [YamaEditor](by-subsystem/YamaEditor.md) | 20 | 49 | 328 | 6056 |
 | [YamaEngine(root)](by-subsystem/YamaEngine_root_.md) | 3 | 29 | 182 | 2501 |
-| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 224 | 249 | 3341 | 61727 |
+| [YamaEngine.Tests](by-subsystem/YamaEngine.Tests.md) | 224 | 249 | 3339 | 61725 |
 | [YamaRuntime](by-subsystem/YamaRuntime.md) | 1 | 1 | 1 | 69 |
 | [YamaVulkanSandbox](by-subsystem/YamaVulkanSandbox.md) | 4 | 4 | 32 | 4555 |
 | [tools](by-subsystem/tools.md) | 3 | 4 | 4 | 231 |
@@ -201,7 +201,7 @@
 | `YamaEngine.Shaders` | 25 | 212 |
 | `YamaEngine.Skinning` | 7 | 44 |
 | `YamaEngine.Testing` | 41 | 149 |
-| `YamaEngine.Tests` | 265 | 3422 |
+| `YamaEngine.Tests` | 265 | 3420 |
 | `YamaEngine.UI` | 230 | 1753 |
 | `YamaEngine.VFX` | 178 | 1510 |
 | `YamaEngine.VisualScript` | 100 | 831 |

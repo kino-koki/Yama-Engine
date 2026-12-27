@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | 类型声明 | 265 |
-| 公开/受保护成员 | 3422 |
+| 公开/受保护成员 | 3420 |
 | 涉及源文件 | 238 |
 
 ---
@@ -90,7 +90,7 @@
 | `DataAssetDepthTests` | `class` | 17 | `YamaEngine.Tests/DataAssetDepthTests.cs` | 41 |
 | `DataSystemDepthTests` | `class` | 7 | `YamaEngine.Tests/DataSystemDepthTests.cs` | 12 |
 | `DataTableDepthTests` | `class` | 6 | `YamaEngine.Tests/DataTableDepthTests.cs` | 13 |
-| `TestRow` | `class` | 4 | `YamaEngine.Tests/DataTableDepthTests.cs` | 106 |
+| `TestRow` | `class` | 2 | `YamaEngine.Tests/DataTableDepthTests.cs` | 106 |
 | `DccTests` | `class` | 1 | `YamaEngine.Tests/DccTests.cs` | 11 |
 | `DebugSessionUiTests` | `class` | 9 | `YamaEngine.Tests/DebugSessionUiTests.cs` | 13 |
 | `DebugTransportTests` | `class` | 10 | `YamaEngine.Tests/DebugTransportTests.cs` | 15 |

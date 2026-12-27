@@ -1,6 +1,6 @@
 # API 参考 · YamaEngine.Tests
 
-> 源码目录 `YamaEngine.Tests` 下 224 个 C# 文件、249 个类型声明、3341 个公开/受保护成员签名。
+> 源码目录 `YamaEngine.Tests` 下 224 个 C# 文件、249 个类型声明、3339 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -9,9 +9,9 @@
 | --- | --- |
 | C# 文件 | 224 |
 | 类型声明 | 249 |
-| 公开/受保护成员 | 3341 |
+| 公开/受保护成员 | 3339 |
 | 带 XML/行注释的类型 | 85 |
-| 源码行数（含注释与空行） | 61727 |
+| 源码行数（含注释与空行） | 61725 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -2092,7 +2092,7 @@
 
 ### 源文件 `YamaEngine.Tests/CoroutineTests.cs`
 
-该文件 288 行；下列 1 个类型声明。
+该文件 287 行；下列 1 个类型声明。
 文件级 using（5）：`System`, `System.Collections`, `YamaEngine.Core`, `YamaEngine.GameFramework`, `static YamaEngine.Tests.TestHelpers`
 
 #### `YamaEngine.Tests.CoroutineTests`
@@ -2114,7 +2114,7 @@
 | `static void TestCoroutineExceptionTerminates()` | 194 |  |
 | `static void TestCoroutineStopAll()` | 217 |  |
 | `static void TestCoroutineWaitForSignal()` | 236 |  |
-| `static void TestCoroutineWaitForSignalDisconnectOnStop()` | 268 |  |
+| `static void TestCoroutineWaitForSignalDisconnectOnStop()` | 267 |  |
 
 ### 源文件 `YamaEngine.Tests/DataAssetDepthTests.cs`
 
@@ -2246,13 +2246,11 @@
 - 类别：`public class`
 - 声明位置：`YamaEngine.Tests/DataTableDepthTests.cs:106`
 - 继承/泛型尾缀：`: DataTableRow`
-- 公开/受保护成员：4
+- 公开/受保护成员：2
 - 命名空间：`YamaEngine.Tests`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 108 |  |
-| `int RowIndex` | 109 |  |
 | `override void FromDictionary(System.Collections.Generic.Dictionary<string, string> fields)` | 110 |  |
 | `override System.Collections.Generic.Dictionary<string, string> ToDictionary()` | 111 |  |
 
@@ -3063,7 +3061,7 @@
 
 ### 源文件 `YamaEngine.Tests/ImporterDepthTests.cs`
 
-该文件 510 行；下列 1 个类型声明。
+该文件 509 行；下列 1 个类型声明。
 文件级 using（6）：`System`, `System.IO`, `System.Numerics`, `System.Text`, `YamaEngine.Assets.Importers`, `static YamaEngine.Tests.TestHelpers`
 
 #### `YamaEngine.Tests.ImporterDepthTests`
@@ -3077,19 +3075,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static void TestFbxArrayLengthPrefixTooLargeThrows()` | 69 |  |
-| `static void TestFbxRawLengthPrefixTooLargeThrows()` | 96 |  |
-| `static void TestPlyHugeElementCountThrows()` | 159 |  |
-| `static void TestPlyHugeFaceIndexCountThrows()` | 182 |  |
-| `static void TestPlyTruncatedBinaryThrows()` | 216 |  |
-| `static void TestGltfExternalBufferPathTraversalRejected()` | 248 | summary> |
-| `static void TestGltfDataUriAccepted()` | 272 | summary>合法的 data: URI 与同目录相对路径应正常工作。</summary> |
-| `static void TestNavMeshDeserializeHugeVertexCountThrows()` | 313 | summary> |
-| `static void TestNavMeshDeserializeVertexCountExceedsDataThrows()` | 333 | summary> |
-| `static void TestNavMeshDetailMeshSampleHeight()` | 355 | summary> |
-| `static void TestNavMeshDetailMeshSlopeInterpolation()` | 406 | summary> |
-| `static void TestPngChunkLengthExceedsFileThrows()` | 457 | summary> |
-| `static void TestPngIhdrDimensionOverflowThrows()` | 484 | summary> |
+| `static void TestFbxArrayLengthPrefixTooLargeThrows()` | 68 |  |
+| `static void TestFbxRawLengthPrefixTooLargeThrows()` | 95 |  |
+| `static void TestPlyHugeElementCountThrows()` | 158 |  |
+| `static void TestPlyHugeFaceIndexCountThrows()` | 181 |  |
+| `static void TestPlyTruncatedBinaryThrows()` | 215 |  |
+| `static void TestGltfExternalBufferPathTraversalRejected()` | 247 | summary> |
+| `static void TestGltfDataUriAccepted()` | 271 | summary>合法的 data: URI 与同目录相对路径应正常工作。</summary> |
+| `static void TestNavMeshDeserializeHugeVertexCountThrows()` | 312 | summary> |
+| `static void TestNavMeshDeserializeVertexCountExceedsDataThrows()` | 332 | summary> |
+| `static void TestNavMeshDetailMeshSampleHeight()` | 354 | summary> |
+| `static void TestNavMeshDetailMeshSlopeInterpolation()` | 405 | summary> |
+| `static void TestPngChunkLengthExceedsFileThrows()` | 456 | summary> |
+| `static void TestPngIhdrDimensionOverflowThrows()` | 483 | summary> |
 
 ### 源文件 `YamaEngine.Tests/InputTests.cs`
 

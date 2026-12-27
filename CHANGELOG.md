@@ -5,6 +5,16 @@
 
 ## [Unreleased]
 
+### 第 16 批：测试工程与 TestRow 双存储消除（第 37 节）
+
+- run 614 的 8 条注解去重后为 4 条唯一警告（各重复 2 次），本批起按唯一警告计进度；
+  首次清到 `YamaEngine.Tests/`。
+- **真实语义修复**：`TestRow : DataTableRow` 重声明基类已有的 `Name`/`RowIndex` 导致
+  隐藏 + 双存储（`DataTable<TRow>` 按基类引用读取，子类写入不生效），删除重复声明
+  复用基类属性；另 2 条 CS0219 纯未用局部变量删除。
+- 逐项证据见 `docs/UNWIRED_SURFACE_LEDGER.md` 第 16 批段。累计 16 批 / 148 条唯一
+  实证警告处置 + 2 条自引入编译错误修复；本轮未新增能力面。
+
 ### 第 15 批：修复漏删赋值、全量出现校验（第 36 节）
 
 - 第 14 批删 `SubmitInfoBuilder._useTimeline` 声明时上下文抽样截断，漏删三处赋值，
@@ -279,7 +289,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856364 行 / 广口径(A+T) = 869714 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856362 行 / 广口径(A+T) = 869712 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

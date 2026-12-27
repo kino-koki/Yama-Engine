@@ -240,7 +240,6 @@ namespace YamaEngine.Tests
             var sig = go.AddSignal("fired");
 
             bool reached = false;
-            object? received = null;
             IEnumerator Run()
             {
                 yield return sig; // 挂起直到信号触发

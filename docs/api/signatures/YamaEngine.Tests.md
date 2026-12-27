@@ -1,14 +1,14 @@
 # 签名倒排索引 · `YamaEngine.Tests`
 
-> 3422 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
+> 3420 条公开/受保护成员签名，按成员名排序，便于按方法名反查源码位置。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
 
 | 指标 | 值 |
 | --- | --- |
-| 签名条数 | 3422 |
-| 不同成员名 | 3265 |
+| 签名条数 | 3420 |
+| 不同成员名 | 3264 |
 | 涉及类型 | 245 |
 
 ---
@@ -162,7 +162,6 @@
 | `Name` | `RuntimeCounterComponent` | `string Name` | `YamaEngine.Tests/TestHelpers.cs` | 99 |
 | `Name` | `RuntimeInputMoverComponent` | `string Name` | `YamaEngine.Tests/TestHelpers.cs` | 120 |
 | `Name` | `RuntimeTests` | `string Name` | `YamaEngine/Testing/RuntimeTests.cs` | 134 |
-| `Name` | `TestRow` | `string Name` | `YamaEngine.Tests/DataTableDepthTests.cs` | 108 |
 | `Next` | `AudioRealDecoderTests` | `int Next(int lo, int hi)` | `YamaEngine.Tests/AudioRealDecoderTests.cs` | 194 |
 | `NullRenderDeviceExecutesCompiledRenderGraph` | `RenderTests` | `void NullRenderDeviceExecutesCompiledRenderGraph()` | `YamaEngine/Testing/RenderTests.cs` | 180 |
 | `NullRenderDeviceReturnsFrameStats` | `RenderTests` | `void NullRenderDeviceReturnsFrameStats()` | `YamaEngine/Testing/RenderTests.cs` | 114 |
@@ -267,7 +266,6 @@
 | `RenderSceneBuilderCreatesStableSnapshot` | `RenderTests` | `void RenderSceneBuilderCreatesStableSnapshot()` | `YamaEngine/Testing/RenderTests.cs` | 77 |
 | `Reply` | `MockLLMProvider` | `string Reply` | `YamaEngine.Tests/NpcTests.cs` | 17 |
 | `Result` | `UnityCoroutineYieldDepthTests` | `bool Result` | `YamaEngine.Tests/UnityCoroutineYieldDepthTests.cs` | 74 |
-| `RowIndex` | `TestRow` | `int RowIndex` | `YamaEngine.Tests/DataTableDepthTests.cs` | 109 |
 | `Run` | `RuntimeRealismTests` | `static int Run()` | `YamaEngine.Tests/RuntimeRealismTests.cs` | 13 |
 | `RunTestCase` | `XunitAdapter` | `void RunTestCase(string typeName, string methodName)` | `YamaEngine.Tests/XunitAdapter.cs` | 46 |
 | `RuntimeCounterComponent` | `RuntimeCounterComponent` | `RuntimeCounterComponent(Vector3 velocity)` | `YamaEngine.Tests/TestHelpers.cs` | 103 |
@@ -1087,7 +1085,7 @@
 | `TestCoroutineWaitForFrames` | `CoroutineTests` | `static void TestCoroutineWaitForFrames()` | `YamaEngine.Tests/CoroutineTests.cs` | 83 |
 | `TestCoroutineWaitForSeconds` | `UnityCoroutineYieldDepthTests` | `static void TestCoroutineWaitForSeconds()` | `YamaEngine.Tests/UnityCoroutineYieldDepthTests.cs` | 106 |
 | `TestCoroutineWaitForSignal` | `CoroutineTests` | `static void TestCoroutineWaitForSignal()` | `YamaEngine.Tests/CoroutineTests.cs` | 236 |
-| `TestCoroutineWaitForSignalDisconnectOnStop` | `CoroutineTests` | `static void TestCoroutineWaitForSignalDisconnectOnStop()` | `YamaEngine.Tests/CoroutineTests.cs` | 268 |
+| `TestCoroutineWaitForSignalDisconnectOnStop` | `CoroutineTests` | `static void TestCoroutineWaitForSignalDisconnectOnStop()` | `YamaEngine.Tests/CoroutineTests.cs` | 267 |
 | `TestCoroutineWaitSecondsFixedPhase` | `UnityCoroutineYieldDepthTests` | `static void TestCoroutineWaitSecondsFixedPhase()` | `YamaEngine.Tests/UnityCoroutineYieldDepthTests.cs` | 127 |
 | `TestCoroutineWaitUntilPredicate` | `CoroutineTests` | `static void TestCoroutineWaitUntilPredicate()` | `YamaEngine.Tests/CoroutineTests.cs` | 57 |
 | `TestCpuSkinningBindPoseIdentity` | `SkinningDepthTests` | `static void TestCpuSkinningBindPoseIdentity()` | `YamaEngine.Tests/SkinningDepthTests.cs` | 199 |
@@ -1343,8 +1341,8 @@
 | `TestFABRIKUnreachableStretch` | `IKTests` | `static void TestFABRIKUnreachableStretch()` | `YamaEngine.Tests/IKTests.cs` | 49 |
 | `TestFactoryCleanup` | `TweenLifecycleTests` | `static void TestFactoryCleanup()` | `YamaEngine.Tests/TweenLifecycleTests.cs` | 205 |
 | `TestFamilyForPlatforms` | `LLMIntelligenceDepthTests` | `static void TestFamilyForPlatforms()` | `YamaEngine.Tests/LLMIntelligenceDepthTests.cs` | 199 |
-| `TestFbxArrayLengthPrefixTooLargeThrows` | `ImporterDepthTests` | `static void TestFbxArrayLengthPrefixTooLargeThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 69 |
-| `TestFbxRawLengthPrefixTooLargeThrows` | `ImporterDepthTests` | `static void TestFbxRawLengthPrefixTooLargeThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 96 |
+| `TestFbxArrayLengthPrefixTooLargeThrows` | `ImporterDepthTests` | `static void TestFbxArrayLengthPrefixTooLargeThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 68 |
+| `TestFbxRawLengthPrefixTooLargeThrows` | `ImporterDepthTests` | `static void TestFbxRawLengthPrefixTooLargeThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 95 |
 | `TestFeatureLedgerGapsAreHonest` | `CapabilityFeatureLedgerTests` | `static void TestFeatureLedgerGapsAreHonest()` | `YamaEngine.Tests/CapabilityFeatureLedgerTests.cs` | 56 |
 | `TestFeatureLedgerGroupCoverage` | `CapabilityFeatureLedgerTests` | `static void TestFeatureLedgerGroupCoverage()` | `YamaEngine.Tests/CapabilityFeatureLedgerTests.cs` | 38 |
 | `TestFeatureLedgerShape` | `CapabilityFeatureLedgerTests` | `static void TestFeatureLedgerShape()` | `YamaEngine.Tests/CapabilityFeatureLedgerTests.cs` | 11 |
@@ -1519,8 +1517,8 @@
 | `TestGlobalClipRectWithScale` | `CanvasItemClipTests` | `static void TestGlobalClipRectWithScale()` | `YamaEngine.Tests/CanvasItemClipTests.cs` | 102 |
 | `TestGlobalClipRectWithTranslation` | `CanvasItemClipTests` | `static void TestGlobalClipRectWithTranslation()` | `YamaEngine.Tests/CanvasItemClipTests.cs` | 87 |
 | `TestGlobalConduitBlocks` | `MecanimDepthTests` | `static void TestGlobalConduitBlocks()` | `YamaEngine.Tests/MecanimDepthTests.cs` | 337 |
-| `TestGltfDataUriAccepted` | `ImporterDepthTests` | `static void TestGltfDataUriAccepted()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 272 |
-| `TestGltfExternalBufferPathTraversalRejected` | `ImporterDepthTests` | `static void TestGltfExternalBufferPathTraversalRejected()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 248 |
+| `TestGltfDataUriAccepted` | `ImporterDepthTests` | `static void TestGltfDataUriAccepted()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 271 |
+| `TestGltfExternalBufferPathTraversalRejected` | `ImporterDepthTests` | `static void TestGltfExternalBufferPathTraversalRejected()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 247 |
 | `TestGoalCoolDown` | `CelGOAPDepthTests` | `static void TestGoalCoolDown()` | `YamaEngine.Tests/CelGOAPDepthTests.cs` | 204 |
 | `TestGoalDefaults` | `CelGOAPDepthTests` | `static void TestGoalDefaults()` | `YamaEngine.Tests/CelGOAPDepthTests.cs` | 175 |
 | `TestGoalDynamicPriority` | `CelGOAPDepthTests` | `static void TestGoalDynamicPriority()` | `YamaEngine.Tests/CelGOAPDepthTests.cs` | 183 |
@@ -1841,10 +1839,10 @@
 | `TestNavMeshAddTileReturnsRef` | `NavMeshQueryRealDepthTests` | `static void TestNavMeshAddTileReturnsRef()` | `YamaEngine.Tests/NavMeshQueryRealDepthTests.cs` | 227 |
 | `TestNavMeshAreaDefaults` | `NavMeshQueryRealDepthTests` | `static void TestNavMeshAreaDefaults()` | `YamaEngine.Tests/NavMeshQueryRealDepthTests.cs` | 492 |
 | `TestNavMeshConstruction` | `NavMeshQueryRealDepthTests` | `static void TestNavMeshConstruction()` | `YamaEngine.Tests/NavMeshQueryRealDepthTests.cs` | 217 |
-| `TestNavMeshDeserializeHugeVertexCountThrows` | `ImporterDepthTests` | `static void TestNavMeshDeserializeHugeVertexCountThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 313 |
-| `TestNavMeshDeserializeVertexCountExceedsDataThrows` | `ImporterDepthTests` | `static void TestNavMeshDeserializeVertexCountExceedsDataThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 333 |
-| `TestNavMeshDetailMeshSampleHeight` | `ImporterDepthTests` | `static void TestNavMeshDetailMeshSampleHeight()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 355 |
-| `TestNavMeshDetailMeshSlopeInterpolation` | `ImporterDepthTests` | `static void TestNavMeshDetailMeshSlopeInterpolation()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 406 |
+| `TestNavMeshDeserializeHugeVertexCountThrows` | `ImporterDepthTests` | `static void TestNavMeshDeserializeHugeVertexCountThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 312 |
+| `TestNavMeshDeserializeVertexCountExceedsDataThrows` | `ImporterDepthTests` | `static void TestNavMeshDeserializeVertexCountExceedsDataThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 332 |
+| `TestNavMeshDetailMeshSampleHeight` | `ImporterDepthTests` | `static void TestNavMeshDetailMeshSampleHeight()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 354 |
+| `TestNavMeshDetailMeshSlopeInterpolation` | `ImporterDepthTests` | `static void TestNavMeshDetailMeshSlopeInterpolation()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 405 |
 | `TestNavMeshGetPoly` | `NavMeshQueryRealDepthTests` | `static void TestNavMeshGetPoly()` | `YamaEngine.Tests/NavMeshQueryRealDepthTests.cs` | 265 |
 | `TestNavMeshGetTileAt` | `NavMeshQueryRealDepthTests` | `static void TestNavMeshGetTileAt()` | `YamaEngine.Tests/NavMeshQueryRealDepthTests.cs` | 237 |
 | `TestNavMeshGetTileByRef` | `NavMeshQueryRealDepthTests` | `static void TestNavMeshGetTileByRef()` | `YamaEngine.Tests/NavMeshQueryRealDepthTests.cs` | 277 |
@@ -2068,17 +2066,17 @@
 | `TestPlayerSnapshotDefaults` | `LLMIntelligenceDepthTests` | `static void TestPlayerSnapshotDefaults()` | `YamaEngine.Tests/LLMIntelligenceDepthTests.cs` | 505 |
 | `TestPlayerStateTransitions` | `CelShading2DDepthTests` | `static void TestPlayerStateTransitions()` | `YamaEngine.Tests/CelShading2DDepthTests.cs` | 80 |
 | `TestPlayerStopResets` | `CelShading2DDepthTests` | `static void TestPlayerStopResets()` | `YamaEngine.Tests/CelShading2DDepthTests.cs` | 222 |
-| `TestPlyHugeElementCountThrows` | `ImporterDepthTests` | `static void TestPlyHugeElementCountThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 159 |
-| `TestPlyHugeFaceIndexCountThrows` | `ImporterDepthTests` | `static void TestPlyHugeFaceIndexCountThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 182 |
-| `TestPlyTruncatedBinaryThrows` | `ImporterDepthTests` | `static void TestPlyTruncatedBinaryThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 216 |
-| `TestPngChunkLengthExceedsFileThrows` | `ImporterDepthTests` | `static void TestPngChunkLengthExceedsFileThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 457 |
+| `TestPlyHugeElementCountThrows` | `ImporterDepthTests` | `static void TestPlyHugeElementCountThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 158 |
+| `TestPlyHugeFaceIndexCountThrows` | `ImporterDepthTests` | `static void TestPlyHugeFaceIndexCountThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 181 |
+| `TestPlyTruncatedBinaryThrows` | `ImporterDepthTests` | `static void TestPlyTruncatedBinaryThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 215 |
+| `TestPngChunkLengthExceedsFileThrows` | `ImporterDepthTests` | `static void TestPngChunkLengthExceedsFileThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 456 |
 | `TestPngCodecHasIendChunk` | `MovieRenderAndPngTests` | `static void TestPngCodecHasIendChunk()` | `YamaEngine.Tests/MovieRenderAndPngTests.cs` | 250 |
 | `TestPngCodecIhdrCrcValid` | `MovieRenderAndPngTests` | `static void TestPngCodecIhdrCrcValid()` | `YamaEngine.Tests/MovieRenderAndPngTests.cs` | 237 |
 | `TestPngCodecIhdrDimensions` | `MovieRenderAndPngTests` | `static void TestPngCodecIhdrDimensions()` | `YamaEngine.Tests/MovieRenderAndPngTests.cs` | 225 |
 | `TestPngCodecProducesValidSignature` | `MovieRenderAndPngTests` | `static void TestPngCodecProducesValidSignature()` | `YamaEngine.Tests/MovieRenderAndPngTests.cs` | 216 |
 | `TestPngCodecRoundtripPixelData` | `MovieRenderAndPngTests` | `static void TestPngCodecRoundtripPixelData()` | `YamaEngine.Tests/MovieRenderAndPngTests.cs` | 261 |
 | `TestPngEncoderWritesValidPngToDisk` | `MovieRenderAndPngTests` | `static void TestPngEncoderWritesValidPngToDisk()` | `YamaEngine.Tests/MovieRenderAndPngTests.cs` | 311 |
-| `TestPngIhdrDimensionOverflowThrows` | `ImporterDepthTests` | `static void TestPngIhdrDimensionOverflowThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 484 |
+| `TestPngIhdrDimensionOverflowThrows` | `ImporterDepthTests` | `static void TestPngIhdrDimensionOverflowThrows()` | `YamaEngine.Tests/ImporterDepthTests.cs` | 483 |
 | `TestPointDistanceFalloff` | `Light2DDepthTests` | `static void TestPointDistanceFalloff()` | `YamaEngine.Tests/Light2DDepthTests.cs` | 81 |
 | `TestPointInPoly` | `NavMeshQueryRealDepthTests` | `static void TestPointInPoly()` | `YamaEngine.Tests/NavMeshQueryRealDepthTests.cs` | 377 |
 | `TestPointInPoly` | `NavMeshQueryTests` | `static void TestPointInPoly()` | `YamaEngine.Tests/NavMeshQueryTests.cs` | 110 |

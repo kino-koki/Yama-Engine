@@ -9,18 +9,18 @@
 | --- | --- |
 | C# 文件 | 224 |
 | 类型声明 | 249 |
-| 公开/受保护成员 | 3341 |
-| 源码行数 | 61727 |
+| 公开/受保护成员 | 3339 |
+| 源码行数 | 61725 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 76 |
-| 平均成员/类型 | 13.42 |
+| 平均成员/类型 | 13.41 |
 
 ---
 
 ## 结构画像
 
 本组共 249 个类型声明，类型形态分布：`class` 246、`struct` 3。
-公开/受保护成员 3341 个，平均每个类型 13.42 个。
+公开/受保护成员 3339 个，平均每个类型 13.41 个。
 命名空间分布：`YamaEngine.Tests` 249。
 
 ## 文件清单（按行数降序）
@@ -48,7 +48,7 @@
 | `YamaEngine.Tests/SceneWorldDepthTests.cs` | 520 | 2 | 25 |
 | `YamaEngine.Tests/ShaderGraphDepthTests.cs` | 520 | 1 | 27 |
 | `YamaEngine.Tests/NavMeshQueryRealDepthTests.cs` | 514 | 1 | 39 |
-| `YamaEngine.Tests/ImporterDepthTests.cs` | 510 | 1 | 13 |
+| `YamaEngine.Tests/ImporterDepthTests.cs` | 509 | 1 | 13 |
 | `YamaEngine.Tests/CelZoneGraphDepthTests.cs` | 505 | 1 | 33 |
 | `YamaEngine.Tests/DataAssetDepthTests.cs` | 486 | 5 | 23 |
 | `YamaEngine.Tests/SceneTreeTests.cs` | 474 | 1 | 41 |
@@ -92,8 +92,8 @@
 | `YamaEngine.Tests/UnityColorGradingDepthTests.cs` | 301 | 1 | 24 |
 | `YamaEngine.Tests/YamaScriptBindingTests.cs` | 298 | 1 | 18 |
 | `YamaEngine.Tests/StandardShaderDepthTests.cs` | 290 | 1 | 10 |
-| `YamaEngine.Tests/CoroutineTests.cs` | 288 | 1 | 10 |
 | `YamaEngine.Tests/TileMapAutotileTests.cs` | 288 | 1 | 20 |
+| `YamaEngine.Tests/CoroutineTests.cs` | 287 | 1 | 10 |
 | `YamaEngine.Tests/CanvasItemClipTests.cs` | 285 | 1 | 19 |
 | `YamaEngine.Tests/YamaLanguageProfileTests.cs` | 285 | 1 | 12 |
 | `YamaEngine.Tests/UnityPhysicsDepthTests.cs` | 284 | 1 | 24 |
@@ -224,7 +224,7 @@
 | `YamaEngine.Tests/YSortTests.cs` | 116 | 1 | 5 |
 | `YamaEngine.Tests/AtmosphericScatteringDepthTests.cs` | 115 | 1 | 8 |
 | `YamaEngine.Tests/DeferredGpuRendererTests.cs` | 115 | 1 | 3 |
-| `YamaEngine.Tests/DataTableDepthTests.cs` | 113 | 2 | 10 |
+| `YamaEngine.Tests/DataTableDepthTests.cs` | 113 | 2 | 8 |
 | `YamaEngine.Tests/GameFrameworkWiringTests.cs` | 111 | 1 | 11 |
 | `YamaEngine.Tests/NpcPerceptionRenderLodTests.cs` | 111 | 1 | 3 |
 | `YamaEngine.Tests/FrustumCullingTests.cs` | 107 | 1 | 4 |
@@ -403,7 +403,7 @@
 | `DataAssetDepthTests` | `class` | 17 | `YamaEngine.Tests/DataAssetDepthTests.cs` | 41 |
 | `DataSystemDepthTests` | `class` | 7 | `YamaEngine.Tests/DataSystemDepthTests.cs` | 12 |
 | `DataTableDepthTests` | `class` | 6 | `YamaEngine.Tests/DataTableDepthTests.cs` | 13 |
-| `TestRow` | `class` | 4 | `YamaEngine.Tests/DataTableDepthTests.cs` | 106 |
+| `TestRow` | `class` | 2 | `YamaEngine.Tests/DataTableDepthTests.cs` | 106 |
 | `DccTests` | `class` | 1 | `YamaEngine.Tests/DccTests.cs` | 11 |
 | `DebugSessionUiTests` | `class` | 9 | `YamaEngine.Tests/DebugSessionUiTests.cs` | 13 |
 | `DebugTransportTests` | `class` | 10 | `YamaEngine.Tests/DebugTransportTests.cs` | 15 |

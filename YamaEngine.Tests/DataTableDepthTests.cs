@@ -105,8 +105,8 @@ namespace YamaEngine.Tests
     // 供 DataTable 泛型使用的测试行类型
     public class TestRow : DataTableRow
     {
-        public string Name { get; set; } = "";
-        public int RowIndex { get; set; }
+        // Name / RowIndex 由基类 DataTableRow 提供；旧版在此重声明导致隐藏 + 双存储：
+        // DataTable<TRow> 通过基类引用读取，子类属性写入不会生效。已删除重复声明。
         public override void FromDictionary(System.Collections.Generic.Dictionary<string, string> fields) { }
         public override System.Collections.Generic.Dictionary<string, string> ToDictionary() => new();
     }
