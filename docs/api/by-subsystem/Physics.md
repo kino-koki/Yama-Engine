@@ -11,7 +11,7 @@
 | 类型声明 | 696 |
 | 公开/受保护成员 | 6323 |
 | 带 XML/行注释的类型 | 618 |
-| 源码行数（含注释与空行） | 67246 |
+| 源码行数（含注释与空行） | 67245 |
 | 涉及命名空间 | 6 |
 
 ---
@@ -1325,7 +1325,7 @@
 
 ### 源文件 `YamaEngine/Physics/CharacterControllerSystem.cs`
 
-该文件 2505 行；下列 27 个类型声明。
+该文件 2504 行；下列 27 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`
 
 #### `YamaEngine.Physics.CharacterShapeType`
@@ -1516,51 +1516,51 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ref CharacterConfig Config` | 504 | summary>当前配置。</summary> |
-| `Vector3 Position` | 507 | summary>当前位置(只读)。</summary> |
-| `Quaternion Orientation` | 510 | summary>当前朝向(只读)。</summary> |
-| `Vector3 HorizontalVelocity` | 513 | summary>当前水平速度(只读)。</summary> |
-| `float VerticalVelocity` | 516 | summary>当前垂直速度(只读)。</summary> |
-| `CharacterState State` | 519 | summary>当前状态。</summary> |
-| `MovementMode Mode` | 522 | summary>当前移动模式。</summary> |
-| `bool IsOnGround` | 525 | summary>是否在地面。</summary> |
-| `int JumpsRemaining` | 528 | summary>剩余跳跃次数。</summary> |
-| `Vector3 GroundNormal` | 531 | summary>当前地面法线。</summary> |
-| `IReadOnlyList<CharacterCollisionInfo> Collisions` | 534 | summary>本帧碰撞列表。</summary> |
-| `CharacterControllerSystem() : this(CharacterConfig.Default)` | 541 | summary>用默认配置创建角色控制器。</summary> |
-| `CharacterControllerSystem(CharacterConfig config)` | 544 | summary>用自定义配置创建角色控制器。</summary> |
-| `void BindWorld(ICharacterWorldQuery world)` | 553 | summary>绑定到物理世界。</summary> |
-| `void SetPosition(Vector3 position)` | 559 | summary>设置初始位置。</summary> |
-| `void SetOrientation(Quaternion orientation)` | 565 | summary>设置初始朝向。</summary> |
-| `void SetVelocity(Vector3 horizontal, float vertical)` | 571 | summary>强制设置速度(比如被传送后清零)。</summary> |
-| `void Reset()` | 578 | summary>重置状态(比如角色死亡后重生)。</summary> |
-| `CharacterOutput Update(CharacterInput input, float dt)` | 603 | summary> |
-| `void GetStats(out int sweeps, out int overlaps, out float updateTimeMs)` | 1483 | summary>获取最近一帧的性能统计。</summary> |
-| `void ApplyKnockback(Vector3 direction, float strength)` | 1491 | summary>手动施加一个冲量(被击退等)。</summary> |
-| `void Teleport(Vector3 position, Quaternion? orientation = null)` | 1500 | summary>手动设置位置(传送)。</summary> |
-| `void Stop()` | 1512 | summary>强制停止移动。</summary> |
-| `void Dispose()` | 1518 |  |
+| `ref CharacterConfig Config` | 503 | summary>当前配置。</summary> |
+| `Vector3 Position` | 506 | summary>当前位置(只读)。</summary> |
+| `Quaternion Orientation` | 509 | summary>当前朝向(只读)。</summary> |
+| `Vector3 HorizontalVelocity` | 512 | summary>当前水平速度(只读)。</summary> |
+| `float VerticalVelocity` | 515 | summary>当前垂直速度(只读)。</summary> |
+| `CharacterState State` | 518 | summary>当前状态。</summary> |
+| `MovementMode Mode` | 521 | summary>当前移动模式。</summary> |
+| `bool IsOnGround` | 524 | summary>是否在地面。</summary> |
+| `int JumpsRemaining` | 527 | summary>剩余跳跃次数。</summary> |
+| `Vector3 GroundNormal` | 530 | summary>当前地面法线。</summary> |
+| `IReadOnlyList<CharacterCollisionInfo> Collisions` | 533 | summary>本帧碰撞列表。</summary> |
+| `CharacterControllerSystem() : this(CharacterConfig.Default)` | 540 | summary>用默认配置创建角色控制器。</summary> |
+| `CharacterControllerSystem(CharacterConfig config)` | 543 | summary>用自定义配置创建角色控制器。</summary> |
+| `void BindWorld(ICharacterWorldQuery world)` | 552 | summary>绑定到物理世界。</summary> |
+| `void SetPosition(Vector3 position)` | 558 | summary>设置初始位置。</summary> |
+| `void SetOrientation(Quaternion orientation)` | 564 | summary>设置初始朝向。</summary> |
+| `void SetVelocity(Vector3 horizontal, float vertical)` | 570 | summary>强制设置速度(比如被传送后清零)。</summary> |
+| `void Reset()` | 577 | summary>重置状态(比如角色死亡后重生)。</summary> |
+| `CharacterOutput Update(CharacterInput input, float dt)` | 602 | summary> |
+| `void GetStats(out int sweeps, out int overlaps, out float updateTimeMs)` | 1482 | summary>获取最近一帧的性能统计。</summary> |
+| `void ApplyKnockback(Vector3 direction, float strength)` | 1490 | summary>手动施加一个冲量(被击退等)。</summary> |
+| `void Teleport(Vector3 position, Quaternion? orientation = null)` | 1499 | summary>手动设置位置(传送)。</summary> |
+| `void Stop()` | 1511 | summary>强制停止移动。</summary> |
+| `void Dispose()` | 1517 |  |
 
 #### `YamaEngine.Physics.MathHelper`
 
 - 类别：`internal static class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:1532`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:1531`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Physics`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static float Lerp(float a, float b, float t)` | 1535 |  |
-| `static Vector3 Lerp(Vector3 a, Vector3 b, float t)` | 1538 |  |
-| `static float WrapAngle(float angle)` | 1542 |  |
-| `static float WrapAnglePositive(float angle)` | 1551 |  |
-| `static float SmoothDamp(float current, float target, ref float velocity,` | 1559 |  |
+| `static float Lerp(float a, float b, float t)` | 1534 |  |
+| `static Vector3 Lerp(Vector3 a, Vector3 b, float t)` | 1537 |  |
+| `static float WrapAngle(float angle)` | 1541 |  |
+| `static float WrapAnglePositive(float angle)` | 1550 |  |
+| `static float SmoothDamp(float current, float target, ref float velocity,` | 1558 |  |
 
 #### `YamaEngine.Physics.CharacterControllerManager`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:1591`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:1590`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Physics`
@@ -1568,20 +1568,20 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Count` | 1599 | summary>控制器数量。</summary> |
-| `void BindWorld(ICharacterWorldQuery world)` | 1602 | summary>绑定物理世界。</summary> |
-| `int Create(CharacterConfig config)` | 1610 | summary>创建一个新控制器。</summary> |
-| `int Create()` | 1622 | summary>创建一个默认配置的控制器。</summary> |
-| `CharacterControllerSystem? Get(int id)` | 1628 | summary>获取控制器。</summary> |
-| `bool Remove(int id)` | 1634 | summary>移除控制器。</summary> |
-| `void UpdateAll(Dictionary<int, CharacterInput> inputs, float dt)` | 1647 | summary>更新所有控制器。</summary> |
-| `void UpdateAll(CharacterInput input, float dt)` | 1659 | summary>更新所有控制器(用同一个输入，调试用)。</summary> |
-| `void Clear()` | 1666 | summary>清空所有控制器。</summary> |
+| `int Count` | 1598 | summary>控制器数量。</summary> |
+| `void BindWorld(ICharacterWorldQuery world)` | 1601 | summary>绑定物理世界。</summary> |
+| `int Create(CharacterConfig config)` | 1609 | summary>创建一个新控制器。</summary> |
+| `int Create()` | 1621 | summary>创建一个默认配置的控制器。</summary> |
+| `CharacterControllerSystem? Get(int id)` | 1627 | summary>获取控制器。</summary> |
+| `bool Remove(int id)` | 1633 | summary>移除控制器。</summary> |
+| `void UpdateAll(Dictionary<int, CharacterInput> inputs, float dt)` | 1646 | summary>更新所有控制器。</summary> |
+| `void UpdateAll(CharacterInput input, float dt)` | 1658 | summary>更新所有控制器(用同一个输入，调试用)。</summary> |
+| `void Clear()` | 1665 | summary>清空所有控制器。</summary> |
 
 #### `YamaEngine.Physics.CharacterPresets`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:1681`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:1680`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Physics`
@@ -1589,17 +1589,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static CharacterConfig FPSCharacter` | 1684 | summary>标准FPS角色: 中等身高，速度适中，能跳。</summary> |
-| `static CharacterConfig ActionCharacter` | 1729 | summary>第三人称动作游戏角色: 能跑能跳能滑铲。</summary> |
-| `static CharacterConfig PlatformerCharacter` | 1777 | summary>平台游戏角色: 跳跃能力强，操作感强。</summary> |
-| `static CharacterConfig DriverCharacter` | 1825 | summary>载具驾驶员: 站立，速度低，不能跳。</summary> |
-| `static CharacterConfig SmallCreature` | 1870 | summary>小怪/动物: 矮小，速度快，跳跃强。</summary> |
-| `static CharacterConfig LargeBoss` | 1915 | summary>大型Boss: 高大，移动慢，推力强。</summary> |
+| `static CharacterConfig FPSCharacter` | 1683 | summary>标准FPS角色: 中等身高，速度适中，能跳。</summary> |
+| `static CharacterConfig ActionCharacter` | 1728 | summary>第三人称动作游戏角色: 能跑能跳能滑铲。</summary> |
+| `static CharacterConfig PlatformerCharacter` | 1776 | summary>平台游戏角色: 跳跃能力强，操作感强。</summary> |
+| `static CharacterConfig DriverCharacter` | 1824 | summary>载具驾驶员: 站立，速度低，不能跳。</summary> |
+| `static CharacterConfig SmallCreature` | 1869 | summary>小怪/动物: 矮小，速度快，跳跃强。</summary> |
+| `static CharacterConfig LargeBoss` | 1914 | summary>大型Boss: 高大，移动慢，推力强。</summary> |
 
 #### `YamaEngine.Physics.CharacterEventType`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:1968`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:1967`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Physics`
@@ -1608,7 +1608,7 @@
 #### `YamaEngine.Physics.CharacterEvent`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:1990`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:1989`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Physics`
@@ -1616,16 +1616,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `CharacterEventType Type` | 1992 |  |
-| `Vector3 Position` | 1993 |  |
-| `Vector3 Normal` | 1994 |  |
-| `float Speed` | 1995 |  |
-| `int EntityId` | 1996 |  |
+| `CharacterEventType Type` | 1991 |  |
+| `Vector3 Position` | 1992 |  |
+| `Vector3 Normal` | 1993 |  |
+| `float Speed` | 1994 |  |
+| `int EntityId` | 1995 |  |
 
 #### `YamaEngine.Physics.CharacterEventQueue`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2002`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2001`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Physics`
@@ -1633,16 +1633,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `CharacterEventQueue(int maxEvents = 64)` | 2007 |  |
-| `void Enqueue(CharacterEvent evt)` | 2012 |  |
-| `bool TryDequeue(out CharacterEvent evt)` | 2019 |  |
-| `void Clear()` | 2024 |  |
-| `int Count` | 2026 |  |
+| `CharacterEventQueue(int maxEvents = 64)` | 2006 |  |
+| `void Enqueue(CharacterEvent evt)` | 2011 |  |
+| `bool TryDequeue(out CharacterEvent evt)` | 2018 |  |
+| `void Clear()` | 2023 |  |
+| `int Count` | 2025 |  |
 
 #### `YamaEngine.Physics.CharacterDebugInfo`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2036`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2035`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：14
 - 命名空间：`YamaEngine.Physics`
@@ -1650,25 +1650,25 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 2038 |  |
-| `Quaternion Orientation` | 2039 |  |
-| `Vector3 Velocity` | 2040 |  |
-| `Vector3 GroundNormal` | 2041 |  |
-| `CharacterState State` | 2042 |  |
-| `MovementMode Mode` | 2043 |  |
-| `float CurrentHeight` | 2044 |  |
-| `float CurrentRadius` | 2045 |  |
-| `bool IsOnGround` | 2046 |  |
-| `bool IsWallSliding` | 2047 |  |
-| `bool IsInWater` | 2048 |  |
-| `int JumpsRemaining` | 2049 |  |
-| `Vector3 WallNormal` | 2050 |  |
-| `Vector3 MoveDirection` | 2051 |  |
+| `Vector3 Position` | 2037 |  |
+| `Quaternion Orientation` | 2038 |  |
+| `Vector3 Velocity` | 2039 |  |
+| `Vector3 GroundNormal` | 2040 |  |
+| `CharacterState State` | 2041 |  |
+| `MovementMode Mode` | 2042 |  |
+| `float CurrentHeight` | 2043 |  |
+| `float CurrentRadius` | 2044 |  |
+| `bool IsOnGround` | 2045 |  |
+| `bool IsWallSliding` | 2046 |  |
+| `bool IsInWater` | 2047 |  |
+| `int JumpsRemaining` | 2048 |  |
+| `Vector3 WallNormal` | 2049 |  |
+| `Vector3 MoveDirection` | 2050 |  |
 
 #### `YamaEngine.Physics.CharacterDebugExtensions`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2057`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2056`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：1
 - 命名空间：`YamaEngine.Physics`
@@ -1676,12 +1676,12 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static CharacterDebugInfo GetDebugInfo(this CharacterControllerSystem controller)` | 2059 |  |
+| `static CharacterDebugInfo GetDebugInfo(this CharacterControllerSystem controller)` | 2058 |  |
 
 #### `YamaEngine.Physics.ZoneEffectType`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2090`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2089`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Physics`
@@ -1690,7 +1690,7 @@
 #### `YamaEngine.Physics.ZoneEffect`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2103`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2102`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Physics`
@@ -1698,16 +1698,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `ZoneEffectType Type` | 2105 |  |
-| `float Strength` | 2106 |  |
-| `Vector3 Direction` | 2107 |  |
-| `float Radius` | 2108 |  |
-| `Vector3 Center` | 2109 |  |
+| `ZoneEffectType Type` | 2104 |  |
+| `float Strength` | 2105 |  |
+| `Vector3 Direction` | 2106 |  |
+| `float Radius` | 2107 |  |
+| `Vector3 Center` | 2108 |  |
 
 #### `YamaEngine.Physics.CharacterZoneManager`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2113`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2112`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Physics`
@@ -1715,17 +1715,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int ZoneCount` | 2118 |  |
-| `void AddZone(ZoneEffect zone)` | 2120 |  |
-| `void RemoveZone(ZoneEffect zone)` | 2125 |  |
-| `void Clear()` | 2130 |  |
-| `List<ZoneEffect> GetActiveZones(int characterId, Vector3 position)` | 2137 | summary>查询某个角色当前处于哪些区域内。</summary> |
-| `void ApplyZones(ref CharacterInput input, Vector3 position, ref Vector3 externalForce)` | 2151 | summary>把区域效果应用到角色输入上。</summary> |
+| `int ZoneCount` | 2117 |  |
+| `void AddZone(ZoneEffect zone)` | 2119 |  |
+| `void RemoveZone(ZoneEffect zone)` | 2124 |  |
+| `void Clear()` | 2129 |  |
+| `List<ZoneEffect> GetActiveZones(int characterId, Vector3 position)` | 2136 | summary>查询某个角色当前处于哪些区域内。</summary> |
+| `void ApplyZones(ref CharacterInput input, Vector3 position, ref Vector3 externalForce)` | 2150 | summary>把区域效果应用到角色输入上。</summary> |
 
 #### `YamaEngine.Physics.AICharacterController`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2206`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2205`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：9
 - 命名空间：`YamaEngine.Physics`
@@ -1733,41 +1733,41 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `CharacterControllerSystem Controller` | 2215 |  |
-| `Vector3 Target` | 2216 |  |
-| `bool HasTarget` | 2217 |  |
-| `float StopDistance` | 2218 |  |
-| `bool IsRunning` | 2224 |  |
-| `AICharacterController(CharacterControllerSystem controller)` | 2230 |  |
-| `void SetTarget(Vector3 target, bool run = false)` | 2236 | summary>设置目标点。</summary> |
-| `void ClearTarget()` | 2244 | summary>清除目标。</summary> |
-| `CharacterOutput Update(Quaternion cameraRotation, float dt)` | 2250 | summary>更新AI，生成输入并交给控制器。</summary> |
+| `CharacterControllerSystem Controller` | 2214 |  |
+| `Vector3 Target` | 2215 |  |
+| `bool HasTarget` | 2216 |  |
+| `float StopDistance` | 2217 |  |
+| `bool IsRunning` | 2223 |  |
+| `AICharacterController(CharacterControllerSystem controller)` | 2229 |  |
+| `void SetTarget(Vector3 target, bool run = false)` | 2235 | summary>设置目标点。</summary> |
+| `void ClearTarget()` | 2243 | summary>清除目标。</summary> |
+| `CharacterOutput Update(Quaternion cameraRotation, float dt)` | 2249 | summary>更新AI，生成输入并交给控制器。</summary> |
 
 #### `YamaEngine.Physics.CharacterStateSnapshotNetwork`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2305`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2304`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Physics`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 2307 |  |
-| `Quaternion Orientation` | 2308 |  |
-| `Vector3 HorizontalVelocity` | 2309 |  |
-| `float VerticalVelocity` | 2310 |  |
-| `CharacterState State` | 2311 |  |
-| `MovementMode Mode` | 2312 |  |
-| `int JumpsRemaining` | 2313 |  |
-| `float CurrentHeight` | 2314 |  |
-| `int SequenceNumber;  // 帧序号，用于回滚` | 2315 |  |
-| `float Timestamp` | 2316 |  |
+| `Vector3 Position` | 2306 |  |
+| `Quaternion Orientation` | 2307 |  |
+| `Vector3 HorizontalVelocity` | 2308 |  |
+| `float VerticalVelocity` | 2309 |  |
+| `CharacterState State` | 2310 |  |
+| `MovementMode Mode` | 2311 |  |
+| `int JumpsRemaining` | 2312 |  |
+| `float CurrentHeight` | 2313 |  |
+| `int SequenceNumber;  // 帧序号，用于回滚` | 2314 |  |
+| `float Timestamp` | 2315 |  |
 
 #### `YamaEngine.Physics.CharacterStateHistory`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2322`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2321`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Physics`
@@ -1775,32 +1775,32 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `CharacterStateHistory(int maxSize = 120)` | 2327 |  |
-| `void Record(CharacterControllerSystem controller, int sequence, float timestamp)` | 2332 |  |
-| `bool TryGetSnapshot(int sequence, out CharacterStateSnapshotNetwork snapshot)` | 2352 | summary>获取指定帧序号的状态快照。</summary> |
-| `CharacterStateSnapshotNetwork Latest` | 2367 | summary>获取最近的状态。</summary> |
-| `int Count` | 2370 |  |
-| `void Clear()` | 2372 |  |
+| `CharacterStateHistory(int maxSize = 120)` | 2326 |  |
+| `void Record(CharacterControllerSystem controller, int sequence, float timestamp)` | 2331 |  |
+| `bool TryGetSnapshot(int sequence, out CharacterStateSnapshotNetwork snapshot)` | 2351 | summary>获取指定帧序号的状态快照。</summary> |
+| `CharacterStateSnapshotNetwork Latest` | 2366 | summary>获取最近的状态。</summary> |
+| `int Count` | 2369 |  |
+| `void Clear()` | 2371 |  |
 
 #### `YamaEngine.Physics.CharacterInputFrame`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2382`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2381`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Physics`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Timestamp` | 2384 |  |
-| `CharacterInput Input` | 2385 |  |
-| `Vector3 Position` | 2386 |  |
-| `Quaternion Orientation` | 2387 |  |
+| `float Timestamp` | 2383 |  |
+| `CharacterInput Input` | 2384 |  |
+| `Vector3 Position` | 2385 |  |
+| `Quaternion Orientation` | 2386 |  |
 
 #### `YamaEngine.Physics.CharacterInputRecorder`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2391`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2390`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Physics`
@@ -1808,19 +1808,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool IsRecording` | 2397 |  |
-| `int FrameCount` | 2398 |  |
-| `void StartRecording()` | 2400 |  |
-| `void StopRecording()` | 2407 |  |
-| `void RecordFrame(CharacterInput input, Vector3 pos, Quaternion ori, float dt)` | 2412 |  |
-| `IReadOnlyList<CharacterInputFrame> Frames` | 2425 |  |
-| `void SaveToFile(string path)` | 2427 |  |
-| `void LoadFromFile(string path)` | 2433 |  |
+| `bool IsRecording` | 2396 |  |
+| `int FrameCount` | 2397 |  |
+| `void StartRecording()` | 2399 |  |
+| `void StopRecording()` | 2406 |  |
+| `void RecordFrame(CharacterInput input, Vector3 pos, Quaternion ori, float dt)` | 2411 |  |
+| `IReadOnlyList<CharacterInputFrame> Frames` | 2424 |  |
+| `void SaveToFile(string path)` | 2426 |  |
+| `void LoadFromFile(string path)` | 2432 |  |
 
 #### `YamaEngine.Physics.ThirdPersonFollowCamera`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2445`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2444`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Physics`
@@ -1828,14 +1828,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 2458 |  |
-| `Vector3 LookAt` | 2459 |  |
-| `float Yaw` | 2460 |  |
-| `float Pitch` | 2465 |  |
-| `float Distance` | 2470 |  |
-| `ThirdPersonFollowCamera(Vector3 initialPos)` | 2476 |  |
-| `void Update(Vector3 targetPos, float dt, Vector2 lookDelta)` | 2482 |  |
-| `Quaternion GetCameraRotation()` | 2500 |  |
+| `Vector3 Position` | 2457 |  |
+| `Vector3 LookAt` | 2458 |  |
+| `float Yaw` | 2459 |  |
+| `float Pitch` | 2464 |  |
+| `float Distance` | 2469 |  |
+| `ThirdPersonFollowCamera(Vector3 initialPos)` | 2475 |  |
+| `void Update(Vector3 targetPos, float dt, Vector2 lookDelta)` | 2481 |  |
+| `Quaternion GetCameraRotation()` | 2499 |  |
 
 ### 源文件 `YamaEngine/Physics/ClothDestructionSystem.cs`
 

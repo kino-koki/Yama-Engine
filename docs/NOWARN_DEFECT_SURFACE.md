@@ -218,3 +218,18 @@ run 592 的 10 条全部是 CS0169（字段从未使用，连赋值都没有）�
 其它三类；按 10 条/run 的上限还要继续若干批，**不静态估总数、不提前宣告清零**。
 这类清尾的边际价值低于第 24–25 节的根因级修复（生成器双存储、验收器覆盖缺口），
 但按「修好所有大范围生成遗留问题」的要求继续逐批做实。
+
+## 追加 8：第 8 批（run 594）与「不再一律删除」的分流
+
+run 594 又是 10 条 CS0169，但首次出现**不能用删除处置**的字段：
+`InlineUniformBlockWriter._data/_size` 对应「Update 收了数据指针却直接丢弃」的
+真实缺口，`OceanRenderer` 两个 FFT 频谱缓冲对应「GPU butterfly FFT 未接线」。
+一律删掉会把半成品痕迹一起抹掉，那不是修好、是掩盖。
+
+本批按语义分流：6 处纯冗余 / 预留删除；4 处真未接线缺口补真实托管缓存
+（`InlineUniformBlockWriter.Update` 拷贝数据 + 只读 `Data`/`Size` 复核）与显式诊断
+（`OceanRenderer.DescribeGpuFftBuffers()` 逐项报 `not created (GPU FFT pass unwired)`），
+字段进入真实引用链，剩余 GPU 侧缺口写入 **`docs/UNWIRED_SURFACE_LEDGER.md`**，
+不谎报接线完成。完整分流表与判定依据见该台账。
+
+累计 **8 批 / 80 条**云端逐条实证警告已处置。注解上限不变，剩余总量仍不静态估计。

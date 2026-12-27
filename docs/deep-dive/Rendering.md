@@ -9,8 +9,8 @@
 | --- | --- |
 | C# 文件 | 127 |
 | 类型声明 | 1165 |
-| 公开/受保护成员 | 9312 |
-| 源码行数 | 99137 |
+| 公开/受保护成员 | 9313 |
+| 源码行数 | 99150 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 29 |
 | 平均成员/类型 | 7.99 |
@@ -20,7 +20,7 @@
 ## 结构画像
 
 本组共 1165 个类型声明，类型形态分布：`class` 645、`struct` 342、`enum` 168、`interface` 7、`record` 3。
-公开/受保护成员 9312 个，平均每个类型 7.99 个。
+公开/受保护成员 9313 个，平均每个类型 7.99 个。
 命名空间分布：`YamaEngine.Rendering` 1143、`YamaEngine.RHI` 11、`YamaEngine.Rendering.Water.Real` 10、`YamaEngine.Rendering.Water.Real.Tests` 1。
 
 ## 文件清单（按行数降序）
@@ -30,7 +30,7 @@
 | `YamaEngine/Rendering/FoliageRenderingSystem.cs` | 3080 | 40 | 249 |
 | `YamaEngine/Rendering/RenderGraphV2.cs` | 2477 | 34 | 259 |
 | `YamaEngine/Rendering/ColorGradingSystem.cs` | 2465 | 29 | 194 |
-| `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2145 | 16 | 190 |
+| `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2159 | 16 | 191 |
 | `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` | 2125 | 24 | 181 |
 | `YamaEngine/Rendering/RenderPrimitives.cs` | 2096 | 15 | 151 |
 | `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` | 1854 | 24 | 195 |
@@ -45,7 +45,7 @@
 | `YamaEngine/Rendering/ProbeFieldGlobalIllumination.cs` | 1395 | 21 | 166 |
 | `YamaEngine/Rendering/ShadowFilteringSystem.cs` | 1351 | 14 | 91 |
 | `YamaEngine/Rendering/LumenGlobalIllumination.cs` | 1327 | 10 | 107 |
-| `YamaEngine/Rendering/EyeRenderer.cs` | 1308 | 15 | 108 |
+| `YamaEngine/Rendering/EyeRenderer.cs` | 1307 | 15 | 108 |
 | `YamaEngine/Rendering/AdvancedShadowPipeline.cs` | 1274 | 13 | 111 |
 | `YamaEngine/Rendering/CrowdRenderingSystem.cs` | 1256 | 15 | 138 |
 | `YamaEngine/Rendering/GlobalIlluminationProbe.cs` | 1255 | 16 | 127 |
@@ -160,7 +160,7 @@
 - `YamaEngine/Rendering/FoliageRenderingSystem.cs` — 3080 行
 - `YamaEngine/Rendering/RenderGraphV2.cs` — 2477 行
 - `YamaEngine/Rendering/ColorGradingSystem.cs` — 2465 行
-- `YamaEngine/Rendering/AtmosphereRenderer.cs` — 2145 行
+- `YamaEngine/Rendering/AtmosphereRenderer.cs` — 2159 行
 - `YamaEngine/Rendering/MicroClusterVirtualGeometry.cs` — 2125 行
 - `YamaEngine/Rendering/RenderPrimitives.cs` — 2096 行
 - `YamaEngine/Rendering/CascadeShadowMapRenderer.cs` — 1854 行
@@ -273,15 +273,15 @@
 | `VolumetricCloudRenderer` | `class` | 10 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 697 |
 | `CloudShadowRenderer` | `class` | 4 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 985 |
 | `GodRayRenderer` | `class` | 5 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1045 |
-| `OceanRenderer` | `class` | 17 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1170 |
-| `GerstnerWaveParams` | `struct` | 5 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1644 |
-| `CloudMarchCB` | `struct` | 11 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1660 |
-| `GodRayCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1688 |
-| `AtmosphereRenderer` | `class` | 15 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1711 |
-| `SkyPrecomputeCB` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2011 |
-| `SkyRenderCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2041 |
-| `RootParam` | `class` | 3 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2061 |
-| `Complex` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2111 |
+| `OceanRenderer` | `class` | 18 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1170 |
+| `GerstnerWaveParams` | `struct` | 5 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1658 |
+| `CloudMarchCB` | `struct` | 11 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1674 |
+| `GodRayCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1702 |
+| `AtmosphereRenderer` | `class` | 15 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 1725 |
+| `SkyPrecomputeCB` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2025 |
+| `SkyRenderCB` | `struct` | 7 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2055 |
+| `RootParam` | `class` | 3 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2075 |
+| `Complex` | `struct` | 12 | `YamaEngine/Rendering/AtmosphereRenderer.cs` | 2125 |
 | `AtmosphereShadersGLSL` | `class` | 2 | `YamaEngine/Rendering/AtmosphereShadersGLSL.cs` | 17 |
 | `AtmosphericModel` | `enum` | 0 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 24 |
 | `AtmosphericConfig` | `class` | 37 | `YamaEngine/Rendering/AtmosphericScattering.cs` | 41 |
@@ -505,10 +505,10 @@
 | `CorneaRefractParams` | `struct` | 7 | `YamaEngine/Rendering/EyeRenderer.cs` | 644 |
 | `GazeTracker` | `class` | 7 | `YamaEngine/Rendering/EyeRenderer.cs` | 702 |
 | `EyelidAnimator` | `class` | 2 | `YamaEngine/Rendering/EyeRenderer.cs` | 773 |
-| `EyeRenderer` | `class` | 8 | `YamaEngine/Rendering/EyeRenderer.cs` | 851 |
-| `EyeShaderConstants` | `struct` | 17 | `YamaEngine/Rendering/EyeRenderer.cs` | 1127 |
-| `EyeRenderSystem` | `class` | 7 | `YamaEngine/Rendering/EyeRenderer.cs` | 1174 |
-| `BinocularEyeRenderer` | `class` | 6 | `YamaEngine/Rendering/EyeRenderer.cs` | 1264 |
+| `EyeRenderer` | `class` | 8 | `YamaEngine/Rendering/EyeRenderer.cs` | 850 |
+| `EyeShaderConstants` | `struct` | 17 | `YamaEngine/Rendering/EyeRenderer.cs` | 1126 |
+| `EyeRenderSystem` | `class` | 7 | `YamaEngine/Rendering/EyeRenderer.cs` | 1173 |
+| `BinocularEyeRenderer` | `class` | 6 | `YamaEngine/Rendering/EyeRenderer.cs` | 1263 |
 | `EyeShadingMode` | `enum` | 0 | `YamaEngine/Rendering/EyeRenderingSystem.cs` | 32 |
 | `EyeParameters` | `class` | 21 | `YamaEngine/Rendering/EyeRenderingSystem.cs` | 47 |
 | `IrisRefraction` | `class` | 2 | `YamaEngine/Rendering/EyeRenderingSystem.cs` | 98 |

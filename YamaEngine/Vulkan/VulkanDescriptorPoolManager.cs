@@ -1773,8 +1773,13 @@ namespace YamaEngine.Vulkan
         private readonly DescriptorSet _set;
         private readonly uint _binding;
         private readonly uint _dstArrayElement;
-        private byte[] _data;
+        private byte[] _data = Array.Empty<byte>();
         private int _size;
+
+        /// <summary>最近一次 Update 提交的托管副本（可复核 / 回放）。</summary>
+        public ReadOnlySpan<byte> Data => _data;
+        /// <summary>最近一次 Update 提交的字节数。</summary>
+        public int Size => _size;
 
         public InlineUniformBlockWriter(Vk vk, Device device, DescriptorSet set,
                                         uint binding, uint dstArrayElement = 0)
@@ -1788,6 +1793,23 @@ namespace YamaEngine.Vulkan
 
         public unsafe void Update(byte* data, int size)
         {
+            if (size < 0) throw new ArgumentOutOfRangeException(nameof(size));
+            // 保留托管副本：原生 pNext 链路未接之前，提交内容仍可复核 / 回放，
+            // 不把数据指针悄悄丢掉。GPU 侧接线登记见 docs/UNWIRED_SURFACE_LEDGER.md。
+            if (size > 0)
+            {
+                if (data == null) throw new ArgumentNullException(nameof(data));
+                var copy = new byte[size];
+                fixed (byte* dst = copy)
+                    Buffer.MemoryCopy(data, dst, size, size);
+                _data = copy;
+            }
+            else
+            {
+                _data = Array.Empty<byte>();
+            }
+            _size = size;
+
             var write = new WriteDescriptorSet
             {
                 SType = StructureType.WriteDescriptorSet,

@@ -5,6 +5,19 @@
 
 ## [Unreleased]
 
+### 第 8 批：语义分流与未接线面台账（第 29 节）
+
+- run 594 的 10 条 CS0169 首次出现「不能用删除处置」的字段，按语义分流：
+  6 处纯冗余 / 预留删除；4 处真未接线缺口显式化——
+  `InlineUniformBlockWriter.Update` 补真实托管数据拷贝与只读 `Data`/`Size` 复核
+  （原实现把数据指针直接丢弃），`OceanRenderer.DescribeGpuFftBuffers()` 逐项报告
+  GPU FFT 频谱缓冲 `not created (GPU FFT pass unwired)`。
+- 新增 `docs/UNWIRED_SURFACE_LEDGER.md`：登记 B1（Vulkan 内联 uniform block 的
+  `pNext` 未挂）与 B2（GPU butterfly FFT 未接主管线）两个具体落点，与既有
+  「主管线 GPU 接线」待办对齐，不谎报完成。分流表见 `docs/NOWARN_DEFECT_SURFACE.md` 追加 8。
+- 累计 8 批 / 80 条云端实证警告已处置；本轮未新增功能、未接入未接线实现
+  （诊断与缓存是补齐既有接口的真实行为，不是新增能力面）。
+
 ### 第 7 批 NoWarn 存量清尾（第 28 节）
 
 - run 593 再暴露 10 条 CS0169 未使用字段，逐条确认零其它引用后删除；清单见
@@ -142,7 +155,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856358 行 / 广口径(A+T) = 869709 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856391 行 / 广口径(A+T) = 869741 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

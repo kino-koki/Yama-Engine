@@ -236,7 +236,7 @@ A2 的实现获得真实编译引用，但引用只来自 typeof / 按名装配�
   18 组均有执行证据。Godot 5.0 官方无具体时间表（最新稳定 4.8 / 4.9-dev1 开发中），
   矩阵以 4.x 功能面为可核对基准，**不宣称打平**；静态证据不等于运行时画质、性能或生产可用性。
 - 本轮改动全部在工作区，未提交、未推送；云端 CI 与 release 正文未改动。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856358 行 / 广口径(A+T) = 869709 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856391 行 / 广口径(A+T) = 869741 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ## 16. 多条目执行 / 分帧调度 / 功能点级台账（2026-12-25 / 本地扩展，未提交）
 
@@ -491,3 +491,13 @@ run 593 再暴露 10 条 CS0169，逐条确认零其它引用后删除，清单�
 CS0169 连续两批各 10 条，说明该类存量明显更多；按 10 条/run 上限仍需若干批，
 不静态估总数、不提前宣告清零。主管线 GPU 接线、0xC0000005、性能基线、
 workflow 落地仍是独立待办。
+
+## 29. 第 8 批：语义分流与未接线面台账（2026-12-26）
+
+run 594 的 10 条 CS0169 首次出现不能一律删除的字段。按语义分流：6 处纯冗余/预留删除；
+4 处真未接线缺口显式化并补真实逻辑——`InlineUniformBlockWriter.Update` 补托管数据拷贝
+与只读 `Data`/`Size`，`OceanRenderer.DescribeGpuFftBuffers()` 逐项报告 GPU FFT 未接线。
+新增 `docs/UNWIRED_SURFACE_LEDGER.md` 登记两个具体落点（内联 uniform 的 `pNext`、
+GPU butterfly FFT），与主管线 GPU 接线待办对齐，不谎报完成。累计 8 批 / 80 条。
+证据 `docs/NOWARN_DEFECT_SURFACE.md` 追加 8。边界不变：0xC0000005、性能基线、
+workflow 落地仍是独立待办；剩余警告总量不静态估计。

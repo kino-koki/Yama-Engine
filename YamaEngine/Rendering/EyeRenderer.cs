@@ -773,7 +773,6 @@ namespace YamaEngine.Rendering
     public sealed class EyelidAnimator
     {
         private readonly Random _rand = new();
-        private float _nextBlinkTime;
 
         /// <summary>
         ///   更新眨眼状态。

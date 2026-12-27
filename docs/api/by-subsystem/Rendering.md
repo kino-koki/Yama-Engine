@@ -1,6 +1,6 @@
 # API 参考 · Rendering
 
-> 源码目录 `Rendering` 下 127 个 C# 文件、1165 个类型声明、9312 个公开/受保护成员签名。
+> 源码目录 `Rendering` 下 127 个 C# 文件、1165 个类型声明、9313 个公开/受保护成员签名。
 
 > 生成口径：本文件由 `scripts/gen_api_reference.py` 逐行扫描 tracked C# 源码自动生成；
 > 所有签名、源文件路径、行号与统计值都可在仓库中反查核对，不含手写推测内容。
@@ -9,9 +9,9 @@
 | --- | --- |
 | C# 文件 | 127 |
 | 类型声明 | 1165 |
-| 公开/受保护成员 | 9312 |
+| 公开/受保护成员 | 9313 |
 | 带 XML/行注释的类型 | 762 |
-| 源码行数（含注释与空行） | 99137 |
+| 源码行数（含注释与空行） | 99150 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -845,7 +845,7 @@
 
 ### 源文件 `YamaEngine/Rendering/AtmosphereRenderer.cs`
 
-该文件 2145 行；下列 16 个类型声明。
+该文件 2159 行；下列 16 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.InteropServices`, `YamaEngine.RHI`, `YamaEngine.Shaders`
 
 #### `YamaEngine.Rendering.AtmosphereSettings`
@@ -1038,7 +1038,7 @@
 - 类别：`public sealed class`
 - 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1170`
 - 继承/泛型尾缀：（无）
-- 公开/受保护成员：17
+- 公开/受保护成员：18
 - 命名空间：`YamaEngine.Rendering`
 - 源码注释摘要：summary> / FFT-based ocean water renderer. Generates a Phillips wave spectrum, / performs inverse FFT to obtain height/displacement maps, and renders
 
@@ -1047,81 +1047,82 @@
 | `RHIDescriptorHandle HeightMapSRV` | 1184 | summary>Height map SRV.</summary> |
 | `RHIDescriptorHandle NormalMapSRV` | 1186 | summary>Normal map SRV.</summary> |
 | `RHIDescriptorHandle DisplacementSRV` | 1188 | summary>Displacement map SRV.</summary> |
-| `readonly int N` | 1200 | summary>FFT grid size (N x N).</summary> |
-| `readonly float PatchSize` | 1202 | summary>World-space patch length.</summary> |
-| `OceanRenderer(RHIDevice device, AtmosphereSettings settings)` | 1205 | summary>Creates the ocean renderer.</summary> |
-| `void GeneratePhillipsSpectrum()` | 1223 | summary> |
-| `Complex[] ComputeHeightSpectrum(float time)` | 1276 | summary> |
-| `(Complex[] Dx, Complex[] Dz) ComputeDisplacementSpectrum(Complex[] heightSpectrum)` | 1310 | summary> |
-| `static void FFT1D(Complex[] data, bool inverse)` | 1339 | summary> |
-| `(float[] Height, Vector2[] Displacement, Vector3[] Normals) ComputeOceanField(float time)` | 1389 | summary> |
-| `static Vector3 GerstnerWave(` | 1478 | summary> |
-| `static (Vector3 Displacement, Vector3 Normal) SumGerstnerWaves(` | 1497 | summary> |
-| `static float FresnelWater(float cosTheta)` | 1527 | summary> |
-| `Vector3 ComputeOceanBRDF(` | 1537 | summary> |
-| `void AllocateGPUResources()` | 1568 | summary> |
-| `void UploadOceanField(float[] heights, Vector2[] displacements, Vector3[] normals)` | 1607 | summary> |
+| `string DescribeGpuFftBuffers()` | 1205 | summary> |
+| `readonly int N` | 1214 | summary>FFT grid size (N x N).</summary> |
+| `readonly float PatchSize` | 1216 | summary>World-space patch length.</summary> |
+| `OceanRenderer(RHIDevice device, AtmosphereSettings settings)` | 1219 | summary>Creates the ocean renderer.</summary> |
+| `void GeneratePhillipsSpectrum()` | 1237 | summary> |
+| `Complex[] ComputeHeightSpectrum(float time)` | 1290 | summary> |
+| `(Complex[] Dx, Complex[] Dz) ComputeDisplacementSpectrum(Complex[] heightSpectrum)` | 1324 | summary> |
+| `static void FFT1D(Complex[] data, bool inverse)` | 1353 | summary> |
+| `(float[] Height, Vector2[] Displacement, Vector3[] Normals) ComputeOceanField(float time)` | 1403 | summary> |
+| `static Vector3 GerstnerWave(` | 1492 | summary> |
+| `static (Vector3 Displacement, Vector3 Normal) SumGerstnerWaves(` | 1511 | summary> |
+| `static float FresnelWater(float cosTheta)` | 1541 | summary> |
+| `Vector3 ComputeOceanBRDF(` | 1551 | summary> |
+| `void AllocateGPUResources()` | 1582 | summary> |
+| `void UploadOceanField(float[] heights, Vector2[] displacements, Vector3[] normals)` | 1621 | summary> |
 
 #### `YamaEngine.Rendering.GerstnerWaveParams`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1644`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1658`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector2 Direction` | 1647 | summary>Wave propagation direction (normalized).</summary> |
-| `float Amplitude` | 1649 | summary>Wave amplitude in metres.</summary> |
-| `float Wavelength` | 1651 | summary>Wavelength in metres.</summary> |
-| `float Speed` | 1653 | summary>Phase speed multiplier.</summary> |
-| `float Steepness` | 1655 | summary>Steepness [0,1].</summary> |
+| `Vector2 Direction` | 1661 | summary>Wave propagation direction (normalized).</summary> |
+| `float Amplitude` | 1663 | summary>Wave amplitude in metres.</summary> |
+| `float Wavelength` | 1665 | summary>Wavelength in metres.</summary> |
+| `float Speed` | 1667 | summary>Phase speed multiplier.</summary> |
+| `float Steepness` | 1669 | summary>Steepness [0,1].</summary> |
 
 #### `YamaEngine.Rendering.CloudMarchCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1660`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1674`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 CameraPos` | 1663 | summary>Camera world position.</summary> |
-| `int Steps` | 1665 | summary>Number of ray-march steps.</summary> |
-| `Matrix4x4 InvViewProj` | 1667 | summary>Inverse view-projection matrix.</summary> |
-| `Vector3 SunDirection` | 1669 | summary>Sun direction (normalized).</summary> |
-| `float CloudBottom` | 1671 | summary>Cloud layer bottom altitude.</summary> |
-| `float CloudTop` | 1673 | summary>Cloud layer top altitude.</summary> |
-| `float Coverage` | 1675 | summary>Cloud coverage [0,1].</summary> |
-| `float Density` | 1677 | summary>Cloud density multiplier.</summary> |
-| `float Time` | 1679 | summary>Current time.</summary> |
-| `Vector2 WindDir` | 1681 | summary>Wind offset vector.</summary> |
-| `Vector2 Resolution` | 1683 | summary>Screen resolution.</summary> |
+| `Vector3 CameraPos` | 1677 | summary>Camera world position.</summary> |
+| `int Steps` | 1679 | summary>Number of ray-march steps.</summary> |
+| `Matrix4x4 InvViewProj` | 1681 | summary>Inverse view-projection matrix.</summary> |
+| `Vector3 SunDirection` | 1683 | summary>Sun direction (normalized).</summary> |
+| `float CloudBottom` | 1685 | summary>Cloud layer bottom altitude.</summary> |
+| `float CloudTop` | 1687 | summary>Cloud layer top altitude.</summary> |
+| `float Coverage` | 1689 | summary>Cloud coverage [0,1].</summary> |
+| `float Density` | 1691 | summary>Cloud density multiplier.</summary> |
+| `float Time` | 1693 | summary>Current time.</summary> |
+| `Vector2 WindDir` | 1695 | summary>Wind offset vector.</summary> |
+| `Vector2 Resolution` | 1697 | summary>Screen resolution.</summary> |
 
 #### `YamaEngine.Rendering.GodRayCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1688`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1702`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector2 SunScreenPos` | 1691 | summary>Sun position in screen UV space.</summary> |
-| `int Samples` | 1693 | summary>Number of radial samples.</summary> |
-| `float Intensity` | 1695 | summary>God-ray intensity.</summary> |
-| `float Decay` | 1697 | summary>Per-sample decay.</summary> |
-| `float Exposure` | 1699 | summary>Exposure weight.</summary> |
-| `Vector2 Resolution` | 1701 | summary>Screen resolution.</summary> |
-| `Vector2 InvResolution` | 1703 | summary>Inverse screen resolution.</summary> |
+| `Vector2 SunScreenPos` | 1705 | summary>Sun position in screen UV space.</summary> |
+| `int Samples` | 1707 | summary>Number of radial samples.</summary> |
+| `float Intensity` | 1709 | summary>God-ray intensity.</summary> |
+| `float Decay` | 1711 | summary>Per-sample decay.</summary> |
+| `float Exposure` | 1713 | summary>Exposure weight.</summary> |
+| `Vector2 Resolution` | 1715 | summary>Screen resolution.</summary> |
+| `Vector2 InvResolution` | 1717 | summary>Inverse screen resolution.</summary> |
 
 #### `YamaEngine.Rendering.AtmosphereRenderer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1711`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:1725`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.Rendering`
@@ -1129,99 +1130,99 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `readonly AtmosphereLUT LUTs = new()` | 1717 | summary>Precomputed atmosphere LUTs.</summary> |
-| `readonly CloudNoiseGenerator NoiseGen` | 1719 | summary>Cloud noise generator.</summary> |
-| `readonly VolumetricCloudRenderer Clouds` | 1721 | summary>Volumetric cloud renderer.</summary> |
-| `readonly CloudShadowRenderer CloudShadows` | 1723 | summary>Cloud shadow renderer.</summary> |
-| `readonly GodRayRenderer GodRays` | 1725 | summary>God-ray renderer.</summary> |
-| `readonly OceanRenderer Ocean` | 1727 | summary>Ocean renderer.</summary> |
-| `RHIDescriptorHandle SkyColorSRV` | 1730 | summary>Sky colour output SRV.</summary> |
-| `RHITexture? SkyColor` | 1732 | summary>Sky colour render target.</summary> |
-| `AtmosphereRenderer(RHIDevice device, AtmosphereSettings? settings = null)` | 1742 | summary>Creates the atmosphere renderer and all subsystems.</summary> |
-| `void Initialize()` | 1757 | summary> |
-| `void OnResize(int width, int height)` | 1772 | summary> |
-| `unsafe void PrecomputeLUTs(RHICommandList cmd)` | 1895 | summary> |
-| `unsafe void Render(RHICommandList cmd, int width, int height,` | 1933 | summary> |
-| `void UpdateOcean(float time)` | 1982 | summary> |
-| `void Dispose()` | 1990 | inheritdoc/> |
+| `readonly AtmosphereLUT LUTs = new()` | 1731 | summary>Precomputed atmosphere LUTs.</summary> |
+| `readonly CloudNoiseGenerator NoiseGen` | 1733 | summary>Cloud noise generator.</summary> |
+| `readonly VolumetricCloudRenderer Clouds` | 1735 | summary>Volumetric cloud renderer.</summary> |
+| `readonly CloudShadowRenderer CloudShadows` | 1737 | summary>Cloud shadow renderer.</summary> |
+| `readonly GodRayRenderer GodRays` | 1739 | summary>God-ray renderer.</summary> |
+| `readonly OceanRenderer Ocean` | 1741 | summary>Ocean renderer.</summary> |
+| `RHIDescriptorHandle SkyColorSRV` | 1744 | summary>Sky colour output SRV.</summary> |
+| `RHITexture? SkyColor` | 1746 | summary>Sky colour render target.</summary> |
+| `AtmosphereRenderer(RHIDevice device, AtmosphereSettings? settings = null)` | 1756 | summary>Creates the atmosphere renderer and all subsystems.</summary> |
+| `void Initialize()` | 1771 | summary> |
+| `void OnResize(int width, int height)` | 1786 | summary> |
+| `unsafe void PrecomputeLUTs(RHICommandList cmd)` | 1909 | summary> |
+| `unsafe void Render(RHICommandList cmd, int width, int height,` | 1947 | summary> |
+| `void UpdateOcean(float time)` | 1996 | summary> |
+| `void Dispose()` | 2004 | inheritdoc/> |
 
 #### `YamaEngine.Rendering.SkyPrecomputeCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2011`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2025`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float PlanetRadius` | 2014 | summary>Planet radius.</summary> |
-| `float AtmosphereHeight` | 2016 | summary>Atmosphere height.</summary> |
-| `float RayleighScaleHeight` | 2018 | summary>Rayleigh scale height.</summary> |
-| `float MieScaleHeight` | 2020 | summary>Mie scale height.</summary> |
-| `Vector3 RayleighScattering` | 2022 | summary>Rayleigh scattering coefficients.</summary> |
-| `float MieScattering` | 2024 | summary>Mie scattering coefficient.</summary> |
-| `float MieAbsorption` | 2026 | summary>Mie absorption coefficient.</summary> |
-| `float MiePhaseG` | 2028 | summary>Mie phase g parameter.</summary> |
-| `float Pad0` | 2030 | summary>Pad.</summary> |
-| `Vector3 GroundAlbedo` | 2032 | summary>Ground albedo.</summary> |
-| `Vector3 SunDirection` | 2034 | summary>Sun direction.</summary> |
-| `float SunIlluminance` | 2036 | summary>Pad.</summary> |
+| `float PlanetRadius` | 2028 | summary>Planet radius.</summary> |
+| `float AtmosphereHeight` | 2030 | summary>Atmosphere height.</summary> |
+| `float RayleighScaleHeight` | 2032 | summary>Rayleigh scale height.</summary> |
+| `float MieScaleHeight` | 2034 | summary>Mie scale height.</summary> |
+| `Vector3 RayleighScattering` | 2036 | summary>Rayleigh scattering coefficients.</summary> |
+| `float MieScattering` | 2038 | summary>Mie scattering coefficient.</summary> |
+| `float MieAbsorption` | 2040 | summary>Mie absorption coefficient.</summary> |
+| `float MiePhaseG` | 2042 | summary>Mie phase g parameter.</summary> |
+| `float Pad0` | 2044 | summary>Pad.</summary> |
+| `Vector3 GroundAlbedo` | 2046 | summary>Ground albedo.</summary> |
+| `Vector3 SunDirection` | 2048 | summary>Sun direction.</summary> |
+| `float SunIlluminance` | 2050 | summary>Pad.</summary> |
 
 #### `YamaEngine.Rendering.SkyRenderCB`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2041`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2055`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 CameraPos` | 2044 | summary>Camera world position.</summary> |
-| `float SunIlluminance` | 2046 | summary>Pad.</summary> |
-| `Matrix4x4 InvViewProj` | 2048 | summary>Inverse view-projection.</summary> |
-| `Vector3 SunDirection` | 2050 | summary>Sun direction.</summary> |
-| `float PlanetRadius` | 2052 | summary>Planet radius.</summary> |
-| `float AtmosphereHeight` | 2054 | summary>Atmosphere height.</summary> |
-| `Vector2 Resolution` | 2056 | summary>Screen resolution.</summary> |
+| `Vector3 CameraPos` | 2058 | summary>Camera world position.</summary> |
+| `float SunIlluminance` | 2060 | summary>Pad.</summary> |
+| `Matrix4x4 InvViewProj` | 2062 | summary>Inverse view-projection.</summary> |
+| `Vector3 SunDirection` | 2064 | summary>Sun direction.</summary> |
+| `float PlanetRadius` | 2066 | summary>Planet radius.</summary> |
+| `float AtmosphereHeight` | 2068 | summary>Atmosphere height.</summary> |
+| `Vector2 Resolution` | 2070 | summary>Screen resolution.</summary> |
 
 #### `YamaEngine.Rendering.RootParam`
 
 - 类别：`internal static class`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2061`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2075`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static RHIRootParameter Constants(int num32, uint reg)` | 2063 |  |
-| `static RHIRootParameter SRV(int count, uint baseReg)` | 2070 |  |
-| `static RHIRootParameter UAV(int count, uint baseReg)` | 2087 |  |
+| `static RHIRootParameter Constants(int num32, uint reg)` | 2077 |  |
+| `static RHIRootParameter SRV(int count, uint baseReg)` | 2084 |  |
+| `static RHIRootParameter UAV(int count, uint baseReg)` | 2101 |  |
 
 #### `YamaEngine.Rendering.Complex`
 
 - 类别：`public readonly struct`
-- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2111`
+- 声明位置：`YamaEngine/Rendering/AtmosphereRenderer.cs:2125`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：12
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `readonly float Real` | 2114 | summary>Real part.</summary> |
-| `readonly float Imaginary` | 2116 | summary>Imaginary part.</summary> |
-| `Complex(float real, float imaginary)` | 2119 | summary>Creates a complex number.</summary> |
-| `static Complex Zero` | 2122 | summary>Zero.</summary> |
-| `static Complex One` | 2124 | summary>One.</summary> |
-| `float Magnitude` | 2127 | summary>Magnitude.</summary> |
-| `float Phase` | 2129 | summary>Phase.</summary> |
-| `static Complex Conjugate(Complex c)` | 2132 | summary>Complex conjugate.</summary> |
-| `static Complex operator +(Complex a, Complex b)` | 2135 | summary>Addition.</summary> |
-| `static Complex operator -(Complex a, Complex b)` | 2137 | summary>Subtraction.</summary> |
-| `static Complex operator *(Complex a, Complex b)` | 2139 | summary>Multiplication.</summary> |
-| `static Complex operator *(Complex a, float s)` | 2143 | summary>Scalar multiplication.</summary> |
+| `readonly float Real` | 2128 | summary>Real part.</summary> |
+| `readonly float Imaginary` | 2130 | summary>Imaginary part.</summary> |
+| `Complex(float real, float imaginary)` | 2133 | summary>Creates a complex number.</summary> |
+| `static Complex Zero` | 2136 | summary>Zero.</summary> |
+| `static Complex One` | 2138 | summary>One.</summary> |
+| `float Magnitude` | 2141 | summary>Magnitude.</summary> |
+| `float Phase` | 2143 | summary>Phase.</summary> |
+| `static Complex Conjugate(Complex c)` | 2146 | summary>Complex conjugate.</summary> |
+| `static Complex operator +(Complex a, Complex b)` | 2149 | summary>Addition.</summary> |
+| `static Complex operator -(Complex a, Complex b)` | 2151 | summary>Subtraction.</summary> |
+| `static Complex operator *(Complex a, Complex b)` | 2153 | summary>Multiplication.</summary> |
+| `static Complex operator *(Complex a, float s)` | 2157 | summary>Scalar multiplication.</summary> |
 
 ### 源文件 `YamaEngine/Rendering/AtmosphereShadersGLSL.cs`
 
@@ -5345,7 +5346,7 @@
 
 ### 源文件 `YamaEngine/Rendering/EyeRenderer.cs`
 
-该文件 1308 行；下列 15 个类型声明。
+该文件 1307 行；下列 15 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `YamaEngine.ECS`, `YamaEngine.RHI`
 
 #### `YamaEngine.Rendering.EyeRegion`
@@ -5541,13 +5542,13 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `void Update(ref EyeComponent component, float deltaTime, float gazePitch)` | 784 | summary> |
-| `void TriggerBlink(ref EyeComponent component)` | 826 | summary> |
+| `void Update(ref EyeComponent component, float deltaTime, float gazePitch)` | 783 | summary> |
+| `void TriggerBlink(ref EyeComponent component)` | 825 | summary> |
 
 #### `YamaEngine.Rendering.EyeRenderer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/EyeRenderer.cs:851`
+- 声明位置：`YamaEngine/Rendering/EyeRenderer.cs:850`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Rendering`
@@ -5555,47 +5556,47 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `EyeAnatomy Anatomy` | 873 | summary>眼球解剖参数。</summary> |
-| `IrisTextureGenerator IrisGenerator` | 876 | summary>虹膜纹理生成器。</summary> |
-| `bool IsInitialized` | 879 | summary>是否已初始化 GPU 资源。</summary> |
-| `EyeRenderer(RHIDevice device, EyeAnatomy anatomy = null)` | 881 |  |
-| `void Initialize(Vector3 irisColor, float pigmentation, float fiberDetail)` | 894 | summary> |
-| `void Render(RHICommandList cmdList, EyeComponent component,` | 971 | summary> |
-| `static float ComputeAutoPupilRadius(float lightLevel, EyeAnatomy anatomy)` | 1090 | summary> |
-| `void Dispose()` | 1099 |  |
+| `EyeAnatomy Anatomy` | 872 | summary>眼球解剖参数。</summary> |
+| `IrisTextureGenerator IrisGenerator` | 875 | summary>虹膜纹理生成器。</summary> |
+| `bool IsInitialized` | 878 | summary>是否已初始化 GPU 资源。</summary> |
+| `EyeRenderer(RHIDevice device, EyeAnatomy anatomy = null)` | 880 |  |
+| `void Initialize(Vector3 irisColor, float pigmentation, float fiberDetail)` | 893 | summary> |
+| `void Render(RHICommandList cmdList, EyeComponent component,` | 970 | summary> |
+| `static float ComputeAutoPupilRadius(float lightLevel, EyeAnatomy anatomy)` | 1089 | summary> |
+| `void Dispose()` | 1098 |  |
 
 #### `YamaEngine.Rendering.EyeShaderConstants`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Rendering/EyeRenderer.cs:1127`
+- 声明位置：`YamaEngine/Rendering/EyeRenderer.cs:1126`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：17
 - 命名空间：`YamaEngine.Rendering`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Matrix4x4 WorldMatrix` | 1130 | summary>眼球世界矩阵。</summary> |
-| `Vector3 IrisColor` | 1132 | summary>虹膜颜色。</summary> |
-| `float PupilRadius` | 1134 | summary>瞳孔半径。</summary> |
-| `float IrisRadius` | 1136 | summary>虹膜半径。</summary> |
-| `Vector3 ScleraBaseColor` | 1138 | summary>巩膜基础颜色。</summary> |
-| `Vector3 ScleraVeinColor` | 1140 | summary>巩膜血管颜色。</summary> |
-| `float ScleraVeinDensity` | 1142 | summary>巩膜血管密度。</summary> |
-| `float SSSCoeff` | 1144 | summary>SSS 系数。</summary> |
-| `float TearFilmReflectance` | 1146 | summary>泪液层反射强度。</summary> |
-| `float CorneaEtaRatio` | 1148 | summary>角膜折射率比。</summary> |
-| `float IrisDepth` | 1150 | summary>虹膜深度。</summary> |
-| `float CorneaCurvature` | 1152 | summary>角膜曲率。</summary> |
-| `float RefractionStrength` | 1154 | summary>折射强度。</summary> |
-| `float BlinkAmount` | 1156 | summary>眨眼量。</summary> |
-| `float SimplifiedLOD` | 1158 | summary>是否简化 LOD。</summary> |
-| `float IrisPigmentation` | 1160 | summary>虹膜色素沉着。</summary> |
-| `float IrisFiberDetail` | 1162 | summary>虹膜纤维细节。</summary> |
+| `Matrix4x4 WorldMatrix` | 1129 | summary>眼球世界矩阵。</summary> |
+| `Vector3 IrisColor` | 1131 | summary>虹膜颜色。</summary> |
+| `float PupilRadius` | 1133 | summary>瞳孔半径。</summary> |
+| `float IrisRadius` | 1135 | summary>虹膜半径。</summary> |
+| `Vector3 ScleraBaseColor` | 1137 | summary>巩膜基础颜色。</summary> |
+| `Vector3 ScleraVeinColor` | 1139 | summary>巩膜血管颜色。</summary> |
+| `float ScleraVeinDensity` | 1141 | summary>巩膜血管密度。</summary> |
+| `float SSSCoeff` | 1143 | summary>SSS 系数。</summary> |
+| `float TearFilmReflectance` | 1145 | summary>泪液层反射强度。</summary> |
+| `float CorneaEtaRatio` | 1147 | summary>角膜折射率比。</summary> |
+| `float IrisDepth` | 1149 | summary>虹膜深度。</summary> |
+| `float CorneaCurvature` | 1151 | summary>角膜曲率。</summary> |
+| `float RefractionStrength` | 1153 | summary>折射强度。</summary> |
+| `float BlinkAmount` | 1155 | summary>眨眼量。</summary> |
+| `float SimplifiedLOD` | 1157 | summary>是否简化 LOD。</summary> |
+| `float IrisPigmentation` | 1159 | summary>虹膜色素沉着。</summary> |
+| `float IrisFiberDetail` | 1161 | summary>虹膜纤维细节。</summary> |
 
 #### `YamaEngine.Rendering.EyeRenderSystem`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/EyeRenderer.cs:1174`
+- 声明位置：`YamaEngine/Rendering/EyeRenderer.cs:1173`
 - 继承/泛型尾缀：`: ISystem`
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Rendering`
@@ -5603,18 +5604,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `string Name` | 1181 | summary>系统名称。</summary> |
-| `RHICommandList CommandList` | 1184 | summary>RHI 命令列表（由外部渲染管线设置）。</summary> |
-| `Vector3 CameraPosition` | 1187 | summary>相机世界位置（用于计算视线距离 LOD）。</summary> |
-| `bool IsRendererInitialized` | 1190 | summary>是否已初始化渲染器。</summary> |
-| `EyeRenderSystem(EyeRenderer renderer)` | 1192 |  |
-| `void Update(float dt, EntityComponentSystem ecs)` | 1198 | summary>每帧更新所有眼球组件并提交渲染。</summary> |
-| `void InitializeRenderer(Vector3 irisColor, float pigmentation, float fiberDetail)` | 1254 | summary>初始化渲染器 GPU 资源。</summary> |
+| `string Name` | 1180 | summary>系统名称。</summary> |
+| `RHICommandList CommandList` | 1183 | summary>RHI 命令列表（由外部渲染管线设置）。</summary> |
+| `Vector3 CameraPosition` | 1186 | summary>相机世界位置（用于计算视线距离 LOD）。</summary> |
+| `bool IsRendererInitialized` | 1189 | summary>是否已初始化渲染器。</summary> |
+| `EyeRenderSystem(EyeRenderer renderer)` | 1191 |  |
+| `void Update(float dt, EntityComponentSystem ecs)` | 1197 | summary>每帧更新所有眼球组件并提交渲染。</summary> |
+| `void InitializeRenderer(Vector3 irisColor, float pigmentation, float fiberDetail)` | 1253 | summary>初始化渲染器 GPU 资源。</summary> |
 
 #### `YamaEngine.Rendering.BinocularEyeRenderer`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Rendering/EyeRenderer.cs:1264`
+- 声明位置：`YamaEngine/Rendering/EyeRenderer.cs:1263`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Rendering`
@@ -5622,12 +5623,12 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `EyeRenderer LeftEye` | 1271 | summary>左眼渲染器。</summary> |
-| `EyeRenderer RightEye` | 1274 | summary>右眼渲染器。</summary> |
-| `BinocularEyeRenderer(RHIDevice device, EyeAnatomy anatomy = null)` | 1276 |  |
-| `void Initialize(Vector3 irisColor, float pigmentation, float fiberDetail)` | 1283 | summary>初始化左右眼渲染器。</summary> |
-| `void Render(RHICommandList cmdList, EyeComponent leftEye, EyeComponent rightEye,` | 1290 | summary>渲染左右眼。</summary> |
-| `void Dispose()` | 1297 |  |
+| `EyeRenderer LeftEye` | 1270 | summary>左眼渲染器。</summary> |
+| `EyeRenderer RightEye` | 1273 | summary>右眼渲染器。</summary> |
+| `BinocularEyeRenderer(RHIDevice device, EyeAnatomy anatomy = null)` | 1275 |  |
+| `void Initialize(Vector3 irisColor, float pigmentation, float fiberDetail)` | 1282 | summary>初始化左右眼渲染器。</summary> |
+| `void Render(RHICommandList cmdList, EyeComponent leftEye, EyeComponent rightEye,` | 1289 | summary>渲染左右眼。</summary> |
+| `void Dispose()` | 1296 |  |
 
 ### 源文件 `YamaEngine/Rendering/EyeRenderingSystem.cs`
 

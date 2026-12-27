@@ -11,7 +11,7 @@
 | 类型声明 | 230 |
 | 公开/受保护成员 | 1753 |
 | 带 XML/行注释的类型 | 204 |
-| 源码行数（含注释与空行） | 14486 |
+| 源码行数（含注释与空行） | 14484 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -1020,7 +1020,7 @@
 
 ### 源文件 `YamaEngine/UI/Navigation2D.cs`
 
-该文件 243 行；下列 1 个类型声明。
+该文件 242 行；下列 1 个类型声明。
 文件级 using（3）：`System`, `System.Collections.Generic`, `System.Numerics`
 
 #### `YamaEngine.UI.Navigation2D`
@@ -1034,23 +1034,23 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int Width` | 29 | summary>网格宽度（列数）。</summary> |
-| `int Height` | 32 | summary>网格高度（行数）。</summary> |
-| `int CellCount` | 35 | summary>格子总数。</summary> |
-| `Navigation2D(int width, int height)` | 38 | summary>构造 W×H 网格，初始全通行。</summary> |
-| `bool IsInBounds(int x, int y)` | 50 | summary>是否在网格范围内。</summary> |
-| `void SetPointSolid(int x, int y)` | 53 | summary>标记格子为障碍（对应 Godot set_point_disabled）。</summary> |
-| `void ClearPointSolid(int x, int y)` | 56 | summary>清除格子障碍。</summary> |
-| `bool IsPointSolid(int x, int y)` | 59 | summary>格子是否为障碍。</summary> |
-| `void SetRowSolid(int y, int x0, int x1)` | 62 | summary>批量设置一行障碍（如墙壁）。</summary> |
-| `void SetColumnSolid(int x, int y0, int y1)` | 69 | summary>批量设置一列障碍。</summary> |
-| `List<(int X, int Y)> IdPath(int startX, int startY, int endX, int endY)` | 79 | summary> |
-| `List<Vector2> GetSimplePath(` | 138 | summary> |
-| `int PathLength((int X, int Y) start, (int X, int Y) end)` | 153 | summary>路径长度（跳数 = id_path.Count - 1）。</summary> |
-| `int Count` | 196 |  |
-| `MinHeap(int capacity)` | 198 |  |
-| `void Push(int item, float key)` | 205 |  |
-| `int Pop()` | 223 |  |
+| `int Width` | 28 | summary>网格宽度（列数）。</summary> |
+| `int Height` | 31 | summary>网格高度（行数）。</summary> |
+| `int CellCount` | 34 | summary>格子总数。</summary> |
+| `Navigation2D(int width, int height)` | 37 | summary>构造 W×H 网格，初始全通行。</summary> |
+| `bool IsInBounds(int x, int y)` | 49 | summary>是否在网格范围内。</summary> |
+| `void SetPointSolid(int x, int y)` | 52 | summary>标记格子为障碍（对应 Godot set_point_disabled）。</summary> |
+| `void ClearPointSolid(int x, int y)` | 55 | summary>清除格子障碍。</summary> |
+| `bool IsPointSolid(int x, int y)` | 58 | summary>格子是否为障碍。</summary> |
+| `void SetRowSolid(int y, int x0, int x1)` | 61 | summary>批量设置一行障碍（如墙壁）。</summary> |
+| `void SetColumnSolid(int x, int y0, int y1)` | 68 | summary>批量设置一列障碍。</summary> |
+| `List<(int X, int Y)> IdPath(int startX, int startY, int endX, int endY)` | 78 | summary> |
+| `List<Vector2> GetSimplePath(` | 137 | summary> |
+| `int PathLength((int X, int Y) start, (int X, int Y) end)` | 152 | summary>路径长度（跳数 = id_path.Count - 1）。</summary> |
+| `int Count` | 195 |  |
+| `MinHeap(int capacity)` | 197 |  |
+| `void Push(int item, float key)` | 204 |  |
+| `int Pop()` | 222 |  |
 
 ### 源文件 `YamaEngine/UI/Node2D.cs`
 
@@ -3732,7 +3732,7 @@
 
 ### 源文件 `YamaEngine/UI/WidgetControls.cs`
 
-该文件 1429 行；下列 16 个类型声明。
+该文件 1428 行；下列 16 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Text`, `YamaEngine.Input`
 
 #### `YamaEngine.UI.TextBlock`
@@ -3950,23 +3950,23 @@
 | `float CaretBlinkRate` | 598 |  |
 | `event Action<string> OnTextChanged` | 601 |  |
 | `event Action<string, TextCommitType> OnTextCommitted` | 602 |  |
-| `EditableTextBox()` | 608 |  |
-| `EditableTextBox(string text) : this()` | 613 |  |
-| `override Vector2 ComputeDesiredSize(Vector2 availableSize)` | 618 |  |
-| `override void OnFocusGained()` | 625 |  |
-| `override void OnFocusLost()` | 632 |  |
-| `override void OnMouseDown(Vector2 localPos, MouseButton button)` | 639 |  |
-| `override void OnKeyDown(InputKey key)` | 651 |  |
-| `override void OnTextInput(char c)` | 718 |  |
-| `string CutSelectedText()` | 752 | summary>剪切选中的文本。</summary> |
-| `void InsertText(string text)` | 760 | summary>在光标处插入文本。</summary> |
-| `override void Tick(float deltaTime)` | 770 |  |
-| `override void OnPaint(PaintContext context, Rectangle rect)` | 781 |  |
+| `EditableTextBox()` | 607 |  |
+| `EditableTextBox(string text) : this()` | 612 |  |
+| `override Vector2 ComputeDesiredSize(Vector2 availableSize)` | 617 |  |
+| `override void OnFocusGained()` | 624 |  |
+| `override void OnFocusLost()` | 631 |  |
+| `override void OnMouseDown(Vector2 localPos, MouseButton button)` | 638 |  |
+| `override void OnKeyDown(InputKey key)` | 650 |  |
+| `override void OnTextInput(char c)` | 717 |  |
+| `string CutSelectedText()` | 751 | summary>剪切选中的文本。</summary> |
+| `void InsertText(string text)` | 759 | summary>在光标处插入文本。</summary> |
+| `override void Tick(float deltaTime)` | 769 |  |
+| `override void OnPaint(PaintContext context, Rectangle rect)` | 780 |  |
 
 #### `YamaEngine.UI.Slider`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/UI/WidgetControls.cs:845`
+- 声明位置：`YamaEngine/UI/WidgetControls.cs:844`
 - 继承/泛型尾缀：`: WidgetBase`
 - 公开/受保护成员：18
 - 命名空间：`YamaEngine.UI`
@@ -3974,29 +3974,29 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float MinValue` | 847 |  |
-| `float MaxValue` | 848 |  |
-| `float Value` | 849 |  |
-| `float StepSize` | 850 |  |
-| `bool IsVertical` | 853 | summary>方向。</summary> |
-| `Color FillColor` | 856 |  |
-| `Color TrackColor` | 857 |  |
-| `Color ThumbColor` | 858 |  |
-| `float ThumbSize` | 860 |  |
-| `float TrackThickness` | 861 |  |
-| `event Action<float> OnValueChanged` | 865 |  |
-| `Slider()` | 867 |  |
-| `override Vector2 ComputeDesiredSize(Vector2 availableSize)` | 872 |  |
-| `override void OnMouseDown(Vector2 localPos, MouseButton button)` | 879 |  |
-| `override void OnMouseMove(Vector2 localPos)` | 887 |  |
-| `override void OnMouseUp(Vector2 localPos, MouseButton button)` | 894 |  |
-| `override void OnScroll(float delta)` | 900 |  |
-| `override void OnPaint(PaintContext context, Rectangle rect)` | 926 |  |
+| `float MinValue` | 846 |  |
+| `float MaxValue` | 847 |  |
+| `float Value` | 848 |  |
+| `float StepSize` | 849 |  |
+| `bool IsVertical` | 852 | summary>方向。</summary> |
+| `Color FillColor` | 855 |  |
+| `Color TrackColor` | 856 |  |
+| `Color ThumbColor` | 857 |  |
+| `float ThumbSize` | 859 |  |
+| `float TrackThickness` | 860 |  |
+| `event Action<float> OnValueChanged` | 864 |  |
+| `Slider()` | 866 |  |
+| `override Vector2 ComputeDesiredSize(Vector2 availableSize)` | 871 |  |
+| `override void OnMouseDown(Vector2 localPos, MouseButton button)` | 878 |  |
+| `override void OnMouseMove(Vector2 localPos)` | 886 |  |
+| `override void OnMouseUp(Vector2 localPos, MouseButton button)` | 893 |  |
+| `override void OnScroll(float delta)` | 899 |  |
+| `override void OnPaint(PaintContext context, Rectangle rect)` | 925 |  |
 
 #### `YamaEngine.UI.ProgressBar`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/UI/WidgetControls.cs:969`
+- 声明位置：`YamaEngine/UI/WidgetControls.cs:968`
 - 继承/泛型尾缀：`: WidgetBase`
 - 公开/受保护成员：15
 - 命名空间：`YamaEngine.UI`
@@ -4004,26 +4004,26 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Percent` | 971 |  |
-| `float Min` | 972 |  |
-| `float Max` | 973 |  |
-| `Color FillColor` | 975 |  |
-| `Color BackgroundColor` | 976 |  |
-| `Color BorderColor` | 977 |  |
-| `float BorderThickness` | 979 |  |
-| `float CornerRadius` | 980 |  |
-| `int FillDirection` | 983 | summary>填充方向（0=左到右, 1=右到左, 2=下到上, 3=上到下）。</summary> |
-| `bool ShowPercentText` | 986 | summary>在进度条上叠加百分比文字。</summary> |
-| `float AnimSpeed` | 989 | summary>动画过渡速度（每秒变化比例）。</summary> |
-| `ProgressBar()` | 992 |  |
-| `override Vector2 ComputeDesiredSize(Vector2 availableSize)` | 998 |  |
-| `override void Tick(float deltaTime)` | 1003 |  |
-| `override void OnPaint(PaintContext context, Rectangle rect)` | 1019 |  |
+| `float Percent` | 970 |  |
+| `float Min` | 971 |  |
+| `float Max` | 972 |  |
+| `Color FillColor` | 974 |  |
+| `Color BackgroundColor` | 975 |  |
+| `Color BorderColor` | 976 |  |
+| `float BorderThickness` | 978 |  |
+| `float CornerRadius` | 979 |  |
+| `int FillDirection` | 982 | summary>填充方向（0=左到右, 1=右到左, 2=下到上, 3=上到下）。</summary> |
+| `bool ShowPercentText` | 985 | summary>在进度条上叠加百分比文字。</summary> |
+| `float AnimSpeed` | 988 | summary>动画过渡速度（每秒变化比例）。</summary> |
+| `ProgressBar()` | 991 |  |
+| `override Vector2 ComputeDesiredSize(Vector2 availableSize)` | 997 |  |
+| `override void Tick(float deltaTime)` | 1002 |  |
+| `override void OnPaint(PaintContext context, Rectangle rect)` | 1018 |  |
 
 #### `YamaEngine.UI.CheckBoxState`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/UI/WidgetControls.cs:1074`
+- 声明位置：`YamaEngine/UI/WidgetControls.cs:1073`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.UI`
@@ -4032,7 +4032,7 @@
 #### `YamaEngine.UI.CheckBox`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/UI/WidgetControls.cs:1085`
+- 声明位置：`YamaEngine/UI/WidgetControls.cs:1084`
 - 继承/泛型尾缀：`: WidgetBase`
 - 公开/受保护成员：16
 - 命名空间：`YamaEngine.UI`
@@ -4040,27 +4040,27 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `CheckBoxState State` | 1087 |  |
-| `bool IsChecked` | 1088 |  |
-| `bool IsThreeState` | 1093 |  |
-| `string Text` | 1095 |  |
-| `float FontSize` | 1096 |  |
-| `Color CheckedColor` | 1098 |  |
-| `Color UncheckedColor` | 1099 |  |
-| `Color IndeterminateColor` | 1100 |  |
-| `Color CheckMarkColor` | 1101 |  |
-| `Color TextColor` | 1102 |  |
-| `float BoxSize` | 1104 |  |
-| `event Action<CheckBoxState> OnCheckStateChanged` | 1106 |  |
-| `CheckBox()` | 1108 |  |
-| `override void OnClick(Vector2 localPos, MouseButton button)` | 1113 |  |
-| `override Vector2 ComputeDesiredSize(Vector2 availableSize)` | 1135 |  |
-| `override void OnPaint(PaintContext context, Rectangle rect)` | 1141 |  |
+| `CheckBoxState State` | 1086 |  |
+| `bool IsChecked` | 1087 |  |
+| `bool IsThreeState` | 1092 |  |
+| `string Text` | 1094 |  |
+| `float FontSize` | 1095 |  |
+| `Color CheckedColor` | 1097 |  |
+| `Color UncheckedColor` | 1098 |  |
+| `Color IndeterminateColor` | 1099 |  |
+| `Color CheckMarkColor` | 1100 |  |
+| `Color TextColor` | 1101 |  |
+| `float BoxSize` | 1103 |  |
+| `event Action<CheckBoxState> OnCheckStateChanged` | 1105 |  |
+| `CheckBox()` | 1107 |  |
+| `override void OnClick(Vector2 localPos, MouseButton button)` | 1112 |  |
+| `override Vector2 ComputeDesiredSize(Vector2 availableSize)` | 1134 |  |
+| `override void OnPaint(PaintContext context, Rectangle rect)` | 1140 |  |
 
 #### `YamaEngine.UI.ComboBox`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/UI/WidgetControls.cs:1197`
+- 声明位置：`YamaEngine/UI/WidgetControls.cs:1196`
 - 继承/泛型尾缀：`: WidgetBase`
 - 公开/受保护成员：18
 - 命名空间：`YamaEngine.UI`
@@ -4068,29 +4068,29 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `List<string> Options` | 1199 |  |
-| `int SelectedIndex` | 1200 |  |
-| `string SelectedItem` | 1201 |  |
-| `Color BackgroundColor` | 1203 |  |
-| `Color DropdownBackgroundColor` | 1204 |  |
-| `Color TextColor` | 1205 |  |
-| `Color HoveredItemColor` | 1206 |  |
-| `Color SelectedItemColor` | 1207 |  |
-| `float FontSize` | 1209 |  |
-| `float ItemHeight` | 1210 |  |
-| `float DropdownMaxHeight` | 1211 |  |
-| `bool IsOpen` | 1213 |  |
-| `event Action<int, string> OnSelectionChanged` | 1217 |  |
-| `ComboBox()` | 1219 |  |
-| `override void OnMouseDown(Vector2 localPos, MouseButton button)` | 1224 |  |
-| `override void OnMouseMove(Vector2 localPos)` | 1248 |  |
-| `override Vector2 ComputeDesiredSize(Vector2 availableSize)` | 1259 |  |
-| `override void OnPaint(PaintContext context, Rectangle rect)` | 1264 |  |
+| `List<string> Options` | 1198 |  |
+| `int SelectedIndex` | 1199 |  |
+| `string SelectedItem` | 1200 |  |
+| `Color BackgroundColor` | 1202 |  |
+| `Color DropdownBackgroundColor` | 1203 |  |
+| `Color TextColor` | 1204 |  |
+| `Color HoveredItemColor` | 1205 |  |
+| `Color SelectedItemColor` | 1206 |  |
+| `float FontSize` | 1208 |  |
+| `float ItemHeight` | 1209 |  |
+| `float DropdownMaxHeight` | 1210 |  |
+| `bool IsOpen` | 1212 |  |
+| `event Action<int, string> OnSelectionChanged` | 1216 |  |
+| `ComboBox()` | 1218 |  |
+| `override void OnMouseDown(Vector2 localPos, MouseButton button)` | 1223 |  |
+| `override void OnMouseMove(Vector2 localPos)` | 1247 |  |
+| `override Vector2 ComputeDesiredSize(Vector2 availableSize)` | 1258 |  |
+| `override void OnPaint(PaintContext context, Rectangle rect)` | 1263 |  |
 
 #### `YamaEngine.UI.Border`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/UI/WidgetControls.cs:1326`
+- 声明位置：`YamaEngine/UI/WidgetControls.cs:1325`
 - 继承/泛型尾缀：`: WidgetBase`
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.UI`
@@ -4098,19 +4098,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Color BackgroundColor` | 1328 |  |
-| `string BackgroundTexture` | 1329 |  |
-| `float CornerRadius` | 1330 |  |
-| `float BorderThickness` | 1331 |  |
-| `Color BorderColor` | 1332 |  |
-| `Border()` | 1334 |  |
-| `override void ArrangeChildren()` | 1339 |  |
-| `override void OnPaint(PaintContext context, Rectangle rect)` | 1355 |  |
+| `Color BackgroundColor` | 1327 |  |
+| `string BackgroundTexture` | 1328 |  |
+| `float CornerRadius` | 1329 |  |
+| `float BorderThickness` | 1330 |  |
+| `Color BorderColor` | 1331 |  |
+| `Border()` | 1333 |  |
+| `override void ArrangeChildren()` | 1338 |  |
+| `override void OnPaint(PaintContext context, Rectangle rect)` | 1354 |  |
 
 #### `YamaEngine.UI.UserWidget`
 
 - 类别：`public abstract class`
-- 声明位置：`YamaEngine/UI/WidgetControls.cs:1390`
+- 声明位置：`YamaEngine/UI/WidgetControls.cs:1389`
 - 继承/泛型尾缀：`: WidgetBase`
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.UI`
@@ -4118,14 +4118,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `new virtual void Construct()` | 1393 | summary>构造时调用，类似于 UE 的 Construct。</summary> |
-| `virtual void Destruct()` | 1396 | summary>销毁时调用，类似于 UE 的 Destruct。</summary> |
-| `Dictionary<string, object> BoundProperties` | 1399 | summary>绑定变量字典。</summary> |
-| `void SetBoundProperty<T>(string name, T value)` | 1402 | summary>设置绑定属性的值并触发更新。</summary> |
-| `T GetBoundProperty<T>(string name, T defaultValue = default)` | 1409 | summary>获取绑定属性的值。</summary> |
-| `virtual void OnPropertyChanged(string name, object value)` | 1415 | summary>属性变化时回调，子类重写以响应。</summary> |
-| `override void OnInitialize()` | 1417 |  |
-| `override void OnDestroy()` | 1423 |  |
+| `new virtual void Construct()` | 1392 | summary>构造时调用，类似于 UE 的 Construct。</summary> |
+| `virtual void Destruct()` | 1395 | summary>销毁时调用，类似于 UE 的 Destruct。</summary> |
+| `Dictionary<string, object> BoundProperties` | 1398 | summary>绑定变量字典。</summary> |
+| `void SetBoundProperty<T>(string name, T value)` | 1401 | summary>设置绑定属性的值并触发更新。</summary> |
+| `T GetBoundProperty<T>(string name, T defaultValue = default)` | 1408 | summary>获取绑定属性的值。</summary> |
+| `virtual void OnPropertyChanged(string name, object value)` | 1414 | summary>属性变化时回调，子类重写以响应。</summary> |
+| `override void OnInitialize()` | 1416 |  |
+| `override void OnDestroy()` | 1422 |  |
 
 ### 源文件 `YamaEngine/UI/WidgetPanels.cs`
 

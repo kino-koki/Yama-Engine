@@ -117,7 +117,7 @@
 | `IsSelected` | `EcsSelectionState` | `bool IsSelected(int entityId)` | `YamaEngine/Editor/Panels/EcsSelectionState.cs` | 94 |
 | `IsVisible` | `EcsHierarchyPanel` | `bool IsVisible` | `YamaEngine/Editor/Panels/ECSHierarchyPanel.cs` | 66 |
 | `IsVisible` | `EcsInspectorPanel` | `bool IsVisible` | `YamaEngine/Editor/Panels/EcsInspectorPanel.cs` | 75 |
-| `IsVisible` | `ParticleEditorPanel` | `bool IsVisible` | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 47 |
+| `IsVisible` | `ParticleEditorPanel` | `bool IsVisible` | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 46 |
 | `IsVisible` | `TimelineEditorPanel` | `bool IsVisible` | `YamaEngine/Editor/Panels/TimelineEditorPanel.cs` | 59 |
 | `IsVisible` | `UIEditorPanel` | `bool IsVisible` | `YamaEngine/Editor/Panels/UIEditorPanel.cs` | 45 |
 | `Language` | `CodeEditorPanel` | `CodeLanguage Language = CodeLanguage.CSharp` | `YamaEngine/Editor/Panels/CodeEditorPanel.cs` | 54 |
@@ -164,7 +164,7 @@
 | `OnSceneModified` | `EcsAssetDropHandler` | `event Action? OnSceneModified` | `YamaEngine/Editor/Panels/EcsAssetDropHandler.cs` | 37 |
 | `OnSceneModified` | `EcsHierarchyPanel` | `event Action? OnSceneModified` | `YamaEngine/Editor/Panels/ECSHierarchyPanel.cs` | 58 |
 | `OnSceneModified` | `EcsInspectorPanel` | `event Action? OnSceneModified` | `YamaEngine/Editor/Panels/EcsInspectorPanel.cs` | 67 |
-| `OnSceneModified` | `ParticleEditorPanel` | `event Action? OnSceneModified` | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 42 |
+| `OnSceneModified` | `ParticleEditorPanel` | `event Action? OnSceneModified` | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 41 |
 | `OnSceneModified` | `TimelineEditorPanel` | `event Action? OnSceneModified` | `YamaEngine/Editor/Panels/TimelineEditorPanel.cs` | 54 |
 | `OnSceneModified` | `UIEditorPanel` | `event Action? OnSceneModified` | `YamaEngine/Editor/Panels/UIEditorPanel.cs` | 40 |
 | `OnSelectionChanged` | `EcsSelectionState` | `event Action<IReadOnlyList<int>>? OnSelectionChanged` | `YamaEngine/Editor/Panels/EcsSelectionState.cs` | 44 |
@@ -173,7 +173,7 @@
 | `OpenAsset` | `BlueprintEditorPanel` | `void OpenAsset(BlueprintAsset asset)` | `YamaEngine/Editor/Panels/BlueprintEditorPanel.cs` | 52 |
 | `OutlinerPanel` | `OutlinerPanel` | `OutlinerPanel() : base("大纲", "Outliner")` | `YamaEngine/Editor/Panels/OutlinerPanel.cs` | 40 |
 | `ParameterCount` | `AnimGraphEditorPanel` | `int ParameterCount` | `YamaEngine/Editor/Panels/AnimGraphEditorPanel.cs` | 123 |
-| `ParticleEditorPanel` | `ParticleEditorPanel` | `ParticleEditorPanel(EntityComponentSystem ecs, EcsSelectionState selection, EcsParticleBridge bridge)` | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 53 |
+| `ParticleEditorPanel` | `ParticleEditorPanel` | `ParticleEditorPanel(EntityComponentSystem ecs, EcsSelectionState selection, EcsParticleBridge bridge)` | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 52 |
 | `PhysicsMs` | `FrameTimeBreakdown` | `float PhysicsMs` | `YamaEngine/Editor/Panels/StatsPanel.cs` | 29 |
 | `Position` | `SnapSettings` | `float Position = 0.25f` | `YamaEngine/Editor/Panels/ToolbarPanel.cs` | 30 |
 | `PositionSnap` | `SnapSettings` | `bool PositionSnap = true` | `YamaEngine/Editor/Panels/ToolbarPanel.cs` | 29 |
@@ -191,7 +191,7 @@
 | `Relationship` | `EcsEntitySnapshot` | `RelationshipComponent? Relationship` | `YamaEngine/Editor/Panels/EcsCommands.cs` | 55 |
 | `Render` | `EcsHierarchyPanel` | `void Render()` | `YamaEngine/Editor/Panels/ECSHierarchyPanel.cs` | 83 |
 | `Render` | `EcsInspectorPanel` | `void Render()` | `YamaEngine/Editor/Panels/EcsInspectorPanel.cs` | 92 |
-| `Render` | `ParticleEditorPanel` | `void Render()` | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 64 |
+| `Render` | `ParticleEditorPanel` | `void Render()` | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 63 |
 | `Render` | `TimelineEditorPanel` | `void Render()` | `YamaEngine/Editor/Panels/TimelineEditorPanel.cs` | 78 |
 | `Render` | `UIEditorPanel` | `void Render()` | `YamaEngine/Editor/Panels/UIEditorPanel.cs` | 61 |
 | `RenderMode` | `ToolbarPanel` | `ViewportRenderMode RenderMode` | `YamaEngine/Editor/Panels/ToolbarPanel.cs` | 49 |
@@ -229,7 +229,7 @@
 | `Title` | `CodeEditorPanel` | `string Title` | `YamaEngine/Editor/Panels/CodeEditorPanel.cs` | 56 |
 | `Title` | `EcsHierarchyPanel` | `string Title` | `YamaEngine/Editor/Panels/ECSHierarchyPanel.cs` | 63 |
 | `Title` | `EcsInspectorPanel` | `string Title` | `YamaEngine/Editor/Panels/EcsInspectorPanel.cs` | 72 |
-| `Title` | `ParticleEditorPanel` | `string Title` | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 46 |
+| `Title` | `ParticleEditorPanel` | `string Title` | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 45 |
 | `Title` | `TimelineEditorPanel` | `string Title` | `YamaEngine/Editor/Panels/TimelineEditorPanel.cs` | 58 |
 | `Title` | `UIEditorPanel` | `string Title` | `YamaEngine/Editor/Panels/UIEditorPanel.cs` | 44 |
 | `ToolbarPanel` | `ToolbarPanel` | `ToolbarPanel() : base("工具栏", "Toolbar")` | `YamaEngine/Editor/Panels/ToolbarPanel.cs` | 54 |

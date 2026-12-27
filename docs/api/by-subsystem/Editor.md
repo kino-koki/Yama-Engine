@@ -11,7 +11,7 @@
 | 类型声明 | 299 |
 | 公开/受保护成员 | 2368 |
 | 带 XML/行注释的类型 | 257 |
-| 源码行数（含注释与空行） | 30101 |
+| 源码行数（含注释与空行） | 30100 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -5655,7 +5655,7 @@
 
 ### 源文件 `YamaEngine/Editor/Panels/ParticleEditorPanel.cs`
 
-该文件 366 行；下列 1 个类型声明。
+该文件 365 行；下列 1 个类型声明。
 文件级 using（5）：`ImGuiNET`, `System`, `System.Numerics`, `YamaEngine.ECS`, `YamaEngine.Particles`
 
 #### `YamaEngine.Editor.Panels.ParticleEditorPanel`
@@ -5669,11 +5669,11 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `event Action? OnSceneModified` | 42 |  |
-| `string Title` | 46 |  |
-| `bool IsVisible` | 47 |  |
-| `ParticleEditorPanel(EntityComponentSystem ecs, EcsSelectionState selection, EcsParticleBridge bridge)` | 53 |  |
-| `void Render()` | 64 |  |
+| `event Action? OnSceneModified` | 41 |  |
+| `string Title` | 45 |  |
+| `bool IsVisible` | 46 |  |
+| `ParticleEditorPanel(EntityComponentSystem ecs, EcsSelectionState selection, EcsParticleBridge bridge)` | 52 |  |
+| `void Render()` | 63 |  |
 
 ### 源文件 `YamaEngine/Editor/Panels/StatsPanel.cs`
 

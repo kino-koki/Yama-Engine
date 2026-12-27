@@ -602,7 +602,6 @@ namespace YamaEngine.UI
         public event Action<string, TextCommitType> OnTextCommitted;
 
         // 按键重复
-        private float _repeatTimer;
         private InputKey _repeatKey;
 
         public EditableTextBox()

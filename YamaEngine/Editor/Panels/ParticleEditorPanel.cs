@@ -34,7 +34,6 @@ namespace YamaEngine.Editor.Panels
         // ── UI 状态 ────────────────────────────────────────────────────────────────
 
         private int _burstCount = 10;
-        private bool _showAdvanced;
         private readonly Vector4 _headerColor = new(0.2f, 0.7f, 0.9f, 1f);
 
         // ── 事件 ──────────────────────────────────────────────────────────────────

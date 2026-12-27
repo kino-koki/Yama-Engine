@@ -8,7 +8,7 @@
 | 指标 | 值 |
 | --- | --- |
 | 类型声明 | 168 |
-| 公开/受保护成员 | 1173 |
+| 公开/受保护成员 | 1175 |
 | 涉及源文件 | 10 |
 
 ---
@@ -76,13 +76,13 @@
 | `DescriptorAllocationHistory` | `class` | 9 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1607 |
 | `DescriptorPoolMonitor` | `class` | 4 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1670 |
 | `DescriptorPoolVersion` | `class` | 2 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1717 |
-| `InlineUniformBlockWriter` | `class` | 2 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1769 |
-| `DescriptorAllocationStrategy` | `enum` | 0 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1811 |
-| `DescriptorAllocationConfig` | `class` | 6 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1822 |
-| `DescriptorPoolManagerFactory` | `class` | 2 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1837 |
-| `DescriptorPoolTestStub` | `class` | 2 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1858 |
-| `DescriptorPoolGC` | `class` | 5 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1888 |
-| `FrameDescriptorTracker` | `class` | 3 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1933 |
+| `InlineUniformBlockWriter` | `class` | 4 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1769 |
+| `DescriptorAllocationStrategy` | `enum` | 0 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1833 |
+| `DescriptorAllocationConfig` | `class` | 6 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1844 |
+| `DescriptorPoolManagerFactory` | `class` | 2 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1859 |
+| `DescriptorPoolTestStub` | `class` | 2 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1880 |
+| `DescriptorPoolGC` | `class` | 5 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1910 |
+| `FrameDescriptorTracker` | `class` | 3 | `YamaEngine/Vulkan/VulkanDescriptorPoolManager.cs` | 1955 |
 | `MemoryUsage` | `enum` | 0 | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 38 |
 | `AllocationCreateFlags` | `enum` | 32 | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 58 |
 | `MemoryBlock` | `class` | 20 | `YamaEngine/Vulkan/VulkanMemoryAllocator.cs` | 149 |

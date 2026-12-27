@@ -1196,6 +1196,20 @@ namespace YamaEngine.Rendering
         private readonly Complex[] _h0Conj;    // conjugate of initial spectrum
         private readonly float[] _phillips;    // Phillips spectrum magnitude
 
+        /// <summary>
+        /// GPU FFT 频谱缓冲的接线状态诊断。CPU 侧 FFT（FFT1D / ComputeHeightField）
+        /// 是完整的参考实现；GPU butterfly 链路尚未接入主管线，因此这些缓冲
+        /// 目前保持未创建状态。返回逐项状态而不是假装它们在工作。
+        /// 登记台账：docs/UNWIRED_SURFACE_LEDGER.md。
+        /// </summary>
+        public string DescribeGpuFftBuffers()
+        {
+            static string State(RHIBuffer? b) => b is null ? "not created (GPU FFT pass unwired)" : "created";
+            return $"heightFieldSpectrum={State(_heightFieldSpectrum)}, " +
+                   $"displacementSpectrumX={State(_displacementSpectrumX)}, " +
+                   $"displacementSpectrumZ={State(_displacementSpectrumZ)}";
+        }
+
         /// <summary>FFT grid size (N x N).</summary>
         public readonly int N;
         /// <summary>World-space patch length.</summary>

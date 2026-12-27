@@ -10,7 +10,7 @@
 | C# 文件 | 88 |
 | 类型声明 | 696 |
 | 公开/受保护成员 | 6323 |
-| 源码行数 | 67246 |
+| 源码行数 | 67245 |
 | 命名空间 | 6 |
 | 外部 using 命名空间 | 18 |
 | 平均成员/类型 | 9.08 |
@@ -30,7 +30,7 @@
 | `YamaEngine/Physics/CollisionDetectionReal.cs` | 2683 | 33 | 276 |
 | `YamaEngine/Physics/PhysicsDebugger.cs` | 2572 | 24 | 359 |
 | `YamaEngine/Physics/PhysicsSerialization.cs` | 2544 | 28 | 301 |
-| `YamaEngine/Physics/CharacterControllerSystem.cs` | 2505 | 27 | 209 |
+| `YamaEngine/Physics/CharacterControllerSystem.cs` | 2504 | 27 | 209 |
 | `YamaEngine/Physics/RagdollPhysicsSystem.cs` | 2100 | 15 | 192 |
 | `YamaEngine/Physics/PhysicsOptimizationSystem.cs` | 2049 | 19 | 196 |
 | `YamaEngine/Physics/CollisionDispatcher.cs` | 1883 | 17 | 127 |
@@ -121,7 +121,7 @@
 - `YamaEngine/Physics/CollisionDetectionReal.cs` — 2683 行
 - `YamaEngine/Physics/PhysicsDebugger.cs` — 2572 行
 - `YamaEngine/Physics/PhysicsSerialization.cs` — 2544 行
-- `YamaEngine/Physics/CharacterControllerSystem.cs` — 2505 行
+- `YamaEngine/Physics/CharacterControllerSystem.cs` — 2504 行
 - `YamaEngine/Physics/RagdollPhysicsSystem.cs` — 2100 行
 - `YamaEngine/Physics/PhysicsOptimizationSystem.cs` — 2049 行
 - `YamaEngine/Physics/CollisionDispatcher.cs` — 1883 行
@@ -238,23 +238,23 @@
 | `CharacterInput` | `struct` | 11 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 357 |
 | `CharacterOutput` | `struct` | 19 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 396 |
 | `CharacterControllerSystem` | `class` | 24 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 460 |
-| `MathHelper` | `class` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1532 |
-| `CharacterControllerManager` | `class` | 9 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1591 |
-| `CharacterPresets` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1681 |
-| `CharacterEventType` | `enum` | 0 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1968 |
-| `CharacterEvent` | `struct` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1990 |
-| `CharacterEventQueue` | `class` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2002 |
-| `CharacterDebugInfo` | `struct` | 14 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2036 |
-| `CharacterDebugExtensions` | `class` | 1 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2057 |
-| `ZoneEffectType` | `enum` | 0 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2090 |
-| `ZoneEffect` | `struct` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2103 |
-| `CharacterZoneManager` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2113 |
-| `AICharacterController` | `class` | 9 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2206 |
-| `CharacterStateSnapshotNetwork` | `struct` | 10 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2305 |
-| `CharacterStateHistory` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2322 |
-| `CharacterInputFrame` | `struct` | 4 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2382 |
-| `CharacterInputRecorder` | `class` | 8 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2391 |
-| `ThirdPersonFollowCamera` | `class` | 8 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2445 |
+| `MathHelper` | `class` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1531 |
+| `CharacterControllerManager` | `class` | 9 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1590 |
+| `CharacterPresets` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1680 |
+| `CharacterEventType` | `enum` | 0 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1967 |
+| `CharacterEvent` | `struct` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 1989 |
+| `CharacterEventQueue` | `class` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2001 |
+| `CharacterDebugInfo` | `struct` | 14 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2035 |
+| `CharacterDebugExtensions` | `class` | 1 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2056 |
+| `ZoneEffectType` | `enum` | 0 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2089 |
+| `ZoneEffect` | `struct` | 5 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2102 |
+| `CharacterZoneManager` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2112 |
+| `AICharacterController` | `class` | 9 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2205 |
+| `CharacterStateSnapshotNetwork` | `struct` | 10 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2304 |
+| `CharacterStateHistory` | `class` | 6 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2321 |
+| `CharacterInputFrame` | `struct` | 4 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2381 |
+| `CharacterInputRecorder` | `class` | 8 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2390 |
+| `ThirdPersonFollowCamera` | `class` | 8 | `YamaEngine/Physics/CharacterControllerSystem.cs` | 2444 |
 | `ClothSpringType` | `enum` | 0 | `YamaEngine/Physics/ClothDestructionSystem.cs` | 46 |
 | `ClothParticle` | `struct` | 6 | `YamaEngine/Physics/ClothDestructionSystem.cs` | 60 |
 | `ClothSpring` | `struct` | 5 | `YamaEngine/Physics/ClothDestructionSystem.cs` | 81 |

@@ -23,7 +23,6 @@ namespace YamaEngine.UI
         private readonly int _width;
         private readonly int _height;
         private readonly bool[] _solid;
-        private float _defaultJumpHeight; // 预留（对角高差，本 2D 网格不用于代价）
 
         /// <summary>网格宽度（列数）。</summary>
         public int Width => _width;

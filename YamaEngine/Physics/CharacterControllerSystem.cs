@@ -493,7 +493,6 @@ namespace YamaEngine.Physics
         private readonly List<CharacterCollisionInfo> _frameCollisions = new(16);
 
         private bool _disposed;
-        private float _turnVelocity;    // 用于平滑转向
 
         // 性能统计
         private int _sweepCount;
