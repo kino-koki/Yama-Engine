@@ -5,6 +5,43 @@
 
 ## [Unreleased]
 
+### 功能增量：L4 真机采集补上「真实产物 → 证据」转写器（PR #191）
+
+- 背景：PR #190 只定义了证据契约与 `--verify`，真机侧仍需手工把引擎产物填进
+  `artifacts/gpu_validation.json`。本轮把这段路补成可复用、可回归的转写器，
+  **脚本只搬运实测值，不生成任何测量数值**。
+- `scripts/gpu_validation_capture.py` 新增 `--collect`：
+  - 输入全部是真实产物/元数据文件：`Profiler.SaveJSONReport` 的
+    `ProfilerReportData` JSON、`CrashReport.ToJson()` 产物、`vulkaninfo` 文本、
+    出图 PNG、`MinidumpWriter` 的 dump，以及 gpuModel / driverVersion / os /
+    engineVersion / frameSource / crash-conclusion 等**非数值**元数据；
+    命令行不接受任何测量数值。
+  - 帧时间序列只从 `GpuTimeHistory`（优先，GPU 出图基线）或 `FrameTimeHistory`
+    读取；显存只从 `GPUCounters.TextureMemory + BufferMemory` 字节换算；
+    出图 SHA256 与宽高从 PNG 实测（IHDR 纯标准库解析）；`vulkanInfoDigest`
+    为 vulkaninfo 文本实测 SHA256。缺来源、帧序列含非正数/非有限值、
+    PNG 非法、结论占位一律报错退出。
+  - 证据新增溯源字段 `frameTimesSource` / `gpuMemorySource` / `sources`
+    （profilerReport / crashReport / vulkanInfo / minidump），`--verify` 强制校验，
+    使测量值可回溯到具体产物。
+  - `--collect` 内置 `--verify`：先写 `.tmp` 校验，通过才落盘；不通过删除
+    `.tmp`，**不会留下半成品冒充证据**。
+  - 修正 PR #190 的一处矛盾：SCHEMA 允许「无崩溃填 none」，但 `bad()` 把
+    `none` 当占位拒绝；新增 `ok_or_none` 允许显式 none，结论仍须 ≥12 字符。
+- 回归：`--self-test` 从 8 例扩到 **18 例**——原 8 例 + 缺转写溯源 / 缺
+  `frameTimesSource` / none 放行 / none 但结论占位拦截 + 6 例 collect 转写
+  （合法产物放行、缺帧序列、帧序列过短、显存字段缺失、占位结论、出图缺失）。
+  夹具全在临时目录生成，**不入仓库、不冒充证据**；CI 只跑 `--self-test`，
+  不执行 `--collect`。
+- `docs/GPU_VALIDATION_TEMPLATE.md` 更新为 5 步真机流程：导出真实产物 →
+  先写 `docs/GPU_VALIDATION.md` → `--collect` 转写并内置校验 → 独立 `--verify` →
+  显式 `--init-baseline` 登记。
+- 云端证据：PR #191 的 `Build & Verify` 绿灯；本地完整 main 镜像八套静态守卫全绿
+  （含 `--self-test` 18/18、`cli_contract_gate` 65/65、`pipeline_wiring_gate --gate`）。
+- 口径：**L4 仍 MISS 且应继续 MISS**。远端 main 无 `docs/GPU_VALIDATION.md`、
+  无 `artifacts/gpu_validation.json`；本轮缩短的是「真机一到」的执行路径，
+  不是替代真机，出图/帧时间/minidump 仍需 Windows + Vulkan 实机采集。
+
 ### 功能增量：L4 证据契约与「文件存在即升级」漏洞修复（PR #190）
 
 - 问题：上轮 L4 判据是 `docs/GPU_VALIDATION.md` **文件存在**，随便建个空文档

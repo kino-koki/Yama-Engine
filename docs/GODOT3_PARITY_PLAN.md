@@ -94,6 +94,11 @@
   `docs/GPU_VALIDATION_TEMPLATE.md` 给出 4 步真机采集流程。反例实测占位文档与
   纸面 JSON 均无法升 L4。**真机一到即可按模板采集并 `--verify`，随后显式
   `--init-baseline` 登记 L4；在此之前 L4 保持 MISS。**
+- 采集链路补完（PR #191）：`gpu_validation_capture.py --collect` 把
+  `ProfilerReportData` / `CrashReport` / `vulkaninfo` / PNG / minidump 等真实产物
+  **转写**成带 `sources` 溯源的证据，只搬运不生成测量值；内置 `--verify` 通过才
+  落盘。模板升级为 5 步流程。现在真机侧从「手工填 JSON」缩短为
+  「导出引擎产物 → 喂给 --collect → 独立 --verify → 显式登记 L4」。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 
