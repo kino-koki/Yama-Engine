@@ -330,7 +330,7 @@ public static class AdvancedLightingBridgeTests
         var hook = new FakePathTracerHook();
         AssertTrue(PathTracerHookPolicy.ShouldRender(bridge, hook, 8, 6), "配置齐备时应放行");
         // 模拟主循环调用点：参数来自真实相机/视口/dt，而非合成数据。
-        var view = Matrix4x4.Identity, proj = Matrix4x4.Identity;
+        Matrix4x4 view = Matrix4x4.Identity, proj = Matrix4x4.Identity;
         hook.Render(null!, view, proj, new Vector3(1, 2, 3), 8, 6, 0.016f);
         AssertEqual(1, hook.RenderCalls, "挂点应被调用一次");
         AssertEqual(8, hook.LastWidth, "挂点应收到主循环宽度");
