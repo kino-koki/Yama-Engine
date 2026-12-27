@@ -449,3 +449,46 @@ NoWarn 类别**实为 35**（本批未动 `Directory.Build.props`）：rebase �
 `--self-test` 7 样本 PASS、`--gate` PASS（拆除候选：无）。第 17 批的「36 类」
 是合并前快照，以本节实数为准。剩余为真机 GPU 主管线、
 0xC0000005 根因、性能与出图基线、workflow 落地，以及各组 NoWarn 的路线图级工作。
+
+## 第 19 批（run 625）：拆 CS0109 抑制后释放的 10 处冗余 `new`
+
+PR #185 拆除 CS0109 抑制后，run 625（`96a6e9e`）的 check-run 报 **10 条唯一 CS0109**
+（"The new keyword is not required"），全部集中在 `Vulkan/VulkanCommandList.cs`。
+与第 18 批同构：并发质量轴每拆一类抑制，就放出一层更深的生成式存量。
+
+### 处置：只删编译器点名的 10 处
+
+| 行号 | 方法 | 行号 | 方法 |
+| --- | --- | --- | --- |
+| 517 | `ResourceBarrier` | 1340 | `SetComputeRootConstantBufferView` |
+| 523 | `ResourceBarriers` | 1366 | `SetGraphicsRoot32BitConstants` |
+| 1275 | `SetGraphicsRootConstantBufferView` | 1403 | `SetComputeRoot32BitConstants` |
+| 1280 | `SetGraphicsRootShaderResourceView` | 1487 | `IASetVertexBuffers` |
+| 1285 | `SetGraphicsRootUnorderedAccessView` | 1599 | `SetStencilRef` |
+
+编译器已明确判定这些"不隐藏可访问成员"，删 `new` 零语义变化、不触发 CS0114。
+
+### 其余 8 处 `new` 保留（不靠静态推断抢改）
+
+同文件仍有 8 处 `public new void`。查基类 `RHICommandList`
+（`YamaEngine/RHI/RHIDevice.cs:142` 起的多段声明）可确认其中若干**确有同名可访问成员**：
+`SetViewport(RHIViewport)`（294）、`SetViewports(RHIViewport[])`（295）、
+`SetScissorRect(RHIScissorRect)`（369）、`SetScissorRects(RHIScissorRect[])`（373）、
+`SetComputeRootShaderResourceView(int, ulong)`（414）、
+`SetComputeRootUnorderedAccessView(int, ulong)`（418）——这些属 **CS0114**（隐藏需 new），
+该抑制仍在 35 类清单内，是另一条路线图。余下 `SetBlendFactor` / `SetPredication`
+是否 CS0109 由**云端下一批注解**判定，不按第 18 批 F3 刚修过的"静态口径 ≠ 编译器口径"
+教训去猜。10 条/run 上限本就要求继续按 run 取证。
+
+### 元口径注记
+
+连续多批出现「check-run annotation 级别 `failure`，但 workflow conclusion `success`、
+Build/Test/Smoke 全绿」：注解来自 problem matcher，与 job 结论不是同一判定。
+本批既不以"结论绿"为由忽略注解，也不把注解误报成构建失败。
+
+## 进度口径（更新）
+
+第 19 批后累计 **19 批 / 161 条唯一实证警告**处置，另修 2 条自引入编译错误，
+4 处真实功能/语义接回，60+ 项未接线缺口逐项登记。NoWarn 实数 **35 类**。
+剩余为真机 GPU 主管线、0xC0000005 根因、性能与出图基线、workflow 落地，
+以及各组 NoWarn 的路线图级工作（含本批显式区分的 CS0114）。

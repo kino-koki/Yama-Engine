@@ -5,6 +5,16 @@
 
 ## [Unreleased]
 
+### 第 19 批：CS0109 存量清尾首轮（第 40 节）
+
+- run 625 报 10 条唯一 CS0109（PR #185 拆抑制后释放的存量），全在
+  `VulkanCommandList.cs`；精确删除 10 处冗余 `new` 修饰符，零语义变化。
+- 其余 8 处 `new` 保留：查基类 `RHICommandList` 确认同名成员存在者属 CS0114
+  （抑制仍在 35 类内），其余由云端下一批注解判定，不按静态口径抢改。
+- 口径注记：check-run 注解级别 `failure` 与 workflow conclusion `success` 分离，
+  不以绿为由忽略注解、也不误报构建失败。清单见 `docs/UNWIRED_SURFACE_LEDGER.md`
+  第 19 批。累计 19 批 / 161 条唯一实证警告处置；本轮未新增能力面。
+
 ### 质量轴：拆除 CS0109 抑制 + 纠正 CS0420 误判（PR #185）
 
 - **拆除 CS0109**：`<NoWarn>` 移除 CS0109，类别数 **36 → 35**，基线同步。

@@ -420,7 +420,7 @@
 | `IASetIndexBuffer` | `VulkanCommandList` | `override void IASetIndexBuffer(RHIBuffer buffer, RHIFormat format, ulong offset)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1500 |
 | `IASetPrimitiveTopology` | `VulkanCommandList` | `override void IASetPrimitiveTopology(RHIPrimitiveTopology topology)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1475 |
 | `IASetVertexBuffers` | `VulkanCommandList` | `override void IASetVertexBuffers(uint startSlot, RHIBuffer buffer, ulong offset, uint stride, uint sizeInBytes)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1481 |
-| `IASetVertexBuffers` | `VulkanCommandList` | `new void IASetVertexBuffers(int startSlot, RHIBuffer buffer, ulong stride, ulong offset)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1487 |
+| `IASetVertexBuffers` | `VulkanCommandList` | `void IASetVertexBuffers(int startSlot, RHIBuffer buffer, ulong stride, ulong offset)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1487 |
 | `Image` | `VkComponentSwizzle` | `VkImage Image` | `YamaEngine/Vulkan/VulkanInterop.cs` | 689 |
 | `Image` | `VkComponentSwizzle` | `VkImage Image` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1104 |
 | `ImageArrayLayers` | `VkComponentSwizzle` | `uint ImageArrayLayers` | `YamaEngine/Vulkan/VulkanInterop.cs` | 1205 |
@@ -730,8 +730,8 @@
 | `Resize` | `VulkanSwapChain` | `void Resize(uint width, uint height)` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 460 |
 | `Resize` | `VulkanSwapChain` | `override void Resize(int width, int height)` | `YamaEngine/Vulkan/VulkanSwapchain.cs` | 646 |
 | `ResourceBarrier` | `VulkanCommandList` | `override void ResourceBarrier(RHIResource resource, RHIResourceState stateBefore,` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 496 |
-| `ResourceBarrier` | `VulkanCommandList` | `new void ResourceBarrier(RHIResourceBarrier barrier)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 517 |
-| `ResourceBarriers` | `VulkanCommandList` | `new void ResourceBarriers(RHIResourceBarrier[] barriers)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 523 |
+| `ResourceBarrier` | `VulkanCommandList` | `void ResourceBarrier(RHIResourceBarrier barrier)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 517 |
+| `ResourceBarriers` | `VulkanCommandList` | `void ResourceBarriers(RHIResourceBarrier[] barriers)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 523 |
 | `ReturnBuffer` | `VkCommandPoolManager` | `void ReturnBuffer(int threadId, CommandBuffer cmd)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 139 |
 | `RobustBufferAccess` | `VkComponentSwizzle` | `Bool32 RobustBufferAccess` | `YamaEngine/Vulkan/VulkanInterop.cs` | 511 |
 | `RowPitch` | `VkComponentSwizzle` | `ulong RowPitch` | `YamaEngine/Vulkan/VulkanInterop.cs` | 678 |
@@ -790,10 +790,10 @@
 | `Samples` | `VkComponentSwizzle` | `VkSampleCountFlags Samples` | `YamaEngine/Vulkan/VulkanInterop.cs` | 619 |
 | `ScissorCount` | `VkComponentSwizzle` | `uint ScissorCount` | `YamaEngine/Vulkan/VulkanInterop.cs` | 788 |
 | `SetBlendFactor` | `VulkanCommandList` | `new void SetBlendFactor(Vector4 blendFactor)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1605 |
-| `SetComputeRoot32BitConstants` | `VulkanCommandList` | `new void SetComputeRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1403 |
+| `SetComputeRoot32BitConstants` | `VulkanCommandList` | `void SetComputeRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1403 |
 | `SetComputeRootConstantBufferView` | `VulkanCommandList` | `override void SetComputeRootConstantBufferView(uint rootParameterIndex, RHIBuffer buffer)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1303 |
 | `SetComputeRootConstantBufferView` | `VulkanCommandList` | `override void SetComputeRootConstantBufferView(uint rootParameterIndex, ulong gpuAddress)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1309 |
-| `SetComputeRootConstantBufferView` | `VulkanCommandList` | `new void SetComputeRootConstantBufferView(int rootParamIndex, ulong gpuVA)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1340 |
+| `SetComputeRootConstantBufferView` | `VulkanCommandList` | `void SetComputeRootConstantBufferView(int rootParamIndex, ulong gpuVA)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1340 |
 | `SetComputeRootDescriptorTable` | `VulkanCommandList` | `override void SetComputeRootDescriptorTable(uint rootParameterIndex, RHIDescriptorHandle handle)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1291 |
 | `SetComputeRootDescriptorTable` | `VulkanCommandList` | `override void SetComputeRootDescriptorTable(int rootParamIndex, RHIDescriptorHandle handle)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1296 |
 | `SetComputeRootShaderResourceView` | `VulkanCommandList` | `override void SetComputeRootShaderResourceView(uint rootParameterIndex, RHIBuffer buffer)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1315 |
@@ -805,25 +805,25 @@
 | `SetComputeRootUnorderedAccessView` | `VulkanCommandList` | `new void SetComputeRootUnorderedAccessView(int rootParamIndex, ulong gpuVA)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1350 |
 | `SetEvent` | `Win32Interop` | `static extern bool SetEvent(IntPtr hEvent)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 23 |
 | `SetEventOnCompletion` | `VulkanFence` | `override bool SetEventOnCompletion(ulong value, IntPtr waitEvent)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 52 |
-| `SetGraphicsRoot32BitConstants` | `VulkanCommandList` | `new void SetGraphicsRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1366 |
+| `SetGraphicsRoot32BitConstants` | `VulkanCommandList` | `void SetGraphicsRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1366 |
 | `SetGraphicsRootConstantBufferView` | `VulkanCommandList` | `override void SetGraphicsRootConstantBufferView(uint rootParameterIndex, RHIBuffer buffer)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1238 |
 | `SetGraphicsRootConstantBufferView` | `VulkanCommandList` | `override void SetGraphicsRootConstantBufferView(uint rootParameterIndex, ulong gpuAddress)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1244 |
-| `SetGraphicsRootConstantBufferView` | `VulkanCommandList` | `new void SetGraphicsRootConstantBufferView(int rootParamIndex, ulong gpuVA)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1275 |
+| `SetGraphicsRootConstantBufferView` | `VulkanCommandList` | `void SetGraphicsRootConstantBufferView(int rootParamIndex, ulong gpuVA)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1275 |
 | `SetGraphicsRootDescriptorTable` | `VulkanCommandList` | `override void SetGraphicsRootDescriptorTable(uint rootParameterIndex, RHIDescriptorHandle handle)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1225 |
 | `SetGraphicsRootDescriptorTable` | `VulkanCommandList` | `override void SetGraphicsRootDescriptorTable(int rootParamIndex, RHIDescriptorHandle handle)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1230 |
 | `SetGraphicsRootShaderResourceView` | `VulkanCommandList` | `override void SetGraphicsRootShaderResourceView(uint rootParameterIndex, RHIBuffer buffer)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1250 |
 | `SetGraphicsRootShaderResourceView` | `VulkanCommandList` | `override void SetGraphicsRootShaderResourceView(uint rootParameterIndex, ulong gpuAddress)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1256 |
-| `SetGraphicsRootShaderResourceView` | `VulkanCommandList` | `new void SetGraphicsRootShaderResourceView(int rootParamIndex, ulong gpuVA)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1280 |
+| `SetGraphicsRootShaderResourceView` | `VulkanCommandList` | `void SetGraphicsRootShaderResourceView(int rootParamIndex, ulong gpuVA)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1280 |
 | `SetGraphicsRootSignature` | `VulkanCommandList` | `override void SetGraphicsRootSignature(RHIRootSignature rootSig)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1178 |
 | `SetGraphicsRootUnorderedAccessView` | `VulkanCommandList` | `override void SetGraphicsRootUnorderedAccessView(uint rootParameterIndex, RHIBuffer buffer)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1262 |
 | `SetGraphicsRootUnorderedAccessView` | `VulkanCommandList` | `override void SetGraphicsRootUnorderedAccessView(uint rootParameterIndex, ulong gpuAddress)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1268 |
-| `SetGraphicsRootUnorderedAccessView` | `VulkanCommandList` | `new void SetGraphicsRootUnorderedAccessView(int rootParamIndex, ulong gpuVA)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1285 |
+| `SetGraphicsRootUnorderedAccessView` | `VulkanCommandList` | `void SetGraphicsRootUnorderedAccessView(int rootParamIndex, ulong gpuVA)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1285 |
 | `SetLayoutCount` | `VkComponentSwizzle` | `uint SetLayoutCount` | `YamaEngine/Vulkan/VulkanInterop.cs` | 895 |
 | `SetPipelineState` | `VulkanCommandList` | `override void SetPipelineState(RHIPipelineState pso)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1160 |
 | `SetPredication` | `VulkanCommandList` | `new void SetPredication(RHIBuffer buffer, ulong alignedBufferOffset, bool opEqual)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1616 |
 | `SetScissorRect` | `VulkanCommandList` | `new void SetScissorRect(RHIScissorRect rect)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1120 |
 | `SetScissorRects` | `VulkanCommandList` | `new void SetScissorRects(RHIScissorRect[] rects)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1127 |
-| `SetStencilRef` | `VulkanCommandList` | `new void SetStencilRef(uint refValue)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1599 |
+| `SetStencilRef` | `VulkanCommandList` | `void SetStencilRef(uint refValue)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1599 |
 | `SetViewport` | `VulkanCommandList` | `new void SetViewport(RHIViewport viewport)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1107 |
 | `SetViewports` | `VulkanCommandList` | `new void SetViewports(RHIViewport[] viewports)` | `YamaEngine/Vulkan/VulkanCommandList.cs` | 1114 |
 | `ShaderClipDistance` | `VkComponentSwizzle` | `Bool32 ShaderClipDistance` | `YamaEngine/Vulkan/VulkanInterop.cs` | 548 |

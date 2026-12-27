@@ -354,8 +354,8 @@
 | `override void Reset(RHIPipelineState? initialState = null)` | 462 |  |
 | `override void ResourceBarrier(RHIResource resource, RHIResourceState stateBefore,` | 496 | summary>抽象方法实现：基于资源状态转换的 ResourceBarrier</summary> |
 | `override void UAVBarrier(RHIResource? resource)` | 503 | summary>UAV 屏障（全局内存屏障）</summary> |
-| `new void ResourceBarrier(RHIResourceBarrier barrier)` | 517 | summary>Vulkan 扩展：基于 RHIResourceBarrier 结构的屏障</summary> |
-| `new void ResourceBarriers(RHIResourceBarrier[] barriers)` | 523 | summary>Vulkan 扩展：批量屏障</summary> |
+| `void ResourceBarrier(RHIResourceBarrier barrier)` | 517 | summary>Vulkan 扩展：基于 RHIResourceBarrier 结构的屏障</summary> |
+| `void ResourceBarriers(RHIResourceBarrier[] barriers)` | 523 | summary>Vulkan 扩展：批量屏障</summary> |
 | `override void CopyBufferRegion(RHIBuffer dst, ulong dstOffset, RHIBuffer src, ulong srcOffset, ulong numBytes)` | 639 |  |
 | `override void CopyTextureRegion(RHITexture dst, uint dstSubresource, uint dstX, uint dstY, uint dstZ,` | 648 | summary>抽象方法实现：CopyTextureRegion (uint 版本)</summary> |
 | `void CopyTextureRegion(RHITexture dst, int dstX, int dstY, int dstZ,` | 656 |  |
@@ -385,9 +385,9 @@
 | `override void SetGraphicsRootShaderResourceView(uint rootParameterIndex, ulong gpuAddress)` | 1256 | summary>虚拟方法 override：SetGraphicsRootShaderResourceView (uint, ulong gpuAddress)</summary> |
 | `override void SetGraphicsRootUnorderedAccessView(uint rootParameterIndex, RHIBuffer buffer)` | 1262 | summary>抽象方法实现：SetGraphicsRootUnorderedAccessView (uint, RHIBuffer)</summary> |
 | `override void SetGraphicsRootUnorderedAccessView(uint rootParameterIndex, ulong gpuAddress)` | 1268 | summary>虚拟方法 override：SetGraphicsRootUnorderedAccessView (uint, ulong gpuAddress)</summary> |
-| `new void SetGraphicsRootConstantBufferView(int rootParamIndex, ulong gpuVA)` | 1275 |  |
-| `new void SetGraphicsRootShaderResourceView(int rootParamIndex, ulong gpuVA)` | 1280 |  |
-| `new void SetGraphicsRootUnorderedAccessView(int rootParamIndex, ulong gpuVA)` | 1285 |  |
+| `void SetGraphicsRootConstantBufferView(int rootParamIndex, ulong gpuVA)` | 1275 |  |
+| `void SetGraphicsRootShaderResourceView(int rootParamIndex, ulong gpuVA)` | 1280 |  |
+| `void SetGraphicsRootUnorderedAccessView(int rootParamIndex, ulong gpuVA)` | 1285 |  |
 | `override void SetComputeRootDescriptorTable(uint rootParameterIndex, RHIDescriptorHandle handle)` | 1291 | summary>抽象方法实现：SetComputeRootDescriptorTable (uint)</summary> |
 | `override void SetComputeRootDescriptorTable(int rootParamIndex, RHIDescriptorHandle handle)` | 1296 |  |
 | `override void SetComputeRootConstantBufferView(uint rootParameterIndex, RHIBuffer buffer)` | 1303 | summary>抽象方法实现：SetComputeRootConstantBufferView (uint, RHIBuffer)</summary> |
@@ -396,16 +396,16 @@
 | `override void SetComputeRootShaderResourceView(uint rootParameterIndex, ulong gpuAddress)` | 1321 | summary>虚拟方法 override：SetComputeRootShaderResourceView (uint, ulong)</summary> |
 | `override void SetComputeRootUnorderedAccessView(uint rootParameterIndex, RHIBuffer buffer)` | 1327 | summary>虚拟方法 override：SetComputeRootUnorderedAccessView (uint, RHIBuffer)</summary> |
 | `override void SetComputeRootUnorderedAccessView(uint rootParameterIndex, ulong gpuAddress)` | 1333 | summary>虚拟方法 override：SetComputeRootUnorderedAccessView (uint, ulong)</summary> |
-| `new void SetComputeRootConstantBufferView(int rootParamIndex, ulong gpuVA)` | 1340 |  |
+| `void SetComputeRootConstantBufferView(int rootParamIndex, ulong gpuVA)` | 1340 |  |
 | `new void SetComputeRootShaderResourceView(int rootParamIndex, ulong gpuVA)` | 1345 |  |
 | `new void SetComputeRootUnorderedAccessView(int rootParamIndex, ulong gpuVA)` | 1350 |  |
 | `override unsafe void SetGraphicsRoot32BitConstants<T>(uint rootParameterIndex, uint num32BitValues, in T data, uint destOffsetIn32BitValues)` | 1356 | summary>抽象方法实现：SetGraphicsRoot32BitConstants (泛型, in T)</summary> |
-| `new void SetGraphicsRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)` | 1366 | summary>Vulkan 扩展：SetGraphicsRoot32BitConstants (IntPtr 版本)</summary> |
+| `void SetGraphicsRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)` | 1366 | summary>Vulkan 扩展：SetGraphicsRoot32BitConstants (IntPtr 版本)</summary> |
 | `override unsafe void SetComputeRoot32BitConstants<T>(uint rootParameterIndex, uint num32BitValues, in T data, uint destOffsetIn32BitValues)` | 1393 | summary>抽象方法实现：SetComputeRoot32BitConstants (泛型, in T)</summary> |
-| `new void SetComputeRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)` | 1403 | summary>Vulkan 扩展：SetComputeRoot32BitConstants (IntPtr 版本)</summary> |
+| `void SetComputeRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)` | 1403 | summary>Vulkan 扩展：SetComputeRoot32BitConstants (IntPtr 版本)</summary> |
 | `override void IASetPrimitiveTopology(RHIPrimitiveTopology topology)` | 1475 |  |
 | `override void IASetVertexBuffers(uint startSlot, RHIBuffer buffer, ulong offset, uint stride, uint sizeInBytes)` | 1481 | summary>抽象方法实现：IASetVertexBuffers (uint 版本)</summary> |
-| `new void IASetVertexBuffers(int startSlot, RHIBuffer buffer, ulong stride, ulong offset)` | 1487 | summary>Vulkan 扩展：IASetVertexBuffers (ulong stride/offset)</summary> |
+| `void IASetVertexBuffers(int startSlot, RHIBuffer buffer, ulong stride, ulong offset)` | 1487 | summary>Vulkan 扩展：IASetVertexBuffers (ulong stride/offset)</summary> |
 | `override void IASetIndexBuffer(RHIBuffer buffer, ulong offset, uint sizeInBytes, RHIFormat format)` | 1495 | summary>抽象方法实现：IASetIndexBuffer</summary> |
 | `override void IASetIndexBuffer(RHIBuffer buffer, RHIFormat format, ulong offset)` | 1500 |  |
 | `override void DrawInstanced(uint vertexCountPerInstance, uint instanceCount, uint startVertex, uint startInstance)` | 1515 | summary>抽象方法实现：DrawInstanced (uint)</summary> |
@@ -420,7 +420,7 @@
 | `override void DispatchIndirect(RHIBuffer argsBuffer, ulong argsOffset)` | 1571 |  |
 | `override void OMSetStencilRef(uint refValue)` | 1580 | summary>抽象方法实现：OMSetStencilRef</summary> |
 | `override void OMSetBlendFactor(in Vector4 blendFactor)` | 1586 | summary>抽象方法实现：OMSetBlendFactor (in Vector4)</summary> |
-| `new void SetStencilRef(uint refValue)` | 1599 | summary>Vulkan 扩展：设置模板参考值</summary> |
+| `void SetStencilRef(uint refValue)` | 1599 | summary>Vulkan 扩展：设置模板参考值</summary> |
 | `new void SetBlendFactor(Vector4 blendFactor)` | 1605 | summary>Vulkan 扩展：设置混合因子</summary> |
 | `new void SetPredication(RHIBuffer buffer, ulong alignedBufferOffset, bool opEqual)` | 1616 | summary>Vulkan 扩展：条件渲染（VK_EXT_conditional_rendering）</summary> |
 | `override void Dispose()` | 1693 |  |

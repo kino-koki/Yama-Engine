@@ -514,13 +514,13 @@ namespace YamaEngine.RHI.Vulkan
         }
 
         /// <summary>Vulkan 扩展：基于 RHIResourceBarrier 结构的屏障</summary>
-        public new void ResourceBarrier(RHIResourceBarrier barrier)
+        public void ResourceBarrier(RHIResourceBarrier barrier)
         {
             ResourceBarriers(new[] { barrier });
         }
 
         /// <summary>Vulkan 扩展：批量屏障</summary>
-        public new void ResourceBarriers(RHIResourceBarrier[] barriers)
+        public void ResourceBarriers(RHIResourceBarrier[] barriers)
         {
             if (barriers == null || barriers.Length == 0) return;
 
@@ -1272,17 +1272,17 @@ namespace YamaEngine.RHI.Vulkan
 
         // ── Vulkan 扩展：基于 GPU 地址的 root view 绑定（通过 push constants）──
 
-        public new void SetGraphicsRootConstantBufferView(int rootParamIndex, ulong gpuVA)
+        public void SetGraphicsRootConstantBufferView(int rootParamIndex, ulong gpuVA)
         {
             SetRoot32BitConstants(rootParamIndex, 2, ref gpuVA, 0);
         }
 
-        public new void SetGraphicsRootShaderResourceView(int rootParamIndex, ulong gpuVA)
+        public void SetGraphicsRootShaderResourceView(int rootParamIndex, ulong gpuVA)
         {
             SetRoot32BitConstants(rootParamIndex, 2, ref gpuVA, 0);
         }
 
-        public new void SetGraphicsRootUnorderedAccessView(int rootParamIndex, ulong gpuVA)
+        public void SetGraphicsRootUnorderedAccessView(int rootParamIndex, ulong gpuVA)
         {
             SetRoot32BitConstants(rootParamIndex, 2, ref gpuVA, 0);
         }
@@ -1337,7 +1337,7 @@ namespace YamaEngine.RHI.Vulkan
 
         // ── Vulkan 扩展：基于 GPU 地址的 compute root view 绑定 ──
 
-        public new void SetComputeRootConstantBufferView(int rootParamIndex, ulong gpuVA)
+        public void SetComputeRootConstantBufferView(int rootParamIndex, ulong gpuVA)
         {
             SetRoot32BitConstants(rootParamIndex, 2, ref gpuVA, 0);
         }
@@ -1363,7 +1363,7 @@ namespace YamaEngine.RHI.Vulkan
         }
 
         /// <summary>Vulkan 扩展：SetGraphicsRoot32BitConstants (IntPtr 版本)</summary>
-        public new void SetGraphicsRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)
+        public void SetGraphicsRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)
         {
             var rootSig = _currentGraphicsRoot;
             if (rootSig == null) return;
@@ -1400,7 +1400,7 @@ namespace YamaEngine.RHI.Vulkan
         }
 
         /// <summary>Vulkan 扩展：SetComputeRoot32BitConstants (IntPtr 版本)</summary>
-        public new void SetComputeRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)
+        public void SetComputeRoot32BitConstants(int rootParamIndex, int num32BitValues, IntPtr data, int destOffset)
         {
             var rootSig = _currentComputeRoot;
             if (rootSig == null) return;
@@ -1484,7 +1484,7 @@ namespace YamaEngine.RHI.Vulkan
         }
 
         /// <summary>Vulkan 扩展：IASetVertexBuffers (ulong stride/offset)</summary>
-        public new void IASetVertexBuffers(int startSlot, RHIBuffer buffer, ulong stride, ulong offset)
+        public void IASetVertexBuffers(int startSlot, RHIBuffer buffer, ulong stride, ulong offset)
         {
             var vkBuf = (VulkanBuffer)buffer;
             Buffer vkBuffer = vkBuf.VkBuffer;
@@ -1596,7 +1596,7 @@ namespace YamaEngine.RHI.Vulkan
         // ── Vulkan 扩展方法（基类中不存在，使用 new 隐藏）──
 
         /// <summary>Vulkan 扩展：设置模板参考值</summary>
-        public new void SetStencilRef(uint refValue)
+        public void SetStencilRef(uint refValue)
         {
             Device.Vk.CmdSetStencilReference(CmdBuffer, StencilFaceFlags.FrontAndBack, refValue);
         }
