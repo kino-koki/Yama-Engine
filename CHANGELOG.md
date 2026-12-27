@@ -5,6 +5,40 @@
 
 ## [Unreleased]
 
+### 缺陷修复：CLI 参数解析与输出目录守卫的三处边界缺陷（PR #196）
+
+- **A. `TryParseOptions` 把参数名当值吞掉 / 缺值文案矛盾 / 重复参数静默覆盖**：
+  旧实现把「未知参数」与「末尾缺值」合并成同一句 `无法识别的参数`，且直接
+  `options[args[i]] = args[++i]`。后果：`yama export P --platform --out x`
+  把 `--out` 当 platform 值，随后报「未知平台: --out」掩盖真实原因；
+  末尾缺值报「无法识别的参数: --platform」（该参数明明合法）；
+  重复 `--out` 静默最后一次生效。修法：拆成未知参数 / 缺值（含下一个 token
+  仍是参数名）/ 重复参数三步明确判定。
+- **B. `PrepareOutput` 跨命令误删**：旧判据 `GeneratedMarkers.Any(...)` 让
+  四个清单名任一存在即 `Directory.Delete(destination, true)`，
+  因此 `export --out <matrix 目录>` 会整体删掉 6 个子包，反向同理。
+  修法：签名改为 `PrepareOutput(string destination, string expectedMarker)`，
+  三个调用点分别传 `yama-export-manifest.json` / `cook-manifest.json` /
+  `platform-matrix.json`；`GeneratedMarkers` 改名 `KnownMarkers`，
+  降级为错误文案与契约核对使用，不再是删除判据。
+  `SceneCommand` 不走 PrepareOutput（只覆盖写单个报告、不删目录），
+  此差异**有意保留**，避免为统一而引入新的数据丢失风险。
+- **C. 注释与代码不符**：`PrepareOutput` 注释写「仅在目录为空或由本工具生成时
+  才复用」，但旧代码对**已存在的空目录**也因无 marker 拒绝
+  （`mkdir out` 后指定 `--out` 即失败）。修法：目录非空才进判据，
+  空目录直接复用（`CreateDirectory` 幂等）。
+- 回归：`scripts/cli_contract_gate.py` 新增 **F 组**，检查数 **65 → 86**：
+  6 项源码 token 断言（防等价模拟与 C# 实现漂移）、3 项逐命令 marker 一致性
+  断言（解析真实源码）、7 例参数解析 + 5 例输出目录的等价 Python 语义回归。
+  **口径：Python 模拟不是 C# 运行实测**，只锁定修复后语义；C# 侧由云端
+  `-warnaserror` 编译背书。反例实测：改错 ExportCommand 的 marker → 门禁
+  退出 1 并点名文件；删掉 `参数 {key} 重复` token → 退出 1；撤销后 86/86 PASS。
+- 云端证据：PR #196 的 `Build & Verify` 绿灯；本地完整 main 镜像 12 项检查全绿
+  （含 `cli_contract_gate` 86/86、`gpu_validation_capture --self-test` 18/18、
+  `test_inventory_gate --self-test` 8/8、`pipeline_wiring_gate --gate`）。
+- 口径：CLI 健壮性修复，**不新增引擎能力、不改 GPU 路径、不启用任何
+  `ci/` 副本**；L4 仍 MISS，云端生效守卫仍 0/9。
+
 ### 治理增量：补回漏登记的 15 个用例 + 测试清单漂移门禁（PR #195）
 
 - 核查两条测试执行路径后确认：`YamaEngine.Tests/Program.cs` 顶层语句有一份
