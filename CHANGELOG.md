@@ -5,6 +5,33 @@
 
 ## [Unreleased]
 
+### 功能增量：yama matrix 全平台契约包 + 跨平台配置总账（PR #186）
+
+- 新增 `yama matrix <项目> [--out <目录>]`（`YamaCLI/MatrixCommand.cs`）：对
+  `Cli.Platforms` 全部 6 平台逐一产出 `export-<平台>/` 契约包，并写
+  `platform-matrix.json`（`kind=yama-platform-matrix`）。每行的 8 个平台配置列
+  全部取自引擎真实 API `CookPlatformConfig.ForPlatform(MapCookPlatform(p))`，
+  不另写常量表，避免矩阵与烘焙行为漂移；总账不含时间戳，相同输入逐字节一致。
+- `ExportCommand` 抽出 `ExportProject` 单平台核心供 `export` / `matrix` 共用；
+  `Cli.PrepareOutput` 识别 `platform-matrix.json`；`Program.cs` 接入分派与帮助。
+- `scripts/verify_package.py` 新增 `verify_matrix` 与 `--kind matrix` / auto 识别：
+  核对每行 20 个字段、平台去重、`runtimeReady=false`、子包清单实存、
+  总账与逐行合计一致、未登记子包目录，可选按引擎配置做逐列比对。
+- `scripts/cli_contract_gate.py` 扩到 **65 项检查**（原 39）：D 组交叉核对
+  `Cli.Platforms` ↔ `MapCookPlatform` ↔ `CookPlatformConfig.ForPlatform` ↔
+  `Templates/Export` ↔ `ci/cli-e2e.yml`，防止「加平台时漏一处」；
+  C 组从单平台扩到 6 平台各自造 export/cook 包并验收；E 组用真实模板 +
+  真实引擎配置构造矩阵报告，验证放行 / 篡改配置列被拦截 / 恢复后放行。
+- `ci/cli-e2e.yml` 落地副本：export/cook 改 6 平台 pwsh 循环，新增 `yama matrix`
+  调用、逐包校验与矩阵报告校验（仍为信息项）。
+- 云端证据：PR #186 的 `Build & Verify` 绿灯；本地完整仓库镜像六套静态守卫全绿
+  （`cli_contract_gate` 65/65、`verify_package --self-test` 6 用例、
+  `nowarn_probe --gate` 等）；两个 yml 经 PyYAML 解析通过；CLI `--kind matrix` 入口实测 PASS。
+- 口径：矩阵是**契约/配置产物**，不是 6 个平台的可运行发行包，也不代表真机编译
+  或启动已验证；`runtimeReady=false`、平台状态照抄模板 `status`（如
+  `阻断：无 GLES2`、`缺失适配层`），不美化。C# 命令运行实测仍待
+  `ci/cli-e2e.yml` 启用（需 `workflow` scope 令牌或网页端移入 `.github/workflows/`）。
+
 ### 第 19 批：CS0109 存量清尾首轮（第 40 节）
 
 - run 625 报 10 条唯一 CS0109（PR #185 拆抑制后释放的存量），全在
