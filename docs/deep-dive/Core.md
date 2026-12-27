@@ -10,7 +10,7 @@
 | C# 文件 | 24 |
 | 类型声明 | 185 |
 | 公开/受保护成员 | 1391 |
-| 源码行数 | 11401 |
+| 源码行数 | 11400 |
 | 命名空间 | 3 |
 | 外部 using 命名空间 | 42 |
 | 平均成员/类型 | 7.52 |
@@ -37,7 +37,7 @@
 | `YamaEngine/Core/NativeContainers.cs` | 495 | 7 | 61 |
 | `YamaEngine/Core/EngineSystems.cs` | 493 | 12 | 122 |
 | `YamaEngine/Core/MathUtils.cs` | 460 | 7 | 68 |
-| `YamaEngine/Core/SerializationSystem.cs` | 451 | 8 | 66 |
+| `YamaEngine/Core/SerializationSystem.cs` | 450 | 8 | 66 |
 | `YamaEngine/Core/CoroutineSystem.cs` | 430 | 10 | 20 |
 | `YamaEngine/Core/EventBus.cs` | 387 | 11 | 37 |
 | `YamaEngine/Core/TimeManager.cs` | 352 | 3 | 34 |
@@ -290,7 +290,7 @@
 | `CSVSerializer` | `class` | 1 | `YamaEngine/Core/SerializationSystem.cs` | 377 |
 | `VersionedSerializer` | `class` | 0 | `YamaEngine/Core/SerializationSystem.cs` | 400 |
 | `SchemaVersion` | `struct` | 6 | `YamaEngine/Core/SerializationSystem.cs` | 402 |
-| `ReferenceEqualityComparer` | `class` | 3 | `YamaEngine/Core/SerializationSystem.cs` | 446 |
+| `ReferenceEqualityComparer` | `class` | 3 | `YamaEngine/Core/SerializationSystem.cs` | 445 |
 | `SplineType` | `enum` | 0 | `YamaEngine/Core/SplinePath.cs` | 3 |
 | `SplineWrapMode` | `enum` | 0 | `YamaEngine/Core/SplinePath.cs` | 4 |
 | `SplineTangentMode` | `enum` | 0 | `YamaEngine/Core/SplinePath.cs` | 5 |

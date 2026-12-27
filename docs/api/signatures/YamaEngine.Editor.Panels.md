@@ -152,7 +152,7 @@
 | `OnDraw` | `ContentBrowserPanel` | `override void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/ContentBrowserPanel.cs` | 74 |
 | `OnDraw` | `InspectorPanel` | `override unsafe void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/InspectorPanel.cs` | 51 |
 | `OnDraw` | `ModelingPanel` | `override void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/ModelingPanel.cs` | 80 |
-| `OnDraw` | `OutlinerPanel` | `override unsafe void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/OutlinerPanel.cs` | 46 |
+| `OnDraw` | `OutlinerPanel` | `override unsafe void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/OutlinerPanel.cs` | 45 |
 | `OnDraw` | `StatsPanel` | `override void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/StatsPanel.cs` | 123 |
 | `OnDraw` | `TerrainEditorPanel` | `override void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/TerrainEditorPanel.cs` | 96 |
 | `OnDraw` | `ToolbarPanel` | `override void OnDraw(EditorContext ctx)` | `YamaEngine/Editor/Panels/ToolbarPanel.cs` | 60 |
@@ -171,7 +171,7 @@
 | `Opaque` | `DrawCallStats` | `int Opaque` | `YamaEngine/Editor/Panels/StatsPanel.cs` | 53 |
 | `OpenAsset` | `AnimGraphEditorPanel` | `void OpenAsset(AnimationBlueprintAsset asset)` | `YamaEngine/Editor/Panels/AnimGraphEditorPanel.cs` | 68 |
 | `OpenAsset` | `BlueprintEditorPanel` | `void OpenAsset(BlueprintAsset asset)` | `YamaEngine/Editor/Panels/BlueprintEditorPanel.cs` | 52 |
-| `OutlinerPanel` | `OutlinerPanel` | `OutlinerPanel() : base("大纲", "Outliner")` | `YamaEngine/Editor/Panels/OutlinerPanel.cs` | 40 |
+| `OutlinerPanel` | `OutlinerPanel` | `OutlinerPanel() : base("大纲", "Outliner")` | `YamaEngine/Editor/Panels/OutlinerPanel.cs` | 39 |
 | `ParameterCount` | `AnimGraphEditorPanel` | `int ParameterCount` | `YamaEngine/Editor/Panels/AnimGraphEditorPanel.cs` | 123 |
 | `ParticleEditorPanel` | `ParticleEditorPanel` | `ParticleEditorPanel(EntityComponentSystem ecs, EcsSelectionState selection, EcsParticleBridge bridge)` | `YamaEngine/Editor/Panels/ParticleEditorPanel.cs` | 52 |
 | `PhysicsMs` | `FrameTimeBreakdown` | `float PhysicsMs` | `YamaEngine/Editor/Panels/StatsPanel.cs` | 29 |

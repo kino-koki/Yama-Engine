@@ -11,7 +11,7 @@
 | 类型声明 | 2798 |
 | 公开/受保护成员 | 40868 |
 | 带 XML/行注释的类型 | 2783 |
-| 源码行数（含注释与空行） | 256619 |
+| 源码行数（含注释与空行） | 256617 |
 | 涉及命名空间 | 16 |
 
 ---
@@ -73479,7 +73479,7 @@
 
 ### 源文件 `YamaEngine/Gameplay/NPCDialogSystem.cs`
 
-该文件 1298 行；下列 24 个类型声明。
+该文件 1296 行；下列 24 个类型声明。
 文件级 using（6）：`System`, `System.Collections.Generic`, `System.Linq`, `System.Text`, `System.Text.Json`, `System.Text.Json.Serialization`
 
 #### `YamaEngine.Gameplay.DialogNode`
@@ -73864,28 +73864,28 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `IDialogContext? Context` | 909 | summary>对话运行时上下文 (由外部注入)。</summary> |
-| `DialogNode? CurrentNode` | 913 | summary>当前节点。</summary> |
-| `IReadOnlyList<DialogChoice> CurrentChoices` | 916 | summary>当前可用的选择列表 (已过滤条件和禁用状态)。</summary> |
-| `int CurrentLineIndex` | 919 | summary>当前文本行索引。</summary> |
-| `string[] CurrentLines` | 922 | summary>当前对话文本行 (所有行)。</summary> |
-| `bool IsRunning` | 925 | summary>对话是否正在运行。</summary> |
-| `bool IsPaused` | 928 | summary>对话是否暂停。</summary> |
-| `DialogGraph? CurrentGraph` | 931 | summary>当前对话图。</summary> |
-| `event Action<DialogGraph>? OnDialogStart` | 935 | summary>对话开始事件。</summary> |
-| `event Action<DialogNode>? OnNodeEnter` | 938 | summary>进入节点事件。</summary> |
-| `event Action<string, string, string>? OnShowLine; // (speakerName, line, portrait)` | 941 | summary>显示文本行事件。</summary> |
-| `event Action<DialogChoice[]>? OnChoicesReady` | 944 | summary>选项列表就绪事件。</summary> |
-| `event Action<DialogChoice, int>? OnChoiceMade` | 947 | summary>选择已做出事件。</summary> |
-| `event Action? OnDialogEnd` | 950 | summary>对话结束事件。</summary> |
-| `bool Start(DialogGraph graph, IDialogContext? context = null, string? startNodeId = null)` | 962 | summary> |
-| `bool AdvanceText()` | 999 | summary> |
-| `bool Advance(int choiceIndex)` | 1022 | summary> |
-| `bool Continue()` | 1070 | summary> |
-| `void Pause()` | 1085 | summary>暂停对话。</summary> |
-| `void Resume()` | 1092 | summary>恢复对话。</summary> |
-| `void Interrupt()` | 1105 | summary>中断对话 (不执行后续后果)。</summary> |
-| `void Dispose()` | 1281 |  |
+| `IDialogContext? Context` | 908 | summary>对话运行时上下文 (由外部注入)。</summary> |
+| `DialogNode? CurrentNode` | 912 | summary>当前节点。</summary> |
+| `IReadOnlyList<DialogChoice> CurrentChoices` | 915 | summary>当前可用的选择列表 (已过滤条件和禁用状态)。</summary> |
+| `int CurrentLineIndex` | 918 | summary>当前文本行索引。</summary> |
+| `string[] CurrentLines` | 921 | summary>当前对话文本行 (所有行)。</summary> |
+| `bool IsRunning` | 924 | summary>对话是否正在运行。</summary> |
+| `bool IsPaused` | 927 | summary>对话是否暂停。</summary> |
+| `DialogGraph? CurrentGraph` | 930 | summary>当前对话图。</summary> |
+| `event Action<DialogGraph>? OnDialogStart` | 934 | summary>对话开始事件。</summary> |
+| `event Action<DialogNode>? OnNodeEnter` | 937 | summary>进入节点事件。</summary> |
+| `event Action<string, string, string>? OnShowLine; // (speakerName, line, portrait)` | 940 | summary>显示文本行事件。</summary> |
+| `event Action<DialogChoice[]>? OnChoicesReady` | 943 | summary>选项列表就绪事件。</summary> |
+| `event Action<DialogChoice, int>? OnChoiceMade` | 946 | summary>选择已做出事件。</summary> |
+| `event Action? OnDialogEnd` | 949 | summary>对话结束事件。</summary> |
+| `bool Start(DialogGraph graph, IDialogContext? context = null, string? startNodeId = null)` | 961 | summary> |
+| `bool AdvanceText()` | 998 | summary> |
+| `bool Advance(int choiceIndex)` | 1021 | summary> |
+| `bool Continue()` | 1069 | summary> |
+| `void Pause()` | 1084 | summary>暂停对话。</summary> |
+| `void Resume()` | 1091 | summary>恢复对话。</summary> |
+| `void Interrupt()` | 1104 | summary>中断对话 (不执行后续后果)。</summary> |
+| `void Dispose()` | 1280 |  |
 
 ### 源文件 `YamaEngine/Gameplay/QuestSystem.cs`
 

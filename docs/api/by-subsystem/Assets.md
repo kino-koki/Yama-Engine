@@ -11,7 +11,7 @@
 | 类型声明 | 295 |
 | 公开/受保护成员 | 1714 |
 | 带 XML/行注释的类型 | 224 |
-| 源码行数（含注释与空行） | 30586 |
+| 源码行数（含注释与空行） | 30592 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -449,7 +449,7 @@
 
 ### 源文件 `YamaEngine/Assets/AssetDatabase.cs`
 
-该文件 710 行；下列 8 个类型声明。
+该文件 716 行；下列 8 个类型声明。
 文件级 using（9）：`System`, `System.Collections.Generic`, `System.IO`, `System.Linq`, `System.Numerics`, `System.Security.Cryptography`, `System.Text`, `YamaEngine.Rendering`, `YamaEngine.Scenes`
 
 #### `YamaEngine.Assets.AssetType`
@@ -628,24 +628,24 @@
 | `T? GetAsset<T>(Guid guid) where T : class` | 432 | summary> |
 | `AssetMetadata? GetAssetByGuid(string guid)` | 437 |  |
 | `AssetMetadata RegisterAsset(string assetPath, Guid guid, AssetType type, string name)` | 443 |  |
-| `AssetMetadata? GetAsset(string path)` | 466 |  |
-| `List<AssetMetadata> GetAllAssets(AssetType? filter = null)` | 472 |  |
-| `DCC.DCCMeshData? GetMeshData(string cacheKey)` | 482 |  |
-| `SceneObject CreateObject(string? name = null, string meshType = "Box", Vector3? position = null)` | 487 |  |
-| `SceneObject AddObject(SceneObject obj)` | 520 |  |
-| `SceneObject CreateLight(string type = "Directional", Vector3? position = null, Vector3? color = null)` | 529 |  |
-| `SceneObject CreateCamera(Vector3? position = null, bool isMain = true)` | 550 |  |
-| `bool RemoveObject(SceneObject obj)` | 567 |  |
-| `SceneObject? FindObjectByName(string name)` | 580 |  |
-| `void SelectObject(SceneObject? obj, bool additive = false)` | 587 |  |
-| `void SelectObjects(List<SceneObject> objects)` | 600 |  |
-| `List<SceneObject> GetSelectedObjects()` | 610 |  |
-| `SceneObject? DuplicateObject(SceneObject? source)` | 617 |  |
-| `void ClearScene()` | 642 |  |
-| `bool SaveScene(string filePath)` | 648 |  |
-| `bool SaveScene(string filePath, string sceneName)` | 653 |  |
-| `bool LoadScene(string filePath)` | 667 |  |
-| `BoundingBox CalculateSceneBounds()` | 696 |  |
+| `AssetMetadata? GetAsset(string path)` | 472 |  |
+| `List<AssetMetadata> GetAllAssets(AssetType? filter = null)` | 478 |  |
+| `DCC.DCCMeshData? GetMeshData(string cacheKey)` | 488 |  |
+| `SceneObject CreateObject(string? name = null, string meshType = "Box", Vector3? position = null)` | 493 |  |
+| `SceneObject AddObject(SceneObject obj)` | 526 |  |
+| `SceneObject CreateLight(string type = "Directional", Vector3? position = null, Vector3? color = null)` | 535 |  |
+| `SceneObject CreateCamera(Vector3? position = null, bool isMain = true)` | 556 |  |
+| `bool RemoveObject(SceneObject obj)` | 573 |  |
+| `SceneObject? FindObjectByName(string name)` | 586 |  |
+| `void SelectObject(SceneObject? obj, bool additive = false)` | 593 |  |
+| `void SelectObjects(List<SceneObject> objects)` | 606 |  |
+| `List<SceneObject> GetSelectedObjects()` | 616 |  |
+| `SceneObject? DuplicateObject(SceneObject? source)` | 623 |  |
+| `void ClearScene()` | 648 |  |
+| `bool SaveScene(string filePath)` | 654 |  |
+| `bool SaveScene(string filePath, string sceneName)` | 659 |  |
+| `bool LoadScene(string filePath)` | 673 |  |
+| `BoundingBox CalculateSceneBounds()` | 702 |  |
 
 ### 源文件 `YamaEngine/Assets/AssetDatabaseAdvanced.cs`
 

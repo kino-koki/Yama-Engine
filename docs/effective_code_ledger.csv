@@ -75,7 +75,7 @@ YamaEngine/Animation/SkinnedMeshAnimatorComponent.cs,A,A1,A1a,53,1,2,0,0,0,0
 YamaEngine/Animation/TweenEngine.cs,C,C,C,359,8,0,0,0,0,1
 YamaEngine/AssemblyAttributes.cs,C,C,C,7,0,0,0,0,0,0
 YamaEngine/Assets/AssetCooker.cs,A,A1,A1a,1891,26,1,0,0,0,1
-YamaEngine/Assets/AssetDatabase.cs,A,A1,A1a,710,8,43,0,2,10,5
+YamaEngine/Assets/AssetDatabase.cs,A,A1,A1a,716,8,43,0,2,10,5
 YamaEngine/Assets/AssetDatabaseAdvanced.cs,C,C,C,1298,9,0,0,0,0,3
 YamaEngine/Assets/AssetDependencyGraph.cs,A,A1,A1a,232,6,2,0,0,1,0
 YamaEngine/Assets/AssetImportPipelineV2.cs,A,A1,A1a,263,12,1,0,0,1,1
@@ -208,7 +208,7 @@ YamaEngine/Core/MathUtils.cs,A,A1,A1a,460,7,8,0,0,2,1
 YamaEngine/Core/NativeContainers.cs,A,A1,A1a,495,7,20,0,0,1,2
 YamaEngine/Core/PngCodec.cs,A,A2,A2,115,1,1,1,0,1,0
 YamaEngine/Core/SaveSystem.cs,C,C,C,1214,18,0,0,0,0,6
-YamaEngine/Core/SerializationSystem.cs,B,B,B,451,8,0,0,0,2,1
+YamaEngine/Core/SerializationSystem.cs,B,B,B,450,8,0,0,0,2,1
 YamaEngine/Core/SplinePath.cs,A,A1,A1a,341,7,5,0,0,1,0
 YamaEngine/Core/ThreadPoolManager.cs,A,A2,A2,244,5,1,1,0,0,0
 YamaEngine/Core/Time.cs,C,C,C,70,1,0,0,0,0,1
@@ -317,7 +317,7 @@ YamaEngine/Editor/Panels/EcsInspectorPanel.cs,A,A2,A2,888,1,1,1,0,0,0
 YamaEngine/Editor/Panels/EcsSelectionState.cs,A,A1,A1a,111,1,6,0,0,0,0
 YamaEngine/Editor/Panels/InspectorPanel.cs,A,A1,A1a,416,1,1,0,0,0,0
 YamaEngine/Editor/Panels/ModelingPanel.cs,A,A1,A1a,414,4,1,0,0,0,0
-YamaEngine/Editor/Panels/OutlinerPanel.cs,A,A1,A1a,364,1,1,0,0,0,0
+YamaEngine/Editor/Panels/OutlinerPanel.cs,A,A1,A1a,363,1,1,0,0,0,0
 YamaEngine/Editor/Panels/ParticleEditorPanel.cs,A,A2,A2,365,1,1,1,0,0,0
 YamaEngine/Editor/Panels/StatsPanel.cs,A,A1,A1a,371,4,1,0,0,0,1
 YamaEngine/Editor/Panels/TerrainEditorPanel.cs,A,A1,A1a,539,1,1,0,0,0,0
@@ -426,13 +426,13 @@ YamaEngine/Gameplay/GameplayFrameworkFull.cs,A,A1,A1a,2519,30,3,1,1,0,0
 YamaEngine/Gameplay/GameplayTagSystem.cs,A,A1,A1a,1796,18,3,0,0,0,2
 YamaEngine/Gameplay/GameplayTargetingSystem.cs,A,A1,A1a,1591,14,3,1,1,0,0
 YamaEngine/Gameplay/InventorySystem.cs,A,A1,A1a,2071,17,1,0,0,0,0
-YamaEngine/Gameplay/NPCDialogSystem.cs,A,A1,A1b,1298,24,2,1,1,0,0
+YamaEngine/Gameplay/NPCDialogSystem.cs,A,A1,A1b,1296,24,2,1,1,0,0
 YamaEngine/Gameplay/QuestSystem.cs,A,A1,A1a,1671,21,1,0,0,0,1
 YamaEngine/Gameplay/SaveGameSystem.cs,C,C,C,338,4,0,0,0,0,1
 YamaEngine/Gameplay/SaveSystem.cs,C,C,C,1336,14,0,0,0,0,3
 YamaEngine/Input/EnhancedInputSystem.cs,A,A1,A1a,2035,17,1,0,0,0,4
 YamaEngine/Input/InputActionAssetSerialization.cs,A,A1,A1b,614,9,2,1,1,0,0
-YamaEngine/Input/InputActionMapReal.cs,A,A1,A1a,886,18,720,2,3,90,4
+YamaEngine/Input/InputActionMapReal.cs,A,A1,A1a,883,18,720,2,3,90,4
 YamaEngine/Input/InputActionSystem.cs,A,A1,A1a,1721,23,4,0,0,1,1
 YamaEngine/Input/InputBrushSystem.cs,C,C,C,713,11,0,0,0,0,2
 YamaEngine/Input/InputDeviceSystem.cs,A,A1,A1a,1172,17,1,0,0,0,8
@@ -523,7 +523,7 @@ YamaEngine/Network/NetworkSerializationSystem.cs,A,A1,A1a,831,9,2,0,0,1,0
 YamaEngine/Network/NetworkSessionManager.cs,A,A1,A1b,278,2,2,1,1,1,0
 YamaEngine/Network/NetworkSynchronizer.cs,C,C,C,1287,7,0,0,0,0,1
 YamaEngine/Network/NetworkTransportLayer.cs,A,A1,A1a,2354,10,3,0,0,0,4
-YamaEngine/Network/NetworkTransportReal.cs,A,A1,A1a,1584,9,2,0,0,1,2
+YamaEngine/Network/NetworkTransportReal.cs,A,A1,A1a,1582,9,2,0,0,1,2
 YamaEngine/Network/NetworkWriterReal.cs,A,A1,A1a,732,1,2,0,0,2,0
 YamaEngine/Network/PropertyReplicationSystem.cs,A,A1,A1a,1120,14,3,0,0,0,1
 YamaEngine/Network/RPCSystem.cs,A,A1,A1a,1063,11,2,0,0,3,1
@@ -559,7 +559,7 @@ YamaEngine/Physics/BuoyancySystem.cs,A,A1,A1a,1356,18,2,0,0,0,1
 YamaEngine/Physics/CCDSystem.cs,A,A2,A2,322,3,1,1,0,0,0
 YamaEngine/Physics/CharacterController.cs,A,A1,A1b,453,4,2,1,1,0,0
 YamaEngine/Physics/CharacterControllerReal.cs,A,A1,A1b,784,4,2,1,1,0,0
-YamaEngine/Physics/CharacterControllerSystem.cs,C,C,C,2508,28,0,0,0,0,4
+YamaEngine/Physics/CharacterControllerSystem.cs,C,C,C,2507,28,0,0,0,0,4
 YamaEngine/Physics/ClothDestructionSystem.cs,A,A1,A1a,879,16,1,0,0,0,2
 YamaEngine/Physics/ClothSimulationSystem.cs,A,A1,A1b,488,4,2,1,1,0,0
 YamaEngine/Physics/CollisionBaker.cs,A,A1,A1a,1817,15,6,0,0,0,1
@@ -924,12 +924,12 @@ YamaEngine/UI/TileMapAutotile.cs,A,A1,A1b,220,5,2,1,1,2,0
 YamaEngine/UI/Tween.cs,A,A1,A1a,483,8,1,0,0,2,2
 YamaEngine/UI/UILayoutReal.cs,A,A1,A1a,1157,14,1,0,0,2,1
 YamaEngine/UI/UIRendererReal.cs,A,A1,A1a,1692,14,2,0,0,0,0
-YamaEngine/UI/UmgWidgetSystem.cs,A,A1,A1a,2032,51,159,0,0,24,3
+YamaEngine/UI/UmgWidgetSystem.cs,A,A1,A1a,2031,51,159,0,0,24,3
 YamaEngine/UI/WidgetAnimation.cs,A,A1,A1a,245,7,1,0,0,0,0
 YamaEngine/UI/WidgetBase.cs,A,A1,A1a,568,7,14,0,0,1,0
 YamaEngine/UI/WidgetControls.cs,A,A1,A1a,1427,16,53,0,0,4,0
 YamaEngine/UI/WidgetPanels.cs,A,A1,A1a,927,14,11,0,1,0,0
-YamaEngine/UI/WidgetSystem.cs,A,A1,A1b,682,3,2,1,1,1,0
+YamaEngine/UI/WidgetSystem.cs,A,A1,A1b,680,3,2,1,1,1,0
 YamaEngine/VFX/BeamTrailSystem.cs,C,C,C,856,13,0,0,0,0,1
 YamaEngine/VFX/DecalSystem.cs,C,C,C,425,6,0,0,0,0,3
 YamaEngine/VFX/FlowVFXRenderBridge.cs,A,A1,A1a,84,1,2,0,0,0,0
@@ -966,7 +966,7 @@ YamaEngine/Vulkan/VulkanResources.cs,A,A1,A1a,1092,9,5,0,0,0,1
 YamaEngine/Vulkan/VulkanShaderManager.cs,A,A1,A1a,1193,22,86,0,0,3,1
 YamaEngine/Vulkan/VulkanSwapchain.cs,A,A1,A1a,688,3,1,0,0,0,0
 YamaEngine/Vulkan/VulkanSwapchainManager.cs,A,A1,A1a,776,13,1,0,0,1,0
-YamaEngine/Vulkan/VulkanSyncManager.cs,A,A1,A1b,1131,18,2,1,1,1,0
+YamaEngine/Vulkan/VulkanSyncManager.cs,A,A1,A1b,1130,18,2,1,1,1,0
 YamaEngine/World/LandscapeGrassSystem.cs,A,A1,A1a,1499,19,2,0,0,0,0
 YamaEngine/World/ProceduralGenerationSystem.cs,A,A1,A1a,2222,51,69,0,0,12,1
 YamaEngine/World/SceneStreamingSystem.cs,A,A1,A1a,1085,9,3,0,0,1,1

@@ -10,7 +10,7 @@
 | C# 文件 | 31 |
 | 类型声明 | 230 |
 | 公开/受保护成员 | 1753 |
-| 源码行数 | 14482 |
+| 源码行数 | 14479 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 8 |
 | 平均成员/类型 | 7.62 |
@@ -27,12 +27,12 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/UI/UmgWidgetSystem.cs` | 2032 | 51 | 395 |
+| `YamaEngine/UI/UmgWidgetSystem.cs` | 2031 | 51 | 395 |
 | `YamaEngine/UI/UIRendererReal.cs` | 1692 | 13 | 113 |
 | `YamaEngine/UI/WidgetControls.cs` | 1427 | 16 | 212 |
 | `YamaEngine/UI/UILayoutReal.cs` | 1157 | 14 | 103 |
 | `YamaEngine/UI/WidgetPanels.cs` | 927 | 16 | 80 |
-| `YamaEngine/UI/WidgetSystem.cs` | 682 | 3 | 56 |
+| `YamaEngine/UI/WidgetSystem.cs` | 680 | 3 | 56 |
 | `YamaEngine/UI/WidgetBase.cs` | 568 | 7 | 126 |
 | `YamaEngine/UI/Sprite2D.cs` | 497 | 7 | 80 |
 | `YamaEngine/UI/Tween.cs` | 483 | 8 | 38 |
@@ -61,12 +61,12 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/UI/UmgWidgetSystem.cs` — 2032 行
+- `YamaEngine/UI/UmgWidgetSystem.cs` — 2031 行
 - `YamaEngine/UI/UIRendererReal.cs` — 1692 行
 - `YamaEngine/UI/WidgetControls.cs` — 1427 行
 - `YamaEngine/UI/UILayoutReal.cs` — 1157 行
 - `YamaEngine/UI/WidgetPanels.cs` — 927 行
-- `YamaEngine/UI/WidgetSystem.cs` — 682 行
+- `YamaEngine/UI/WidgetSystem.cs` — 680 行
 - `YamaEngine/UI/WidgetBase.cs` — 568 行
 - `YamaEngine/UI/Sprite2D.cs` — 497 行
 - `YamaEngine/UI/Tween.cs` — 483 行
@@ -278,8 +278,8 @@
 | `DrawElement` | `struct` | 10 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1509 |
 | `UmgPaintContext` | `class` | 12 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1527 |
 | `UmgRenderer` | `class` | 12 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1569 |
-| `DPIScaler` | `class` | 8 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1876 |
-| `UmgRoot` | `class` | 23 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1914 |
+| `DPIScaler` | `class` | 8 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1875 |
+| `UmgRoot` | `class` | 23 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1913 |
 | `EasingType` | `enum` | 0 | `YamaEngine/UI/WidgetAnimation.cs` | 24 |
 | `WidgetEasing` | `class` | 1 | `YamaEngine/UI/WidgetAnimation.cs` | 51 |
 | `WidgetTrackType` | `enum` | 0 | `YamaEngine/UI/WidgetAnimation.cs` | 98 |

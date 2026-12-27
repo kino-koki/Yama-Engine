@@ -186,7 +186,7 @@
 | `UDPTransportReal` | `class` | 43 | `YamaEngine/Network/NetworkTransportReal.cs` | 64 |
 | `TCPTransportReal` | `class` | 21 | `YamaEngine/Network/NetworkTransportReal.cs` | 992 |
 | `PacketLossSimulator` | `class` | 8 | `YamaEngine/Network/NetworkTransportReal.cs` | 1410 |
-| `BandwidthThrottler` | `class` | 8 | `YamaEngine/Network/NetworkTransportReal.cs` | 1474 |
+| `BandwidthThrottler` | `class` | 8 | `YamaEngine/Network/NetworkTransportReal.cs` | 1472 |
 | `NetworkWriterReal` | `class` | 54 | `YamaEngine/Network/NetworkWriterReal.cs` | 30 |
 | `ReplicationMode` | `enum` | 0 | `YamaEngine/Network/PropertyReplicationSystem.cs` | 33 |
 | `ReplicatedAttribute` | `class` | 11 | `YamaEngine/Network/PropertyReplicationSystem.cs` | 64 |

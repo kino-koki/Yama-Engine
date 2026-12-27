@@ -73,7 +73,7 @@
 | `Attribute` | `PropertyMetadata` | `NetworkPropertyAttribute Attribute` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 153 |
 | `Attribute` | `PropertyMetadata` | `ReplicatedAttribute Attribute = null!` | `YamaEngine/Network/NetworkReplicationReal.cs` | 361 |
 | `Attribute` | `RPCMethodEntry` | `required RpcAttribute Attribute` | `YamaEngine/Network/NetworkRPCReal.cs` | 66 |
-| `AvailableTokens` | `BandwidthThrottler` | `double AvailableTokens` | `YamaEngine/Network/NetworkTransportReal.cs` | 1566 |
+| `AvailableTokens` | `BandwidthThrottler` | `double AvailableTokens` | `YamaEngine/Network/NetworkTransportReal.cs` | 1564 |
 | `AverageBytes` | `RpcCallStats` | `double AverageBytes` | `YamaEngine/Network/RPCSystem.cs` | 937 |
 | `AverageDelay` | `JitterBuffer` | `float AverageDelay` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 665 |
 | `AverageDeltaSize` | `SyncStatistics` | `float AverageDeltaSize` | `YamaEngine/Network/NetworkSynchronizer.cs` | 147 |
@@ -83,7 +83,7 @@
 | `AverageRTT` | `NetworkStats` | `float AverageRTT` | `YamaEngine/Network/NetworkDebugSystem.cs` | 56 |
 | `BanIP` | `NetworkManager` | `void BanIP(string ipAddress)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1673 |
 | `BandwidthLimitBps` | `SimulationConfig` | `float BandwidthLimitBps` | `YamaEngine/Network/NetworkDebugSystem.cs` | 336 |
-| `BandwidthThrottler` | `BandwidthThrottler` | `BandwidthThrottler(double maxBytesPerSecond, double maxBurstBytes)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1489 |
+| `BandwidthThrottler` | `BandwidthThrottler` | `BandwidthThrottler(double maxBytesPerSecond, double maxBurstBytes)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1487 |
 | `BannedIPs` | `NetworkManager` | `IReadOnlyCollection<string> BannedIPs` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1738 |
 | `BitPacker` | `BitPacker` | `BitPacker(int capacityBytes = 256)` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 64 |
 | `BitPosition` | `BitPacker` | `int BitPosition` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 56 |
@@ -247,7 +247,7 @@
 | `ConnectionInfo` | `ConnectionInfo` | `ConnectionInfo(int id, IPEndPoint endpoint)` | `YamaEngine/Network/NetworkTransportLayer.cs` | 270 |
 | `ConnectionTimeout` | `NetworkConfig` | `float ConnectionTimeout` | `YamaEngine/Network/NetworkCoreSystem.cs` | 144 |
 | `ConnectionTimeout` | `TransportConfig` | `int ConnectionTimeout` | `YamaEngine/Network/NetworkTransportLayer.cs` | 144 |
-| `Consume` | `BandwidthThrottler` | `void Consume(int bytes)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1531 |
+| `Consume` | `BandwidthThrottler` | `void Consume(int bytes)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1529 |
 | `Contains` | `RoomSettings` | `bool Contains(string key)` | `YamaEngine/Network/RoomSystem.cs` | 132 |
 | `Contains` | `TickBuffer` | `bool Contains(int tick)` | `YamaEngine/Network/NetworkPredictionReal.cs` | 134 |
 | `Content` | `ChatMessage` | `string Content` | `YamaEngine/Network/RoomSystem.cs` | 252 |
@@ -516,7 +516,7 @@
 | `GetConnectionRTT` | `LagCompensatorReal` | `double GetConnectionRTT(IPEndPoint connection)` | `YamaEngine/Network/NetworkLagCompensationReal.cs` | 188 |
 | `GetConnections` | `NetworkManager` | `List<NetworkConnection> GetConnections()` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1696 |
 | `GetCurrentState` | `NetworkSynchronizer` | `Dictionary<uint, ObjectState> GetCurrentState()` | `YamaEngine/Network/NetworkSynchronizer.cs` | 399 |
-| `GetDelayMs` | `PacketLossSimulator` | `double GetDelayMs()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1440 |
+| `GetDelayMs` | `PacketLossSimulator` | `double GetDelayMs()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1439 |
 | `GetDescription` | `NetworkMessage` | `virtual string GetDescription()` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1213 |
 | `GetDescription` | `SimulationConfig` | `string GetDescription()` | `YamaEngine/Network/NetworkDebugSystem.cs` | 431 |
 | `GetDirtyProperties` | `DeltaPropertyReplicator` | `List<ReplicatedProperty> GetDirtyProperties()` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 936 |
@@ -581,7 +581,7 @@
 | `GetTimelineInfo` | `ReplayViewer` | `string GetTimelineInfo()` | `YamaEngine/Network/NetworkReplaySystem.cs` | 755 |
 | `GetTop` | `Leaderboard` | `LeaderboardEntry[] GetTop(int count = 100)` | `YamaEngine/Network/NetworkMatchmaking.cs` | 190 |
 | `GetUnacknowledgedInputs` | `InputHistoryBuffer` | `List<InputState> GetUnacknowledgedInputs(int serverAckTick)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 186 |
-| `GetWaitTimeSeconds` | `BandwidthThrottler` | `double GetWaitTimeSeconds(int bytes)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1519 |
+| `GetWaitTimeSeconds` | `BandwidthThrottler` | `double GetWaitTimeSeconds(int bytes)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1517 |
 | `GlobalTimeOffset` | `NetworkInterpolator` | `long GlobalTimeOffset` | `YamaEngine/Network/NetworkInterpolator.cs` | 820 |
 | `Good3G` | `SimulationConfig` | `static readonly SimulationConfig Good3G = new SimulationConfig` | `YamaEngine/Network/NetworkDebugSystem.cs` | 357 |
 | `HandleConnectionConnected` | `NetworkSessionManager` | `string HandleConnectionConnected(int connectionId, IPEndPoint? endpoint = null, string? playerName = null)` | `YamaEngine/Network/NetworkSessionManager.cs` | 113 |
@@ -815,8 +815,8 @@
 | `MarkDirty` | `ReplicatedPropertyReal` | `void MarkDirty()` | `YamaEngine/Network/NetworkReplicationReal.cs` | 278 |
 | `MaskKey` | `WebSocketTransport` | `byte[]? MaskKey` | `YamaEngine/Network/NetworkCoreSystem.cs` | 817 |
 | `MatchConfig` | `MatchConfig` | `MatchConfig()` | `YamaEngine/Network/NetworkMatchmaking.cs` | 25 |
-| `MaxBurstBytes` | `BandwidthThrottler` | `double MaxBurstBytes` | `YamaEngine/Network/NetworkTransportReal.cs` | 1480 |
-| `MaxBytesPerSecond` | `BandwidthThrottler` | `double MaxBytesPerSecond` | `YamaEngine/Network/NetworkTransportReal.cs` | 1477 |
+| `MaxBurstBytes` | `BandwidthThrottler` | `double MaxBurstBytes` | `YamaEngine/Network/NetworkTransportReal.cs` | 1478 |
+| `MaxBytesPerSecond` | `BandwidthThrottler` | `double MaxBytesPerSecond` | `YamaEngine/Network/NetworkTransportReal.cs` | 1475 |
 | `MaxCompensationDelay` | `LagCompensation` | `float MaxCompensationDelay` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 493 |
 | `MaxConnections` | `NetworkConfig` | `int MaxConnections` | `YamaEngine/Network/NetworkCoreSystem.cs` | 130 |
 | `MaxConnections` | `TransportConfig` | `int MaxConnections` | `YamaEngine/Network/NetworkTransportLayer.cs` | 129 |
@@ -1393,7 +1393,7 @@
 | `ResendInterval` | `TransportConfig` | `int ResendInterval` | `YamaEngine/Network/NetworkTransportLayer.cs` | 147 |
 | `Reserve` | `NetworkSerializationWriter` | `void Reserve(int additionalBytes)` | `YamaEngine/Network/NetworkSerializationReal.cs` | 459 |
 | `Reserve` | `NetworkWriterReal` | `void Reserve(int additionalBytes)` | `YamaEngine/Network/NetworkWriterReal.cs` | 665 |
-| `Reset` | `BandwidthThrottler` | `void Reset()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1556 |
+| `Reset` | `BandwidthThrottler` | `void Reset()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1554 |
 | `Reset` | `BitPacker` | `void Reset()` | `YamaEngine/Network/NetworkSerializationSystem.cs` | 171 |
 | `Reset` | `BitWriter` | `void Reset()` | `YamaEngine/Network/NetworkSerializationReal.cs` | 1139 |
 | `Reset` | `FragmentationManager` | `void Reset()` | `YamaEngine/Network/NetworkFramingReal.cs` | 1441 |
@@ -1402,7 +1402,7 @@
 | `Reset` | `NetworkStats` | `void Reset()` | `YamaEngine/Network/NetworkDebugSystem.cs` | 165 |
 | `Reset` | `NetworkWriter` | `void Reset()` | `YamaEngine/Network/NetworkReplicationSystem.cs` | 414 |
 | `Reset` | `NetworkWriterReal` | `void Reset()` | `YamaEngine/Network/NetworkWriterReal.cs` | 602 |
-| `Reset` | `PacketLossSimulator` | `void Reset()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1456 |
+| `Reset` | `PacketLossSimulator` | `void Reset()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1455 |
 | `Reset` | `ReliableChannel` | `void Reset()` | `YamaEngine/Network/NetworkFramingReal.cs` | 872 |
 | `Reset` | `ReplicationFrequencyController` | `void Reset()` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 1115 |
 | `Reset` | `SequencedChannel` | `void Reset()` | `YamaEngine/Network/NetworkFramingReal.cs` | 1072 |
@@ -1587,9 +1587,9 @@
 | `SetValue` | `ReplicatedPropertyReal` | `void SetValue(T value)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 268 |
 | `SetViewerPosition` | `NetworkObjectReplicator` | `void SetViewerPosition(Vector3 position)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 868 |
 | `Settings` | `Room` | `RoomSettings Settings` | `YamaEngine/Network/RoomSystem.cs` | 304 |
-| `ShouldDrop` | `PacketLossSimulator` | `bool ShouldDrop()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1431 |
+| `ShouldDrop` | `PacketLossSimulator` | `bool ShouldDrop()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1430 |
 | `ShouldDrop` | `SimulationConfig` | `bool ShouldDrop()` | `YamaEngine/Network/NetworkDebugSystem.cs` | 404 |
-| `ShouldReorder` | `PacketLossSimulator` | `bool ShouldReorder()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1450 |
+| `ShouldReorder` | `PacketLossSimulator` | `bool ShouldReorder()` | `YamaEngine/Network/NetworkTransportReal.cs` | 1449 |
 | `ShouldReplicate` | `ReplicatedPropertyReal` | `bool ShouldReplicate(object connection)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 288 |
 | `ShouldSync` | `NetworkVariable` | `bool ShouldSync(float currentTimeSeconds)` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 417 |
 | `ShouldSync` | `ReplicatedProperty` | `bool ShouldSync(float currentTimeSeconds, object? context)` | `YamaEngine/Network/PropertyReplicationSystem.cs` | 231 |
@@ -1775,7 +1775,7 @@
 | `Transport` | `NetworkDriver` | `ITransportLayer? Transport` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1330 |
 | `TriggerCorrection` | `NetworkInterpolator` | `void TriggerCorrection(uint objectId, System.Numerics.Vector3 targetPos,` | `YamaEngine/Network/NetworkInterpolator.cs` | 917 |
 | `TriggerCorrection` | `ObjectInterpolator` | `void TriggerCorrection(System.Numerics.Vector3 targetPos, System.Numerics.Quaternion targetRot)` | `YamaEngine/Network/NetworkInterpolator.cs` | 576 |
-| `TryConsume` | `BandwidthThrottler` | `bool TryConsume(int bytes)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1501 |
+| `TryConsume` | `BandwidthThrottler` | `bool TryConsume(int bytes)` | `YamaEngine/Network/NetworkTransportReal.cs` | 1499 |
 | `TryDequeue` | `JitterBuffer` | `bool TryDequeue(float currentTime, out T data)` | `YamaEngine/Network/NetworkPredictionSystem.cs` | 693 |
 | `TryDequeue` | `NetMessageQueue` | `bool TryDequeue(out NetworkMessage message, out int connectionId)` | `YamaEngine/Network/NetworkCoreSystem.cs` | 1268 |
 | `TryDequeue` | `ReplicationPriorityQueue` | `bool TryDequeue(out ReplicationEntry entry)` | `YamaEngine/Network/NetworkReplicationReal.cs` | 654 |

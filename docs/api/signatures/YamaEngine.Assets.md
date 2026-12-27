@@ -26,7 +26,7 @@
 | `AddDependency` | `GlobalAssetDatabase` | `void AddDependency(Guid assetGuid, Guid dependencyGuid)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 754 |
 | `AddKeyframe` | `ObjectAnimationClip` | `void AddKeyframe(float time, Vector3 position, Quaternion rotation, Vector3 scale)` | `YamaEngine/Assets/ObjectAnimationClip.cs` | 45 |
 | `AddNode` | `InterchangeBaseNodeContainer` | `void AddNode(InterchangeBaseNode node, string? parentUid = null)` | `YamaEngine/Assets/InterchangeSystem.cs` | 210 |
-| `AddObject` | `AssetDatabase` | `SceneObject AddObject(SceneObject obj)` | `YamaEngine/Assets/AssetDatabase.cs` | 520 |
+| `AddObject` | `AssetDatabase` | `SceneObject AddObject(SceneObject obj)` | `YamaEngine/Assets/AssetDatabase.cs` | 526 |
 | `AddTags` | `GlobalAssetDatabase` | `void AddTags(Guid guid, params string[] tags)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 905 |
 | `AllEntries` | `GlobalAssetDatabase` | `IEnumerable<AssetEntry> AllEntries` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 368 |
 | `AllocateArtifactPath` | `AssetImportContext` | `string AllocateArtifactPath(AssetGuid guid, string extension)` | `YamaEngine/Assets/AssetImportPipelineV2.cs` | 52 |
@@ -102,7 +102,7 @@
 | `Cache` | `ResourceLoader` | `ResourceCache Cache` | `YamaEngine/Assets/ResourceLoader.cs` | 468 |
 | `CacheAsset` | `GlobalAssetDatabase` | `void CacheAsset(Guid guid, object asset)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 952 |
 | `CalculateMipLevels` | `ResourceLoader` | `static int CalculateMipLevels(int width, int height)` | `YamaEngine/Assets/ResourceLoader.cs` | 800 |
-| `CalculateSceneBounds` | `AssetDatabase` | `BoundingBox CalculateSceneBounds()` | `YamaEngine/Assets/AssetDatabase.cs` | 696 |
+| `CalculateSceneBounds` | `AssetDatabase` | `BoundingBox CalculateSceneBounds()` | `YamaEngine/Assets/AssetDatabase.cs` | 702 |
 | `Camera` | `GlTFNode` | `int? Camera` | `YamaEngine/Assets/glTFImporter.cs` | 116 |
 | `CameraComponent` | `SceneObject` | `YamaEngine.ECS.CameraComponent? CameraComponent` | `YamaEngine/Assets/AssetDatabase.cs` | 129 |
 | `CanCreate` | `AnimationFactory` | `bool CanCreate(InterchangeBaseNode node)` | `YamaEngine/Assets/InterchangeSystem.cs` | 2459 |
@@ -127,7 +127,7 @@
 | `Clear` | `ResourceCache` | `void Clear()` | `YamaEngine/Assets/ResourceLoader.cs` | 212 |
 | `ClearCache` | `GlobalAssetDatabase` | `void ClearCache()` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 981 |
 | `ClearCache` | `PlatformAssetPathMapper` | `void ClearCache()` | `YamaEngine/Assets/AssetCooker.cs` | 1510 |
-| `ClearScene` | `AssetDatabase` | `void ClearScene()` | `YamaEngine/Assets/AssetDatabase.cs` | 642 |
+| `ClearScene` | `AssetDatabase` | `void ClearScene()` | `YamaEngine/Assets/AssetDatabase.cs` | 648 |
 | `Clip` | `ObjectAnimatorComponent` | `ObjectAnimationClip? Clip` | `YamaEngine/Assets/ObjectAnimatorComponent.cs` | 19 |
 | `ClipAssetPath` | `ObjectAnimatorComponent` | `string ClipAssetPath` | `YamaEngine/Assets/ObjectAnimatorComponent.cs` | 22 |
 | `Codec` | `AudioCookSettings` | `AudioCodecFormat Codec` | `YamaEngine/Assets/AssetCooker.cs` | 177 |
@@ -170,13 +170,13 @@
 | `CreateAsset` | `SkeletonFactory` | `InterchangeFactoryResult CreateAsset(InterchangeBaseNode node, AssetDatabase database)` | `YamaEngine/Assets/InterchangeSystem.cs` | 2506 |
 | `CreateAsset` | `TextureFactory` | `InterchangeFactoryResult CreateAsset(InterchangeBaseNode node, AssetDatabase database)` | `YamaEngine/Assets/InterchangeSystem.cs` | 2416 |
 | `CreateBuiltin` | `DefaultMaterial` | `static DefaultMaterial CreateBuiltin()` | `YamaEngine/Assets/EngineContent.cs` | 349 |
-| `CreateCamera` | `AssetDatabase` | `SceneObject CreateCamera(Vector3? position = null, bool isMain = true)` | `YamaEngine/Assets/AssetDatabase.cs` | 550 |
+| `CreateCamera` | `AssetDatabase` | `SceneObject CreateCamera(Vector3? position = null, bool isMain = true)` | `YamaEngine/Assets/AssetDatabase.cs` | 556 |
 | `CreateDefault` | `AssetImportPipelineV2` | `static AssetImportPipelineV2 CreateDefault()` | `YamaEngine/Assets/AssetImportPipelineV2.cs` | 205 |
 | `CreateDefaultMaterial` | `MaterialImporterBridge` | `MaterialAsset CreateDefaultMaterial()` | `YamaEngine/Assets/MaterialImporterBridge.cs` | 94 |
 | `CreateExportJob` | `InterchangeJobManager` | `InterchangeJob CreateExportJob(string targetFile, List<InterchangePipelineBase>? pipelines = null)` | `YamaEngine/Assets/InterchangeSystem.cs` | 2743 |
 | `CreateImportJob` | `InterchangeJobManager` | `InterchangeJob CreateImportJob(string sourceFile, List<InterchangePipelineBase>? pipelines = null)` | `YamaEngine/Assets/InterchangeSystem.cs` | 2729 |
-| `CreateLight` | `AssetDatabase` | `SceneObject CreateLight(string type = "Directional", Vector3? position = null, Vector3? color = null)` | `YamaEngine/Assets/AssetDatabase.cs` | 529 |
-| `CreateObject` | `AssetDatabase` | `SceneObject CreateObject(string? name = null, string meshType = "Box", Vector3? position = null)` | `YamaEngine/Assets/AssetDatabase.cs` | 487 |
+| `CreateLight` | `AssetDatabase` | `SceneObject CreateLight(string type = "Directional", Vector3? position = null, Vector3? color = null)` | `YamaEngine/Assets/AssetDatabase.cs` | 535 |
+| `CreateObject` | `AssetDatabase` | `SceneObject CreateObject(string? name = null, string meshType = "Box", Vector3? position = null)` | `YamaEngine/Assets/AssetDatabase.cs` | 493 |
 | `CreatedAt` | `ResourceRequest` | `DateTime CreatedAt` | `YamaEngine/Assets/ResourceLoader.cs` | 50 |
 | `CurrentGroupName` | `ObjLoader` | `string? CurrentGroupName = null` | `YamaEngine/Assets/ObjImporter.cs` | 919 |
 | `CurrentMaterialName` | `ObjLoader` | `string CurrentMaterialName = string.Empty` | `YamaEngine/Assets/ObjImporter.cs` | 920 |
@@ -238,7 +238,7 @@
 | `DoubleSided` | `MaterialAsset` | `bool DoubleSided = false` | `YamaEngine/Assets/InterchangeSystem.cs` | 2552 |
 | `DoubleSided` | `ObjMaterial` | `bool DoubleSided` | `YamaEngine/Assets/ObjImporter.cs` | 150 |
 | `DumpNodeTree` | `InterchangeDebugger` | `static string DumpNodeTree(InterchangeBaseNodeContainer container)` | `YamaEngine/Assets/InterchangeSystem.cs` | 3040 |
-| `DuplicateObject` | `AssetDatabase` | `SceneObject? DuplicateObject(SceneObject? source)` | `YamaEngine/Assets/AssetDatabase.cs` | 617 |
+| `DuplicateObject` | `AssetDatabase` | `SceneObject? DuplicateObject(SceneObject? source)` | `YamaEngine/Assets/AssetDatabase.cs` | 623 |
 | `Duration` | `AnimationClipAsset` | `float Duration = 0f` | `YamaEngine/Assets/InterchangeSystem.cs` | 2572 |
 | `Duration` | `InterchangeAnimationNode` | `float Duration = 0f` | `YamaEngine/Assets/InterchangeSystem.cs` | 447 |
 | `Edges` | `AssetDependencyGraph` | `IReadOnlyList<AssetDependencyEdge> Edges` | `YamaEngine/Assets/AssetDependencyGraph.cs` | 13 |
@@ -305,7 +305,7 @@
 | `FindByTag` | `GlobalAssetDatabase` | `AssetEntry[] FindByTag(params string[] tags)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 608 |
 | `FindByType` | `GlobalAssetDatabase` | `AssetEntry[] FindByType(AssetType type)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 650 |
 | `FindImporter` | `GlobalAssetDatabase` | `IAssetImporter? FindImporter(string extension)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 1096 |
-| `FindObjectByName` | `AssetDatabase` | `SceneObject? FindObjectByName(string name)` | `YamaEngine/Assets/AssetDatabase.cs` | 580 |
+| `FindObjectByName` | `AssetDatabase` | `SceneObject? FindObjectByName(string name)` | `YamaEngine/Assets/AssetDatabase.cs` | 586 |
 | `FinishedAtUtc` | `CookReport` | `DateTime FinishedAtUtc` | `YamaEngine/Assets/AssetCooker.cs` | 388 |
 | `ForPlatform` | `CookPlatformConfig` | `static CookPlatformConfig ForPlatform(CookTargetPlatform platform)` | `YamaEngine/Assets/AssetCooker.cs` | 252 |
 | `Format` | `InterchangeSourceNode` | `string Format = string.Empty` | `YamaEngine/Assets/InterchangeSystem.cs` | 117 |
@@ -344,9 +344,9 @@
 | `GenericAssetImporter` | `GenericAssetImporter` | `GenericAssetImporter(string[] extensions, AssetType type)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 1255 |
 | `GeometryUid` | `InterchangeSceneNode` | `string? GeometryUid` | `YamaEngine/Assets/InterchangeSystem.cs` | 303 |
 | `Get` | `ResourceCache` | `object? Get(string key)` | `YamaEngine/Assets/ResourceLoader.cs` | 154 |
-| `GetAllAssets` | `AssetDatabase` | `List<AssetMetadata> GetAllAssets(AssetType? filter = null)` | `YamaEngine/Assets/AssetDatabase.cs` | 472 |
+| `GetAllAssets` | `AssetDatabase` | `List<AssetMetadata> GetAllAssets(AssetType? filter = null)` | `YamaEngine/Assets/AssetDatabase.cs` | 478 |
 | `GetAsset` | `AssetDatabase` | `AssetMetadata? GetAsset(Guid guid)` | `YamaEngine/Assets/AssetDatabase.cs` | 423 |
-| `GetAsset` | `AssetDatabase` | `AssetMetadata? GetAsset(string path)` | `YamaEngine/Assets/AssetDatabase.cs` | 466 |
+| `GetAsset` | `AssetDatabase` | `AssetMetadata? GetAsset(string path)` | `YamaEngine/Assets/AssetDatabase.cs` | 472 |
 | `GetAssetByGuid` | `AssetDatabase` | `AssetMetadata? GetAssetByGuid(string guid)` | `YamaEngine/Assets/AssetDatabase.cs` | 437 |
 | `GetBytesPerVertex` | `MeshCooker` | `static int GetBytesPerVertex(VertexCompressionLevel level)` | `YamaEngine/Assets/AssetCooker.cs` | 795 |
 | `GetCachePath` | `AssetMetadata` | `string GetCachePath()` | `YamaEngine/Assets/AssetDatabase.cs` | 49 |
@@ -362,7 +362,7 @@
 | `GetFormatForFile` | `InterchangeSettings` | `string GetFormatForFile(string filePath)` | `YamaEngine/Assets/InterchangeSystem.cs` | 2945 |
 | `GetHashCode` | `ObjFaceVertex` | `override int GetHashCode()` | `YamaEngine/Assets/ObjImporter.cs` | 44 |
 | `GetMesh` | `EngineContent` | `ProceduralMesh? GetMesh(string name)` | `YamaEngine/Assets/EngineContent.cs` | 816 |
-| `GetMeshData` | `AssetDatabase` | `DCC.DCCMeshData? GetMeshData(string cacheKey)` | `YamaEngine/Assets/AssetDatabase.cs` | 482 |
+| `GetMeshData` | `AssetDatabase` | `DCC.DCCMeshData? GetMeshData(string cacheKey)` | `YamaEngine/Assets/AssetDatabase.cs` | 488 |
 | `GetMetadata` | `InterchangeBaseNode` | `string GetMetadata(string key, string defaultValue = "")` | `YamaEngine/Assets/InterchangeSystem.cs` | 175 |
 | `GetNode` | `InterchangeBaseNodeContainer` | `InterchangeBaseNode? GetNode(string uid)` | `YamaEngine/Assets/InterchangeSystem.cs` | 231 |
 | `GetNodesByType` | `InterchangeBaseNodeContainer` | `List<InterchangeBaseNode> GetNodesByType(InterchangeAssetType type)` | `YamaEngine/Assets/InterchangeSystem.cs` | 251 |
@@ -373,7 +373,7 @@
 | `GetReferenceCount` | `GlobalAssetDatabase` | `int GetReferenceCount(Guid guid)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 829 |
 | `GetReferences` | `GlobalAssetDatabase` | `Guid[] GetReferences(Guid guid)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 744 |
 | `GetRoots` | `InterchangeBaseNodeContainer` | `List<InterchangeBaseNode> GetRoots()` | `YamaEngine/Assets/InterchangeSystem.cs` | 235 |
-| `GetSelectedObjects` | `AssetDatabase` | `List<SceneObject> GetSelectedObjects()` | `YamaEngine/Assets/AssetDatabase.cs` | 610 |
+| `GetSelectedObjects` | `AssetDatabase` | `List<SceneObject> GetSelectedObjects()` | `YamaEngine/Assets/AssetDatabase.cs` | 616 |
 | `GetShader` | `EngineContent` | `LoadedShader? GetShader(string name)` | `YamaEngine/Assets/EngineContent.cs` | 807 |
 | `GetTexture` | `EngineContent` | `LoadedTexture? GetTexture(string name)` | `YamaEngine/Assets/EngineContent.cs` | 798 |
 | `GetTransitiveClosure` | `AssetDependencySerializer` | `static List<string> GetTransitiveClosure(AssetDependencyGraph graph, string assetId)` | `YamaEngine/Assets/AssetCooker.cs` | 1353 |
@@ -480,7 +480,7 @@
 | `LoadManifest` | `GlobalAssetDatabase` | `bool LoadManifest(string? filePath = null)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 1033 |
 | `LoadModel` | `ResourceLoader` | `LoadedModel LoadModel(string path)` | `YamaEngine/Assets/ResourceLoader.cs` | 665 |
 | `LoadMtl` | `ObjLoader` | `static Dictionary<string, ObjMaterial> LoadMtl(string path)` | `YamaEngine/Assets/ObjImporter.cs` | 328 |
-| `LoadScene` | `AssetDatabase` | `bool LoadScene(string filePath)` | `YamaEngine/Assets/AssetDatabase.cs` | 667 |
+| `LoadScene` | `AssetDatabase` | `bool LoadScene(string filePath)` | `YamaEngine/Assets/AssetDatabase.cs` | 673 |
 | `LoadShader` | `ResourceLoader` | `LoadedShader LoadShader(string path, string entryPoint = "main", string? shaderModel = null)` | `YamaEngine/Assets/ResourceLoader.cs` | 597 |
 | `LoadShaderAsync` | `ResourceLoader` | `void LoadShaderAsync(string path, int priority = 0,` | `YamaEngine/Assets/ResourceLoader.cs` | 715 |
 | `LoadSignature` | `AssetSigner` | `static AssetSignature LoadSignature(string signaturePath)` | `YamaEngine/Assets/AssetCooker.cs` | 1601 |
@@ -745,7 +745,7 @@
 | `RemoveDegenerateTriangles` | `MeshCookSettings` | `bool RemoveDegenerateTriangles` | `YamaEngine/Assets/AssetCooker.cs` | 162 |
 | `RemoveDependency` | `GlobalAssetDatabase` | `void RemoveDependency(Guid assetGuid, Guid dependencyGuid)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 792 |
 | `RemoveNode` | `InterchangeBaseNodeContainer` | `bool RemoveNode(string uid)` | `YamaEngine/Assets/InterchangeSystem.cs` | 272 |
-| `RemoveObject` | `AssetDatabase` | `bool RemoveObject(SceneObject obj)` | `YamaEngine/Assets/AssetDatabase.cs` | 567 |
+| `RemoveObject` | `AssetDatabase` | `bool RemoveObject(SceneObject obj)` | `YamaEngine/Assets/AssetDatabase.cs` | 573 |
 | `RemoveTags` | `GlobalAssetDatabase` | `void RemoveTags(Guid guid, params string[] tags)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 927 |
 | `ResolveTexturePaths` | `MaterialPipeline` | `bool ResolveTexturePaths = true` | `YamaEngine/Assets/InterchangeSystem.cs` | 731 |
 | `Resource` | `ResourceCache` | `object Resource` | `YamaEngine/Assets/ResourceLoader.cs` | 108 |
@@ -781,8 +781,8 @@
 | `SampleRate` | `ResourceLoader` | `int SampleRate` | `YamaEngine/Assets/ResourceLoader.cs` | 878 |
 | `Sampler` | `GlTFTexture` | `int? Sampler` | `YamaEngine/Assets/glTFImporter.cs` | 233 |
 | `SaveManifest` | `GlobalAssetDatabase` | `bool SaveManifest(string? filePath = null)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 999 |
-| `SaveScene` | `AssetDatabase` | `bool SaveScene(string filePath)` | `YamaEngine/Assets/AssetDatabase.cs` | 648 |
-| `SaveScene` | `AssetDatabase` | `bool SaveScene(string filePath, string sceneName)` | `YamaEngine/Assets/AssetDatabase.cs` | 653 |
+| `SaveScene` | `AssetDatabase` | `bool SaveScene(string filePath)` | `YamaEngine/Assets/AssetDatabase.cs` | 654 |
+| `SaveScene` | `AssetDatabase` | `bool SaveScene(string filePath, string sceneName)` | `YamaEngine/Assets/AssetDatabase.cs` | 659 |
 | `Scale` | `GlTFNode` | `float[]? Scale` | `YamaEngine/Assets/glTFImporter.cs` | 112 |
 | `Scale` | `InterchangeSceneNode` | `Vector3 Scale = Vector3.One` | `YamaEngine/Assets/InterchangeSystem.cs` | 301 |
 | `Scale` | `ObjectKeyframe` | `Vector3 Scale` | `YamaEngine/Assets/ObjectAnimationClip.cs` | 20 |
@@ -797,8 +797,8 @@
 | `SeamlessLoop` | `AudioCookSettings` | `bool SeamlessLoop` | `YamaEngine/Assets/AssetCooker.cs` | 185 |
 | `Search` | `GlobalAssetDatabase` | `AssetEntry[] Search(string query)` | `YamaEngine/Assets/AssetDatabaseAdvanced.cs` | 662 |
 | `SelectFormat` | `TextureCooker` | `static TextureCompressionFormat SelectFormat(` | `YamaEngine/Assets/AssetCooker.cs` | 501 |
-| `SelectObject` | `AssetDatabase` | `void SelectObject(SceneObject? obj, bool additive = false)` | `YamaEngine/Assets/AssetDatabase.cs` | 587 |
-| `SelectObjects` | `AssetDatabase` | `void SelectObjects(List<SceneObject> objects)` | `YamaEngine/Assets/AssetDatabase.cs` | 600 |
+| `SelectObject` | `AssetDatabase` | `void SelectObject(SceneObject? obj, bool additive = false)` | `YamaEngine/Assets/AssetDatabase.cs` | 593 |
+| `SelectObjects` | `AssetDatabase` | `void SelectObjects(List<SceneObject> objects)` | `YamaEngine/Assets/AssetDatabase.cs` | 606 |
 | `SelectParser` | `InterchangeJobManager` | `IInterchangeSourceParser? SelectParser(string filePath)` | `YamaEngine/Assets/InterchangeSystem.cs` | 2722 |
 | `Serialize` | `AssetDependencySerializer` | `static void Serialize(AssetDependencyGraph graph, string outputPath)` | `YamaEngine/Assets/AssetCooker.cs` | 1308 |
 | `SerializedAt` | `DependencyManifest` | `DateTime SerializedAt` | `YamaEngine/Assets/AssetCooker.cs` | 1369 |

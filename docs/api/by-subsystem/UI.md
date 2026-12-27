@@ -11,7 +11,7 @@
 | 类型声明 | 230 |
 | 公开/受保护成员 | 1753 |
 | 带 XML/行注释的类型 | 204 |
-| 源码行数（含注释与空行） | 14482 |
+| 源码行数（含注释与空行） | 14479 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -2448,7 +2448,7 @@
 
 ### 源文件 `YamaEngine/UI/UmgWidgetSystem.cs`
 
-该文件 2032 行；下列 51 个类型声明。
+该文件 2031 行；下列 51 个类型声明。
 文件级 using（5）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Text`, `YamaEngine.RHI`
 
 #### `YamaEngine.UI.Color`
@@ -3358,23 +3358,23 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int DrawCallCount` | 1581 | summary>当前帧绘制调用数 (供性能统计)。</summary> |
-| `UmgPaintContext Context` | 1584 | summary>绘制上下文 (供控件写入顶点)。</summary> |
-| `void PushOpacity(float o)` | 1586 |  |
-| `void PopOpacity()` | 1587 |  |
-| `void PushClip(Vector2 pos, Vector2 size)` | 1588 |  |
-| `void PopClip()` | 1589 |  |
-| `void Initialize(RHIDevice device, RHICommandList cmdList)` | 1592 | summary>绑定 RHI 设备与命令表, 创建 UI 管线。</summary> |
-| `void DrawRect(Vector2 pos, Vector2 size, Color color, float borderThickness, Color borderColor)` | 1625 | summary>绘制填充矩形。</summary> |
-| `void DrawBrush(Vector2 pos, Vector2 size, SlateBrush brush)` | 1665 | summary>绘制笔刷 (纯色/纹理/9-Slice/渐变/材质)。</summary> |
-| `void DrawNineSlice(Vector2 pos, Vector2 size, SlateBrush brush)` | 1713 | summary> |
-| `void DrawText(Vector2 pos, Vector2 size, string text, SlateFontInfo font, Color color,` | 1776 | summary>绘制文本 (简化: 每字符一个纹理矩形)。</summary> |
-| `void Flush(RHIViewport viewport)` | 1811 | summary>结束一帧: 上传顶点/索引缓冲, 提交绘制调用。</summary> |
+| `int DrawCallCount` | 1580 | summary>当前帧绘制调用数 (供性能统计)。</summary> |
+| `UmgPaintContext Context` | 1583 | summary>绘制上下文 (供控件写入顶点)。</summary> |
+| `void PushOpacity(float o)` | 1585 |  |
+| `void PopOpacity()` | 1586 |  |
+| `void PushClip(Vector2 pos, Vector2 size)` | 1587 |  |
+| `void PopClip()` | 1588 |  |
+| `void Initialize(RHIDevice device, RHICommandList cmdList)` | 1591 | summary>绑定 RHI 设备与命令表, 创建 UI 管线。</summary> |
+| `void DrawRect(Vector2 pos, Vector2 size, Color color, float borderThickness, Color borderColor)` | 1624 | summary>绘制填充矩形。</summary> |
+| `void DrawBrush(Vector2 pos, Vector2 size, SlateBrush brush)` | 1664 | summary>绘制笔刷 (纯色/纹理/9-Slice/渐变/材质)。</summary> |
+| `void DrawNineSlice(Vector2 pos, Vector2 size, SlateBrush brush)` | 1712 | summary> |
+| `void DrawText(Vector2 pos, Vector2 size, string text, SlateFontInfo font, Color color,` | 1775 | summary>绘制文本 (简化: 每字符一个纹理矩形)。</summary> |
+| `void Flush(RHIViewport viewport)` | 1810 | summary>结束一帧: 上传顶点/索引缓冲, 提交绘制调用。</summary> |
 
 #### `YamaEngine.UI.DPIScaler`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1876`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1875`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.UI`
@@ -3382,19 +3382,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const float BaseDPI = 96f` | 1879 | summary>基准 DPI (96 = 100%)。</summary> |
-| `static float CurrentDPI = 96f` | 1881 | summary>当前屏幕 DPI。</summary> |
-| `static float UIScaleCurve = 1f` | 1883 | summary>缩放曲线 (DPI 比例 -> UI 比例), 可自定义。</summary> |
-| `static float ScaleFactor` | 1886 | summary>当前 UI 缩放因子。</summary> |
-| `static float Scale(float pixels)` | 1898 | summary>按 DPI 缩放像素值。</summary> |
-| `static Vector2 Scale(Vector2 pixels)` | 1899 |  |
-| `static float ScaleFontSize(float size)` | 1900 |  |
-| `static void SetDPI(float dpi)` | 1903 | summary>设置屏幕 DPI (由窗口系统查询后调用)。</summary> |
+| `const float BaseDPI = 96f` | 1878 | summary>基准 DPI (96 = 100%)。</summary> |
+| `static float CurrentDPI = 96f` | 1880 | summary>当前屏幕 DPI。</summary> |
+| `static float UIScaleCurve = 1f` | 1882 | summary>缩放曲线 (DPI 比例 -> UI 比例), 可自定义。</summary> |
+| `static float ScaleFactor` | 1885 | summary>当前 UI 缩放因子。</summary> |
+| `static float Scale(float pixels)` | 1897 | summary>按 DPI 缩放像素值。</summary> |
+| `static Vector2 Scale(Vector2 pixels)` | 1898 |  |
+| `static float ScaleFontSize(float size)` | 1899 |  |
+| `static void SetDPI(float dpi)` | 1902 | summary>设置屏幕 DPI (由窗口系统查询后调用)。</summary> |
 
 #### `YamaEngine.UI.UmgRoot`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1914`
+- 声明位置：`YamaEngine/UI/UmgWidgetSystem.cs:1913`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：23
 - 命名空间：`YamaEngine.UI`
@@ -3402,29 +3402,29 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `PanelWidget RootWidget` | 1917 | summary>根控件 (通常是一个铺满屏幕的 CanvasPanel)。</summary> |
-| `WidgetEventSystem Events` | 1927 | summary>事件系统。</summary> |
-| `BindingManager Bindings` | 1929 | summary>绑定管理器。</summary> |
-| `UmgRenderer Renderer` | 1931 | summary>渲染器。</summary> |
-| `SlateStyle Style` | 1933 | summary>当前样式。</summary> |
-| `Vector2 ViewportSize` | 1935 | summary>视口尺寸。</summary> |
-| `UmgRoot()` | 1937 |  |
-| `void Initialize(RHIDevice device, int width, int height)` | 1943 |  |
-| `void Update(float dt)` | 1948 |  |
-| `void OnResize(int width, int height)` | 1950 |  |
-| `void Dispose()` | 1955 |  |
-| `Widget AddToViewport(Widget widget)` | 1958 | summary>添加顶层控件到根画布。</summary> |
-| `bool RemoveFromViewport(Widget widget)` | 1966 | summary>移除顶层控件。</summary> |
-| `WidgetAnimation PlayAnimation(WidgetAnimation anim)` | 1969 | summary>注册控件动画。</summary> |
-| `void Tick(float dt)` | 1977 | summary>每帧更新: 布局 -> 事件 -> 绑定 -> 动画 -> 渲染收集。</summary> |
-| `void Render(RHIViewport viewport)` | 2004 | summary>渲染: 收集绘制元素并提交到 RHI。</summary> |
-| `bool HandleMouseDown(Vector2 pos, MouseButton button)` | 2011 |  |
-| `bool HandleMouseUp(Vector2 pos, MouseButton button)` | 2012 |  |
-| `void HandleMouseMove(Vector2 pos)` | 2013 |  |
-| `void HandleMouseWheel(Vector2 pos, float delta)` | 2014 |  |
-| `bool HandleKeyDown(int keyCode)` | 2015 |  |
-| `bool HandleCharInput(char c)` | 2016 |  |
-| `string GetStatsSummary()` | 2019 | summary>统计摘要。</summary> |
+| `PanelWidget RootWidget` | 1916 | summary>根控件 (通常是一个铺满屏幕的 CanvasPanel)。</summary> |
+| `WidgetEventSystem Events` | 1926 | summary>事件系统。</summary> |
+| `BindingManager Bindings` | 1928 | summary>绑定管理器。</summary> |
+| `UmgRenderer Renderer` | 1930 | summary>渲染器。</summary> |
+| `SlateStyle Style` | 1932 | summary>当前样式。</summary> |
+| `Vector2 ViewportSize` | 1934 | summary>视口尺寸。</summary> |
+| `UmgRoot()` | 1936 |  |
+| `void Initialize(RHIDevice device, int width, int height)` | 1942 |  |
+| `void Update(float dt)` | 1947 |  |
+| `void OnResize(int width, int height)` | 1949 |  |
+| `void Dispose()` | 1954 |  |
+| `Widget AddToViewport(Widget widget)` | 1957 | summary>添加顶层控件到根画布。</summary> |
+| `bool RemoveFromViewport(Widget widget)` | 1965 | summary>移除顶层控件。</summary> |
+| `WidgetAnimation PlayAnimation(WidgetAnimation anim)` | 1968 | summary>注册控件动画。</summary> |
+| `void Tick(float dt)` | 1976 | summary>每帧更新: 布局 -> 事件 -> 绑定 -> 动画 -> 渲染收集。</summary> |
+| `void Render(RHIViewport viewport)` | 2003 | summary>渲染: 收集绘制元素并提交到 RHI。</summary> |
+| `bool HandleMouseDown(Vector2 pos, MouseButton button)` | 2010 |  |
+| `bool HandleMouseUp(Vector2 pos, MouseButton button)` | 2011 |  |
+| `void HandleMouseMove(Vector2 pos)` | 2012 |  |
+| `void HandleMouseWheel(Vector2 pos, float delta)` | 2013 |  |
+| `bool HandleKeyDown(int keyCode)` | 2014 |  |
+| `bool HandleCharInput(char c)` | 2015 |  |
+| `string GetStatsSummary()` | 2018 | summary>统计摘要。</summary> |
 
 ### 源文件 `YamaEngine/UI/WidgetAnimation.cs`
 
@@ -4384,7 +4384,7 @@
 
 ### 源文件 `YamaEngine/UI/WidgetSystem.cs`
 
-该文件 682 行；下列 3 个类型声明。
+该文件 680 行；下列 3 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `YamaEngine.Input`
 
 #### `YamaEngine.UI.HitTestResult`
@@ -4444,38 +4444,38 @@
 | `CanvasRenderer Renderer` | 175 |  |
 | `WidgetBase FocusedWidget` | 179 | summary>当前拥有键盘焦点的 Widget。</summary> |
 | `WidgetBase HoveredWidget` | 182 | summary>当前鼠标悬停的 Widget。</summary> |
-| `float ViewportWidth` | 196 |  |
-| `float ViewportHeight` | 197 |  |
-| `Vector2 ViewportSize` | 198 |  |
-| `event Action<WidgetBase, MouseButton> OnAnyClick` | 202 | summary>全局输入事件（可用于 UI 音效/分析）。</summary> |
-| `event Action<WidgetBase> OnFocusChanged` | 203 |  |
-| `WidgetSystem(CanvasRenderer renderer)` | 206 |  |
-| `void Initialize(float viewportWidth, float viewportHeight)` | 214 | summary>初始化 Widget 系统。</summary> |
-| `CanvasPanel CreateCanvas(string name = "Canvas")` | 226 | summary>创建并添加一个新的 CanvasPanel 作为根 Canvas。</summary> |
-| `void RemoveCanvas(CanvasPanel canvas)` | 235 | summary>移除一个 Canvas。</summary> |
-| `List<CanvasPanel> GetCanvases()` | 241 | summary>获取所有 Canvas。</summary> |
-| `WidgetBase AddToViewport(WidgetBase widget)` | 255 | summary>添加 Widget 到视口（添加到第一个 Canvas 或创建默认 Canvas）。</summary> |
-| `bool RemoveFromViewport(WidgetBase widget)` | 269 | summary>从视口移除 Widget。</summary> |
-| `void SetFocus(WidgetBase widget)` | 282 | summary>设置键盘焦点到指定 Widget。</summary> |
-| `void ClearFocus()` | 293 | summary>清除键盘焦点。</summary> |
-| `void FocusNextWidget()` | 304 | summary>Tab 导航到下一个可聚焦 Widget。</summary> |
-| `void FocusPreviousWidget()` | 315 | summary>Tab 导航到上一个可聚焦 Widget。</summary> |
-| `HitTestResult HitTest(Vector2 screenPosition, WidgetBase root = null)` | 350 | summary> |
-| `Vector2 ScreenToWidgetLocal(WidgetBase widget, Vector2 screenPos)` | 394 | summary>将屏幕坐标转换为指定 Widget 的本地坐标。</summary> |
-| `Vector2 WidgetLocalToScreen(WidgetBase widget, Vector2 localPos)` | 400 | summary>将 Widget 本地坐标转换为屏幕坐标。</summary> |
-| `void DispatchMouseDown(MouseButton button, Vector2 screenPosition)` | 408 | summary>分发鼠标按下事件。</summary> |
-| `void DispatchMouseUp(MouseButton button, Vector2 screenPosition)` | 427 | summary>分发鼠标抬起事件。</summary> |
-| `void DispatchMouseMove(Vector2 screenPosition)` | 456 | summary>分发鼠标移动事件。</summary> |
-| `void DispatchMouseWheel(Vector2 screenPosition, float delta)` | 501 | summary>分发鼠标滚轮事件。</summary> |
-| `void DispatchKeyDown(InputKey key)` | 513 | summary>分发键盘按下事件。</summary> |
-| `void DispatchKeyUp(InputKey key)` | 527 | summary>分发键盘抬起事件。</summary> |
-| `void DispatchTextInput(char c)` | 533 | summary>分发字符输入事件。</summary> |
-| `void DispatchTouchDown(int touchId, Vector2 position)` | 539 | summary>分发触摸事件（转换为鼠标事件）。</summary> |
-| `void DispatchTouchUp(int touchId, Vector2 position)` | 544 |  |
-| `void DispatchTouchMove(int touchId, Vector2 position)` | 549 |  |
-| `void SetMousePosition(Vector2 position)` | 555 | summary>设置鼠标位置（由外部输入系统调用）。</summary> |
-| `void Update(float deltaTime)` | 566 | summary> |
-| `void Render()` | 589 | summary> |
-| `void SetViewportSize(float width, float height)` | 657 | summary>设置视口尺寸（窗口大小变化时调用）。</summary> |
-| `string GetStats()` | 676 | summary>获取系统统计信息。</summary> |
+| `float ViewportWidth` | 195 |  |
+| `float ViewportHeight` | 196 |  |
+| `Vector2 ViewportSize` | 197 |  |
+| `event Action<WidgetBase, MouseButton> OnAnyClick` | 201 | summary>全局输入事件（可用于 UI 音效/分析）。</summary> |
+| `event Action<WidgetBase> OnFocusChanged` | 202 |  |
+| `WidgetSystem(CanvasRenderer renderer)` | 205 |  |
+| `void Initialize(float viewportWidth, float viewportHeight)` | 213 | summary>初始化 Widget 系统。</summary> |
+| `CanvasPanel CreateCanvas(string name = "Canvas")` | 225 | summary>创建并添加一个新的 CanvasPanel 作为根 Canvas。</summary> |
+| `void RemoveCanvas(CanvasPanel canvas)` | 234 | summary>移除一个 Canvas。</summary> |
+| `List<CanvasPanel> GetCanvases()` | 240 | summary>获取所有 Canvas。</summary> |
+| `WidgetBase AddToViewport(WidgetBase widget)` | 254 | summary>添加 Widget 到视口（添加到第一个 Canvas 或创建默认 Canvas）。</summary> |
+| `bool RemoveFromViewport(WidgetBase widget)` | 268 | summary>从视口移除 Widget。</summary> |
+| `void SetFocus(WidgetBase widget)` | 281 | summary>设置键盘焦点到指定 Widget。</summary> |
+| `void ClearFocus()` | 292 | summary>清除键盘焦点。</summary> |
+| `void FocusNextWidget()` | 303 | summary>Tab 导航到下一个可聚焦 Widget。</summary> |
+| `void FocusPreviousWidget()` | 314 | summary>Tab 导航到上一个可聚焦 Widget。</summary> |
+| `HitTestResult HitTest(Vector2 screenPosition, WidgetBase root = null)` | 349 | summary> |
+| `Vector2 ScreenToWidgetLocal(WidgetBase widget, Vector2 screenPos)` | 393 | summary>将屏幕坐标转换为指定 Widget 的本地坐标。</summary> |
+| `Vector2 WidgetLocalToScreen(WidgetBase widget, Vector2 localPos)` | 399 | summary>将 Widget 本地坐标转换为屏幕坐标。</summary> |
+| `void DispatchMouseDown(MouseButton button, Vector2 screenPosition)` | 407 | summary>分发鼠标按下事件。</summary> |
+| `void DispatchMouseUp(MouseButton button, Vector2 screenPosition)` | 426 | summary>分发鼠标抬起事件。</summary> |
+| `void DispatchMouseMove(Vector2 screenPosition)` | 455 | summary>分发鼠标移动事件。</summary> |
+| `void DispatchMouseWheel(Vector2 screenPosition, float delta)` | 499 | summary>分发鼠标滚轮事件。</summary> |
+| `void DispatchKeyDown(InputKey key)` | 511 | summary>分发键盘按下事件。</summary> |
+| `void DispatchKeyUp(InputKey key)` | 525 | summary>分发键盘抬起事件。</summary> |
+| `void DispatchTextInput(char c)` | 531 | summary>分发字符输入事件。</summary> |
+| `void DispatchTouchDown(int touchId, Vector2 position)` | 537 | summary>分发触摸事件（转换为鼠标事件）。</summary> |
+| `void DispatchTouchUp(int touchId, Vector2 position)` | 542 |  |
+| `void DispatchTouchMove(int touchId, Vector2 position)` | 547 |  |
+| `void SetMousePosition(Vector2 position)` | 553 | summary>设置鼠标位置（由外部输入系统调用）。</summary> |
+| `void Update(float deltaTime)` | 564 | summary> |
+| `void Render()` | 587 | summary> |
+| `void SetViewportSize(float width, float height)` | 655 | summary>设置视口尺寸（窗口大小变化时调用）。</summary> |
+| `string GetStats()` | 674 | summary>获取系统统计信息。</summary> |
 

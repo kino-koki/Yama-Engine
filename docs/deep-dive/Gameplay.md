@@ -10,7 +10,7 @@
 | C# 文件 | 82 |
 | 类型声明 | 2798 |
 | 公开/受保护成员 | 40868 |
-| 源码行数 | 256619 |
+| 源码行数 | 256617 |
 | 命名空间 | 16 |
 | 外部 using 命名空间 | 24 |
 | 平均成员/类型 | 14.61 |
@@ -99,7 +99,7 @@
 | `YamaEngine/Gameplay/QuestSystem.cs` | 1671 | 21 | 161 |
 | `YamaEngine/Gameplay/GameplayTargetingSystem.cs` | 1591 | 14 | 100 |
 | `YamaEngine/Gameplay/SaveSystem.cs` | 1336 | 12 | 96 |
-| `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1298 | 24 | 133 |
+| `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1296 | 24 | 133 |
 | `YamaEngine/Gameplay/DialogueSystem.cs` | 1198 | 17 | 127 |
 | `YamaEngine/Gameplay/CharacterCustomization.cs` | 1112 | 18 | 114 |
 | `YamaEngine/Gameplay/EffectsSystem.cs` | 1008 | 18 | 124 |

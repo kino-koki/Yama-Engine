@@ -1573,7 +1573,6 @@ namespace YamaEngine.UI
         private RHICommandList _cmdList = null!;
         private RHIBuffer _vertexBuffer = null!;
         private RHIBuffer _indexBuffer = null!;
-        private RHIRootSignature _rootSig = null!;
         private RHIPipelineState _pso = null!;
         private int _drawCallCount;
 

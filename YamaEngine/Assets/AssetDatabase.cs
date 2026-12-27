@@ -456,10 +456,16 @@ namespace YamaEngine.Assets
                 LastModified = fileInfo?.LastWriteTime ?? DateTime.Now,
                 Hash = fileInfo == null ? guid.ToString("N") : GenerateHash(fullPath + fileInfo.Length + fileInfo.LastWriteTime.Ticks)
             };
+            bool isUpdate = _assetsByGuid.ContainsKey(guid);
             _assetsByGuid[meta.Guid] = meta;
             _assetsByPath[meta.AssetPath] = meta;
             _pathToGuid[meta.AssetPath] = meta.Guid;
-            OnAssetImported?.Invoke(meta);
+            // 重新登记已有 Guid 属于更新：触发 OnAssetUpdated（此前该公共事件
+            // 从未被触发，只在 Dispose 里被置 null），新登记仍触发 OnAssetImported。
+            if (isUpdate)
+                OnAssetUpdated?.Invoke(meta);
+            else
+                OnAssetImported?.Invoke(meta);
             return meta;
         }
 

@@ -309,7 +309,7 @@
 | `Equals` | `AssetHandle` | `override bool Equals(object? obj)` | `YamaEngine/Core/AssetHandle.cs` | 46 |
 | `Equals` | `EventSubscription` | `bool Equals(EventSubscription other)` | `YamaEngine/Core/EventBus.cs` | 56 |
 | `Equals` | `EventSubscription` | `override bool Equals(object? obj)` | `YamaEngine/Core/EventBus.cs` | 57 |
-| `Equals` | `ReferenceEqualityComparer` | `new bool Equals(object? x, object? y)` | `YamaEngine/Core/SerializationSystem.cs` | 449 |
+| `Equals` | `ReferenceEqualityComparer` | `new bool Equals(object? x, object? y)` | `YamaEngine/Core/SerializationSystem.cs` | 448 |
 | `Equals` | `TimerHandle` | `bool Equals(TimerHandle other)` | `YamaEngine/Core/TimeManager.cs` | 331 |
 | `Equals` | `TimerHandle` | `override bool Equals(object? obj)` | `YamaEngine/Core/TimeManager.cs` | 332 |
 | `Equals` | `Token` | `bool Equals(Token other)` | `YamaEngine/Core/NativeContainers.cs` | 424 |
@@ -460,7 +460,7 @@
 | `GetGameInstance` | `WorldSystemsBootstrap` | `GameInstance? GetGameInstance()` | `YamaEngine/Core/WorldSystemsBootstrap.cs` | 1040 |
 | `GetHashCode` | `AssetHandle` | `override int GetHashCode()` | `YamaEngine/Core/AssetHandle.cs` | 47 |
 | `GetHashCode` | `EventSubscription` | `override int GetHashCode()` | `YamaEngine/Core/EventBus.cs` | 58 |
-| `GetHashCode` | `ReferenceEqualityComparer` | `int GetHashCode(object obj)` | `YamaEngine/Core/SerializationSystem.cs` | 450 |
+| `GetHashCode` | `ReferenceEqualityComparer` | `int GetHashCode(object obj)` | `YamaEngine/Core/SerializationSystem.cs` | 449 |
 | `GetHashCode` | `TimerHandle` | `override int GetHashCode()` | `YamaEngine/Core/TimeManager.cs` | 333 |
 | `GetHashCode` | `Token` | `override int GetHashCode()` | `YamaEngine/Core/NativeContainers.cs` | 426 |
 | `GetHelp` | `CheatManager` | `static string GetHelp(string name)` | `YamaEngine/Core/CheatManager.cs` | 121 |
@@ -641,7 +641,7 @@
 | `LoadTable` | `Localization` | `void LoadTable(string path, LocaleInfo locale, string format)` | `YamaEngine/Core/LocalizationSystem.cs` | 599 |
 | `LoadTable` | `LocalizationSystem` | `void LoadTable(string path, LocaleInfo locale, string format)` | `YamaEngine/Core/LocalizationSystem.cs` | 1036 |
 | `LoadUnmanagedDll` | `PluginAssemblyLoadContext` | `override IntPtr LoadUnmanagedDll(string unmanagedDllName)` | `YamaEngine/Core/GameFeaturesSystem.cs` | 388 |
-| `LoadWithVersionCheck` | `SchemaVersion` | `object? LoadWithVersionCheck(byte[] data, int targetVersion)` | `YamaEngine/Core/SerializationSystem.cs` | 435 |
+| `LoadWithVersionCheck` | `SchemaVersion` | `object? LoadWithVersionCheck(byte[] data, int targetVersion)` | `YamaEngine/Core/SerializationSystem.cs` | 434 |
 | `LoadedTableCount` | `LocalizationStats` | `int LoadedTableCount` | `YamaEngine/Core/LocalizationSystem.cs` | 990 |
 | `LocaleInfo` | `LocaleInfo` | `LocaleInfo(string tag, string englishName, string nativeName,` | `YamaEngine/Core/LocalizationSystem.cs` | 48 |
 | `LocaleTag` | `MissingStringRecord` | `readonly string LocaleTag` | `YamaEngine/Core/LocalizationSystem.cs` | 239 |
@@ -895,7 +895,7 @@
 | `ReadDouble` | `BinarySerializer` | `double ReadDouble()` | `YamaEngine/Core/SerializationSystem.cs` | 178 |
 | `ReadFloat` | `BinarySerializer` | `float ReadFloat()` | `YamaEngine/Core/SerializationSystem.cs` | 177 |
 | `ReadFloatArray` | `BinarySerializer` | `float[] ReadFloatArray()` | `YamaEngine/Core/SerializationSystem.cs` | 266 |
-| `ReadHeader` | `SchemaVersion` | `(int major, int minor, int patch) ReadHeader(BinarySerializer reader)` | `YamaEngine/Core/SerializationSystem.cs` | 420 |
+| `ReadHeader` | `SchemaVersion` | `(int major, int minor, int patch) ReadHeader(BinarySerializer reader)` | `YamaEngine/Core/SerializationSystem.cs` | 419 |
 | `ReadInt` | `BinarySerializer` | `int ReadInt()` | `YamaEngine/Core/SerializationSystem.cs` | 170 |
 | `ReadIntArray` | `BinarySerializer` | `int[] ReadIntArray()` | `YamaEngine/Core/SerializationSystem.cs` | 252 |
 | `ReadLong` | `BinarySerializer` | `long ReadLong()` | `YamaEngine/Core/SerializationSystem.cs` | 176 |
@@ -925,7 +925,7 @@
 | `RegisterFeature` | `GameFeaturesSubsystem` | `bool RegisterFeature(PluginManifest manifest, string baseDir)` | `YamaEngine/Core/GameFeaturesSystem.cs` | 877 |
 | `RegisterFromManifest` | `GameFeaturesSubsystem` | `bool RegisterFromManifest(string manifestPath)` | `YamaEngine/Core/GameFeaturesSystem.cs` | 859 |
 | `RegisterLocale` | `Localization` | `void RegisterLocale(LocaleInfo locale)` | `YamaEngine/Core/LocalizationSystem.cs` | 535 |
-| `RegisterMigration` | `SchemaVersion` | `void RegisterMigration(int fromVersion, Func<BinarySerializer, object?> migration)` | `YamaEngine/Core/SerializationSystem.cs` | 410 |
+| `RegisterMigration` | `SchemaVersion` | `void RegisterMigration(int fromVersion, Func<BinarySerializer, object?> migration)` | `YamaEngine/Core/SerializationSystem.cs` | 409 |
 | `RegisterMigrator` | `SaveSlotManager` | `void RegisterMigrator(ISaveMigrator migrator)` | `YamaEngine/Core/SaveSystem.cs` | 387 |
 | `RegisterSimple` | `CheatManager` | `static CheatCommand RegisterSimple(string name, string description, Func<string> handler, bool hidden = false)` | `YamaEngine/Core/CheatManager.cs` | 45 |
 | `RegisterSubsystem` | `GameFeaturesSubsystem` | `void RegisterSubsystem(string name, object subsystem)` | `YamaEngine/Core/GameFeaturesSystem.cs` | 806 |
@@ -989,7 +989,7 @@
 | `SaveSlots` | `SaveReplaySystem` | `SaveSlotManager SaveSlots` | `YamaEngine/Core/SaveSystem.cs` | 1162 |
 | `SaveToFile` | `BinarySerializer` | `void SaveToFile(string path)` | `YamaEngine/Core/SerializationSystem.cs` | 334 |
 | `SaveVersion` | `SaveSlotInfo` | `int SaveVersion` | `YamaEngine/Core/SaveSystem.cs` | 96 |
-| `SaveWithHeader` | `SchemaVersion` | `byte[] SaveWithHeader(Action<BinarySerializer> writeData)` | `YamaEngine/Core/SerializationSystem.cs` | 427 |
+| `SaveWithHeader` | `SchemaVersion` | `byte[] SaveWithHeader(Action<BinarySerializer> writeData)` | `YamaEngine/Core/SerializationSystem.cs` | 426 |
 | `Scale` | `SplinePoint` | `float Scale = 1f, Rotation` | `YamaEngine/Core/SplinePath.cs` | 11 |
 | `Schedule` | `ThreadPoolManager` | `TaskHandle Schedule(Func<object?> action, string? name = null, int priority = 0)` | `YamaEngine/Core/ThreadPoolManager.cs` | 57 |
 | `ScheduleAsync` | `ThreadPoolManager` | `System.Threading.Tasks.Task<object?> ScheduleAsync(Func<object?> action, string? name = null, int priority = 0)` | `YamaEngine/Core/ThreadPoolManager.cs` | 75 |
@@ -1271,7 +1271,7 @@
 | `WriteDouble` | `BinarySerializer` | `void WriteDouble(double v)` | `YamaEngine/Core/SerializationSystem.cs` | 82 |
 | `WriteFloat` | `BinarySerializer` | `void WriteFloat(float v)` | `YamaEngine/Core/SerializationSystem.cs` | 81 |
 | `WriteFloatArray` | `BinarySerializer` | `void WriteFloatArray(float[] arr)` | `YamaEngine/Core/SerializationSystem.cs` | 260 |
-| `WriteHeader` | `SchemaVersion` | `void WriteHeader(BinarySerializer writer)` | `YamaEngine/Core/SerializationSystem.cs` | 412 |
+| `WriteHeader` | `SchemaVersion` | `void WriteHeader(BinarySerializer writer)` | `YamaEngine/Core/SerializationSystem.cs` | 411 |
 | `WriteInt` | `BinarySerializer` | `void WriteInt(int v)` | `YamaEngine/Core/SerializationSystem.cs` | 69 |
 | `WriteIntArray` | `BinarySerializer` | `void WriteIntArray(int[] arr)` | `YamaEngine/Core/SerializationSystem.cs` | 245 |
 | `WriteLong` | `BinarySerializer` | `void WriteLong(long v)` | `YamaEngine/Core/SerializationSystem.cs` | 75 |
@@ -1348,7 +1348,7 @@
 | `new` | `LogEntry` | `readonly List<LogEntry> Logs = new()` | `YamaEngine/Core/EngineSystems.cs` | 463 |
 | `new` | `ModuleManager` | `static void Register<T>() where T : IEngineModule, new()` | `YamaEngine/Core/EngineModule.cs` | 164 |
 | `new` | `PhysicsConfig` | `Vector3 Gravity = new(0, -9.81f, 0)` | `YamaEngine/Core/EngineBootstrap.cs` | 688 |
-| `new` | `ReferenceEqualityComparer` | `static readonly ReferenceEqualityComparer Instance = new()` | `YamaEngine/Core/SerializationSystem.cs` | 448 |
+| `new` | `ReferenceEqualityComparer` | `static readonly ReferenceEqualityComparer Instance = new()` | `YamaEngine/Core/SerializationSystem.cs` | 447 |
 | `new` | `ReplayData` | `ReplayMetadata Metadata = new()` | `YamaEngine/Core/SaveSystem.cs` | 800 |
 | `new` | `ReplayData` | `List<ReplayFrame> Frames = new()` | `YamaEngine/Core/SaveSystem.cs` | 802 |
 | `new` | `ReplayFrame` | `Dictionary<int, byte[]> EntityStates = new()` | `YamaEngine/Core/SaveSystem.cs` | 648 |
@@ -1387,4 +1387,4 @@
 | `ptr` | `SoftAssetPtr` | `static implicit operator T?(SoftAssetPtr<T> ptr)` | `YamaEngine/Core/AssetHandle.cs` | 119 |
 | `timeout` | `CoroutineSystem` | `static IEnumerator WaitForEvent<T>(float timeout = 0) where T : EngineEvent` | `YamaEngine/Core/CoroutineSystem.cs` | 399 |
 | `timeout` | `EventBus` | `static Task<T> WaitFor<T>(float timeout = 0) where T : EngineEvent` | `YamaEngine/Core/EventBus.cs` | 334 |
-| `typeId` | `SchemaVersion` | `void RegisterType<T>(int typeId)` | `YamaEngine/Core/SerializationSystem.cs` | 409 |
+| `typeId` | `SchemaVersion` | `void RegisterType<T>(int typeId)` | `YamaEngine/Core/SerializationSystem.cs` | 408 |

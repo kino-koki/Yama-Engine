@@ -10,7 +10,7 @@
 | C# 文件 | 26 |
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
-| 源码行数 | 26863 |
+| 源码行数 | 26861 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 17 |
 | 平均成员/类型 | 9.56 |
@@ -30,7 +30,7 @@
 | `YamaEngine/Network/NetworkTransportLayer.cs` | 2354 | 10 | 108 |
 | `YamaEngine/Network/NetworkReplicationSystem.cs` | 1951 | 13 | 130 |
 | `YamaEngine/Network/NetworkCoreSystem.cs` | 1889 | 19 | 170 |
-| `YamaEngine/Network/NetworkTransportReal.cs` | 1584 | 5 | 80 |
+| `YamaEngine/Network/NetworkTransportReal.cs` | 1582 | 5 | 80 |
 | `YamaEngine/Network/NetworkFramingReal.cs` | 1510 | 13 | 84 |
 | `YamaEngine/Network/NetworkSynchronizer.cs` | 1287 | 7 | 59 |
 | `YamaEngine/Network/NetworkSerializationReal.cs` | 1271 | 6 | 104 |
@@ -59,7 +59,7 @@
 - `YamaEngine/Network/NetworkTransportLayer.cs` — 2354 行
 - `YamaEngine/Network/NetworkReplicationSystem.cs` — 1951 行
 - `YamaEngine/Network/NetworkCoreSystem.cs` — 1889 行
-- `YamaEngine/Network/NetworkTransportReal.cs` — 1584 行
+- `YamaEngine/Network/NetworkTransportReal.cs` — 1582 行
 - `YamaEngine/Network/NetworkFramingReal.cs` — 1510 行
 - `YamaEngine/Network/NetworkSynchronizer.cs` — 1287 行
 - `YamaEngine/Network/NetworkSerializationReal.cs` — 1271 行
@@ -273,7 +273,7 @@
 | `UDPTransportReal` | `class` | 43 | `YamaEngine/Network/NetworkTransportReal.cs` | 64 |
 | `TCPTransportReal` | `class` | 21 | `YamaEngine/Network/NetworkTransportReal.cs` | 992 |
 | `PacketLossSimulator` | `class` | 8 | `YamaEngine/Network/NetworkTransportReal.cs` | 1410 |
-| `BandwidthThrottler` | `class` | 8 | `YamaEngine/Network/NetworkTransportReal.cs` | 1474 |
+| `BandwidthThrottler` | `class` | 8 | `YamaEngine/Network/NetworkTransportReal.cs` | 1472 |
 | `NetworkWriterReal` | `class` | 54 | `YamaEngine/Network/NetworkWriterReal.cs` | 30 |
 | `ReplicationMode` | `enum` | 0 | `YamaEngine/Network/PropertyReplicationSystem.cs` | 33 |
 | `ReplicatedAttribute` | `class` | 11 | `YamaEngine/Network/PropertyReplicationSystem.cs` | 64 |

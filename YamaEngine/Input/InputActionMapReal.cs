@@ -409,7 +409,6 @@ namespace YamaEngine.Input
         private int _tapCount = 2;
         private float _maxTapSpacing = 0.4f;
         private int _currentTaps;
-        private float _lastTapTime;
         private float _elapsedSinceLastTap;
 
         public int TapCount
@@ -432,8 +431,7 @@ namespace YamaEngine.Input
             {
                 // 超时，重新计数
                 _currentTaps = 1;
-                _lastTapTime = 0;
-                _elapsedSinceLastTap = 0;
+                    _elapsedSinceLastTap = 0;
             }
             else if (wasPressed)
             {
@@ -459,7 +457,6 @@ namespace YamaEngine.Input
         public void Reset()
         {
             _currentTaps = 0;
-            _lastTapTime = 0;
             _elapsedSinceLastTap = 0;
         }
 

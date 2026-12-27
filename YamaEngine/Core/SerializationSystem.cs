@@ -404,7 +404,6 @@ public sealed class VersionedSerializer
     private SchemaVersion _currentVersion = new() { Major = 1, Minor = 0, Patch = 0, Date = DateTime.UtcNow };
     private readonly Dictionary<int, Func<BinarySerializer, object?>> _migrations = new();
     private readonly Dictionary<int, Type> _typeRegistry = new();
-    private int _nextTypeId = 1;
 
     public void RegisterType<T>(int typeId) { _typeRegistry[typeId] = typeof(T); }
     public void RegisterMigration(int fromVersion, Func<BinarySerializer, object?> migration) => _migrations[fromVersion] = migration;

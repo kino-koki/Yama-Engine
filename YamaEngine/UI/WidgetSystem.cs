@@ -187,7 +187,6 @@ namespace YamaEngine.UI
         private Vector2 _dragStartPosition;
         private Vector2 _lastMousePosition;
         private Vector2 _mousePosition;
-        private bool _mouseInViewport;
 
         // ── Tab 导航 ──────────────────────────────────────────────
         private readonly List<WidgetBase> _focusableWidgets = new();
@@ -457,7 +456,6 @@ namespace YamaEngine.UI
         {
             Vector2 delta = screenPosition - _lastMousePosition;
             _mousePosition = screenPosition;
-            _mouseInViewport = true;
 
             // 悬停检测
             var hitResult = HitTest(screenPosition);

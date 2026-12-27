@@ -11,7 +11,7 @@
 | 类型声明 | 299 |
 | 公开/受保护成员 | 2368 |
 | 带 XML/行注释的类型 | 257 |
-| 源码行数（含注释与空行） | 30096 |
+| 源码行数（含注释与空行） | 30095 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -5637,7 +5637,7 @@
 
 ### 源文件 `YamaEngine/Editor/Panels/OutlinerPanel.cs`
 
-该文件 364 行；下列 1 个类型声明。
+该文件 363 行；下列 1 个类型声明。
 文件级 using（9）：`ImGuiNET`, `System`, `System.Collections.Generic`, `System.Linq`, `System.Numerics`, `YamaEngine.Assets`, `YamaEngine.Config.LogLevel = LogLevel`, `YamaEngine.Editor`, `YamaEngine.Input`
 
 #### `YamaEngine.Editor.Panels.OutlinerPanel`
@@ -5650,8 +5650,8 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `OutlinerPanel() : base("大纲", "Outliner")` | 40 |  |
-| `override unsafe void OnDraw(EditorContext ctx)` | 46 |  |
+| `OutlinerPanel() : base("大纲", "Outliner")` | 39 |  |
+| `override unsafe void OnDraw(EditorContext ctx)` | 45 |  |
 
 ### 源文件 `YamaEngine/Editor/Panels/ParticleEditorPanel.cs`
 

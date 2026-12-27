@@ -194,8 +194,8 @@
 | `DrawElement` | `struct` | 10 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1509 |
 | `UmgPaintContext` | `class` | 12 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1527 |
 | `UmgRenderer` | `class` | 12 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1569 |
-| `DPIScaler` | `class` | 8 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1876 |
-| `UmgRoot` | `class` | 23 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1914 |
+| `DPIScaler` | `class` | 8 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1875 |
+| `UmgRoot` | `class` | 23 | `YamaEngine/UI/UmgWidgetSystem.cs` | 1913 |
 | `EasingType` | `enum` | 0 | `YamaEngine/UI/WidgetAnimation.cs` | 24 |
 | `WidgetEasing` | `class` | 1 | `YamaEngine/UI/WidgetAnimation.cs` | 51 |
 | `WidgetTrackType` | `enum` | 0 | `YamaEngine/UI/WidgetAnimation.cs` | 98 |

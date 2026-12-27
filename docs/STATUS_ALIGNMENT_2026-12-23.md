@@ -236,7 +236,7 @@ A2 的实现获得真实编译引用，但引用只来自 typeof / 按名装配�
   18 组均有执行证据。Godot 5.0 官方无具体时间表（最新稳定 4.8 / 4.9-dev1 开发中），
   矩阵以 4.x 功能面为可核对基准，**不宣称打平**；静态证据不等于运行时画质、性能或生产可用性。
 - 本轮改动全部在工作区，未提交、未推送；云端 CI 与 release 正文未改动。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856375 行 / 广口径(A+T) = 869725 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856369 行 / 广口径(A+T) = 869719 行；`scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ## 16. 多条目执行 / 分帧调度 / 功能点级台账（2026-12-25 / 本地扩展，未提交）
 
@@ -543,3 +543,11 @@ run 605 再给 10 条 CS0414，删除并逐项登记 `docs/UNWIRED_SURFACE_LEDGE
 仍按 10 条/run 逐批取证。累计 13 批 / 129 条实证警告处置 + 1 条编译错误修复。
 边界不变：0xC0000005、性能与出图基线、workflow 落地仍是独立待办；
 剩余警告总量不静态估计。
+
+## 35. 第 14 批：真接回 OnAssetUpdated（2026-12-27）
+
+run 609 暴露 `AssetDatabase.OnAssetUpdated` 公共事件从未触发；`RegisterAsset` 以
+Guid 是否存在区分更新/新登记并分别触发两个事件，兑现公共 API 而非删除。其余 9 条
+CS0414 删除并登记 `docs/UNWIRED_SURFACE_LEDGER.md` 第 14 批表。累计 14 批 / 139 条
+实证警告处置 + 1 条编译错误修复，含 2 处真实功能接回。边界不变：0xC0000005、
+性能与出图基线、workflow 落地仍是独立待办；剩余警告总量不静态估计。

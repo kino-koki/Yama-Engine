@@ -11,7 +11,7 @@
 | 类型声明 | 185 |
 | 公开/受保护成员 | 1391 |
 | 带 XML/行注释的类型 | 79 |
-| 源码行数（含注释与空行） | 11401 |
+| 源码行数（含注释与空行） | 11400 |
 | 涉及命名空间 | 3 |
 
 ---
@@ -2988,7 +2988,7 @@
 
 ### 源文件 `YamaEngine/Core/SerializationSystem.cs`
 
-该文件 451 行；下列 8 个类型声明。
+该文件 450 行；下列 8 个类型声明。
 文件级 using（3）：`System`, `System.Runtime.CompilerServices`, `System.Text`
 
 #### `YamaEngine.Core.SerializedType`
@@ -3118,26 +3118,26 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `void RegisterType<T>(int typeId)` | 409 |  |
-| `void RegisterMigration(int fromVersion, Func<BinarySerializer, object?> migration)` | 410 |  |
-| `void WriteHeader(BinarySerializer writer)` | 412 |  |
-| `(int major, int minor, int patch) ReadHeader(BinarySerializer reader)` | 420 |  |
-| `byte[] SaveWithHeader(Action<BinarySerializer> writeData)` | 427 |  |
-| `object? LoadWithVersionCheck(byte[] data, int targetVersion)` | 435 |  |
+| `void RegisterType<T>(int typeId)` | 408 |  |
+| `void RegisterMigration(int fromVersion, Func<BinarySerializer, object?> migration)` | 409 |  |
+| `void WriteHeader(BinarySerializer writer)` | 411 |  |
+| `(int major, int minor, int patch) ReadHeader(BinarySerializer reader)` | 419 |  |
+| `byte[] SaveWithHeader(Action<BinarySerializer> writeData)` | 426 |  |
+| `object? LoadWithVersionCheck(byte[] data, int targetVersion)` | 434 |  |
 
 #### `YamaEngine.Core.ReferenceEqualityComparer`
 
 - 类别：`internal sealed class`
-- 声明位置：`YamaEngine/Core/SerializationSystem.cs:446`
+- 声明位置：`YamaEngine/Core/SerializationSystem.cs:445`
 - 继承/泛型尾缀：`: IEqualityComparer<object>`
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Core`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static readonly ReferenceEqualityComparer Instance = new()` | 448 |  |
-| `new bool Equals(object? x, object? y)` | 449 |  |
-| `int GetHashCode(object obj)` | 450 |  |
+| `static readonly ReferenceEqualityComparer Instance = new()` | 447 |  |
+| `new bool Equals(object? x, object? y)` | 448 |  |
+| `int GetHashCode(object obj)` | 449 |  |
 
 ### 源文件 `YamaEngine/Core/SplinePath.cs`
 

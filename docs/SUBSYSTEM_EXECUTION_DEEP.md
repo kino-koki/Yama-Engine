@@ -11,7 +11,7 @@
 - `im`：`new` 具体类型（显式安全构造或隐式无参构造）后调用 public 实例方法；
 - `ip`：`new` 具体类型后读取 public 实例属性，或 `default(struct)` 的 readonly 字段。
 
-- 新增覆盖 **73** 文件 / **39835** 行，共 **350** 条真实执行；
+- 新增覆盖 **73** 文件 / **39833** 行，共 **350** 条真实执行；
   候选未覆盖文件 91 个，其中 {'CI 实测诊断排除': 21, '无安全执行入口': 17, 'CI 全文件排除': 1}；每文件最多 12 条、ip 最多 2 条
 - 执行方式分布：{'sm': 38, 'im': 232, 'ip': 80}；覆盖子系统域 **26** 个
 
@@ -373,18 +373,18 @@
 | UI | `YamaEngine/UI/TileMapAutotile.cs` | 220 | im | `YamaEngine.UI.AutoTileRules.PickTileForMask` | `new global::YamaEngine.UI.AutoTileRules().PickTileForMask(default(global::YamaEngine.UI.TileNeighbor))` |
 | UI | `YamaEngine/UI/TileMapAutotile.cs` | 220 | ip | `YamaEngine.UI.AutoTileCandidate.TileId` | `new global::YamaEngine.UI.AutoTileCandidate(1, default(global::YamaEngine.UI.TileNeighbor)).TileId` |
 | UI | `YamaEngine/UI/TileMapAutotile.cs` | 220 | ip | `YamaEngine.UI.AutoTileCandidate.TemplateMask` | `new global::YamaEngine.UI.AutoTileCandidate(1, default(global::YamaEngine.UI.TileNeighbor)).TemplateMask` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetTree.Clear` | `new global::YamaEngine.UI.WidgetTree().Clear()` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetTree.MarkLayoutDirty` | `new global::YamaEngine.UI.WidgetTree().MarkLayoutDirty()` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetTree.GetSortedRoots` | `new global::YamaEngine.UI.WidgetTree().GetSortedRoots()` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetTree.GetTotalWidgetCount` | `new global::YamaEngine.UI.WidgetTree().GetTotalWidgetCount()` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetTree.FindWidgetByName` | `new global::YamaEngine.UI.WidgetTree().FindWidgetByName("{}")` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetTree.UpdateLayout` | `new global::YamaEngine.UI.WidgetTree().UpdateLayout()` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.Initialize` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).Initialize(1f, 1f)` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.CreateCanvas` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).CreateCanvas("{}")` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.RemoveCanvas` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).RemoveCanvas(new global::YamaEngine.UI.CanvasPanel())` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.GetCanvases` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).GetCanvases()` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.FocusNextWidget` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).FocusNextWidget()` |
-| UI | `YamaEngine/UI/WidgetSystem.cs` | 682 | im | `YamaEngine.UI.WidgetSystem.FocusPreviousWidget` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).FocusPreviousWidget()` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetTree.Clear` | `new global::YamaEngine.UI.WidgetTree().Clear()` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetTree.MarkLayoutDirty` | `new global::YamaEngine.UI.WidgetTree().MarkLayoutDirty()` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetTree.GetSortedRoots` | `new global::YamaEngine.UI.WidgetTree().GetSortedRoots()` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetTree.GetTotalWidgetCount` | `new global::YamaEngine.UI.WidgetTree().GetTotalWidgetCount()` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetTree.FindWidgetByName` | `new global::YamaEngine.UI.WidgetTree().FindWidgetByName("{}")` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetTree.UpdateLayout` | `new global::YamaEngine.UI.WidgetTree().UpdateLayout()` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetSystem.Initialize` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).Initialize(1f, 1f)` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetSystem.CreateCanvas` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).CreateCanvas("{}")` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetSystem.RemoveCanvas` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).RemoveCanvas(new global::YamaEngine.UI.CanvasPanel())` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetSystem.GetCanvases` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).GetCanvases()` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetSystem.FocusNextWidget` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).FocusNextWidget()` |
+| UI | `YamaEngine/UI/WidgetSystem.cs` | 680 | im | `YamaEngine.UI.WidgetSystem.FocusPreviousWidget` | `new global::YamaEngine.UI.WidgetSystem(new global::YamaEngine.UI.CanvasRenderer()).FocusPreviousWidget()` |
 
 ## 口径边界
 

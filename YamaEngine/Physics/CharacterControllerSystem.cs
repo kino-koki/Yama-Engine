@@ -2213,7 +2213,6 @@ namespace YamaEngine.Physics
         private float _stopDistance = 0.5f;
         private bool _hasTarget;
         private bool _isRunning;
-        private float _jumpCheckDistance = 0.5f;
 
         public CharacterControllerSystem Controller => _controller;
         public Vector3 Target => _target;

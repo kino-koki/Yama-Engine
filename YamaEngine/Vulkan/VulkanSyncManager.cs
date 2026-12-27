@@ -500,7 +500,6 @@ namespace YamaEngine.Vulkan
         private readonly List<CommandBuffer> _commandBuffers = new();
         private readonly List<ulong> _timelineWaitValues = new();
         private readonly List<ulong> _timelineSignalValues = new();
-        private bool _useTimeline;
 
         public SubmitInfoBuilder AddWaitSemaphore(Semaphore sem, PipelineStageFlags stage)
         {

@@ -261,6 +261,7 @@
 | `YamaEngine.Skinning` | `YamaEngine.Modeling` | 4 |
 | `YamaEngine.Tests` | `YamaEngine.Skinning` | 4 |
 | `PhysDiag` | `YamaEngine.Physics.Real` | 3 |
+| `YamaCLI` | `YamaEngine.Assets` | 3 |
 | `YamaCLI` | `YamaEngine.Projects` | 3 |
 | `YamaEditor.Controls` | `Windows.System` | 3 |
 | `YamaEditor.Controls` | `YamaEngine.Core` | 3 |
@@ -279,7 +280,6 @@
 | `YamaEngine.Tests` | `YamaEngine.Physics.Real` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.RHI` | 3 |
 | `YamaEngine.Tests` | `YamaEngine.Vulkan` | 3 |
-| `YamaCLI` | `YamaEngine.Assets` | 2 |
 | `YamaEditor.Dialogs` | `Windows.Storage.Pickers` | 2 |
 | `YamaEngine` | `YamaEngine.AI` | 2 |
 | `YamaEngine` | `YamaEngine.Animation` | 2 |

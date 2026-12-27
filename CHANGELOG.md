@@ -23,6 +23,15 @@
   后者需 .NET 10 环境，且 `ci/` 副本启用仍需带 `workflow` scope 的令牌或网页端移入
   `.github/workflows/`。S3/S11/S12 终态仍需真机。
 
+### 第 14 批：真接回 OnAssetUpdated 公共事件（第 35 节）
+
+- run 609 报 `AssetDatabase.OnAssetUpdated` 为 CS0414：公共事件只在 Dispose 置 null、
+  从未触发。在 `RegisterAsset` 以 Guid 是否已存在判定更新路径，改触发该事件；
+  新登记仍触发 `OnAssetImported`。公共 API 兑现而非删除，事件进入真实业务链。
+- 其余 9 条 CS0414 删除并逐项登记 `docs/UNWIRED_SURFACE_LEDGER.md` 第 14 批表。
+- 累计 14 批 / 139 条实证警告处置 + 1 条编译错误修复，含 2 处真实功能接回；
+  本轮未新增能力面。
+
 ### 重构：CLI 共享基建 + 流式哈希（功能不丢）
 
 - PR #182（合并 `930fde4e`，云端 `Build & Verify` 绿灯）：新增 `YamaCLI/CliSupport.cs`，
@@ -261,7 +270,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856375 行 / 广口径(A+T) = 869725 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856369 行 / 广口径(A+T) = 869719 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

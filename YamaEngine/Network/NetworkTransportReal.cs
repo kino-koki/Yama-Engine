@@ -1422,7 +1422,6 @@ namespace YamaEngine.Network
         public double ReorderProbability { get; set; } = 0.0;
 
         private readonly Random _rng = new Random();
-        private double _reorderDelay;
 
         /// <summary>
         /// 判断当前数据包是否应该丢弃。
@@ -1455,7 +1454,6 @@ namespace YamaEngine.Network
         /// <summary>重置模拟器状态。</summary>
         public void Reset()
         {
-            _reorderDelay = 0;
         }
     }
 

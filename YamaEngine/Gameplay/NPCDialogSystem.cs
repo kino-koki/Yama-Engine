@@ -903,7 +903,6 @@ namespace YamaEngine.Gameplay
         private int _currentLineIndex;
         private bool _isRunning;
         private bool _isPaused;
-        private bool _disposed;
 
         /// <summary>对话运行时上下文 (由外部注入)。</summary>
         public IDialogContext? Context { get; set; }
@@ -1280,7 +1279,6 @@ namespace YamaEngine.Gameplay
 
         public void Dispose()
         {
-            _disposed = true;
             _isRunning = false;
             _isPaused = false;
             _currentNode = null;

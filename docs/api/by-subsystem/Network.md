@@ -11,7 +11,7 @@
 | 类型声明 | 209 |
 | 公开/受保护成员 | 1998 |
 | 带 XML/行注释的类型 | 192 |
-| 源码行数（含注释与空行） | 26863 |
+| 源码行数（含注释与空行） | 26861 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -3519,7 +3519,7 @@
 
 ### 源文件 `YamaEngine/Network/NetworkTransportReal.cs`
 
-该文件 1584 行；下列 5 个类型声明。
+该文件 1582 行；下列 5 个类型声明。
 文件级 using（10）：`System`, `System.Collections.Concurrent`, `System.Collections.Generic`, `System.Diagnostics`, `System.IO`, `System.Net`, `System.Net.Sockets`, `System.Runtime.CompilerServices`, `System.Threading`, `System.Threading.Tasks`
 
 #### `YamaEngine.Network.TransportChannel`
@@ -3634,15 +3634,15 @@
 | `double LatencyMs` | 1416 | summary>基础延迟 (毫秒)。</summary> |
 | `double JitterMs` | 1419 | summary>抖动 (毫秒), 随机延迟变化范围。</summary> |
 | `double ReorderProbability` | 1422 | summary>乱序概率 (0~1)。</summary> |
-| `bool ShouldDrop()` | 1431 | summary> |
-| `double GetDelayMs()` | 1440 | summary> |
-| `bool ShouldReorder()` | 1450 | summary> |
-| `void Reset()` | 1456 | summary>重置模拟器状态。</summary> |
+| `bool ShouldDrop()` | 1430 | summary> |
+| `double GetDelayMs()` | 1439 | summary> |
+| `bool ShouldReorder()` | 1449 | summary> |
+| `void Reset()` | 1455 | summary>重置模拟器状态。</summary> |
 
 #### `YamaEngine.Network.BandwidthThrottler`
 
 - 类别：`public class`
-- 声明位置：`YamaEngine/Network/NetworkTransportReal.cs:1474`
+- 声明位置：`YamaEngine/Network/NetworkTransportReal.cs:1472`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Network`
@@ -3650,14 +3650,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `double MaxBytesPerSecond` | 1477 | summary>最大带宽 (字节/秒)。</summary> |
-| `double MaxBurstBytes` | 1480 | summary>最大突发量 (字节), 即桶容量。</summary> |
-| `BandwidthThrottler(double maxBytesPerSecond, double maxBurstBytes)` | 1489 | summary>创建带宽限流器。</summary> |
-| `bool TryConsume(int bytes)` | 1501 | summary> |
-| `double GetWaitTimeSeconds(int bytes)` | 1519 | summary> |
-| `void Consume(int bytes)` | 1531 | summary>消耗指定字节数 (阻塞直到有足够令牌)。</summary> |
-| `void Reset()` | 1556 | summary>重置令牌桶 (填满)。</summary> |
-| `double AvailableTokens` | 1566 | summary>当前可用令牌数 (字节)。</summary> |
+| `double MaxBytesPerSecond` | 1475 | summary>最大带宽 (字节/秒)。</summary> |
+| `double MaxBurstBytes` | 1478 | summary>最大突发量 (字节), 即桶容量。</summary> |
+| `BandwidthThrottler(double maxBytesPerSecond, double maxBurstBytes)` | 1487 | summary>创建带宽限流器。</summary> |
+| `bool TryConsume(int bytes)` | 1499 | summary> |
+| `double GetWaitTimeSeconds(int bytes)` | 1517 | summary> |
+| `void Consume(int bytes)` | 1529 | summary>消耗指定字节数 (阻塞直到有足够令牌)。</summary> |
+| `void Reset()` | 1554 | summary>重置令牌桶 (填满)。</summary> |
+| `double AvailableTokens` | 1564 | summary>当前可用令牌数 (字节)。</summary> |
 
 ### 源文件 `YamaEngine/Network/NetworkWriterReal.cs`
 

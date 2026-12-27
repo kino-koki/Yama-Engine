@@ -116,9 +116,9 @@
 | `AddTarget` | `AbilityActivationContext` | `void AddTarget(GameplayAbilityComponent target)` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 1989 |
 | `AddTarget` | `TargetingResult` | `void AddTarget(ITargetable target, Vector3 origin)` | `YamaEngine/Gameplay/GameplayTargetingSystem.cs` | 173 |
 | `AddWarning` | `DialogGraphValidationResult` | `void AddWarning(string warning)` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 867 |
-| `Advance` | `DialogEngine` | `bool Advance(int choiceIndex)` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1022 |
+| `Advance` | `DialogEngine` | `bool Advance(int choiceIndex)` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1021 |
 | `Advance` | `DialogueSystem` | `void Advance()` | `YamaEngine/Gameplay/DialogueSystem.cs` | 829 |
-| `AdvanceText` | `DialogEngine` | `bool AdvanceText()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 999 |
+| `AdvanceText` | `DialogEngine` | `bool AdvanceText()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 998 |
 | `AllOf` | `GameplayTagQueryBuilder` | `GameplayTagQueryBuilder AllOf(params string[] tags)` | `YamaEngine/Gameplay/GameplayTagSystem.cs` | 1072 |
 | `AllOfTags` | `GameplayTagQuery` | `List<string> AllOfTags` | `YamaEngine/Gameplay/GameplayTagSystem.cs` | 1005 |
 | `AllTags` | `GameplayTagCatalog` | `static readonly string[] AllTags = new[]` | `YamaEngine/Gameplay/GameplayTagSystem.cs` | 1298 |
@@ -387,9 +387,9 @@
 | `ConsumeRootMotionDelta` | `AnimatorAbilityBridge` | `Vector3 ConsumeRootMotionDelta()` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 898 |
 | `Container` | `TagChangedEventArgs` | `GameplayTagContainerFull Container` | `YamaEngine/Gameplay/GameplayTagSystem.cs` | 1489 |
 | `Contains` | `GameplayTagContainer` | `bool Contains(string tagName)` | `YamaEngine/Gameplay/GameplayTagSystem.cs` | 271 |
-| `Context` | `DialogEngine` | `IDialogContext? Context` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 909 |
+| `Context` | `DialogEngine` | `IDialogContext? Context` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 908 |
 | `Context` | `EffectSpec` | `EffectContext Context` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 496 |
-| `Continue` | `DialogEngine` | `bool Continue()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1070 |
+| `Continue` | `DialogEngine` | `bool Continue()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1069 |
 | `Cooldown` | `GameplayCueSpec` | `float Cooldown` | `YamaEngine/Gameplay/GameplayCueSystem.cs` | 248 |
 | `CooldownDuration` | `AbilitySpec` | `float CooldownDuration` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 140 |
 | `CooldownEffect` | `GameplayAbility` | `GameplayEffect? CooldownEffect` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 735 |
@@ -519,15 +519,15 @@
 | `CuePlayed` | `GameplayCueManager` | `event Action<GameplayCueInstance>? CuePlayed` | `YamaEngine/Gameplay/GameplayCueSystem.cs` | 674 |
 | `CueStopped` | `GameplayCueManager` | `event Action<GameplayCueInstance>? CueStopped` | `YamaEngine/Gameplay/GameplayCueSystem.cs` | 675 |
 | `CurrentArmLength` | `SpringArmComponent` | `float CurrentArmLength` | `YamaEngine/Gameplay/CinematicCameraSystem.cs` | 271 |
-| `CurrentChoices` | `DialogEngine` | `IReadOnlyList<DialogChoice> CurrentChoices` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 916 |
+| `CurrentChoices` | `DialogEngine` | `IReadOnlyList<DialogChoice> CurrentChoices` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 915 |
 | `CurrentController` | `Pawn` | `Controller? CurrentController` | `YamaEngine/Gameplay/GameplayFramework.cs` | 190 |
 | `CurrentCount` | `ObjectiveUIData` | `int CurrentCount` | `YamaEngine/Gameplay/QuestSystem.cs` | 1375 |
 | `CurrentCount` | `QuestObjectiveProgress` | `int CurrentCount` | `YamaEngine/Gameplay/QuestSystem.cs` | 152 |
-| `CurrentGraph` | `DialogEngine` | `DialogGraph? CurrentGraph` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 931 |
-| `CurrentLineIndex` | `DialogEngine` | `int CurrentLineIndex` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 919 |
-| `CurrentLines` | `DialogEngine` | `string[] CurrentLines` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 922 |
+| `CurrentGraph` | `DialogEngine` | `DialogGraph? CurrentGraph` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 930 |
+| `CurrentLineIndex` | `DialogEngine` | `int CurrentLineIndex` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 918 |
+| `CurrentLines` | `DialogEngine` | `string[] CurrentLines` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 921 |
 | `CurrentLod` | `CharacterConfig` | `int CurrentLod` | `YamaEngine/Gameplay/CharacterCustomization.cs` | 407 |
-| `CurrentNode` | `DialogEngine` | `DialogNode? CurrentNode` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 913 |
+| `CurrentNode` | `DialogEngine` | `DialogNode? CurrentNode` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 912 |
 | `CurrentNode` | `DialogueSystem` | `DialogueNode? CurrentNode` | `YamaEngine/Gameplay/DialogueSystem.cs` | 535 |
 | `CurrentNodeIndex` | `ComboState` | `int CurrentNodeIndex` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 2367 |
 | `CurrentTime` | `AbilitySystemComponent` | `float CurrentTime` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 1521 |
@@ -637,7 +637,7 @@
 | `DisplayName` | `AttributeUIData` | `string DisplayName` | `YamaEngine/Gameplay/GameplayAttributeSystem.cs` | 1649 |
 | `DisplayName` | `DialogGraph` | `string DisplayName` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 672 |
 | `DisplayName` | `DialogueSpeaker` | `string DisplayName` | `YamaEngine/Gameplay/DialogueSystem.cs` | 218 |
-| `Dispose` | `DialogEngine` | `void Dispose()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1281 |
+| `Dispose` | `DialogEngine` | `void Dispose()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1280 |
 | `Dispose` | `DialogueUIController` | `void Dispose()` | `YamaEngine/Gameplay/DialogueSystem.cs` | 1144 |
 | `Distance` | `TargetInfo` | `float Distance` | `YamaEngine/Gameplay/GameplayTargetingSystem.cs` | 133 |
 | `DistanceAttenuation` | `GameplayCueSpec` | `bool DistanceAttenuation` | `YamaEngine/Gameplay/GameplayCueSystem.cs` | 242 |
@@ -1091,7 +1091,7 @@
 | `Instigator` | `GameplayEventData` | `AbilitySystemComponent? Instigator` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 1604 |
 | `InstigatorEntityId` | `EffectContext` | `int InstigatorEntityId` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 398 |
 | `Int` | `DialogueVariable` | `static DialogueVariable Int(string name, int value, DialogueVariableScope scope = DialogueVariableScope.Local)` | `YamaEngine/Gameplay/DialogueSystem.cs` | 156 |
-| `Interrupt` | `DialogEngine` | `void Interrupt()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1105 |
+| `Interrupt` | `DialogEngine` | `void Interrupt()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1104 |
 | `InterruptLowerPriority` | `GameplayAbilityComponent` | `int InterruptLowerPriority(int minPriority, AbilityCancelReason reason)` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 1035 |
 | `Inventory` | `Inventory` | `Inventory(int slotCount)` | `YamaEngine/Gameplay/InventorySystem.cs` | 580 |
 | `InventoryId` | `Inventory` | `long InventoryId` | `YamaEngine/Gameplay/InventorySystem.cs` | 540 |
@@ -1147,7 +1147,7 @@
 | `IsOptional` | `QuestObjective` | `bool IsOptional` | `YamaEngine/Gameplay/QuestSystem.cs` | 137 |
 | `IsOptional` | `QuestReward` | `bool IsOptional` | `YamaEngine/Gameplay/QuestSystem.cs` | 252 |
 | `IsOrthographic` | `CameraComponent` | `bool IsOrthographic` | `YamaEngine/Gameplay/CinematicCameraSystem.cs` | 90 |
-| `IsPaused` | `DialogEngine` | `bool IsPaused` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 928 |
+| `IsPaused` | `DialogEngine` | `bool IsPaused` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 927 |
 | `IsPeriodic` | `EffectSpec` | `bool IsPeriodic` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 523 |
 | `IsPeriodic` | `GameplayEffectSpec` | `bool IsPeriodic` | `YamaEngine/Gameplay/GameplayEffectSystem.cs` | 312 |
 | `IsPersistent` | `EffectSpec` | `bool IsPersistent` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 520 |
@@ -1155,7 +1155,7 @@
 | `IsRegistered` | `GameplayTagManager` | `static bool IsRegistered(string tagName)` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 84 |
 | `IsRemoved` | `GameplayEffectInstance` | `bool IsRemoved` | `YamaEngine/Gameplay/GameplayEffectSystem.cs` | 508 |
 | `IsRepeatable` | `QuestDefinition` | `bool IsRepeatable` | `YamaEngine/Gameplay/QuestSystem.cs` | 313 |
-| `IsRunning` | `DialogEngine` | `bool IsRunning` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 925 |
+| `IsRunning` | `DialogEngine` | `bool IsRunning` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 924 |
 | `IsSellable` | `ItemSpec` | `bool IsSellable` | `YamaEngine/Gameplay/InventorySystem.cs` | 172 |
 | `IsShareable` | `QuestDefinition` | `bool IsShareable` | `YamaEngine/Gameplay/QuestSystem.cs` | 328 |
 | `IsStackable` | `ItemSpec` | `bool IsStackable` | `YamaEngine/Gameplay/InventorySystem.cs` | 166 |
@@ -1430,13 +1430,13 @@
 | `OnCancel` | `AbilityTask` | `virtual void OnCancel()` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 1662 |
 | `OnCancel` | `PlayMontageTask` | `override void OnCancel()` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 676 |
 | `OnCancelAbility` | `GameplayAbility` | `virtual void OnCancelAbility(AbilitySystemComponent asc)` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 812 |
-| `OnChoiceMade` | `DialogEngine` | `event Action<DialogChoice, int>? OnChoiceMade` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 947 |
+| `OnChoiceMade` | `DialogEngine` | `event Action<DialogChoice, int>? OnChoiceMade` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 946 |
 | `OnChoiceSelected` | `DialogueSystem` | `Action<int>? OnChoiceSelected` | `YamaEngine/Gameplay/DialogueSystem.cs` | 547 |
-| `OnChoicesReady` | `DialogEngine` | `event Action<DialogChoice[]>? OnChoicesReady` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 944 |
+| `OnChoicesReady` | `DialogEngine` | `event Action<DialogChoice[]>? OnChoicesReady` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 943 |
 | `OnCompleted` | `AbilityTask` | `event Action<AbilityTask>? OnCompleted` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 1582 |
 | `OnDamaged` | `GameplayAbilityComponent` | `void OnDamaged()` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 1153 |
-| `OnDialogEnd` | `DialogEngine` | `event Action? OnDialogEnd` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 950 |
-| `OnDialogStart` | `DialogEngine` | `event Action<DialogGraph>? OnDialogStart` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 935 |
+| `OnDialogEnd` | `DialogEngine` | `event Action? OnDialogEnd` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 949 |
+| `OnDialogStart` | `DialogEngine` | `event Action<DialogGraph>? OnDialogStart` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 934 |
 | `OnDialogueEnd` | `DialogueSystem` | `event Action? OnDialogueEnd` | `YamaEngine/Gameplay/DialogueSystem.cs` | 549 |
 | `OnDialogueStart` | `DialogueSystem` | `event Action<string>? OnDialogueStart` | `YamaEngine/Gameplay/DialogueSystem.cs` | 543 |
 | `OnDungeonCompleted` | `QuestEventBridge` | `void OnDungeonCompleted(long playerId, int dungeonId)` | `YamaEngine/Gameplay/QuestSystem.cs` | 1490 |
@@ -1458,7 +1458,7 @@
 | `OnMonsterKilled` | `QuestEventBridge` | `void OnMonsterKilled(long playerId, int monsterId, int count = 1)` | `YamaEngine/Gameplay/QuestSystem.cs` | 1450 |
 | `OnMove` | `GameplayAbilityComponent` | `void OnMove()` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 1172 |
 | `OnNPCInteraction` | `QuestEventBridge` | `void OnNPCInteraction(long playerId, int npcId)` | `YamaEngine/Gameplay/QuestSystem.cs` | 1466 |
-| `OnNodeEnter` | `DialogEngine` | `event Action<DialogNode>? OnNodeEnter` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 938 |
+| `OnNodeEnter` | `DialogEngine` | `event Action<DialogNode>? OnNodeEnter` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 937 |
 | `OnNodeEnter` | `DialogueSystem` | `event Action<DialogueNode>? OnNodeEnter` | `YamaEngine/Gameplay/DialogueSystem.cs` | 545 |
 | `OnOwnerDeath` | `GameplayAbilityComponent` | `void OnOwnerDeath()` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 1145 |
 | `OnPVPVictory` | `QuestEventBridge` | `void OnPVPVictory(long playerId, int count = 1)` | `YamaEngine/Gameplay/QuestSystem.cs` | 1498 |
@@ -1528,7 +1528,7 @@
 | `Participants` | `DialogueSystem` | `IReadOnlyList<DialogueSpeaker> Participants` | `YamaEngine/Gameplay/DialogueSystem.cs` | 539 |
 | `Parts` | `CharacterConfig` | `Dictionary<CharacterPartSlot, CharacterPart> Parts` | `YamaEngine/Gameplay/CharacterCustomization.cs` | 397 |
 | `PartsDirty` | `CharacterCustomizationComponent` | `bool PartsDirty` | `YamaEngine/Gameplay/CharacterCustomization.cs` | 445 |
-| `Pause` | `DialogEngine` | `void Pause()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1085 |
+| `Pause` | `DialogEngine` | `void Pause()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1084 |
 | `Payload` | `AbilityEvent` | `Dictionary<string, object?> Payload` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 1848 |
 | `PendingCount` | `AbilityPredictionManager` | `int PendingCount` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 2696 |
 | `PendingMovementInput` | `Pawn` | `Vector3 PendingMovementInput` | `YamaEngine/Gameplay/GameplayFramework.cs` | 191 |
@@ -1750,7 +1750,7 @@
 | `RestoreToECS` | `SaveSystem` | `void RestoreToECS(SaveData data, EntityComponentSystem ecs, bool clearExisting = true)` | `YamaEngine/Gameplay/SaveSystem.cs` | 849 |
 | `Result` | `AbilityActivationRecord` | `AbilityActivationResult Result` | `YamaEngine/Gameplay/GameplayAbilitySystemV2.cs` | 3190 |
 | `ResultFlags` | `DialogueChoice` | `List<KeyValuePair<string, string>> ResultFlags` | `YamaEngine/Gameplay/DialogueSystem.cs` | 267 |
-| `Resume` | `DialogEngine` | `void Resume()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1092 |
+| `Resume` | `DialogEngine` | `void Resume()` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 1091 |
 | `RewardExperience` | `QuestDefinition` | `int RewardExperience` | `YamaEngine/Gameplay/QuestSystem.cs` | 334 |
 | `RewardExperience` | `QuestUIData` | `int RewardExperience` | `YamaEngine/Gameplay/QuestSystem.cs` | 1361 |
 | `RewardGold` | `QuestDefinition` | `int RewardGold` | `YamaEngine/Gameplay/QuestSystem.cs` | 337 |
@@ -1949,7 +1949,7 @@
 | `StackingMode` | `GameplayEffectSpec` | `EffectStackingMode StackingMode` | `YamaEngine/Gameplay/GameplayEffectSystem.cs` | 225 |
 | `StackingPolicy` | `GameplayEffect` | `EStackingPolicy StackingPolicy = EStackingPolicy.NoStack` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 452 |
 | `StackingTag` | `GameplayEffect` | `GameplayTag StackingTag = GameplayTag.None` | `YamaEngine/Gameplay/GameplayAbilitySystem.cs` | 456 |
-| `Start` | `DialogEngine` | `bool Start(DialogGraph graph, IDialogContext? context = null, string? startNodeId = null)` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 962 |
+| `Start` | `DialogEngine` | `bool Start(DialogGraph graph, IDialogContext? context = null, string? startNodeId = null)` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 961 |
 | `Start` | `GameplayWorld` | `void Start()` | `YamaEngine/Gameplay/GameplayFramework.cs` | 399 |
 | `StartDialogue` | `DialogueSystem` | `bool StartDialogue(string graphId, List<DialogueSpeaker>? participants = null)` | `YamaEngine/Gameplay/DialogueSystem.cs` | 705 |
 | `StartNodeID` | `DialogGraph` | `string StartNodeID` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 666 |
@@ -2284,4 +2284,4 @@
 | `override` | `CurveCameraShake` | `override (Vector3, Quaternion) Sample(float dt)` | `YamaEngine/Gameplay/CinematicCameraSystem.cs` | 616 |
 | `override` | `FixedOffsetModifier` | `override (Vector3, Quaternion) Modify(Vector3 inPosition, Quaternion inRotation, float dt)` | `YamaEngine/Gameplay/CinematicCameraSystem.cs` | 669 |
 | `override` | `NoiseCameraShake` | `override (Vector3, Quaternion) Sample(float dt)` | `YamaEngine/Gameplay/CinematicCameraSystem.cs` | 593 |
-| `portrait` | `DialogEngine` | `event Action<string, string, string>? OnShowLine; // (speakerName, line, portrait)` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 941 |
+| `portrait` | `DialogEngine` | `event Action<string, string, string>? OnShowLine; // (speakerName, line, portrait)` | `YamaEngine/Gameplay/NPCDialogSystem.cs` | 940 |

@@ -11,7 +11,7 @@
 | 类型声明 | 696 |
 | 公开/受保护成员 | 6325 |
 | 带 XML/行注释的类型 | 618 |
-| 源码行数（含注释与空行） | 67251 |
+| 源码行数（含注释与空行） | 67250 |
 | 涉及命名空间 | 6 |
 
 ---
@@ -1325,7 +1325,7 @@
 
 ### 源文件 `YamaEngine/Physics/CharacterControllerSystem.cs`
 
-该文件 2508 行；下列 27 个类型声明。
+该文件 2507 行；下列 27 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Numerics`, `System.Runtime.CompilerServices`
 
 #### `YamaEngine.Physics.CharacterShapeType`
@@ -1734,41 +1734,41 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `CharacterControllerSystem Controller` | 2218 |  |
-| `Vector3 Target` | 2219 |  |
-| `bool HasTarget` | 2220 |  |
-| `float StopDistance` | 2221 |  |
-| `bool IsRunning` | 2227 |  |
-| `AICharacterController(CharacterControllerSystem controller)` | 2233 |  |
-| `void SetTarget(Vector3 target, bool run = false)` | 2239 | summary>设置目标点。</summary> |
-| `void ClearTarget()` | 2247 | summary>清除目标。</summary> |
-| `CharacterOutput Update(Quaternion cameraRotation, float dt)` | 2253 | summary>更新AI，生成输入并交给控制器。</summary> |
+| `CharacterControllerSystem Controller` | 2217 |  |
+| `Vector3 Target` | 2218 |  |
+| `bool HasTarget` | 2219 |  |
+| `float StopDistance` | 2220 |  |
+| `bool IsRunning` | 2226 |  |
+| `AICharacterController(CharacterControllerSystem controller)` | 2232 |  |
+| `void SetTarget(Vector3 target, bool run = false)` | 2238 | summary>设置目标点。</summary> |
+| `void ClearTarget()` | 2246 | summary>清除目标。</summary> |
+| `CharacterOutput Update(Quaternion cameraRotation, float dt)` | 2252 | summary>更新AI，生成输入并交给控制器。</summary> |
 
 #### `YamaEngine.Physics.CharacterStateSnapshotNetwork`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2308`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2307`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：10
 - 命名空间：`YamaEngine.Physics`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 2310 |  |
-| `Quaternion Orientation` | 2311 |  |
-| `Vector3 HorizontalVelocity` | 2312 |  |
-| `float VerticalVelocity` | 2313 |  |
-| `CharacterState State` | 2314 |  |
-| `MovementMode Mode` | 2315 |  |
-| `int JumpsRemaining` | 2316 |  |
-| `float CurrentHeight` | 2317 |  |
-| `int SequenceNumber;  // 帧序号，用于回滚` | 2318 |  |
-| `float Timestamp` | 2319 |  |
+| `Vector3 Position` | 2309 |  |
+| `Quaternion Orientation` | 2310 |  |
+| `Vector3 HorizontalVelocity` | 2311 |  |
+| `float VerticalVelocity` | 2312 |  |
+| `CharacterState State` | 2313 |  |
+| `MovementMode Mode` | 2314 |  |
+| `int JumpsRemaining` | 2315 |  |
+| `float CurrentHeight` | 2316 |  |
+| `int SequenceNumber;  // 帧序号，用于回滚` | 2317 |  |
+| `float Timestamp` | 2318 |  |
 
 #### `YamaEngine.Physics.CharacterStateHistory`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2325`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2324`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Physics`
@@ -1776,32 +1776,32 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `CharacterStateHistory(int maxSize = 120)` | 2330 |  |
-| `void Record(CharacterControllerSystem controller, int sequence, float timestamp)` | 2335 |  |
-| `bool TryGetSnapshot(int sequence, out CharacterStateSnapshotNetwork snapshot)` | 2355 | summary>获取指定帧序号的状态快照。</summary> |
-| `CharacterStateSnapshotNetwork Latest` | 2370 | summary>获取最近的状态。</summary> |
-| `int Count` | 2373 |  |
-| `void Clear()` | 2375 |  |
+| `CharacterStateHistory(int maxSize = 120)` | 2329 |  |
+| `void Record(CharacterControllerSystem controller, int sequence, float timestamp)` | 2334 |  |
+| `bool TryGetSnapshot(int sequence, out CharacterStateSnapshotNetwork snapshot)` | 2354 | summary>获取指定帧序号的状态快照。</summary> |
+| `CharacterStateSnapshotNetwork Latest` | 2369 | summary>获取最近的状态。</summary> |
+| `int Count` | 2372 |  |
+| `void Clear()` | 2374 |  |
 
 #### `YamaEngine.Physics.CharacterInputFrame`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2385`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2384`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Physics`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `float Timestamp` | 2387 |  |
-| `CharacterInput Input` | 2388 |  |
-| `Vector3 Position` | 2389 |  |
-| `Quaternion Orientation` | 2390 |  |
+| `float Timestamp` | 2386 |  |
+| `CharacterInput Input` | 2387 |  |
+| `Vector3 Position` | 2388 |  |
+| `Quaternion Orientation` | 2389 |  |
 
 #### `YamaEngine.Physics.CharacterInputRecorder`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2394`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2393`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Physics`
@@ -1809,19 +1809,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool IsRecording` | 2400 |  |
-| `int FrameCount` | 2401 |  |
-| `void StartRecording()` | 2403 |  |
-| `void StopRecording()` | 2410 |  |
-| `void RecordFrame(CharacterInput input, Vector3 pos, Quaternion ori, float dt)` | 2415 |  |
-| `IReadOnlyList<CharacterInputFrame> Frames` | 2428 |  |
-| `void SaveToFile(string path)` | 2430 |  |
-| `void LoadFromFile(string path)` | 2436 |  |
+| `bool IsRecording` | 2399 |  |
+| `int FrameCount` | 2400 |  |
+| `void StartRecording()` | 2402 |  |
+| `void StopRecording()` | 2409 |  |
+| `void RecordFrame(CharacterInput input, Vector3 pos, Quaternion ori, float dt)` | 2414 |  |
+| `IReadOnlyList<CharacterInputFrame> Frames` | 2427 |  |
+| `void SaveToFile(string path)` | 2429 |  |
+| `void LoadFromFile(string path)` | 2435 |  |
 
 #### `YamaEngine.Physics.ThirdPersonFollowCamera`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2448`
+- 声明位置：`YamaEngine/Physics/CharacterControllerSystem.cs:2447`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Physics`
@@ -1829,14 +1829,14 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `Vector3 Position` | 2461 |  |
-| `Vector3 LookAt` | 2462 |  |
-| `float Yaw` | 2463 |  |
-| `float Pitch` | 2468 |  |
-| `float Distance` | 2473 |  |
-| `ThirdPersonFollowCamera(Vector3 initialPos)` | 2479 |  |
-| `void Update(Vector3 targetPos, float dt, Vector2 lookDelta)` | 2485 |  |
-| `Quaternion GetCameraRotation()` | 2503 |  |
+| `Vector3 Position` | 2460 |  |
+| `Vector3 LookAt` | 2461 |  |
+| `float Yaw` | 2462 |  |
+| `float Pitch` | 2467 |  |
+| `float Distance` | 2472 |  |
+| `ThirdPersonFollowCamera(Vector3 initialPos)` | 2478 |  |
+| `void Update(Vector3 targetPos, float dt, Vector2 lookDelta)` | 2484 |  |
+| `Quaternion GetCameraRotation()` | 2502 |  |
 
 ### 源文件 `YamaEngine/Physics/ClothDestructionSystem.cs`
 

@@ -26,7 +26,6 @@ namespace YamaEngine.Editor.Panels
     public sealed class OutlinerPanel : EditorPanel
     {
         private string _search = string.Empty;
-        private bool _showHidden = true;
         private SceneObject _dragObject;
         private SceneObject _renameTarget;
         private string _renameText = string.Empty;

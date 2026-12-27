@@ -232,3 +232,36 @@ run 601 的 10 条全部 CS0414。按第 10/11 批口径：无低风险接回点
 第 13 批后累计 **13 批 / 129 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误），
 含 1 处真实功能接回（查询缓存失效）。注解上限 10 条/run、日志正文 403，
 剩余总量仍不静态估计；继续按 run 推进，不提前宣告清零。
+
+## 第 14 批（run 609）：真接回一个公共事件，其余登记
+
+### D1 真接回：`AssetDatabase.OnAssetUpdated`
+
+run 609 报 `AssetDatabase.OnAssetUpdated` 为 CS0414（公共事件只在 `Dispose()`
+里被置 null，从未触发）。这不是可删除的私有残留，而是公共 API 的语义缺口：
+`RegisterAsset` 重新登记**已存在的 Guid** 本应算"更新"，却一直触发
+`OnAssetImported`，`OnAssetUpdated` 永远不会被调用。
+
+本轮在 `RegisterAsset` 内以 `_assetsByGuid.ContainsKey(guid)` 判定
+`isUpdate`：更新路径触发 `OnAssetUpdated`，新登记路径仍触发 `OnAssetImported`。
+事件进入真实业务链，公共 API 得到兑现而非删除。
+
+### D2 其余 9 条（全 CS0414）
+
+| 位置（run 609 行号） | 字段 | 剩余缺口（登记） |
+| --- | --- | --- |
+| `Input/InputActionMapReal.cs:412` | `MultiTapInteraction._lastTapTime` | 双击间隔时间戳两处写 0，从未读；间隔判定走 `_elapsedSinceLastTap` |
+| `Network/NetworkTransportReal.cs:1425` | `PacketLossSimulator._reorderDelay` | 重排延迟写 0，从未读；丢包/重排模拟未接 |
+| `Core/SerializationSystem.cs:407` | `VersionedSerializer._nextTypeId` | 自动类型 id 分配未接（`RegisterType` 由调用方显式传 id） |
+| `UI/UmgWidgetSystem.cs:1576` | `UmgRenderer._rootSig` | 根签名未创建/绑定；UMG GPU 渲染路径未接线 |
+| `UI/WidgetSystem.cs:190` | `_mouseInViewport` | 视口内鼠标标志写 true 从未读 |
+| `Editor/Panels/OutlinerPanel.cs:29` | `_showHidden` | 大纲面板隐藏项开关未接 UI 逻辑 |
+| `Vulkan/VulkanSyncManager.cs:503` | `SubmitInfoBuilder._useTimeline` | 提交构建器 timeline 开关未读（同名但另有在用的 `VulkanTimelineSemaphore._useTimeline`，未动） |
+| `Physics/CharacterControllerSystem.cs:2216` | `AICharacterController._jumpCheckDistance` | AI 跳跃检查距离未读 |
+| `Gameplay/NPCDialogSystem.cs:906` | `DialogEngine._disposed` | Dispose 写标志从未读，同方法仍有其它清理语句；删除后无空方法 |
+
+## 进度口径（更新）
+
+第 14 批后累计 **14 批 / 139 条**云端逐条实证警告已处置（另修 1 条自我引入的编译错误），
+含 **2 处真实功能接回**（查询缓存失效、OnAssetUpdated 事件）。注解上限 10 条/run、
+日志正文 403，剩余总量仍不静态估计；继续按 run 推进，不提前宣告清零。

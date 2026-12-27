@@ -4066,7 +4066,7 @@
    "ret": "void",
    "name": "YamaEngine.UI.WidgetTree.Clear#0",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   },
@@ -4078,7 +4078,7 @@
    "ret": "void",
    "name": "YamaEngine.UI.WidgetTree.MarkLayoutDirty#1",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   },
@@ -4090,7 +4090,7 @@
    "ret": "List<WidgetBase>",
    "name": "YamaEngine.UI.WidgetTree.GetSortedRoots#2",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   },
@@ -4102,7 +4102,7 @@
    "ret": "int",
    "name": "YamaEngine.UI.WidgetTree.GetTotalWidgetCount#3",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   },
@@ -4114,7 +4114,7 @@
    "ret": "WidgetBase",
    "name": "YamaEngine.UI.WidgetTree.FindWidgetByName#4",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   },
@@ -4126,7 +4126,7 @@
    "ret": "void",
    "name": "YamaEngine.UI.WidgetTree.UpdateLayout#5",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   },
@@ -4138,7 +4138,7 @@
    "ret": "void",
    "name": "YamaEngine.UI.WidgetSystem.Initialize#6",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   },
@@ -4150,7 +4150,7 @@
    "ret": "CanvasPanel",
    "name": "YamaEngine.UI.WidgetSystem.CreateCanvas#7",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   },
@@ -4162,7 +4162,7 @@
    "ret": "void",
    "name": "YamaEngine.UI.WidgetSystem.RemoveCanvas#8",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   },
@@ -4174,7 +4174,7 @@
    "ret": "List<CanvasPanel>",
    "name": "YamaEngine.UI.WidgetSystem.GetCanvases#9",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   },
@@ -4186,7 +4186,7 @@
    "ret": "void",
    "name": "YamaEngine.UI.WidgetSystem.FocusNextWidget#10",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   },
@@ -4198,7 +4198,7 @@
    "ret": "void",
    "name": "YamaEngine.UI.WidgetSystem.FocusPreviousWidget#11",
    "file": "YamaEngine/UI/WidgetSystem.cs",
-   "lines": 682,
+   "lines": 680,
    "domain": "UI",
    "candidates": 29
   }

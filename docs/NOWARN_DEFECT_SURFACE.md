@@ -284,3 +284,11 @@ run 594 又是 10 条 CS0169，但首次出现**不能用删除处置**的字段
 - 尝试直接下载 run/job 日志以一次拿到全部警告：run logs 与 job logs 端点均 403，
   故仍只能按 10 条/run 的 check-run annotations 逐批取证。
 - 累计 **13 批 / 129 条**云端实证警告处置 + 1 条编译错误修复。
+
+## 追加 14：第 14 批（run 609）
+
+- **真接回**：`AssetDatabase.OnAssetUpdated` 公共事件从未触发（只在 Dispose 置 null），
+  `RegisterAsset` 重新登记已有 Guid 时改触发它、新登记仍触发 `OnAssetImported`。
+  公共 API 兑现而不是删除，事件进入真实业务链。
+- 其余 9 条 CS0414 删除并逐项登记 `docs/UNWIRED_SURFACE_LEDGER.md` 第 14 批表。
+- 累计 **14 批 / 139 条**云端实证警告处置 + 1 条编译错误修复，含 2 处真实功能接回。

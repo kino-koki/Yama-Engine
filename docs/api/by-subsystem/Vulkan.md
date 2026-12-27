@@ -11,7 +11,7 @@
 | 类型声明 | 250 |
 | 公开/受保护成员 | 2152 |
 | 带 XML/行注释的类型 | 138 |
-| 源码行数（含注释与空行） | 20819 |
+| 源码行数（含注释与空行） | 20818 |
 | 涉及命名空间 | 2 |
 
 ---
@@ -4592,7 +4592,7 @@
 
 ### 源文件 `YamaEngine/Vulkan/VulkanSyncManager.cs`
 
-该文件 1131 行；下列 18 个类型声明。
+该文件 1130 行；下列 18 个类型声明。
 文件级 using（9）：`Silk.NET.Vulkan`, `Silk.NET.Vulkan.Buffer = Buffer`, `Silk.NET.Vulkan.Semaphore = Semaphore`, `System`, `System.Collections.Generic`, `System.Diagnostics`, `System.Runtime.CompilerServices`, `System.Runtime.InteropServices`, `System.Threading`
 
 #### `YamaEngine.Vulkan.FenceCreateFlagsExt`
@@ -4752,19 +4752,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `SubmitInfoBuilder AddWaitSemaphore(Semaphore sem, PipelineStageFlags stage)` | 505 |  |
-| `SubmitInfoBuilder AddWaitTimeline(Semaphore sem, PipelineStageFlags stage, ulong value)` | 512 |  |
-| `SubmitInfoBuilder AddSignalSemaphore(Semaphore sem)` | 521 |  |
-| `SubmitInfoBuilder AddSignalTimeline(Semaphore sem, ulong value)` | 527 |  |
-| `SubmitInfoBuilder AddCommandBuffer(CommandBuffer cmd)` | 535 |  |
-| `SubmitInfoBuilder AddCommandBuffers(CommandBuffer[] cmds)` | 541 |  |
-| `SubmitInfo Build()` | 547 |  |
-| `void Clear()` | 564 |  |
+| `SubmitInfoBuilder AddWaitSemaphore(Semaphore sem, PipelineStageFlags stage)` | 504 |  |
+| `SubmitInfoBuilder AddWaitTimeline(Semaphore sem, PipelineStageFlags stage, ulong value)` | 511 |  |
+| `SubmitInfoBuilder AddSignalSemaphore(Semaphore sem)` | 520 |  |
+| `SubmitInfoBuilder AddSignalTimeline(Semaphore sem, ulong value)` | 526 |  |
+| `SubmitInfoBuilder AddCommandBuffer(CommandBuffer cmd)` | 534 |  |
+| `SubmitInfoBuilder AddCommandBuffers(CommandBuffer[] cmds)` | 540 |  |
+| `SubmitInfo Build()` | 546 |  |
+| `void Clear()` | 563 |  |
 
 #### `YamaEngine.Vulkan.VulkanSyncManager`
 
 - 类别：`public unsafe class`
-- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:583`
+- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:582`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：28
 - 命名空间：`YamaEngine.Vulkan`
@@ -4772,39 +4772,39 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `bool HasTimelineSemaphore` | 594 |  |
-| `ref SyncManagerStats Stats` | 595 |  |
-| `VulkanSyncManager(Vk vk, Device device, bool useTimeline = false)` | 597 |  |
-| `void InitFramesInFlight(int framesInFlight)` | 607 | summary>初始化帧内同步 (frames in flight)。</summary> |
-| `Fence GetCurrentFrameFence()` | 615 | summary>获取当前帧 fence。</summary> |
-| `bool WaitForCurrentFrame(ulong timeoutNs = 1_000_000_000)` | 618 | summary>等待当前帧 fence (上一帧完成)。</summary> |
-| `bool WaitForAllFrames(ulong timeoutNs = 1_000_000_000)` | 628 | summary>等待所有帧。</summary> |
-| `void OnFrameSubmitted()` | 634 | summary>帧提交后调用。</summary> |
-| `Semaphore GetImageAvailableSemaphore()` | 641 | summary>获取 swapchain image available semaphore。</summary> |
-| `Semaphore GetRenderFinishedSemaphore()` | 645 | summary>获取 swapchain render finished semaphore。</summary> |
-| `Semaphore GetImageAvailableSemaphore(int frame)` | 649 | summary>获取 swapchain image available semaphore (指定帧)。</summary> |
-| `Semaphore GetRenderFinishedSemaphore(int frame)` | 653 | summary>获取 swapchain render finished semaphore (指定帧)。</summary> |
-| `Fence AcquireFence(bool signaled = false)` | 657 | summary>单独获取一个 fence (临时用)。</summary> |
-| `void ReleaseFence(Fence fence)` | 665 | summary>释放临时 fence。</summary> |
-| `bool WaitFence(Fence fence, ulong timeoutNs = 1_000_000_000)` | 672 | summary>等待单个 fence。</summary> |
-| `bool WaitFences(Fence[] fences, ulong timeoutNs = 1_000_000_000)` | 681 | summary>等待多个 fence。</summary> |
-| `int WaitAnyFence(Fence[] fences, ulong timeoutNs = 1_000_000_000)` | 690 | summary>等待任一 fence。</summary> |
-| `bool IsFenceSignaled(Fence fence)` | 699 | summary>查询 fence 是否 signaled。</summary> |
-| `void ResetFence(Fence fence)` | 702 | summary>重置 fence。</summary> |
-| `void ResetFences(Fence[] fences)` | 705 | summary>重置多个 fence。</summary> |
-| `Semaphore AcquireSemaphore()` | 708 | summary>单独获取一个 semaphore。</summary> |
-| `void ReleaseSemaphore(Semaphore sem)` | 716 | summary>释放 semaphore。</summary> |
-| `ulong QueryTimelineSemaphore(Semaphore sem)` | 723 | summary>查询 timeline semaphore 当前值。</summary> |
-| `bool WaitTimelineSemaphore(Semaphore sem, ulong value, ulong timeoutNs = 1_000_000_000)` | 727 | summary>等待 timeline semaphore 到指定值。</summary> |
-| `void SignalTimelineSemaphore(Semaphore sem, ulong value)` | 736 | summary>CPU 端 signal timeline semaphore。</summary> |
-| `SubmitInfoBuilder CreateSubmitBuilder()` | 740 | summary>创建 submit info builder。</summary> |
-| `SyncManagerStats GetStats()` | 743 | summary>获取统计。</summary> |
-| `void Dispose()` | 752 |  |
+| `bool HasTimelineSemaphore` | 593 |  |
+| `ref SyncManagerStats Stats` | 594 |  |
+| `VulkanSyncManager(Vk vk, Device device, bool useTimeline = false)` | 596 |  |
+| `void InitFramesInFlight(int framesInFlight)` | 606 | summary>初始化帧内同步 (frames in flight)。</summary> |
+| `Fence GetCurrentFrameFence()` | 614 | summary>获取当前帧 fence。</summary> |
+| `bool WaitForCurrentFrame(ulong timeoutNs = 1_000_000_000)` | 617 | summary>等待当前帧 fence (上一帧完成)。</summary> |
+| `bool WaitForAllFrames(ulong timeoutNs = 1_000_000_000)` | 627 | summary>等待所有帧。</summary> |
+| `void OnFrameSubmitted()` | 633 | summary>帧提交后调用。</summary> |
+| `Semaphore GetImageAvailableSemaphore()` | 640 | summary>获取 swapchain image available semaphore。</summary> |
+| `Semaphore GetRenderFinishedSemaphore()` | 644 | summary>获取 swapchain render finished semaphore。</summary> |
+| `Semaphore GetImageAvailableSemaphore(int frame)` | 648 | summary>获取 swapchain image available semaphore (指定帧)。</summary> |
+| `Semaphore GetRenderFinishedSemaphore(int frame)` | 652 | summary>获取 swapchain render finished semaphore (指定帧)。</summary> |
+| `Fence AcquireFence(bool signaled = false)` | 656 | summary>单独获取一个 fence (临时用)。</summary> |
+| `void ReleaseFence(Fence fence)` | 664 | summary>释放临时 fence。</summary> |
+| `bool WaitFence(Fence fence, ulong timeoutNs = 1_000_000_000)` | 671 | summary>等待单个 fence。</summary> |
+| `bool WaitFences(Fence[] fences, ulong timeoutNs = 1_000_000_000)` | 680 | summary>等待多个 fence。</summary> |
+| `int WaitAnyFence(Fence[] fences, ulong timeoutNs = 1_000_000_000)` | 689 | summary>等待任一 fence。</summary> |
+| `bool IsFenceSignaled(Fence fence)` | 698 | summary>查询 fence 是否 signaled。</summary> |
+| `void ResetFence(Fence fence)` | 701 | summary>重置 fence。</summary> |
+| `void ResetFences(Fence[] fences)` | 704 | summary>重置多个 fence。</summary> |
+| `Semaphore AcquireSemaphore()` | 707 | summary>单独获取一个 semaphore。</summary> |
+| `void ReleaseSemaphore(Semaphore sem)` | 715 | summary>释放 semaphore。</summary> |
+| `ulong QueryTimelineSemaphore(Semaphore sem)` | 722 | summary>查询 timeline semaphore 当前值。</summary> |
+| `bool WaitTimelineSemaphore(Semaphore sem, ulong value, ulong timeoutNs = 1_000_000_000)` | 726 | summary>等待 timeline semaphore 到指定值。</summary> |
+| `void SignalTimelineSemaphore(Semaphore sem, ulong value)` | 735 | summary>CPU 端 signal timeline semaphore。</summary> |
+| `SubmitInfoBuilder CreateSubmitBuilder()` | 739 | summary>创建 submit info builder。</summary> |
+| `SyncManagerStats GetStats()` | 742 | summary>获取统计。</summary> |
+| `void Dispose()` | 751 |  |
 
 #### `YamaEngine.Vulkan.BarrierHelper`
 
 - 类别：`public unsafe class`
-- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:766`
+- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:765`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：8
 - 命名空间：`YamaEngine.Vulkan`
@@ -4812,19 +4812,19 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static MemoryBarrier HostToDevice()` | 769 | summary>通用 host->device barrier。</summary> |
-| `static MemoryBarrier DeviceToHost()` | 778 | summary>通用 device->host barrier。</summary> |
-| `static BufferMemoryBarrier VertexBufferRead(Buffer buf, ulong offset, ulong size)` | 787 | summary>顶点缓冲写入->顶点着色器读。</summary> |
-| `static ImageMemoryBarrier TextureRead(Image img, ImageSubresourceRange range)` | 801 | summary>贴图写入->shader 读。</summary> |
-| `static ImageMemoryBarrier RenderTargetToInput(Image img, ImageSubresourceRange range)` | 816 | summary>渲染目标->shader 读 (input attachment)。</summary> |
-| `static ImageMemoryBarrier DepthWriteToRead(Image img, ImageSubresourceRange range)` | 831 | summary>深度写入->深度读。</summary> |
-| `static ImageMemoryBarrier UndefinedToColorAttachment(Image img, ImageSubresourceRange range)` | 846 | summary>未定义布局->渲染目标。</summary> |
-| `static ImageMemoryBarrier ColorAttachmentToPresent(Image img, ImageSubresourceRange range)` | 861 | summary>渲染目标->present。</summary> |
+| `static MemoryBarrier HostToDevice()` | 768 | summary>通用 host->device barrier。</summary> |
+| `static MemoryBarrier DeviceToHost()` | 777 | summary>通用 device->host barrier。</summary> |
+| `static BufferMemoryBarrier VertexBufferRead(Buffer buf, ulong offset, ulong size)` | 786 | summary>顶点缓冲写入->顶点着色器读。</summary> |
+| `static ImageMemoryBarrier TextureRead(Image img, ImageSubresourceRange range)` | 800 | summary>贴图写入->shader 读。</summary> |
+| `static ImageMemoryBarrier RenderTargetToInput(Image img, ImageSubresourceRange range)` | 815 | summary>渲染目标->shader 读 (input attachment)。</summary> |
+| `static ImageMemoryBarrier DepthWriteToRead(Image img, ImageSubresourceRange range)` | 830 | summary>深度写入->深度读。</summary> |
+| `static ImageMemoryBarrier UndefinedToColorAttachment(Image img, ImageSubresourceRange range)` | 845 | summary>未定义布局->渲染目标。</summary> |
+| `static ImageMemoryBarrier ColorAttachmentToPresent(Image img, ImageSubresourceRange range)` | 860 | summary>渲染目标->present。</summary> |
 
 #### `YamaEngine.Vulkan.VulkanEventManager`
 
 - 类别：`public unsafe class`
-- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:884`
+- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:883`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：7
 - 命名空间：`YamaEngine.Vulkan`
@@ -4832,18 +4832,18 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `VulkanEventManager(Vk vk, Device device)` | 892 |  |
-| `Event Acquire()` | 898 |  |
-| `void Release(Event ev)` | 922 |  |
-| `bool IsSet(Event ev)` | 930 |  |
-| `void Set(Event ev)` | 932 |  |
-| `void Reset(Event ev)` | 933 |  |
-| `void Dispose()` | 935 |  |
+| `VulkanEventManager(Vk vk, Device device)` | 891 |  |
+| `Event Acquire()` | 897 |  |
+| `void Release(Event ev)` | 921 |  |
+| `bool IsSet(Event ev)` | 929 |  |
+| `void Set(Event ev)` | 931 |  |
+| `void Reset(Event ev)` | 932 |  |
+| `void Dispose()` | 934 |  |
 
 #### `YamaEngine.Vulkan.SyncStrategy`
 
 - 类别：`public enum`
-- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:952`
+- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:951`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：0
 - 命名空间：`YamaEngine.Vulkan`
@@ -4852,7 +4852,7 @@
 #### `YamaEngine.Vulkan.SyncConfig`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:965`
+- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:964`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Vulkan`
@@ -4860,31 +4860,31 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `SyncStrategy Strategy` | 967 |  |
-| `int FramesInFlight` | 968 |  |
-| `bool UseTimelineSemaphore` | 969 |  |
-| `ulong DefaultTimeoutNs` | 970 |  |
-| `bool EnableEventSync` | 971 |  |
+| `SyncStrategy Strategy` | 966 |  |
+| `int FramesInFlight` | 967 |  |
+| `bool UseTimelineSemaphore` | 968 |  |
+| `ulong DefaultTimeoutNs` | 969 |  |
+| `bool EnableEventSync` | 970 |  |
 
 #### `YamaEngine.Vulkan.SyncMonitor`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:978`
+- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:977`
 - 继承/泛型尾缀：`: IDisposable`
 - 公开/受保护成员：4
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `event Action<SyncManagerStats> OnStatsUpdated` | 987 |  |
-| `SyncMonitor(VulkanSyncManager mgr, TimeSpan? interval = null)` | 989 |  |
-| `SyncManagerStats[] GetHistory()` | 1009 |  |
-| `void Dispose()` | 1014 |  |
+| `event Action<SyncManagerStats> OnStatsUpdated` | 986 |  |
+| `SyncMonitor(VulkanSyncManager mgr, TimeSpan? interval = null)` | 988 |  |
+| `SyncManagerStats[] GetHistory()` | 1008 |  |
+| `void Dispose()` | 1013 |  |
 
 #### `YamaEngine.Vulkan.SyncDebugger`
 
 - 类别：`public sealed class`
-- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:1026`
+- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:1025`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：6
 - 命名空间：`YamaEngine.Vulkan`
@@ -4892,37 +4892,37 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `SyncDebugger(VulkanSyncManager mgr)` | 1033 |  |
-| `void TickFrame(long frame)` | 1038 |  |
-| `void TrackFenceAcquire(Fence f)` | 1040 |  |
-| `void TrackFenceRelease(Fence f)` | 1045 |  |
-| `void CheckForLeaks(long maxFrames = 5)` | 1051 | summary>检查是否有 fence 泄漏 (持有时间过长)。</summary> |
-| `string Dump()` | 1066 | summary>dump 当前状态。</summary> |
+| `SyncDebugger(VulkanSyncManager mgr)` | 1032 |  |
+| `void TickFrame(long frame)` | 1037 |  |
+| `void TrackFenceAcquire(Fence f)` | 1039 |  |
+| `void TrackFenceRelease(Fence f)` | 1044 |  |
+| `void CheckForLeaks(long maxFrames = 5)` | 1050 | summary>检查是否有 fence 泄漏 (持有时间过长)。</summary> |
+| `string Dump()` | 1065 | summary>dump 当前状态。</summary> |
 
 #### `YamaEngine.Vulkan.SyncManagerVersion`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:1079`
+- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:1078`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：2
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `const string Version = "1.0.0"` | 1081 |  |
-| `const string Description = "YamaEngine Vulkan Sync Manager (fence/semaphore/event/timeline)"` | 1082 |  |
+| `const string Version = "1.0.0"` | 1080 |  |
+| `const string Description = "YamaEngine Vulkan Sync Manager (fence/semaphore/event/timeline)"` | 1081 |  |
 
 #### `YamaEngine.Vulkan.SyncManagerTestStub`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:1118`
+- 声明位置：`YamaEngine/Vulkan/VulkanSyncManager.cs:1117`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：3
 - 命名空间：`YamaEngine.Vulkan`
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static ulong TestTimeoutMsToNs(ulong ms)` | 1120 |  |
-| `static ulong TestTimeoutSecToNs(ulong sec)` | 1121 |  |
-| `static bool TestFenceFrameIndex(int current, int fif, int expected)` | 1123 |  |
+| `static ulong TestTimeoutMsToNs(ulong ms)` | 1119 |  |
+| `static ulong TestTimeoutSecToNs(ulong sec)` | 1120 |  |
+| `static bool TestFenceFrameIndex(int current, int fif, int expected)` | 1122 |  |
 

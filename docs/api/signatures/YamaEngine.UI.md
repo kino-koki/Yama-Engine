@@ -49,8 +49,8 @@
 | `AddStatic` | `RigidBodyWorld` | `void AddStatic(PhysicsBody2D body)` | `YamaEngine/UI/RigidBody2D.cs` | 250 |
 | `AddStop` | `ColorRamp` | `void AddStop(float t, Vector4 color)` | `YamaEngine/UI/CPUParticles2D.cs` | 50 |
 | `AddTile` | `TileSet` | `void AddTile(Tile tile)` | `YamaEngine/UI/TileMap.cs` | 55 |
-| `AddToViewport` | `UmgRoot` | `Widget AddToViewport(Widget widget)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1958 |
-| `AddToViewport` | `WidgetSystem` | `WidgetBase AddToViewport(WidgetBase widget)` | `YamaEngine/UI/WidgetSystem.cs` | 255 |
+| `AddToViewport` | `UmgRoot` | `Widget AddToViewport(Widget widget)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1957 |
+| `AddToViewport` | `WidgetSystem` | `WidgetBase AddToViewport(WidgetBase widget)` | `YamaEngine/UI/WidgetSystem.cs` | 254 |
 | `AddTrack` | `WidgetAnimation` | `WidgetAnimation AddTrack(AnimationTrackType type, float from, float to, float start, float dur, EasingType ease = EasingType.EaseInOut)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1310 |
 | `Advance` | `FontGlyph` | `float Advance` | `YamaEngine/UI/UIRendererReal.cs` | 607 |
 | `Advance` | `GlyphInfo` | `float Advance` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1431 |
@@ -131,7 +131,7 @@
 | `BarColor` | `ProgressBarWidget` | `Color BarColor = Color.Blue` | `YamaEngine/UI/UmgWidgetSystem.cs` | 696 |
 | `BarColor` | `SliderWidget` | `Color BarColor = Color.Blue` | `YamaEngine/UI/UmgWidgetSystem.cs` | 782 |
 | `BaseDPI` | `DPIScale` | `const float BaseDPI = 96f` | `YamaEngine/UI/UIRendererReal.cs` | 88 |
-| `BaseDPI` | `DPIScaler` | `const float BaseDPI = 96f` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1879 |
+| `BaseDPI` | `DPIScaler` | `const float BaseDPI = 96f` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1878 |
 | `BaseSize` | `SDFFontAtlas` | `float BaseSize = 32f` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1397 |
 | `Baseline` | `FontAtlas` | `float Baseline = 12f` | `YamaEngine/UI/UIRendererReal.cs` | 645 |
 | `Batches` | `UIBatchManager` | `List<UIBatch> Batches` | `YamaEngine/UI/UIRendererReal.cs` | 1371 |
@@ -143,7 +143,7 @@
 | `BeginFrame` | `CanvasRenderer` | `void BeginFrame()` | `YamaEngine/UI/CanvasRenderer.cs` | 155 |
 | `BeginFrame` | `UIBatchManager` | `void BeginFrame()` | `YamaEngine/UI/UIRendererReal.cs` | 1374 |
 | `BeginPlay` | `WidgetBase` | `void BeginPlay()` | `YamaEngine/UI/WidgetBase.cs` | 238 |
-| `Bindings` | `UmgRoot` | `BindingManager Bindings` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1929 |
+| `Bindings` | `UmgRoot` | `BindingManager Bindings` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1928 |
 | `Bitmap` | `FontGlyph` | `byte[]? Bitmap` | `YamaEngine/UI/UIRendererReal.cs` | 610 |
 | `BitmapHeight` | `FontGlyph` | `int BitmapHeight` | `YamaEngine/UI/UIRendererReal.cs` | 614 |
 | `BitmapWidth` | `FontGlyph` | `int BitmapWidth` | `YamaEngine/UI/UIRendererReal.cs` | 613 |
@@ -249,7 +249,7 @@
 | `ClearCurrent` | `Camera2D` | `static void ClearCurrent()` | `YamaEngine/UI/Sprite2D.cs` | 437 |
 | `ClearDirty` | `ShaderMaterial` | `void ClearDirty()` | `YamaEngine/UI/ShaderMaterial.cs` | 159 |
 | `ClearDrawCommands` | `CanvasItem2D` | `void ClearDrawCommands()` | `YamaEngine/UI/Node2D.cs` | 124 |
-| `ClearFocus` | `WidgetSystem` | `void ClearFocus()` | `YamaEngine/UI/WidgetSystem.cs` | 293 |
+| `ClearFocus` | `WidgetSystem` | `void ClearFocus()` | `YamaEngine/UI/WidgetSystem.cs` | 292 |
 | `ClearLayer` | `TileMap` | `void ClearLayer(int layer)` | `YamaEngine/UI/TileMap.cs` | 121 |
 | `ClearPointSolid` | `Navigation2D` | `void ClearPointSolid(int x, int y)` | `YamaEngine/UI/Navigation2D.cs` | 55 |
 | `ClearShaderParameters` | `ShaderMaterial` | `void ClearShaderParameters()` | `YamaEngine/UI/ShaderMaterial.cs` | 139 |
@@ -326,7 +326,7 @@
 | `ContentHeight` | `ScrollBoxWidget` | `float ContentHeight` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1122 |
 | `ContentHeight` | `ScrollDirection` | `float ContentHeight` | `YamaEngine/UI/WidgetPanels.cs` | 551 |
 | `ContentWidth` | `ScrollDirection` | `float ContentWidth` | `YamaEngine/UI/WidgetPanels.cs` | 550 |
-| `Context` | `UmgRenderer` | `UmgPaintContext Context` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1584 |
+| `Context` | `UmgRenderer` | `UmgPaintContext Context` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1583 |
 | `ControlChildHeight` | `HorizontalLayoutGroup` | `bool ControlChildHeight = true` | `YamaEngine/UI/UILayoutReal.cs` | 743 |
 | `ControlChildHeight` | `VerticalLayoutGroup` | `bool ControlChildHeight` | `YamaEngine/UI/UILayoutReal.cs` | 599 |
 | `ControlChildWidth` | `HorizontalLayoutGroup` | `bool ControlChildWidth` | `YamaEngine/UI/UILayoutReal.cs` | 746 |
@@ -345,7 +345,7 @@
 | `Count` | `BindingManager` | `int Count` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1276 |
 | `Count` | `CanvasLayerStack` | `int Count` | `YamaEngine/UI/CanvasLayer.cs` | 164 |
 | `Count` | `Navigation2D` | `int Count` | `YamaEngine/UI/Navigation2D.cs` | 195 |
-| `CreateCanvas` | `WidgetSystem` | `CanvasPanel CreateCanvas(string name = "Canvas")` | `YamaEngine/UI/WidgetSystem.cs` | 226 |
+| `CreateCanvas` | `WidgetSystem` | `CanvasPanel CreateCanvas(string name = "Canvas")` | `YamaEngine/UI/WidgetSystem.cs` | 225 |
 | `CreateGrid` | `AdvancedUILayoutSolver` | `static AdvancedUILayoutSolver CreateGrid(float width, float height, int columns, int rows)` | `YamaEngine/UI/AdvancedRuntimeUI.cs` | 52 |
 | `CreateTween` | `TweenFactory` | `Tween CreateTween()` | `YamaEngine/UI/Tween.cs` | 461 |
 | `Current` | `Camera2D` | `static Camera2D? Current` | `YamaEngine/UI/Sprite2D.cs` | 434 |
@@ -353,7 +353,7 @@
 | `CurrentClip` | `UmgPaintContext` | `Vector4 CurrentClip` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1558 |
 | `CurrentClipRect` | `PaintContext` | `Rectangle CurrentClipRect` | `YamaEngine/UI/WidgetBase.cs` | 52 |
 | `CurrentDPI` | `DPIScale` | `float CurrentDPI` | `YamaEngine/UI/UIRendererReal.cs` | 91 |
-| `CurrentDPI` | `DPIScaler` | `static float CurrentDPI = 96f` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1881 |
+| `CurrentDPI` | `DPIScaler` | `static float CurrentDPI = 96f` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1880 |
 | `CurrentOpacity` | `CanvasRenderer` | `float CurrentOpacity` | `YamaEngine/UI/CanvasRenderer.cs` | 136 |
 | `CurrentOpacity` | `PaintContext` | `float CurrentOpacity` | `YamaEngine/UI/WidgetBase.cs` | 51 |
 | `CurrentOpacity` | `UmgPaintContext` | `float CurrentOpacity = 1f` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1532 |
@@ -384,23 +384,23 @@
 | `DisabledTexture` | `Button` | `string DisabledTexture` | `YamaEngine/UI/WidgetControls.cs` | 214 |
 | `DispatchCharInput` | `WidgetEventSystem` | `bool DispatchCharInput(char c)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 357 |
 | `DispatchKeyDown` | `WidgetEventSystem` | `bool DispatchKeyDown(int keyCode)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 349 |
-| `DispatchKeyDown` | `WidgetSystem` | `void DispatchKeyDown(InputKey key)` | `YamaEngine/UI/WidgetSystem.cs` | 513 |
-| `DispatchKeyUp` | `WidgetSystem` | `void DispatchKeyUp(InputKey key)` | `YamaEngine/UI/WidgetSystem.cs` | 527 |
+| `DispatchKeyDown` | `WidgetSystem` | `void DispatchKeyDown(InputKey key)` | `YamaEngine/UI/WidgetSystem.cs` | 511 |
+| `DispatchKeyUp` | `WidgetSystem` | `void DispatchKeyUp(InputKey key)` | `YamaEngine/UI/WidgetSystem.cs` | 525 |
 | `DispatchMouseDown` | `WidgetEventSystem` | `bool DispatchMouseDown(Widget root, Vector2 mousePos, MouseButton button)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 262 |
-| `DispatchMouseDown` | `WidgetSystem` | `void DispatchMouseDown(MouseButton button, Vector2 screenPosition)` | `YamaEngine/UI/WidgetSystem.cs` | 408 |
+| `DispatchMouseDown` | `WidgetSystem` | `void DispatchMouseDown(MouseButton button, Vector2 screenPosition)` | `YamaEngine/UI/WidgetSystem.cs` | 407 |
 | `DispatchMouseMove` | `WidgetEventSystem` | `void DispatchMouseMove(Widget root, Vector2 mousePos)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 306 |
-| `DispatchMouseMove` | `WidgetSystem` | `void DispatchMouseMove(Vector2 screenPosition)` | `YamaEngine/UI/WidgetSystem.cs` | 456 |
+| `DispatchMouseMove` | `WidgetSystem` | `void DispatchMouseMove(Vector2 screenPosition)` | `YamaEngine/UI/WidgetSystem.cs` | 455 |
 | `DispatchMouseUp` | `WidgetEventSystem` | `bool DispatchMouseUp(Widget root, Vector2 mousePos, MouseButton button)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 286 |
-| `DispatchMouseUp` | `WidgetSystem` | `void DispatchMouseUp(MouseButton button, Vector2 screenPosition)` | `YamaEngine/UI/WidgetSystem.cs` | 427 |
+| `DispatchMouseUp` | `WidgetSystem` | `void DispatchMouseUp(MouseButton button, Vector2 screenPosition)` | `YamaEngine/UI/WidgetSystem.cs` | 426 |
 | `DispatchMouseWheel` | `WidgetEventSystem` | `void DispatchMouseWheel(Widget root, Vector2 mousePos, float delta)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 341 |
-| `DispatchMouseWheel` | `WidgetSystem` | `void DispatchMouseWheel(Vector2 screenPosition, float delta)` | `YamaEngine/UI/WidgetSystem.cs` | 501 |
-| `DispatchTextInput` | `WidgetSystem` | `void DispatchTextInput(char c)` | `YamaEngine/UI/WidgetSystem.cs` | 533 |
-| `DispatchTouchDown` | `WidgetSystem` | `void DispatchTouchDown(int touchId, Vector2 position)` | `YamaEngine/UI/WidgetSystem.cs` | 539 |
-| `DispatchTouchMove` | `WidgetSystem` | `void DispatchTouchMove(int touchId, Vector2 position)` | `YamaEngine/UI/WidgetSystem.cs` | 549 |
-| `DispatchTouchUp` | `WidgetSystem` | `void DispatchTouchUp(int touchId, Vector2 position)` | `YamaEngine/UI/WidgetSystem.cs` | 544 |
+| `DispatchMouseWheel` | `WidgetSystem` | `void DispatchMouseWheel(Vector2 screenPosition, float delta)` | `YamaEngine/UI/WidgetSystem.cs` | 499 |
+| `DispatchTextInput` | `WidgetSystem` | `void DispatchTextInput(char c)` | `YamaEngine/UI/WidgetSystem.cs` | 531 |
+| `DispatchTouchDown` | `WidgetSystem` | `void DispatchTouchDown(int touchId, Vector2 position)` | `YamaEngine/UI/WidgetSystem.cs` | 537 |
+| `DispatchTouchMove` | `WidgetSystem` | `void DispatchTouchMove(int touchId, Vector2 position)` | `YamaEngine/UI/WidgetSystem.cs` | 547 |
+| `DispatchTouchUp` | `WidgetSystem` | `void DispatchTouchUp(int touchId, Vector2 position)` | `YamaEngine/UI/WidgetSystem.cs` | 542 |
 | `DisplayText` | `TextBox` | `string DisplayText` | `YamaEngine/UI/TextBox.cs` | 46 |
 | `Dispose` | `EcsUIBridge` | `void Dispose()` | `YamaEngine/UI/EcsUIBridge.cs` | 38 |
-| `Dispose` | `UmgRoot` | `void Dispose()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1955 |
+| `Dispose` | `UmgRoot` | `void Dispose()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1954 |
 | `Distance` | `HitTestResult` | `float Distance` | `YamaEngine/UI/WidgetSystem.cs` | 22 |
 | `Distribution` | `DistributionMode` | `DistributionMode Distribution` | `YamaEngine/UI/WidgetPanels.cs` | 113 |
 | `Done` | `TweenStep` | `bool Done` | `YamaEngine/UI/Tween.cs` | 89 |
@@ -413,8 +413,8 @@
 | `DragMove` | `WidgetBase` | `event Action<WidgetBase, Vector2>? DragMove` | `YamaEngine/UI/WidgetBase.cs` | 190 |
 | `DragStart` | `WidgetBase` | `event Action<WidgetBase, Vector2>? DragStart` | `YamaEngine/UI/WidgetBase.cs` | 189 |
 | `DrawArc` | `UIRendererReal` | `void DrawArc(float cx, float cy, float radius, float startAngle, float sweepAngle, int segments, float thickness, Vector4 color)` | `YamaEngine/UI/UIRendererReal.cs` | 1616 |
-| `DrawBrush` | `UmgRenderer` | `void DrawBrush(Vector2 pos, Vector2 size, SlateBrush brush)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1665 |
-| `DrawCallCount` | `UmgRenderer` | `int DrawCallCount` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1581 |
+| `DrawBrush` | `UmgRenderer` | `void DrawBrush(Vector2 pos, Vector2 size, SlateBrush brush)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1664 |
+| `DrawCallCount` | `UmgRenderer` | `int DrawCallCount` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1580 |
 | `DrawCircle` | `CanvasItemDrawExtensions` | `static DrawCommand DrawCircle(` | `YamaEngine/UI/CanvasItemDraw.cs` | 104 |
 | `DrawCircle` | `CanvasRenderer` | `void DrawCircle(Vector2 center, float radius, Vector4 color)` | `YamaEngine/UI/CanvasRenderer.cs` | 346 |
 | `DrawCircle` | `UIRendererReal` | `void DrawCircle(float cx, float cy, float radius, int segments, Vector4 color)` | `YamaEngine/UI/UIRendererReal.cs` | 1600 |
@@ -430,7 +430,7 @@
 | `DrawLine` | `UIRendererReal` | `void DrawLine(float x0, float y0, float x1, float y1, float thickness, Vector4 color)` | `YamaEngine/UI/UIRendererReal.cs` | 1624 |
 | `DrawLineCmd` | `DrawLineCmd` | `DrawLineCmd(Vector2 start, Vector2 end, Color color, float thickness = 1f)` | `YamaEngine/UI/CanvasRenderer.cs` | 73 |
 | `DrawNineSlice` | `CanvasRenderer` | `void DrawNineSlice(Vector2 position, Vector2 size, string textureName, Vector4 uvRegion, float margin, Color color)` | `YamaEngine/UI/CanvasRenderer.cs` | 308 |
-| `DrawNineSlice` | `UmgRenderer` | `void DrawNineSlice(Vector2 pos, Vector2 size, SlateBrush brush)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1713 |
+| `DrawNineSlice` | `UmgRenderer` | `void DrawNineSlice(Vector2 pos, Vector2 size, SlateBrush brush)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1712 |
 | `DrawPath` | `UIRendererReal` | `void DrawPath(List<Vector2> points, float width, Vector4 color)` | `YamaEngine/UI/UIRendererReal.cs` | 1665 |
 | `DrawPill` | `CanvasRenderer` | `void DrawPill(float x, float y, float w, float h, Vector4 color)` | `YamaEngine/UI/CanvasRenderer.cs` | 352 |
 | `DrawPolygon` | `UIRendererReal` | `void DrawPolygon(List<Vector2> points, Vector4 color)` | `YamaEngine/UI/UIRendererReal.cs` | 1676 |
@@ -440,7 +440,7 @@
 | `DrawRect` | `CanvasRenderer` | `void DrawRect(float x, float y, float w, float h, Vector4 color)` | `YamaEngine/UI/CanvasRenderer.cs` | 334 |
 | `DrawRect` | `CanvasRenderer` | `void DrawRect(float x, float y, float w, float h, Vector4 color, float cornerRadius)` | `YamaEngine/UI/CanvasRenderer.cs` | 338 |
 | `DrawRect` | `UIRendererReal` | `void DrawRect(float x, float y, float w, float h, Vector4 color)` | `YamaEngine/UI/UIRendererReal.cs` | 1565 |
-| `DrawRect` | `UmgRenderer` | `void DrawRect(Vector2 pos, Vector2 size, Color color, float borderThickness, Color borderColor)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1625 |
+| `DrawRect` | `UmgRenderer` | `void DrawRect(Vector2 pos, Vector2 size, Color color, float borderThickness, Color borderColor)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1624 |
 | `DrawRectOutline` | `CanvasRenderer` | `void DrawRectOutline(float x, float y, float w, float h, Vector4 color, float thickness, float cornerRadius)` | `YamaEngine/UI/CanvasRenderer.cs` | 342 |
 | `DrawRoundedRect` | `UIRendererReal` | `void DrawRoundedRect(float x, float y, float w, float h, float radius, int cornerSegments, Vector4 color)` | `YamaEngine/UI/UIRendererReal.cs` | 1592 |
 | `DrawScale` | `SlateBrush` | `Vector2 DrawScale = Vector2.One` | `YamaEngine/UI/UmgWidgetSystem.cs` | 89 |
@@ -449,7 +449,7 @@
 | `DrawText` | `CanvasRenderer` | `void DrawText(string text, float x, float y, Vector4 color, float fontSize)` | `YamaEngine/UI/CanvasRenderer.cs` | 356 |
 | `DrawText` | `UIRendererReal` | `void DrawText(string text, string fontName, float x, float y, float size, Vector4 color,` | `YamaEngine/UI/UIRendererReal.cs` | 1632 |
 | `DrawText` | `UIRendererReal` | `void DrawText(string text, float x, float y, float size, Vector4 color,` | `YamaEngine/UI/UIRendererReal.cs` | 1656 |
-| `DrawText` | `UmgRenderer` | `void DrawText(Vector2 pos, Vector2 size, string text, SlateFontInfo font, Color color,` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1776 |
+| `DrawText` | `UmgRenderer` | `void DrawText(Vector2 pos, Vector2 size, string text, SlateFontInfo font, Color color,` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1775 |
 | `DrawTextCmd` | `DrawTextCmd` | `DrawTextCmd(string text, Vector2 pos, Color color, float fontSize = 14f, string fontName = "Default")` | `YamaEngine/UI/CanvasRenderer.cs` | 88 |
 | `DrawTextWrapped` | `CanvasRenderer` | `void DrawTextWrapped(string text, Vector2 position, Color color, float maxWidth, float fontSize = 14f, string fontName = "Default")` | `YamaEngine/UI/CanvasRenderer.cs` | 272 |
 | `DrawTexture` | `CanvasRenderer` | `void DrawTexture(Vector2 position, Vector2 size, string textureName, Vector4 uvRegion, Color color)` | `YamaEngine/UI/CanvasRenderer.cs` | 300 |
@@ -486,7 +486,7 @@
 | `EraseCell` | `TileMap` | `void EraseCell(int layer, Vector2I coords)` | `YamaEngine/UI/TileMap.cs` | 118 |
 | `Error` | `GodotResourceLoader` | `string? Error` | `YamaEngine/UI/GodotResourceLoader.cs` | 106 |
 | `Evaluate` | `WidgetEasing` | `static float Evaluate(EasingType type, float t)` | `YamaEngine/UI/WidgetAnimation.cs` | 53 |
-| `Events` | `UmgRoot` | `WidgetEventSystem Events` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1927 |
+| `Events` | `UmgRoot` | `WidgetEventSystem Events` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1926 |
 | `Explosiveness` | `CPUParticles2D` | `float Explosiveness` | `YamaEngine/UI/CPUParticles2D.cs` | 105 |
 | `FillColor` | `ProgressBar` | `Color FillColor` | `YamaEngine/UI/WidgetControls.cs` | 973 |
 | `FillColor` | `Slider` | `Color FillColor` | `YamaEngine/UI/WidgetControls.cs` | 854 |
@@ -508,11 +508,11 @@
 | `FlipH` | `Sprite2D` | `bool FlipH` | `YamaEngine/UI/Sprite2D.cs` | 33 |
 | `FlipV` | `Sprite2D` | `bool FlipV` | `YamaEngine/UI/Sprite2D.cs` | 36 |
 | `FloorNormal` | `KinematicBody2D` | `Vector2 FloorNormal` | `YamaEngine/UI/KinematicBody2D.cs` | 79 |
-| `Flush` | `UmgRenderer` | `void Flush(RHIViewport viewport)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1811 |
+| `Flush` | `UmgRenderer` | `void Flush(RHIViewport viewport)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1810 |
 | `FocusGained` | `WidgetBase` | `event Action<WidgetBase>? FocusGained` | `YamaEngine/UI/WidgetBase.cs` | 195 |
 | `FocusLost` | `WidgetBase` | `event Action<WidgetBase>? FocusLost` | `YamaEngine/UI/WidgetBase.cs` | 196 |
-| `FocusNextWidget` | `WidgetSystem` | `void FocusNextWidget()` | `YamaEngine/UI/WidgetSystem.cs` | 304 |
-| `FocusPreviousWidget` | `WidgetSystem` | `void FocusPreviousWidget()` | `YamaEngine/UI/WidgetSystem.cs` | 315 |
+| `FocusNextWidget` | `WidgetSystem` | `void FocusNextWidget()` | `YamaEngine/UI/WidgetSystem.cs` | 303 |
+| `FocusPreviousWidget` | `WidgetSystem` | `void FocusPreviousWidget()` | `YamaEngine/UI/WidgetSystem.cs` | 314 |
 | `FocusedWidget` | `WidgetEventSystem` | `Widget? FocusedWidget` | `YamaEngine/UI/UmgWidgetSystem.cs` | 259 |
 | `FocusedWidget` | `WidgetSystem` | `WidgetBase FocusedWidget` | `YamaEngine/UI/WidgetSystem.cs` | 179 |
 | `FollowViewportEnabled` | `CanvasLayerReal` | `bool FollowViewportEnabled` | `YamaEngine/UI/CanvasLayer.cs` | 76 |
@@ -559,7 +559,7 @@
 | `GetBatch` | `UIBatchManager` | `UIBatch GetBatch(int materialId, int textureId, string texName, int blend, bool transparent)` | `YamaEngine/UI/UIRendererReal.cs` | 1383 |
 | `GetCachedRefCount` | `GodotResourceLoader` | `int GetCachedRefCount(string path)` | `YamaEngine/UI/GodotResourceLoader.cs` | 150 |
 | `GetCanvas` | `EcsUIBridge` | `CanvasPanelWidget? GetCanvas(int entityId)` | `YamaEngine/UI/EcsUIBridge.cs` | 252 |
-| `GetCanvases` | `WidgetSystem` | `List<CanvasPanel> GetCanvases()` | `YamaEngine/UI/WidgetSystem.cs` | 241 |
+| `GetCanvases` | `WidgetSystem` | `List<CanvasPanel> GetCanvases()` | `YamaEngine/UI/WidgetSystem.cs` | 240 |
 | `GetCell` | `TileMap` | `int GetCell(int layer, Vector2I coords)` | `YamaEngine/UI/TileMap.cs` | 111 |
 | `GetCenter` | `Camera2D` | `Vector2 GetCenter()` | `YamaEngine/UI/Sprite2D.cs` | 440 |
 | `GetCenterGlobal` | `Sprite2D` | `Vector2 GetCenterGlobal()` | `YamaEngine/UI/Sprite2D.cs` | 47 |
@@ -603,8 +603,8 @@
 | `GetSlideCount` | `KinematicBody2D` | `int GetSlideCount` | `YamaEngine/UI/KinematicBody2D.cs` | 199 |
 | `GetSortedRoots` | `WidgetTree` | `List<WidgetBase> GetSortedRoots()` | `YamaEngine/UI/WidgetSystem.cs` | 91 |
 | `GetStats` | `UIRendererReal` | `string GetStats()` | `YamaEngine/UI/UIRendererReal.cs` | 1687 |
-| `GetStats` | `WidgetSystem` | `string GetStats()` | `YamaEngine/UI/WidgetSystem.cs` | 676 |
-| `GetStatsSummary` | `UmgRoot` | `string GetStatsSummary()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2019 |
+| `GetStats` | `WidgetSystem` | `string GetStats()` | `YamaEngine/UI/WidgetSystem.cs` | 674 |
+| `GetStatsSummary` | `UmgRoot` | `string GetStatsSummary()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2018 |
 | `GetTargetPosition` | `Camera2D` | `Vector2 GetTargetPosition()` | `YamaEngine/UI/Sprite2D.cs` | 391 |
 | `GetText` | `YamaClipboard` | `static string GetText()` | `YamaEngine/UI/TextBox.cs` | 24 |
 | `GetTile` | `TileSet` | `Tile? GetTile(int id)` | `YamaEngine/UI/TileMap.cs` | 58 |
@@ -637,7 +637,7 @@
 | `HalfWidth` | `Camera2D` | `float HalfWidth` | `YamaEngine/UI/Sprite2D.cs` | 470 |
 | `HalfWidth` | `RectangleShape2D` | `float HalfWidth` | `YamaEngine/UI/Area2D.cs` | 54 |
 | `HandleCharInput` | `InputFieldWidget` | `override void HandleCharInput(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 861 |
-| `HandleCharInput` | `UmgRoot` | `bool HandleCharInput(char c)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2016 |
+| `HandleCharInput` | `UmgRoot` | `bool HandleCharInput(char c)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2015 |
 | `HandleCharInput` | `Widget` | `virtual void HandleCharInput(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 516 |
 | `HandleClick` | `ButtonWidget` | `override void HandleClick(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1000 |
 | `HandleClick` | `CheckBoxWidget` | `override void HandleClick(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 745 |
@@ -648,25 +648,25 @@
 | `HandleFocusLost` | `Widget` | `virtual void HandleFocusLost(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 518 |
 | `HandleFocusReceived` | `Widget` | `virtual void HandleFocusReceived(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 517 |
 | `HandleKeyDown` | `InputFieldWidget` | `override void HandleKeyDown(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 870 |
-| `HandleKeyDown` | `UmgRoot` | `bool HandleKeyDown(int keyCode)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2015 |
+| `HandleKeyDown` | `UmgRoot` | `bool HandleKeyDown(int keyCode)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2014 |
 | `HandleKeyDown` | `Widget` | `virtual void HandleKeyDown(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 515 |
 | `HandleMouseDown` | `ButtonWidget` | `override void HandleMouseDown(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 998 |
 | `HandleMouseDown` | `SliderWidget` | `override void HandleMouseDown(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 788 |
-| `HandleMouseDown` | `UmgRoot` | `bool HandleMouseDown(Vector2 pos, MouseButton button)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2011 |
+| `HandleMouseDown` | `UmgRoot` | `bool HandleMouseDown(Vector2 pos, MouseButton button)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2010 |
 | `HandleMouseDown` | `Widget` | `virtual void HandleMouseDown(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 508 |
 | `HandleMouseEnter` | `ButtonWidget` | `override void HandleMouseEnter(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 996 |
 | `HandleMouseEnter` | `Widget` | `virtual void HandleMouseEnter(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 512 |
 | `HandleMouseLeave` | `ButtonWidget` | `override void HandleMouseLeave(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 997 |
 | `HandleMouseLeave` | `Widget` | `virtual void HandleMouseLeave(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 513 |
 | `HandleMouseMove` | `SliderWidget` | `override void HandleMouseMove(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 795 |
-| `HandleMouseMove` | `UmgRoot` | `void HandleMouseMove(Vector2 pos)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2013 |
+| `HandleMouseMove` | `UmgRoot` | `void HandleMouseMove(Vector2 pos)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2012 |
 | `HandleMouseMove` | `Widget` | `virtual void HandleMouseMove(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 511 |
 | `HandleMouseUp` | `ButtonWidget` | `override void HandleMouseUp(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 999 |
 | `HandleMouseUp` | `SliderWidget` | `override void HandleMouseUp(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 794 |
-| `HandleMouseUp` | `UmgRoot` | `bool HandleMouseUp(Vector2 pos, MouseButton button)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2012 |
+| `HandleMouseUp` | `UmgRoot` | `bool HandleMouseUp(Vector2 pos, MouseButton button)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2011 |
 | `HandleMouseUp` | `Widget` | `virtual void HandleMouseUp(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 509 |
 | `HandleMouseWheel` | `ScrollBoxWidget` | `override void HandleMouseWheel(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1128 |
-| `HandleMouseWheel` | `UmgRoot` | `void HandleMouseWheel(Vector2 pos, float delta)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2014 |
+| `HandleMouseWheel` | `UmgRoot` | `void HandleMouseWheel(Vector2 pos, float delta)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2013 |
 | `HandleMouseWheel` | `Widget` | `virtual void HandleMouseWheel(WidgetEventArgs e)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 514 |
 | `HandleSize` | `SliderWidget` | `float HandleSize = 12f` | `YamaEngine/UI/UmgWidgetSystem.cs` | 784 |
 | `HasAnimation` | `SpriteFrames` | `bool HasAnimation(string name)` | `YamaEngine/UI/Sprite2D.cs` | 114 |
@@ -690,7 +690,7 @@
 | `Height` | `UIRect` | `float X, Y, Width, Height` | `YamaEngine/UI/UILayoutReal.cs` | 64 |
 | `Height` | `WidgetBase` | `float Height` | `YamaEngine/UI/WidgetBase.cs` | 133 |
 | `HitTest` | `WidgetEventSystem` | `Widget? HitTest(Widget widget, Vector2 point)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 377 |
-| `HitTest` | `WidgetSystem` | `HitTestResult HitTest(Vector2 screenPosition, WidgetBase root = null)` | `YamaEngine/UI/WidgetSystem.cs` | 350 |
+| `HitTest` | `WidgetSystem` | `HitTestResult HitTest(Vector2 screenPosition, WidgetBase root = null)` | `YamaEngine/UI/WidgetSystem.cs` | 349 |
 | `HitTestResult` | `HitTestResult` | `HitTestResult(WidgetBase widget, Vector2 localPos, float distance = 0)` | `YamaEngine/UI/WidgetSystem.cs` | 28 |
 | `Horizontal` | `Alignment` | `float Horizontal` | `YamaEngine/UI/UmgWidgetSystem.cs` | 198 |
 | `HorizontalAlignment` | `TextBlock` | `HAlign HorizontalAlignment` | `YamaEngine/UI/WidgetControls.cs` | 30 |
@@ -728,10 +728,10 @@
 | `Inflate` | `Rectangle` | `Rectangle Inflate(float dx, float dy)` | `YamaEngine/UI/WidgetBase.cs` | 554 |
 | `InitialVelocityMax` | `CPUParticles2D` | `float InitialVelocityMax` | `YamaEngine/UI/CPUParticles2D.cs` | 115 |
 | `InitialVelocityMin` | `CPUParticles2D` | `float InitialVelocityMin` | `YamaEngine/UI/CPUParticles2D.cs` | 114 |
-| `Initialize` | `UmgRenderer` | `void Initialize(RHIDevice device, RHICommandList cmdList)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1592 |
-| `Initialize` | `UmgRoot` | `void Initialize(RHIDevice device, int width, int height)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1943 |
+| `Initialize` | `UmgRenderer` | `void Initialize(RHIDevice device, RHICommandList cmdList)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1591 |
+| `Initialize` | `UmgRoot` | `void Initialize(RHIDevice device, int width, int height)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1942 |
 | `Initialize` | `WidgetBase` | `void Initialize()` | `YamaEngine/UI/WidgetBase.cs` | 228 |
-| `Initialize` | `WidgetSystem` | `void Initialize(float viewportWidth, float viewportHeight)` | `YamaEngine/UI/WidgetSystem.cs` | 214 |
+| `Initialize` | `WidgetSystem` | `void Initialize(float viewportWidth, float viewportHeight)` | `YamaEngine/UI/WidgetSystem.cs` | 213 |
 | `InsertFrame` | `SpriteFrames` | `SpriteFrames InsertFrame(string name, int index, Rect2 region, float duration = 0.1f)` | `YamaEngine/UI/Sprite2D.cs` | 178 |
 | `InsertText` | `EditableTextBox` | `void InsertText(string text)` | `YamaEngine/UI/WidgetControls.cs` | 758 |
 | `Instance` | `WidgetSystem` | `static WidgetSystem Instance` | `YamaEngine/UI/WidgetSystem.cs` | 170 |
@@ -946,7 +946,7 @@
 | `OffsetRight` | `WidgetBase` | `float OffsetRight` | `YamaEngine/UI/WidgetBase.cs` | 153 |
 | `OffsetTop` | `WidgetBase` | `float OffsetTop` | `YamaEngine/UI/WidgetBase.cs` | 152 |
 | `On` | `AdvancedUIEventRouter` | `void On(string id, UIEventPhase phase, Action<UIEvent> handler)` | `YamaEngine/UI/AdvancedRuntimeUI.cs` | 253 |
-| `OnAnyClick` | `WidgetSystem` | `event Action<WidgetBase, MouseButton> OnAnyClick` | `YamaEngine/UI/WidgetSystem.cs` | 202 |
+| `OnAnyClick` | `WidgetSystem` | `event Action<WidgetBase, MouseButton> OnAnyClick` | `YamaEngine/UI/WidgetSystem.cs` | 201 |
 | `OnBeginPlay` | `WidgetBase` | `virtual void OnBeginPlay()` | `YamaEngine/UI/WidgetBase.cs` | 213 |
 | `OnCheckChanged` | `CheckBoxWidget` | `event Action<bool>? OnCheckChanged` | `YamaEngine/UI/UmgWidgetSystem.cs` | 743 |
 | `OnCheckStateChanged` | `CheckBox` | `event Action<CheckBoxState> OnCheckStateChanged` | `YamaEngine/UI/WidgetControls.cs` | 1104 |
@@ -966,7 +966,7 @@
 | `OnDraw` | `TextBox` | `void OnDraw(CanvasRenderer cr)` | `YamaEngine/UI/TextBox.cs` | 48 |
 | `OnDraw` | `Toggle` | `void OnDraw(CanvasRenderer cr)` | `YamaEngine/UI/ProgressBar.cs` | 12 |
 | `OnEndPlay` | `WidgetBase` | `virtual void OnEndPlay()` | `YamaEngine/UI/WidgetBase.cs` | 216 |
-| `OnFocusChanged` | `WidgetSystem` | `event Action<WidgetBase> OnFocusChanged` | `YamaEngine/UI/WidgetSystem.cs` | 203 |
+| `OnFocusChanged` | `WidgetSystem` | `event Action<WidgetBase> OnFocusChanged` | `YamaEngine/UI/WidgetSystem.cs` | 202 |
 | `OnFocusGained` | `EditableTextBox` | `override void OnFocusGained()` | `YamaEngine/UI/WidgetControls.cs` | 623 |
 | `OnFocusGained` | `WidgetBase` | `virtual void OnFocusGained()` | `YamaEngine/UI/WidgetBase.cs` | 462 |
 | `OnFocusLost` | `EditableTextBox` | `override void OnFocusLost()` | `YamaEngine/UI/WidgetControls.cs` | 630 |
@@ -1025,7 +1025,7 @@
 | `OnPressed` | `Button` | `event Action<Button> OnPressed` | `YamaEngine/UI/WidgetControls.cs` | 230 |
 | `OnPropertyChanged` | `UserWidget` | `virtual void OnPropertyChanged(string name, object value)` | `YamaEngine/UI/WidgetControls.cs` | 1413 |
 | `OnReleased` | `Button` | `event Action<Button> OnReleased` | `YamaEngine/UI/WidgetControls.cs` | 231 |
-| `OnResize` | `UmgRoot` | `void OnResize(int width, int height)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1950 |
+| `OnResize` | `UmgRoot` | `void OnResize(int width, int height)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1949 |
 | `OnScroll` | `ScrollDirection` | `override void OnScroll(float delta)` | `YamaEngine/UI/WidgetPanels.cs` | 688 |
 | `OnScroll` | `Slider` | `override void OnScroll(float delta)` | `YamaEngine/UI/WidgetControls.cs` | 898 |
 | `OnScroll` | `WidgetBase` | `virtual void OnScroll(float delta)` | `YamaEngine/UI/WidgetBase.cs` | 470 |
@@ -1115,18 +1115,18 @@
 | `Play` | `AnimatedSprite2D` | `void Play(string anim)` | `YamaEngine/UI/Sprite2D.cs` | 269 |
 | `Play` | `WidgetAnimation` | `void Play()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1316 |
 | `Play` | `WidgetAnimationPlayer` | `void Play(string name, bool loop = false)` | `YamaEngine/UI/WidgetAnimation.cs` | 198 |
-| `PlayAnimation` | `UmgRoot` | `WidgetAnimation PlayAnimation(WidgetAnimation anim)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1969 |
+| `PlayAnimation` | `UmgRoot` | `WidgetAnimation PlayAnimation(WidgetAnimation anim)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1968 |
 | `Points` | `DrawCommand` | `List<Vector2> Points` | `YamaEngine/UI/CanvasItemDraw.cs` | 59 |
 | `Pop` | `Navigation2D` | `int Pop()` | `YamaEngine/UI/Navigation2D.cs` | 222 |
 | `PopClip` | `CanvasRenderer` | `void PopClip()` | `YamaEngine/UI/CanvasRenderer.cs` | 212 |
 | `PopClip` | `PaintContext` | `void PopClip()` | `YamaEngine/UI/WidgetBase.cs` | 76 |
 | `PopClip` | `UmgPaintContext` | `void PopClip()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1556 |
-| `PopClip` | `UmgRenderer` | `void PopClip()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1589 |
+| `PopClip` | `UmgRenderer` | `void PopClip()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1588 |
 | `PopClipRect` | `UIRendererReal` | `void PopClipRect()` | `YamaEngine/UI/UIRendererReal.cs` | 1553 |
 | `PopOpacity` | `CanvasRenderer` | `void PopOpacity()` | `YamaEngine/UI/CanvasRenderer.cs` | 186 |
 | `PopOpacity` | `PaintContext` | `void PopOpacity()` | `YamaEngine/UI/WidgetBase.cs` | 87 |
 | `PopOpacity` | `UmgPaintContext` | `void PopOpacity()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1541 |
-| `PopOpacity` | `UmgRenderer` | `void PopOpacity()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1587 |
+| `PopOpacity` | `UmgRenderer` | `void PopOpacity()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1586 |
 | `PopTransform` | `CanvasRenderer` | `void PopTransform()` | `YamaEngine/UI/CanvasRenderer.cs` | 226 |
 | `Position` | `ClipRect` | `Vector2 Position` | `YamaEngine/UI/CanvasItemClip.cs` | 35 |
 | `Position` | `DrawImageCmd` | `Vector2 Position` | `YamaEngine/UI/CanvasRenderer.cs` | 97 |
@@ -1160,12 +1160,12 @@
 | `PushClip` | `CanvasRenderer` | `void PushClip(Rectangle rect)` | `YamaEngine/UI/CanvasRenderer.cs` | 194 |
 | `PushClip` | `PaintContext` | `void PushClip(Rectangle rect)` | `YamaEngine/UI/WidgetBase.cs` | 59 |
 | `PushClip` | `UmgPaintContext` | `void PushClip(Vector2 pos, Vector2 size)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1545 |
-| `PushClip` | `UmgRenderer` | `void PushClip(Vector2 pos, Vector2 size)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1588 |
+| `PushClip` | `UmgRenderer` | `void PushClip(Vector2 pos, Vector2 size)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1587 |
 | `PushClipRect` | `UIRendererReal` | `void PushClipRect(float x, float y, float w, float h)` | `YamaEngine/UI/UIRendererReal.cs` | 1542 |
 | `PushOpacity` | `CanvasRenderer` | `void PushOpacity(float opacity)` | `YamaEngine/UI/CanvasRenderer.cs` | 179 |
 | `PushOpacity` | `PaintContext` | `void PushOpacity(float opacity)` | `YamaEngine/UI/WidgetBase.cs` | 81 |
 | `PushOpacity` | `UmgPaintContext` | `void PushOpacity(float opacity)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1536 |
-| `PushOpacity` | `UmgRenderer` | `void PushOpacity(float o)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1586 |
+| `PushOpacity` | `UmgRenderer` | `void PushOpacity(float o)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1585 |
 | `PushTransform` | `CanvasRenderer` | `void PushTransform(Matrix4x4 transform)` | `YamaEngine/UI/CanvasRenderer.cs` | 220 |
 | `RGBA` | `WidgetKeyframe` | `Vector4 Value;       // Position/Scale 用 XYZ，Opacity 用 X，Color 用 RGBA` | `YamaEngine/UI/WidgetAnimation.cs` | 111 |
 | `Radius` | `CapsuleShape2D` | `float Radius` | `YamaEngine/UI/Area2D.cs` | 73 |
@@ -1195,7 +1195,7 @@
 | `RemoveArea` | `Area2DWorld` | `bool RemoveArea(Area2D area)` | `YamaEngine/UI/Area2D.cs` | 189 |
 | `RemoveBody` | `PhysicsWorld` | `bool RemoveBody(PhysicsBody2D body)` | `YamaEngine/UI/KinematicBody2D.cs` | 227 |
 | `RemoveBody` | `RigidBodyWorld` | `void RemoveBody(RigidBody2D body)` | `YamaEngine/UI/RigidBody2D.cs` | 248 |
-| `RemoveCanvas` | `WidgetSystem` | `void RemoveCanvas(CanvasPanel canvas)` | `YamaEngine/UI/WidgetSystem.cs` | 235 |
+| `RemoveCanvas` | `WidgetSystem` | `void RemoveCanvas(CanvasPanel canvas)` | `YamaEngine/UI/WidgetSystem.cs` | 234 |
 | `RemoveChild` | `CanvasItem2D` | `bool RemoveChild(CanvasItem2D child)` | `YamaEngine/UI/Node2D.cs` | 75 |
 | `RemoveChild` | `CanvasLayerReal` | `void RemoveChild(RectTransform child)` | `YamaEngine/UI/CanvasLayer.cs` | 111 |
 | `RemoveChild` | `PanelWidget` | `virtual bool RemoveChild(Widget child)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 561 |
@@ -1203,16 +1203,16 @@
 | `RemoveChild` | `WidgetBase` | `virtual bool RemoveChild(WidgetBase child)` | `YamaEngine/UI/WidgetBase.cs` | 280 |
 | `RemoveFrame` | `SpriteFrames` | `void RemoveFrame(string name, int index)` | `YamaEngine/UI/Sprite2D.cs` | 188 |
 | `RemoveFromParent` | `WidgetBase` | `void RemoveFromParent()` | `YamaEngine/UI/WidgetBase.cs` | 302 |
-| `RemoveFromViewport` | `UmgRoot` | `bool RemoveFromViewport(Widget widget)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1966 |
-| `RemoveFromViewport` | `WidgetSystem` | `bool RemoveFromViewport(WidgetBase widget)` | `YamaEngine/UI/WidgetSystem.cs` | 269 |
+| `RemoveFromViewport` | `UmgRoot` | `bool RemoveFromViewport(Widget widget)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1965 |
+| `RemoveFromViewport` | `WidgetSystem` | `bool RemoveFromViewport(WidgetBase widget)` | `YamaEngine/UI/WidgetSystem.cs` | 268 |
 | `RemoveLayer` | `CanvasLayerStack` | `bool RemoveLayer(CanvasLayerReal layer)` | `YamaEngine/UI/CanvasLayer.cs` | 181 |
 | `RemoveLayer` | `ParallaxBackground` | `bool RemoveLayer(ParallaxLayer layer)` | `YamaEngine/UI/Parallax2D.cs` | 116 |
 | `RemoveRoot` | `WidgetTree` | `bool RemoveRoot(WidgetBase widget)` | `YamaEngine/UI/WidgetSystem.cs` | 65 |
 | `RemoveShaderParameter` | `ShaderMaterial` | `bool RemoveShaderParameter(string name)` | `YamaEngine/UI/ShaderMaterial.cs` | 131 |
 | `RemoveStatic` | `RigidBodyWorld` | `void RemoveStatic(PhysicsBody2D body)` | `YamaEngine/UI/RigidBody2D.cs` | 255 |
 | `RemoveTile` | `TileSet` | `bool RemoveTile(int id)` | `YamaEngine/UI/TileMap.cs` | 61 |
-| `Render` | `UmgRoot` | `void Render(RHIViewport viewport)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2004 |
-| `Render` | `WidgetSystem` | `void Render()` | `YamaEngine/UI/WidgetSystem.cs` | 589 |
+| `Render` | `UmgRoot` | `void Render(RHIViewport viewport)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 2003 |
+| `Render` | `WidgetSystem` | `void Render()` | `YamaEngine/UI/WidgetSystem.cs` | 587 |
 | `RenderGlyph` | `GlyphRenderer` | `void RenderGlyph(char ch, FontAtlas font, Vector2 pos, float size, Vector4 color)` | `YamaEngine/UI/UIRendererReal.cs` | 1055 |
 | `RenderMode` | `UILayoutEngine` | `UICanvasRenderMode RenderMode = UICanvasRenderMode.ScreenSpaceOverlay` | `YamaEngine/UI/UILayoutReal.cs` | 415 |
 | `RenderOpacity` | `Widget` | `float RenderOpacity = 1f` | `YamaEngine/UI/UmgWidgetSystem.cs` | 436 |
@@ -1221,7 +1221,7 @@
 | `RenderTransformScale` | `Widget` | `Vector2 RenderTransformScale = Vector2.One` | `YamaEngine/UI/UmgWidgetSystem.cs` | 439 |
 | `RenderTransformTranslation` | `Widget` | `Vector2 RenderTransformTranslation = Vector2.Zero` | `YamaEngine/UI/UmgWidgetSystem.cs` | 438 |
 | `Renderer` | `PaintContext` | `CanvasRenderer Renderer` | `YamaEngine/UI/WidgetBase.cs` | 48 |
-| `Renderer` | `UmgRoot` | `UmgRenderer Renderer` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1931 |
+| `Renderer` | `UmgRoot` | `UmgRenderer Renderer` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1930 |
 | `Renderer` | `WidgetSystem` | `CanvasRenderer Renderer` | `YamaEngine/UI/WidgetSystem.cs` | 175 |
 | `Reset` | `RectTransform` | `void Reset()` | `YamaEngine/UI/UILayoutReal.cs` | 357 |
 | `Resolve` | `AdvancedStyleSheet` | `Dictionary<string, string> Resolve(string element, IEnumerable<string> classes, UIInteractionState state)` | `YamaEngine/UI/AdvancedRuntimeUI.cs` | 152 |
@@ -1243,7 +1243,7 @@
 | `Right` | `UIRect` | `float Right` | `YamaEngine/UI/UILayoutReal.cs` | 74 |
 | `RightToLeft` | `GridLayoutGroup` | `bool RightToLeft` | `YamaEngine/UI/UILayoutReal.cs` | 868 |
 | `RigidBody2D` | `RigidBody2D` | `RigidBody2D(string name = "RigidBody2D") : base(name)` | `YamaEngine/UI/RigidBody2D.cs` | 98 |
-| `RootWidget` | `UmgRoot` | `PanelWidget RootWidget` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1917 |
+| `RootWidget` | `UmgRoot` | `PanelWidget RootWidget` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1916 |
 | `Roots` | `SceneTree2D` | `List<Node2D> Roots` | `YamaEngine/UI/Node2D.cs` | 256 |
 | `Roots` | `WidgetTree` | `IReadOnlyList<WidgetBase> Roots` | `YamaEngine/UI/WidgetSystem.cs` | 47 |
 | `Rotation` | `CanvasLayerReal` | `float Rotation` | `YamaEngine/UI/CanvasLayer.cs` | 70 |
@@ -1259,19 +1259,19 @@
 | `Save` | `ResourceSaver` | `void Save(Resource resource, string path, IResourceStorageBackend backend)` | `YamaEngine/UI/ResourceSaver.cs` | 91 |
 | `Scale` | `CanvasLayerReal` | `Vector2 Scale` | `YamaEngine/UI/CanvasLayer.cs` | 73 |
 | `Scale` | `DPIScale` | `float Scale` | `YamaEngine/UI/UIRendererReal.cs` | 85 |
-| `Scale` | `DPIScaler` | `static float Scale(float pixels)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1898 |
-| `Scale` | `DPIScaler` | `static Vector2 Scale(Vector2 pixels)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1899 |
+| `Scale` | `DPIScaler` | `static float Scale(float pixels)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1897 |
+| `Scale` | `DPIScaler` | `static Vector2 Scale(Vector2 pixels)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1898 |
 | `Scale` | `LayoutGeometry` | `float Scale` | `YamaEngine/UI/UmgWidgetSystem.cs` | 215 |
 | `Scale` | `Node2D` | `Vector2 Scale` | `YamaEngine/UI/Node2D.cs` | 163 |
 | `Scale` | `WidgetBase` | `Vector2 Scale` | `YamaEngine/UI/WidgetBase.cs` | 121 |
-| `ScaleFactor` | `DPIScaler` | `static float ScaleFactor` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1886 |
+| `ScaleFactor` | `DPIScaler` | `static float ScaleFactor` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1885 |
 | `ScaleFactor` | `UILayoutEngine` | `float ScaleFactor = 1f` | `YamaEngine/UI/UILayoutReal.cs` | 427 |
-| `ScaleFontSize` | `DPIScaler` | `static float ScaleFontSize(float size)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1900 |
+| `ScaleFontSize` | `DPIScaler` | `static float ScaleFontSize(float size)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1899 |
 | `ScaleMatrix` | `DPIScale` | `Matrix3x2 ScaleMatrix` | `YamaEngine/UI/UIRendererReal.cs` | 112 |
 | `ScaleRect` | `DPIScale` | `(float x, float y, float w, float h) ScaleRect(float x, float y, float w, float h)` | `YamaEngine/UI/UIRendererReal.cs` | 115 |
 | `ScalerMode` | `UILayoutEngine` | `CanvasScalerMode ScalerMode = CanvasScalerMode.ConstantPixelSize` | `YamaEngine/UI/UILayoutReal.cs` | 424 |
 | `ScreenOffset` | `ParallaxLayer` | `Vector2 ScreenOffset` | `YamaEngine/UI/Parallax2D.cs` | 40 |
-| `ScreenToWidgetLocal` | `WidgetSystem` | `Vector2 ScreenToWidgetLocal(WidgetBase widget, Vector2 screenPos)` | `YamaEngine/UI/WidgetSystem.cs` | 394 |
+| `ScreenToWidgetLocal` | `WidgetSystem` | `Vector2 ScreenToWidgetLocal(WidgetBase widget, Vector2 screenPos)` | `YamaEngine/UI/WidgetSystem.cs` | 393 |
 | `ScreenToWorld` | `Camera2D` | `Vector2 ScreenToWorld(Vector2 screen)` | `YamaEngine/UI/Sprite2D.cs` | 455 |
 | `Scroll` | `WidgetBase` | `event Action<WidgetBase, float>? Scroll` | `YamaEngine/UI/WidgetBase.cs` | 197 |
 | `ScrollBarWidth` | `ScrollBoxWidget` | `float ScrollBarWidth = 10f` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1125 |
@@ -1311,18 +1311,18 @@
 | `SetClipRect` | `CanvasItemClipExtensions` | `static void SetClipRect(this CanvasItem2D item, ClipRect rect)` | `YamaEngine/UI/CanvasItemClip.cs` | 101 |
 | `SetColor` | `TextBlock` | `TextBlock SetColor(Color color)` | `YamaEngine/UI/WidgetControls.cs` | 54 |
 | `SetColumnSolid` | `Navigation2D` | `void SetColumnSolid(int x, int y0, int y1)` | `YamaEngine/UI/Navigation2D.cs` | 68 |
-| `SetDPI` | `DPIScaler` | `static void SetDPI(float dpi)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1903 |
+| `SetDPI` | `DPIScaler` | `static void SetDPI(float dpi)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1902 |
 | `SetDelay` | `Tween` | `Tween SetDelay(float delay)` | `YamaEngine/UI/Tween.cs` | 214 |
 | `SetDirty` | `RectTransform` | `void SetDirty()` | `YamaEngine/UI/UILayoutReal.cs` | 161 |
 | `SetFocus` | `TextBox` | `void SetFocus(bool focused = true)` | `YamaEngine/UI/TextBox.cs` | 110 |
 | `SetFocus` | `WidgetEventSystem` | `void SetFocus(Widget widget)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 365 |
-| `SetFocus` | `WidgetSystem` | `void SetFocus(WidgetBase widget)` | `YamaEngine/UI/WidgetSystem.cs` | 282 |
+| `SetFocus` | `WidgetSystem` | `void SetFocus(WidgetBase widget)` | `YamaEngine/UI/WidgetSystem.cs` | 281 |
 | `SetFontSize` | `TextBlock` | `TextBlock SetFontSize(float size)` | `YamaEngine/UI/WidgetControls.cs` | 53 |
 | `SetFrameRegion` | `SpriteFrames` | `void SetFrameRegion(string name, int index, Rect2 region)` | `YamaEngine/UI/Sprite2D.cs` | 198 |
 | `SetFromDPI` | `DPIScale` | `void SetFromDPI(float dpi)` | `YamaEngine/UI/UIRendererReal.cs` | 97 |
 | `SetLoop` | `SpriteFrames` | `void SetLoop(string name, bool loop)` | `YamaEngine/UI/Sprite2D.cs` | 153 |
 | `SetLoops` | `Tween` | `Tween SetLoops(int loops)` | `YamaEngine/UI/Tween.cs` | 223 |
-| `SetMousePosition` | `WidgetSystem` | `void SetMousePosition(Vector2 position)` | `YamaEngine/UI/WidgetSystem.cs` | 555 |
+| `SetMousePosition` | `WidgetSystem` | `void SetMousePosition(Vector2 position)` | `YamaEngine/UI/WidgetSystem.cs` | 553 |
 | `SetParallel` | `Tween` | `Tween SetParallel(bool parallel = true)` | `YamaEngine/UI/Tween.cs` | 185 |
 | `SetParent` | `CanvasItem2D` | `void SetParent(CanvasItem2D? newParent)` | `YamaEngine/UI/Node2D.cs` | 84 |
 | `SetParent` | `RectTransform` | `void SetParent(RectTransform? newParent)` | `YamaEngine/UI/UILayoutReal.cs` | 338 |
@@ -1337,7 +1337,7 @@
 | `SetTopLeftAnchor` | `RectTransform` | `void SetTopLeftAnchor()` | `YamaEngine/UI/UILayoutReal.cs` | 386 |
 | `SetTrans` | `Tween` | `Tween SetTrans(TweenTransition trans, TweenEase ease)` | `YamaEngine/UI/Tween.cs` | 203 |
 | `SetVariable` | `AdvancedStyleSheet` | `AdvancedStyleSheet SetVariable(string name, string value)` | `YamaEngine/UI/AdvancedRuntimeUI.cs` | 132 |
-| `SetViewportSize` | `WidgetSystem` | `void SetViewportSize(float width, float height)` | `YamaEngine/UI/WidgetSystem.cs` | 657 |
+| `SetViewportSize` | `WidgetSystem` | `void SetViewportSize(float width, float height)` | `YamaEngine/UI/WidgetSystem.cs` | 655 |
 | `SetVisibilityRect` | `CanvasItemClipExtensions` | `static void SetVisibilityRect(this CanvasItem2D item, VisibilityRect rect)` | `YamaEngine/UI/CanvasItemClip.cs` | 110 |
 | `Shader` | `ShaderMaterial` | `Shader? Shader` | `YamaEngine/UI/ShaderMaterial.cs` | 85 |
 | `ShadowColor` | `TextBlock` | `Color ShadowColor` | `YamaEngine/UI/WidgetControls.cs` | 26 |
@@ -1417,7 +1417,7 @@
 | `Stretch` | `Image` | `ImageStretch Stretch` | `YamaEngine/UI/WidgetControls.cs` | 135 |
 | `StrokeRect` | `CanvasRenderer` | `void StrokeRect(Vector2 position, Vector2 size, Color color, float thickness = 1f, float cornerRadius = 0f)` | `YamaEngine/UI/CanvasRenderer.cs` | 248 |
 | `StrokeRectCmd` | `StrokeRectCmd` | `StrokeRectCmd(Vector2 pos, Vector2 size, Color color, float thickness = 1f, float cornerRadius = 0f)` | `YamaEngine/UI/CanvasRenderer.cs` | 61 |
-| `Style` | `UmgRoot` | `SlateStyle Style` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1933 |
+| `Style` | `UmgRoot` | `SlateStyle Style` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1932 |
 | `Tag` | `WidgetBase` | `object? Tag` | `YamaEngine/UI/WidgetBase.cs` | 108 |
 | `Target` | `Binding` | `Widget? Target` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1186 |
 | `Target` | `ContentSizeFitter` | `RectTransform Target` | `YamaEngine/UI/UILayoutReal.cs` | 974 |
@@ -1484,7 +1484,7 @@
 | `Tick` | `ScrollDirection` | `override void Tick(float deltaTime)` | `YamaEngine/UI/WidgetPanels.cs` | 762 |
 | `Tick` | `SizeBox` | `override void Tick(float deltaTime)` | `YamaEngine/UI/WidgetPanels.cs` | 920 |
 | `Tick` | `SpaceMode` | `override void Tick(float deltaTime)` | `YamaEngine/UI/WidgetPanels.cs` | 58 |
-| `Tick` | `UmgRoot` | `void Tick(float dt)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1977 |
+| `Tick` | `UmgRoot` | `void Tick(float dt)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1976 |
 | `Tick` | `UnitType` | `override void Tick(float deltaTime)` | `YamaEngine/UI/WidgetPanels.cs` | 524 |
 | `Tick` | `VerticalBoxWidget` | `override void Tick(float dt)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1063 |
 | `Tick` | `Widget` | `virtual void Tick(float dt)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 522 |
@@ -1549,7 +1549,7 @@
 | `UIClipRect` | `UIClipRect` | `UIClipRect(float x, float y, float w, float h)` | `YamaEngine/UI/UIRendererReal.cs` | 1428 |
 | `UIEvent` | `UIEvent` | `UIEvent(string type, string targetId)` | `YamaEngine/UI/AdvancedRuntimeUI.cs` | 219 |
 | `UIRect` | `UIRect` | `UIRect(float x, float y, float w, float h)` | `YamaEngine/UI/UILayoutReal.cs` | 66 |
-| `UIScaleCurve` | `DPIScaler` | `static float UIScaleCurve = 1f` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1883 |
+| `UIScaleCurve` | `DPIScaler` | `static float UIScaleCurve = 1f` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1882 |
 | `UISimpleVertex` | `UISimpleVertex` | `UISimpleVertex(Vector2 pos, Vector2 uv, Vector4 color)` | `YamaEngine/UI/UIRendererReal.cs` | 60 |
 | `UIVertex` | `UIVertex` | `UIVertex(Vector2 pos, Vector2 uv, Vector4 color, byte fontChannel = 3)` | `YamaEngine/UI/UIRendererReal.cs` | 36 |
 | `UIVertex` | `UIVertex` | `UIVertex(Vector2 pos, Vector2 uv, Vector4 color)` | `YamaEngine/UI/UIRendererReal.cs` | 44 |
@@ -1558,7 +1558,7 @@
 | `UVMax` | `GlyphInfo` | `Vector2 UVMax` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1428 |
 | `UVMin` | `GlyphInfo` | `Vector2 UVMin` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1427 |
 | `UVRegion` | `Image` | `Vector4 UVRegion` | `YamaEngine/UI/WidgetControls.cs` | 137 |
-| `UmgRoot` | `UmgRoot` | `UmgRoot()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1937 |
+| `UmgRoot` | `UmgRoot` | `UmgRoot()` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1936 |
 | `UncheckedColor` | `CheckBox` | `Color UncheckedColor` | `YamaEngine/UI/WidgetControls.cs` | 1097 |
 | `Unhover` | `WidgetBase` | `event Action<WidgetBase>? Unhover` | `YamaEngine/UI/WidgetBase.cs` | 199 |
 | `UniformCount` | `Shader` | `int UniformCount` | `YamaEngine/UI/ShaderMaterial.cs` | 68 |
@@ -1580,9 +1580,9 @@
 | `Update` | `ShaderMaterial` | `void Update(float delta)` | `YamaEngine/UI/ShaderMaterial.cs` | 146 |
 | `Update` | `Tween` | `void Update(float dt)` | `YamaEngine/UI/Tween.cs` | 345 |
 | `Update` | `TweenFactory` | `void Update(float dt)` | `YamaEngine/UI/Tween.cs` | 469 |
-| `Update` | `UmgRoot` | `void Update(float dt)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1948 |
+| `Update` | `UmgRoot` | `void Update(float dt)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1947 |
 | `Update` | `WidgetAnimation` | `void Update(Widget target, float dt)` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1321 |
-| `Update` | `WidgetSystem` | `void Update(float deltaTime)` | `YamaEngine/UI/WidgetSystem.cs` | 566 |
+| `Update` | `WidgetSystem` | `void Update(float deltaTime)` | `YamaEngine/UI/WidgetSystem.cs` | 564 |
 | `UpdateFrame` | `ShaderMaterial` | `void UpdateFrame(float delta)` | `YamaEngine/UI/ShaderMaterial.cs` | 149 |
 | `UpdateLayout` | `UILayoutEngine` | `void UpdateLayout()` | `YamaEngine/UI/UILayoutReal.cs` | 442 |
 | `UpdateLayout` | `WidgetTree` | `void UpdateLayout()` | `YamaEngine/UI/WidgetSystem.cs` | 143 |
@@ -1609,14 +1609,14 @@
 | `Vertices` | `UIRendererReal` | `IReadOnlyList<UIVertex> Vertices` | `YamaEngine/UI/UIRendererReal.cs` | 1495 |
 | `ViewHeight` | `ScrollBoxWidget` | `float ViewHeight` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1123 |
 | `ViewportHeight` | `CanvasRenderer` | `float ViewportHeight` | `YamaEngine/UI/CanvasRenderer.cs` | 146 |
-| `ViewportHeight` | `WidgetSystem` | `float ViewportHeight` | `YamaEngine/UI/WidgetSystem.cs` | 197 |
+| `ViewportHeight` | `WidgetSystem` | `float ViewportHeight` | `YamaEngine/UI/WidgetSystem.cs` | 196 |
 | `ViewportReal` | `ViewportReal` | `ViewportReal()` | `YamaEngine/UI/CanvasLayer.cs` | 35 |
 | `ViewportReal` | `ViewportReal` | `ViewportReal(string name, Vector2 size)` | `YamaEngine/UI/CanvasLayer.cs` | 36 |
 | `ViewportSize` | `Camera2D` | `Vector2 ViewportSize` | `YamaEngine/UI/Sprite2D.cs` | 349 |
-| `ViewportSize` | `UmgRoot` | `Vector2 ViewportSize` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1935 |
-| `ViewportSize` | `WidgetSystem` | `Vector2 ViewportSize` | `YamaEngine/UI/WidgetSystem.cs` | 198 |
+| `ViewportSize` | `UmgRoot` | `Vector2 ViewportSize` | `YamaEngine/UI/UmgWidgetSystem.cs` | 1934 |
+| `ViewportSize` | `WidgetSystem` | `Vector2 ViewportSize` | `YamaEngine/UI/WidgetSystem.cs` | 197 |
 | `ViewportWidth` | `CanvasRenderer` | `float ViewportWidth` | `YamaEngine/UI/CanvasRenderer.cs` | 145 |
-| `ViewportWidth` | `WidgetSystem` | `float ViewportWidth` | `YamaEngine/UI/WidgetSystem.cs` | 196 |
+| `ViewportWidth` | `WidgetSystem` | `float ViewportWidth` | `YamaEngine/UI/WidgetSystem.cs` | 195 |
 | `Visibility` | `WidgetBase` | `EVisibility Visibility` | `YamaEngine/UI/WidgetBase.cs` | 160 |
 | `VisibilityRect` | `VisibilityRect` | `VisibilityRect()` | `YamaEngine/UI/CanvasItemClip.cs` | 66 |
 | `VisibilityRect` | `VisibilityRect` | `VisibilityRect(Vector2 position, Vector2 size)` | `YamaEngine/UI/CanvasItemClip.cs` | 67 |
@@ -1630,8 +1630,8 @@
 | `WidgetBase` | `WidgetBase` | `WidgetBase()` | `YamaEngine/UI/WidgetBase.cs` | 202 |
 | `WidgetBase` | `WidgetTree` | `List<T> FindWidgetsByType<T>() where T : WidgetBase` | `YamaEngine/UI/WidgetSystem.cs` | 127 |
 | `WidgetKeyframe` | `WidgetKeyframe` | `WidgetKeyframe(float time, Vector4 value, EasingType easing = EasingType.Linear)` | `YamaEngine/UI/WidgetAnimation.cs` | 114 |
-| `WidgetLocalToScreen` | `WidgetSystem` | `Vector2 WidgetLocalToScreen(WidgetBase widget, Vector2 localPos)` | `YamaEngine/UI/WidgetSystem.cs` | 400 |
-| `WidgetSystem` | `WidgetSystem` | `WidgetSystem(CanvasRenderer renderer)` | `YamaEngine/UI/WidgetSystem.cs` | 206 |
+| `WidgetLocalToScreen` | `WidgetSystem` | `Vector2 WidgetLocalToScreen(WidgetBase widget, Vector2 localPos)` | `YamaEngine/UI/WidgetSystem.cs` | 399 |
+| `WidgetSystem` | `WidgetSystem` | `WidgetSystem(CanvasRenderer renderer)` | `YamaEngine/UI/WidgetSystem.cs` | 205 |
 | `Width` | `AdvancedUIRect` | `readonly float Width` | `YamaEngine/UI/AdvancedRuntimeUI.cs` | 11 |
 | `Width` | `DrawCommand` | `float Width` | `YamaEngine/UI/CanvasItemDraw.cs` | 50 |
 | `Width` | `FontAtlas` | `readonly int Width` | `YamaEngine/UI/UIRendererReal.cs` | 664 |
