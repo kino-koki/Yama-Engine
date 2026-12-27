@@ -104,6 +104,12 @@
   active / pending-copy / uncovered，`docs/GATE_COVERAGE.md` 给出启用条件。
   这澄清了此前「八套守卫全绿」的准确含义：**本地镜像证据，非云端背书**。
   启用副本需 `workflow` scope 令牌或网页端操作，属权限边界而非代码缺口。
+- 真实缺陷修复（PR #193）：查出 `PathTracer.DetectCameraMovement` 注释与代码矛盾
+  （说「始终假设移动」，实为 `_frameIndex == 1`，只有首帧重置累积 → 相机移动拖影）。
+  抽成无 RHI 依赖的 `CameraMotionDetector`，逐帧比 view/proj/相机位置且历史每帧更新，
+  PathTracer 仅委托判定、GPU 管线不变；11 个纯 CPU 用例进入云端 xUnit 套件。
+  这属于**渐进式累积正确性**的实质改进，但仍不是画质验证：拖影改善与帧时间
+  需真机出图，L4 保持 MISS。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 

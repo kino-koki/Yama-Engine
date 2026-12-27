@@ -5,6 +5,37 @@
 
 ## [Unreleased]
 
+### 缺陷修复：渐进式累积相机运动检测桩，消除相机移动拖影根因（PR #193）
+
+- 查出 `PathTracer.DetectCameraMovement` **注释与代码矛盾**：注释写「简化: 始终假设
+  移动 (实际应比较与上帧的差异)」，实现却是 `return _frameIndex == 1;`。
+  实际效果是**只有第一帧重置累积**：相机平移 / 旋转 / 变 FOV 后旧视角辐射度
+  仍混在累积缓冲里继续累加，造成拖影与错误收敛；注释宣称的「始终假设移动」
+  同样不是渐进式累积想要的行为。正确条件是「相对上一帧的相机状态变化」。
+- 新增 `YamaEngine/Rendering/CameraMotionDetector.cs`：无 `RHICommandList` /
+  `RHIDevice` 依赖的纯 CPU 组件。逐帧比较 view / proj 的 16 个矩阵元素与相机位置，
+  超容差即判「移动」；首帧无历史返回 true（与原首帧重置行为一致）；
+  **历史每帧更新**（无论是否判定移动），保证比较对象是上一帧而非首帧；
+  提供 `Reset()` 与可配容差（构造拒绝 0 / 负 / NaN）。
+- `PathTracer` 仅新增 `private readonly CameraMotionDetector _cameraMotion = new();`，
+  `DetectCameraMovement(view, proj, cameraPos)` 委托给 `_cameraMotion.Detect(...)`；
+  Render 调用点补传已有的 `cameraPos`。**GPU 管线一行未改**，
+  `_frameIndex` 仍用于 `PathTracerCB.FrameIndex`、语义不变；Resize 时已有的
+  `_accumulationFrame = 0` 保持不动。
+- 新增 `YamaEngine.Tests/CameraMotionDetectorTests.cs`，**11 个纯 CPU 用例**
+  （由 XunitAdapter 反射发现）：首帧重置并记历史、静止帧不重置、平移/视图/投影
+  变化分别重置、亚容差抖动忽略、连续小步平移逐帧检出、停止后稳定、Reset 清历史、
+  非法容差拒绝、检测器字段无 RHI 依赖、**反射断言 PathTracer 持有 `_cameraMotion`
+  且判定入口接收 3 项参数**（防退回 `_frameIndex == 1` 桩实现）。
+- 云端证据：PR #193 的 `Build + Test + Smoke (.NET 10 / Windows)` 中
+  `Build (Debug | x64 | -warnaserror)` 与 `Test (xUnit suite, regression gate)`
+  均 success；新增用例按 XunitAdapter 反射规则进入套件。
+  （job 日志下载返回 403，故无法逐用例核对日志，只以套件绿灯为背书。）
+  本地完整 main 镜像十项静态守卫全绿。
+- 口径：这是 **CPU 侧累积重置逻辑**的修复，**不等于真机画质验证**。拖影改善、
+  收敛速度与帧时间仍需 Windows + Vulkan 真机出图与 `docs/GPU_VALIDATION.md`
+  帧时间基线背书；L4 仍 MISS。本轮不新增门禁脚本，防回退由云端 xUnit 反射断言承担。
+
 ### 治理增量：云端门禁覆盖审计，明确「副本存在 ≠ 云端生效」（PR #192）
 
 - 静态解析发现缺口：`.github/workflows/` 下只有 `build.yml`（dotnet restore/
