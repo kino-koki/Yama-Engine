@@ -1050,6 +1050,16 @@ namespace YamaEngine.Rendering
             // 2b. 高级光照主循环驱动：仅当外部登记真实帧数据源时执行（不伪造 G-Buffer）
             DriveAdvancedLighting();
 
+            // 2c. PathTracer 显式挂点：仅当外部登记 hook 且启用时进入主循环。
+            // 默认 PathTracerHook 为 null，此分支是显式 no-op；参数全部来自主循环真实数据。
+            var ptHook = _advancedLighting?.PathTracerHook;
+            int ptWidth = (int)_viewportWidth, ptHeight = (int)_viewportHeight;
+            if (PathTracerHookPolicy.ShouldRender(_advancedLighting, ptHook, ptWidth, ptHeight))
+            {
+                ptHook!.Render(cmd, camera.ViewMatrix, camera.ProjMatrix, camera.Position,
+                    ptWidth, ptHeight, dt);
+            }
+
             // 3. 渲染 ShadowMap
             RenderShadowMap(cmd, scene);
 
