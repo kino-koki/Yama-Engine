@@ -33,6 +33,10 @@ jobs:
       - name: CLI contract gate (real template data)
         run: python3 scripts/cli_contract_gate.py
 
+      # 质量轴收敛门禁：禁止新增 NoWarn 抑制类别，类别数只减不增。
+      - name: NoWarn convergence gate
+        run: python3 scripts/nowarn_probe.py --gate
+
       - name: Upload placeholder inventory
         if: always()
         uses: actions/upload-artifact@v4
