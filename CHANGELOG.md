@@ -5,6 +5,21 @@
 
 ## [Unreleased]
 
+### 功能增量：M1 无头验收入口（yama cook / scene + 契约包静态门禁）
+
+- `yama cook <项目> --platform <平台>`：以 `MD5(UTF8("yama-cook:" + 相对路径)) -> Guid`
+  做确定性资产登记（区别于 `ImportAsset` 中 `Guid.NewGuid()` 的不可复现路径），
+  构建真实 `AssetDependencyGraph`、调用 `AssetCooker.CookAll`，产出不含时间戳的
+  `cook-manifest.json`（逐源文件 SHA256 + 图统计 + 烘焙成败统计）。
+- `yama scene <项目>`：startupScene → `Materialize` → `Save` → `Load`，
+  逐对象比对 16 个可序列化字段，产出 `scene-roundtrip.json`（pass/fail）。
+- `scripts/verify_package.py`：校验 export/cook 清单结构、逐文件 SHA256、未登记文件、
+  平台契约一致性与 `runtimeReady` 诚实标注；`--self-test` 6 用例本地跑通，
+  `ci/repo-guards.yml` 落地副本已接入自测步骤。
+- 云端证据：PR #181 的 `Build + Test + Smoke (.NET 10 / Windows)` 绿灯，合并 `1337a31e`。
+- 口径：`Cooked/` 产物含时间戳与签名，不纳入确定性清单；scene 只做字段级 roundtrip，
+  不含编辑器 UI / GPU；S3/S11 终态仍需真机；静态 gate 副本需带 `workflow` scope 的令牌启用。
+
 ### 功能增量：YamaCLI 平台导出契约包（Godot 3 级 S12 落点）
 
 - 新增 `yama export <项目> --platform <平台> [--out <目录>]`（`YamaCLI/ExportCommand.cs`）：

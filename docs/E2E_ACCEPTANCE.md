@@ -43,6 +43,10 @@ python3 scripts/assembly_boundary_check.py
 ```
 期望：节点数量、Position 逐字段相等（`SceneSerializer.Save/Load` roundtrip）。
 当前阻塞：编辑器 90 个文件与 `MainEditorWindow` 的接线未核验，见 `EDITOR_WIRING.md` E1/E5。
+当前进展（2026-12-27，PR #181）：`yama scene <项目>` 已把「保存后重开字段相等」
+做成无头字段级断言（16 字段，报告落 `Builds/scene-roundtrip/scene-roundtrip.json`），
+可在任何具备 .NET 10 的环境判定，不再只能靠真机手工勾选。
+仍缺：编辑器 UI、Outliner 加节点、GPU 视口与 Ctrl+S 链路；S3 终态仍需真机。
 
 ### S4 场景热编辑（真机）
 ```
@@ -96,6 +100,13 @@ F5 运行 → 在运行中的场景里拖动一个物体 → 停止 → 重开�
 丢一张 PNG / 一个 glTF / 一个 OGG 进项目 → AssetDatabase 生成 .meta → AssetCooker 烘焙 → 运行时加载
 ```
 期望：同输入产出同 hash；改贴图后依赖图触发重烘焙；`YamaCLI cook` 产出可被 `YamaRuntime` 加载的包。
+
+当前进展（2026-12-27，PR #181）：`yama cook <项目> --platform <平台>` 已落地——
+确定性 GUID 登记、真实 `AssetDependencyGraph`、`AssetCooker.CookAll` 调用，
+以及不含时间戳的 `cook-manifest.json`；`scripts/verify_package.py` 可核对逐文件
+SHA256 与源项目文件是否一致（`--package <包> --project <项目>`）。
+仍缺：`Cooked/` 产物被 `YamaRuntime` 加载的实测、改贴图触发重烘焙的实测、
+可运行包产出；S11 终态仍需真机。
 
 ### S12 跨平台导出
 ```

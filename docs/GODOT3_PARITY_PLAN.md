@@ -29,9 +29,12 @@
 
 目标：让 S11/S12 中「契约、清单、可复现性」部分不再依赖 Windows/GPU 就能被门禁判定。
 
-- 已完成：`yama export` + 逐文件 SHA256 清单 + 6 平台契约模板。
-- 下一步：`yama cook`（资产烘焙产物的确定性 hash 与依赖图重烘焙）、`yama scene`（场景序列化 roundtrip 断言），
-  以及把导出包的可复现核对做成 Python 静态验收脚本，放入 `ci/` gate 副本。
+- 已完成：`yama export` + 逐文件 SHA256 清单 + 6 平台契约模板；
+  `yama cook`（确定性登记 + 真实依赖图 + 引擎烘焙器 + 无时间戳清单）；
+  `yama scene`（16 字段 roundtrip 断言）；`scripts/verify_package.py --self-test` 6 用例，
+  并接入 `ci/repo-guards.yml` 落地副本。S3/S11 的字段级与清单级判定已无头化。
+- 下一步：在真机产出的包上跑 `verify_package.py --package <包> --project <项目>` 做实地核对；
+  补 `yama build` 的运行时编译入口，让 S12 从契约包走向可运行包。
 - 通过标准：同一输入两次运行产出完全一致的 manifest；每个平台契约的
   `formatVersion`/`platform`/`resourceRoot`/`startupScene` 可被机器校验；破坏任一文件后校验失败。
 - 所需权限：启用 `ci/` 下的静态 gate 副本需要**带 `workflow` scope 的令牌**或在网页端移动文件，
