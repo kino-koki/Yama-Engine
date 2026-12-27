@@ -5,6 +5,35 @@
 
 ## [Unreleased]
 
+### 功能增量：L4 证据契约与「文件存在即升级」漏洞修复（PR #190）
+
+- 问题：上轮 L4 判据是 `docs/GPU_VALIDATION.md` **文件存在**，随便建个空文档
+  即可虚假升级。本轮把门槛从「文件存在」强化为「证据可核验」。
+- 新增 `scripts/gpu_validation_capture.py`（纯 Python，**不产出也不伪造** GPU 数据）：
+  `--schema` 打印证据契约、`--verify` 严格校验、`--self-test` 8 例、
+  `--write-template` 产出待填模板。校验项含环境 4 字段非占位、真实帧数据源实现名、
+  出图文件实存且 SHA256 实测一致、尺寸合法、帧时间序列 ≥30 帧且全为有限正数、
+  显存数值、崩溃根因 code/minidump/具体结论（拒绝占位或过短文本）、
+  `PHASE1_GPU_VALIDATION_GUIDE.md` §3 的 5 项 checklist、文档不得是模板/占位/过短。
+  SHA256 用 1 MB 缓冲流式计算。字段口径明确对接引擎真实 API：
+  `VulkanQueryPool.FrameTimeTracker` / `GpuTimeRange.ComputeRanges` /
+  `Profiler.EndFrame(frameMs)` / `ProfilingSystem.GpuMemoryUsedMb` /
+  `MinidumpWriter` / `CrashReport.ToJson`，禁止合成数字替代实测。
+- `pipeline_wiring_gate.py`：L4 改为「主循环 GPU 调用 AND `gpu_validation_capture --verify`
+  通过」，import 复用同一套校验实现避免规则漂移；报告新增
+  `gpuEvidenceVerified` / `gpuEvidenceErrors`；台账口径同步「文件存在不算数」。
+- 反例实测：仅建占位 `docs/GPU_VALIDATION.md` → 报「缺证据 JSON」、L4 仍 MISS；
+  再加占位值 + 3 帧合成序列的纸面 JSON → 报
+  `environment.gpuModel 为占位值` 等、L4 仍 MISS；清理后恢复 PASS。
+  **`docs/GPU_VALIDATION.md` 未提交**，main 保持诚实状态；三条管线仍为 L3。
+- 新增 `docs/GPU_VALIDATION_TEMPLATE.md`：待填模板与 4 步真机采集流程，
+  文件名与证据文档区分，不会被 L4 误认。`ci/repo-guards.yml` 副本接入 `--self-test`。
+- 云端证据：PR #190 的 `Build & Verify` 绿灯；本地完整 main 镜像八套静态守卫全绿
+  （含 `gpu_validation_capture --self-test` 8/8、`cli_contract_gate` 65/65）。
+- 口径：**L4 仍 MISS 且应继续 MISS**。本轮只把「怎样才算 L4 达成」定义清楚，
+  没有真机出图、帧时间基线或 minidump。升级仍需 Windows + Vulkan 真机跑完
+  `PHASE1_GPU_VALIDATION_GUIDE.md` 流程并产出通过校验的证据。
+
 ### 功能增量：PathTracer 挂点接进主循环，三条管线全部 L3（PR #189）
 
 - 新增 `YamaEngine/Rendering/IPathTracerRenderHook.cs`：

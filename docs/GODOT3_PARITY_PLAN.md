@@ -88,6 +88,12 @@
   调用挂点；`FakePathTracerHook` 让调用路径可纯 CPU 回归。门禁 L3 收紧为必须有
   真实 `hook.Render(` 且剔除注释后判定。**三条管线现已全部 L3**，L4 仍是唯一
   未达层级，缺 `docs/GPU_VALIDATION.md` 的真机出图与帧时间基线。
+- L4 门槛加固（PR #190）：`scripts/gpu_validation_capture.py` 定义真机证据契约并
+  `--verify` 严格校验（环境/出图 SHA256/≥30 帧实测序列/显存/崩溃根因/§3 检查项），
+  `pipeline_wiring_gate` 的 L4 从「文件存在」改为「证据通过校验」；
+  `docs/GPU_VALIDATION_TEMPLATE.md` 给出 4 步真机采集流程。反例实测占位文档与
+  纸面 JSON 均无法升 L4。**真机一到即可按模板采集并 `--verify`，随后显式
+  `--init-baseline` 登记 L4；在此之前 L4 保持 MISS。**
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 
