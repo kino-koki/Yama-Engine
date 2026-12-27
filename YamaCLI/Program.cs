@@ -49,6 +49,7 @@ internal static class Program
             "list" => List(args),
             "import" => Import(args),
             "smoke" => Smoke(args),
+            "export" => ExportCommand.Run(args),
             _ => Unknown(cmd)
         };
     }
@@ -237,6 +238,7 @@ internal static class Program
         Console.WriteLine("  list <路径>              列出项目资产与文件");
         Console.WriteLine("  import <路径> <文件> [类型] 导入资产（类型: mesh/material/texture/...）");
         Console.WriteLine("  smoke [帧数]             无头引擎冒烟测试（默认 60 帧）");
+        Console.WriteLine("  export <路径> --platform <平台> [--out <目录>]  生成平台导出契约包");
         Console.WriteLine("  help                    显示本帮助");
     }
 }
