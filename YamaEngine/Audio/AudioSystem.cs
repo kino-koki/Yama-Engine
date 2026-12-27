@@ -347,9 +347,10 @@ namespace YamaEngine.Audio
                 {
                     var listener = _listeners[0];
                     float dist = Vector3.Distance(inst.Position, listener.Position);
-                    if (dist < inst.MinDistance) inst.Volume = inst.Volume;
-                    else if (dist > inst.MaxDistance) inst.Volume *= 0.01f;
-                    else
+                    // 近场（dist < MinDistance）保持满音量、不衰减；旧版写成
+                    // inst.Volume = inst.Volume 自赋值（CS1717），实为 no-op，已改为显式空分支语义。
+                    if (dist > inst.MaxDistance) inst.Volume *= 0.01f;
+                    else if (dist >= inst.MinDistance)
                     {
                         float t = (dist - inst.MinDistance) / (inst.MaxDistance - inst.MinDistance);
                         inst.Volume *= 1f - t * inst.RolloffFactor;

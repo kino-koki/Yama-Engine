@@ -11,7 +11,7 @@
 | 类型声明 | 389 |
 | 公开/受保护成员 | 2916 |
 | 带 XML/行注释的类型 | 329 |
-| 源码行数（含注释与空行） | 32474 |
+| 源码行数（含注释与空行） | 32475 |
 | 涉及命名空间 | 4 |
 
 ---
@@ -5873,7 +5873,7 @@
 
 ### 源文件 `YamaEngine/Audio/AudioSystem.cs`
 
-该文件 421 行；下列 6 个类型声明。
+该文件 422 行；下列 6 个类型声明。
 文件级 using（3）：`System`, `System.Collections.Generic`, `System.Numerics`
 
 #### `YamaEngine.Audio.AudioType`
@@ -6005,10 +6005,10 @@
 | `void SetListenerPosition(Vector3 position, Quaternion? rotation = null)` | 296 |  |
 | `void UpdateInstancePosition(Guid instanceId, Vector3 position)` | 305 |  |
 | `void Update(float dt)` | 310 |  |
-| `int GetActiveInstanceCount()` | 396 |  |
-| `float GetEffectiveVolume(AudioInstance inst)` | 405 |  |
-| `List<AudioBusState> GetBusStates()` | 410 |  |
-| `void Clear()` | 415 |  |
+| `int GetActiveInstanceCount()` | 397 |  |
+| `float GetEffectiveVolume(AudioInstance inst)` | 406 |  |
+| `List<AudioBusState> GetBusStates()` | 411 |  |
+| `void Clear()` | 416 |  |
 
 ### 源文件 `YamaEngine/Audio/FMODAudioSystem.cs`
 

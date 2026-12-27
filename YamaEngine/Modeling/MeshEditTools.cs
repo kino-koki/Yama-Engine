@@ -716,57 +716,14 @@ namespace YamaEngine.Modeling
 
         /// <summary>
         /// 沿面法线挤出选中面。
-        /// 原始面的顶点被复制并沿法线偏移, 侧面由四边形填充。
+        /// 旧版在此留有"生成到一半"的坏实现：侧面创建循环是空壳（三个未用局部变量 +
+        /// "我们需要在修改前保存原顶点索引"注释），末尾以两处自赋值占位并自认
+        /// "由于上面在循环中修改了 VertexIndices，我们需要重写实现"。正确实现是本类下方的
+        /// <see cref="ExtrudeFaces"/>（修改前快照原始顶点、按共享边决定是否生成侧面）。
+        /// 本方法保留公共 API 名并薄委托，消除两个平行实现分叉与假实现痕迹。
+        /// 证据：docs/UNWIRED_SURFACE_LEDGER.md 第 18 批。
         /// </summary>
-        public static void Extrude(PolygonMesh mesh, float offset)
-        {
-            if (mesh == null) throw new ArgumentNullException(nameof(mesh));
-            var selectedFaces = mesh.GetSelectedFaces();
-            if (selectedFaces.Count == 0) return;
-
-            var edgeFaceMap = mesh.BuildEdgeFaceMap();
-
-            foreach (var fi in selectedFaces)
-            {
-                var face = mesh.Faces[fi];
-                int n = face.VertexIndices.Length;
-
-                // 计算面法线
-                Vector3 faceNormal = ComputeFaceNormal(mesh, face);
-
-                // 复制顶点并偏移
-                var newVertIndices = new int[n];
-                for (int i = 0; i < n; i++)
-                {
-                    int oldIdx = face.VertexIndices[i];
-                    var v = mesh.Vertices[oldIdx];
-                    newVertIndices[i] = mesh.Vertices.Count;
-                    mesh.Vertices.Add(new MeshVertex(
-                        v.Position + faceNormal * offset,
-                        v.Normal, v.UV) { Color = v.Color });
-                }
-
-                // 更新原面使用新顶点
-                face.VertexIndices = newVertIndices;
-
-                // 创建侧面: 对原面的每条边, 如果该边不在另一个选中面中, 则创建侧面
-                for (int i = 0; i < n; i++)
-                {
-                    int v0 = face.VertexIndices[i];       // 新顶点
-                    int v1 = face.VertexIndices[(i + 1) % n]; // 新顶点
-                    int oldV0 = face.VertexIndices[i];     // 实际上原顶点索引已丢失, 需要保存
-
-                    // 我们需要在修改前保存原顶点索引
-                }
-            }
-
-            // 由于上面在循环中修改了 VertexIndices, 我们需要重写实现
-            // 让我重新实现, 先保存原始数据
-            mesh.Vertices = mesh.Vertices; // 保持引用
-            mesh.Faces = mesh.Faces;
-            mesh.BuildEdges();
-            mesh.RecalculateNormals();
-        }
+        public static void Extrude(PolygonMesh mesh, float offset) => ExtrudeFaces(mesh, offset);
 
         /// <summary>
         /// 沿面法线挤出选中面 (正确实现)。

@@ -133,7 +133,7 @@ YamaEngine/Audio/AudioSpatialSystem.cs,A,A1,A1a,785,16,3,0,0,0,1
 YamaEngine/Audio/AudioStreamingSystem.cs,A,A1,A1a,772,12,1,0,0,0,2
 YamaEngine/Audio/AudioSyncSystem.cs,A,A1,A1b,763,15,2,1,1,0,0
 YamaEngine/Audio/AudioSynthReal.cs,A,A1,A1a,1342,13,3,0,0,0,1
-YamaEngine/Audio/AudioSystem.cs,A,A1,A1a,421,6,9,0,0,0,0
+YamaEngine/Audio/AudioSystem.cs,A,A1,A1a,422,6,9,0,0,0,0
 YamaEngine/Audio/FMODAudioSystem.cs,A,A1,A1b,589,7,2,1,1,0,0
 YamaEngine/Audio/FlacDecoder.cs,B,B,B,763,5,0,0,0,1,1
 YamaEngine/Audio/MetaSounds/MetaSoundCore.cs,A,A1,A1a,375,8,3,0,1,0,0
@@ -472,7 +472,7 @@ YamaEngine/Modeling/BooleanOperations.cs,A,A1,A1b,1507,15,2,1,1,0,0
 YamaEngine/Modeling/EditableMesh.cs,A,A1,A1a,560,4,23,0,1,5,1
 YamaEngine/Modeling/MeshBooleanSystem.cs,C,C,C,1358,17,0,0,0,0,3
 YamaEngine/Modeling/MeshEditOperations.cs,B,B,B,428,2,0,0,0,1,1
-YamaEngine/Modeling/MeshEditTools.cs,C,C,C,1919,10,0,0,0,0,2
+YamaEngine/Modeling/MeshEditTools.cs,C,C,C,1876,10,0,0,0,0,2
 YamaEngine/Modeling/SculptTool.cs,B,B,B,198,6,0,0,0,1,1
 YamaEngine/Modeling/SculptingTools.cs,A,A1,A1a,1003,12,1,0,0,0,2
 YamaEngine/Modeling/SkinningTools.cs,C,C,C,1111,7,0,0,0,0,1

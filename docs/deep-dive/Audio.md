@@ -10,7 +10,7 @@
 | C# 文件 | 40 |
 | 类型声明 | 389 |
 | 公开/受保护成员 | 2916 |
-| 源码行数 | 32474 |
+| 源码行数 | 32475 |
 | 命名空间 | 4 |
 | 外部 using 命名空间 | 14 |
 | 平均成员/类型 | 7.5 |
@@ -53,7 +53,7 @@
 | `YamaEngine/Audio/AudioSoundSystem.cs` | 550 | 11 | 68 |
 | `YamaEngine/Audio/Audio3DSpatialSystem.cs` | 514 | 9 | 64 |
 | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 493 | 7 | 32 |
-| `YamaEngine/Audio/AudioSystem.cs` | 421 | 6 | 74 |
+| `YamaEngine/Audio/AudioSystem.cs` | 422 | 6 | 74 |
 | `YamaEngine/Audio/Mp3Tables.cs` | 417 | 1 | 0 |
 | `YamaEngine/Audio/MetaSounds/MetaSoundRuntime.cs` | 413 | 4 | 24 |
 | `YamaEngine/Audio/MetaSounds/MetaSoundCore.cs` | 375 | 8 | 42 |

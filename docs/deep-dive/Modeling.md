@@ -10,7 +10,7 @@
 | C# 文件 | 10 |
 | 类型声明 | 89 |
 | 公开/受保护成员 | 466 |
-| 源码行数 | 9783 |
+| 源码行数 | 9740 |
 | 命名空间 | 1 |
 | 外部 using 命名空间 | 5 |
 | 平均成员/类型 | 5.24 |
@@ -27,7 +27,7 @@
 
 | 源文件 | 行数 | 类型数 | 成员数 |
 | --- | ---: | ---: | ---: |
-| `YamaEngine/Modeling/MeshEditTools.cs` | 1919 | 10 | 85 |
+| `YamaEngine/Modeling/MeshEditTools.cs` | 1876 | 10 | 85 |
 | `YamaEngine/Modeling/BooleanOperations.cs` | 1507 | 15 | 67 |
 | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 1358 | 16 | 64 |
 | `YamaEngine/Modeling/UVUnwrapTools.cs` | 1163 | 6 | 47 |
@@ -40,7 +40,7 @@
 
 ## 行数最高的十个文件
 
-- `YamaEngine/Modeling/MeshEditTools.cs` — 1919 行
+- `YamaEngine/Modeling/MeshEditTools.cs` — 1876 行
 - `YamaEngine/Modeling/BooleanOperations.cs` — 1507 行
 - `YamaEngine/Modeling/MeshBooleanSystem.cs` — 1358 行
 - `YamaEngine/Modeling/UVUnwrapTools.cs` — 1163 行
@@ -127,8 +127,8 @@
 | `PolyHalfEdgeStructure` | `class` | 8 | `YamaEngine/Modeling/MeshEditTools.cs` | 139 |
 | `PolygonMesh` | `class` | 18 | `YamaEngine/Modeling/MeshEditTools.cs` | 276 |
 | `MeshEditToolkit` | `class` | 15 | `YamaEngine/Modeling/MeshEditTools.cs` | 538 |
-| `MeshValidator` | `class` | 5 | `YamaEngine/Modeling/MeshEditTools.cs` | 1721 |
-| `MeshStatistics` | `struct` | 11 | `YamaEngine/Modeling/MeshEditTools.cs` | 1867 |
+| `MeshValidator` | `class` | 5 | `YamaEngine/Modeling/MeshEditTools.cs` | 1678 |
+| `MeshStatistics` | `struct` | 11 | `YamaEngine/Modeling/MeshEditTools.cs` | 1824 |
 | `SculptTool` | `class` | 1 | `YamaEngine/Modeling/SculptTool.cs` | 5 |
 | `SculptBrushSettings` | `class` | 10 | `YamaEngine/Modeling/SculptTool.cs` | 129 |
 | `SculptMask` | `class` | 3 | `YamaEngine/Modeling/SculptTool.cs` | 156 |

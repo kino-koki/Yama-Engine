@@ -352,7 +352,7 @@
 | `Clear` | `AudioBufferPool` | `void Clear()` | `YamaEngine/Audio/AudioCoreSystem.cs` | 608 |
 | `Clear` | `AudioEffectChain` | `void Clear()` | `YamaEngine/Audio/AudioEffectSystem.cs` | 1048 |
 | `Clear` | `AudioSyncCallbackManager` | `void Clear()` | `YamaEngine/Audio/AudioSyncSystem.cs` | 548 |
-| `Clear` | `AudioSystem` | `void Clear()` | `YamaEngine/Audio/AudioSystem.cs` | 415 |
+| `Clear` | `AudioSystem` | `void Clear()` | `YamaEngine/Audio/AudioSystem.cs` | 416 |
 | `Clear` | `DSPChain` | `void Clear()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 669 |
 | `Clear` | `RingBuffer` | `void Clear()` | `YamaEngine/Audio/AudioStreamingSystem.cs` | 130 |
 | `Clear` | `SoftwareAudioBackend` | `void Clear()` | `YamaEngine/Audio/SoftwareAudioBackend.cs` | 70 |
@@ -786,7 +786,7 @@
 | `GenerateSyntheticIR` | `IRLoader` | `static float[] GenerateSyntheticIR(BuiltInIRPreset preset, int sampleRate)` | `YamaEngine/Audio/AudioConvolutionReverbSystem.cs` | 221 |
 | `GenerateTone` | `AudioDSP` | `static float[] GenerateTone(float freq, float sampleRate, float duration, params float[] harmonics)` | `YamaEngine/Audio/AudioDSP.cs` | 198 |
 | `GenerateWindow` | `FFT` | `static double[] GenerateWindow(int length, WindowType type, double beta = 8.6)` | `YamaEngine/Audio/AudioDSPReal.cs` | 915 |
-| `GetActiveInstanceCount` | `AudioSystem` | `int GetActiveInstanceCount()` | `YamaEngine/Audio/AudioSystem.cs` | 396 |
+| `GetActiveInstanceCount` | `AudioSystem` | `int GetActiveInstanceCount()` | `YamaEngine/Audio/AudioSystem.cs` | 397 |
 | `GetBPMAt` | `AudioTempoMap` | `float GetBPMAt(double time)` | `YamaEngine/Audio/AudioSyncSystem.cs` | 295 |
 | `GetBand` | `AudioEQ` | `EQBand? GetBand(int index)` | `YamaEngine/Audio/AudioEffectSystem.cs` | 287 |
 | `GetBands` | `AudioAnalysisDebugger` | `Dictionary<FrequencyBand, float>? GetBands(AudioAnalysisSnapshot snapshot)` | `YamaEngine/Audio/AudioAnalyzerSystem.cs` | 1655 |
@@ -802,7 +802,7 @@
 | `GetBus` | `AudioMixerReal` | `AudioMixerBus GetBus(string name)` | `YamaEngine/Audio/AudioMixerReal.cs` | 630 |
 | `GetBusForSoundClass` | `AdvancedAudioEngine` | `AdvancedAudioBus? GetBusForSoundClass(string soundClassName)` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 2206 |
 | `GetBusRmsDb` | `AudioMixerReal` | `double GetBusRmsDb(string busName)` | `YamaEngine/Audio/AudioMixerReal.cs` | 777 |
-| `GetBusStates` | `AudioSystem` | `List<AudioBusState> GetBusStates()` | `YamaEngine/Audio/AudioSystem.cs` | 410 |
+| `GetBusStates` | `AudioSystem` | `List<AudioBusState> GetBusStates()` | `YamaEngine/Audio/AudioSystem.cs` | 411 |
 | `GetBusVolume` | `AudioSystem` | `float GetBusVolume(AudioBus bus)` | `YamaEngine/Audio/AudioSystem.cs` | 291 |
 | `GetCenterFrequencies` | `SpectrumAnalyzer` | `static float[] GetCenterFrequencies(int fftSize, int sampleRate)` | `YamaEngine/Audio/AudioDSPReal.cs` | 1095 |
 | `GetChannel` | `AudioBuffer` | `float[] GetChannel(int channel)` | `YamaEngine/Audio/AudioDSPReal.cs` | 109 |
@@ -823,7 +823,7 @@
 | `GetEffectivePaused` | `SoundClassEntry` | `bool GetEffectivePaused()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1046 |
 | `GetEffectivePitch` | `SoundClassEntry` | `float GetEffectivePitch()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1033 |
 | `GetEffectiveVolume` | `AudioBus` | `float GetEffectiveVolume()` | `YamaEngine/Audio/AudioMixerSystem.cs` | 121 |
-| `GetEffectiveVolume` | `AudioSystem` | `float GetEffectiveVolume(AudioInstance inst)` | `YamaEngine/Audio/AudioSystem.cs` | 405 |
+| `GetEffectiveVolume` | `AudioSystem` | `float GetEffectiveVolume(AudioInstance inst)` | `YamaEngine/Audio/AudioSystem.cs` | 406 |
 | `GetEffectiveVolume` | `SoundClassEntry` | `float GetEffectiveVolume()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1018 |
 | `GetEvent` | `AudioEventManager` | `AudioEvent? GetEvent(string name)` | `YamaEngine/Audio/AudioEventSystem.cs` | 802 |
 | `GetFadeInGain` | `FadeCurve` | `float GetFadeInGain()` | `YamaEngine/Audio/AdvancedAudioEngine.cs` | 1389 |

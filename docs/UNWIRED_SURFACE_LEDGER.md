@@ -380,3 +380,72 @@ YamaEngine.Tests、YamaCLI）；`Directory.Build.props` 仍有 **36 类** NoWarn
 TestRow 双存储消除）；60+ 项未接线缺口逐项登记。
 「4 类生成式 NoWarn 存量」这条清尾线到此结束；剩余为真机 GPU 主管线、
 0xC0000005 根因、性能与出图基线、workflow 落地，以及上表各组 NoWarn 的路线图级工作。
+
+## 第 18 批（run 620）：拆抑制后暴露的 3 处自赋值 → 坏实现收敛 + 探针口径修正
+
+### 新信号与口径说明
+
+PR #184（`5f1e628`）拆除 CS1717 抑制后，run 620（`0d31ef8`）的 check-run 报出
+**3 条唯一 CS1717**（各重复 2 次，共 6 条 failure 注解）：`MeshEditTools.cs:765/766`、
+`AudioSystem.cs:350`。workflow 结论仍 success（failure 是 problem-matcher 注解级别，
+与 workflow conclusion 不是同一口径），Build/Test/Smoke 全绿。
+即：第 17 批"4 类存量清完"只覆盖当时被移除的 4 类；**并发拆掉的 CS1717 又放出一批
+更深的生成式残留**，清尾线因此再开一层——这正是"挖深度"而非扩广度。
+
+### F1 真缺陷：`MeshEditTools.Extrude` 是"生成到一半放弃"的坏实现
+
+| 证据 | 内容 |
+| --- | --- |
+| 方法头注释 | "沿面法线挤出选中面。原始面的顶点被复制并沿法线偏移，侧面由四边形填充" |
+| 侧面创建循环 | 空壳：3 个未用局部变量（`v0`/`v1`/`oldV0`）+ "我们需要在修改前保存原顶点索引" |
+| 方法尾注释 | "由于上面在循环中修改了 VertexIndices，我们需要重写实现 / 让我重新实现" |
+| 占位代码 | `mesh.Vertices = mesh.Vertices; // 保持引用` 与 `mesh.Faces = mesh.Faces;` 两处自赋值 |
+| 平行实现 | 紧邻的 `ExtrudeFaces` 自注 **"正确实现"**：修改前快照原始顶点、按 `edgeFaceMap` 判断共享边决定是否生成侧面四边形 |
+
+全仓 grep 确认两者均**零调用方**（`TUTORIAL.md` / `USER_GUIDE.md` / 测试里的 `Extrude` 指
+`MeshEditOperations.ExtrudeFace`，与本方法无关），API 参考签名表有 `Extrude` 条目。
+处置：保留公共 API 名与签名，改为对 `ExtrudeFaces` 的**薄委托**，删除 54 行坏实现
+（含空壳循环、3 个未用局部变量、"让我重新实现"注释、两处自赋值）。
+这不是新增能力，是收敛重复实现 + 消除假实现，同时让 `Extrude` 从"调用即产生错误拓扑"
+变为与已声明的正确实现一致。
+
+### F2 `AudioSystem` 3D 衰减近场分支
+
+`if (dist < inst.MinDistance) inst.Volume = inst.Volume;` 语义是"近场保持满音量、不衰减"，
+自赋值等价 no-op，但属生成式冗余且触发 CS1717。重构为：
+`dist > MaxDistance` 衰减 0.01；`dist >= MinDistance` 按 rolloff 插值；
+`dist < MinDistance` 由注释显式说明不衰减。**零行为变化**，无自赋值、无空分支。
+
+### F3 工具链口径缺陷：`nowarn_probe.py` 漏报成员自赋值
+
+PR #184 的探针声称"CS1717 正则修正后全仓仅 1 处真实自赋值"，但云端 problem matcher
+实测 3 处。根因：旧正则 `(?<![\w.])\b(\w+)\s*=\s*\1\s*;` 用"排除一切带点号左侧"
+来躲 `clone.X = X;` 误报，代价是把真正自赋值 `mesh.Vertices = mesh.Vertices;` 也排掉。
+
+修法：允许点号，用**左右完整表达式文本相同**作判据
+`(?<![\w.])([\w.]+)\s*=\s*\1\s*;`——`clone.X = X;` / `a.X = b.X;` 天然不命中，
+不必靠排除点号压误报。新增 `--self-test`：7 个固定样本（3 命中 / 4 不命中）可复现回归，
+本地实测 PASS。`--gate` 只比类别集合与基线，本次改动不影响 PR #185 的门禁结论。
+
+**未接入云端工作流**：`.github/workflows/` 写入受令牌 `workflow` scope 限制，且并发
+PR #185 正在改 `ci/repo-guards.yml`，不抢改。自检可在任意平台本地运行。
+
+### 并发边界（已随 rebase 落定）
+
+写作时 `nowarn_probe --gate` 报 `CS0109 hits=2`、`CS0420 ← 可拆除候选`，属
+**PR #185**（`fix/quality-nowarn-cs0109`，run 621）范围，本批未抢改；
+rebase 时该 PR 已合并（`070d529` + `7e7b376`），其改动完整保留，
+`nowarn_probe.py` 的冲突按上文方式合并。
+
+## 进度口径（更新）
+
+第 18 批后累计 **18 批 / 151 条唯一实证警告**处置，另修 2 条自引入编译错误，
+**4 处真实功能/语义接回**（查询缓存失效、OnAssetUpdated 事件、TestRow 双存储消除、
+Extrude 坏实现收敛），60+ 项未接线缺口逐项登记。
+NoWarn 类别**实为 35**（本批未动 `Directory.Build.props`）：rebase 期间并发 PR #185
+（`070d529`）合并，拆除 CS0109 冗余抑制、把 CS0420 由"同行近似误判候选"升级为
+精确探针（16 处真实触发，抑制必要），类别 36 → 35；`nowarn_probe.py` 冲突以
+「保留 PR #185 的精确探针结构 + 本批 CS1717 正则修正与 `--self-test`」合并，
+`--self-test` 7 样本 PASS、`--gate` PASS（拆除候选：无）。第 17 批的「36 类」
+是合并前快照，以本节实数为准。剩余为真机 GPU 主管线、
+0xC0000005 根因、性能与出图基线、workflow 落地，以及各组 NoWarn 的路线图级工作。

@@ -11,7 +11,7 @@
 | 类型声明 | 89 |
 | 公开/受保护成员 | 466 |
 | 带 XML/行注释的类型 | 70 |
-| 源码行数（含注释与空行） | 9783 |
+| 源码行数（含注释与空行） | 9740 |
 | 涉及命名空间 | 1 |
 
 ---
@@ -733,7 +733,7 @@
 
 ### 源文件 `YamaEngine/Modeling/MeshEditTools.cs`
 
-该文件 1919 行；下列 10 个类型声明。
+该文件 1876 行；下列 10 个类型声明。
 文件级 using（4）：`System`, `System.Collections.Generic`, `System.Linq`, `System.Numerics`
 
 #### `YamaEngine.Modeling.MeshVertex`
@@ -883,25 +883,25 @@
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
 | `static void Subdivide(PolygonMesh mesh, int iterations = 1)` | 551 | summary> |
-| `static void Extrude(PolygonMesh mesh, float offset)` | 721 | summary> |
-| `static void ExtrudeFaces(PolygonMesh mesh, float offset)` | 774 | summary> |
-| `static void Inset(PolygonMesh mesh, float factor)` | 849 | summary> |
-| `static void Bevel(PolygonMesh mesh, float amount, int segments = 1)` | 917 | summary> |
-| `static void Bridge(PolygonMesh mesh, int[] loopA, int[] loopB, bool flipB = false)` | 1038 | summary> |
-| `static void Merge(PolygonMesh mesh)` | 1068 | summary> |
-| `static void Split(PolygonMesh mesh)` | 1134 | summary> |
-| `static void Knife(PolygonMesh mesh, Vector3 planePoint, Vector3 planeNormal)` | 1191 | summary> |
-| `static void LoopCut(PolygonMesh mesh, int startEdgeIndex, float t = 0.5f)` | 1277 | summary> |
-| `static void Delete(PolygonMesh mesh)` | 1475 | summary> |
-| `static void Duplicate(PolygonMesh mesh)` | 1607 | summary> |
-| `static void FlipNormals(PolygonMesh mesh)` | 1654 | summary> |
-| `static Vector3 ComputeFaceNormal(PolygonMesh mesh, PolyFace face)` | 1688 | summary>使用 Newell 方法计算多边形面法线。</summary> |
-| `static Vector3 ComputeFaceCentroid(PolygonMesh mesh, PolyFace face)` | 1704 | summary>计算面的质心。</summary> |
+| `static void Extrude(PolygonMesh mesh, float offset)` | 726 | summary> |
+| `static void ExtrudeFaces(PolygonMesh mesh, float offset)` | 731 | summary> |
+| `static void Inset(PolygonMesh mesh, float factor)` | 806 | summary> |
+| `static void Bevel(PolygonMesh mesh, float amount, int segments = 1)` | 874 | summary> |
+| `static void Bridge(PolygonMesh mesh, int[] loopA, int[] loopB, bool flipB = false)` | 995 | summary> |
+| `static void Merge(PolygonMesh mesh)` | 1025 | summary> |
+| `static void Split(PolygonMesh mesh)` | 1091 | summary> |
+| `static void Knife(PolygonMesh mesh, Vector3 planePoint, Vector3 planeNormal)` | 1148 | summary> |
+| `static void LoopCut(PolygonMesh mesh, int startEdgeIndex, float t = 0.5f)` | 1234 | summary> |
+| `static void Delete(PolygonMesh mesh)` | 1432 | summary> |
+| `static void Duplicate(PolygonMesh mesh)` | 1564 | summary> |
+| `static void FlipNormals(PolygonMesh mesh)` | 1611 | summary> |
+| `static Vector3 ComputeFaceNormal(PolygonMesh mesh, PolyFace face)` | 1645 | summary>使用 Newell 方法计算多边形面法线。</summary> |
+| `static Vector3 ComputeFaceCentroid(PolygonMesh mesh, PolyFace face)` | 1661 | summary>计算面的质心。</summary> |
 
 #### `YamaEngine.Modeling.MeshValidator`
 
 - 类别：`public static class`
-- 声明位置：`YamaEngine/Modeling/MeshEditTools.cs:1721`
+- 声明位置：`YamaEngine/Modeling/MeshEditTools.cs:1678`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：5
 - 命名空间：`YamaEngine.Modeling`
@@ -909,16 +909,16 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `static List<string> Validate(PolygonMesh mesh)` | 1724 | summary>执行完整验证, 返回所有发现的问题列表。</summary> |
-| `static bool IsManifold(PolygonMesh mesh)` | 1775 | summary> |
-| `static List<int> FindIsolatedVertices(PolygonMesh mesh)` | 1787 | summary>查找孤立顶点 (不被任何面引用的顶点)。</summary> |
-| `static List<(int, int)> FindOverlappingVertices(PolygonMesh mesh, float threshold)` | 1802 | summary>查找重叠顶点 (距离小于 threshold 的顶点对)。</summary> |
-| `static List<(int V0, int V1, int FaceCount)> FindNonManifoldEdges(PolygonMesh mesh)` | 1845 | summary>查找非流形边 (被 3 个或更多面共享的边)。</summary> |
+| `static List<string> Validate(PolygonMesh mesh)` | 1681 | summary>执行完整验证, 返回所有发现的问题列表。</summary> |
+| `static bool IsManifold(PolygonMesh mesh)` | 1732 | summary> |
+| `static List<int> FindIsolatedVertices(PolygonMesh mesh)` | 1744 | summary>查找孤立顶点 (不被任何面引用的顶点)。</summary> |
+| `static List<(int, int)> FindOverlappingVertices(PolygonMesh mesh, float threshold)` | 1759 | summary>查找重叠顶点 (距离小于 threshold 的顶点对)。</summary> |
+| `static List<(int V0, int V1, int FaceCount)> FindNonManifoldEdges(PolygonMesh mesh)` | 1802 | summary>查找非流形边 (被 3 个或更多面共享的边)。</summary> |
 
 #### `YamaEngine.Modeling.MeshStatistics`
 
 - 类别：`public struct`
-- 声明位置：`YamaEngine/Modeling/MeshEditTools.cs:1867`
+- 声明位置：`YamaEngine/Modeling/MeshEditTools.cs:1824`
 - 继承/泛型尾缀：（无）
 - 公开/受保护成员：11
 - 命名空间：`YamaEngine.Modeling`
@@ -926,17 +926,17 @@
 
 | 成员签名 | 行 | 摘要 |
 | --- | ---: | --- |
-| `int VertexCount` | 1869 |  |
-| `int EdgeCount` | 1870 |  |
-| `int FaceCount` | 1871 |  |
-| `int TriangleCount` | 1872 |  |
-| `int QuadCount` | 1873 |  |
-| `int NgonCount` | 1874 |  |
-| `float QuadRatio` | 1875 |  |
-| `int BoundaryEdgeCount` | 1876 |  |
-| `int IsolatedVertexCount` | 1877 |  |
-| `static MeshStatistics Compute(PolygonMesh mesh)` | 1879 |  |
-| `override string ToString()` | 1911 |  |
+| `int VertexCount` | 1826 |  |
+| `int EdgeCount` | 1827 |  |
+| `int FaceCount` | 1828 |  |
+| `int TriangleCount` | 1829 |  |
+| `int QuadCount` | 1830 |  |
+| `int NgonCount` | 1831 |  |
+| `float QuadRatio` | 1832 |  |
+| `int BoundaryEdgeCount` | 1833 |  |
+| `int IsolatedVertexCount` | 1834 |  |
+| `static MeshStatistics Compute(PolygonMesh mesh)` | 1836 |  |
+| `override string ToString()` | 1868 |  |
 
 ### 源文件 `YamaEngine/Modeling/SculptTool.cs`
 

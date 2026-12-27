@@ -28,6 +28,21 @@
   nowarn_probe --gate / assembly_boundary_check。
 - 口径：0 命中不等于编译器保证 0 警告，最终以 `-warnaserror` 云端实测为准。
 
+### 第 18 批：收敛"生成到一半"的坏实现、修探针口径（第 39 节）
+
+- run 620 在 PR #184 拆除 CS1717 抑制后再报 3 条唯一自赋值。`MeshEditTools.Extrude`
+  是写了一半放弃的坏实现（空侧面循环、3 个未用局部变量、"让我重新实现"注释、
+  两处 `mesh.X = mesh.X` 占位），紧邻的 `ExtrudeFaces` 自注"正确实现"；
+  保留公共 API 名与签名，改为薄委托并删 54 行坏实现，零调用方，API 参考签名不变。
+- `AudioSystem` 3D 衰减近场自赋值改为显式条件结构（近场不衰减），零行为变化。
+- `scripts/nowarn_probe.py` 旧 CS1717 正则排除点号导致漏报成员自赋值（探针称 1 处、
+  云端实测 3 处），改为"左右完整表达式文本相同"判据并新增 `--self-test`
+  7 样本回归 PASS；未接入云端 workflow（`workflow` scope 限制 + PR #185 正在改守卫）。
+- `CS0109` / `CS0420` 留给并发 PR #185；rebase 时该 PR 已合并（`070d529`），
+  NoWarn 实数 36 → 35 类，`nowarn_probe.py` 冲突按"保留精确探针结构 + 本批
+  CS1717 修正与自检"合并，`--self-test` / `--gate` 均 PASS。累计 18 批 / 151 条唯一实证警告处置
+  + 2 条自引入编译错误修复 + 4 处真实接回；本轮未新增能力面。
+
 ### 质量轴：拆除 CS1717 抑制 + 修复真实自赋值（PR #184）
 
 - **真修缺陷**：`YamaEngine/Assets/FileSystem.cs` 的 PakFile 命中分支写着
@@ -347,7 +362,7 @@
   调度预算 **1819 ticks**；无安全入口文件 26 → **13**（其中 5 个 ImGui 面板、其余为真 IO/unsafe/反射或
   不可构造参数，如实保留）。A2 14,887 → **8,906**，强有效代码 958,409 → **965,690（99.05%）**，
   广口径 974,596（99.96%）。
-- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856361 行 / 广口径(A+T) = 869711 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
+- 机读口径（与 `scripts/effective_code_audit.py` 输出逐字一致）：强有效代码(A1+T) = 856362 行 / 广口径(A+T) = 869712 行；验收工具 `scripts/final_quality_audit.py` 按此行核对文档数字。
 
 ### 编译正确性收敛（CI run 397 反馈，推送后）
 

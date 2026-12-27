@@ -30,7 +30,7 @@
 | [AI](by-subsystem/AI.md) | 34 | 595 | 4034 | 40076 |
 | [Animation](by-subsystem/Animation.md) | 40 | 374 | 2682 | 28386 |
 | [Assets](by-subsystem/Assets.md) | 34 | 295 | 1714 | 30592 |
-| [Audio](by-subsystem/Audio.md) | 40 | 389 | 2916 | 32474 |
+| [Audio](by-subsystem/Audio.md) | 40 | 389 | 2916 | 32475 |
 | [Build](by-subsystem/Build.md) | 14 | 136 | 909 | 13660 |
 | [Cel2D](by-subsystem/Cel2D.md) | 14 | 61 | 456 | 3876 |
 | [Character](by-subsystem/Character.md) | 6 | 49 | 359 | 2627 |
@@ -52,7 +52,7 @@
 | [Materials](by-subsystem/Materials.md) | 8 | 98 | 697 | 8771 |
 | [Memory](by-subsystem/Memory.md) | 3 | 29 | 222 | 2380 |
 | [MicroCluster](by-subsystem/MicroCluster.md) | 5 | 23 | 191 | 3816 |
-| [Modeling](by-subsystem/Modeling.md) | 10 | 89 | 466 | 9783 |
+| [Modeling](by-subsystem/Modeling.md) | 10 | 89 | 466 | 9740 |
 | [NPC](by-subsystem/NPC.md) | 25 | 118 | 701 | 6338 |
 | [NativeInterop](by-subsystem/NativeInterop.md) | 4 | 4 | 13 | 120 |
 | [Network](by-subsystem/Network.md) | 26 | 209 | 1998 | 26858 |

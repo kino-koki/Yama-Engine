@@ -40,7 +40,7 @@
 | `B` | `Triangle` | `readonly Vector3 B` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 112 |
 | `BVH` | `SculptMesh` | `SculptBVH BVH` | `YamaEngine/Modeling/SculptingTools.cs` | 355 |
 | `BVHDirty` | `SculptMesh` | `bool BVHDirty = true` | `YamaEngine/Modeling/SculptingTools.cs` | 364 |
-| `Bevel` | `MeshEditToolkit` | `static void Bevel(PolygonMesh mesh, float amount, int segments = 1)` | `YamaEngine/Modeling/MeshEditTools.cs` | 917 |
+| `Bevel` | `MeshEditToolkit` | `static void Bevel(PolygonMesh mesh, float amount, int segments = 1)` | `YamaEngine/Modeling/MeshEditTools.cs` | 874 |
 | `BevelEdge` | `MeshEditOperations` | `static BevelResult BevelEdge(EditableMesh mesh, int faceIndex, int edgeStart, int edgeEnd, float amount)` | `YamaEngine/Modeling/MeshEditOperations.cs` | 87 |
 | `BindMatrix` | `Bone` | `Matrix4x4 BindMatrix = Matrix4x4.Identity` | `YamaEngine/Modeling/SkinningTools.cs` | 44 |
 | `Bone` | `Bone` | `Bone(string name, int index, int parent = -1)` | `YamaEngine/Modeling/SkinningTools.cs` | 55 |
@@ -51,8 +51,8 @@
 | `BoolVert` | `BoolVert` | `BoolVert(Vector3 pos, Vector3 normal, Vector2 uv)` | `YamaEngine/Modeling/BooleanOperations.cs` | 82 |
 | `BooleanProcessor` | `BooleanProcessor` | `BooleanProcessor() : this(BooleanConfig.Default)` | `YamaEngine/Modeling/BooleanOperations.cs` | 935 |
 | `BooleanProcessor` | `BooleanProcessor` | `BooleanProcessor(BooleanConfig config)` | `YamaEngine/Modeling/BooleanOperations.cs` | 938 |
-| `BoundaryEdgeCount` | `MeshStatistics` | `int BoundaryEdgeCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1876 |
-| `Bridge` | `MeshEditToolkit` | `static void Bridge(PolygonMesh mesh, int[] loopA, int[] loopB, bool flipB = false)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1038 |
+| `BoundaryEdgeCount` | `MeshStatistics` | `int BoundaryEdgeCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1833 |
+| `Bridge` | `MeshEditToolkit` | `static void Bridge(PolygonMesh mesh, int[] loopA, int[] loopB, bool flipB = false)` | `YamaEngine/Modeling/MeshEditTools.cs` | 995 |
 | `BridgeEdges` | `MeshEditOperations` | `static BridgeResult BridgeEdges(EditableMesh mesh, int a0, int a1, int b0, int b1)` | `YamaEngine/Modeling/MeshEditOperations.cs` | 157 |
 | `BridgeLoops` | `MeshEditOperations` | `static BridgeResult BridgeLoops(EditableMesh mesh, IReadOnlyList<int> loopA, IReadOnlyList<int> loopB)` | `YamaEngine/Modeling/MeshEditOperations.cs` | 174 |
 | `Build` | `PolyHalfEdgeStructure` | `static PolyHalfEdgeStructure Build(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 148 |
@@ -89,11 +89,11 @@
 | `Colors` | `EditableMesh` | `List<Vector4> Colors` | `YamaEngine/Modeling/EditableMesh.cs` | 15 |
 | `Combine` | `CSGNode` | `static CSGNode Combine(CSGNode left, CSGNode right, BooleanOperation op)` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 1249 |
 | `Component` | `BooleanMath` | `static float Component(Vector3 v, int i)` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 254 |
-| `Compute` | `MeshStatistics` | `static MeshStatistics Compute(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1879 |
+| `Compute` | `MeshStatistics` | `static MeshStatistics Compute(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1836 |
 | `Compute` | `UVQualityMetrics` | `static UVQualityMetrics Compute(List<Vector3> positions, List<Vector2> uvs, List<(int A, int B, int C)> triangles)` | `YamaEngine/Modeling/UVUnwrapTools.cs` | 1081 |
 | `ComputeBindMatrices` | `SkeletonRig` | `void ComputeBindMatrices()` | `YamaEngine/Modeling/SkinningTools.cs` | 111 |
-| `ComputeFaceCentroid` | `MeshEditToolkit` | `static Vector3 ComputeFaceCentroid(PolygonMesh mesh, PolyFace face)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1704 |
-| `ComputeFaceNormal` | `MeshEditToolkit` | `static Vector3 ComputeFaceNormal(PolygonMesh mesh, PolyFace face)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1688 |
+| `ComputeFaceCentroid` | `MeshEditToolkit` | `static Vector3 ComputeFaceCentroid(PolygonMesh mesh, PolyFace face)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1661 |
+| `ComputeFaceNormal` | `MeshEditToolkit` | `static Vector3 ComputeFaceNormal(PolygonMesh mesh, PolyFace face)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1645 |
 | `ComputeIntersection` | `TriangleTriangleIntersection` | `static IntersectionResult ComputeIntersection(Vector3 a0, Vector3 a1, Vector3 a2,` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 322 |
 | `Contains` | `MaxRectsPacker` | `bool Contains(in Rect other)` | `YamaEngine/Modeling/UVUnwrapTools.cs` | 810 |
 | `Contains` | `PointInMeshTest` | `static bool Contains(EditableMesh mesh, Vector3 point)` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 608 |
@@ -105,7 +105,7 @@
 | `DedupPoints` | `BoolMathUtil` | `static void DedupPoints(List<Vector3> pts, float eps)` | `YamaEngine/Modeling/BooleanOperations.cs` | 313 |
 | `Default` | `BooleanConfig` | `static BooleanConfig Default` | `YamaEngine/Modeling/BooleanOperations.cs` | 864 |
 | `Default` | `MeshBooleanSettings` | `static MeshBooleanSettings Default` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 87 |
-| `Delete` | `MeshEditToolkit` | `static void Delete(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1475 |
+| `Delete` | `MeshEditToolkit` | `static void Delete(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1432 |
 | `DeselectFace` | `EditableMesh` | `void DeselectFace(int index)` | `YamaEngine/Modeling/EditableMesh.cs` | 173 |
 | `DeselectVertex` | `EditableMesh` | `void DeselectVertex(int index)` | `YamaEngine/Modeling/EditableMesh.cs` | 170 |
 | `DetectSeams` | `UVUnwrapProcessor` | `HashSet<(int, int)> DetectSeams(List<Vector3> vertices, List<(int A, int B, int C)> triangles)` | `YamaEngine/Modeling/UVUnwrapTools.cs` | 166 |
@@ -116,11 +116,11 @@
 | `DirectionOrNormal` | `SculptBrushSettings` | `Vector3 DirectionOrNormal(Vector3 normal)` | `YamaEngine/Modeling/SculptTool.cs` | 150 |
 | `Distortion` | `UVQualityMetrics` | `float Distortion` | `YamaEngine/Modeling/UVUnwrapTools.cs` | 1061 |
 | `DragDirection` | `SculptBrush` | `Vector3 DragDirection = Vector3.Zero` | `YamaEngine/Modeling/SculptingTools.cs` | 154 |
-| `Duplicate` | `MeshEditToolkit` | `static void Duplicate(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1607 |
+| `Duplicate` | `MeshEditToolkit` | `static void Duplicate(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1564 |
 | `DynamicTopo` | `SculptMesh` | `DynamicTopology DynamicTopo` | `YamaEngine/Modeling/SculptingTools.cs` | 358 |
 | `DynamicTopology` | `DynamicTopology` | `DynamicTopology(SculptMesh mesh)` | `YamaEngine/Modeling/SculptingTools.cs` | 504 |
 | `Edge` | `PolyHalfEdge` | `int Edge = -1;   // 对应的无向边索引` | `YamaEngine/Modeling/MeshEditTools.cs` | 132 |
-| `EdgeCount` | `MeshStatistics` | `int EdgeCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1870 |
+| `EdgeCount` | `MeshStatistics` | `int EdgeCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1827 |
 | `EdgeIndices` | `PolyFace` | `int[] EdgeIndices` | `YamaEngine/Modeling/MeshEditTools.cs` | 88 |
 | `EdgeToHalfEdges` | `HalfEdgeStructure` | `Dictionary<(int, int), (int, int)> EdgeToHalfEdges` | `YamaEngine/Modeling/EditableMesh.cs` | 441 |
 | `Empty` | `SculptStrokeResult` | `static SculptStrokeResult Empty` | `YamaEngine/Modeling/SculptingTools.cs` | 1001 |
@@ -135,11 +135,11 @@
 | `Execute` | `BooleanProcessor` | `BooleanResult Execute(EditableMesh meshA, EditableMesh meshB,` | `YamaEngine/Modeling/BooleanOperations.cs` | 957 |
 | `Execute` | `MeshBoolean` | `static EditableMesh Execute(EditableMesh meshA, EditableMesh meshB, BooleanOperation op)` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 946 |
 | `Execute` | `MeshBoolean` | `static EditableMesh Execute(EditableMesh meshA, EditableMesh meshB,` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 952 |
-| `Extrude` | `MeshEditToolkit` | `static void Extrude(PolygonMesh mesh, float offset)` | `YamaEngine/Modeling/MeshEditTools.cs` | 721 |
+| `Extrude` | `MeshEditToolkit` | `static void Extrude(PolygonMesh mesh, float offset)` | `YamaEngine/Modeling/MeshEditTools.cs` | 726 |
 | `ExtrudeFace` | `MeshEditOperations` | `static ExtrudeResult ExtrudeFace(EditableMesh mesh, int faceIndex, float distance)` | `YamaEngine/Modeling/MeshEditOperations.cs` | 18 |
-| `ExtrudeFaces` | `MeshEditToolkit` | `static void ExtrudeFaces(PolygonMesh mesh, float offset)` | `YamaEngine/Modeling/MeshEditTools.cs` | 774 |
+| `ExtrudeFaces` | `MeshEditToolkit` | `static void ExtrudeFaces(PolygonMesh mesh, float offset)` | `YamaEngine/Modeling/MeshEditTools.cs` | 731 |
 | `Face` | `HalfEdge` | `int Face` | `YamaEngine/Modeling/EditableMesh.cs` | 554 |
-| `FaceCount` | `MeshStatistics` | `int FaceCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1871 |
+| `FaceCount` | `MeshStatistics` | `int FaceCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1828 |
 | `FaceNormal` | `BoolTri` | `Vector3 FaceNormal` | `YamaEngine/Modeling/BooleanOperations.cs` | 117 |
 | `FaceToHalfEdge` | `HalfEdgeStructure` | `Dictionary<int, int> FaceToHalfEdge` | `YamaEngine/Modeling/EditableMesh.cs` | 439 |
 | `FaceToHalfEdge` | `PolyHalfEdgeStructure` | `Dictionary<int, int> FaceToHalfEdge` | `YamaEngine/Modeling/MeshEditTools.cs` | 143 |
@@ -152,13 +152,13 @@
 | `FindEdge` | `PolygonMesh` | `int FindEdge(int v0, int v1)` | `YamaEngine/Modeling/MeshEditTools.cs` | 418 |
 | `FindExcessiveInfluences` | `SkinningValidator` | `static List<int> FindExcessiveInfluences(SkinWeights weights, int maxInfluences = 4)` | `YamaEngine/Modeling/SkinningTools.cs` | 987 |
 | `FindIntersection` | `BoolTriIntersection` | `static bool FindIntersection(Vector3 a0, Vector3 a1, Vector3 a2,` | `YamaEngine/Modeling/BooleanOperations.cs` | 363 |
-| `FindIsolatedVertices` | `MeshValidator` | `static List<int> FindIsolatedVertices(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1787 |
+| `FindIsolatedVertices` | `MeshValidator` | `static List<int> FindIsolatedVertices(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1744 |
 | `FindMissingWeights` | `SkinningValidator` | `static List<int> FindMissingWeights(SkinWeights weights, int vertexCount)` | `YamaEngine/Modeling/SkinningTools.cs` | 975 |
-| `FindNonManifoldEdges` | `MeshValidator` | `static List<(int V0, int V1, int FaceCount)> FindNonManifoldEdges(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1845 |
-| `FindOverlappingVertices` | `MeshValidator` | `static List<(int, int)> FindOverlappingVertices(PolygonMesh mesh, float threshold)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1802 |
+| `FindNonManifoldEdges` | `MeshValidator` | `static List<(int V0, int V1, int FaceCount)> FindNonManifoldEdges(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1802 |
+| `FindOverlappingVertices` | `MeshValidator` | `static List<(int, int)> FindOverlappingVertices(PolygonMesh mesh, float threshold)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1759 |
 | `FindUnnormalizedWeights` | `SkinningValidator` | `static List<int> FindUnnormalizedWeights(SkinWeights weights, int vertexCount, float tolerance = 0.01f)` | `YamaEngine/Modeling/SkinningTools.cs` | 999 |
 | `FlattenIsland` | `UVUnwrapProcessor` | `void FlattenIsland(UVIsland island, List<Vector3> vertices, List<(int A, int B, int C)> triangles)` | `YamaEngine/Modeling/UVUnwrapTools.cs` | 263 |
-| `FlipNormals` | `MeshEditToolkit` | `static void FlipNormals(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1654 |
+| `FlipNormals` | `MeshEditToolkit` | `static void FlipNormals(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1611 |
 | `FromEditableMesh` | `PolygonMesh` | `static PolygonMesh FromEditableMesh(EditableMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 289 |
 | `FromEditableMesh` | `SculptMesh` | `static SculptMesh FromEditableMesh(EditableMesh mesh)` | `YamaEngine/Modeling/SculptingTools.cs` | 377 |
 | `GenerateSkeleton` | `AutoRigger` | `static SkeletonRig GenerateSkeleton(List<Vector3> positions, List<(int A, int B, int C)> triangles)` | `YamaEngine/Modeling/SkinningTools.cs` | 285 |
@@ -201,7 +201,7 @@
 | `Init` | `SkinWeights` | `void Init(int vertexCount)` | `YamaEngine/Modeling/SkinningTools.cs` | 183 |
 | `InitBaseLevel` | `Multiresolution` | `void InitBaseLevel()` | `YamaEngine/Modeling/SculptingTools.cs` | 629 |
 | `Insert` | `MaxRectsPacker` | `Vector2? Insert(float width, float height)` | `YamaEngine/Modeling/UVUnwrapTools.cs` | 723 |
-| `Inset` | `MeshEditToolkit` | `static void Inset(PolygonMesh mesh, float factor)` | `YamaEngine/Modeling/MeshEditTools.cs` | 849 |
+| `Inset` | `MeshEditToolkit` | `static void Inset(PolygonMesh mesh, float factor)` | `YamaEngine/Modeling/MeshEditTools.cs` | 806 |
 | `InsetFace` | `MeshEditOperations` | `static InsetResult InsetFace(EditableMesh mesh, int faceIndex, float factor)` | `YamaEngine/Modeling/MeshEditOperations.cs` | 54 |
 | `Interpolate` | `BoolVertex` | `static BoolVertex Interpolate(BoolVertex a, BoolVertex b, float t)` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 675 |
 | `Intersect` | `BoolTriIntersection` | `static bool Intersect(Vector3 a0, Vector3 a1, Vector3 a2,` | `YamaEngine/Modeling/BooleanOperations.cs` | 349 |
@@ -220,14 +220,14 @@
 | `IsLeaf` | `BoolBVHNode` | `bool IsLeaf` | `YamaEngine/Modeling/BooleanOperations.cs` | 466 |
 | `IsLeaf` | `CSGNode` | `bool IsLeaf` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 1212 |
 | `IsLeaf` | `SculptBVHNode` | `bool IsLeaf` | `YamaEngine/Modeling/SculptingTools.cs` | 208 |
-| `IsManifold` | `MeshValidator` | `static bool IsManifold(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1775 |
+| `IsManifold` | `MeshValidator` | `static bool IsManifold(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1732 |
 | `IsPointInsideMesh` | `AutoRigger` | `static bool IsPointInsideMesh(Vector3 point, List<Vector3> positions, List<(int A, int B, int C)> triangles)` | `YamaEngine/Modeling/SkinningTools.cs` | 717 |
 | `IsQuad` | `PolyFace` | `bool IsQuad` | `YamaEngine/Modeling/MeshEditTools.cs` | 110 |
 | `IsSegment` | `IntersectionResult` | `readonly bool IsSegment` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 285 |
 | `IsTriangle` | `PolyFace` | `bool IsTriangle` | `YamaEngine/Modeling/MeshEditTools.cs` | 109 |
 | `IsValidFor` | `struct` | `bool IsValidFor(int vertexCount)` | `YamaEngine/Modeling/EditableMesh.cs` | 404 |
-| `IsolatedVertexCount` | `MeshStatistics` | `int IsolatedVertexCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1877 |
-| `Knife` | `MeshEditToolkit` | `static void Knife(PolygonMesh mesh, Vector3 planePoint, Vector3 planeNormal)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1191 |
+| `IsolatedVertexCount` | `MeshStatistics` | `int IsolatedVertexCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1834 |
+| `Knife` | `MeshEditToolkit` | `static void Knife(PolygonMesh mesh, Vector3 planePoint, Vector3 planeNormal)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1148 |
 | `LayerHeight` | `SculptBrush` | `float LayerHeight = 0.1f` | `YamaEngine/Modeling/SculptingTools.cs` | 157 |
 | `Leaf` | `CSGNode` | `static CSGNode Leaf(EditableMesh mesh)` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 1246 |
 | `LeafMesh` | `CSGNode` | `EditableMesh? LeafMesh` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 1200 |
@@ -238,7 +238,7 @@
 | `Length` | `struct` | `float Length(IReadOnlyList<Vector3> vertices)` | `YamaEngine/Modeling/EditableMesh.cs` | 423 |
 | `Lerp` | `BoolVert` | `static BoolVert Lerp(BoolVert a, BoolVert b, float t)` | `YamaEngine/Modeling/BooleanOperations.cs` | 90 |
 | `LoopCut` | `MeshEditOperations` | `static LoopCutResult LoopCut(EditableMesh mesh, int faceIndexA, int faceIndexB, int sharedStart, int sharedEnd, float t = 0.5f)` | `YamaEngine/Modeling/MeshEditOperations.cs` | 129 |
-| `LoopCut` | `MeshEditToolkit` | `static void LoopCut(PolygonMesh mesh, int startEdgeIndex, float t = 0.5f)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1277 |
+| `LoopCut` | `MeshEditToolkit` | `static void LoopCut(PolygonMesh mesh, int startEdgeIndex, float t = 0.5f)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1234 |
 | `MarkSeamBySharpAngle` | `UVUnwrapper` | `static IReadOnlyList<int> MarkSeamBySharpAngle(EditableMesh mesh, float angleDegrees)` | `YamaEngine/Modeling/UVUnwrapper.cs` | 87 |
 | `Mask` | `SculptBrushSettings` | `SculptMask? Mask` | `YamaEngine/Modeling/SculptTool.cs` | 137 |
 | `MaterialID` | `PolyFace` | `int MaterialID` | `YamaEngine/Modeling/MeshEditTools.cs` | 89 |
@@ -252,7 +252,7 @@
 | `MaxLevel` | `Multiresolution` | `int MaxLevel` | `YamaEngine/Modeling/SculptingTools.cs` | 624 |
 | `MaxRectsPacker` | `MaxRectsPacker` | `MaxRectsPacker(float width, float height, float margin = 0f)` | `YamaEngine/Modeling/UVUnwrapTools.cs` | 714 |
 | `MaxStretch` | `UVQualityMetrics` | `float MaxStretch` | `YamaEngine/Modeling/UVUnwrapTools.cs` | 1058 |
-| `Merge` | `MeshEditToolkit` | `static void Merge(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1068 |
+| `Merge` | `MeshEditToolkit` | `static void Merge(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1025 |
 | `MergeDuplicateVertices` | `EditableMesh` | `int MergeDuplicateVertices(float threshold = 0.0001f)` | `YamaEngine/Modeling/EditableMesh.cs` | 338 |
 | `MergeVertices` | `BooleanConfig` | `bool MergeVertices = true` | `YamaEngine/Modeling/BooleanOperations.cs` | 858 |
 | `MergeVertices` | `MeshEditOperations` | `static MergeVerticesResult MergeVertices(EditableMesh mesh, IReadOnlyList<int> vertexIndices, Vector3? targetPosition = null)` | `YamaEngine/Modeling/MeshEditOperations.cs` | 207 |
@@ -269,7 +269,7 @@
 | `Name` | `PolygonMesh` | `string Name = "PolygonMesh"` | `YamaEngine/Modeling/MeshEditTools.cs` | 278 |
 | `Next` | `HalfEdge` | `int Next = -1` | `YamaEngine/Modeling/EditableMesh.cs` | 558 |
 | `Next` | `PolyHalfEdge` | `int Next = -1;   // 同面内下一条半边` | `YamaEngine/Modeling/MeshEditTools.cs` | 130 |
-| `NgonCount` | `MeshStatistics` | `int NgonCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1874 |
+| `NgonCount` | `MeshStatistics` | `int NgonCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1831 |
 | `Normal` | `BoolVert` | `Vector3 Normal` | `YamaEngine/Modeling/BooleanOperations.cs` | 79 |
 | `Normal` | `BoolVertex` | `Vector3 Normal` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 672 |
 | `Normal` | `MeshVertex` | `Vector3 Normal` | `YamaEngine/Modeling/MeshEditTools.cs` | 35 |
@@ -310,8 +310,8 @@
 | `ProjectToPlane` | `BoolMathUtil` | `static Vector3 ProjectToPlane(Vector3 p, Vector4 plane)` | `YamaEngine/Modeling/BooleanOperations.cs` | 305 |
 | `ProjectToPlane` | `BooleanMath` | `static Vector3 ProjectToPlane(Vector3 p, Vector4 plane)` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 260 |
 | `ProjectUV` | `UVTools` | `static List<Vector2> ProjectUV(List<Vector3> positions, List<(int A, int B, int C)> triangles,` | `YamaEngine/Modeling/UVUnwrapTools.cs` | 923 |
-| `QuadCount` | `MeshStatistics` | `int QuadCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1873 |
-| `QuadRatio` | `MeshStatistics` | `float QuadRatio` | `YamaEngine/Modeling/MeshEditTools.cs` | 1875 |
+| `QuadCount` | `MeshStatistics` | `int QuadCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1830 |
+| `QuadRatio` | `MeshStatistics` | `float QuadRatio` | `YamaEngine/Modeling/MeshEditTools.cs` | 1832 |
 | `QueryOverlap` | `BoolBVH` | `List<int> QueryOverlap(Vector3 queryMin, Vector3 queryMax)` | `YamaEngine/Modeling/BooleanOperations.cs` | 552 |
 | `QuerySphere` | `SculptBVH` | `List<int> QuerySphere(Vector3 center, float radius)` | `YamaEngine/Modeling/SculptingTools.cs` | 278 |
 | `Radius` | `SculptBrush` | `float Radius = 0.5f` | `YamaEngine/Modeling/SculptingTools.cs` | 136 |
@@ -368,7 +368,7 @@
 | `SmoothVertex` | `SkinWeights` | `void SmoothVertex(int vertex, List<HashSet<int>> adjacency, List<Vector3> positions)` | `YamaEngine/Modeling/SkinningTools.cs` | 248 |
 | `SourceIndex` | `BoolTriData` | `int SourceIndex` | `YamaEngine/Modeling/BooleanOperations.cs` | 139 |
 | `SphereAABBIntersect` | `SculptBVH` | `static bool SphereAABBIntersect(Vector3 center, float radius, Vector3 min, Vector3 max)` | `YamaEngine/Modeling/SculptingTools.cs` | 307 |
-| `Split` | `MeshEditToolkit` | `static void Split(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1134 |
+| `Split` | `MeshEditToolkit` | `static void Split(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1091 |
 | `SplitByMesh` | `MeshSplitter` | `static EditableMesh SplitByMesh(EditableMesh target, EditableMesh cutter)` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 713 |
 | `SplitTriangle` | `BoolTriSplitter` | `static List<BoolTri> SplitTriangle(BoolTri tri, List<Vector4> planes, float eps)` | `YamaEngine/Modeling/BooleanOperations.cs` | 650 |
 | `SplitTrianglesA` | `BooleanResult` | `int SplitTrianglesA` | `YamaEngine/Modeling/BooleanOperations.cs` | 886 |
@@ -392,7 +392,7 @@
 | `ToEditableMesh` | `PolygonMesh` | `EditableMesh ToEditableMesh()` | `YamaEngine/Modeling/MeshEditTools.cs` | 313 |
 | `ToEditableMesh` | `SculptMesh` | `EditableMesh ToEditableMesh()` | `YamaEngine/Modeling/SculptingTools.cs` | 403 |
 | `ToString` | `Bone` | `override string ToString()` | `YamaEngine/Modeling/SkinningTools.cs` | 75 |
-| `ToString` | `MeshStatistics` | `override string ToString()` | `YamaEngine/Modeling/MeshEditTools.cs` | 1911 |
+| `ToString` | `MeshStatistics` | `override string ToString()` | `YamaEngine/Modeling/MeshEditTools.cs` | 1868 |
 | `ToString` | `UVQualityMetrics` | `override string ToString()` | `YamaEngine/Modeling/UVUnwrapTools.cs` | 1072 |
 | `TopologyRake` | `SculptBrush` | `float TopologyRake = 0f` | `YamaEngine/Modeling/SculptingTools.cs` | 151 |
 | `TotalDisplacement` | `SculptStrokeResult` | `float TotalDisplacement` | `YamaEngine/Modeling/SculptingTools.cs` | 991 |
@@ -403,7 +403,7 @@
 | `Triangle` | `Triangle` | `Triangle(Vector3 a, Vector3 b, Vector3 c)` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 115 |
 | `TriangleAABB` | `BoolMathUtil` | `static void TriangleAABB(Vector3 a, Vector3 b, Vector3 c, out Vector3 min, out Vector3 max)` | `YamaEngine/Modeling/BooleanOperations.cs` | 252 |
 | `TriangleAABB` | `BooleanMath` | `static void TriangleAABB(Vector3 a, Vector3 b, Vector3 c, out Vector3 min, out Vector3 max)` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 239 |
-| `TriangleCount` | `MeshStatistics` | `int TriangleCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1872 |
+| `TriangleCount` | `MeshStatistics` | `int TriangleCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1829 |
 | `TriangleIndex` | `BoolBVHNode` | `int TriangleIndex = -1` | `YamaEngine/Modeling/BooleanOperations.cs` | 457 |
 | `Triangles` | `BoolBVH` | `IReadOnlyList<BoolTriData> Triangles` | `YamaEngine/Modeling/BooleanOperations.cs` | 480 |
 | `Twin` | `HalfEdge` | `int Twin = -1` | `YamaEngine/Modeling/EditableMesh.cs` | 556 |
@@ -422,14 +422,14 @@
 | `V2` | `BoolTriData` | `Vector3 V0, V1, V2` | `YamaEngine/Modeling/BooleanOperations.cs` | 142 |
 | `V2` | `MeshSplitter` | `Vector3 V0, V1, V2` | `YamaEngine/Modeling/MeshBooleanSystem.cs` | 802 |
 | `Validate` | `EditableMesh` | `List<string> Validate()` | `YamaEngine/Modeling/EditableMesh.cs` | 85 |
-| `Validate` | `MeshValidator` | `static List<string> Validate(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1724 |
+| `Validate` | `MeshValidator` | `static List<string> Validate(PolygonMesh mesh)` | `YamaEngine/Modeling/MeshEditTools.cs` | 1681 |
 | `Validate` | `SculptBrush` | `void Validate()` | `YamaEngine/Modeling/SculptingTools.cs` | 162 |
 | `Validate` | `SculptBrushSettings` | `void Validate()` | `YamaEngine/Modeling/SculptTool.cs` | 139 |
 | `Validate` | `SkinningValidator` | `static List<string> Validate(SkinWeights weights, SkeletonRig rig, int vertexCount)` | `YamaEngine/Modeling/SkinningTools.cs` | 948 |
 | `ValidateRig` | `SkinningValidator` | `static List<string> ValidateRig(SkeletonRig rig)` | `YamaEngine/Modeling/SkinningTools.cs` | 1012 |
 | `Version` | `EditableMesh` | `int Version` | `YamaEngine/Modeling/EditableMesh.cs` | 9 |
 | `Vertex` | `HalfEdge` | `int Vertex` | `YamaEngine/Modeling/EditableMesh.cs` | 552 |
-| `VertexCount` | `MeshStatistics` | `int VertexCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1869 |
+| `VertexCount` | `MeshStatistics` | `int VertexCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 1826 |
 | `VertexCount` | `PolyFace` | `int VertexCount` | `YamaEngine/Modeling/MeshEditTools.cs` | 108 |
 | `VertexIndices` | `PolyFace` | `int[] VertexIndices` | `YamaEngine/Modeling/MeshEditTools.cs` | 87 |
 | `VertexList` | `MeshChart` | `List<int> VertexList` | `YamaEngine/Modeling/UVUnwrapper.cs` | 532 |

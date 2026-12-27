@@ -50,7 +50,7 @@ namespace YamaEngine.Diagnostics
             new ParityEvidence("AnimationEditor", "Animation,Skinning,Character", 43, 20, 23750, 4306, 43, "executed"),
             new ParityEvidence("Physics3D2D", "Physics,Reality", 100, 71, 48596, 10124, 768, "executed"),
             new ParityEvidence("NavigationPathfinding", "AI,NPC", 96, 40, 38597, 4793, 706, "executed"),
-            new ParityEvidence("AudioBusEffects", "Audio", 83, 27, 21581, 4816, 0, "executed"),
+            new ParityEvidence("AudioBusEffects", "Audio", 83, 27, 21582, 4816, 0, "executed"),
             new ParityEvidence("Internationalization", "Localization", 19, 5, 4107, 1858, 0, "executed"),
             new ParityEvidence("ProfilerDebugger", "Diagnostics,Testing", 32, 8, 6360, 1574, 3545, "executed"),
             new ParityEvidence("MultiplayerNetworking", "Network", 13, 18, 20481, 2216, 0, "executed"),

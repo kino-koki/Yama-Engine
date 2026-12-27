@@ -33,15 +33,19 @@ REPORT = ROOT / "artifacts" / "nowarn_probe.json"
 
 # 可静态识别的类别 → (说明, 正则, 是否需整文件文本)
 # 注：只列语义明确、正则不会大面积误报的类别；其余一律 unprobeable。
-# CS1717 必须排除 `clone.X = X;` 这类成员访问（左侧前有点号），
-# 否则会把大量克隆代码误判成自赋值：实测未修正时 19306 命中，修正后仅 1 处真实自赋值。
+# CS1717：旧正则用 `(?<![\w.])` 排除一切带点号的成员访问来躲 `clone.X = X;` 误报，
+# 代价是漏报**真正的成员自赋值** `mesh.Vertices = mesh.Vertices;`。云端 run 620 在
+# PR #184 拆除该类抑制后实测报出 3 处（MeshEditTools.cs:765/766、AudioSystem.cs:350），
+# 探针却认为只剩 1 处简单标识符自赋值 —— 静态口径与编译器口径不一致。
+# 修法：允许点号，但要求反向引用的**完整表达式文本左右相同**，
+# `clone.X = X;` / `a.X = b.X;` 天然不命中，无需靠排除点号压误报。
 # CS0472（值类型与 null 比较）经样本核对为误报高发（把 `bool HasPlan => _plan != null`
 # 连成一行），CS0067 只能数出 event 声明数、无法判定「从未使用」，二者均不参与拆除判据。
 PROBES = {
     "CS0465": ("引入 Finalize 方法（非析构函数语法）",
                r"(?:~\s*\w+\s*\(|\bvoid\s+Finalize\s*\()"),
-    "CS1717": ("对同一变量自赋值",
-               r"(?<![\w.])\b(\w+)\s*=\s*\1\s*;"),
+    "CS1717": ("对同一变量/成员表达式自赋值（左右完整表达式文本相同）",
+               r"(?<![\w.])([\w.]+)\s*=\s*\1\s*;"),
 }
 
 # CS0420 的「同行近似」正则曾把它误列为拆除候选（0 命中）。升级为精确探针：
@@ -82,6 +86,17 @@ CONTEXT_COUNTS = {
 
 # 这些类别的触发条件依赖编译器完整语义（可空性流分析、类型层次、互操作绑定、
 # BCL 废弃标记等），静态正则不可靠，明确不猜测。
+# 探针正则的回归样本：(源码片段, 是否应命中)。左右文本相同才算自赋值。
+SELF_TEST_SAMPLES = [
+    ("x = x;", True),
+    ("mesh.Vertices = mesh.Vertices;", True),
+    ("inst.Volume = inst.Volume;", True),
+    ("clone.X = X;", False),
+    ("a.X = b.X;", False),
+    ("x = y;", False),
+    ("mesh.Vertices = newVertices;", False),
+]
+
 UNPROBEABLE_REASON = (
     "触发依赖编译器语义分析/类型层次/BCL 标记，静态正则不可靠；"
     "拆除须以 -warnaserror 云端实测为准"
@@ -148,7 +163,19 @@ def main():
     ap = argparse.ArgumentParser(description="NoWarn 静态探测与收敛门禁")
     ap.add_argument("--gate", action="store_true", help="叠加基线收敛门禁")
     ap.add_argument("--init-baseline", action="store_true", help="生成/更新基线")
+    ap.add_argument("--self-test", action="store_true", help="正则口径回归自检（无需扫描仓库）")
     a = ap.parse_args()
+
+    if a.self_test:
+        rx = re.compile(PROBES["CS1717"][1], re.M)
+        bad = [(src, want) for src, want in SELF_TEST_SAMPLES
+               if bool(rx.search(src)) != want]
+        for src, want in SELF_TEST_SAMPLES:
+            print(f"  {'命中' if rx.search(src) else '未命中'}  期望{'命中' if want else '未命中'}  {src}")
+        if bad:
+            print(f"[ERROR] CS1717 正则口径回归失败 {len(bad)} 例"); return 1
+        print(f"probe_self_test: PASS ({len(SELF_TEST_SAMPLES)} 样本)")
+        return 0
 
     codes = parse_nowarn()
     files = cs_files()

@@ -68,8 +68,8 @@
 | `PolyHalfEdgeStructure` | `class` | 8 | `YamaEngine/Modeling/MeshEditTools.cs` | 139 |
 | `PolygonMesh` | `class` | 18 | `YamaEngine/Modeling/MeshEditTools.cs` | 276 |
 | `MeshEditToolkit` | `class` | 15 | `YamaEngine/Modeling/MeshEditTools.cs` | 538 |
-| `MeshValidator` | `class` | 5 | `YamaEngine/Modeling/MeshEditTools.cs` | 1721 |
-| `MeshStatistics` | `struct` | 11 | `YamaEngine/Modeling/MeshEditTools.cs` | 1867 |
+| `MeshValidator` | `class` | 5 | `YamaEngine/Modeling/MeshEditTools.cs` | 1678 |
+| `MeshStatistics` | `struct` | 11 | `YamaEngine/Modeling/MeshEditTools.cs` | 1824 |
 | `SculptTool` | `class` | 1 | `YamaEngine/Modeling/SculptTool.cs` | 5 |
 | `SculptBrushSettings` | `class` | 10 | `YamaEngine/Modeling/SculptTool.cs` | 129 |
 | `SculptMask` | `class` | 3 | `YamaEngine/Modeling/SculptTool.cs` | 156 |
