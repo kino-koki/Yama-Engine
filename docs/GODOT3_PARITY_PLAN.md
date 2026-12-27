@@ -99,6 +99,11 @@
   **转写**成带 `sources` 溯源的证据，只搬运不生成测量值；内置 `--verify` 通过才
   落盘。模板升级为 5 步流程。现在真机侧从「手工填 JSON」缩短为
   「导出引擎产物 → 喂给 --collect → 独立 --verify → 显式登记 L4」。
+- 治理层收口（PR #192）：`scripts/gate_coverage_audit.py` 把「8 套静态守卫
+  全部只在 `ci/*.yml` 副本、云端生效 0/8」变成机器判定台账，三态区分
+  active / pending-copy / uncovered，`docs/GATE_COVERAGE.md` 给出启用条件。
+  这澄清了此前「八套守卫全绿」的准确含义：**本地镜像证据，非云端背书**。
+  启用副本需 `workflow` scope 令牌或网页端操作，属权限边界而非代码缺口。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 

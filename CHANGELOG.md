@@ -5,6 +5,32 @@
 
 ## [Unreleased]
 
+### 治理增量：云端门禁覆盖审计，明确「副本存在 ≠ 云端生效」（PR #192）
+
+- 静态解析发现缺口：`.github/workflows/` 下只有 `build.yml`（dotnet restore/
+  build/test + smoke 60），前几轮落地的 8 套静态守卫**全部只写在 `ci/*.yml`
+  落地副本里，未进入 `.github/workflows/`**，即云端生效数为 0。
+  此前记录中的「八套静态守卫全绿」是**本地完整 main 镜像**证据，不是云端背书，
+  本轮把这一口径钉死。
+- 新增 `scripts/gate_coverage_audit.py`（纯静态，不写任何 workflow）：
+  - 解析正式 workflow 与 `ci/` 副本的 `run` 命令，按 `python3 scripts/xxx.py`
+    形态匹配 8 套守卫；三态判定 `active`（正式 workflow 中出现）/
+    `pending-copy`（仅在副本）/ `uncovered`（两处皆无）。
+  - `--gate` 断言：不允许 uncovered、守卫脚本必须实存、`ci/` 不得出现未登记副本、
+    登记副本不得缺失；产出 `artifacts/gate_coverage.json` +
+    `docs/GATE_COVERAGE.md`（含云端生效数、待启用清单、启用条件）。
+  - `--self-test` 5 例：全部落地放行、某守卫两处皆无拦截、守卫进入正式
+    workflow 判 active 且放行、未登记新副本拦截、登记副本缺失拦截。
+- 实测：**云端生效 0/8、仅副本待启用 8、两处皆无 0**。治理漏洞不在「守卫没写」，
+  而在「守卫没有云端背书」。`ci/repo-guards.yml` 副本接入 `--gate` 与
+  `--self-test` 并上传覆盖报告。
+- 云端证据：PR #192 的 `Build & Verify` 绿灯；本地完整 main 镜像十项检查全绿
+  （8 套守卫 + 覆盖审计 gate/self-test），含 `cli_contract_gate` 65/65、
+  `gpu_validation_capture --self-test` 18/18、`pipeline_wiring_gate --gate`。
+- 口径：本 PR **不启用任何门禁**（`repo` scope 令牌写不了 `.github/workflows/`），
+  只让缺口可机器追问；L4 仍 MISS。分支卫生只读审计发现 22 个分支中多数为本会话
+  PR 分支、内容已 squash 进 main，**本轮不删除**，避免破坏 PR 可追溯性。
+
 ### 功能增量：L4 真机采集补上「真实产物 → 证据」转写器（PR #191）
 
 - 背景：PR #190 只定义了证据契约与 `--verify`，真机侧仍需手工把引擎产物填进
