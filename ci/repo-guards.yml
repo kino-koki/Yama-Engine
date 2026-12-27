@@ -23,6 +23,11 @@ jobs:
       - name: Run path / orphan / governance guards
         run: python3 scripts/path_guard.py
 
+      # 契约包验收脚本自测：造最小包并故意破坏，确认「好包放行 / 坏包拦截」生效。
+      # 不需要 .NET SDK、Windows 或 GPU，可与 path_guard 同处 ubuntu-latest。
+      - name: Verify package contract (self-test)
+        run: python3 scripts/verify_package.py --self-test
+
       - name: Upload placeholder inventory
         if: always()
         uses: actions/upload-artifact@v4
