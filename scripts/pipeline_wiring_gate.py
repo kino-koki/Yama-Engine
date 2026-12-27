@@ -29,6 +29,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import gpu_validation_capture as gvc  # noqa: E402  复用同一套 L4 证据校验，避免两份规则漂移
 ENGINE = ROOT / "YamaEngine"
 TESTS = ROOT / "YamaEngine.Tests"
 BASELINE = ROOT / "docs" / "pipeline_wiring_baseline.json"
@@ -154,6 +156,12 @@ def measure(texts):
         rel == "YamaEngine/Rendering/PathTracer.cs" and ": IDisposable, IPathTracerRenderHook" in t
         for rel, t in texts.items())
 
+    # L4 证据：文件存在不够，必须经 gpu_validation_capture --verify 严格校验，
+    # 防止「随便建个空 docs/GPU_VALIDATION.md 就虚假升 L4」。
+    doc_exists = gvc.DOC.is_file()
+    gpu_errors = gvc.verify(gvc.DEFAULT_EVIDENCE, gvc.DOC)[0] if doc_exists else [
+        "缺 docs/GPU_VALIDATION.md（真机出图 + 帧时间基线）"]
+
     out = {"formatVersion": 1, "kind": "yama-pipeline-wiring",
            "renderLoop": main_span, "scanScope": "YamaEngine + YamaEngine.Tests",
            "levelNames": LEVEL_NAMES,
@@ -161,7 +169,9 @@ def measure(texts):
            "productionFrameSource": prod_source,
            "pathTracerHookInterface": hook_iface,
            "realTracerImplementsHook": real_tracer_implements,
-           "gpuValidationDoc": (ROOT / "docs" / "GPU_VALIDATION.md").is_file(),
+           "gpuValidationDoc": doc_exists,
+           "gpuEvidenceVerified": doc_exists and not gpu_errors,
+           "gpuEvidenceErrors": gpu_errors[:6],
            "pipelines": {}}
     for name, cfg in PIPELINES.items():
         typ, decl = cfg["type"], cfg["decl_file"]
@@ -201,9 +211,11 @@ def measure(texts):
         # L4 GPU command-list 级集成 + 真机出图/帧时间基线文档
         e4 = list(re.finditer(r"\b(?:PathTracerHook\??\.|pathTracer\??\.|_pathTracer\??\.)?Render\s*\(\s*cmd\b", main_body))
         ev4 = [f"RenderScene 主循环: {x.group(0)}" for x in e4[:4]]
-        if not out["gpuValidationDoc"]:
-            ev4.append("缺 docs/GPU_VALIDATION.md（真机出图 + 帧时间基线）")
-        steps.append({"level": 4, "pass": bool(main) and bool(e4) and out["gpuValidationDoc"],
+        if out["gpuEvidenceVerified"]:
+            ev4.append("L4 证据: gpu_validation_capture --verify PASS")
+        else:
+            ev4 += [f"L4 证据未成立: {x}" for x in out["gpuEvidenceErrors"]]
+        steps.append({"level": 4, "pass": bool(main) and bool(e4) and out["gpuEvidenceVerified"],
                       "evidence": ev4})
 
         # 层级是累积的：从 L0 起连续通过，遇到第一个 MISS 即停。
@@ -253,7 +265,8 @@ def write_doc(report):
         f"生产侧（非测试）实现存在：**{report['productionFrameSource']}**；"
         f"`IPathTracerRenderHook` 挂点接口已解耦：**{report['pathTracerHookInterface']}**"
         f"（真实 PathTracer 实现：**{report['realTracerImplementsHook']}**）；"
-        f"`docs/GPU_VALIDATION.md` 真机证据存在：**{report['gpuValidationDoc']}**。",
+        f"`docs/GPU_VALIDATION.md` 存在：**{report['gpuValidationDoc']}**；"
+        f"经 `gpu_validation_capture --verify` 严格校验通过：**{report['gpuEvidenceVerified']}**。",
         "- **L3 达成不等于默认路径会产出高级光照帧或出图**：ReSTIR/SVGF 的调用点"
         "需 `SetAdvancedLightingFrameSource` 显式登记数据源（当前无生产侧实现，"
         "需要真机 G-Buffer 回读）；PathTracer 的 2c 挂点需显式登记 `PathTracerHook`。"
@@ -267,6 +280,10 @@ def write_doc(report):
         "- L3/L4 的达成必须由 `SceneRendererReal.RenderScene` 方法体内的真实调用证明"
         "（门禁会剔除注释，防止注释掉的代码冒充接线）；L4 还需真机出图与帧时间基线背书。"
         "本台账不把「有实现 / 有测试」等同于「接进了主管线」。",
+        "- **L4 证据不是「文件存在」就算数**：`artifacts/gpu_validation.json` 必须经"
+        " `scripts/gpu_validation_capture.py --verify` 逐项校验（环境/出图 SHA256/≥30 帧"
+        "实测序列/显存/崩溃根因/检查项），`docs/GPU_VALIDATION.md` 不得是模板或占位文本。"
+        "待填模板在 `docs/GPU_VALIDATION_TEMPLATE.md`，不会被当作验收依据。",
         "",
     ]
     DOC.write_text("\n".join(lines), encoding="utf-8")

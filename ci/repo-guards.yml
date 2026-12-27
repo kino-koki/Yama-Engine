@@ -38,9 +38,13 @@ jobs:
         run: python3 scripts/nowarn_probe.py --gate
 
       # M2 主管线接线层级门禁：级别只升不降，升级须显式登记并附真机证据。
-      # 防止「以为接了其实没接」：L3 必须由 RenderScene 方法体内的真实调用证明。
+      # 防止「以为接了其实没接」：L3 必须由 RenderScene 方法体内的真实调用证明；
+      # L4 的证据须经 gpu_validation_capture --verify 严格校验，不接受占位/纸面数据。
       - name: Pipeline wiring level gate
         run: python3 scripts/pipeline_wiring_gate.py --gate
+
+      - name: GPU validation evidence verifier (self-test)
+        run: python3 scripts/gpu_validation_capture.py --self-test
 
       - name: Upload placeholder inventory
         if: always()
@@ -52,4 +56,5 @@ jobs:
             artifacts/cli_contract_gate.json
             artifacts/nowarn_probe.json
             artifacts/pipeline_wiring.json
+            artifacts/gpu_validation.json
           if-no-files-found: ignore
