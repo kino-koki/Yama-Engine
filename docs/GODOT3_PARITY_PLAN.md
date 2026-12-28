@@ -180,6 +180,16 @@
   新增 `hash_hotspot_gate`（9 例自测，含修掉自身嵌套括号漏报）、
   `HashUtilTests` 10 例，覆盖审计 **0/11**。
   口径：CPU/IO 层，不改 GPU 路径，L4 保持 MISS。
+- 算法与结构迭代（PR #204）：CRC32 全仓 **8 份实现收敛到单一
+  `YamaEngine/Core/Crc32.cs`**——4 处逐位 O(8n) 升级为表驱动 O(n)，
+  2 份 `[ThreadStatic]` 每线程表 + 3 份各自 static 表改为进程级唯一
+  一份；多项式常量 8→1、表生成函数 4 套→0、8 个文件净减 182 行。
+  公开 API 签名与全部辅助方法原样保留，调用方零改动；
+  PNG/网络/存档/bundle 的 CRC 值逐位不变（10 个纯 CPU 回归 +
+  反射核对 5 个私有壳）。新增 `crc32_algorithm_gate`（8 例自测，
+  刻意不限制非 CRC 用途的 `[ThreadStatic]`），覆盖审计 **0/12**。
+  两次 CI 红灯均为测试侧问题并如实记录。口径：CPU 算法层，
+  不改 GPU 路径，L4 保持 MISS。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 

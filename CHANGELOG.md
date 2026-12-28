@@ -5,6 +5,66 @@
 
 ## [Unreleased]
 
+### 算法与结构迭代：CRC32 收敛到单一表驱动核心（PR #204）
+
+- **问题**：全仓 CRC32(IEEE 802.3) 被独立实现 **8 次**，多项式
+  `0xEDB88320` 出现 8 次，表生成逻辑（`BuildCrcTable` /
+  `BuildCrc32Table` / `GenerateTable`）重复 4 套：4 处逐位法
+  （每字节 8 次移位/异或，O(8n)）、2 处 `[ThreadStatic]` 每线程重建
+  256 项表、3 处各自 `static readonly` 表。PNG 块校验在 `PngCodec`
+  与 `PngEncoder` 各写一遍，网络消息完整性 / 存档 / bundle 清单也各带一份。
+- **新增 `YamaEngine/Core/Crc32.cs`**：进程级唯一一份表（只构建一次）+
+  表驱动 O(n) 状态机，提供单段 / 两段（PNG type+data，不拼接、不分配）/
+  offset+count / `ReadOnlySpan` / `Stream`（固定 64KB 缓冲）五种入口，
+  以及 `Update` / `AppendByte` / `Finalize` 增量 API。
+  **输出逐位等价**：查表项 `T[n]` 正是 `n` 经 8 次逐位迭代的结果，
+  故 `T[(crc ^ b) & 0xFF] ^ (crc >> 8)` 与旧 8 次内循环恒等；
+  初值 `0xFFFFFFFF`、末值取反口径不变。PNG CRC / 网络完整性 /
+  存档校验 / bundle 清单的值**一个都不变**。
+- **结构收敛**：8 个调用点缩成一行委托（私有方法与共享类同名，
+  一律用完全限定名避免解析歧义）；`CRC32Utility` / `NetworkCRC32` /
+  `Gameplay.SaveSerializer.ComputeCrc32` 的**公开签名与全部辅助 API
+  原样保留**，调用方零改动；`AssetBundleSystem.ComputeCrc32(path)`
+  从整文件 `ReadAllBytes` + 逐位改成流式，顺带消掉一次整文件分配。
+  8 个目标 C# 文件 **9083 → 8901 行（净减 182 行）**，共享核心 99 行；
+  多项式常量 **8 → 1**、表生成函数 **4 套 → 0**。
+- **10 个纯 CPU 回归**（`YamaEngine.Tests/Crc32Tests.cs`，含独立的旧逐位
+  法参考实现）：标准向量 `"123456789" → 0xCBF43926`、空输入；
+  表驱动 vs 逐位（0/1/7/255/4096/65537 字节 + 全 0 / 全 1 位型）；
+  PNG 两参数 ≡ 拼接、offset/count ≡ 分段、count=-1；增量状态机 ≡ 全量；
+  4MB 流式 ≡ 旧逐位整文件且线程分配 < 1MB；三个公开工具类委托后结果
+  不变；反射核对两个 PNG 壳、`ReplayExporter`、`MovieRenderer`、
+  `AssetBundleBuilder` 的私有方法与共享核心同值。
+  10 例同步登记 `Program.cs`。
+- **两次真实红灯 → 修复闭环，如实记录**（均为测试侧，非算法/生产代码）：
+  1. 首次 `Build | -warnaserror` 报 CS0104：`SaveSerializer` 在
+     `YamaEngine.Core` 与 `YamaEngine.Gameplay` 间歧义 → 改完全限定名
+     并移除多余 using；
+  2. 第二次 `Test (xUnit suite)` 失败（job 日志与 test-results artifact
+     读取本环境仍被 403 拒，**无法直接取失败用例名**），逐用例复查定位
+     `ComputeCRC32(data, 10, 500)` 被误与整段 `LegacyBitwise(data)`
+     比对 → 期望值改为该子段的逐位结果。
+  **生产代码与算法核心两轮一行未改**，不把红灯包装成一次过。
+- **防回退** `scripts/crc32_algorithm_gate.py`：复用 `csharp_lex` 仅剔注释
+  视图扫多项式常量（只允许共享核心，总数 1）与三类表生成函数（应为 0），
+  `--self-test` **8 例**。刻意**不把 `[ThreadStatic]` 纳入本门禁**——
+  `MathUtils` / `ProfilingSystem` / `MemoryAllocator` 有非 CRC 的合法用途，
+  自测专门留了放行例锁定边界。
+- **测试清单基线显式重算**：类 231 → 232、声明 3476 → **3486**、
+  显式登记 1753 → **1763**、历史欠账 1723 不变、无声明调用 0。
+  这是新增用例，不是修平欠账。
+- 真实镜像反例实测：新增独立逐位多项式 → 红灯点名；`GenerateTable`
+  回升 → 红灯；注释里的假多项式 → 正确放行；撤销后恢复。
+  最新 main 镜像 **19 项静态守卫全绿**；覆盖审计纳入第 12 套守卫，
+  `docs/GATE_COVERAGE.md` 更新为 **0/12**；`PIPELINE_WIRING.md` 与
+  三条 L3 基线逐字节未变，SHA-256 热路径基线（1/0/0）也不变。
+- 云端证据：PR #204 的 `Build & Verify`（Windows + .NET 10 +
+  `-warnaserror` + xUnit + smoke 60）绿灯，10 个新用例由 XunitAdapter
+  反射发现并真实执行。**本地无 .NET SDK，不宣称本地跑过 C#**。
+- 口径：**不改 GPU 路径**、不伪造真机证据、不启用 `ci/` 副本；
+  L4 仍 MISS，云端生效守卫 0/12。此轮属 CPU 算法与代码结构层，
+  可由云端 CI 完整验证，不需要真机。
+
 ### 深度优化：共享 HashUtil，全仓 SHA-256 热路径收敛（PR #203）
 
 - **两类系统性分配，不是单点**：全仓扫 1013 个 C# 文件的哈希创建点，
