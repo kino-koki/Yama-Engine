@@ -2730,6 +2730,14 @@ try
     AssetSignerTests.TestAssetSignerCookDirectoryRootHashEqualsLegacyFormula();
     AssetSignerTests.TestAssetSignerSignLargeFileDoesNotAllocateWholeBuffer();
     Console.WriteLine("  == 资产签名流式哈希等价性与分配回归 AssetSigner (8/8 passed) ==");
+    BuildHashStreamingTests.TestBuildFileHashEqualsLegacyWholeFileHash();
+    BuildHashStreamingTests.TestShaderFileHashEqualsLegacyWholeFileHash();
+    BuildHashStreamingTests.TestShaderFileHashMissingFileReturnsEmpty();
+    BuildHashStreamingTests.TestScriptHashesEqualsLegacyAndIsSorted();
+    BuildHashStreamingTests.TestScriptHashesDoesNotAllocateWholeFiles();
+    BuildHashStreamingTests.TestBuildFileHashDoesNotAllocateWholeFile();
+    BuildHashStreamingTests.TestShaderFileHashDoesNotAllocateWholeFile();
+    Console.WriteLine("  == 构建/着色器管线流式哈希等价性与分配回归 BuildHashStreaming (7/7 passed) ==");
     if (TestHelpers.GlobalFailures > 0)
 {
     Console.WriteLine($"YamaEngine tests FAILED: {TestHelpers.GlobalFailures} test(s) failed.");

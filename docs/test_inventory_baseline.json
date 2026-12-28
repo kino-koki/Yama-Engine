@@ -333,6 +333,16 @@
       "callHash": "4387383cd52c3b01",
       "declHash": "4387383cd52c3b01"
     },
+    "BuildHashStreamingTests": {
+      "declCount": 7,
+      "callCount": 7,
+      "missingCount": 0,
+      "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
+      "callHash": "8e7cbd6f276f3dd5",
+      "declHash": "8e7cbd6f276f3dd5"
+    },
     "BuildPipelineDepthTests": {
       "declCount": 7,
       "callCount": 0,
