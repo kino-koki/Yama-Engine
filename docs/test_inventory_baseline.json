@@ -163,6 +163,16 @@
       "callHash": "259f74fe85bdcfb6",
       "declHash": "259f74fe85bdcfb6"
     },
+    "AssetSignerTests": {
+      "declCount": 8,
+      "callCount": 8,
+      "missingCount": 0,
+      "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
+      "callHash": "6914762dda10b285",
+      "declHash": "6914762dda10b285"
+    },
     "AtmosphericScatteringDepthTests": {
       "declCount": 8,
       "callCount": 8,
