@@ -142,6 +142,12 @@ def evidence(texts, pattern, limit=4):
 
 
 def measure(texts):
+    # PR #199 把判据统一到 csharp_lex 后，`measure()` 里仍散落着对原始文本的
+    # `in t` / `re.search(..., d)` 判定。反例复现过：把所有 C# 内容换成纯注释，
+    # 4 个能力标记仍全 True、三条管线 L0 仍全 PASS —— 注释冒充声明/接口/实现。
+    # 这里只对**判定**用纯代码视图；renderer/bridge 与 evidence() 仍收原始文本
+    # （后者内部自行 clean 匹配、回切原文取行文本，保证报告文案不失真）。
+    clean = {rel: csharp_lex.code_only(t) for rel, t in texts.items()}
     renderer = texts.get(RENDERER.relative_to(ROOT).as_posix(), "")
     bridge = texts.get(BRIDGE.relative_to(ROOT).as_posix(), "")
     main = method_body(renderer, r"public\s+void\s+RenderScene\s*\([^)]*outputRTV[^)]*\)")
@@ -150,16 +156,16 @@ def measure(texts):
 
     # 是否存在生产侧（非测试）帧数据源实现：这是 L3 调用点能否真正产出帧的前提。
     driver_file = "YamaEngine/Rendering/AdvancedLightingFrameSource.cs"
-    driver_text = texts.get(driver_file, "")
+    driver_text = clean.get(driver_file, "")
     prod_source = any(
         rel.startswith("YamaEngine/") and ": IAdvancedLightingFrameSource" in t
-        for rel, t in texts.items())
+        for rel, t in clean.items())
 
-    hook_text = texts.get("YamaEngine/Rendering/IPathTracerRenderHook.cs", "")
+    hook_text = clean.get("YamaEngine/Rendering/IPathTracerRenderHook.cs", "")
     hook_iface = "interface IPathTracerRenderHook" in hook_text
     real_tracer_implements = any(
         rel == "YamaEngine/Rendering/PathTracer.cs" and ": IDisposable, IPathTracerRenderHook" in t
-        for rel, t in texts.items())
+        for rel, t in clean.items())
 
     # L4 证据：文件存在不够，必须经 gpu_validation_capture --verify 严格校验，
     # 防止「随便建个空 docs/GPU_VALIDATION.md 就虚假升 L4」。
@@ -182,8 +188,8 @@ def measure(texts):
         typ, decl = cfg["type"], cfg["decl_file"]
         steps = []
 
-        # L0 声明
-        d = texts.get(decl, "")
+        # L0 声明（纯代码视图，注释里的假 class 不得冒充）
+        d = clean.get(decl, "")
         m = re.search(r"\bclass\s+" + re.escape(typ) + r"\b", d)
         l0 = bool(m)
         steps.append({"level": 0, "pass": l0,
@@ -338,6 +344,52 @@ def self_test():
     cases.append(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] evidence 排除注释/字符串里的假证据 ({len(ev)} 条)")
 
+    # measure 级反例：PR #199 把判据统一到 csharp_lex 后，measure() 里散落的
+    # `in t` / `re.search(..., d)` 仍能被纯注释冒充。构造 texts 直接调 measure，
+    # 不依赖仓库源码（gvc.DOC 只读存在性，不影响下列字段）。
+    def measure_case(name, texts, want_marks, want_l0):
+        r = measure(texts)
+        marks = {k: r[k] for k in ("frameSourceInterface", "productionFrameSource",
+                                   "pathTracerHookInterface", "realTracerImplementsHook")}
+        l0 = [v["steps"][0]["pass"] for v in r["pipelines"].values()]
+        ok = marks == want_marks and l0 == want_l0
+        cases.append(ok)
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name} (marks={marks}, L0={l0})")
+
+    comment_only = {
+        "YamaEngine/Rendering/ReSTIRDirectIllumination.cs": "// class ReSTIRPipeline\n",
+        "YamaEngine/Rendering/SVGFDenoiser.cs": "// class SVGFPipeline\n",
+        "YamaEngine/Rendering/PathTracer.cs":
+            "// : IDisposable, IPathTracerRenderHook\n// class PathTracer\n",
+        "YamaEngine/Rendering/IPathTracerRenderHook.cs":
+            "// interface IPathTracerRenderHook\n",
+        "YamaEngine/Rendering/AdvancedLightingFrameSource.cs":
+            "// IAdvancedLightingFrameSource\n// : IAdvancedLightingFrameSource\n",
+        "YamaEngine/Rendering/SceneRendererReal.cs": "",
+    }
+    measure_case("纯注释 texts → 4 标记全 False / L0 全 False", comment_only,
+                 {"frameSourceInterface": False, "productionFrameSource": False,
+                  "pathTracerHookInterface": False, "realTracerImplementsHook": False},
+                 [False, False, False])
+
+    real_code = {
+        "YamaEngine/Rendering/ReSTIRDirectIllumination.cs": "public class ReSTIRPipeline { }\n",
+        "YamaEngine/Rendering/SVGFDenoiser.cs": "public class SVGFPipeline { }\n",
+        "YamaEngine/Rendering/PathTracer.cs":
+            "public class PathTracer : IDisposable, IPathTracerRenderHook { }\n",
+        "YamaEngine/Rendering/IPathTracerRenderHook.cs":
+            "public interface IPathTracerRenderHook { }\n",
+        "YamaEngine/Rendering/AdvancedLightingFrameSource.cs":
+            "public interface IAdvancedLightingFrameSource { }\n",
+        "YamaEngine/Rendering/GpuFrameSource.cs":
+            "public class GpuFrameSource : IAdvancedLightingFrameSource { }\n",
+        "YamaEngine/Rendering/SceneRendererReal.cs": "",
+    }
+    measure_case("真实代码 texts → 标记与 L0 按实放行（防假回退）", real_code,
+                 {"frameSourceInterface": True, "productionFrameSource": True,
+                  "pathTracerHookInterface": True, "realTracerImplementsHook": True},
+                 [True, True, True])
+
     good, total = sum(cases), len(cases)
     print(f"pipeline_wiring_gate --self-test: {'PASS' if good == total else 'FAIL'} ({good}/{total} cases)")
     return 0 if good == total else 1
@@ -347,7 +399,7 @@ def main():
     ap = argparse.ArgumentParser(description="主管线接线层级门禁")
     ap.add_argument("--gate", action="store_true", help="叠加基线收敛门禁（级别只升不降）")
     ap.add_argument("--init-baseline", action="store_true", help="显式登记当前级别为基线")
-    ap.add_argument("--self-test", action="store_true", help="词法级接线判据回归（12 例）")
+    ap.add_argument("--self-test", action="store_true", help="词法级接线判据 + measure 反例回归（14 例）")
     a = ap.parse_args()
 
     if a.self_test:
