@@ -33,6 +33,14 @@ jobs:
       - name: CLI contract gate (real template data)
         run: python3 scripts/cli_contract_gate.py
 
+      # 源码视图反例回归：注释不得冒充修复/契约 token，字符串文案须保留（10 例）。
+      - name: CLI contract source-view gate (self-test)
+        run: python3 scripts/cli_contract_gate.py --self-test
+
+      # 共享 C# 词法屏蔽模块：两种视图的放行/拦截口径（17 例）。
+      - name: C# lexer shared module (self-test)
+        run: python3 scripts/csharp_lex.py --self-test
+
       # 质量轴收敛门禁：禁止新增 NoWarn 抑制类别，类别数只减不增。
       - name: NoWarn convergence gate
         run: python3 scripts/nowarn_probe.py --gate
