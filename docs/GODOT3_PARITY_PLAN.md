@@ -163,6 +163,14 @@
   用例含 4MB 文件分配防回退，测试清单基线显式重算（3451→3459 声明）。
   云端 `-warnaserror` + xUnit 真实执行背书。口径：CPU/IO 层，不改 GPU 路径，
   L4 保持 MISS。
+- 引擎侧性能优化第二波（PR #202）：`BuildPipelineReal.ComputeScriptHashes`
+  / `ComputeFileHash` 与 `ShaderVariantManager.ComputeFileHash` 三处
+  `File.ReadAllBytes` 改 `SHA256.HashData(stream)`，去掉脚本清单与缓存键
+  路径上的整文件数组与每文件 SHA256 实例。**哈希与清单格式逐字节不变**；
+  7 个反射调 private 方法的纯 CPU 用例（含 3 条分配防回退），
+  清单基线重算（3459→3466 声明）。首次 CI 红灯、日志读取被 403 拒后
+  加固阈值与格式断言转绿，如实记录。口径：CPU/IO 层，不改 GPU 路径，
+  L4 保持 MISS。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 

@@ -5,6 +5,52 @@
 
 ## [Unreleased]
 
+### 性能增量：构建/着色器管线剩余整文件哈希改流式（PR #202）
+
+- PR #201 把 `AssetSigner` 改流式之后，全仓扫了一遍哈希创建点，还剩三处
+  「先 `File.ReadAllBytes` 整文件缓冲、再 `ComputeHash(byte[])`」的同构热点，
+  都在构建/着色器管线的**缓存键路径**上：
+  | 位置 | 影响 |
+  |---|---|
+  | `BuildPipelineReal.ComputeScriptHashes` | 循环内每文件 `new SHA256` + 整文件数组，脚本清单的瞬时内存是所有脚本字节之和 |
+  | `BuildPipelineReal.ComputeFileHash` | 文件清单/缓存键 |
+  | `ShaderVariantManager.ComputeFileHash` | 着色器热重载检测哈希 |
+- 三处统一改成 `File.OpenRead` + `SHA256.HashData(stream)`（.NET 6+ 静态流式 API，
+  本仓 .NET 10 可用）。输入字节序列完全相同 ⇒ **哈希结果逐字节不变**，
+  base64 清单 / 大写 hex / 小写 hex / 缺文件 `catch` 返回空串 / 排序规则 /
+  异常路径全部保持，**缓存键与清单格式兼容不破**；顺带省掉每文件一次
+  `SHA256.Create()` 的算法对象分配。净行数：BuildPipelineReal 3272 → 3274
+  （+2 注释）、ShaderCompilationPipeline 2015 → 2014（-1），无新增依赖。
+- **7 个纯 CPU 回归**（`YamaEngine.Tests/BuildHashStreamingTests.cs`，三个被优化
+  方法都是 private，按仓库既有先例用 `BindingFlags.NonPublic|Static/Instance`
+  反射调用；临时目录造文件、finally 清理，不触 GPU/RHI/网络）：与独立
+  `SHA256.HashData(ReadAllBytes)` 逐字节比对（大写/小写 hex）、缺文件返回空串、
+  与**旧 `ComputeScriptHashes` 公式独立重算的整段清单**逐字节比对 + 3 行计数，
+  以及三条 `GC.GetAllocatedBytesForCurrentThread()` 分配防回退
+  （3×2MB、4MB、4MB 输入）。7 例同步登记进 `Program.cs` 显式调用清单。
+- **一次真实红灯 → 修复闭环，如实记录**：首次提交时 `Build | -warnaserror`
+  成功、`Test (xUnit suite, regression gate)` 失败。本环境对 job 日志与
+  `test-results` artifact 的读取均被策略拒绝（403），**无法直接取得失败用例名**；
+  据可判定面加固：分配阈值 1MB → **2MB**（给反射 Invoke / ArrayPool 预热 /
+  `SHA256.HashData` 静态初始化留余量；旧实现在 3×2MB 与 4MB 输入下分别分配
+  6MB / 4MB，阈值 2MB 仍能可靠拦下，防回退价值不减），清单格式断言改用
+  `Split(new[]{'','
+'}, RemoveEmptyEntries)` 计数，不再依赖 Windows 换行与
+  路径分隔符细节。重推后 `Build & Verify` 转绿。**不把这次红灯包装成一次过**。
+- **测试清单基线显式重算**（`--init-baseline`）：类 229 → 230、
+  声明 3459 → **3466**、显式登记 1736 → **1743**、历史欠账 1723 不变、
+  无声明调用 0。这是新增用例，不是修平欠账。
+- 等价性证据：Python 侧独立复现了整文件哈希与流式读同一字节序列的等价性
+  （12 文件）；最新 main 镜像 **15 项静态守卫全绿**；
+  `docs/GATE_COVERAGE.md` / `PIPELINE_WIRING.md` 逐字节未变，
+  `pipeline_wiring` 三条 L3 基线不动。
+- 云端证据：PR #202 的 `Build & Verify`（Windows + .NET 10 + `-warnaserror`
+  + xUnit + smoke 60）绿灯，7 个新用例由 XunitAdapter 反射发现并真实执行。
+  **本地无 .NET SDK，不宣称本地跑过 C#**。
+- 口径：**不改 GPU 路径**、不伪造真机证据、不启用 `ci/` 副本；
+  L4 仍 MISS，云端生效守卫仍 0/10。此优化属 CPU/IO 层，
+  可由云端 CI 完整验证，不需要真机。
+
 ### 性能增量：资产签名流式哈希（PR #201）
 
 - **回到真实引擎代码的 CPU/IO 热点**：`YamaEngine/Assets/AssetCooker.cs`
