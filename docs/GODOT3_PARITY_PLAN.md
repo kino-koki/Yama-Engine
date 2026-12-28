@@ -171,6 +171,15 @@
   清单基线重算（3459→3466 声明）。首次 CI 红灯、日志读取被 403 拒后
   加固阈值与格式断言转绿，如实记录。口径：CPU/IO 层，不改 GPU 路径，
   L4 保持 MISS。
+- 深度优化（PR #203）：新增共享 `YamaEngine/Core/HashUtil.cs`，把全仓
+  **38 → 1** 处一次性 `SHA256.Create()`、**12 → 0** 处三段式 hex、
+  **14 → 0** 处两段式 hex 收敛到静态 `SHA256.HashData` +
+  `Convert.ToHexStringLower`，覆盖 20 个 C# 文件 36 处调用点。
+  唯一保留的是 `PackageManager.cs` 的 `TransformBlock` 增量哈希（确需
+  HashAlgorithm 接口）。三种 hex 写法恒等 ⇒ 缓存键与签名口径逐字节不变。
+  新增 `hash_hotspot_gate`（9 例自测，含修掉自身嵌套括号漏报）、
+  `HashUtilTests` 10 例，覆盖审计 **0/11**。
+  口径：CPU/IO 层，不改 GPU 路径，L4 保持 MISS。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 

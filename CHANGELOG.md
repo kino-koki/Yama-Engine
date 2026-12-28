@@ -5,6 +5,71 @@
 
 ## [Unreleased]
 
+### 深度优化：共享 HashUtil，全仓 SHA-256 热路径收敛（PR #203）
+
+- **两类系统性分配，不是单点**：全仓扫 1013 个 C# 文件的哈希创建点，
+  改动前 `SHA256.Create()` + 一次性 `ComputeHash` **38 处**（每次分配并初始化
+  HashAlgorithm 实例随即 Dispose）、
+  `BitConverter.ToString(x).Replace("-","").ToLowerInvariant()` **12 处**
+  （95 字符带连字符中间串 + Replace 新串 + ToLower 新串，3 次字符串分配）、
+  `Convert.ToHexString(x).ToLowerInvariant()` **14 处**（2 次分配），
+  散落在缓存键 / 文件清单 / 资产签名 / 着色器变体热重载等频繁路径上。
+  PR #201/#202 已把整文件 `ReadAllBytes` 改流式，算法实例与 hex 格式化仍是
+  统一欠账，分布在 20 个文件。
+- **新增 `YamaEngine/Core/HashUtil.cs`**：用 .NET 6+ 静态 `SHA256.HashData`
+  （无算法实例、无 IDisposable）与 .NET 9+ `Convert.ToHexStringLower`
+  （一次分配出小写 hex）提供 7 个入口（`Sha256(string/Stream)`、
+  `Sha256HexLower(string/Stream)`、`Sha256HexUpper(string)`、
+  `HexLower/HexUpper(byte[])`）。恒等式
+  `Convert.ToHexString(b).ToLowerInvariant() ==
+  BitConverter.ToString(b).Replace("-","").ToLowerInvariant() ==
+  Convert.ToHexStringLower(b)` 保证**哈希结果与输出格式逐字节不变**，
+  因此是纯粹的对象与字符串分配收敛，不改任何缓存键 / 清单哈希 /
+  资产签名 / PSO 缓存键 / 变体标识。
+- **收敛范围 29 文件 / 36 处替换**，每处替换对都在脚本里做了唯一性/数量断言。
+  几处需要特别说明：
+  - `ShaderCompilationPipeline` 3 处 `ComputeHash(source, defines)` 保留
+    `defines` 排序拼接的**输入序列**，只换哈希与格式化路径；
+  - `DeploySystem.ComputeHash(path, algorithm)` 的 MD5/SHA256 多态改
+    `MD5.HashData(stream) : SHA256.HashData(stream)`，算法选择语义不变；
+  - `ShaderGraphCompiler` 手写 StringBuilder 前 16 字节 `x2` →
+    `HexLower(Sha256(input))[..32]`；
+  - `VulkanShaderManager.TestHash` 的**大写** 16 位口径、
+    `ShaderGraphSerializer` 的大写 hex、`BuildPipelineReal.ComputeShaderHash`
+    的 `ToUInt32(hash,0)` 字节口径分别保留，**没有一处被统一成小写**；
+  - 唯一保留 `SHA256.Create()` 的是 `Packages/PackageManager.cs` 的
+    `TransformBlock` 增量哈希（确需 HashAlgorithm 接口），顺手把它的三段式
+    返回换成 `HexLower`。
+- **全仓基线**：`SHA256.Create()` **38 → 1**（唯一必要例外，显式登记）、
+  三段式 hex **12 → 0**、两段式 hex **14 → 0**。
+- **防回退门禁** `scripts/hash_hotspot_gate.py`：复用 `csharp_lex.comments_only`
+  在仅剔注释、保留字符串的视图上扫三类模式（注释里的示例不冒充真实代码），
+  与基线比较只减不增；`SHA256.Create()` 只能出现在 `ALLOWED_CREATE` 例外内；
+  例外自身带多段式 hex 也红灯；`--self-test` **9 例**。
+  **开发中真实抓到并修掉门禁自身漏洞**：初版 `hex3` 正则用 `[^)]*` 限定参数，
+  遇到嵌套括号 `BitConverter.ToString(SHA256.HashData(File.ReadAllBytes(path)))`
+  会在第一个 `)` 截断而漏报；改为数特征尾部 `.Replace("-","")`（带连字符 hex
+  中间串的唯一标志，同时覆盖大小写两种口径）后反例被正确拦截。
+- **10 个纯 CPU 回归**（`YamaEngine.Tests/HashUtilTests.cs`，临时目录 +
+  finally 清理）：各输入下与旧三段式 / 旧两段式 / 旧 BitConverter 大写
+  独立重算逐字节比对、Stream 与 byte[] 一致性、截断 32/16 / 大写 16 /
+  前 16 字节 x2 / ToUInt32 等各调用点口径等价；两条分配防回退
+  （64 次哈希 < 128KB、4MB 流式 < 1MB）。10 例同步登记 `Program.cs`。
+- **测试清单基线显式重算**（`--init-baseline`）：类 230 → 231、
+  声明 3466 → **3476**、显式登记 1743 → **1753**、历史欠账 1723 不变、
+  无声明调用 0。这是新增用例，不是修平欠账。
+- 真实镜像反例实测：新增一次性 `SHA256.Create()` → 红灯点名文件；
+  嵌套括号三段式 hex 回升 → 红灯；注释里的假热点 → 正确放行；撤销后恢复。
+  最新 main 镜像 **17 项静态守卫全绿**；覆盖审计纳入第 11 套守卫，
+  `docs/GATE_COVERAGE.md` 更新为 **0/11**；`PIPELINE_WIRING.md` 与三条 L3
+  基线逐字节未变。
+- 云端证据：PR #203 的 `Build & Verify`（Windows + .NET 10 + `-warnaserror`
+  + xUnit + smoke 60）绿灯，10 个新用例由 XunitAdapter 反射发现并真实执行，
+  同时验证了 `Convert.ToHexStringLower` 在本仓目标框架可用。
+  **本地无 .NET SDK，不宣称本地跑过 C#**。
+- 口径：**不改 GPU 路径**、不伪造真机证据、不启用 `ci/` 副本；
+  L4 仍 MISS，云端生效守卫 0/11。此优化属 CPU/IO 层，可由云端 CI 完整验证。
+
 ### 性能增量：构建/着色器管线剩余整文件哈希改流式（PR #202）
 
 - PR #201 把 `AssetSigner` 改流式之后，全仓扫了一遍哈希创建点，还剩三处
