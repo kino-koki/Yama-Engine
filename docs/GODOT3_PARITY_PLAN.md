@@ -156,6 +156,13 @@
   `PIPELINE_WIRING.md` 逐字节未变；`--self-test` 12 → 14 例
   （含防冒充与防假回退两例）。三条 L3 基线不变、无 C# 改动，
   L4 保持 MISS。
+- 引擎侧性能优化（PR #201，本路线首个真实 C# 性能改动）：`AssetSigner.Sign`
+  / `Verify` 从整文件 `byte[]` 改 `ComputeHash(Stream)` 流式、`Verify` 长度
+  短路提前，`SignCookDirectory` 用 `IncrementalHash` 替代 StringBuilder 大
+  字符串 + 整串字节数组。**哈希结果逐字节不变、签名兼容不破**；8 个纯 CPU
+  用例含 4MB 文件分配防回退，测试清单基线显式重算（3451→3459 声明）。
+  云端 `-warnaserror` + xUnit 真实执行背书。口径：CPU/IO 层，不改 GPU 路径，
+  L4 保持 MISS。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 

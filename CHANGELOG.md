@@ -5,6 +5,46 @@
 
 ## [Unreleased]
 
+### 性能增量：资产签名流式哈希（PR #201）
+
+- **回到真实引擎代码的 CPU/IO 热点**：`YamaEngine/Assets/AssetCooker.cs`
+  的 `AssetSigner` 被防篡改、热更新包验证与增量构建缓存键使用；同一文件里
+  `SignCookDirectory` 早已用 `sha256.ComputeHash(stream)` 流式，但
+  `Sign` / `Verify` 仍是 `new byte[fs.Length]` 整文件缓冲，属**同文件内口径不一致**。
+- **三处改动**：
+  1. `Sign` 改 `sha256.ComputeHash(fs)` 流式，`FileSize` 直接取 `fs.Length`
+     （long）。旧实现对 22 MB `dxcompiler.dll` / 13 MB PNG 会峰值分配整文件数组，
+     且 `new byte[long]` 对 >2GB 资产直接抛；顺带修掉大文件溢出。
+  2. `Verify` 同样流式，并把 `fs.Length != expectedSignature.FileSize` 提前到
+     哈希之前——**长度不符时不再读取整个文件**，是旧实现没有的短路收益。
+  3. `SignCookDirectory` 用 `IncrementalHash.CreateHash(SHA256)` 逐文件
+     `AppendData(Encoding.UTF8.GetBytes(大写 hex))` 替代 `StringBuilder` 累积
+     所有 hex 再 `Encoding.UTF8.GetBytes(整串)` 的双重分配，内存降到固定缓冲。
+  枚举顺序与 `.sig` / `.json` 排除规则不动。
+  **三处哈希结果均逐字节不变，签名兼容性不破**；净改动 1891 → 1888 行，
+  无新增依赖（`IncrementalHash` 为 BCL 自带，`CliSupport.cs` 已用过）。
+- **8 个纯 CPU 回归用例**（`YamaEngine.Tests/AssetSignerTests.cs`，临时目录 +
+  finally 清理）：流式哈希 == 独立 `SHA256.HashData(ReadAllBytes)`、
+  FileSize/FilePath/AssetGuid/.sig 写出、未篡改与 `LoadSignature` 后通过、
+  **同长度内容篡改被哈希拦下（不靠长度短路）**、FileSize 不符/缺文件拒绝、
+  `CookDirectoryRootHashEqualsLegacyFormula` 用**原 StringBuilder 公式独立重算**
+  比对根哈希并核对 `signedFileCount=3`、以及 4 MB 文件下
+  `GC.GetAllocatedBytesForCurrentThread()` 增量 < 1 MB 的**分配防回退**
+  （旧实现会分配 >4MB 直接红灯）。8 例同步登记进 `Program.cs` 显式调用清单。
+- **测试清单基线显式重算**（`--init-baseline`）：类 228 → 229、
+  声明 3451 → **3459**、显式登记 1728 → **1736**、历史欠账 1723 不变、
+  无声明调用 0。这是新增用例，不是修平欠账。
+- 等价性证据：Python 侧独立复现旧/新根哈希公式，25 个文件两式结果相同
+  （`1d9fd93d...a94d`）；最新 main 镜像 **15 项静态守卫全绿**；
+  `docs/GATE_COVERAGE.md` / `PIPELINE_WIRING.md` 逐字节未变，
+  `pipeline_wiring` 三条 L3 基线不变。
+- 云端证据：PR #201 的 `Build & Verify`（Windows + .NET 10 + `-warnaserror`
+  + xUnit + smoke 60）绿灯，8 个新用例由 XunitAdapter 反射发现并真实执行。
+  **本地无 .NET SDK，不宣称本地跑过 C#**。
+- 口径：**不改 GPU 路径**、不伪造真机证据、不启用 `ci/` 副本；
+  L4 仍 MISS，云端生效守卫仍 0/10。此优化属 CPU/IO 层，可由云端 CI 完整验证，
+  不需要真机。
+
 ### 治理增量：收口 measure() 里残留的注释冒充判定（PR #200）
 
 - **上一轮留下的同构漏洞（真实复现）**：PR #199 把判据统一到 `csharp_lex`、
