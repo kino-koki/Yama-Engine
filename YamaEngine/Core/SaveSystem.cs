@@ -1068,16 +1068,7 @@ namespace YamaEngine.Core
         }
 
         private static uint Crc32(byte[] data)
-        {
-            uint crc = 0xFFFFFFFFu;
-            for (int i = 0; i < data.Length; i++)
-            {
-                crc ^= data[i];
-                for (int j = 0; j < 8; j++)
-                    crc = (crc & 1u) != 0u ? (crc >> 1) ^ 0xEDB88320u : crc >> 1;
-            }
-            return ~crc;
-        }
+            => YamaEngine.Core.Crc32.Compute(data, 0, data.Length);
 
         private static byte[] ZlibCompress(byte[] data)
         {

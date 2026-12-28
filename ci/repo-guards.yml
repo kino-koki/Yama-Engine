@@ -48,6 +48,13 @@ jobs:
       - name: Hash hotspot gate (self-test)
         run: python3 scripts/hash_hotspot_gate.py --self-test
 
+      # CRC32 算法单一来源：多项式只允许共享核心、表生成函数不得回升（8 例自测）。
+      - name: CRC32 algorithm single-source gate
+        run: python3 scripts/crc32_algorithm_gate.py --gate
+
+      - name: CRC32 algorithm gate (self-test)
+        run: python3 scripts/crc32_algorithm_gate.py --self-test
+
       # 质量轴收敛门禁：禁止新增 NoWarn 抑制类别，类别数只减不增。
       - name: NoWarn convergence gate
         run: python3 scripts/nowarn_probe.py --gate

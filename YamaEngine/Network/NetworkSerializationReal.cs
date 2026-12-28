@@ -881,32 +881,8 @@ namespace YamaEngine.Network
     /// </summary>
     public static class CRC32Utility
     {
-        /// <summary>CRC32 IEEE 802.3 多项式 (反转)。</summary>
-        private const uint Polynomial = 0xEDB88320u;
-
-        /// <summary>预计算的 CRC32 查找表 (256 项)。</summary>
-        private static readonly uint[] Table = GenerateTable();
-
-        /// <summary>是否已初始化表。</summary>
-        public static bool IsTableReady => Table != null;
-
-        /// <summary>生成 CRC32 查找表。</summary>
-        private static uint[] GenerateTable()
-        {
-            var table = new uint[256];
-            for (uint i = 0; i < 256; i++)
-            {
-                uint crc = i;
-                for (int j = 0; j < 8; j++)
-                {
-                    crc = (crc & 1) != 0
-                        ? (crc >> 1) ^ Polynomial
-                        : crc >> 1;
-                }
-                table[i] = crc;
-            }
-            return table;
-        }
+        /// <summary>是否已初始化表（共享算法核心进程级唯一一份）。</summary>
+        public static bool IsTableReady => YamaEngine.Core.Crc32.IsTableReady;
 
         /// <summary>计算 CRC32 (全量)。</summary>
         /// <param name="data">数据数组。</param>
@@ -921,29 +897,14 @@ namespace YamaEngine.Network
             if (offset < 0 || count < 0 || offset + count > data.Length)
                 throw new ArgumentOutOfRangeException();
 
-            uint crc = 0xFFFFFFFFu;
-            int end = offset + count;
-
-            for (int i = offset; i < end; i++)
-            {
-                crc = (crc >> 8) ^ Table[(crc ^ data[i]) & 0xFF];
-            }
-
-            return ~crc;
+            return YamaEngine.Core.Crc32.Compute(data, offset, count);
         }
 
         /// <summary>计算 CRC32 (从 ReadOnlySpan)。</summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static uint ComputeCRC32(ReadOnlySpan<byte> data)
         {
-            uint crc = 0xFFFFFFFFu;
-
-            for (int i = 0; i < data.Length; i++)
-            {
-                crc = (crc >> 8) ^ Table[(crc ^ data[i]) & 0xFF];
-            }
-
-            return ~crc;
+            return YamaEngine.Core.Crc32.Compute(data);
         }
 
         /// <summary>计算增量 CRC32 (从上一个 CRC 继续计算)。</summary>
@@ -958,14 +919,8 @@ namespace YamaEngine.Network
             if (data == null) throw new ArgumentNullException(nameof(data));
 
             uint crc = previousCRC ^ 0xFFFFFFFFu; // 还原中间状态
-            int end = offset + count;
-
-            for (int i = offset; i < end; i++)
-            {
-                crc = (crc >> 8) ^ Table[(crc ^ data[i]) & 0xFF];
-            }
-
-            return ~crc;
+            return YamaEngine.Core.Crc32.Finalize(
+                YamaEngine.Core.Crc32.Update(crc, data, offset, count));
         }
 
         /// <summary>追加单个字节到 CRC。</summary>
@@ -975,7 +930,7 @@ namespace YamaEngine.Network
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static uint AppendByte(uint crc, byte b)
         {
-            return (crc >> 8) ^ Table[(crc ^ b) & 0xFF];
+            return YamaEngine.Core.Crc32.AppendByte(crc, b);
         }
 
         /// <summary>完成 CRC 计算 (对中间值取反)。</summary>

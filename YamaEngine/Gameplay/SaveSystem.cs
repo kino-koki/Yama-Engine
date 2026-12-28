@@ -285,7 +285,6 @@ namespace YamaEngine.Gameplay
             Converters = { new JsonStringEnumConverter(), new Vector3Converter(), new QuaternionConverter() },
         };
 
-        private static readonly uint[] Crc32Table = BuildCrc32Table();
 
         public SaveSerializer() { }
 
@@ -543,23 +542,7 @@ namespace YamaEngine.Gameplay
         public static uint ComputeCrc32(byte[] data)
         {
             if (data == null) throw new ArgumentNullException(nameof(data));
-            uint crc = 0xFFFFFFFFu;
-            for (int i = 0; i < data.Length; i++)
-                crc = Crc32Table[(crc ^ data[i]) & 0xFF] ^ (crc >> 8);
-            return crc ^ 0xFFFFFFFFu;
-        }
-
-        private static uint[] BuildCrc32Table()
-        {
-            var table = new uint[256];
-            for (uint i = 0; i < 256; i++)
-            {
-                uint crc = i;
-                for (int j = 0; j < 8; j++)
-                    crc = (crc & 1) != 0 ? (0xEDB88320u ^ (crc >> 1)) : (crc >> 1);
-                table[i] = crc;
-            }
-            return table;
+            return YamaEngine.Core.Crc32.Compute(data, 0, data.Length);
         }
 
         // ── 向量解析 (供转换器与字段还原共用) ─────────────────────────────────
