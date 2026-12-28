@@ -5,6 +5,48 @@
 
 ## [Unreleased]
 
+### 治理增量：收口 measure() 里残留的注释冒充判定（PR #200）
+
+- **上一轮留下的同构漏洞（真实复现）**：PR #199 把判据统一到 `csharp_lex`、
+  给 `cli_contract_gate` 加了 `source_view()`，但 `pipeline_wiring_gate.measure()`
+  内部仍散落着对**原始文本**的判定（`"..." in t`、`"..." in hook_text`、
+  `re.search(r"\bclass\s+X\b", d)`）。构造一份**纯注释 texts**（所有 C# 文件
+  只有注释、零真实代码）直接调 `measure()`，旧实现让
+  `frameSourceInterface` / `productionFrameSource` / `pathTracerHookInterface` /
+  `realTracerImplementsHook` **4 个标记全 True**，且三条管线 **L0 全 PASS**。
+  即注释里写 `class ReSTIRPipeline` / `interface IPathTracerRenderHook` /
+  `: IDisposable, IPathTracerRenderHook` / `: IAdvancedLightingFrameSource`
+  就能冒充类型声明、接口、实现与「生产侧帧数据源」；后者是 L3 调用点能否
+  真正产出帧的前提标记，被冒充会让台账给出错误的能力印象。
+- 修法：`measure()` 开头构造
+  `clean = {rel: csharp_lex.code_only(t) for rel, t in texts.items()}`，
+  把 `prod_source` / `hook_iface` / `real_tracer_implements` /
+  `frameSourceInterface` / L0 的 `d` 全部改读 clean。
+  **刻意不整体替换 texts**：`renderer` / `bridge` 与 `evidence()` 仍收原始文本，
+  后者内部自行 clean 匹配、回切原文取行文本，因此 `docs/PIPELINE_WIRING.md`
+  的证据行文案**逐字节不变**（已 diff 验证），只收紧判定口径。
+- 回归：`--self-test` **12 → 14 例**，新增 measure 级两例（直接传构造 texts，
+  不依赖仓库源码）：纯注释 texts → 4 标记全 False / 三条 L0 全 False
+  （防冒充）；真实代码 texts → 4 标记与 L0 按实放行（**防假回退**）。
+  `ci/repo-guards.yml` 已接入 `--self-test` 无需改动；覆盖审计 GUARDS 无新脚本，
+  台账仍 0/10。
+- 真实镜像反例实测：注释掉 `ReSTIRDirectIllumination.cs` 的真实
+  `class ReSTIRPipeline` 声明、注释里写回同名假声明 → `--gate` 报
+  `pipeline_wiring_gate: FAIL (levels={'ReSTIR': -1, ...})` 并退出 1
+  （旧实现会因注释里的假声明仍判 L0 PASS）；在
+  `AdvancedLightingFrameSource.cs` / `IPathTracerRenderHook.cs` 追加注释假标记
+  → `productionFrameSource` 仍 `False`，`pathTracerHookInterface` 仍 `True`
+  是**真实接口存在的正确放行**，如实标注。撤销后恢复三条 L3。
+- 云端证据：PR #200 的 `Build & Verify` 绿灯；收紧判据后重跑 `--gate` 仍三条
+  L3，**`docs/pipeline_wiring_baseline.json` 无需 `--init-baseline`**，
+  `docs/PIPELINE_WIRING.md` 逐字节未变。最新 main 镜像 **15 项检查全绿**
+  （`cli_contract_gate` 99/99、`csharp_lex` 17/17、
+  `pipeline_wiring_gate --self-test` 14/14、
+  `gpu_validation_capture --self-test` 18/18、
+  `test_inventory_gate --self-test` 10/10、`gate_coverage_audit` 5/5）。
+- 口径：门禁判据加固，**本轮无 C# 改动**，不新增引擎能力、不改 GPU 路径、
+  不启用任何 `ci/` 副本；L4 仍 MISS，云端生效守卫仍 0/10。
+
 ### 治理增量：堵住「注释冒充修复/契约」+ 抽出共享 C# 词法模块（PR #199）
 
 - **复现的同构漏洞**：PR #198 修了 `pipeline_wiring_gate.code_only()` 的注释

@@ -150,6 +150,12 @@
   `cli_contract_gate --self-test` 10 例与 `csharp_lex --self-test` 17 例。
   覆盖审计纳入第 10 套守卫，**云端生效仍 0/10**；
   `pipeline_wiring` 三条 L3 基线不变。口径：无 C# 改动，L4 保持 MISS。
+- 判定残留收口（PR #200）：`measure()` 内散落的原始文本 `in t` /
+  `re.search(..., d)` 仍能被纯注释冒充（4 个能力标记全 True、三条 L0 全 PASS）。
+  改为判定统一走 `csharp_lex.code_only` 视图、展示仍用原文，
+  `PIPELINE_WIRING.md` 逐字节未变；`--self-test` 12 → 14 例
+  （含防冒充与防假回退两例）。三条 L3 基线不变、无 C# 改动，
+  L4 保持 MISS。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 
