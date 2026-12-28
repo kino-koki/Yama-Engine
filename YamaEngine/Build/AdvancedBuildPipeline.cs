@@ -11,6 +11,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Emit;
 using YamaEngine.Assets;
 using YamaEngine.Scenes;
+using YamaEngine.Core;
 
 namespace YamaEngine.Build
 {
@@ -656,9 +657,7 @@ namespace YamaEngine.Build
         /// <summary>计算字符串的 SHA-256 哈希 (用于缓存键)。</summary>
         private static string ComputeHash(string input)
         {
-            using var sha256 = SHA256.Create();
-            var bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(input));
-            return BitConverter.ToString(bytes).Replace("-", "").ToLowerInvariant();
+            return HashUtil.Sha256HexLower(input);
         }
     }
 
@@ -1179,10 +1178,8 @@ namespace YamaEngine.Build
         public static string ComputeFileHash(string filePath)
         {
             if (!File.Exists(filePath)) return string.Empty;
-            using var sha256 = SHA256.Create();
             using var stream = File.OpenRead(filePath);
-            var hash = sha256.ComputeHash(stream);
-            return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+            return HashUtil.Sha256HexLower(stream);
         }
 
         /// <summary>清空缓存。</summary>
@@ -1355,10 +1352,8 @@ namespace YamaEngine.Build
             foreach (var file in Directory.EnumerateFiles(dir, "*.*", SearchOption.AllDirectories))
             {
                 var relativePath = Path.GetRelativePath(dir, file).Replace('\\', '/');
-                using var sha256 = SHA256.Create();
                 using var stream = File.OpenRead(file);
-                var hash = sha256.ComputeHash(stream);
-                var hashStr = BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+                var hashStr = HashUtil.Sha256HexLower(stream);
 
                 manifest[relativePath] = new FileManifestEntry
                 {
@@ -1751,13 +1746,11 @@ namespace YamaEngine.Build
             foreach (var file in Directory.EnumerateFiles(buildRoot, "*.*", SearchOption.AllDirectories))
             {
                 var relativePath = Path.GetRelativePath(buildRoot, file).Replace('\\', '/');
-                using var sha256 = SHA256.Create();
                 using var stream = File.OpenRead(file);
-                var hash = sha256.ComputeHash(stream);
                 entries.Add(new FileManifestEntry
                 {
                     RelativePath = relativePath,
-                    Hash = BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant(),
+                    Hash = HashUtil.Sha256HexLower(stream),
                     Size = new FileInfo(file).Length
                 });
             }

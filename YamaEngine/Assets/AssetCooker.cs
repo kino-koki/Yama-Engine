@@ -12,6 +12,7 @@ using YamaEngine.RHI;
 using YamaEngine.Rendering;
 
 using RHIFormat = YamaEngine.RHI.RHIFormat;
+using YamaEngine.Core;
 namespace YamaEngine.Assets
 {
     // ════════════════════════════════════════════════════════════════════════
@@ -1541,9 +1542,7 @@ namespace YamaEngine.Assets
             using (var fs = File.OpenRead(assetPath))
             {
                 fileSize = fs.Length;
-                using var sha256 = SHA256.Create();
-                var hashBytes = sha256.ComputeHash(fs);
-                hash = BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
+                hash = HashUtil.HexLower(SHA256.HashData(fs));
             }
 
             var signature = new AssetSignature
@@ -1581,9 +1580,7 @@ namespace YamaEngine.Assets
             {
                 fileSize = fs.Length;
                 if (fileSize != expectedSignature.FileSize) return false;
-                using var sha256 = SHA256.Create();
-                var hashBytes = sha256.ComputeHash(fs);
-                hash = BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
+                hash = HashUtil.HexLower(SHA256.HashData(fs));
             }
 
             return string.Equals(hash, expectedSignature.Sha256, StringComparison.OrdinalIgnoreCase);
@@ -1616,16 +1613,14 @@ namespace YamaEngine.Assets
             foreach (var file in Directory.EnumerateFiles(cookDir, "*.*", SearchOption.AllDirectories)
                 .Where(f => !f.EndsWith(SignatureExtension) && !f.EndsWith(".json")))
             {
-                using var sha256 = SHA256.Create();
                 using var stream = File.OpenRead(file);
-                var hash = sha256.ComputeHash(stream);
-                rootHasher.AppendData(Encoding.UTF8.GetBytes(BitConverter.ToString(hash).Replace("-", "")));
+                rootHasher.AppendData(Encoding.UTF8.GetBytes(HashUtil.HexUpper(SHA256.HashData(stream))));
                 signedFileCount++;
             }
 
             // 对所有资产哈希再次哈希, 得到根哈希
             var rootHash = rootHasher.GetHashAndReset();
-            return BitConverter.ToString(rootHash).Replace("-", "").ToLowerInvariant();
+            return HashUtil.HexLower(rootHash);
         }
     }
 

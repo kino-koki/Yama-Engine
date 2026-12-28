@@ -19,6 +19,7 @@ using System.Numerics;
 using System.Text;
 using System.Text.Json;
 using Vortice.D3DCompiler;
+using YamaEngine.Core;
 
 namespace YamaEngine.Materials
 {
@@ -792,8 +793,7 @@ namespace YamaEngine.Materials
             catch (Exception ex)
             {
                 // 编译器不可用时回退：用源码 SHA-256 作为字节码标识（仍可用于 PSO 缓存键）
-                using var sha = System.Security.Cryptography.SHA256.Create();
-                byte[] fallback = sha.ComputeHash(Encoding.UTF8.GetBytes(source + entryPoint + profile));
+                byte[] fallback = HashUtil.Sha256(source + entryPoint + profile);
                 return (false, fallback, ex.Message);
             }
         }

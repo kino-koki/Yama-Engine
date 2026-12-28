@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
+using YamaEngine.Core;
 
 namespace YamaEngine.PluginSystem
 {
@@ -233,7 +234,6 @@ namespace YamaEngine.PluginSystem
         /// <summary>计算校验和。</summary>
         public string ComputeChecksum()
         {
-            using var sha = System.Security.Cryptography.SHA256.Create();
             var files = Directory.GetFiles(ModPath, "*.*", SearchOption.AllDirectories)
                 .Where(f => !Path.GetFileName(f).StartsWith("."))
                 .OrderBy(f => f)
@@ -248,8 +248,7 @@ namespace YamaEngine.PluginSystem
                 combined.Write(content, 0, content.Length);
             }
             combined.Position = 0;
-            byte[] hash = sha.ComputeHash(combined);
-            return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+            return HashUtil.Sha256HexLower(combined);
         }
 
         /// <summary>验证完整性。</summary>
@@ -1040,9 +1039,7 @@ namespace YamaEngine.PluginSystem
 
         private string ComputeSignature(string data)
         {
-            using var sha = System.Security.Cryptography.SHA256.Create();
-            byte[] hash = sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(data + DateTime.UtcNow.Ticks));
-            return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+            return HashUtil.Sha256HexLower(data + DateTime.UtcNow.Ticks);
         }
 
         #endregion

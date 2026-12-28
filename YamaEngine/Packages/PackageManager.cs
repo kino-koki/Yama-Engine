@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
+using YamaEngine.Core;
 
 namespace YamaEngine.Packages
 {
@@ -670,7 +671,7 @@ namespace YamaEngine.Packages
                 sha.TransformBlock(content, 0, content.Length, null, 0);
             }
             sha.TransformFinalBlock(Array.Empty<byte>(), 0, 0);
-            return BitConverter.ToString(sha.Hash!).Replace("-", "").ToLowerInvariant();
+            return HashUtil.HexLower(sha.Hash!);
         }
     }
 

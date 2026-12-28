@@ -41,6 +41,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using YamaEngine.Rendering;
+using YamaEngine.Core;
 
 namespace YamaEngine.ShaderGraph
 {
@@ -775,9 +776,7 @@ namespace YamaEngine.ShaderGraph
         public static string ComputeHash(ShaderGraph graph)
         {
             var json = ToJson(graph, indented: false);
-            using var sha = System.Security.Cryptography.SHA256.Create();
-            var hash = sha.ComputeHash(Encoding.UTF8.GetBytes(json));
-            return Convert.ToHexString(hash);
+            return HashUtil.Sha256HexUpper(json);
         }
     }
 }

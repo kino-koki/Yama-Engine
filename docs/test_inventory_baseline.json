@@ -1013,6 +1013,16 @@
       "callHash": "dd112319b9d7653d",
       "declHash": "dd112319b9d7653d"
     },
+    "HashUtilTests": {
+      "declCount": 10,
+      "callCount": 10,
+      "missingCount": 0,
+      "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
+      "callHash": "39bbc184ef89da98",
+      "declHash": "39bbc184ef89da98"
+    },
     "HostSessionTests": {
       "declCount": 8,
       "callCount": 0,

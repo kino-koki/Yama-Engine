@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using YamaEngine.Core;
 
 namespace YamaEngine.Build
 {
@@ -659,10 +660,8 @@ namespace YamaEngine.Build
 
         private static string ComputeHash(string filePath)
         {
-            using var sha = SHA256.Create();
             using var stream = File.OpenRead(filePath);
-            var hashBytes = sha.ComputeHash(stream);
-            return Convert.ToHexString(hashBytes).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(stream);
         }
 
         private static uint ComputeCrc32(string filePath)

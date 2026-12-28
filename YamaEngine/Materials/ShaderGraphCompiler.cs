@@ -31,6 +31,7 @@ using System.Numerics;
 using System.Security.Cryptography;
 using System.Text;
 using YamaEngine.RHI;
+using YamaEngine.Core;
 
 namespace YamaEngine.Materials
 {
@@ -304,11 +305,7 @@ namespace YamaEngine.Materials
 
         private static string ComputeSHA256(string input)
         {
-            using var sha = SHA256.Create();
-            var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(input));
-            var sb = new StringBuilder(32);
-            for (int i = 0; i < 16; i++) sb.Append(bytes[i].ToString("x2"));
-            return sb.ToString();
+            return HashUtil.HexLower(HashUtil.Sha256(input))[..32];
         }
     }
 

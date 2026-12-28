@@ -42,6 +42,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using YamaEngine.Modeling;
+using YamaEngine.Core;
 
 namespace YamaEngine.Assets
 {
@@ -1617,12 +1618,8 @@ namespace YamaEngine.Assets
         {
             try
             {
-                using var sha = System.Security.Cryptography.SHA256.Create();
                 using var fs = File.OpenRead(filePath);
-                var bytes = sha.ComputeHash(fs);
-                var sb = new System.Text.StringBuilder(bytes.Length * 2);
-                foreach (var b in bytes) sb.Append(b.ToString("x2"));
-                return sb.ToString();
+                return HashUtil.Sha256HexLower(fs);
             }
             catch { return string.Empty; }
         }
@@ -2141,12 +2138,8 @@ namespace YamaEngine.Assets
         {
             try
             {
-                using var sha = System.Security.Cryptography.SHA256.Create();
                 using var fs = File.OpenRead(filePath);
-                var bytes = sha.ComputeHash(fs);
-                var sb = new System.Text.StringBuilder(bytes.Length * 2);
-                foreach (var b in bytes) sb.Append(b.ToString("x2"));
-                return sb.ToString();
+                return HashUtil.Sha256HexLower(fs);
             }
             catch { return string.Empty; }
         }
@@ -2258,12 +2251,8 @@ namespace YamaEngine.Assets
         {
             try
             {
-                using var sha = System.Security.Cryptography.SHA256.Create();
                 using var fs = File.OpenRead(filePath);
-                var bytes = sha.ComputeHash(fs);
-                var sb = new System.Text.StringBuilder(bytes.Length * 2);
-                foreach (var b in bytes) sb.Append(b.ToString("x2"));
-                return sb.ToString();
+                return HashUtil.Sha256HexLower(fs);
             }
             catch { return string.Empty; }
         }

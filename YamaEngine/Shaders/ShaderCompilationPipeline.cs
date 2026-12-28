@@ -28,6 +28,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
+using YamaEngine.Core;
 
 namespace YamaEngine.Shaders
 {
@@ -278,18 +279,9 @@ namespace YamaEngine.Shaders
 
         private static string ComputeHash(string source, Dictionary<string, string>? defines)
         {
-            using var sha = SHA256.Create();
-            byte[] hashBytes;
-            if (defines != null && defines.Count > 0)
-            {
-                string combined = source + "|" + string.Join(",", defines.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}={kv.Value}"));
-                hashBytes = sha.ComputeHash(Encoding.UTF8.GetBytes(combined));
-            }
-            else
-            {
-                hashBytes = sha.ComputeHash(Encoding.UTF8.GetBytes(source));
-            }
-            return Convert.ToHexString(hashBytes).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(defines != null && defines.Count > 0
+                ? source + "|" + string.Join(",", defines.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}={kv.Value}"))
+                : source);
         }
 
         public void Dispose()
@@ -530,18 +522,9 @@ namespace YamaEngine.Shaders
 
         private static string ComputeHash(string source, Dictionary<string, string>? defines)
         {
-            using var sha = SHA256.Create();
-            byte[] hashBytes;
-            if (defines != null && defines.Count > 0)
-            {
-                string combined = source + "|" + string.Join(",", defines.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}={kv.Value}"));
-                hashBytes = sha.ComputeHash(Encoding.UTF8.GetBytes(combined));
-            }
-            else
-            {
-                hashBytes = sha.ComputeHash(Encoding.UTF8.GetBytes(source));
-            }
-            return Convert.ToHexString(hashBytes).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(defines != null && defines.Count > 0
+                ? source + "|" + string.Join(",", defines.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}={kv.Value}"))
+                : source);
         }
 
         public ShaderCompilationResult CompileFile(
@@ -1054,7 +1037,7 @@ namespace YamaEngine.Shaders
             try
             {
                 using var stream = File.OpenRead(path);
-                return Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();
+                return HashUtil.Sha256HexLower(stream);
             }
             catch { return ""; }
         }
@@ -1969,19 +1952,10 @@ namespace YamaEngine.Shaders
 
         private static string ComputeHash(string source, Dictionary<string, string>? defines)
         {
-            using var sha = SHA256.Create();
-            byte[] hashBytes;
-            if (defines != null && defines.Count > 0)
-            {
-                string combined = source + "|" + string.Join(",",
-                    defines.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}={kv.Value}"));
-                hashBytes = sha.ComputeHash(Encoding.UTF8.GetBytes(combined));
-            }
-            else
-            {
-                hashBytes = sha.ComputeHash(Encoding.UTF8.GetBytes(source));
-            }
-            return Convert.ToHexString(hashBytes).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(defines != null && defines.Count > 0
+                ? source + "|" + string.Join(",",
+                    defines.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}={kv.Value}"))
+                : source);
         }
 
         /// <summary>获取所有已注册的后端名称。</summary>

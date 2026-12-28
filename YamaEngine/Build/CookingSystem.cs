@@ -10,6 +10,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using YamaEngine.Assets;
+using YamaEngine.Core;
 
 namespace YamaEngine.Build
 {
@@ -1156,10 +1157,8 @@ namespace YamaEngine.Build
         internal static string ComputeFileHash(string filePath)
         {
             if (!File.Exists(filePath)) return string.Empty;
-            using var sha = SHA256.Create();
             using var stream = File.OpenRead(filePath);
-            var hashBytes = sha.ComputeHash(stream);
-            return Convert.ToHexString(hashBytes).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(stream);
         }
 
         /// <summary>
@@ -1169,9 +1168,7 @@ namespace YamaEngine.Build
         {
             var data = $"{config.Platform}|{config.GetTextureFormat()}|{config.EnableCompression}|{config.GenerateLOD}|" +
                        $"{config.CompileAllShaderVariants}|{config.MeshLODCount}|{config.MaxTextureResolution}|{config.AudioQuality}";
-            using var sha = SHA256.Create();
-            var hashBytes = sha.ComputeHash(Encoding.UTF8.GetBytes(data));
-            return Convert.ToHexString(hashBytes).ToLowerInvariant().Substring(0, 16);
+            return HashUtil.Sha256HexLower(data).Substring(0, 16);
         }
 
         /// <summary>
