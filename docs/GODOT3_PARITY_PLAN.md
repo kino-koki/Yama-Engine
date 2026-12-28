@@ -142,6 +142,14 @@
   命令 marker 表 ↔ `CLI_CONTRACT`（95 → 99 项）。
   **收紧判据后三条管线仍是 L3，基线无需重算** —— 当前 L3 是真实调用点。
   口径：无 C# 改动，L4 保持 MISS。
+- 判据抗冒充加固（PR #199）：复现并修掉 `cli_contract_gate` 与
+  `pipeline_wiring_gate` 同构的「注释冒充修复/契约」漏洞（把实现删掉、
+  注释里写回 token 仍 99/99 PASS）。抽出共享 `scripts/csharp_lex.py`
+  提供纯代码视图与「只剔注释、保留字符串文案」两种视图，
+  `pipeline_wiring_gate` 去重 62 行（461→398）；补
+  `cli_contract_gate --self-test` 10 例与 `csharp_lex --self-test` 17 例。
+  覆盖审计纳入第 10 套守卫，**云端生效仍 0/10**；
+  `pipeline_wiring` 三条 L3 基线不变。口径：无 C# 改动，L4 保持 MISS。
 
 ### M3 · 编辑器与脚本闭环（需 Windows App SDK 1.8 + VS）
 

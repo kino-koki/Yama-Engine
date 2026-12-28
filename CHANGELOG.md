@@ -5,6 +5,50 @@
 
 ## [Unreleased]
 
+### 治理增量：堵住「注释冒充修复/契约」+ 抽出共享 C# 词法模块（PR #199）
+
+- **复现的同构漏洞**：PR #198 修了 `pipeline_wiring_gate.code_only()` 的注释
+  绕过，但 `cli_contract_gate` 的 `Gate.text()` 是纯文本 `in` 判断。
+  在真实镜像上做反例：把 `CliSupport.cs` 里 `TryParseOptions` 的缺值/重复判定
+  改成 `if (false)`、错误文案换成占位串、`EnsureReportOutput` 方法体清空，
+  只在文件尾注释里写回全部 token —— **旧版 `cli_contract_gate` 仍 99/99 PASS**，
+  即 F 组「CLI 健壮性契约」、G 组「清单常量锁定」与 `CLI_CONTRACT` 的 B 组断言
+  都能被注释里的字符串冒充。
+- 新增 `scripts/csharp_lex.py`（共享词法模块），`mask(text, strings=...)` 等长
+  空格屏蔽、位置不变：`strings=True`（`code_only`）连字符串/字符字面量一起屏蔽，
+  用于判定**调用点/接线**；`strings=False`（`comments_only`）只剔注释但
+  **保留字符串内容**，且用同样词法扫描跳过字符串边界，保证 `"http://x"` 里的
+  `//` 不触发注释剔除，用于判定**契约文案/标记**（错误文案、帮助文本本就
+  合法存在于字符串里，一刀切会误报）。处理 `//`、`/* */`、普通/逐字字符串
+  `@"..."`（`""` 转义）、字符字面量与 `$"..."` 的引号部分。
+  `pipeline_wiring_gate` 删掉本地 62 行 `mask_noncode` 改用共享模块
+  （**461 → 398 行**），两套门禁口径不再各自漂移。
+- `cli_contract_gate` 新增 `source_view(rel)` 并让 `Gate.text()` 走它：
+  `.cs` 用 `comments_only`、`.py`/`.yml` 剔行首 `#` 注释、JSON 原样；
+  `parse_platform_map` / `parse_cook_configs` 两处直接读 C# 源码的解析函数
+  也接入，避免注释里的假平台映射/假配置被算成真实数据源。
+  G 组解析 `own` 表时限定在 `own = { ... }` 字典块内——否则新自测夹具里那条
+  样例会被当成真实记录（**开发中真实触发过一次，已修**）。
+- 回归：`csharp_lex.py --self-test` **17 例**（两种视图各自的放行/拦截 +
+  等长/换行位置保持）、`cli_contract_gate.py --self-test` **10 例**
+  （C# `//` / 块注释 / 跨行块注释里的修复 token 不命中、字符串文案命中、
+  字符串里 `//` 不误截、py/yml 行首 `#` 注释不命中、真实行命中）。
+  `ci/repo-guards.yml` 副本接入两个新自测；`gate_coverage_audit` 的 GUARDS
+  纳入 `csharp_lex` 为第 10 套守卫，`docs/GATE_COVERAGE.md` 更新为
+  **云端生效 0/10、仅副本 10、两处皆无 0**。
+- 四组真实镜像反例实测（撤销后均恢复）：注释冒充修复 → `cli_contract_gate`
+  退出 1 并报「CliSupport 缺修复 token」4 条（95/99）；
+  `KnownMarkers` 漏一项 → G 组红灯（97/99）；
+  块注释掉 `ptHook!.Render(` → 报 `PathTracer 接线级别回退: L3 → L2`；
+  摘掉 G 组方法 → `main()` 调用即 fatal 红灯。
+- 云端证据：PR #199 的 `Build & Verify` 绿灯；在含所有方 batch 21-25 与
+  PR #198 的最新 main 镜像上 **15 项检查全绿**，含 `cli_contract_gate` 99/99、
+  `csharp_lex` 17/17、`pipeline_wiring_gate --gate` 仍
+  `{'ReSTIR':3,'SVGF':3,'PathTracer':3}`（**基线无需重算**）、
+  `gpu_validation_capture --self-test` 18/18、`test_inventory_gate --self-test` 10/10。
+- 口径：门禁判据加固 + 去重降行数，**本轮无 C# 改动**，不新增引擎能力、
+  不改 GPU 路径、不启用任何 `ci/` 副本；L4 仍 MISS，云端生效守卫仍为 0/10。
+
 ### 治理增量：堵住 L3 判据的注释绕过 + 锁定跨语言清单常量（PR #198）
 
 - **门禁自身漏洞复现**：`pipeline_wiring_gate.code_only()` 只按行剔 `//`，
