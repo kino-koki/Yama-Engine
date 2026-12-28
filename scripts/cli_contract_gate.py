@@ -33,6 +33,7 @@ import uuid
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
+import csharp_lex  # noqa: E402  与 pipeline_wiring_gate 共用 C# 词法屏蔽，避免口径漂移
 import verify_package as vp  # noqa: E402  复用同一套验收实现，避免两份规则漂移
 
 PLATFORMS = ("windows", "linux", "macos", "web", "android", "ios")
@@ -68,7 +69,7 @@ COOK_CONFIG_FIELDS = ("DefaultTextureFormat", "NormalMapFormat", "HdrFormat",
 
 def parse_platform_map():
     """从 CliSupport.cs 的 MapCookPlatform switch 解析 平台名 -> 枚举名。"""
-    s = (ROOT / "YamaCLI/CliSupport.cs").read_text(encoding="utf-8-sig", errors="replace")
+    s = source_view("YamaCLI/CliSupport.cs")
     m = re.search(r"MapCookPlatform\(string p\).*?=> p switch\s*\{(.*?)\};", s, re.S)
     if not m:
         return {}, ""
@@ -85,7 +86,7 @@ def parse_platform_map():
 
 def parse_cook_configs():
     """从 AssetCooker.cs 的 ForPlatform 块解析 {枚举名: {引擎字段: 值}}。"""
-    s = (ROOT / "YamaEngine/Assets/AssetCooker.cs").read_text(encoding="utf-8-sig", errors="replace")
+    s = source_view("YamaEngine/Assets/AssetCooker.cs")
     i = s.find("public static CookPlatformConfig ForPlatform")
     if i < 0:
         return {}
@@ -105,6 +106,25 @@ def parse_cook_configs():
     return out
 
 
+def source_view(rel):
+    """读取源码的**可判定视图**：剔除注释，但保留字符串内容。
+
+    反例复现过：把所有真实修复代码删掉、只在注释里写回同样的 token，
+    旧版 `text()` 仍让 F/G 组与 CLI_CONTRACT 断言全部 PASS —— 注释冒充修复。
+    `.cs` 走 csharp_lex.comments_only（词法级，能正确处理 `"http://x"` 里的 `//`）；
+    `.py` / `.yml` 用行首 `#` 注释剔除；其余文件（JSON 等）原样返回。
+    """
+    p = ROOT / rel
+    if not p.is_file():
+        return ""
+    s = p.read_text(encoding="utf-8-sig", errors="replace")
+    if rel.endswith(".cs"):
+        return csharp_lex.comments_only(s)
+    if rel.endswith((".py", ".yml", ".yaml")):
+        return "\n".join("" if l.lstrip().startswith("#") else l for l in s.splitlines())
+    return s
+
+
 class Gate:
     def __init__(self):
         self.errors, self.checks = [], []
@@ -115,8 +135,7 @@ class Gate:
             self.errors.append(f"[{name}] {detail}")
 
     def text(self, rel):
-        p = ROOT / rel
-        return p.read_text(encoding="utf-8-sig", errors="replace") if p.is_file() else ""
+        return source_view(rel)
 
     def a_contracts(self):
         for platform in PLATFORMS:
@@ -533,9 +552,12 @@ class Gate:
                 if re.search(r"\b" + re.escape(name) + r"\b", body_txt):
                     vp_set.add(consts[name])
 
-        # F 组 own 表：从本文件源码解析，避免与手写常量表二次漂移
+        # F 组 own 表：从本文件源码的 `own = { ... }` 字典块内解析，避免与手写
+        # 常量表二次漂移；限定块内也避免把 `--self-test` 夹具里的样例字符串误当记录。
         gate_src = self.text("scripts/cli_contract_gate.py")
-        own = re.findall(r'"YamaCLI/\w+\.cs":\s*\("(?:PrepareOutput|EnsureReportOutput)",\s*"([\w.-]+\.json)"\)', gate_src)
+        own_block = re.search(r"\bown\s*=\s*\{(.*?)\n\s*\}", gate_src, re.S)
+        own = re.findall(r'"YamaCLI/\w+\.cs":\s*\("(?:PrepareOutput|EnsureReportOutput)",\s*"([\w.-]+\.json)"\)',
+                         own_block.group(1)) if own_block else []
         own_set = set(own)
 
         contract_jsons = set()
@@ -576,7 +598,64 @@ class Gate:
         return 1 if self.errors else 0
 
 
+def self_test():
+    """source_view 反例回归：注释不得冒充契约/修复 token，字符串文案须保留。"""
+    global ROOT
+    cases = []
+    with tempfile.TemporaryDirectory(prefix="yama-cli-contract-") as td:
+        old = ROOT
+        ROOT = pathlib.Path(td)
+        try:
+            def case(name, rel, content, token, want):
+                p = ROOT / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(content, encoding="utf-8")
+                got = token in source_view(rel)
+                ok = got == want
+                cases.append(ok)
+                print(f"  [{'PASS' if ok else 'FAIL'}] {name} (命中={got}, 期望={want})")
+
+            cs = "YamaCLI/CliSupport.cs"
+            case("C# // 注释里写修复 token → 不命中", cs,
+                 'class X {\n    // 参数 {key} 重复\n    void F() { }\n}\n', "参数 {key} 重复", False)
+            case("C# 块注释里写修复 token → 不命中", cs,
+                 'class X {\n    /* 参数 {key} 缺少值 */\n    void F() { }\n}\n', "参数 {key} 缺少值", False)
+            case("C# 跨行块注释里写修复 token → 不命中", cs,
+                 'class X {\n    /*\n     * EnsureReportOutput\n     */\n    void F() { }\n}\n', "EnsureReportOutput", False)
+            case("C# 字符串里的错误文案 → 命中", cs,
+                 'class X { void F() { error = "参数 {key} 重复"; } }\n', "参数 {key} 重复", True)
+            case("C# 字符串里的 // 不误截同行代码 → 命中", cs,
+                 'class X { void F() { var s = "http://x"; EnsureReportOutput(d, m); } }\n',
+                 "EnsureReportOutput", True)
+            case("C# 注释里的假平台映射 → 不命中", cs,
+                 'class X {\n    // "windows" => CookTargetPlatform.Windows,\n}\n',
+                 '"windows" => CookTargetPlatform.Windows', False)
+            case("py 行首 # 注释里的 own 表行 → 不命中", "scripts/gate.py",
+                 '# "YamaCLI/Extra.cs": ("PrepareOutput", "extra-manifest.json"),\nx = 1\n',
+                 '"extra-manifest.json"', False)
+            case("py 真实 own 表行 → 命中", "scripts/gate.py",
+                 'own = {\n  "YamaCLI/Extra.cs": ("PrepareOutput", "extra-manifest.json"),\n}\n',
+                 '"extra-manifest.json"', True)
+            case("yml 行首 # 注释里的平台 → 不命中", "ci/e2e.yml",
+                 "# - 'windows'\nsteps: []\n", "'windows'", False)
+            case("yml 真实平台循环 → 命中", "ci/e2e.yml",
+                 "steps:\n  - run: loop 'windows'\n", "'windows'", True)
+        finally:
+            ROOT = old
+
+    good, total = sum(cases), len(cases)
+    print(f"cli_contract_gate --self-test: {'PASS' if good == total else 'FAIL'} ({good}/{total} cases)")
+    return 0 if good == total else 1
+
+
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description="Yama CLI 契约门禁")
+    ap.add_argument("--self-test", action="store_true", help="源码视图反例回归（10 例）")
+    a = ap.parse_args()
+    if a.self_test:
+        return self_test()
+
     g = Gate()
     try:
         g.a_contracts()

@@ -30,6 +30,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import csharp_lex  # noqa: E402  与 cli_contract_gate 共用 C# 词法屏蔽，避免口径漂移
 import gpu_validation_capture as gvc  # noqa: E402  复用同一套 L4 证据校验，避免两份规则漂移
 ENGINE = ROOT / "YamaEngine"
 TESTS = ROOT / "YamaEngine.Tests"
@@ -95,77 +96,13 @@ def line_of(text, pos):
     return text[:pos].count("\n") + 1
 
 
-def mask_noncode(text):
-    """C# 词法近似：把注释与字符串/字符字面量替换为等长空格（保留换行与位置）。
-
-    旧 `code_only` 只按行切 `//`，实测有三类失真（本轮反例复现）：
-      1. `/* hook.Render(...); */` 等块注释里的假调用被当成真实接线 → 虚假升级；
-      2. `"http://x"` 里的 `//` 把同行后面的真实代码截掉 → 假回退；
-      3. 注释里的 `}` 让 method_body 花括号配对提前闭合 → 假回退。
-    这里同时处理 `//`、`/* */`、普通字符串、逐字字符串 `@"..."`（`""` 转义）、
-    字符字面量；`$"..."` / `$@"..."` 的引号部分同样被识别（前缀字符留着不影响判据）。
-    等长空格保证 clean 与原文位置一一对应，可在 clean 上定位、回切原文。
-    """
-    out = list(text)
-    n = len(text)
-
-    def blank(a, b):
-        for k in range(a, b):
-            if out[k] not in "\r\n":
-                out[k] = " "
-
-    i = 0
-    while i < n:
-        c = text[i]
-        if c == "/" and i + 1 < n and text[i + 1] == "/":
-            j = text.find("\n", i)
-            j = n if j < 0 else j
-            blank(i, j)
-            i = j
-        elif c == "/" and i + 1 < n and text[i + 1] == "*":
-            j = text.find("*/", i + 2)
-            j = n if j < 0 else j + 2
-            blank(i, j)
-            i = j
-        elif c == "@" and i + 1 < n and text[i + 1] == '"':
-            j = i + 2
-            while j < n:
-                if text[j] == '"':
-                    if j + 1 < n and text[j + 1] == '"':
-                        j += 2
-                        continue
-                    j += 1
-                    break
-                j += 1
-            blank(i, j)
-            i = j
-        elif c == '"' or c == "'":
-            quote = c
-            j = i + 1
-            while j < n:
-                if text[j] == "\\":
-                    j += 2
-                    continue
-                if text[j] == quote:
-                    j += 1
-                    break
-                if text[j] == "\n":
-                    break
-                j += 1
-            blank(i, j)
-            i = j
-        else:
-            i += 1
-    return "".join(out)
-
-
 def method_body(text, signature_regex):
     """按花括号配对提取方法体；返回 (起始行, 结束行, 方法体文本) 或 None。
 
-    在 mask_noncode 后的 clean 文本上做签名匹配与花括号配对，避免注释里的
+    在 csharp_lex.code_only 后的 clean 文本上做签名匹配与花括号配对，避免注释里的
     `}` / 假签名干扰；返回原文切片（含注释），由 code_only 负责屏蔽。
     """
-    clean = mask_noncode(text)
+    clean = csharp_lex.code_only(text)
     m = re.search(signature_regex, clean, re.M)
     if not m:
         return None
@@ -187,7 +124,7 @@ def method_body(text, signature_regex):
 
 def code_only(text):
     """屏蔽注释与字符串字面量，只留可判定的代码（等长空格，位置不变）。"""
-    return mask_noncode(text)
+    return csharp_lex.code_only(text)
 
 
 def evidence(texts, pattern, limit=4):
@@ -195,7 +132,7 @@ def evidence(texts, pattern, limit=4):
     rx = re.compile(pattern)
     hits = []
     for rel, t in sorted(texts.items()):
-        clean = mask_noncode(t)
+        clean = csharp_lex.code_only(t)
         for m in rx.finditer(clean):
             line = t[t.rfind("\n", 0, m.start()) + 1:t.find("\n", m.end())].strip()
             hits.append((f"{rel}:{line_of(t, m.start())}", line[:140]))

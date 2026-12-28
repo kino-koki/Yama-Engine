@@ -3,14 +3,15 @@
 由 `scripts/gate_coverage_audit.py` 静态解析 workflow 的 `run` 命令生成，非人工宣称。
 **口径：`ci/` 副本存在 ≠ 云端生效**；只有 `.github/workflows/*.yml` 中的调用算 active。
 
-云端生效守卫：**0/9**；仅副本待启用：**9**；两处皆无：**0**。
+云端生效守卫：**0/10**；仅副本待启用：**10**；两处皆无：**0**。
 
 | 守卫 | 说明 | 状态 | 云端生效 | 副本落地 |
 |---|---|---|---|---|
 | `scripts/path_guard.py` | 路径 / 孤儿 / 治理守卫 | `pending-copy` | 否 | 是 |
 | `scripts/capability_audit.py` | 能力台账一致性 | `pending-copy` | 否 | 是 |
 | `scripts/verify_package.py` | 契约包验收（--self-test） | `pending-copy` | 否 | 是 |
-| `scripts/cli_contract_gate.py` | CLI 契约门禁（真实模板数据） | `pending-copy` | 否 | 是 |
+| `scripts/cli_contract_gate.py` | CLI 契约门禁（真实模板数据 + 源码视图自测） | `pending-copy` | 否 | 是 |
+| `scripts/csharp_lex.py` | C# 词法屏蔽共享模块（--self-test） | `pending-copy` | 否 | 是 |
 | `scripts/nowarn_probe.py` | NoWarn 收敛门禁 | `pending-copy` | 否 | 是 |
 | `scripts/pipeline_wiring_gate.py` | 主管线接线层级门禁 | `pending-copy` | 否 | 是 |
 | `scripts/gpu_validation_capture.py` | L4 证据契约校验（--self-test） | `pending-copy` | 否 | 是 |
