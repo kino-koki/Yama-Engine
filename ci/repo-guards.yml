@@ -41,6 +41,13 @@ jobs:
       - name: C# lexer shared module (self-test)
         run: python3 scripts/csharp_lex.py --self-test
 
+      # SHA-256 热路径防回退：一次性 SHA256.Create / 多段式 hex 只减不增（9 例自测）。
+      - name: Hash hotspot regression gate
+        run: python3 scripts/hash_hotspot_gate.py --gate
+
+      - name: Hash hotspot gate (self-test)
+        run: python3 scripts/hash_hotspot_gate.py --self-test
+
       # 质量轴收敛门禁：禁止新增 NoWarn 抑制类别，类别数只减不增。
       - name: NoWarn convergence gate
         run: python3 scripts/nowarn_probe.py --gate

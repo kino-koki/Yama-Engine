@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
+using YamaEngine.Core;
 
 namespace YamaEngine.Assets
 {
@@ -1212,10 +1213,8 @@ namespace YamaEngine.Assets
         {
             try
             {
-                using var sha256 = SHA256.Create();
                 using var stream = File.OpenRead(filePath);
-                var hash = sha256.ComputeHash(stream);
-                return Convert.ToHexString(hash).ToLowerInvariant();
+                return HashUtil.Sha256HexLower(stream);
             }
             catch
             {
@@ -1287,10 +1286,8 @@ namespace YamaEngine.Assets
         {
             try
             {
-                using var sha256 = SHA256.Create();
                 using var stream = File.OpenRead(filePath);
-                var hash = sha256.ComputeHash(stream);
-                return Convert.ToHexString(hash).ToLowerInvariant();
+                return HashUtil.Sha256HexLower(stream);
             }
             catch { return string.Empty; }
         }

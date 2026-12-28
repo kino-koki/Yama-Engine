@@ -6,6 +6,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using YamaEngine.Core;
 
 namespace YamaEngine.Build
 {
@@ -137,9 +138,7 @@ namespace YamaEngine.Build
         public static string GenerateCacheKey(string assetPath, string platform, string configSignature)
         {
             var data = $"{assetPath}|{platform}|{configSignature}";
-            using var sha = SHA256.Create();
-            var hashBytes = sha.ComputeHash(Encoding.UTF8.GetBytes(data));
-            return Convert.ToHexString(hashBytes).ToLowerInvariant().Substring(0, 32);
+            return HashUtil.Sha256HexLower(data).Substring(0, 32);
         }
 
         /// <summary>
@@ -149,9 +148,7 @@ namespace YamaEngine.Build
         {
             var sorted = configParams.OrderBy(kv => kv.Key);
             var data = string.Join("&", sorted.Select(kv => $"{kv.Key}={kv.Value}"));
-            using var sha = SHA256.Create();
-            var hashBytes = sha.ComputeHash(Encoding.UTF8.GetBytes(data));
-            return Convert.ToHexString(hashBytes).ToLowerInvariant().Substring(0, 16);
+            return HashUtil.Sha256HexLower(data).Substring(0, 16);
         }
 
         /// <summary>

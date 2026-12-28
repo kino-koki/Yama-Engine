@@ -2738,6 +2738,17 @@ try
     BuildHashStreamingTests.TestBuildFileHashDoesNotAllocateWholeFile();
     BuildHashStreamingTests.TestShaderFileHashDoesNotAllocateWholeFile();
     Console.WriteLine("  == 构建/着色器管线流式哈希等价性与分配回归 BuildHashStreaming (7/7 passed) ==");
+    HashUtilTests.TestHashUtilSha256StringEqualsLegacy();
+    HashUtilTests.TestHashUtilStreamEqualsLegacyStringHash();
+    HashUtilTests.TestHashUtilHexLowerEqualsAllThreeLegacyForms();
+    HashUtilTests.TestHashUtilHexUpperEqualsLegacyBitConverterForm();
+    HashUtilTests.TestHashUtilSha256HexLowerStringEqualsLegacyPipeline();
+    HashUtilTests.TestHashUtilSha256HexUpperStringEqualsLegacyPipeline();
+    HashUtilTests.TestHashUtilStreamHexLowerEqualsLegacyPipeline();
+    HashUtilTests.TestHashUtilTruncatedKeyFormatsStayEquivalent();
+    HashUtilTests.TestHashUtilDoesNotAllocateHashAlgorithmInstance();
+    HashUtilTests.TestHashUtilLargeInputStreamDoesNotBufferWholeFile();
+    Console.WriteLine("  == 共享哈希基建 HashUtil 口径等价性与分配回归 (10/10 passed) ==");
     if (TestHelpers.GlobalFailures > 0)
 {
     Console.WriteLine($"YamaEngine tests FAILED: {TestHelpers.GlobalFailures} test(s) failed.");

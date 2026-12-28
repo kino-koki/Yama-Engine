@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
+using YamaEngine.Core;
 
 namespace YamaEngine.PluginSystem
 {
@@ -764,10 +765,8 @@ namespace YamaEngine.PluginSystem
 
         private string ComputeFileChecksum(string filePath)
         {
-            using var sha = System.Security.Cryptography.SHA256.Create();
             using var stream = File.OpenRead(filePath);
-            byte[] hash = sha.ComputeHash(stream);
-            return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+            return HashUtil.Sha256HexLower(stream);
         }
 
         /// <summary>取消下载。</summary>

@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using YamaEngine.Core;
 
 namespace YamaEngine.Build
 {
@@ -138,9 +139,8 @@ namespace YamaEngine.Build
 
         private static string ComputeHash(string filePath)
         {
-            using var sha = SHA256.Create();
             using var stream = File.OpenRead(filePath);
-            return Convert.ToHexString(sha.ComputeHash(stream)).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(stream);
         }
     }
 
@@ -333,9 +333,8 @@ namespace YamaEngine.Build
 
         private static string ComputeHash(string filePath)
         {
-            using var sha = SHA256.Create();
             using var stream = File.OpenRead(filePath);
-            return Convert.ToHexString(sha.ComputeHash(stream)).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(stream);
         }
     }
 
@@ -482,9 +481,8 @@ namespace YamaEngine.Build
 
         private static string ComputeHash(string filePath)
         {
-            using var sha = SHA256.Create();
             using var stream = File.OpenRead(filePath);
-            return Convert.ToHexString(sha.ComputeHash(stream)).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(stream);
         }
 
         /// <summary>

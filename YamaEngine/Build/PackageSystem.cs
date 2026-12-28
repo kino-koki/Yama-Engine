@@ -7,6 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using YamaEngine.Diagnostics;
+using YamaEngine.Core;
 
 namespace YamaEngine.Build
 {
@@ -853,10 +854,8 @@ endlocal".Replace("\r\n", "\r\n");
 
         private static string ComputeFileHashSha256(string filePath)
         {
-            using var sha = System.Security.Cryptography.SHA256.Create();
             using var stream = File.OpenRead(filePath);
-            var hashBytes = sha.ComputeHash(stream);
-            return Convert.ToHexString(hashBytes).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(stream);
         }
 
         private static long CalculateDirectorySize(string path)

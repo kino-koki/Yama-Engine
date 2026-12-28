@@ -10,6 +10,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using YamaEngine.Core;
 
 namespace YamaEngine.Build
 {
@@ -310,11 +311,10 @@ namespace YamaEngine.Build
         private static string ComputeHash(string filePath, string algorithm)
         {
             using var stream = File.OpenRead(filePath);
-            using var hash = algorithm.Equals("MD5", StringComparison.OrdinalIgnoreCase)
-                ? (System.Security.Cryptography.HashAlgorithm)MD5.Create()
-                : SHA256.Create();
-            var hashBytes = hash.ComputeHash(stream);
-            return Convert.ToHexString(hashBytes).ToLowerInvariant();
+            byte[] hashBytes = algorithm.Equals("MD5", StringComparison.OrdinalIgnoreCase)
+                ? MD5.HashData(stream)
+                : SHA256.HashData(stream);
+            return HashUtil.HexLower(hashBytes);
         }
     }
 
@@ -900,9 +900,7 @@ namespace YamaEngine.Build
         private static string ComputeLocalFileHash(string relativePath, string algorithm)
         {
             // 简化：基于路径生成占位哈希
-            using var sha = SHA256.Create();
-            var hashBytes = sha.ComputeHash(Encoding.UTF8.GetBytes(relativePath));
-            return Convert.ToHexString(hashBytes).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(relativePath);
         }
     }
 }

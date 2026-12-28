@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using YamaEngine.Core;
 
 namespace YamaEngine.Assets
 {
@@ -78,17 +79,14 @@ namespace YamaEngine.Assets
     {
         public static string Compute(string text)
         {
-            using var sha = SHA256.Create();
-            var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(text));
-            return Convert.ToHexString(bytes).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(text);
         }
 
         public static string ComputeFile(string path)
         {
             if (!File.Exists(path)) return "missing";
-            using var sha = SHA256.Create();
             using var stream = File.OpenRead(path);
-            return Convert.ToHexString(sha.ComputeHash(stream)).ToLowerInvariant();
+            return HashUtil.Sha256HexLower(stream);
         }
     }
 

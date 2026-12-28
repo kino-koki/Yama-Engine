@@ -10,6 +10,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using YamaEngine.Assets;
+using YamaEngine.Core;
 
 namespace YamaEngine.Build
 {
@@ -1883,9 +1884,7 @@ namespace YamaEngine.Build
 
         private uint ComputeShaderHash(string source)
         {
-            using var sha = SHA256.Create();
-            byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(source));
-            return BitConverter.ToUInt32(hash, 0);
+            return BitConverter.ToUInt32(HashUtil.Sha256(source), 0);
         }
 
         /// <summary>生成模拟字节码</summary>

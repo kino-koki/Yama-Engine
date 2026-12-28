@@ -30,6 +30,7 @@ using System.Threading;
 using Silk.NET.Vulkan;
 using Semaphore = Silk.NET.Vulkan.Semaphore;
 using Buffer = Silk.NET.Vulkan.Buffer;
+using YamaEngine.Core;
 
 namespace YamaEngine.Vulkan
 {
@@ -914,10 +915,7 @@ namespace YamaEngine.Vulkan
 
         private static string ComputeSourceHash(string source)
         {
-            using var sha = SHA256.Create();
-            var bytes = Encoding.UTF8.GetBytes(source);
-            var hash = sha.ComputeHash(bytes);
-            return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant().Substring(0, 16);
+            return HashUtil.Sha256HexLower(source).Substring(0, 16);
         }
 
         private static ShaderStageExt GuessStage(string path)
@@ -1174,9 +1172,7 @@ namespace YamaEngine.Vulkan
 
         public static string TestHash(string s)
         {
-            using var sha = SHA256.Create();
-            return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(s)))
-                .Replace("-", "").Substring(0, 16);
+            return HashUtil.Sha256HexUpper(s).Substring(0, 16);
         }
 
         public static ShaderStageExt TestGuessStage(string path)
