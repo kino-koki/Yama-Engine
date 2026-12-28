@@ -2,8 +2,8 @@
 
 由 `scripts/test_inventory_gate.py` 静态解析生成。仓库有两条执行路径：`XunitAdapter` 反射发现全部 `public static void Test*()`（`dotnet test` 走这条），与 `YamaEngine.Tests/Program.cs` 顶层语句中的**显式调用清单**（另一条 runner 路径）。
 
-- 声明的 Test* 用例：**3451**（228 个类）
-- Program.cs 显式登记调用：**1728**
+- 声明的 Test* 用例：**3459**（229 个类）
+- Program.cs 显式登记调用：**1736**
 - 声明但未登记（历史欠账）：**1723**
 - 已登记但解析不到声明：**0**
 

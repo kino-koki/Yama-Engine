@@ -2721,6 +2721,15 @@ try
     DeferredAdvancedPipelineTests.TestBRDFMetallicShiftsFresnel();
     DeferredAdvancedPipelineTests.TestFullPipelineEndToEnd();
     Console.WriteLine("  == 渲染域高级阶段协调器 DeferredAdvancedPipeline (15/15 passed) ==");
+    AssetSignerTests.TestAssetSignerSignHashEqualsLegacyWholeFileHash();
+    AssetSignerTests.TestAssetSignerSignRecordsFileSizeAndMetadata();
+    AssetSignerTests.TestAssetSignerVerifyAcceptsUntampered();
+    AssetSignerTests.TestAssetSignerVerifyRejectsSameSizeContentTamper();
+    AssetSignerTests.TestAssetSignerVerifyRejectsFileSizeMismatch();
+    AssetSignerTests.TestAssetSignerVerifyRejectsMissingFile();
+    AssetSignerTests.TestAssetSignerCookDirectoryRootHashEqualsLegacyFormula();
+    AssetSignerTests.TestAssetSignerSignLargeFileDoesNotAllocateWholeBuffer();
+    Console.WriteLine("  == 资产签名流式哈希等价性与分配回归 AssetSigner (8/8 passed) ==");
     if (TestHelpers.GlobalFailures > 0)
 {
     Console.WriteLine($"YamaEngine tests FAILED: {TestHelpers.GlobalFailures} test(s) failed.");

@@ -1533,17 +1533,16 @@ namespace YamaEngine.Assets
             if (!File.Exists(assetPath))
                 throw new FileNotFoundException($"无法签名的资产文件: {assetPath}");
 
-            byte[] content;
+            // 流式哈希：资产可能很大（仓库里有 22 MB dxcompiler.dll、13 MB PNG），
+            // 旧实现 new byte[fs.Length] 会峰值分配整文件数组，且 >2GB 时直接抛。
+            // SHA256.ComputeHash(Stream) 与 ComputeHash(byte[]) 对相同内容结果一致。
+            long fileSize;
+            string hash;
             using (var fs = File.OpenRead(assetPath))
             {
-                content = new byte[fs.Length];
-                fs.ReadExactly(content, 0, content.Length);
-            }
-
-            string hash;
-            using (var sha256 = SHA256.Create())
-            {
-                var hashBytes = sha256.ComputeHash(content);
+                fileSize = fs.Length;
+                using var sha256 = SHA256.Create();
+                var hashBytes = sha256.ComputeHash(fs);
                 hash = BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
             }
 
@@ -1551,7 +1550,7 @@ namespace YamaEngine.Assets
             {
                 AssetGuid = assetGuid,
                 FilePath = Path.GetFileName(assetPath),
-                FileSize = content.Length,
+                FileSize = fileSize,
                 Sha256 = hash,
                 SignedAtUtc = DateTime.UtcNow,
                 EngineVersion = "Yama Engine 1.0"
@@ -1576,19 +1575,14 @@ namespace YamaEngine.Assets
         {
             if (!File.Exists(assetPath)) return false;
 
-            byte[] content;
+            long fileSize;
+            string hash;
             using (var fs = File.OpenRead(assetPath))
             {
-                content = new byte[fs.Length];
-                fs.ReadExactly(content, 0, content.Length);
-            }
-
-            if (content.Length != expectedSignature.FileSize) return false;
-
-            string hash;
-            using (var sha256 = SHA256.Create())
-            {
-                var hashBytes = sha256.ComputeHash(content);
+                fileSize = fs.Length;
+                if (fileSize != expectedSignature.FileSize) return false;
+                using var sha256 = SHA256.Create();
+                var hashBytes = sha256.ComputeHash(fs);
                 hash = BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
             }
 
@@ -1614,20 +1608,23 @@ namespace YamaEngine.Assets
         public static string SignCookDirectory(string cookDir, out int signedFileCount)
         {
             signedFileCount = 0;
-            var allHashes = new StringBuilder();
+            // 旧实现用 StringBuilder 累积所有 hex（每文件 64 字符）再一次性
+            // Encoding.UTF8.GetBytes(整串)，文件数多时同时持有大字符串与大字节数组。
+            // 改为 IncrementalHash 逐文件喂入**同一字节序列**（大写 hex 的 UTF8），
+            // 输入字节顺序不变 ⇒ 根哈希逐字节等价，内存降到固定缓冲。
+            using var rootHasher = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
             foreach (var file in Directory.EnumerateFiles(cookDir, "*.*", SearchOption.AllDirectories)
                 .Where(f => !f.EndsWith(SignatureExtension) && !f.EndsWith(".json")))
             {
                 using var sha256 = SHA256.Create();
                 using var stream = File.OpenRead(file);
                 var hash = sha256.ComputeHash(stream);
-                allHashes.Append(BitConverter.ToString(hash).Replace("-", ""));
+                rootHasher.AppendData(Encoding.UTF8.GetBytes(BitConverter.ToString(hash).Replace("-", "")));
                 signedFileCount++;
             }
 
             // 对所有资产哈希再次哈希, 得到根哈希
-            using var rootSha = SHA256.Create();
-            var rootHash = rootSha.ComputeHash(Encoding.UTF8.GetBytes(allHashes.ToString()));
+            var rootHash = rootHasher.GetHashAndReset();
             return BitConverter.ToString(rootHash).Replace("-", "").ToLowerInvariant();
         }
     }
