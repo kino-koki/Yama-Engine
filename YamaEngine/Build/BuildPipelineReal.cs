@@ -2370,8 +2370,11 @@ namespace YamaEngine.Build
             var sb = new StringBuilder();
             foreach (var file in files.OrderBy(f => f))
             {
-                using var sha = SHA256.Create();
-                byte[] hash = sha.ComputeHash(File.ReadAllBytes(file));
+                // 流式哈希：旧实现 File.ReadAllBytes 会为每个脚本峰值分配整文件数组，
+                // 且每文件都新建一个 SHA256 实例。SHA256.HashData(Stream) 与
+                // sha.ComputeHash(byte[]) 对相同内容逐字节一致，清单格式不变。
+                using var stream = File.OpenRead(file);
+                byte[] hash = SHA256.HashData(stream);
                 sb.AppendLine($"{file}:{Convert.ToBase64String(hash)}");
             }
             return sb.ToString();
@@ -3221,9 +3224,8 @@ namespace YamaEngine.Build
 
         private static string ComputeFileHash(string filePath)
         {
-            using var sha = SHA256.Create();
-            byte[] hash = sha.ComputeHash(File.ReadAllBytes(filePath));
-            return Convert.ToHexString(hash);
+            using var stream = File.OpenRead(filePath);
+            return Convert.ToHexString(SHA256.HashData(stream));
         }
 
         private static long ComputeFileHashLong(string hexHash)

@@ -1053,9 +1053,8 @@ namespace YamaEngine.Shaders
         {
             try
             {
-                using var sha = SHA256.Create();
-                byte[] hash = sha.ComputeHash(File.ReadAllBytes(path));
-                return Convert.ToHexString(hash).ToLowerInvariant();
+                using var stream = File.OpenRead(path);
+                return Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();
             }
             catch { return ""; }
         }
