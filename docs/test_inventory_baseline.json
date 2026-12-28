@@ -713,6 +713,16 @@
       "callHash": "7afebd487631a954",
       "declHash": "7afebd487631a954"
     },
+    "Crc32Tests": {
+      "declCount": 10,
+      "callCount": 10,
+      "missingCount": 0,
+      "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
+      "callHash": "34b5c4c7eddf9b6e",
+      "declHash": "34b5c4c7eddf9b6e"
+    },
     "DataAssetDepthTests": {
       "declCount": 17,
       "callCount": 17,

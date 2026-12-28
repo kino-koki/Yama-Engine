@@ -666,18 +666,9 @@ namespace YamaEngine.Build
 
         private static uint ComputeCrc32(string filePath)
         {
-            // 简化 CRC32 实现
-            var bytes = File.ReadAllBytes(filePath);
-            uint crc = 0xFFFFFFFF;
-            foreach (var b in bytes)
-            {
-                crc ^= b;
-                for (var i = 0; i < 8; i++)
-                {
-                    crc = (crc >> 1) ^ (crc & 1) * 0xEDB88320;
-                }
-            }
-            return ~crc;
+            // 流式表驱动 CRC32：不分配整文件数组
+            using var stream = File.OpenRead(filePath);
+            return YamaEngine.Core.Crc32.Compute(stream);
         }
     }
 

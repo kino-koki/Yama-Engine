@@ -40,6 +40,7 @@ GUARDS = {
     "scripts/cli_contract_gate.py": "CLI 契约门禁（真实模板数据 + 源码视图自测）",
     "scripts/csharp_lex.py": "C# 词法屏蔽共享模块（--self-test）",
     "scripts/hash_hotspot_gate.py": "SHA-256 热路径防回退门禁（--self-test）",
+    "scripts/crc32_algorithm_gate.py": "CRC32 算法单一来源防回退门禁（--self-test）",
     "scripts/nowarn_probe.py": "NoWarn 收敛门禁",
     "scripts/pipeline_wiring_gate.py": "主管线接线层级门禁",
     "scripts/gpu_validation_capture.py": "L4 证据契约校验（--self-test）",

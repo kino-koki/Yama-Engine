@@ -2749,6 +2749,17 @@ try
     HashUtilTests.TestHashUtilDoesNotAllocateHashAlgorithmInstance();
     HashUtilTests.TestHashUtilLargeInputStreamDoesNotBufferWholeFile();
     Console.WriteLine("  == 共享哈希基建 HashUtil 口径等价性与分配回归 (10/10 passed) ==");
+    Crc32Tests.TestCrc32StandardCheckVector();
+    Crc32Tests.TestCrc32TableDrivenEqualsLegacyBitwise();
+    Crc32Tests.TestCrc32TwoSegmentEqualsConcatenated();
+    Crc32Tests.TestCrc32OffsetCountEqualsSegment();
+    Crc32Tests.TestCrc32IncrementalStateMachineEqualsFull();
+    Crc32Tests.TestCrc32StreamEqualsByteArrayAndDoesNotBufferWholeFile();
+    Crc32Tests.TestCrc32PublicUtilityDelegatesKeepResults();
+    Crc32Tests.TestCrc32PrivatePngEncodersUseSharedCore();
+    Crc32Tests.TestCrc32PrivateSerializersUseSharedCore();
+    Crc32Tests.TestCrc32AssetBundleStreamingFileCrcEqualsLegacy();
+    Console.WriteLine("  == CRC32 算法迭代等价性与结构委托回归 (10/10 passed) ==");
     if (TestHelpers.GlobalFailures > 0)
 {
     Console.WriteLine($"YamaEngine tests FAILED: {TestHelpers.GlobalFailures} test(s) failed.");

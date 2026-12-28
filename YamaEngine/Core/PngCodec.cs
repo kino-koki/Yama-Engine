@@ -86,30 +86,8 @@ namespace YamaEngine.Core
             buf[offset + 3] = (byte)value;
         }
 
-        [ThreadStatic]
-        private static uint[]? _crcTable;
-
-        /// <summary>PNG 标准 CRC32（多项式 0xEDB88320）。</summary>
+        /// <summary>PNG 标准 CRC32（共享算法核心，type + data 语义）。</summary>
         private static uint Crc32(byte[] typeBytes, byte[] data)
-        {
-            uint[] table = _crcTable ??= BuildCrcTable();
-            uint crc = 0xFFFFFFFFu;
-            foreach (byte b in typeBytes) crc = table[(crc ^ b) & 0xFF] ^ (crc >> 8);
-            foreach (byte b in data)     crc = table[(crc ^ b) & 0xFF] ^ (crc >> 8);
-            return crc ^ 0xFFFFFFFFu;
-        }
-
-        private static uint[] BuildCrcTable()
-        {
-            uint[] t = new uint[256];
-            for (uint n = 0; n < 256; n++)
-            {
-                uint c = n;
-                for (int k = 0; k < 8; k++)
-                    c = (c & 1) != 0 ? 0xEDB88320u ^ (c >> 1) : c >> 1;
-                t[n] = c;
-            }
-            return t;
-        }
+            => YamaEngine.Core.Crc32.Compute(typeBytes, data);
     }
 }

@@ -485,36 +485,11 @@ namespace YamaEngine.Network
     /// </summary>
     public static class NetworkCRC32
     {
-        // CRC32 查找表 (IEEE 802.3 多项式: 0xEDB88320)
-        private static readonly uint[] _table = GenerateTable();
-
-        private static uint[] GenerateTable()
-        {
-            var table = new uint[256];
-            for (uint i = 0; i < 256; i++)
-            {
-                uint crc = i;
-                for (int j = 0; j < 8; j++)
-                {
-                    crc = (crc & 1) != 0
-                        ? (crc >> 1) ^ 0xEDB88320u
-                        : crc >> 1;
-                }
-                table[i] = crc;
-            }
-            return table;
-        }
-
         /// <summary>计算字节序列的 CRC32 值。</summary>
         public static uint Compute(byte[] data, int offset = 0, int count = -1)
         {
             if (count < 0) count = data.Length - offset;
-            uint crc = 0xFFFFFFFF;
-            for (int i = offset; i < offset + count; i++)
-            {
-                crc = (crc >> 8) ^ _table[(crc ^ data[i]) & 0xFF];
-            }
-            return ~crc;
+            return YamaEngine.Core.Crc32.Compute(data, offset, count);
         }
 
         /// <summary>将 CRC32 写入写入器 (4字节, 小端)。</summary>
@@ -535,7 +510,7 @@ namespace YamaEngine.Network
         /// <summary>计算追加 CRC32。</summary>
         public static uint Append(uint currentCRC, byte value)
         {
-            return (currentCRC >> 8) ^ _table[(currentCRC ^ value) & 0xFF];
+            return YamaEngine.Core.Crc32.AppendByte(currentCRC, value);
         }
     }
 
