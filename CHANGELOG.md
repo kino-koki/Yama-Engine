@@ -5,6 +5,66 @@
 
 ## [Unreleased]
 
+### 算法与结构迭代：Adler-32 延迟取模 + zlib 收敛（PR #205）
+
+- **问题**：CRC32 收敛后继续扫校验和算法家族，发现 Adler-32 仍有 **4 份
+  独立实现**（`Animation/SequencerSystem`、`Core/SaveSystem` 的 `Adler32`，
+  `Build/AssetPackagingReal`、`Build/BuildPipelineReal` 的
+  `ComputeAdler32`），口径一致但全是
+  `a = (a + data[i]) % 65521; b = (b + a) % 65521;`
+  ——**每字节 2 次整数取模**，而调用点恰是 PNG 原始扫描线、zlib 压缩块、
+  打包资源等大数组。另有 2 份逐行相同的 zlib 压缩壳
+  （`MovieRenderer` / `ReplayExporter`），只有注释不同。
+- **算法迭代：延迟取模（deferred modulo）**。新增
+  `YamaEngine/Core/Adler32.cs`。模加法满足
+  `((x+y) mod M + z) mod M == (x+y+z) mod M`，取模可推迟到一段累加结束，
+  只要中途 uint 不溢出。取 **Nmax = 5552**（zlib 官方 NMAX）：块内
+  a < 65521，b 最多增加 5552 × 65520 = **363,767,040 < 2^32**
+  （仓库未开启 `CheckForOverflowUnderflow`）。
+  于是**每字节 2 次取模降为每 5552 字节 2 次取模，结果逐位等价**。
+  核心提供 `Update(adler, span)` 增量状态机与 byte[] / Span / Stream
+  （64KB 缓冲）三种入口，常量 `ModAdler` / `Nmax` 集中到一处。
+- **结构收敛**：新增 `YamaEngine/Core/ZlibUtil.cs` 作为 zlib 容器唯一来源，
+  输出格式与既有两份实现**逐字节一致**（CMF/FLG、
+  `CompressionLevel.Optimal`、`leaveOpen:true`、Adler 大端尾都不变）；
+  4 个 Adler-32 私有壳 + 2 个 `ZlibCompress` 私有壳缩成一行**完全限定名**
+  委托（私有方法与共享类同名，避免解析歧义），调用点零改动。
+  4 个目标 C# 文件 **7194 → 7133 行（净减 61）**，新增共享核心 **75 行**
+  + 容器 **38 行**（实测 `wc -l`）。
+  全仓 `65521` 常量 **5 → 1**、zlib CMF 头写入 **2 → 1**、旧逐位特征
+  `(b + a) %` **4 → 0**、`% 65521` **2 → 0**。
+- **9 个纯 CPU 回归**（`YamaEngine.Tests/Adler32Tests.cs`，含独立旧逐字节
+  取模参考实现）：RFC 1950 标准向量 `"Wikipedia" → 0x11E60398`、空输入 → 1；
+  Nmax-1 / Nmax / Nmax+1 / 2×Nmax / 2×Nmax+1 等分块边界 + 200KB 随机数据
+  + 全 0 / 全 0xFF 极端位型；Span / byte[] / `Update` 重载一致；
+  **与 Nmax 不对齐**的分段增量 ≡ 全量；4MB 流式 ≡ 旧逐字节整文件且线程
+  分配 < 1MB；`ZlibUtil.Compress` 与**独立按旧公式构造**的容器逐字节比对
+  （头 / deflate 体 / Adler 尾）并解压还原；反射核对 4 个 Adler-32 壳与
+  2 个 `ZlibCompress` 壳；锁定 `Nmax × (ModAdler-1) < 2^32` 防止有人改常量
+  破坏延迟取模前提。9 例同步登记 `Program.cs`。
+- **防回退** `scripts/adler32_algorithm_gate.py`：复用 `csharp_lex` 仅剔注释
+  视图扫模数常量（只允许共享核心）、zlib CMF 头（只允许 ZlibUtil）、
+  旧逐位循环特征；`--self-test` **8 例**。刻意**不把
+  `new DeflateStream(` / `% mod` 纳入门禁**——`Core/PngCodec.cs`、
+  `Mp3Decoder`、`Parallax2D` 有非本算法的合法用途，自测留了放行例。
+  覆盖审计纳入第 13 套守卫，台账 **0/13**。
+- **测试清单基线显式重算**：类 232 → 233、声明 3486 → **3495**、
+  显式登记 1763 → **1772**、历史欠账 1723 不变、无声明调用 0。
+  这是新增用例，不是修平欠账。
+- Python 侧独立复现：标准向量 + Nmax 倍数 ±1 + 200KB 随机数据，
+  逐字节取模 ≡ 延迟取模。真实镜像反例实测：逐字节取模实现回升 → 红灯
+  点名；第二份 zlib 壳回升 → 红灯；注释里的假常量 → 正确放行；撤销后恢复。
+  最新 main 镜像 **21 项静态守卫全绿**；三条 L3 基线、SHA-256 热路径
+  基线（1/0/0）、CRC32 算法基线（1/0）逐项未变。
+- 云端证据：PR #205 的 `Build & Verify`（Windows + .NET 10 +
+  `-warnaserror` + xUnit + smoke 60）**一次绿灯**，9 个新用例由
+  XunitAdapter 反射发现并真实执行。**本地无 .NET SDK，不宣称本地跑过 C#**。
+- **口径订正**：PR 描述曾写「共享核心 76 行 + 容器 39 行」，按 `wc -l`
+  实测为 **75 / 38**；squash 后的 PR 描述不可改，在此以实测值订正。
+- 口径：**不改 GPU 路径**、不伪造真机证据、不启用 `ci/` 副本；
+  L4 仍 MISS，云端生效守卫 0/13。此轮属 CPU 算法与代码结构层，
+  可由云端 CI 完整验证，不需要真机。
+
 ### 算法与结构迭代：CRC32 收敛到单一表驱动核心（PR #204）
 
 - **问题**：全仓 CRC32(IEEE 802.3) 被独立实现 **8 次**，多项式
