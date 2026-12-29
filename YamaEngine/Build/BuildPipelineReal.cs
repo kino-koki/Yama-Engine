@@ -3191,15 +3191,7 @@ namespace YamaEngine.Build
         }
 
         private static uint ComputeAdler32(byte[] data)
-        {
-            uint a = 1, b = 0;
-            foreach (byte val in data)
-            {
-                a = (a + val) % 65521;
-                b = (b + a) % 65521;
-            }
-            return (b << 16) | a;
-        }
+            => YamaEngine.Core.Adler32.Compute(data);
 
         #endregion
 

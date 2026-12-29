@@ -2760,6 +2760,16 @@ try
     Crc32Tests.TestCrc32PrivateSerializersUseSharedCore();
     Crc32Tests.TestCrc32AssetBundleStreamingFileCrcEqualsLegacy();
     Console.WriteLine("  == CRC32 算法迭代等价性与结构委托回归 (10/10 passed) ==");
+    Adler32Tests.TestAdler32StandardVectors();
+    Adler32Tests.TestAdler32DeferredModuloEqualsLegacyEveryByte();
+    Adler32Tests.TestAdler32SpanAndByteArrayOverloadsAgree();
+    Adler32Tests.TestAdler32IncrementalChunksEqualFull();
+    Adler32Tests.TestAdler32StreamEqualsByteArrayAndDoesNotBufferWholeFile();
+    Adler32Tests.TestZlibCompressFormatEqualsLegacyFormula();
+    Adler32Tests.TestPrivateAdler32WrappersUseSharedCore();
+    Adler32Tests.TestPrivateZlibWrappersUseSharedCore();
+    Adler32Tests.TestAdler32ConstantsGuardDeferredModuloBound();
+    Console.WriteLine("  == Adler32 延迟取模算法迭代与 zlib 结构回归 (9/9 passed) ==");
     if (TestHelpers.GlobalFailures > 0)
 {
     Console.WriteLine($"YamaEngine tests FAILED: {TestHelpers.GlobalFailures} test(s) failed.");

@@ -1071,31 +1071,10 @@ namespace YamaEngine.Core
             => YamaEngine.Core.Crc32.Compute(data, 0, data.Length);
 
         private static byte[] ZlibCompress(byte[] data)
-        {
-            using var ms = new MemoryStream();
-            ms.WriteByte(0x78); // zlib 头: CMF
-            ms.WriteByte(0x9C); // zlib 头: FLG (默认压缩)
-            using (var ds = new DeflateStream(ms, CompressionLevel.Optimal, leaveOpen: true))
-                ds.Write(data, 0, data.Length);
-            uint adler = Adler32(data);
-            ms.WriteByte((byte)(adler >> 24));
-            ms.WriteByte((byte)(adler >> 16));
-            ms.WriteByte((byte)(adler >> 8));
-            ms.WriteByte((byte)adler);
-            return ms.ToArray();
-        }
+            => YamaEngine.Core.ZlibUtil.Compress(data);
 
         private static uint Adler32(byte[] data)
-        {
-            const uint ModAdler = 65521;
-            uint a = 1, b = 0;
-            for (int i = 0; i < data.Length; i++)
-            {
-                a = (a + data[i]) % ModAdler;
-                b = (b + a) % ModAdler;
-            }
-            return (b << 16) | a;
-        }
+            => YamaEngine.Core.Adler32.Compute(data);
     }
 
     /// <summary>

@@ -940,20 +940,9 @@ namespace YamaEngine.Build
             return result;
         }
 
-        /// <summary>Adler-32校验和</summary>
+        /// <summary>Adler-32校验和（共享延迟取模算法核心）</summary>
         private static uint ComputeAdler32(byte[] data)
-        {
-            uint a = 1, b = 0;
-            const uint mod = 65521;
-
-            for (int i = 0; i < data.Length; i++)
-            {
-                a = (a + data[i]) % mod;
-                b = (b + a) % mod;
-            }
-
-            return (b << 16) | a;
-        }
+            => YamaEngine.Core.Adler32.Compute(data);
 
         #endregion
     }
