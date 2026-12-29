@@ -33,6 +33,16 @@
       "callHash": "40c38bc92c6f0c72",
       "declHash": "40c38bc92c6f0c72"
     },
+    "Adler32Tests": {
+      "declCount": 9,
+      "callCount": 9,
+      "missingCount": 0,
+      "missingHash": "e3b0c44298fc1c14",
+      "orphanCount": 0,
+      "orphanHash": "e3b0c44298fc1c14",
+      "callHash": "2cfed83d05f76f3c",
+      "declHash": "2cfed83d05f76f3c"
+    },
     "AdvancedLightingBridgeTests": {
       "declCount": 19,
       "callCount": 0,
