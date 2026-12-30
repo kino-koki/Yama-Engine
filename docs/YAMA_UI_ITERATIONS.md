@@ -20,3 +20,18 @@
 | `IUIFontProvider` / `UIBitmapFontProvider` / `UIFontAtlas` | 位图字体图集化，TTF 图集可无缝替换 |
 
 自检：`YamaUI.Demo/IterChecks.cs` 的 `Round1()` 覆盖 quad 布局、合批、裁剪切换、字形 quad、录制器、脏矩形、图集度量。
+
+## 轮 2 — 数据密集控件与最小 MVVM
+
+保留模式树补齐「功能全不缺」的大数据量一侧，全部控件仍只产生绘制命令，不创建千级子对象：
+
+| 新增 | 作用 |
+|---|---|
+| `UIListView` | 虚拟化列表、ItemTemplate、多选、滚动/键盘，千行数据只绘制可见行 |
+| `UITreeView` / `UITreeNode` | 展开/折叠、缩进、可见行扁平化 |
+| `UIDataGrid` / `UIGridColumn` / `UIGridRow` | 表头排序（数值/字符串自动分流）、列宽、斑马纹、选行 |
+| `UIPropertyGrid` | UIObservable 键 -> 标签 + 文本框双向回写 |
+| `UISplitContainer` | 左右/上下比例分隔、拖动改比例 |
+| `UIObservable` / `UIBinding` / `UIEventBus` | 稀疏字典 + 委托的最小绑定/事件总线，零反射 |
+
+自检 `IterChecks.Round2()` 覆盖虚拟化行数、滚动、绑定通知、树展开、网格排序。

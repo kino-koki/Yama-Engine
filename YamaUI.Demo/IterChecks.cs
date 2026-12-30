@@ -25,6 +25,7 @@ namespace YamaUI.Demo
         {
             _checks = 0; _fails = 0;
             Round1();
+            Round2();
             System.Console.WriteLine("iter-checks=" + _checks + " failures=" + _fails);
             return _fails;
         }
@@ -76,6 +77,41 @@ namespace YamaUI.Demo
             var g = atlas.Default.GetGlyph('A');
             Check(g.UV.Width > 0f && g.UV.Right <= 1.0001f && g.Advance == 6f, "glyph uv metrics");
             Check(atlas.ByTexture(1) == atlas.Default, "atlas texture lookup");
+        }
+
+        // ---------- 轮 2：数据密集控件与绑定 ----------
+        private static void Round2()
+        {
+            System.Console.WriteLine("-- iter2: data controls & binding --");
+            var lv = new UIListView { ItemHeight = 20f };
+            for (int i = 0; i < 1000; i++) lv.AddItem("item " + i);
+            lv.Measure(new UISize(300, 200));
+            lv.Arrange(new UIRect(0, 0, 300, 200));
+            Check(lv.VisibleCount <= 11, "virtualized list only lays out visible rows");
+            lv.ScrollTo(500);
+            Check(lv.FirstVisible == 500, "list scroll to index");
+
+            var model = new UIObservable();
+            model.Set("hp", 100);
+            int notified = 0;
+            var binding = new UIBinding(model, "hp", v => notified++);
+            model.Set("hp", 80);
+            Check(notified == 1 && (int)model.Get("hp") == 80, "observable binding");
+
+            var tv = new UITreeView();
+            var root = new UITreeNode("Root");
+            root.Children.Add(new UITreeNode("Child"));
+            tv.Nodes.Add(root);
+            root.IsExpanded = true;
+            Check(tv.FlattenVisible().Count == 2, "tree expand flatten");
+
+            var grid = new UIDataGrid();
+            grid.Columns.Add(new UIGridColumn("Name", 120f));
+            grid.Columns.Add(new UIGridColumn("Size", 80f));
+            grid.AddRow(new string[] { "a", "10" });
+            grid.AddRow(new string[] { "b", "2" });
+            grid.SortBy(1, false);
+            Check((string)grid.Rows[0].Cells[1] == "2", "data grid sort");
         }
 
     }

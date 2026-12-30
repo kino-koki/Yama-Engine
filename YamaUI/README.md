@@ -47,6 +47,7 @@ Platform/   IUIWindowHost（窗口/剪贴板/DPI/光标）+ UIApp 显式帧循�
 - **渲染**：`IUIRenderBackend` 接口；内置 `UISoftwareBackend`（裁剪栈、ARGB 混合、圆角、描边、直线、
   位图字体、PPM 导出），可直接替换为 Vulkan 后端。
 - **文本**：内置 5x7 ASCII 位图字体、文本测量/断行/对齐，无平台字体 API 依赖。
+- **数据控件（迭代 2）**：`UIListView`（虚拟化）、`UITreeView`、`UIDataGrid`、`UIPropertyGrid`、`UISplitContainer`；`UIObservable` / `UIBinding` 最小绑定。
 - **控件**：`UIWindow`、`UIPanel`、`UILabel`、`UIButton`、`UITextBox`、`UICheckBox`、`UIRadioButton`、
   `UISlider`、`UIProgressBar`、`UIScrollViewer`、`UIListBox`、`UITabControl`、`UIMenuBar`、`UIImage`、
   `UISplitter`、`UICanvas`、`UIToolTip`。
