@@ -116,10 +116,10 @@ internal static class ModelCommand
     {
         Console.WriteLine("yama model —— 内置 3D 建模内核（YamaModel）命令行");
         Console.WriteLine("用法:");
-        Console.WriteLine("  yama model inspect "<管道脚本>"                    水密性校验 + 语义选择器观察");
-        Console.WriteLine("  yama model eval "<管道脚本>" --out <.stl>         导出二进制 STL");
-        Console.WriteLine("  yama model engine "<管道脚本>" --out <.mesh.json> 生成引擎 EditableMesh 资产 + .shmeta");
-        Console.WriteLine("  yama model convert "<管道脚本>" --out <.stl>      YMMesh<->EditableMesh 往返后导出");
+        Console.WriteLine("  yama model inspect <脚本>                    水密性校验 + 语义选择器观察");
+        Console.WriteLine("  yama model eval <脚本> --out <.stl>         导出二进制 STL");
+        Console.WriteLine("  yama model engine <脚本> --out <.mesh.json> 生成引擎 EditableMesh 资产 + .shmeta");
+        Console.WriteLine("  yama model convert <脚本> --out <.stl>      YMMesh<->EditableMesh 往返后导出");
         Console.WriteLine("示例脚本: " + DefaultPipe);
         Console.WriteLine("原语: box/cylinder/sphere/cone/torus/gear | 布尔: union/diff/inter | 选项: at=(x,y,z)/rotate/name");
     }
