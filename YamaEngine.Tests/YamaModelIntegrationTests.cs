@@ -1,6 +1,6 @@
 // YamaModelIntegrationTests.cs — 内置 3D 建模内核与 YamaEngine 真实类型的 CI 回归门禁。
 //
-// 由 XunitAdapter 反射发现所有 public static void Test*() 方法，随既有
+// 由 XunitAdapter 反射发现所有 public static void Check*() 方法，随既有
 // `dotnet test YamaEngine.Tests`（1559+ 用例）一起在 Windows CI 上真实执行，
 // 不依赖 workflow scope、不创建 RHIDevice、不触碰 GPU、不触网。
 // 重点：双精度几何 / 精确 BSP-CSG 布尔 / 水密性 / 声明式管道 / SDF 网格化 /
@@ -33,7 +33,7 @@ public static class YamaModelIntegrationTests
     }
 
     // ── 内核：原语 / 校验 / 修复 ──────────────────────────────────
-    public static void TestYamaModelBoxTopology()
+    public static void CheckYamaModelBoxTopology()
     {
         var box = YMPrimitives.Box(2, 2, 2);
         Xunit.Assert.Equal(12, box.TriangleCount);
@@ -42,7 +42,7 @@ public static class YamaModelIntegrationTests
         Watertight(box, "box");
     }
 
-    public static void TestYamaModelAnalyticPrimitives()
+    public static void CheckYamaModelAnalyticPrimitives()
     {
         var sphere = YMPrimitives.Sphere(1.0, 24, 16);
         Near(sphere.Volume(), 4.0 * Math.PI / 3.0, 0.2, "sphere volume");
@@ -57,7 +57,7 @@ public static class YamaModelIntegrationTests
         Watertight(cone, "cone");
     }
 
-    public static void TestYamaModelValidatorDetectsHole()
+    public static void CheckYamaModelValidatorDetectsHole()
     {
         var box = YMPrimitives.Box(2, 2, 2);
         var broken = box.Clone();
@@ -67,7 +67,7 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.False(YMValidator.Strict(broken), "strict rejects broken solid");
     }
 
-    public static void TestYamaModelGearWithBore()
+    public static void CheckYamaModelGearWithBore()
     {
         var gear = YMPrimitives.Gear(12, 1.0, 0.5, 1.0);
         Xunit.Assert.True(gear.TriangleCount > 100, "gear tessellation");
@@ -75,7 +75,7 @@ public static class YamaModelIntegrationTests
     }
 
     // ── 精确布尔 ──────────────────────────────────────────────────
-    public static void TestYamaModelBooleanVolumes()
+    public static void CheckYamaModelBooleanVolumes()
     {
         var box = YMPrimitives.Box(2, 2, 2);
         var cut = YMBoolean.Subtract(box, YMPrimitives.Box(1, 1, 1));
@@ -88,7 +88,7 @@ public static class YamaModelIntegrationTests
         Near(inter.Volume(), 4.0, 0.02, "overlap intersection");
     }
 
-    public static void TestYamaModelBooleanWatertight()
+    public static void CheckYamaModelBooleanWatertight()
     {
         var box = YMPrimitives.Box(2, 2, 2);
         var cyl = YMPrimitives.Cylinder(0.6, 3.0, 24);
@@ -99,7 +99,7 @@ public static class YamaModelIntegrationTests
     }
 
     // ── I/O 往返 ─────────────────────────────────────────────────
-    public static void TestYamaModelStlRoundTrip()
+    public static void CheckYamaModelStlRoundTrip()
     {
         var mesh = YMBoolean.Subtract(YMPrimitives.Box(2, 2, 2), YMPrimitives.Cylinder(0.6, 3.0, 24));
         var bytes = YMExporters.ToStlBinary(mesh);
@@ -110,7 +110,7 @@ public static class YamaModelIntegrationTests
         Watertight(back, "STL round trip");
     }
 
-    public static void TestYamaModelTextExports()
+    public static void CheckYamaModelTextExports()
     {
         var box = YMPrimitives.Box(2, 2, 2);
         Xunit.Assert.Contains("facet normal", YMExporters.ToStlAscii(box));
@@ -119,7 +119,7 @@ public static class YamaModelIntegrationTests
     }
 
     // ── AI 管道 / 事务 / 选择器 ──────────────────────────────────
-    public static void TestYamaModelPipeBuildsSolid()
+    public static void CheckYamaModelPipeBuildsSolid()
     {
         var ws = new YMPipeWorkspace();
         Xunit.Assert.True(ws.Eval("box(2,2,2) | diff(cylinder(0.6,3), at=(0,0,0))"), ws.LastMessage);
@@ -130,7 +130,7 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.Equal(1, ws.Revision);
     }
 
-    public static void TestYamaModelTransactionRollback()
+    public static void CheckYamaModelTransactionRollback()
     {
         var ws = new YMPipeWorkspace();
         Xunit.Assert.True(ws.Eval("box(2,2,2)"), ws.LastMessage);
@@ -140,7 +140,7 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.True(ws.Rollback(), "explicit rollback");
     }
 
-    public static void TestYamaModelPipeExportRoundTrip(string tempRoot)
+    public static void CheckYamaModelPipeExportRoundTrip(string tempRoot)
     {
         string path = Path.Combine(tempRoot, "pipe_part.stl");
         var ws = new YMPipeWorkspace();
@@ -153,7 +153,7 @@ public static class YamaModelIntegrationTests
 
     private static string Quote(string s) => "" + (char)34 + s.Replace((char)92, (char)47) + (char)34;
 
-    public static void TestYamaModelSelectors()
+    public static void CheckYamaModelSelectors()
     {
         var box = YMPrimitives.Box(2, 2, 2);
         Xunit.Assert.Equal(2, YMSelectors.SelectFaces(box, "top").Count);
@@ -163,7 +163,7 @@ public static class YamaModelIntegrationTests
     }
 
     // ── 隐式曲面 / 对偶轮廓 ──────────────────────────────────────
-    public static void TestYamaModelSdfSurfaceNets()
+    public static void CheckYamaModelSdfSurfaceNets()
     {
         var field = YMSdf.SmoothUnion(YMSdf.Sphere(1.0), YMSdf.Sphere(0.7), 0.35);
         var mesh = YMSurfaceNets.Generate(field,
@@ -176,7 +176,7 @@ public static class YamaModelIntegrationTests
     }
 
     // ── 与 YamaEngine 真实类型的桥 ───────────────────────────────
-    public static void TestYamaEngineBridgeEditableMesh()
+    public static void CheckYamaEngineBridgeEditableMesh()
     {
         var mesh = YMBoolean.Subtract(YMPrimitives.Box(2, 2, 2), YMPrimitives.Cylinder(0.6, 3.0, 24));
         var em = YamaModelBridge.ToEditableMesh(mesh);
@@ -187,7 +187,7 @@ public static class YamaModelIntegrationTests
         Watertight(back, "EditableMesh -> YMMesh");
     }
 
-    public static void TestYamaEngineBridgeRenderVertexLayout()
+    public static void CheckYamaEngineBridgeRenderVertexLayout()
     {
         var mesh = YMPrimitives.Box(2, 2, 2);
         var verts = YamaModelBridge.ToRenderVertices(mesh);
@@ -198,7 +198,7 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.Equal((uint)idx.Length, (uint)(mesh.TriangleCount * 3));
     }
 
-    public static void TestYamaEngineBridgePipeToVertices()
+    public static void CheckYamaEngineBridgePipeToVertices()
     {
         var result = YMPipe.Eval("box(2,2,2) | diff(cylinder(0.6,3))");
         Xunit.Assert.True(result.Ok, string.Join(" | ", result.Log));
@@ -208,8 +208,45 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.Contains("indices=", YamaModel.Bridge.YamaModelSceneBinding.Describe(result.Mesh!));
     }
 
-    public static void TestYamaBridgeSmokeCheck()
+    public static void CheckYamaBridgeSmokeCheck()
     {
         Xunit.Assert.Equal(0, YamaModel.Bridge.YamaModelSceneBinding.SmokeCheck());
     }
+    /// <summary>聚合诊断：把全部内核检查的失败项一次性暴露到 CI 注解（::error:: + csc problem matcher）。</summary>
+    public static void TestYamaModelAllChecks()
+    {
+        var checks = new (string Name, Action Run)[]
+        {
+            ("BoxTopology", CheckYamaModelBoxTopology),
+            ("AnalyticPrimitives", CheckYamaModelAnalyticPrimitives),
+            ("ValidatorDetectsHole", CheckYamaModelValidatorDetectsHole),
+            ("GearWithBore", CheckYamaModelGearWithBore),
+            ("BooleanVolumes", CheckYamaModelBooleanVolumes),
+            ("BooleanWatertight", CheckYamaModelBooleanWatertight),
+            ("StlRoundTrip", CheckYamaModelStlRoundTrip),
+            ("TextExports", CheckYamaModelTextExports),
+            ("PipeBuildsSolid", CheckYamaModelPipeBuildsSolid),
+            ("TransactionRollback", CheckYamaModelTransactionRollback),
+            ("Selectors", CheckYamaModelSelectors),
+            ("SdfSurfaceNets", CheckYamaModelSdfSurfaceNets),
+            ("EngineBridgeEditableMesh", CheckYamaEngineBridgeEditableMesh),
+            ("EngineBridgeRenderVertexLayout", CheckYamaEngineBridgeRenderVertexLayout),
+            ("EngineBridgePipeToVertices", CheckYamaEngineBridgePipeToVertices),
+            ("BridgeSmokeCheck", CheckYamaBridgeSmokeCheck)
+        };
+        int fails = 0;
+        foreach (var c in checks)
+        {
+            try { c.Run(); }
+            catch (Exception ex)
+            {
+                fails++;
+                string msg = c.Name + " => " + ex.Message.Replace('\n', ' ');
+                Console.WriteLine("::error::YamaModel check failed: " + msg);
+                Console.Error.WriteLine("YamaEngine.Tests/YamaModelIntegrationTests.cs(1,1): error YMTEST: " + msg);
+            }
+        }
+        Xunit.Assert.True(fails == 0, fails + " / " + checks.Length + " YamaModel checks failed");
+    }
+
 }
