@@ -53,7 +53,7 @@ namespace YamaModel.Boolean
                     return Union(x1, x2);
             }
             var mesh = FromPolygons(result);
-            return YMRepair.Clean(mesh);
+            return YMRepair.Clean(mesh, 1e-6);
         }
 
         public static List<YMPolygon> ToPolygons(YMMesh mesh)

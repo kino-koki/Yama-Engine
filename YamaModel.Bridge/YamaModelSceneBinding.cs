@@ -74,6 +74,10 @@ namespace YamaModel.Bridge
                 "RenderVertex / index layout");
             Check(RenderVertex.SizeInBytes == 48, "RenderVertex stride 48B");
             var pipe = YMPipe.Eval("box(2,2,2) | diff(cylinder(0.6,3))");
+            string diag = pipe.Mesh == null
+                ? "DIAG pipe mesh=null log=" + string.Join(" | ", pipe.Log)
+                : "DIAG pipe report=" + YMValidator.Validate(pipe.Mesh) + " log=" + string.Join(" | ", pipe.Log);
+            Console.WriteLine("::error file=YamaModel.Bridge/YamaModelSceneBinding.cs,line=1::" + diag);
             Check(pipe.Ok && pipe.Mesh != null && pipe.Mesh.Triangles.Count > 0, "pipe builds mesh");
             var doc = new UIModelDocument();
             Check(doc.Add(pipe.Mesh!, "Pipe"), "pipe mesh into UI document");
