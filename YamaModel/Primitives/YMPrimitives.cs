@@ -1,3 +1,5 @@
+using YamaModel.Core;
+
 namespace YamaModel.Primitives
 {
     /// <summary>解析式原语：全部双精度、朝外绕向、可校验水密。参照 OpenSCAD/Manifold 构造子与 Forma 的机械件语义。</summary>
