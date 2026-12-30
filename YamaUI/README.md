@@ -64,6 +64,17 @@ app.Tick(1.0 / 60.0);                  // 显式驱动一帧
 把平台事件转成 `UIPointerEventArgs` / `UIKeyEventArgs` 喂给 `UIApp.Input`。
 Vulkan 后端实现 `IUIRenderBackend.Execute(UIRenderList)`，把这批命令录进 command buffer 即可。
 
+## 深度渲染管线（迭代 1）
+
+```
+UI 树 -> UIRenderList(命令流) -> UIRenderBatcher -> UICommandBuffer(批次 + 顶点)
+      -> IUIGpuRecorder -> Vulkan / Metal / WebGPU / 软件光栅
+```
+
+连续同裁剪域/透明度/纹理/图元类型的命令会合并成一个 `UIBatch`；文本按字形图集展开为 quad。
+`UIGpuBackend` 实现同一个 `IUIRenderBackend` 接口，因此接入 `YamaEngine.RHI.Vulkan`
+只需让 `IUIGpuRecorder.Record` 把 quad 追加进 command buffer，控件层零改动。
+
 ## 自检与出图
 
 `YamaUI.Demo` 是一个无窗口自检程序：断言布局、命中测试、事件路由、文本断行、动画、软件光栅像素，

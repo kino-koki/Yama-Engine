@@ -41,6 +41,7 @@ namespace YamaUI.Demo
             File.WriteAllBytes(outPath, host.Backend.ToPpm());
             Console.WriteLine("offscreen frame -> " + outPath + " (" + host.Backend.Width + "x" + host.Backend.Height + ")");
 
+            _failures += IterChecks.RunAll();
             Console.WriteLine("checks=" + _checks + " failures=" + _failures);
             return _failures == 0 ? 0 : 1;
         }
