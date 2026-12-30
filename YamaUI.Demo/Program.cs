@@ -134,8 +134,8 @@ namespace YamaUI.Demo
             var p = new UIPanel();
             p.Add(new UILabel("Settings") { Bold = true, FontSize = 16f });
             var grid = new UIGridLayout(3, 2, 8f);
-            grid.Rows[0] = UITrack.Auto();
-            grid.Rows[1] = UITrack.Auto();
+            grid.Rows[0] = UITrack.Auto;
+            grid.Rows[1] = UITrack.Auto;
             grid.Rows[2] = UITrack.Star();
             grid.Columns[0] = UITrack.Pixels(160f);
             grid.Columns[1] = UITrack.Star();
