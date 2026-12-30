@@ -26,6 +26,7 @@ namespace YamaUI.Demo
             _checks = 0; _fails = 0;
             Round1();
             Round2();
+            Round3();
             System.Console.WriteLine("iter-checks=" + _checks + " failures=" + _fails);
             return _fails;
         }
@@ -95,6 +96,7 @@ namespace YamaUI.Demo
             model.Set("hp", 100);
             int notified = 0;
             var binding = new UIBinding(model, "hp", v => notified++);
+            Check(binding.IsAttached, "binding attached");
             model.Set("hp", 80);
             Check(notified == 1 && (int)model.Get("hp") == 80, "observable binding");
 
@@ -112,6 +114,30 @@ namespace YamaUI.Demo
             grid.AddRow(new string[] { "b", "2" });
             grid.SortBy(1, false);
             Check((string)grid.Rows[0].Cells[1] == "2", "data grid sort");
+        }
+
+        // ---------- 轮 3：即时模式前端 ----------
+        private static void Round3()
+        {
+            System.Console.WriteLine("-- iter3: immediate frontend --");
+            var im = new UIImmediate();
+            im.BeginFrame(new UISize(400, 300), new UIPoint(50, 43), true);
+            im.BeginPanel("Tools", new UIRect(0, 0, 200, 200));
+            bool clicked = im.Button("Apply");
+            Check(clicked, "immediate button click edge");
+            im.Slider("Exposure", 0.3f, 0f, 1f);
+            im.Text("FPS 60");
+            im.EndPanel();
+            var list = im.EndFrame();
+            Check(list.Count > 8, "immediate frame emits commands");
+            Check(im.WidgetCount > 0, "immediate widget ids stable");
+            im.BeginFrame(new UISize(400, 300), new UIPoint(50, 43), false);
+            im.BeginPanel("Tools", new UIRect(0, 0, 200, 200));
+            bool clicked2 = im.Button("Apply");
+            im.EndPanel();
+            im.EndFrame();
+            Check(!clicked2, "button click is one-frame edge");
+            Check(im.PeekState("Tools/Apply") != null, "widget state persisted across frames");
         }
 
     }

@@ -21,7 +21,6 @@ namespace YamaUI.Rendering
         private UIRect _clip = new UIRect(0f, 0f, 0f, 0f);
         private bool _hasClip;
         private float _opacity = 1f;
-        private int _texture = 0;
         private UIBatch _current;
         private bool _open;
 
@@ -30,7 +29,7 @@ namespace YamaUI.Rendering
             if (list == null || target == null) return;
             target.Clear();
             _clip = new UIRect(0f, 0f, 0f, 0f); _hasClip = false;
-            _opacity = 1f; _texture = 0; _open = false;
+            _opacity = 1f; _open = false;
             int merged = 0;
             foreach (var c in list.Commands)
             {

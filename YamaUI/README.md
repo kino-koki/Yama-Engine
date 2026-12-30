@@ -53,6 +53,15 @@ Platform/   IUIWindowHost（窗口/剪贴板/DPI/光标）+ UIApp 显式帧循�
   `UISplitter`、`UICanvas`、`UIToolTip`。
 - **动画**：11 种缓动函数 + 属性动画 + 循环/完成回调。
 
+## 双前端（迭代 3）
+
+| 前端 | 适用 | 帧路径 |
+|---|---|---|
+| 保留模式 `UIApp` | 编辑器外壳、长期存在的界面 | `Measure -> Arrange -> Render -> Execute` |
+| 即时模式 `UIImmediateApp` | 调试面板、性能 HUD、运行时调参 | `BeginFrame -> 控件调用 -> EndFrame -> Execute` |
+
+两者共享同一 `UIRenderList` 与 `IUIRenderBackend`，可在一帧内混用。见 `docs/YAMA_UI_IMMEDIATE.md`。
+
 ## 快速开始
 
 ```csharp

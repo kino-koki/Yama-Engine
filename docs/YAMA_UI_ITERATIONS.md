@@ -35,3 +35,11 @@
 | `UIObservable` / `UIBinding` / `UIEventBus` | 稀疏字典 + 委托的最小绑定/事件总线，零反射 |
 
 自检 `IterChecks.Round2()` 覆盖虚拟化行数、滚动、绑定通知、树展开、网格排序。
+
+## 轮 3 — 即时模式前端（开源轻量框架二次开发）
+
+新增 `YamaUI.Immediate`：`UIImmediate`（帧、ID 栈、光标布局、命中与绘制）、`UIWidgetState`、
+`UIImmediateApp`（与保留模式共用后端）、`UIImmediateDemo`。
+设计参照 Dear ImGui (MIT)、Nuklear (MIT/PD)、Clay (zlib)，但 C# 重写且零第三方依赖，详见 `docs/YAMA_UI_IMMEDIATE.md`。
+
+自检 `IterChecks.Round3()` 覆盖命令产出、ID 稳定、点击上升沿、跨帧状态保持。
