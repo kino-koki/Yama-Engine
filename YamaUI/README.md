@@ -94,8 +94,14 @@ UI 树 -> UIRenderList(命令流) -> UIRenderBatcher -> UICommandBuffer(批次 +
 dotnet run --project YamaUI.Demo -- yama_ui_demo.ppm
 ```
 
+## 平台与生态（迭代 4）
+
+`UILocalization`（两级稀疏字典 + 回落链）、`UIAccessibility`（角色/名称/读屏顺序）、
+`UICommandRegistry`（快捷键 -> 委托）、`UIPlatformEventAdapter`（平台键码/坐标 -> 事件参数，
+纯数据无 P/Invoke）、`UITransition`（单值过渡）。窗口宿主仍只需实现 `IUIWindowHost`。
+
 ## 体量
 
-框架核心约 40 个源文件、纯托管，产物是单个 `YamaUI.dll`。
+框架核心约 60 个源文件、纯托管，产物是单个 `YamaUI.dll`，四轮迭代记录见 `docs/YAMA_UI_ITERATIONS.md`。
 命令是 struct、属性是稀疏字典、布局器无状态，控件不持有平台句柄 —— 这是「底层极轻」的来源；
 而布局/输入/文本/主题/动画/后端抽象/控件库齐备，是「功能全不缺」的保证。

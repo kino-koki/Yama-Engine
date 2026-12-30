@@ -55,6 +55,7 @@ namespace YamaUI.Core
     {
         None = 0, Backspace = 8, Tab = 9, Enter = 13, Shift = 16, Control = 17,
         Alt = 18, Escape = 27, Space = 32, PageUp = 33, PageDown = 34,
+        D0 = 48, D1 = 49, D2 = 50, D3 = 51, D4 = 52, D5 = 53, D6 = 54, D7 = 55, D8 = 56, D9 = 57,
         End = 35, Home = 36, Left = 37, Up = 38, Right = 39, Down = 40,
         Insert = 45, Delete = 46, A = 65, B = 66, C = 67, D = 68, E = 69,
         F = 70, G = 71, H = 72, I = 73, J = 74, K = 75, L = 76, M = 77,

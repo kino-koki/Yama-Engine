@@ -27,6 +27,7 @@ namespace YamaUI.Demo
             Round1();
             Round2();
             Round3();
+            Round4();
             System.Console.WriteLine("iter-checks=" + _checks + " failures=" + _fails);
             return _fails;
         }
@@ -140,5 +141,40 @@ namespace YamaUI.Demo
             Check(im.PeekState("Tools/Apply") != null, "widget state persisted across frames");
         }
 
+        // ---------- 轮 4：平台/本地化/无障碍/收尾 ----------
+        private static void Round4()
+        {
+            System.Console.WriteLine("-- iter4: platform, i18n, a11y --");
+            var loc = new UILocalization("en");
+            loc.Set("en", "hello", "Hello");
+            Check(loc.Get("hello") == "Hello", "localization lookup");
+            Check(loc.Get("missing", "fallback") == "fallback", "localization fallback");
+            loc.CurrentCulture = "zh";
+            Check(loc.Get("hello") == "Hello", "localization culture fallback to default");
+
+            var a11y = new UIAccessibility();
+            var panel = new UIPanel();
+            a11y.Attach(panel, UIAccessibilityRole.Pane, "Scene outliner");
+            Check(a11y.Describe(panel).Contains("Scene outliner"), "a11y metadata");
+
+            var commands = new UICommandRegistry();
+            int fired = 0;
+            commands.Register("Save", new UIKeyEventArgs { Key = UIKey.S, Control = true }, () => fired++);
+            Check(commands.TryExecute(new UIKeyEventArgs { Key = UIKey.S, Control = true }) && fired == 1, "command shortcut");
+
+            var adapter = new UIPlatformEventAdapter();
+            Check(adapter.MapKey('a') == UIKey.A && adapter.MapKey('\r') == UIKey.Enter, "platform key mapping");
+            var trans = new UITransition(0f, 100f, 1.0, UIEaseKind.Linear);
+            trans.Tick(0.25);
+            Check(System.Math.Abs(trans.Value - 25f) < 0.01f && !trans.IsCompleted, "transition tick");
+            trans.Tick(1.0);
+            Check(trans.IsCompleted && System.Math.Abs(trans.Value - 100f) < 0.01f, "transition complete");
+
+            var eb = new UIEventBus();
+            int got = 0;
+            eb.Subscribe<UIValueEventArgs>("value", e => got++);
+            eb.Publish("value", new UIValueEventArgs { NewValue = 1 });
+            Check(got == 1, "event bus");
+        }
     }
 }

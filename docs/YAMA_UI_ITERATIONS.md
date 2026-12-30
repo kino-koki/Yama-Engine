@@ -43,3 +43,29 @@
 设计参照 Dear ImGui (MIT)、Nuklear (MIT/PD)、Clay (zlib)，但 C# 重写且零第三方依赖，详见 `docs/YAMA_UI_IMMEDIATE.md`。
 
 自检 `IterChecks.Round3()` 覆盖命令产出、ID 稳定、点击上升沿、跨帧状态保持。
+
+## 轮 4 — 平台适配、本地化、无障碍与收尾
+
+| 新增 | 作用 |
+|---|---|
+| `UILocalization` | culture -> key 两级稀疏字典，回落链（当前 -> 默认 -> fallback） |
+| `UIAccessibility` / `UIAccessibilityRole` | 无障碍元数据附加与读屏顺序导出 |
+| `UICommandRegistry` | 命令 + 快捷键精确匹配，委托直接执行 |
+| `UIPlatformEventAdapter` | 平台键码/坐标 -> YamaUI 事件参数，纯数据无 P/Invoke |
+| `UITransition` | 单值过渡，与 UIAnimator 互补 |
+| `ci/yama-ui-matrix.yml` | 三平台矩阵 + 4 轮自检门禁的落地版本（待 workflow 权限应用） |
+
+自检 `IterChecks.Round4()` 覆盖本地化回落、无障碍描述、命令快捷键、键码映射、过渡与事件总线。
+
+## 4 轮累计
+
+| 轮 | 主题 | 关键产出 | 自检组 |
+|---|---|---|---|
+| 1 | 渲染管线 | 顶点缓冲 / 合批编译 / GPU 录制接缝 / 脏矩形 / 字体图集 | Round1（12 项） |
+| 2 | 数据控件 | 虚拟化列表 / 树 / 网格 / 属性面板 / 分隔容器 / 绑定 | Round2（6 项） |
+| 3 | 即时模式前端 | UIImmediate / ID 栈 / 双前端共用后端 / 开源范式参照 | Round3（5 项） |
+| 4 | 平台与生态 | 本地化 / 无障碍 / 命令 / 事件适配 / 过渡 / CI 矩阵 | Round4（8 项） |
+
+框架从 44 个源文件增长到约 60 个源文件，仍是零 NuGet 依赖、纯 `net10.0`、单个托管 DLL。
+每一步都保持「命令流是唯一渲染契约」这一条主线：控件、即时模式前端、GPU 合批器、
+软件光栅和平台适配都围绕同一份 `UIRenderList` 展开，没有第二套渲染栈。

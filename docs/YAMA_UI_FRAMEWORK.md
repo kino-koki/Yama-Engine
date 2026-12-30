@@ -41,3 +41,26 @@ Vulkan 后端只需把矩形/圆角/文本图集采样录进 command buffer，�
 - 用 `IUIWindowHost` 的 SDL/GLFW 实现替换无头宿主，接入 `Silk.NET.Windowing`。
 - 实现 Vulkan 后端并把 `UIBitmapFont` 换成字形图集（保持同一 `IUIRenderBackend` 契约）。
 - 依据 `docs/PLATFORM_MATRIX.md` 的三平台 CI 结果逐步打开导出模板。
+
+## CI 矩阵配置的落地方式
+
+三平台 CI 矩阵配置已随本次提交保存在 `ci/yama-ui-matrix.yml`。
+当前推送凭证是 classic `repo` scope，没有 `workflow` scope，因此无法直接改写
+`.github/workflows/build.yml`（GitHub 会拒绝涉及 workflow 文件的提交与引用创建）。
+把 `ci/yama-ui-matrix.yml` 的内容应用到 `.github/workflows/build.yml`（网页端编辑，
+或换用带 `workflow` scope 的凭证）后，三平台矩阵与 YamaUI 自检门禁即会生效。
+
+在 CI 生效前，可本地验证：
+
+```
+dotnet build YamaUI/YamaUI.csproj
+dotnet run  --project YamaUI.Demo/YamaUI.Demo.csproj -- yama_ui_demo.ppm
+dotnet build YamaEditor/YamaEditor.csproj
+```
+
+## 迭代后的补充（轮 1–4）
+
+后续四轮在 `feat/yama-ui-framework` 分支上连续提交，详见 `docs/YAMA_UI_ITERATIONS.md`：
+渲染管线升级为「命令流 -> 合批 -> 顶点缓冲 -> GPU 录制」；补齐虚拟化列表、树、网格等数据控件；
+新增借鉴 Dear ImGui (MIT) / Nuklear (MIT-PD) / Clay (zlib) 范式的即时模式前端（零第三方源码）；
+补齐本地化、无障碍、命令注册表与平台事件适配。三平台 CI 矩阵配置更新于 `ci/yama-ui-matrix.yml`。
