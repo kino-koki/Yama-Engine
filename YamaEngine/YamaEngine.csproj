@@ -16,6 +16,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- 内置建模内核：引擎建模/RHI 桥直接消费 YMMesh；YamaModel 为纯 C# 零依赖项目，不构成循环引用。 -->
+    <ProjectReference Include="..\YamaModel\YamaModel.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- ====== Vulkan 1.4 后端 (Silk.NET) ====== -->
     <PackageReference Include="Silk.NET.Vulkan" Version="2.22.0" />
     <PackageReference Include="Silk.NET.Vulkan.Extensions.EXT" Version="2.22.0" />

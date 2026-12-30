@@ -25,6 +25,8 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Restore
         run: |
+          dotnet restore YamaModel.Bridge/YamaModel.Bridge.csproj
+          dotnet restore YamaBridge.Smoke/YamaBridge.Smoke.csproj
           dotnet restore YamaModel/YamaModel.csproj
           dotnet restore YamaModel.Demo/YamaModel.Demo.csproj
           dotnet restore YamaUI/YamaUI.csproj
@@ -41,8 +43,18 @@ jobs:
           dotnet build YamaUI.Demo/YamaUI.Demo.csproj -c Debug --no-restore -warnaserror
           dotnet build YamaEditor/YamaEditor.csproj -c Debug --no-restore -warnaserror
           dotnet build YamaEngine/YamaEngine.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
+          dotnet build YamaModel.Bridge/YamaModel.Bridge.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
+          dotnet build YamaBridge.Smoke/YamaBridge.Smoke.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
           dotnet build YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
           dotnet build YamaCLI/YamaCLI.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
+      - name: YamaModel/Engine/UI bridge smoke (no GPU, regression gate)
+        run: dotnet run --project YamaBridge.Smoke/YamaBridge.Smoke.csproj -c Debug -p:Platform=x64 --no-build
+      - name: yama model CLI (pipe -> STL / engine asset / roundtrip, regression gate)
+        run: |
+          dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model inspect "box(2,2,2) | diff(cylinder(0.6,3))"
+          dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model eval "box(2,2,2) | diff(cylinder(0.6,3))" --out yama_cli_part.stl
+          dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model engine "box(2,2,2) | diff(cylinder(0.6,3))" --out yama_cli_part.mesh.json
+          dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model convert "box(2,2,2) | diff(cylinder(0.6,3))" --out yama_cli_roundtrip.stl
       - name: YamaModel self-check (kernel, boolean, pipe, SDF, regression gate)
         run: dotnet run --project YamaModel.Demo/YamaModel.Demo.csproj -c Debug --no-build -- yama_model.stl
       - name: YamaUI self-check (7 iterations, regression gate)

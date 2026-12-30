@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\YamaEngine\YamaEngine.csproj" />
+    <ProjectReference Include="..\YamaModel\YamaModel.csproj" />
   </ItemGroup>
 
 </Project>

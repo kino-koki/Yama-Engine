@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 三方装配：YamaModel（建模内核）+ YamaEngine（真实 RHI/建模类型）+ YamaUI（UI 接缝）。
+       只做接线，不含几何算法、不引入新 NuGet 包。 -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>YamaModel.Bridge</RootNamespace>
+    <AssemblyName>YamaModel.Bridge</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\YamaModel\YamaModel.csproj" />
+    <ProjectReference Include="..\YamaEngine\YamaEngine.csproj" />
+    <ProjectReference Include="..\YamaUI\YamaUI.csproj" />
+  </ItemGroup>
+</Project>

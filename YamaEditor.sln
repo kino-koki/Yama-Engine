@@ -22,6 +22,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YamaModel", "YamaModel\Yama
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YamaModel.Demo", "YamaModel.Demo\YamaModel.Demo.csproj", "{8F3A1B20-1111-4A11-9A11-00000000000A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YamaModel.Bridge", "YamaModel.Bridge\YamaModel.Bridge.csproj", "{8F3A1B20-1111-4A11-9A11-00000000000B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YamaBridge.Smoke", "YamaBridge.Smoke\YamaBridge.Smoke.csproj", "{8F3A1B20-1111-4A11-9A11-00000000000C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -46,6 +50,10 @@ Global
 		{8F3A1B20-1111-4A11-9A11-000000000008}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8F3A1B20-1111-4A11-9A11-000000000009}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{8F3A1B20-1111-4A11-9A11-000000000009}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F3A1B20-1111-4A11-9A11-00000000000B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F3A1B20-1111-4A11-9A11-00000000000B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F3A1B20-1111-4A11-9A11-00000000000C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F3A1B20-1111-4A11-9A11-00000000000C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8F3A1B20-1111-4A11-9A11-00000000000A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{8F3A1B20-1111-4A11-9A11-00000000000A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8F3A1B20-1111-4A11-9A11-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -57,6 +65,8 @@ Global
 		{8F3A1B20-1111-4A11-9A11-000000000007}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8F3A1B20-1111-4A11-9A11-000000000008}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8F3A1B20-1111-4A11-9A11-000000000009}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F3A1B20-1111-4A11-9A11-00000000000B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F3A1B20-1111-4A11-9A11-00000000000C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8F3A1B20-1111-4A11-9A11-00000000000A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution

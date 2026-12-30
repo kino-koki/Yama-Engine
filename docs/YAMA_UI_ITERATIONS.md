@@ -124,3 +124,29 @@ Fidget (MPL-2.0, 隐式曲面)；**C# 重写算法范式，未 vendor 任何源�
 框架仍是零 NuGet 依赖、纯 `net10.0`；所有渲染路径收敛到同一份 `UIRenderList`，
 所有几何路径收敛到同一份 `YMMesh`。无头可运行程序：`YamaModel.Demo`、
 `YamaUI.Demo`、`YamaEditor`（导出 STL/OBJ/PPM）。
+
+## 轮 8 — 落到 YamaEngine 真实类型与 CLI（真正接入）
+
+| 新增/修改 | 作用 |
+|---|---|
+| `YamaEngine/Modeling/YamaModelBridge.cs` | YMMesh ↔ EditableMesh ↔ RenderVertex[]/uint[] ↔ MeshGpuResource ↔ SimpleSceneRenderer |
+| `YamaEngine.csproj` | 增加 YamaModel ProjectReference；新桥文件由 `Modeling\**\*.cs` 自动编入 |
+| `YamaCLI/ModelCommand.cs` + `Program.cs` | `yama model inspect/eval/engine/convert`，管道 → STL / 引擎网格资产 |
+| `YamaModel.Bridge` | `YamaEngineMeshSink`（真实 Vulkan 上传）、`YamaModelSceneBinding`（文档/管道 → 场景） |
+| `YamaBridge.Smoke` | 无 GPU 三方装配自检 10 项 |
+| sln / CI 矩阵 | 纳入两个新项目、桥冒烟与 4 条 CLI 门禁 |
+
+依赖方向单向：`YamaModel` ← `YamaEngine` ← `YamaModel.Bridge`，`YamaUI` 不引用引擎。详见 `docs/YAMA_MODEL_ENGINE_BRIDGE.md`。
+
+## 8 轮累计
+
+| 轮 | 主题 |
+|---|---|
+| 1–4 | 渲染管线 / 数据控件 / 即时模式前端 / 平台与生态 |
+| 5 | 建模内核 YamaModel（双精度、精确布尔、校验、STL-OBJ） |
+| 6 | 与 Yama 接入（3D 视口 / RHI 接缝 / 编辑器可运行导出） |
+| 7 | AI 管道 / 事务 / 语义选择器 / SDF + Surface Nets |
+| 8 | 落到引擎真实类型与 CLI（EditableMesh / MeshGpuResource / yama model） |
+
+至此：所有渲染路径收敛到同一份 `UIRenderList`，所有几何路径收敛到同一份 `YMMesh`，
+引擎、CLI、编辑器、UI 视口共用一条几何管线，且仍是零第三方建模依赖。

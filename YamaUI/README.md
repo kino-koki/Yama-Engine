@@ -101,6 +101,13 @@ dotnet run --project YamaUI.Demo -- yama_ui_demo.ppm
 `YamaRhiBridge` / `IYamaMeshSink` 是接入 `YamaEngine.RHI` 的唯一接缝；`UIModelDocument`/`UIModelCommands`
 提供严格模式文档与建模命令。详见 `docs/YAMA_MODEL_INTEGRATION.md` 与 `YamaModel/README.md`。
 
+## 引擎真实接入（迭代 8）
+
+`IYamaMeshSink` 已有落地实现 `YamaModel.Bridge/YamaEngineMeshSink`（`MeshGpuResource` Vulkan 上传），
+`YamaModelSceneBinding` 把 `UIModelDocument` / AI 管道挂进 `SimpleSceneRenderer`。
+`YamaEngine/Modeling/YamaModelBridge.cs` 提供 `YMMesh ↔ EditableMesh ↔ RenderVertex[]` 双向桥，
+CLI 的 `yama model` 可直接产出引擎网格资产。见 `docs/YAMA_MODEL_ENGINE_BRIDGE.md`。
+
 ## AI 管道与隐式建模（迭代 7）
 
 `YMPipe` / `YMPipeWorkspace` / `YMSelectors` / `YMSurfaceNets` 与 `Model.RunPipe` 命令，

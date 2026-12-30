@@ -41,6 +41,14 @@ var report = YMValidator.Validate(part);   // 必须 water-tight 才能导出
 if (report.IsWatertight) YMExporters.WriteStl("part.stl", part);
 ```
 
+## 与引擎的真实接入（迭代 8）
+
+`YamaEngine.csproj` 引用本内核；`YamaEngine/Modeling/YamaModelBridge.cs` 把 `YMMesh` 转成引擎的
+`EditableMesh` / `RenderVertex[]` / `MeshGpuResource` 并挂进 `SimpleSceneRenderer`。
+CLI 用 `yama model inspect/eval/engine/convert "<脚本>"` 直接产出 STL 或引擎 `.mesh.json` 资产。
+有 GPU 时 `YamaModel.Bridge/YamaEngineMeshSink` 实现 `IYamaMeshSink` 上传 Vulkan 缓冲。
+详见 `docs/YAMA_MODEL_ENGINE_BRIDGE.md`。
+
 ## AI 友好入口
 
 ```
