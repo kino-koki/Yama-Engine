@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 无窗口建模自检：原语 / 布尔 / 水密性 / STL-OBJ 往返 / 管道 / SDF / 视口接线逐轮累加。 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>YamaModel.Demo</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\YamaModel\YamaModel.csproj" />
+  </ItemGroup>
+</Project>
