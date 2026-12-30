@@ -55,7 +55,11 @@ namespace YamaModel.Bridge
             void Check(bool ok, string what)
             {
                 Console.WriteLine((ok ? "  [ok] " : "  [FAIL] ") + what);
-                if (!ok) fails++;
+                if (!ok)
+                {
+                    fails++;
+                    Console.WriteLine("::error file=YamaModel.Bridge/YamaModelSceneBinding.cs,line=1::YamaBridgeSmoke failed: " + what);
+                }
             }
             var mesh = YamaModel.Primitives.YMPrimitives.Box(2, 2, 2);
             var em = YamaModelBridge.ToEditableMesh(mesh);
