@@ -151,7 +151,7 @@ public static class YamaModelIntegrationTests
         Watertight(back, "pipe exported STL");
     }
 
-    private static string Quote(string s) => "" + (char)34 + s.Replace("\", "/") + (char)34;
+    private static string Quote(string s) => "" + (char)34 + s.Replace((char)92, (char)47) + (char)34;
 
     public static void TestYamaModelSelectors()
     {
