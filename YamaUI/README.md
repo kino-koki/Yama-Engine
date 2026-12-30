@@ -94,6 +94,13 @@ UI 树 -> UIRenderList(命令流) -> UIRenderBatcher -> UICommandBuffer(批次 +
 dotnet run --project YamaUI.Demo -- yama_ui_demo.ppm
 ```
 
+## 内置 3D 建模（迭代 5–6）
+
+`YamaUI` 通过 ProjectReference 内置 `YamaModel`（双精度网格、精确 BSP-CSG 布尔、水密性校验、STL/OBJ）。
+`UI3DViewport` 把 `YMMesh` 投影成同一份 `UIRenderList`（`FillTriangle` + 线框），软件光栅即可出图；
+`YamaRhiBridge` / `IYamaMeshSink` 是接入 `YamaEngine.RHI` 的唯一接缝；`UIModelDocument`/`UIModelCommands`
+提供严格模式文档与建模命令。详见 `docs/YAMA_MODEL_INTEGRATION.md` 与 `YamaModel/README.md`。
+
 ## 平台与生态（迭代 4）
 
 `UILocalization`（两级稀疏字典 + 回落链）、`UIAccessibility`（角色/名称/读屏顺序）、

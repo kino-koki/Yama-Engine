@@ -51,6 +51,7 @@ namespace YamaUI.Rendering
                     case UIRenderOp.DrawLine: DrawLine(c.A, c.B, c.Color, c.Thickness); break;
                     case UIRenderOp.DrawText: DrawText(c.Text, c.A, c.Color, c.FontSize, c.Font, c.Flags); break;
                     case UIRenderOp.DrawImage: FillRect(c.Rect, c.Color); break; // 无贴图缓存时退化为色块
+                    case UIRenderOp.FillTriangle: FillTriangle(c.A, c.B, c.C, c.Color); break;
                 }
             }
         }
@@ -148,6 +149,33 @@ namespace YamaUI.Rendering
                 }
             }
         }
+
+        /// <summary>重心坐标扫描三角形填充，复用同一裁剪栈与 ARGB 混合路径。</summary>
+        private void FillTriangle(UIPoint a, UIPoint b, UIPoint c, UIColor color)
+        {
+            float minX = System.Math.Min(a.X, System.Math.Min(b.X, c.X));
+            float maxX = System.Math.Max(a.X, System.Math.Max(b.X, c.X));
+            float minY = System.Math.Min(a.Y, System.Math.Min(b.Y, c.Y));
+            float maxY = System.Math.Max(a.Y, System.Math.Max(b.Y, c.Y));
+            int x0 = System.Math.Max(0, (int)System.Math.Floor(minX));
+            int y0 = System.Math.Max(0, (int)System.Math.Floor(minY));
+            int x1 = System.Math.Min(_w, (int)System.Math.Ceiling(maxX));
+            int y1 = System.Math.Min(_h, (int)System.Math.Ceiling(maxY));
+            float area = Edge(a, b, c);
+            if (System.Math.Abs(area) < 0.0001f) return;
+            float inv = 1f / area;
+            for (int y = y0; y < y1; y++)
+                for (int x = x0; x < x1; x++)
+                {
+                    var p = new UIPoint(x + 0.5f, y + 0.5f);
+                    float w0 = Edge(b, c, p) * inv;
+                    float w1 = Edge(c, a, p) * inv;
+                    float w2 = Edge(a, b, p) * inv;
+                    if (w0 >= 0f && w1 >= 0f && w2 >= 0f) Blend(x, y, color);
+                }
+        }
+        private static float Edge(UIPoint a, UIPoint b, UIPoint p) =>
+            (b.X - a.X) * (p.Y - a.Y) - (b.Y - a.Y) * (p.X - a.X);
 
         private void DrawLine(UIPoint a, UIPoint b, UIColor c, float t)
         {

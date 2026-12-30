@@ -42,6 +42,8 @@ namespace YamaUI.Rendering
         { Add(new UIRenderCommand { Op = UIRenderOp.DrawRoundedRect, Rect = r, Color = Shade(c), Radius = radius, Thickness = thickness }); }
         public void DrawLine(UIPoint a, UIPoint b, UIColor c, float thickness = 1f)
         { Add(new UIRenderCommand { Op = UIRenderOp.DrawLine, A = a, B = b, Color = Shade(c), Thickness = thickness }); }
+        public void FillTriangle(UIPoint a, UIPoint b, UIPoint c, UIColor color)
+        { Add(new UIRenderCommand { Op = UIRenderOp.FillTriangle, A = a, B = b, C = c, Color = Shade(color) }); }
         public void DrawText(string text, UIPoint at, UIColor c, float size, UIBitmapFont font = null, UITextFlags flags = UITextFlags.None)
         {
             if (string.IsNullOrEmpty(text)) return;

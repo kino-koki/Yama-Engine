@@ -100,6 +100,14 @@ namespace YamaUI.Rendering
                     target.Vertices.AddQuad(new UIRect(r.Right - t, r.Top, t, r.Height), c.Color, UnitRect());
                     break;
                 }
+                case UIRenderOp.FillTriangle:
+                {
+                    var ur = UnitRect();
+                    target.Vertices.Add(new UIVertex(c.A.X, c.A.Y, ur.Left, ur.Top, c.Color));
+                    target.Vertices.Add(new UIVertex(c.B.X, c.B.Y, ur.Right, ur.Top, c.Color));
+                    target.Vertices.Add(new UIVertex(c.C.X, c.C.Y, ur.Right, ur.Bottom, c.Color));
+                    break;
+                }
                 case UIRenderOp.DrawLine:
                 {
                     float dx = c.B.X - c.A.X, dy = c.B.Y - c.A.Y;

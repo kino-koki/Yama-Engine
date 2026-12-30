@@ -5,7 +5,8 @@ namespace YamaUI.Rendering
     public enum UIRenderOp
     {
         FillRect, FillRoundedRect, DrawRect, DrawRoundedRect, DrawLine,
-        DrawText, DrawImage, PushClip, PopClip, PushOpacity, PopOpacity
+        DrawText, DrawImage, PushClip, PopClip, PushOpacity, PopOpacity,
+        FillTriangle
     }
 
     [Flags]
@@ -27,6 +28,7 @@ namespace YamaUI.Rendering
         public float Thickness;
         public UIPoint A;
         public UIPoint B;
+        public UIPoint C;
         public string Text;
         public float FontSize;
         public UIBitmapFont Font;

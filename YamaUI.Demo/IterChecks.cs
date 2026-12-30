@@ -1,16 +1,19 @@
+using YamaModel.Boolean;
+using YamaModel.Core;
+using YamaModel.Primitives;
 using YamaUI.Animation;
 using YamaUI.Controls;
 using YamaUI.Core;
 using YamaUI.Immediate;
 using YamaUI.Input;
 using YamaUI.Layout;
+using YamaUI.Modeling;
 using YamaUI.Platform;
 using YamaUI.Rendering;
 using YamaUI.Text;
 
 namespace YamaUI.Demo
 {
-    /// <summary>多轮迭代增量自检：每轮追加一组 Run 方法，Program.Main 统一调用。</summary>
     public static class IterChecks
     {
         private static int _checks;
@@ -24,10 +27,7 @@ namespace YamaUI.Demo
         public static int RunAll()
         {
             _checks = 0; _fails = 0;
-            Round1();
-            Round2();
-            Round3();
-            Round4();
+            Round1(); Round2(); Round3(); Round4(); Round6(); Round7();
             System.Console.WriteLine("iter-checks=" + _checks + " failures=" + _fails);
             return _fails;
         }
@@ -175,6 +175,67 @@ namespace YamaUI.Demo
             eb.Subscribe<UIValueEventArgs>("value", e => got++);
             eb.Publish("value", new UIValueEventArgs { NewValue = 1 });
             Check(got == 1, "event bus");
+        }
+
+        // ---------- 轮 6：内置建模内核与 UI/引擎接线 ----------
+        private static void Round6()
+        {
+            System.Console.WriteLine("-- iter6: 3D viewport, RHI bridge, model commands --");
+            var list = new UIRenderList();
+            list.FillTriangle(new UIPoint(0, 0), new UIPoint(10, 0), new UIPoint(0, 10), UIColor.White);
+            var sw = new UISoftwareBackend { ClearColor = UIColor.Black };
+            sw.Begin(new UISize(12, 12)); sw.Execute(list);
+            Check(sw.PixelsWritten > 30, "software backend fills triangle pixels");
+            var cb = new UICommandBuffer();
+            new UIRenderBatcher().Compile(list, cb);
+            Check(cb.VertexCount == 3 && cb.BatchCount == 1, "triangle compiles to 3 vertices / 1 batch");
+
+            var box = YMPrimitives.Box(2, 2, 2);
+            var cam = new YM3DCamera();
+            var vp = new UIRect(0, 0, 400, 300);
+            UIPoint center; double depth;
+            Check(cam.Project(YMVector3.Zero, vp, out center, out depth) && vp.Contains(center) && depth > 0, "camera projects origin");
+            cam.Orbit(1, 0.5); cam.Zoom(0.3); cam.Pan(2, 1);
+            Check(cam.Eye.DistanceTo(cam.Target) > 0, "camera orbit/zoom/pan");
+
+            var viewport = new UI3DViewport(YMBoolean.Subtract(box, YMPrimitives.Cylinder(0.6, 3, 24)));
+            viewport.Measure(new UISize(400, 300));
+            viewport.Arrange(vp);
+            var rl = new UIRenderList();
+            viewport.Render(rl);
+            Check(rl.Count > 100, "3D viewport emits draw commands");
+            int tris = 0;
+            foreach (var c in rl.Commands) if (c.Op == UIRenderOp.FillTriangle) tris++;
+            Check(tris > 0 && viewport.LastTriangleCount > 0, "3D viewport emits shaded triangles");
+
+            var buf = YamaRhiBridge.ToBuffers(box);
+            Check(buf.Positions.Length == box.VertexCount * 3 && buf.Indices.Length == box.TriangleCount * 3, "RHI buffers layout");
+            var sink = new YMNullMeshSink();
+            Check(YamaRhiBridge.Submit(box, sink) == box.TriangleCount * 3 && sink.SubmittedCount == 1, "RHI sink submit");
+
+            var doc = new UIModelDocument();
+            Check(doc.Add(box, "Box"), "document accepts watertight mesh");
+            var broken = box.Clone(); broken.Triangles.RemoveAt(0);
+            Check(!doc.Add(broken), "strict document rejects broken mesh");
+            Check(doc.ApplyBoolean(YMPrimitives.Cylinder(0.6, 3, 24), 1), "document boolean with rollback guard");
+            Check(doc.ExportStl().Length == 84 + doc.Active.TriangleCount * 50, "document STL export");
+            Check(doc.ExportObj().Contains("f "), "document OBJ export");
+            Check(doc.SubmitTo(sink) > 0 && sink.SubmittedCount == 2, "document -> RHI bridge");
+
+            var reg = new UICommandRegistry();
+            var view = new UI3DViewport(doc.Active);
+            UIModelCommands.Register(reg, doc, view, sink, "iter6_cmd.stl");
+            Check(reg.Count >= 6, "model command set registered");
+            Check(reg.TryExecute("Model.AddBox") && doc.Parts.Count == 3, "command adds box");
+            Check(reg.TryExecute(new UIKeyEventArgs { Key = UIKey.D, Control = true }), "shortcut triggers boolean");
+            Check(reg.TryExecute("Model.ExportStl") && System.IO.File.Exists("iter6_cmd.stl"), "command exports STL");
+        }
+
+        // ---------- 轮 7：AI 管道 / SDF / 端到端（由迭代 7 填充） ----------
+        private static void Round7()
+        {
+            System.Console.WriteLine("-- iter7: pipeline / implicit / end-to-end --");
+            // r7 追加声明式管道、事务、SDF 网格化与端到端导出断言
         }
     }
 }

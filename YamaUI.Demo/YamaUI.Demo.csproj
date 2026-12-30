@@ -9,5 +9,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\YamaUI\YamaUI.csproj" />
+    <ProjectReference Include="..\YamaModel\YamaModel.csproj" />
   </ItemGroup>
 </Project>

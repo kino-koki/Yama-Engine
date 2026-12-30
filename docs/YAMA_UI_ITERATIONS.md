@@ -69,3 +69,31 @@
 框架从 44 个源文件增长到约 60 个源文件，仍是零 NuGet 依赖、纯 `net10.0`、单个托管 DLL。
 每一步都保持「命令流是唯一渲染契约」这一条主线：控件、即时模式前端、GPU 合批器、
 软件光栅和平台适配都围绕同一份 `UIRenderList` 展开，没有第二套渲染栈。
+
+## 轮 5 — 内置轻量高精度 3D 建模内核（二次深度开发）
+
+新增 `YamaModel`（纯 C# / net10.0 / 零依赖）：双精度网格与变换、水密性校验与严格模式、
+8 类解析式原语、精确 BSP-CSG 布尔、STL/OBJ 往返。开源参照与许可证说明见 `YamaModel/README.md`：
+Forma/Sculta (GPL-3.0, 为 AI 的约 1MB Rust 内核)、Manifold (Apache-2.0, 保证流形输出)、
+Fidget (MPL-2.0, 隐式曲面)；**C# 重写算法范式，未 vendor 任何源码**，规避 copyleft 传染。
+自检 `YamaModel.Demo` 18 项并导出齿轮 STL/OBJ。
+
+## 轮 6 — 与 Yama 真正接入
+
+`YamaUI` 通过 ProjectReference 内置 `YamaModel`；新增 `FillTriangle` 绘制命令与软件光栅三角形填充、
+`YM3DCamera` / `YMViewportRenderer` / `UI3DViewport`、`YamaRhiBridge` + `IYamaMeshSink` 引擎接缝、
+`UIModelDocument`（严格模式布尔回滚）、`UIModelCommands`。
+`YamaEditor` 外壳全面接入：Outliner/Inspector/状态栏/菜单/工具栏/快捷键共用同一份 YMMesh，
+无头可运行并导出 STL/OBJ/PPM。详见 `docs/YAMA_MODEL_INTEGRATION.md`。
+自检 `IterChecks.Round6()` 14 项。
+
+## 6 轮累计
+
+| 轮 | 主题 | 关键产出 |
+|---|---|---|
+| 1 | 渲染管线 | 顶点缓冲 / 合批 / GPU 录制 / 脏矩形 / 字体图集 |
+| 2 | 数据控件 | 虚拟化列表 / 树 / 网格 / 属性面板 / 绑定 |
+| 3 | 即时模式前端 | UIImmediate / 双前端共用后端 |
+| 4 | 平台与生态 | 本地化 / 无障碍 / 命令 / 事件适配 / CI 矩阵 |
+| 5 | 建模内核 | YamaModel：双精度几何 / 精确布尔 / 校验 / STL-OBJ |
+| 6 | 与 Yama 接入 | 3D 视口 / RHI 桥 / 模型文档 / 编辑器接线 / 可运行导出 |
