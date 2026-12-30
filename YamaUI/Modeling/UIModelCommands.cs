@@ -2,6 +2,7 @@ using YamaModel.Core;
 using YamaModel.Primitives;
 using YamaModel.Pipe;
 using YamaUI.Core;
+using YamaUI.Controls;
 
 namespace YamaUI.Modeling
 {

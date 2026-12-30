@@ -1,4 +1,5 @@
 using YamaModel.Core;
+using YamaUI.Core;
 
 namespace YamaUI.Modeling
 {
