@@ -1,6 +1,7 @@
 using YamaModel.Boolean;
 using YamaModel.Core;
 using YamaModel.Primitives;
+using YamaModel.Pipe;
 using YamaUI.Controls;
 using YamaUI.Core;
 using YamaUI.Layout;
@@ -23,6 +24,8 @@ namespace YamaEditor
         public static YMNullMeshSink LastSink { get; private set; }
         public static UIListBox LastOutliner { get; private set; }
         public static UILabel LastStatus { get; private set; }
+        public static YMPipeWorkspace LastWorkspace { get; private set; }
+        public const string DefaultPipe = "box(2,2,2) | diff(cylinder(0.6,3), at=(0,0,0))";
 
         public static UIElement Build(IUIWindowHost host)
         {
@@ -30,6 +33,8 @@ namespace YamaEditor
             var doc = new UIModelDocument();
             var sink = new YMNullMeshSink();
             var commands = new UICommandRegistry();
+            var workspace = new YMPipeWorkspace();
+            workspace.Eval(DefaultPipe);
 
             // 默认零件：精确布尔（Box - Cylinder），严格模式校验通过才进文档
             var part = YMBoolean.Subtract(YMPrimitives.Box(2, 2, 2), YMPrimitives.Cylinder(0.6, 3.0, 32));
@@ -59,7 +64,8 @@ namespace YamaEditor
             var cut = new UIButton("Cut Cylinder") { Theme = theme };
             var export = new UIButton("Export STL") { Theme = theme };
             var validate = new UIButton("Validate") { Theme = theme };
-            toolbar.Add(newBox); toolbar.Add(cut); toolbar.Add(export); toolbar.Add(validate);
+            var runPipe = new UIButton("Run Pipe") { Theme = theme };
+            toolbar.Add(newBox); toolbar.Add(cut); toolbar.Add(export); toolbar.Add(validate); toolbar.Add(runPipe);
             UIDockLayout.SetDock(toolbar, UIDock.Top);
             root.Add(toolbar);
 
@@ -101,11 +107,12 @@ namespace YamaEditor
             root.Add(viewport);
 
             // 命令：菜单/工具栏/快捷键/AI 管道共用同一入口
-            UIModelCommands.Register(commands, doc, viewport, sink, "yama_editor_part.stl");
+            UIModelCommands.Register(commands, doc, viewport, sink, "yama_editor_part.stl", workspace, DefaultPipe);
             newBox.Command += () => commands.TryExecute("Model.AddBox");
             cut.Command += () => commands.TryExecute("Model.CutCylinder");
             export.Command += () => commands.TryExecute("Model.ExportStl");
             validate.Command += () => commands.TryExecute("Model.Validate");
+            runPipe.Command += () => commands.TryExecute("Model.RunPipe");
             root.AddHandler("KeyDown", (s, e) =>
             {
                 var k = e as UIKeyEventArgs;
@@ -122,6 +129,7 @@ namespace YamaEditor
             LastSink = sink;
             LastOutliner = outliner;
             LastStatus = statusText;
+            LastWorkspace = workspace;
             return root;
         }
 

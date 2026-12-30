@@ -25,6 +25,8 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Restore
         run: |
+          dotnet restore YamaModel/YamaModel.csproj
+          dotnet restore YamaModel.Demo/YamaModel.Demo.csproj
           dotnet restore YamaUI/YamaUI.csproj
           dotnet restore YamaUI.Demo/YamaUI.Demo.csproj
           dotnet restore YamaEditor/YamaEditor.csproj
@@ -33,13 +35,17 @@ jobs:
           dotnet restore YamaCLI/YamaCLI.csproj
       - name: Build (Debug | -warnaserror)
         run: |
+          dotnet build YamaModel/YamaModel.csproj -c Debug --no-restore -warnaserror
+          dotnet build YamaModel.Demo/YamaModel.Demo.csproj -c Debug --no-restore -warnaserror
           dotnet build YamaUI/YamaUI.csproj -c Debug --no-restore -warnaserror
           dotnet build YamaUI.Demo/YamaUI.Demo.csproj -c Debug --no-restore -warnaserror
           dotnet build YamaEditor/YamaEditor.csproj -c Debug --no-restore -warnaserror
           dotnet build YamaEngine/YamaEngine.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
           dotnet build YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
           dotnet build YamaCLI/YamaCLI.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
-      - name: YamaUI self-check (4 iterations, regression gate)
+      - name: YamaModel self-check (kernel, boolean, pipe, SDF, regression gate)
+        run: dotnet run --project YamaModel.Demo/YamaModel.Demo.csproj -c Debug --no-build -- yama_model.stl
+      - name: YamaUI self-check (7 iterations, regression gate)
         run: dotnet run --project YamaUI.Demo/YamaUI.Demo.csproj -c Debug --no-build -- yama_ui_demo.ppm
       - name: Editor shell smoke
         run: dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- 3

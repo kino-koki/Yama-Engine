@@ -50,3 +50,22 @@ CutCylinder / Validate / ExportStl / SubmitRhi / Viewport.Fit` 注册到 `UIComm
 
 `YamaUI.Demo` 的 `IterChecks.Round6()` 覆盖三角形光栅、相机投影、视口命令、RHI 缓冲布局、
 文档严格模式与回滚、命令快捷键、导出闭环。
+
+## AI 声明式管道 / 事务 / 隐式建模（迭代 7）
+
+`YMPipe` 解析 Forma-Pipe 风格的文本：
+```
+box(2,2,2) | diff(cylinder(0.6,3), at=(0,0,0)) | export("part.stl")
+```
+每一段是原语、布尔（嵌套操作数）、变换或导出；每步后经 `YMValidator` 水密性校验，
+失败则该脚本整体失败。`YMPipeWorkspace` 提供 copy-on-write 快照、`Eval` 严格模式回滚、
+`Rollback` 与 `Inspect()`（给 AI/CLI 的紧凑 delta-first 观察串）。`YMSelectors` 用
+`top` / `side` / `vertical edges` / `top-rim` 等语义标签选面/边/顶点，避免让智能体数索引。
+
+`YMSdf` 提供球/盒/圆柱/螺旋曲面的委托组合与 `SmoothUnion`；`YMSurfaceNets` 用简化对偶轮廓
+把 SDF 采样网格化成三角网格（比 Marching Cubes 少一张 256 项表），经 `YMOrientation` 统一绕向。
+
+编辑器侧：`EditorShell.DefaultPipe` 作为默认脚本，`Model.RunPipe` 命令把工作区结果加入
+`UIModelDocument` 并同步到 3D 视口；工具栏 "Run Pipe" 按钮与命令注册表接线。
+`YamaModel.Demo` 与 `YamaUI.Demo/IterChecks.Round7()` 覆盖管道 → 布尔 → 导出 → 回读 →
+视口 → RHI 提交的端到端链路。

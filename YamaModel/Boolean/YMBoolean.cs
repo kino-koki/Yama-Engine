@@ -15,7 +15,7 @@ namespace YamaModel.Boolean
         public static YMMesh Intersect(YMMesh a, YMMesh b) => Run(a, b, 2);
         public static YMMesh Xor(YMMesh a, YMMesh b) => Run(a, b, 3);
 
-        private static YMMesh Run(YMMesh a, YMMesh b, int op)
+        public static YMMesh Run(YMMesh a, YMMesh b, int op)
         {
             var na = new YMBspNode(ToPolygons(a));
             var nb = new YMBspNode(ToPolygons(b));

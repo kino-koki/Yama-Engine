@@ -26,7 +26,8 @@ namespace YamaEditor
             Check(viewport != null && viewport.Mesh != null, "viewport bound to mesh");
             Check(doc.Validate().IsWatertight, "editor active part watertight");
             Check(viewport.LastTriangleCount > 0, "viewport projected triangles");
-            Check(EditorShell.LastCommands.Count >= 6, "model commands registered");
+            Check(EditorShell.LastCommands.Count >= 7, "model commands registered (incl. pipe)");
+            Check(EditorShell.LastWorkspace != null && EditorShell.LastWorkspace.Inspect().Contains("watertight"), "AI pipe workspace ready");
             Check(app.Input != null && EditorShell.LastOutliner != null, "input router and outliner wired");
 
             var list = app.RecordOnly(host.ClientSize);

@@ -1,5 +1,6 @@
 using YamaModel.Core;
 using YamaModel.Primitives;
+using YamaModel.Pipe;
 using YamaUI.Core;
 
 namespace YamaUI.Modeling
@@ -8,7 +9,8 @@ namespace YamaUI.Modeling
     public static class UIModelCommands
     {
         public static void Register(UICommandRegistry registry, UIModelDocument doc, UI3DViewport viewport,
-            IYamaMeshSink sink = null, string exportPath = "yama_model.stl")
+            IYamaMeshSink sink = null, string exportPath = "yama_model.stl",
+            YMPipeWorkspace workspace = null, string pipeScript = null)
         {
             if (registry == null || doc == null) return;
             registry.Register("Model.AddBox", new UIKeyEventArgs { Key = UIKey.B, Control = true }, () =>
@@ -35,6 +37,13 @@ namespace YamaUI.Modeling
             });
             registry.Register("Model.SubmitRhi", null, () => { if (sink != null) doc.SubmitTo(sink); });
             registry.Register("Viewport.Fit", new UIKeyEventArgs { Key = UIKey.F }, () => { if (viewport != null) viewport.Fit(); });
+            if (workspace != null && !string.IsNullOrEmpty(pipeScript))
+                registry.Register("Model.RunPipe", null, () =>
+                {
+                    if (!workspace.Eval(pipeScript)) return;
+                    doc.Add(workspace.Current.Clone(), "Pipe");
+                    Sync(viewport, doc);
+                });
         }
 
         private static void Sync(UI3DViewport viewport, UIModelDocument doc)

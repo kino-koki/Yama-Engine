@@ -24,8 +24,8 @@ Primitives/   Box/Sphere/Cylinder/Cone/Torus/Gear/Extrude/Revolve（解析式、
 Boolean/      YMPlane/YMPolygon/YMBspNode/YMBoolean（精确多边形裁剪 + 三角化 + weld）
 Core/         YMVector3/YMMatrix4/YMMesh/YMValidator/YMRepair
 Export/       STL binary/ascii、OBJ、STL 回读
-Pipe/         声明式管道 + 语义选择器 + 事务（迭代 7）
-Implicit/     SDF + Surface Nets 双轮廓（迭代 7）
+Pipe/         YMPipe 声明式管道 + YMPipeWorkspace 事务 + YMSelectors 语义选择器
+Implicit/     YMSdf + YMSurfaceNets 对偶轮廓网格化 + YMOrientation 绕向统一
 ```
 
 所有路径收敛到 `YMMesh`（双精度顶点 + 索引三角形），再由桥接层喂给
@@ -40,6 +40,15 @@ var part = YMBoolean.Subtract(
 var report = YMValidator.Validate(part);   // 必须 water-tight 才能导出
 if (report.IsWatertight) YMExporters.WriteStl("part.stl", part);
 ```
+
+## AI 友好入口
+
+```
+box(2,2,2) | diff(cylinder(0.6,3), at=(0,0,0)) | export("part.stl")
+```
+`YMPipe.Eval` 步步校验水密性，`YMPipeWorkspace` 提供事务快照/回滚/紧凑观察串，
+`YMSelectors` 用语义标签选面边点，`YMSurfaceNets` 把 SDF 隐式曲面网格化。
+编辑器通过 `Model.RunPipe` 命令把脚本结果送进 `UIModelDocument` 与 3D 视口。
 
 ## 自检
 

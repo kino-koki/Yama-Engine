@@ -1,6 +1,8 @@
 using YamaModel.Boolean;
 using YamaModel.Core;
 using YamaModel.Primitives;
+using YamaModel.Pipe;
+using YamaModel.Implicit;
 using YamaUI.Animation;
 using YamaUI.Controls;
 using YamaUI.Core;
@@ -231,11 +233,39 @@ namespace YamaUI.Demo
             Check(reg.TryExecute("Model.ExportStl") && System.IO.File.Exists("iter6_cmd.stl"), "command exports STL");
         }
 
-        // ---------- 轮 7：AI 管道 / SDF / 端到端（由迭代 7 填充） ----------
+        // ---------- 轮 7：AI 管道 / SDF / 端到端 ----------
         private static void Round7()
         {
             System.Console.WriteLine("-- iter7: pipeline / implicit / end-to-end --");
-            // r7 追加声明式管道、事务、SDF 网格化与端到端导出断言
+            var ws = new YMPipeWorkspace();
+            Check(ws.Eval("box(2,2,2) | diff(cylinder(0.6,3))"), "AI pipe builds solid");
+            var doc = new UIModelDocument();
+            Check(doc.Add(ws.Current.Clone(), "Pipe"), "pipe mesh enters UI document");
+            var viewport = new UI3DViewport(doc.Active);
+            viewport.Measure(new UISize(400, 300));
+            viewport.Arrange(new UIRect(0, 0, 400, 300));
+            var rl = new UIRenderList();
+            viewport.Render(rl);
+            Check(rl.Count > 100 && viewport.LastTriangleCount > 0, "pipe mesh rendered in 3D viewport");
+
+            var sdf = YMSurfaceNets.Generate(YMSdf.Sphere(1.0),
+                new YMVector3(-1.6, -1.6, -1.6), new YMVector3(1.6, 1.6, 1.6), 16);
+            Check(sdf.TriangleCount > 0, "SDF mesh generated");
+            var sdfView = new UI3DViewport(sdf);
+            sdfView.Measure(new UISize(400, 300));
+            sdfView.Arrange(new UIRect(0, 0, 400, 300));
+            var rl2 = new UIRenderList();
+            sdfView.Render(rl2);
+            Check(rl2.Count > 100, "SDF mesh rendered in viewport");
+
+            var reg = new UICommandRegistry();
+            var sink = new YMNullMeshSink();
+            UIModelCommands.Register(reg, doc, viewport, sink, "iter7_end.stl", ws,
+                "box(2,2,2) | diff(cylinder(0.6,3)) | export(\"iter7_pipe.stl\")");
+            Check(reg.TryExecute("Model.RunPipe") && doc.Parts.Count == 2, "Model.RunPipe command wired");
+            Check(System.IO.File.Exists("iter7_pipe.stl"), "pipe command exported STL");
+            Check(reg.TryExecute("Model.ExportStl") && System.IO.File.Exists("iter7_end.stl"), "end-to-end STL export");
+            Check(doc.SubmitTo(sink) > 0, "end-to-end RHI submit");
         }
     }
 }

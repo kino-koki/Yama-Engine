@@ -2,6 +2,8 @@ using YamaModel.Boolean;
 using YamaModel.Core;
 using YamaModel.Export;
 using YamaModel.Primitives;
+using YamaModel.Pipe;
+using YamaModel.Implicit;
 
 namespace YamaModel.Demo
 {
@@ -20,6 +22,7 @@ namespace YamaModel.Demo
         {
             System.Console.WriteLine("=== YamaModel self-check ===");
             Round5(args);
+            Round7();
             System.Console.WriteLine("checks=" + _checks + " failures=" + _fails);
             return _fails == 0 ? 0 : 1;
         }
@@ -80,6 +83,43 @@ namespace YamaModel.Demo
             YMExporters.WriteObj("yama_model_demo.obj", gear);
             System.Console.WriteLine("export -> " + outPath + " (+ .obj), gear tris=" + gear.TriangleCount +
                 ", " + YMValidator.Validate(gear));
+        }
+
+        // ---------- 轮 7：AI 管道 / 事务 / 语义选择器 / SDF / 端到端 ----------
+        private static void Round7()
+        {
+            System.Console.WriteLine("-- iter7: pipe, transaction, selectors, SDF, end-to-end --");
+            var ws = new YMPipeWorkspace();
+            Check(ws.Eval("box(2,2,2) | diff(cylinder(0.6,3), at=(0,0,0))"), "pipe eval");
+            Check(ws.Current != null && Near(ws.Current.Volume(), 8.0 - System.Math.PI * 0.36 * 2.0, 0.35), "pipe boolean volume (through hole)");
+            Check(ws.Inspect().Contains("watertight"), "workspace inspect says watertight");
+            Check(ws.Revision == 1, "workspace revision committed");
+
+            var before = ws.Current;
+            Check(!ws.Eval("unknown(1)"), "invalid pipe rejected");
+            Check(ws.Current == before, "strict rollback kept mesh");
+            Check(ws.Rollback(), "explicit rollback pops snapshot");
+
+            Check(ws.Eval("box(2,2,2) | diff(cylinder(0.6,3)) | export(\"yama_pipe.stl\")"), "pipe with export stage");
+            Check(ws.LastResult.Exports.Count == 1 && System.IO.File.Exists("yama_pipe.stl"), "pipe exported STL");
+            var piped = ws.Current;
+            var reread = YMImporters.ReadStl("yama_pipe.stl");
+            Check(reread.TriangleCount == piped.TriangleCount, "pipe export round-trip triangle count");
+
+            var box = YMPrimitives.Box(2, 2, 2);
+            Check(YMSelectors.SelectFaces(box, "top").Count == 2, "selector: top faces");
+            Check(YMSelectors.SelectEdges(box, "vertical").Count == 4, "selector: vertical edges");
+            Check(YMSelectors.Describe(box, "side").Contains("faces="), "selector describe");
+
+            var field = YMSdf.SmoothUnion(YMSdf.Sphere(1.0),
+                YMSdf.Sphere(0.7), 0.35);
+            var sdfMesh = YMSurfaceNets.Generate(field,
+                new YMVector3(-1.8, -1.8, -1.8), new YMVector3(1.8, 1.8, 1.8), 20);
+            Check(sdfMesh.TriangleCount > 100, "surface nets generated triangles");
+            var report = YMValidator.Validate(sdfMesh);
+            Check(report.BoundaryEdges == 0 && report.NonManifoldEdges == 0, "surface nets closed manifold");
+            Check(sdfMesh.Volume() > 2.0, "surface nets volume positive");
+            System.Console.WriteLine("sdf mesh: " + report);
         }
     }
 }

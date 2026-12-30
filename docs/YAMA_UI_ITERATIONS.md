@@ -97,3 +97,30 @@ Fidget (MPL-2.0, 隐式曲面)；**C# 重写算法范式，未 vendor 任何源�
 | 4 | 平台与生态 | 本地化 / 无障碍 / 命令 / 事件适配 / CI 矩阵 |
 | 5 | 建模内核 | YamaModel：双精度几何 / 精确布尔 / 校验 / STL-OBJ |
 | 6 | 与 Yama 接入 | 3D 视口 / RHI 桥 / 模型文档 / 编辑器接线 / 可运行导出 |
+
+## 轮 7 — AI 管道、隐式建模与端到端收尾
+
+| 新增 | 作用 |
+|---|---|
+| `YMPipe` / `YMPipeParser` | 声明式管道：原语 / 嵌套布尔 / 变换 / 导出，步步水密性校验 |
+| `YMPipeWorkspace` | copy-on-write 事务、严格回滚、`Inspect()` 紧凑观察串（AI/MCP 友好） |
+| `YMSelectors` | 语义选择器：`top` / `side` / `vertical` / `top-rim` 选面边点 |
+| `YMSdf` / `YMSurfaceNets` / `YMOrientation` | 隐式曲面委托组合、Surface Nets 对偶轮廓网格化、绕向统一 |
+| `Model.RunPipe` 命令 | 编辑器工具栏 / 命令注册表把管道结果送进文档与 3D 视口 |
+| sln / CI 矩阵 | 纳入 YamaModel 与 YamaModel.Demo；建模自检成为三平台门禁 |
+
+## 7 轮累计
+
+| 轮 | 主题 | 关键产出 |
+|---|---|---|
+| 1 | 渲染管线 | 顶点缓冲 / 合批 / GPU 录制 / 脏矩形 / 字体图集 |
+| 2 | 数据控件 | 虚拟化列表 / 树 / 网格 / 属性面板 / 绑定 |
+| 3 | 即时模式前端 | UIImmediate / 双前端共用后端 |
+| 4 | 平台与生态 | 本地化 / 无障碍 / 命令 / 事件适配 / CI 矩阵 |
+| 5 | 建模内核 | YamaModel：双精度几何 / 精确布尔 / 校验 / STL-OBJ |
+| 6 | 与 Yama 接入 | 3D 视口 / RHI 桥 / 模型文档 / 编辑器接线 / 可运行导出 |
+| 7 | AI 管道与收尾 | 声明式管道 / 事务 / 语义选择器 / SDF+Surface Nets / 端到端自检 |
+
+框架仍是零 NuGet 依赖、纯 `net10.0`；所有渲染路径收敛到同一份 `UIRenderList`，
+所有几何路径收敛到同一份 `YMMesh`。无头可运行程序：`YamaModel.Demo`、
+`YamaUI.Demo`、`YamaEditor`（导出 STL/OBJ/PPM）。

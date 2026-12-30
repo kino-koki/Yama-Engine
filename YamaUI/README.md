@@ -101,6 +101,11 @@ dotnet run --project YamaUI.Demo -- yama_ui_demo.ppm
 `YamaRhiBridge` / `IYamaMeshSink` 是接入 `YamaEngine.RHI` 的唯一接缝；`UIModelDocument`/`UIModelCommands`
 提供严格模式文档与建模命令。详见 `docs/YAMA_MODEL_INTEGRATION.md` 与 `YamaModel/README.md`。
 
+## AI 管道与隐式建模（迭代 7）
+
+`YMPipe` / `YMPipeWorkspace` / `YMSelectors` / `YMSurfaceNets` 与 `Model.RunPipe` 命令，
+把「文本描述 -> 精确实体 -> 文档 -> 3D 视口 -> 导出」串成一条线，见 `docs/YAMA_MODEL_INTEGRATION.md`。
+
 ## 平台与生态（迭代 4）
 
 `UILocalization`（两级稀疏字典 + 回落链）、`UIAccessibility`（角色/名称/读屏顺序）、
