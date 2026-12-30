@@ -16,7 +16,7 @@ namespace YamaUI.Modeling
         public int ActiveIndex { get; set; }
         public YMValidationReport LastReport { get; private set; }
         public int Revision { get; private set; }
-        public string LastMessage { get; private set; } = "";
+        public string LastMessage { get; set; } = "";
         public YMMesh Active => _parts.Count == 0 ? null : _parts[System.Math.Min(System.Math.Max(ActiveIndex, 0), _parts.Count - 1)];
 
         public bool Add(YMMesh mesh, string name = null)

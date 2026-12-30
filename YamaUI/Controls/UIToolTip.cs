@@ -7,7 +7,7 @@ namespace YamaUI.Controls
     /// <summary>轻量提示：附着到元素，鼠标悬停时由宿主决定显示（无独立窗口）。</summary>
     public sealed class UIToolTip : UILabel
     {
-        public float DelaySeconds { get; set; } = 0.6;
+        public float DelaySeconds { get; set; } = 0.6f;
         public UIToolTip(string text = "") : base(text)
         {
             CornerRadius = 3f;

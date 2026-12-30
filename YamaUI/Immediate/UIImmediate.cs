@@ -167,6 +167,7 @@ namespace YamaUI.Immediate
             st.LastRect = r;
             bool hover = r.Contains(_pointer);
             st.Hovered = hover;
+            float v = carried ? st.FloatValue : value;
             if (_pointerDown && hover)
             {
                 float t = UIAlignment.Clamp((_pointer.X - r.X) / System.Math.Max(1f, r.Width), 0f, 1f);
@@ -175,7 +176,6 @@ namespace YamaUI.Immediate
                 _activeId = id;
             }
             else if (!_pointerDown && _activeId == id) _activeId = null;
-            float v = carried ? st.FloatValue : value;
             st.FloatValue = v;
             float t2 = max > min ? (v - min) / (max - min) : 0f;
             var track = new UIRect(r.X, r.Center.Y - 3f, r.Width, 6f);
