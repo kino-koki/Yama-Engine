@@ -1,0 +1,71 @@
+﻿name: Build & Verify
+
+on:
+  push:
+    branches: [main, master, develop, 'feat/**']
+  pull_request:
+    branches: [main, master, develop]
+
+jobs:
+  build:
+    name: Build + Test + UI Self-check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-latest, macos-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # global.json 锁定 SDK 10.0.203，YamaUI / YamaEditor / YamaEngine.Tests / YamaRuntime 均为 net10.0。
+      - name: Setup .NET SDK 10.0.x
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: |
+          dotnet restore YamaUI/YamaUI.csproj
+          dotnet restore YamaUI.Demo/YamaUI.Demo.csproj
+          dotnet restore YamaEditor/YamaEditor.csproj
+          dotnet restore YamaEngine/YamaEngine.csproj
+          dotnet restore YamaEngine.Tests/YamaEngine.Tests.csproj
+          dotnet restore YamaCLI/YamaCLI.csproj
+
+      # 0 警告门禁：-warnaserror 让任何未被 Directory.Build.props 显式抑制的警告直接失败。
+      - name: Build (Debug | -warnaserror)
+        run: |
+          dotnet build YamaUI/YamaUI.csproj -c Debug --no-restore -warnaserror
+          dotnet build YamaUI.Demo/YamaUI.Demo.csproj -c Debug --no-restore -warnaserror
+          dotnet build YamaEditor/YamaEditor.csproj -c Debug --no-restore -warnaserror
+          dotnet build YamaEngine/YamaEngine.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
+          dotnet build YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
+          dotnet build YamaCLI/YamaCLI.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
+
+      # 自研 UI 框架的无窗口自检：布局 / 命中 / 事件 / 文本 / 动画 / 软件光栅像素，并导出一帧 PPM。
+      - name: YamaUI self-check (regression gate)
+        run: dotnet run --project YamaUI.Demo/YamaUI.Demo.csproj -c Debug --no-build -- yama_ui_demo.ppm
+
+      - name: Editor shell smoke
+        run: dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- 3
+
+      - name: Test (xUnit suite, regression gate)
+        run: dotnet test YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=x64 --no-build --logger trx --results-directory TestResults
+
+      - name: Headless Engine Smoke (regression gate)
+        run: dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- smoke 60
+
+      - name: Upload build artifacts
+        if: always() && matrix.os == 'windows-2022'
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: artifacts/
+
+      - name: Upload test results
+        if: always() && matrix.os == 'windows-2022'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/

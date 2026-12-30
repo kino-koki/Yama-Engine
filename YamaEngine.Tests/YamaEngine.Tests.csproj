@@ -1,13 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <!-- 保留 Exe 以兼容自研控制台运行器（Program.cs 仍在，供手动/CI 直接运行） -->
+    <!-- 去 Windows TFM：让 xUnit 门禁可在 Windows / Linux / macOS 三平台 runner 上执行。 -->
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>YamaEngine.Tests</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RollForward>Major</RollForward>
-    <!-- 让 dotnet test 把它识别为标准测试工程 -->
     <IsTestProject>true</IsTestProject>
     <IsPackable>false</IsPackable>
     <GenerateProgramFile>false</GenerateProgramFile>

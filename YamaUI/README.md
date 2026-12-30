@@ -1,0 +1,80 @@
+# YamaUI — 自研跨平台轻量定制 UI 框架
+
+> 为 Yama-Engine 替代 WinUI 3 / XAML 而设计：**零 NuGet 依赖、零原生窗口库、零 XAML、零反射式依赖属性**，
+> 纯 C# / `net10.0`，一帧只产生一份 `List<UIRenderCommand>` 绘制命令。
+
+## 为什么是自研
+
+WinUI 3 把编辑器锁在 `net10.0-windows10.0.19041.0`、Windows App SDK、MSIX 工具链与 XAML 编译链上，
+这是仓库 Linux/macOS CI 与多平台导出的前置阻断。YamaUI 把「窗口、输入、渲染」三件事全部抽象成接口，
+框架核心不与任何操作系统绑定。
+
+| 维度 | WinUI 3 | YamaUI |
+|---|---|---|
+| TFM | `net10.0-windows10.0.19041.0` | `net10.0` |
+| 外部依赖 | Windows App SDK / SDK BuildTools / XAML 编译器 | 仅 BCL |
+| UI 描述 | XAML + 资源字典 + 模板 | 纯 C# 对象树 |
+| 渲染 | Composition / D3D | 可插拔后端（内置纯 C# 软件光栅） |
+| 线程 | Dispatcher 线程亲和 | 显式 `Tick`，无隐藏线程 |
+| 布局 | 内建面板 | Stack / Wrap / Grid / Flex / Dock / Absolute |
+| 控件 | 系统控件库 | 全套自绘控件（见下） |
+| 分发 | MSIX / Windows 专属 | 单个托管 DLL |
+
+## 架构（三层）
+
+```
+Controls/   控件与状态机（UIControl 五态、命令、主题）
+   |
+Core/       UIElement 树 / 稀疏属性 / 路由事件 / 主题 / 调度器
+   |
+Layout/     两阶段 Measure-Arrange 布局器（无状态、可共享）
+   |
+Rendering/  命令录制 UIRenderList -> IUIRenderBackend（可插拔）
+   |
+Platform/   IUIWindowHost（窗口/剪贴板/DPI/光标）+ UIApp 显式帧循环
+```
+
+一帧：`Dispatcher.Tick -> Animator.Tick -> Measure -> Arrange -> Render(record) -> Backend.Execute`。
+没有可视化树与逻辑树的双份结构，没有模板展开，没有每个控件的 draw call 对象。
+
+## 已实现能力
+
+- **核心**：`UIElement` 树、稀疏属性槽（`UIPropertyStore`）、冒泡/隧道/直接路由事件、脏标记、命中测试、
+  焦点顺序、主题与样式表（`UIStyleSheet`）、延迟任务调度器。
+- **布局**：`UIStackLayout`、`UIWrapLayout`、`UIGridLayout`（固定/星号/Auto 轨道 + 行列跨度）、
+  `UIFlexLayout`（grow/shrink/justify/align/wrap）、`UIDockLayout`、`UIAbsoluteLayout`。
+- **输入**：指针捕获、悬停进出、点击/双击/长按/拖拽手势、Tab 与方向键焦点导航、快捷键、滚轮、文本输入。
+- **渲染**：`IUIRenderBackend` 接口；内置 `UISoftwareBackend`（裁剪栈、ARGB 混合、圆角、描边、直线、
+  位图字体、PPM 导出），可直接替换为 Vulkan 后端。
+- **文本**：内置 5x7 ASCII 位图字体、文本测量/断行/对齐，无平台字体 API 依赖。
+- **控件**：`UIWindow`、`UIPanel`、`UILabel`、`UIButton`、`UITextBox`、`UICheckBox`、`UIRadioButton`、
+  `UISlider`、`UIProgressBar`、`UIScrollViewer`、`UIListBox`、`UITabControl`、`UIMenuBar`、`UIImage`、
+  `UISplitter`、`UICanvas`、`UIToolTip`。
+- **动画**：11 种缓动函数 + 属性动画 + 循环/完成回调。
+
+## 快速开始
+
+```csharp
+var host = new UIHeadlessHost { ClientSize = new UISize(1024, 640) };
+var app  = new UIApp(root, host);
+app.Tick(1.0 / 60.0);                  // 显式驱动一帧
+```
+
+接入真实平台只需实现 `IUIWindowHost`（返回 `ClientSize`、`DpiScale`、剪贴板、光标与后端），
+把平台事件转成 `UIPointerEventArgs` / `UIKeyEventArgs` 喂给 `UIApp.Input`。
+Vulkan 后端实现 `IUIRenderBackend.Execute(UIRenderList)`，把这批命令录进 command buffer 即可。
+
+## 自检与出图
+
+`YamaUI.Demo` 是一个无窗口自检程序：断言布局、命中测试、事件路由、文本断行、动画、软件光栅像素，
+并导出一帧 PPM。它不引用任何 GPU / 窗口 / 原生库，因此可在任意 `net10.0` runner 上跑。
+
+```
+dotnet run --project YamaUI.Demo -- yama_ui_demo.ppm
+```
+
+## 体量
+
+框架核心约 40 个源文件、纯托管，产物是单个 `YamaUI.dll`。
+命令是 struct、属性是稀疏字典、布局器无状态，控件不持有平台句柄 —— 这是「底层极轻」的来源；
+而布局/输入/文本/主题/动画/后端抽象/控件库齐备，是「功能全不缺」的保证。
