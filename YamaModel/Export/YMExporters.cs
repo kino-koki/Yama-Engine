@@ -1,3 +1,4 @@
+using System.Text;
 using YamaModel.Core;
 
 namespace YamaModel.Export
