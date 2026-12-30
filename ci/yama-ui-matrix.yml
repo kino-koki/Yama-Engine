@@ -1,8 +1,8 @@
 name: Build & Verify (YamaUI multi-platform matrix)
 
-# 该配置是三平台矩阵的落地版本，保存在 ci/ 下：
-# 当前推送凭证为 classic repo scope（无 workflow scope），GitHub 拒绝改写 .github/workflows/。
-# 具备 workflow 权限后，把本文件内容应用到 .github/workflows/build.yml 即可生效。
+# 三平台落地矩阵（已应用到 .github/workflows/build.yml，本文件保持同步副本）。
+# 建模内核 / UI 自检 / CLI / xUnit / 无头引擎冒烟全部作为回归门禁。
+# 具备 workflow scope 的凭证于迭代 10 落地；此前仅能存于 ci/ 下待应用。
 
 on:
   push:
@@ -63,6 +63,24 @@ jobs:
         run: dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- 3
       - name: Test (xUnit suite, regression gate)
         run: dotnet test YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=x64 --no-build --logger trx --results-directory TestResults
+      - name: Report xUnit failures (annotations)
+        if: always()
+        shell: pwsh
+        run: |
+          $trx = Get-ChildItem TestResults -Filter *.trx -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($trx) {
+            [xml]$x = Get-Content $trx.FullName
+            $ns = New-Object System.Xml.XmlNamespaceManager($x.NameTable)
+            $ns.AddNamespace("t", "http://microsoft.com/schemas/VisualStudio/TeamTest/2010")
+            $failed = $x.SelectNodes("//t:UnitTestResult[@outcome='Failed']", $ns)
+            foreach ($f in $failed) {
+              $m = $f.SelectSingleNode("t:Output/t:ErrorInfo/t:Message", $ns)
+              $s = if ($m) { $m.InnerText } else { "" }
+              $s = ($s -replace "`r?`n", " ").Trim()
+              Write-Host "::error file=YamaEngine.Tests/YamaModelIntegrationTests.cs,line=1::FAILED $($f.testName): $s"
+            }
+            Write-Host "xUnit failed cases: $($failed.Count)"
+          }
       - name: Headless Engine Smoke (regression gate)
         run: dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- smoke 60
       - name: Upload build artifacts
