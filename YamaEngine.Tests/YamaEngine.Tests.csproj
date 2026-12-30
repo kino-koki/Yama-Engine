@@ -13,6 +13,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\YamaEngine\YamaEngine.csproj" />
+    <!-- 内置建模内核的三方装配自检纳入既有 xUnit 门禁：传递引用 YamaModel / YamaUI，无新 NuGet 包。 -->
+    <ProjectReference Include="..\YamaModel.Bridge\YamaModel.Bridge.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="xunit" Version="2.9.3" />
