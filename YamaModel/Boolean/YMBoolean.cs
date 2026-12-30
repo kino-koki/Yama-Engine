@@ -29,7 +29,8 @@ namespace YamaModel.Boolean
                     na.Build(nb.AllPolygons());
                     result = na.AllPolygons();
                     break;
-                case 1: // subtract
+                case 1: // subtract（csg.js 语义：先反转 A 的内部/外部，最后再反转回来）
+                    na.Invert();
                     na.ClipTo(nb);
                     nb.ClipTo(na);
                     nb.Invert(); nb.ClipTo(na); nb.Invert();

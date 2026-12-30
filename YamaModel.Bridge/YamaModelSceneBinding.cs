@@ -77,7 +77,7 @@ namespace YamaModel.Bridge
             string diag = pipe.Mesh == null
                 ? "DIAG pipe mesh=null log=" + string.Join(" | ", pipe.Log)
                 : "DIAG pipe report=" + YMValidator.Validate(pipe.Mesh) + " log=" + string.Join(" | ", pipe.Log);
-            Console.WriteLine("::error file=YamaModel.Bridge/YamaModelSceneBinding.cs,line=1::" + diag);
+            Console.WriteLine(diag);
             Check(pipe.Ok && pipe.Mesh != null && pipe.Mesh.Triangles.Count > 0, "pipe builds mesh");
             var doc = new UIModelDocument();
             Check(doc.Add(pipe.Mesh!, "Pipe"), "pipe mesh into UI document");
