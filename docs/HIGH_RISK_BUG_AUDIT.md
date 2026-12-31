@@ -44,7 +44,7 @@
 
 ## 四、持续化：静态守卫
 
-`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 34 条）：
+`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 37 条）：
 
 - **危险模式黑名单**：已修复实现不得回退（如 Pop 分支重新出现 `_hasClip = false` / `_opacity = 1f`、
   合批器重新出现无保护的 `size / font.NominalSize`、BSP 输入失去退化面过滤）。

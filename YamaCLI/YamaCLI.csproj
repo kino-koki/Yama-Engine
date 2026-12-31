@@ -14,6 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\YamaEngine\YamaEngine.csproj" />
     <ProjectReference Include="..\YamaModel\YamaModel.csproj" />
+    <ProjectReference Include="..\YamaUI\YamaUI.csproj" />
   </ItemGroup>
 
 </Project>

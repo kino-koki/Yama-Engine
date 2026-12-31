@@ -54,6 +54,7 @@ internal static class Program
             "cook" => CookCommand.Run(args),
             "scene" => SceneCommand.Run(args),
             "model" => ModelCommand.Run(args),
+            "ui" => UICommand.Run(args),
             _ => Unknown(cmd)
         };
     }
@@ -248,6 +249,7 @@ internal static class Program
         Console.WriteLine("  scene <路径> [--out <目录>]  场景 Save/Load 字段级 roundtrip 验收");
         Console.WriteLine("  model <子命令>              内置 3D 建模内核：管道/水密性/STL/引擎网格资产");
         Console.WriteLine("        inspect <脚本> / eval <脚本> --out <.stl> / engine <脚本> --out <.mesh.json> / convert <脚本> --out <.stl>");
+        Console.WriteLine("  ui frame --out <.json>  录制一帧 UI 命令流（JSON，AI 可观察）");
         Console.WriteLine("  help                    显示本帮助");
     }
 }
