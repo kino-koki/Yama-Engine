@@ -5,7 +5,10 @@ namespace YamaBridge.Smoke
         public static int Main(string[] args)
         {
             Console.WriteLine("=== YamaModel / YamaEngine / YamaUI bridge smoke ===");
-            try { return YamaModel.Bridge.YamaModelSceneBinding.SmokeCheck(); }
+            try {
+                YamaModel.Bridge.YamaModelSceneBinding.Diagnostics();
+                return YamaModel.Bridge.YamaModelSceneBinding.SmokeCheck();
+            }
             catch (System.Exception ex)
             {
                 string text = ex.ToString().Replace("\r", " ").Replace("\n", " ");

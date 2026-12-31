@@ -49,6 +49,31 @@ namespace YamaModel.Bridge
         }
 
         /// <summary>无 GPU 冒烟检查；返回失败数（0 表示装配正确）。</summary>
+        public static void Diagnostics()
+        {
+            void Show(string tag, YMMesh m)
+            {
+                var r = YMValidator.Validate(m);
+                Console.WriteLine("::error file=YamaModel.Bridge/YamaModelSceneBinding.cs,line=1::DIAG " +
+                    tag + " verts=" + m.VertexCount + " tris=" + m.TriangleCount + " " + r);
+            }
+            var b = YamaModel.Primitives.YMPrimitives.Box(2, 2, 2);
+            var c = YamaModel.Primitives.YMPrimitives.Cylinder(0.6, 3.0, 24);
+            Show("box-diff-cyl", YamaModel.Boolean.YMBoolean.Subtract(b, c));
+            Show("box-minus-inner", YamaModel.Boolean.YMBoolean.Subtract(b,
+                YamaModel.Primitives.YMPrimitives.Box(1, 1, 1)));
+            Show("union-disjoint", YamaModel.Boolean.YMBoolean.Union(
+                YamaModel.Primitives.YMPrimitives.Box(1, 1, 1),
+                YamaModel.Primitives.YMPrimitives.Box(1, 1, 1).Translate(new YMVector3(2, 0, 0))));
+            Show("intersect-overlap", YamaModel.Boolean.YMBoolean.Intersect(b,
+                YamaModel.Primitives.YMPrimitives.Box(2, 2, 2).Translate(new YMVector3(1, 0, 0))));
+            Show("gear", YamaModel.Primitives.YMPrimitives.Gear(12, 1.0, 0.5, 1.0));
+            var sub = YamaModel.Boolean.YMBoolean.Subtract(b, c);
+            Show("stl-roundtrip", YamaModel.Export.YMImporters.FromStlBinary(YamaModel.Export.YMExporters.ToStlBinary(sub)));
+            var em = YamaModelBridge.ToEditableMesh(sub);
+            Show("editablemesh-roundtrip", YamaModelBridge.FromEditableMesh(em));
+        }
+
         public static int SmokeCheck()
         {
             int fails = 0;
