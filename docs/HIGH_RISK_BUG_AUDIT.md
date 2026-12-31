@@ -1,0 +1,57 @@
+# 高危 Bug 深度挖掘台账（r12，2026-12-31）
+
+> 方法：先加**红队回归断言**（只加断言、不改实现），用三平台 CI 把失败项逼出来作为证据，
+> 再逐个修根因、断言转为长期回归保护，最后用 `scripts/high_risk_audit.py --gate`
+> 把「防护是否被回退」变成持续门禁。本文所有红灯均有 CI 注解可查。
+
+## 一、被挖掘并修复的高危项
+
+| ID | 高危点 | 影响 | 根因 | 修复 | 回归断言 |
+|---|---|---|---|---|---|
+| HR-A | BSP 退化平面（最严重） | 迭代布尔 / `Batch` / 管道多步 diff 产出非流形实体，严格模式静默拒绝或污染下游 | 内核刻意保留的零面积扇形面进入 BSP 输入；`YMPlane.FromPoints` 对共线三点得 `Normal=Zero`，`SignedDistance` 恒 0 → 全部顶点判 Coplanar → 树塌成一层 → `ClipTo/Invert` 语义崩坏 | `YMBspNode.Build` 跳过零法线多边形并选首个有效分割面；`YMBoolean.ToPolygons` **仅在布尔输入侧**过滤退化三角形（网格本体/导出链不变，输出仍由 `YMRepair.Clean` 收敛） | `HR-6 Batch sequential union stays watertight` |
+| HR-B | GPU 合批器嵌套裁剪 | 与软件光栅后端行为不一致，GPU 路径内容越出裁剪域 | `UIRenderBatcher.PopClip` 直接 `_hasClip=false`，不恢复父裁剪域（软件光栅用 `_clips` 栈正确恢复） | `_clipStack` 栈式恢复，`Compile` 每帧清空 | `HR-1 nested clip pop restores parent clip` |
+| HR-C | GPU 合批器嵌套透明度 | 层叠半透明控件透明度丢失 | `PopOpacity` 直接 `_opacity=1f` | `_opacityStack` 栈式恢复 | `HR-2 nested opacity pop restores parent opacity` |
+| HR-D | 字体标称字号除零 | 自定义 `IUIFontProvider.NominalSize=0` → `scale=Infinity` → GPU 顶点缓冲被非有限值污染 | `scale = size / font.NominalSize` 无有限性检查 | `nominal > 1e-6f` 判定、`scale` 有限性终检，退化 1:1 | `HR-3 zero nominal-size font provider yields finite GPU vertices` |
+| HR-E | 相机 Fov 非法值 | `Fov=0/π` → `Tan→0`、`fl→Infinity` → Infinity 屏幕坐标进入绘制命令 | `Fov` 是 public 字段，`Project` 未钳制 | 钳制到 [1°,179°]，`tan` 近零返回 false，投影结果有限性终检 | `HR-4 camera Fov=0 does not emit infinite screen coordinates` |
+
+**证据链**（三平台一致）：
+- 红队轮 `94c3e643`：`YamaModel.Demo` 报 `HR-6 Batch sequential union stays watertight` 失败
+  （同时暴露 `analysis topology invariants` 断言把「带空腔实体的 2 个连通壳」误设成单连通）。
+- 修复 HR-A 后 `1ecaaf6f`：`YamaModel.Demo` 通过，`YamaUI.Demo` 暴露
+  `HR-1 / HR-2 / HR-3 / HR-4` 四项全红。
+- 修复 HR-B..E 后 `98d4f651`：三平台门禁全绿，9 项红队断言转为长期回归保护。
+
+## 二、同时修正的口径/公式问题
+
+- `YMAnalysis.Genus` 由 `2-χ)/2`（仅单连通）改为 `2C-χ)/2`（多连通壳）。
+  带空腔实体 `box - inner box` 是 2 个不连通壳、Euler=4、genus=0；原公式会得负值。
+- `YamaModel.Demo` 的拓扑断言按真实拓扑订正为 `Components==2 && EulerCharacteristic==4 && Genus==0`。
+- `YMRepair.Clean` 幂等化（r12b）：焊点不删面，已闭合网格不再跑 T-junction 消除。
+
+## 三、审计确认「无 bug」的对照项（保留为回归保护）
+
+| ID | 检查 | 结论 |
+|---|---|---|
+| HR-5 | `YMBoolean.Xor` 交叠 box | 水密性通过 |
+| HR-7 | 截断 GLB（12 字节头、声称 length=12） | `Inspect` 返回 `Valid=false` 且不抛异常 |
+| HR-8 | 畸形 3MF（64 字节零填充） | `Inspect` 返回 `Valid=false` 且不抛异常 |
+| HR-9 | 零累积顶点法线 | `Normalized` 对 `l<1e-15` 返回 `Zero`，不向 GPU 缓冲注入 NaN |
+
+## 四、持续化：静态守卫
+
+`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则：
+
+- **危险模式黑名单**：已修复实现不得回退（如 Pop 分支重新出现 `_hasClip = false` / `_opacity = 1f`、
+  合批器重新出现无保护的 `size / font.NominalSize`、BSP 输入失去退化面过滤）。
+- **防护白名单**：关键防护代码必须存在（`_clipStack`、`_opacityStack`、Fov 钳制常量、
+  `YMBspNode.Build` 的 `Normal.LengthSquared` 判定、`Inspect` 的异常兜底）。
+
+输出 `high_risk_audit.json`（规则名 + 结论），任一规则失败即非 0 退出；
+已接入 `.github/workflows/build.yml` 三平台门禁。
+
+## 五、审计边界
+
+- 本轮是「红队断言 + 静态模式守卫」，不是形式化验证；未覆盖的仍是
+  **Vulkan 真机 GPU 上传/出图**与**自交实体的 BSP 行为**。
+- 零面积扇形面是刻意保留的设计契约（承载 T-junction 子边配对）；
+  HR-A 的修复**只在布尔输入侧**过滤，导出/渲染/往返链一条都没动。
