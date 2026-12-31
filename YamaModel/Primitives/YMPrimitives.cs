@@ -164,6 +164,61 @@ namespace YamaModel.Primitives
         private static void AddGearPoint(List<YMVector3> poly, double r, double a)
         { poly.Add(new YMVector3(r * System.Math.Cos(a), 0, r * System.Math.Sin(a))); }
 
+        /// <summary>耳切法：把 XZ 平面上的简单多边形（凹/凸均可）三角化为按环顺序的索引三元组。</summary>
+        private static List<(int A, int B, int C)> EarClip(IList<YMVector3> poly)
+        {
+            int n = poly.Count;
+            var ring = new List<int>();
+            for (int i = 0; i < n; i++) ring.Add(i);
+            double area2 = 0;
+            for (int i = 0; i < n; i++)
+            {
+                var p = poly[i]; var q = poly[(i + 1) % n];
+                area2 += p.X * q.Z - q.X * p.Z;
+            }
+            bool ccw = area2 > 0;
+            var result = new List<(int, int, int)>();
+            int guard = 0;
+            while (ring.Count > 3 && guard++ < n * n + 16)
+            {
+                bool clipped = false;
+                for (int i = 0; i < ring.Count; i++)
+                {
+                    int a = ring[(i - 1 + ring.Count) % ring.Count];
+                    int b = ring[i];
+                    int c = ring[(i + 1) % ring.Count];
+                    var pa = poly[a]; var pb = poly[b]; var pc = poly[c];
+                    double cross = (pb.X - pa.X) * (pc.Z - pb.Z) - (pb.Z - pa.Z) * (pc.X - pb.X);
+                    if ((ccw ? cross : -cross) <= 1e-12) continue;
+                    bool blocked = false;
+                    for (int k = 0; k < ring.Count; k++)
+                    {
+                        int v = ring[k];
+                        if (v == a || v == b || v == c) continue;
+                        if (InsideTri(poly[v], pa, pb, pc)) { blocked = true; break; }
+                    }
+                    if (blocked) continue;
+                    result.Add((a, b, c));
+                    ring.RemoveAt(i);
+                    clipped = true;
+                    break;
+                }
+                if (!clipped) break;
+            }
+            if (ring.Count == 3) result.Add((ring[0], ring[1], ring[2]));
+            else for (int k = 1; k < ring.Count - 1; k++) result.Add((ring[0], ring[k], ring[k + 1]));
+            return result;
+        }
+
+        private static bool InsideTri(YMVector3 p, YMVector3 a, YMVector3 b, YMVector3 c)
+        {
+            double d1 = (b.X - a.X) * (p.Z - a.Z) - (b.Z - a.Z) * (p.X - a.X);
+            double d2 = (c.X - b.X) * (p.Z - b.Z) - (c.Z - b.Z) * (p.X - b.X);
+            double d3 = (a.X - c.X) * (p.Z - c.Z) - (a.Z - c.Z) * (p.X - c.X);
+            return (d1 >= -1e-12 && d2 >= -1e-12 && d3 >= -1e-12) ||
+                   (d1 <= 1e-12 && d2 <= 1e-12 && d3 <= 1e-12);
+        }
+
         /// <summary>凸多边形沿 +Y 挤出；底面扇形三角化。</summary>
         public static YMMesh Extrude(IList<YMVector3> polygon, double height)
         {
@@ -176,10 +231,13 @@ namespace YamaModel.Primitives
                 bottom[i] = m.AddVertex(polygon[i]);
                 top[i] = m.AddVertex(polygon[i] + new YMVector3(0, height, 0));
             }
-            for (int i = 1; i < n - 1; i++)
+            // 齿轮轮廓是凹多边形，顶点0 扇形三角化会生成多边形外的重叠三角形，
+            // 使后续 BSP-CSG 布尔得到非流形输出（CI 实测 boundary=48 / nonmanifold=85）。
+            // 改用耳切法（ear clipping）三角化任意简单多边形，凸/凹均正确。
+            foreach (var tri in EarClip(polygon))
             {
-                m.AddTriangle(bottom[0], bottom[i + 1], bottom[i]);
-                m.AddTriangle(top[0], top[i], top[i + 1]);
+                m.AddTriangle(bottom[tri.A], bottom[tri.C], bottom[tri.B]);
+                m.AddTriangle(top[tri.A], top[tri.B], top[tri.C]);
             }
             for (int i = 0; i < n; i++)
             {
