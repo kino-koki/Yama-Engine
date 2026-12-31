@@ -143,9 +143,12 @@ namespace YamaModel.Core
         {
             faces.Add(new Face(a, b, c)); faces.Add(new Face(a, d, b));
             faces.Add(new Face(b, d, c)); faces.Add(new Face(c, d, a));
-            // 统一朝外：以 d 为"内部参考点"翻转让 d 在每面背侧
+            // 统一朝外：内部参考点必须是四面体**重心**，不能用顶点 d。
+            // d 恰好落在含 d 的三个面上（Dot=0），无法判定这三面朝向，
+            // 会让 3 条边绕向不一致（CI 实测 sphere(1)|hull() 被水密检查拒绝）。
+            var interior = (p[a] + p[b] + p[c] + p[d]) * 0.25;
             for (int i = 0; i < faces.Count; i++)
-                if (Dot(faces[i], p, p[d]) > 0)
+                if (Dot(faces[i], p, interior) > 0)
                 {
                     var t = faces[i];
                     faces[i] = new Face(t.A, t.C, t.B);

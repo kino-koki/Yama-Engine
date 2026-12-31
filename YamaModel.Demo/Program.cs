@@ -279,6 +279,14 @@ namespace YamaModel.Demo
                     !YMValidator.Validate(res.Mesh).IsWatertight) { pipeOk = false; break; }
             }
             Check(pipeOk, "HR-26 mirror/array/hull/center pipe end-to-end watertight");
+            // HR-27：球面点集（含极点重复、近共面）凸包必须水密且绕向一致。
+            // 初始四面体若用顶点而非重心作内部参考，会产出 flipped=3 的非水密壳。
+            var sph = YMPipe.Eval("sphere(1)").Mesh!;
+            var sh = YMMeshOps.ConvexHull(sph);
+            var shr = YMValidator.Validate(sh);
+            Check(shr.IsWatertight && shr.FlippedPairs == 0 && shr.BoundaryEdges == 0 &&
+                  sh.Volume() >= sph.Volume() - 1e-6,
+                "HR-27 sphere-point convex hull is watertight with consistent winding");
         }
 
         // ---------- 轮 7：AI 管道 / 事务 / 语义选择器 / SDF / 端到端 ----------
