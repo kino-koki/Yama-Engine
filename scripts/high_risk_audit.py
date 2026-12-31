@@ -158,6 +158,8 @@ RULES = [
      "输入路由 fuzz 红队断言必须留在自检里"),
     ("require", "YamaModel/Core/YMOrientation.cs", "for (int start = 0; start < n; start++)",
      "多连通分量绕向传播不得回退（HR-M）"),
+    ("require", "YamaModel.Demo/Program.cs", "return _fails == 0 ? 0 : 1;",
+     "自检入口必须保留退出码（防诊断代码误删破坏 Main 结构）"),
 ]
 
 

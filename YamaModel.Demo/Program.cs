@@ -21,6 +21,20 @@ namespace YamaModel.Demo
         public static int Main(string[] args)
         {
             System.Console.WriteLine("=== YamaModel self-check ===");
+            Round5(args);
+            Round7();
+            Round8();
+            Round9();
+            Round10();
+            Round11();
+            Round12();
+            System.Console.WriteLine("checks=" + _checks + " failures=" + _fails);
+            return _fails == 0 ? 0 : 1;
+        }
+
+        // ---------- 轮 5：内核 / 原语 / 精确布尔 / 导出闭环 ----------
+        private static void Round5(string[] args)
+        {
             System.Console.WriteLine("-- iter5: kernel, primitives, exact boolean, I/O --");
             var box = YMPrimitives.Box(2, 2, 2);
             Check(box.TriangleCount == 12, "box has 12 triangles");
