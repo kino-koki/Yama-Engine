@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- YamaUI: 自研跨平台轻量 UI 框架。零 NuGet 依赖、零 WinUI/XAML 依赖，纯 BCL + net10.0。 -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>YamaUI</RootNamespace>
+    <AssemblyName>YamaUI</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Platforms>AnyCPU;x64</Platforms>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 内置建模内核：UI 视口、RHI 桥与编辑器共享同一份 YMMesh，无第三方包。 -->
+    <ProjectReference Include="..\YamaModel\YamaModel.csproj" />
+  </ItemGroup>
+</Project>

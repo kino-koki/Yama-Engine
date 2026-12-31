@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 无 GPU 冒烟自检：验证 YamaModel / YamaEngine / YamaUI 三方装配与数据布局。 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>YamaBridge.Smoke</AssemblyName>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\YamaModel.Bridge\YamaModel.Bridge.csproj" />
+  </ItemGroup>
+</Project>

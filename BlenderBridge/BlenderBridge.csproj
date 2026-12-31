@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- 原 UseWinUI=true / net10.0-windows... 已移除：桥接层不需要任何 UI 框架。 -->
   <PropertyGroup>
-    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Yama.BlenderBridge</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <UseWinUI>true</UseWinUI>
+    <Nullable>disable</Nullable>
   </PropertyGroup>
 </Project>

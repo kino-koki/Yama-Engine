@@ -53,6 +53,7 @@ internal static class Program
             "matrix" => MatrixCommand.Run(args),
             "cook" => CookCommand.Run(args),
             "scene" => SceneCommand.Run(args),
+            "model" => ModelCommand.Run(args),
             _ => Unknown(cmd)
         };
     }
@@ -245,6 +246,8 @@ internal static class Program
         Console.WriteLine("  matrix <路径> [--out <目录>]    全平台契约包 + 跨平台配置总账");
         Console.WriteLine("  cook <路径> --platform <平台> [--out <目录>]    确定性资产烘焙 + 依赖图清单");
         Console.WriteLine("  scene <路径> [--out <目录>]  场景 Save/Load 字段级 roundtrip 验收");
+        Console.WriteLine("  model <子命令>              内置 3D 建模内核：管道/水密性/STL/引擎网格资产");
+        Console.WriteLine("        inspect <脚本> / eval <脚本> --out <.stl> / engine <脚本> --out <.mesh.json> / convert <脚本> --out <.stl>");
         Console.WriteLine("  help                    显示本帮助");
     }
 }

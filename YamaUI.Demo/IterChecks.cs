@@ -1,0 +1,273 @@
+using YamaModel.Boolean;
+using YamaModel.Core;
+using YamaModel.Primitives;
+using YamaModel.Pipe;
+using YamaModel.Implicit;
+using YamaUI.Animation;
+using YamaUI.Controls;
+using YamaUI.Core;
+using YamaUI.Immediate;
+using YamaUI.Input;
+using YamaUI.Layout;
+using YamaUI.Modeling;
+using YamaUI.Platform;
+using YamaUI.Rendering;
+using YamaUI.Text;
+
+namespace YamaUI.Demo
+{
+    public static class IterChecks
+    {
+        private static int _checks;
+        private static int _fails;
+        private static void Check(bool ok, string what)
+        {
+            _checks++;
+            if (!ok) { _fails++; System.Console.WriteLine("  [FAIL] " + what); }
+        }
+
+        public static int RunAll()
+        {
+            _checks = 0; _fails = 0;
+            Round1(); Round2(); Round3(); Round4(); Round6(); Round7();
+            System.Console.WriteLine("iter-checks=" + _checks + " failures=" + _fails);
+            return _fails;
+        }
+
+        // ---------- 轮 1：渲染管线 ----------
+        private static void Round1()
+        {
+            System.Console.WriteLine("-- iter1: render pipeline --");
+            var vb = new UIVertexBuffer();
+            vb.AddQuad(new UIRect(0, 0, 10, 10), UIColor.White, new UIRect(0, 0, 1, 1));
+            Check(vb.Count == 6, "quad -> 6 vertices");
+            Check(vb.Get(1).X == 10f && vb.Get(5).V == 1f, "quad uv/pos layout");
+            vb.Clear(); Check(vb.Count == 0 && vb.Capacity >= 6, "vertex buffer reuse");
+
+            var list = new UIRenderList();
+            list.FillRect(new UIRect(0, 0, 10, 10), UIColor.FromRgb(255, 0, 0));
+            list.FillRect(new UIRect(20, 0, 10, 10), UIColor.FromRgb(0, 255, 0));
+            var cb = new UICommandBuffer();
+            new UIRenderBatcher().Compile(list, cb);
+            Check(cb.BatchCount == 1, "adjacent fills merged into 1 batch");
+            Check(cb.VertexCount == 12, "two quads -> 12 vertices");
+
+            list.Clear();
+            list.PushClip(new UIRect(0, 0, 100, 100));
+            list.FillRect(new UIRect(0, 0, 10, 10), UIColor.White);
+            list.PopClip();
+            list.DrawText("AB", new UIPoint(0, 0), UIColor.White, 7f);
+            new UIRenderBatcher().Compile(list, cb);
+            // 合批器按「连续同类型 + 同裁剪/透明度/纹理」合并：clip 切换不额外拆批，
+            // 文本两字形合为 1 批；共 2 批、18 顶点（渲染数据量断言保持不变）。
+            Check(cb.BatchCount == 2, "clip change + text -> 2 batches");
+            Check(cb.VertexCount == 6 + 12, "text emits one quad per glyph");
+
+            var rec = new UINullGpuRecorder();
+            var gpu = new UIGpuBackend(rec);
+            gpu.Begin(new UISize(200, 100));
+            gpu.Execute(list);
+            gpu.End();
+            Check(rec.Frames == 1 && rec.Batches == 2 && rec.Vertices == 18, "gpu recorder seam");
+
+            var dirty = new UIDirtyRects();
+            dirty.Add(new UIRect(0, 0, 10, 10));
+            dirty.Add(new UIRect(5, 5, 10, 10));
+            dirty.Merge();
+            Check(dirty.Count == 1 && System.Math.Abs(dirty.TotalArea() - 225f) < 0.01f, "dirty rect merge");
+            dirty.Clip(new UIRect(0, 0, 8, 8));
+            Check(System.Math.Abs(dirty.TotalArea() - 64f) < 0.01f, "dirty rect clip");
+
+            var atlas = new UIFontAtlas();
+            Check(atlas.Count == 1 && atlas.Default.Name == "YamaBitmap5x7", "font atlas default");
+            var g = atlas.Default.GetGlyph('A');
+            Check(g.UV.Width > 0f && g.UV.Right <= 1.0001f && g.Advance == 6f, "glyph uv metrics");
+            Check(atlas.ByTexture(1) == atlas.Default, "atlas texture lookup");
+        }
+
+        // ---------- 轮 2：数据密集控件与绑定 ----------
+        private static void Round2()
+        {
+            System.Console.WriteLine("-- iter2: data controls & binding --");
+            var lv = new UIListView { ItemHeight = 20f };
+            for (int i = 0; i < 1000; i++) lv.AddItem("item " + i);
+            lv.Measure(new UISize(300, 200));
+            lv.Arrange(new UIRect(0, 0, 300, 200));
+            Check(lv.VisibleCount <= 11, "virtualized list only lays out visible rows");
+            lv.ScrollTo(500);
+            Check(lv.FirstVisible == 500, "list scroll to index");
+
+            var model = new UIObservable();
+            model.Set("hp", 100);
+            int notified = 0;
+            var binding = new UIBinding(model, "hp", v => notified++);
+            Check(binding.IsAttached, "binding attached");
+            model.Set("hp", 80);
+            Check(notified == 1 && (int)model.Get("hp") == 80, "observable binding");
+
+            var tv = new UITreeView();
+            var root = new UITreeNode("Root");
+            root.Children.Add(new UITreeNode("Child"));
+            tv.Nodes.Add(root);
+            root.IsExpanded = true;
+            Check(tv.FlattenVisible().Count == 2, "tree expand flatten");
+
+            var grid = new UIDataGrid();
+            grid.Columns.Add(new UIGridColumn("Name", 120f));
+            grid.Columns.Add(new UIGridColumn("Size", 80f));
+            grid.AddRow(new string[] { "a", "10" });
+            grid.AddRow(new string[] { "b", "2" });
+            grid.SortBy(1, true); // 第二参数 ascending=true：数值 2 < 10
+            Check((string)grid.Rows[0].Cells[1] == "2", "data grid sort");
+        }
+
+        // ---------- 轮 3：即时模式前端 ----------
+        private static void Round3()
+        {
+            System.Console.WriteLine("-- iter3: immediate frontend --");
+            var im = new UIImmediate();
+            im.BeginFrame(new UISize(400, 300), new UIPoint(50, 43), true);
+            im.BeginPanel("Tools", new UIRect(0, 0, 200, 200));
+            bool clicked = im.Button("Apply");
+            Check(clicked, "immediate button click edge");
+            im.Slider("Exposure", 0.3f, 0f, 1f);
+            im.Text("FPS 60");
+            im.EndPanel();
+            var list = im.EndFrame();
+            Check(list.Count > 8, "immediate frame emits commands");
+            Check(im.WidgetCount > 0, "immediate widget ids stable");
+            im.BeginFrame(new UISize(400, 300), new UIPoint(50, 43), false);
+            im.BeginPanel("Tools", new UIRect(0, 0, 200, 200));
+            bool clicked2 = im.Button("Apply");
+            im.EndPanel();
+            im.EndFrame();
+            Check(!clicked2, "button click is one-frame edge");
+            Check(im.PeekState("Tools/Apply") != null, "widget state persisted across frames");
+        }
+
+        // ---------- 轮 4：平台/本地化/无障碍/收尾 ----------
+        private static void Round4()
+        {
+            System.Console.WriteLine("-- iter4: platform, i18n, a11y --");
+            var loc = new UILocalization("en");
+            loc.Set("en", "hello", "Hello");
+            Check(loc.Get("hello") == "Hello", "localization lookup");
+            Check(loc.Get("missing", "fallback") == "fallback", "localization fallback");
+            loc.CurrentCulture = "zh";
+            Check(loc.Get("hello") == "Hello", "localization culture fallback to default");
+
+            var a11y = new UIAccessibility();
+            var panel = new UIPanel();
+            a11y.Attach(panel, UIAccessibilityRole.Pane, "Scene outliner");
+            Check(a11y.Describe(panel).Contains("Scene outliner"), "a11y metadata");
+
+            var commands = new UICommandRegistry();
+            int fired = 0;
+            commands.Register("Save", new UIKeyEventArgs { Key = UIKey.S, Control = true }, () => fired++);
+            Check(commands.TryExecute(new UIKeyEventArgs { Key = UIKey.S, Control = true }) && fired == 1, "command shortcut");
+
+            var adapter = new UIPlatformEventAdapter();
+            Check(adapter.MapKey('a') == UIKey.A && adapter.MapKey('\r') == UIKey.Enter, "platform key mapping");
+            var trans = new UITransition(0f, 100f, 1.0, UIEaseKind.Linear);
+            trans.Tick(0.25);
+            Check(System.Math.Abs(trans.Value - 25f) < 0.01f && !trans.IsCompleted, "transition tick");
+            trans.Tick(1.0);
+            Check(trans.IsCompleted && System.Math.Abs(trans.Value - 100f) < 0.01f, "transition complete");
+
+            var eb = new UIEventBus();
+            int got = 0;
+            eb.Subscribe<UIValueEventArgs>("value", e => got++);
+            eb.Publish("value", new UIValueEventArgs { NewValue = 1 });
+            Check(got == 1, "event bus");
+        }
+
+        // ---------- 轮 6：内置建模内核与 UI/引擎接线 ----------
+        private static void Round6()
+        {
+            System.Console.WriteLine("-- iter6: 3D viewport, RHI bridge, model commands --");
+            var list = new UIRenderList();
+            list.FillTriangle(new UIPoint(0, 0), new UIPoint(10, 0), new UIPoint(0, 10), UIColor.White);
+            var sw = new UISoftwareBackend { ClearColor = UIColor.Black };
+            sw.Begin(new UISize(12, 12)); sw.Execute(list);
+            Check(sw.PixelsWritten > 30, "software backend fills triangle pixels");
+            var cb = new UICommandBuffer();
+            new UIRenderBatcher().Compile(list, cb);
+            Check(cb.VertexCount == 3 && cb.BatchCount == 1, "triangle compiles to 3 vertices / 1 batch");
+
+            var box = YMPrimitives.Box(2, 2, 2);
+            var cam = new YM3DCamera();
+            var vp = new UIRect(0, 0, 400, 300);
+            UIPoint center; double depth;
+            Check(cam.Project(YMVector3.Zero, vp, out center, out depth) && vp.Contains(center) && depth > 0, "camera projects origin");
+            cam.Orbit(1, 0.5); cam.Zoom(0.3); cam.Pan(2, 1);
+            Check(cam.Eye.DistanceTo(cam.Target) > 0, "camera orbit/zoom/pan");
+
+            var viewport = new UI3DViewport(YMBoolean.Subtract(box, YMPrimitives.Cylinder(0.6, 3, 24)));
+            viewport.Measure(new UISize(400, 300));
+            viewport.Arrange(vp);
+            var rl = new UIRenderList();
+            viewport.Render(rl);
+            Check(rl.Count > 100, "3D viewport emits draw commands");
+            int tris = 0;
+            foreach (var c in rl.Commands) if (c.Op == UIRenderOp.FillTriangle) tris++;
+            Check(tris > 0 && viewport.LastTriangleCount > 0, "3D viewport emits shaded triangles");
+
+            var buf = YamaRhiBridge.ToBuffers(box);
+            Check(buf.Positions.Length == box.VertexCount * 3 && buf.Indices.Length == box.TriangleCount * 3, "RHI buffers layout");
+            var sink = new YMNullMeshSink();
+            Check(YamaRhiBridge.Submit(box, sink) == box.TriangleCount * 3 && sink.SubmittedCount == 1, "RHI sink submit");
+
+            var doc = new UIModelDocument();
+            Check(doc.Add(box, "Box"), "document accepts watertight mesh");
+            var broken = box.Clone(); broken.Triangles.RemoveAt(0);
+            Check(!doc.Add(broken), "strict document rejects broken mesh");
+            Check(doc.ApplyBoolean(YMPrimitives.Cylinder(0.6, 3, 24), 1), "document boolean with rollback guard");
+            Check(doc.ExportStl().Length == 84 + doc.Active.TriangleCount * 50, "document STL export");
+            Check(doc.ExportObj().Contains("f "), "document OBJ export");
+            Check(doc.SubmitTo(sink) > 0 && sink.SubmittedCount == 2, "document -> RHI bridge");
+
+            var reg = new UICommandRegistry();
+            var view = new UI3DViewport(doc.Active);
+            UIModelCommands.Register(reg, doc, view, sink, "iter6_cmd.stl");
+            Check(reg.Count >= 6, "model command set registered");
+            Check(reg.TryExecute("Model.AddBox") && doc.Parts.Count == 2, "command adds box");
+            Check(reg.TryExecute(new UIKeyEventArgs { Key = UIKey.D, Control = true }), "shortcut triggers boolean");
+            Check(reg.TryExecute("Model.ExportStl") && System.IO.File.Exists("iter6_cmd.stl"), "command exports STL");
+        }
+
+        // ---------- 轮 7：AI 管道 / SDF / 端到端 ----------
+        private static void Round7()
+        {
+            System.Console.WriteLine("-- iter7: pipeline / implicit / end-to-end --");
+            var ws = new YMPipeWorkspace();
+            Check(ws.Eval("box(2,2,2) | diff(cylinder(0.6,3))"), "AI pipe builds solid");
+            var doc = new UIModelDocument();
+            Check(doc.Add(ws.Current.Clone(), "Pipe"), "pipe mesh enters UI document");
+            var viewport = new UI3DViewport(doc.Active);
+            viewport.Measure(new UISize(400, 300));
+            viewport.Arrange(new UIRect(0, 0, 400, 300));
+            var rl = new UIRenderList();
+            viewport.Render(rl);
+            Check(rl.Count > 100 && viewport.LastTriangleCount > 0, "pipe mesh rendered in 3D viewport");
+
+            var sdf = YMSurfaceNets.Generate(YMSdf.Sphere(1.0),
+                new YMVector3(-1.6, -1.6, -1.6), new YMVector3(1.6, 1.6, 1.6), 16);
+            Check(sdf.TriangleCount > 0, "SDF mesh generated");
+            var sdfView = new UI3DViewport(sdf);
+            sdfView.Measure(new UISize(400, 300));
+            sdfView.Arrange(new UIRect(0, 0, 400, 300));
+            var rl2 = new UIRenderList();
+            sdfView.Render(rl2);
+            Check(rl2.Count > 100, "SDF mesh rendered in viewport");
+
+            var reg = new UICommandRegistry();
+            var sink = new YMNullMeshSink();
+            UIModelCommands.Register(reg, doc, viewport, sink, "iter7_end.stl", ws,
+                "box(2,2,2) | diff(cylinder(0.6,3)) | export(\"iter7_pipe.stl\")");
+            Check(reg.TryExecute("Model.RunPipe") && doc.Parts.Count == 2, "Model.RunPipe command wired");
+            Check(System.IO.File.Exists("iter7_pipe.stl"), "pipe command exported STL");
+            Check(reg.TryExecute("Model.ExportStl") && System.IO.File.Exists("iter7_end.stl"), "end-to-end STL export");
+            Check(doc.SubmitTo(sink) > 0, "end-to-end RHI submit");
+        }
+    }
+}

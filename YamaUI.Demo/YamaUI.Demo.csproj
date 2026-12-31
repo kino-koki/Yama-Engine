@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 无窗口自检 + 离屏出图演示：证明框架不依赖任何 GPU/窗口/原生库也能完整工作。 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>YamaUI.Demo</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\YamaUI\YamaUI.csproj" />
+    <ProjectReference Include="..\YamaModel\YamaModel.csproj" />
+  </ItemGroup>
+</Project>

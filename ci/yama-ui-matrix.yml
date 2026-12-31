@@ -1,0 +1,177 @@
+name: Build & Verify (YamaUI multi-platform matrix)
+
+# 三平台落地矩阵（已应用到 .github/workflows/build.yml，本文件保持同步副本）。
+# 建模内核 / UI 自检 / CLI / xUnit / 无头引擎冒烟全部作为回归门禁。
+# 具备 workflow scope 的凭证于迭代 10 落地；此前仅能存于 ci/ 下待应用。
+
+on:
+  push:
+    branches: [main, master, develop, 'feat/**']
+  pull_request:
+    branches: [main, master, develop]
+
+jobs:
+  build:
+    name: Build + Test + UI Self-check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # macOS 最新 runner 为 arm64：x64 PlatformTarget 的程序集需 Rosetta，否则进程 SIGABRT(134)。
+          - os: windows-2022
+            platform: x64
+          - os: ubuntu-latest
+            platform: x64
+          - os: macos-latest
+            platform: AnyCPU
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: |
+          dotnet restore YamaModel.Bridge/YamaModel.Bridge.csproj
+          dotnet restore YamaBridge.Smoke/YamaBridge.Smoke.csproj
+          dotnet restore YamaModel/YamaModel.csproj
+          dotnet restore YamaModel.Demo/YamaModel.Demo.csproj
+          dotnet restore YamaUI/YamaUI.csproj
+          dotnet restore YamaUI.Demo/YamaUI.Demo.csproj
+          dotnet restore YamaEditor/YamaEditor.csproj
+          dotnet restore YamaEngine/YamaEngine.csproj
+          dotnet restore YamaEngine.Tests/YamaEngine.Tests.csproj
+          dotnet restore YamaCLI/YamaCLI.csproj
+      - name: Build (Debug | -warnaserror)
+        run: |
+          dotnet build YamaModel/YamaModel.csproj -c Debug --no-restore -warnaserror
+          dotnet build YamaModel.Demo/YamaModel.Demo.csproj -c Debug --no-restore -warnaserror
+          dotnet build YamaUI/YamaUI.csproj -c Debug --no-restore -warnaserror
+          dotnet build YamaUI.Demo/YamaUI.Demo.csproj -c Debug --no-restore -warnaserror
+          dotnet build YamaEditor/YamaEditor.csproj -c Debug --no-restore -warnaserror
+          dotnet build YamaEngine/YamaEngine.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-restore -warnaserror
+          dotnet build YamaModel.Bridge/YamaModel.Bridge.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-restore -warnaserror
+          dotnet build YamaBridge.Smoke/YamaBridge.Smoke.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-restore -warnaserror
+          dotnet build YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-restore -warnaserror
+          dotnet build YamaCLI/YamaCLI.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-restore -warnaserror
+      - name: YamaModel/Engine/UI bridge smoke (no GPU, regression gate)
+        shell: pwsh
+        run: |
+          $out = & dotnet run --project YamaBridge.Smoke/YamaBridge.Smoke.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-build 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) {
+            $msg = ($out -replace "`r?`n", " ").Trim()
+            if ($msg.Length -gt 800) { $msg = $msg.Substring(0, 800) }
+            Write-Host "::error file=YamaBridge.Smoke/Program.cs,line=1::YamaModel/Engine/UI bridge smoke (no GPU, regression gate) failed ($LASTEXITCODE) :: $msg"
+            exit 1
+          }
+      - name: yama model CLI (pipe -> STL / engine asset / roundtrip, regression gate)
+        shell: pwsh
+        run: |
+          $pipe = 'box(2,2,2) | diff(cylinder(0.6,3))'
+          $cases = @(
+            @('inspect', $pipe),
+            @('eval', $pipe, '--out', 'yama_cli_part.stl'),
+            @('engine', $pipe, '--out', 'yama_cli_part.mesh.json'),
+            @('convert', $pipe, '--out', 'yama_cli_roundtrip.stl')
+          )
+          $fails = 0
+          foreach ($c in $cases) {
+            $label = "model " + ($c -join ' ')
+            Write-Host "::group::$label"
+            $out = & dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model @c 2>&1 | Out-String
+            Write-Host $out
+            if ($LASTEXITCODE -ne 0) {
+              $fails++
+              $msg = ($out -replace "`r?`n", " ").Trim()
+              if ($msg.Length -gt 600) { $msg = $msg.Substring(0, 600) }
+              Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::CLI failed ($LASTEXITCODE): $label :: $msg"
+            }
+            Write-Host "::endgroup::"
+          }
+          if ($fails -gt 0) { exit 1 }
+      - name: YamaModel self-check (kernel, boolean, pipe, SDF, regression gate)
+        shell: pwsh
+        run: |
+          $out = & dotnet run --project YamaModel.Demo/YamaModel.Demo.csproj -c Debug --no-build -- yama_model.stl 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) {
+            $msg = ($out -replace "`r?`n", " ").Trim()
+            if ($msg.Length -gt 800) { $msg = $msg.Substring(0, 800) }
+            Write-Host "::error file=YamaModel.Demo/Program.cs,line=1::YamaModel self-check (kernel, boolean, pipe, SDF, regression gate) failed ($LASTEXITCODE) :: $msg"
+            exit 1
+          }
+      - name: YamaUI self-check (7 iterations, regression gate)
+        shell: pwsh
+        run: |
+          $out = & dotnet run --project YamaUI.Demo/YamaUI.Demo.csproj -c Debug --no-build -- yama_ui_demo.ppm 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) {
+            $msg = ($out -replace "`r?`n", " ").Trim()
+            if ($msg.Length -gt 800) { $msg = $msg.Substring(0, 800) }
+            Write-Host "::error file=YamaUI.Demo/Program.cs,line=1::YamaUI self-check (7 iterations, regression gate) failed ($LASTEXITCODE) :: $msg"
+            exit 1
+          }
+      - name: Editor shell smoke
+        shell: pwsh
+        run: |
+          $out = & dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- 3 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) {
+            $msg = ($out -replace "`r?`n", " ").Trim()
+            if ($msg.Length -gt 800) { $msg = $msg.Substring(0, 800) }
+            Write-Host "::error file=YamaEditor/Program.cs,line=1::Editor shell smoke failed ($LASTEXITCODE) :: $msg"
+            exit 1
+          }
+      - name: Test (xUnit suite, regression gate)
+        shell: pwsh
+        run: |
+          $out = & dotnet test YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-build --logger trx --results-directory TestResults 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) {
+            $msg = ($out -replace "`r?`n", " ").Trim()
+            if ($msg.Length -gt 800) { $msg = $msg.Substring(0, 800) }
+            Write-Host "::error file=YamaEngine.Tests/XunitAdapter.cs,line=1::Test (xUnit suite, regression gate) failed ($LASTEXITCODE) :: $msg"
+            exit 1
+          }
+      - name: Report xUnit failures (annotations)
+        if: always()
+        shell: pwsh
+        run: |
+          $trx = Get-ChildItem TestResults -Filter *.trx -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($trx) {
+            [xml]$x = Get-Content $trx.FullName
+            $ns = New-Object System.Xml.XmlNamespaceManager($x.NameTable)
+            $ns.AddNamespace("t", "http://microsoft.com/schemas/VisualStudio/TeamTest/2010")
+            $failed = $x.SelectNodes("//t:UnitTestResult[@outcome='Failed']", $ns)
+            foreach ($f in $failed) {
+              $m = $f.SelectSingleNode("t:Output/t:ErrorInfo/t:Message", $ns)
+              $s = if ($m) { $m.InnerText } else { "" }
+              $s = ($s -replace "`r?`n", " ").Trim()
+              Write-Host "::error file=YamaEngine.Tests/YamaModelIntegrationTests.cs,line=1::FAILED $($f.testName): $s"
+            }
+            Write-Host "xUnit failed cases: $($failed.Count)"
+          }
+      - name: Headless Engine Smoke (regression gate)
+        shell: pwsh
+        run: |
+          $out = & dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- smoke 60 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) {
+            $msg = ($out -replace "`r?`n", " ").Trim()
+            if ($msg.Length -gt 800) { $msg = $msg.Substring(0, 800) }
+            Write-Host "::error file=YamaCLI/Program.cs,line=1::Headless Engine Smoke (regression gate) failed ($LASTEXITCODE) :: $msg"
+            exit 1
+          }
+      - name: Upload build artifacts
+        if: always() && matrix.os == 'windows-2022'
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: artifacts/
+      - name: Upload test results
+        if: always() && matrix.os == 'windows-2022'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/
