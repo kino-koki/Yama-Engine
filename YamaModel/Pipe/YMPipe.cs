@@ -181,6 +181,16 @@ namespace YamaModel.Pipe
                     return YMMeshOps.LinearArray(cur, n, YMPipeParser.Vec(step, new YMVector3(2, 0, 0)));
                 }
                 case "hull": return YMMeshOps.ConvexHull(cur);
+                case "chamfer":
+                {
+                    double a = cmd.Args.Count > 0 ? YMPipeParser.Num(cmd.Args[0]) : 0.2;
+                    return YMMeshOps2.Chamfer(cur, a);
+                }
+                case "shell":
+                {
+                    double t = cmd.Args.Count > 0 ? YMPipeParser.Num(cmd.Args[0]) : 0.3;
+                    return YMMeshOps2.Shell(cur, t);
+                }
                 case "center": return YMMeshOps.Center(cur);
                 case "validate": return cur;
                 default: throw new System.InvalidOperationException("unknown pipe command: " + cmd.Name);

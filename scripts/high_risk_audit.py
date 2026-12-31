@@ -128,6 +128,16 @@ RULES = [
      "凸包初始四面体必须用重心作内部参考（HR-H 修复不得回退）"),
     ("require", "YamaModel.Demo/Program.cs", "HR-27 sphere-point convex hull",
      "球面点集凸包回归断言必须留在自检里"),
+    ("require", "YamaModel/Core/YMMeshOps2.cs", "Chamfer(YMMesh mesh, double amount)",
+     "凸体边倒角算子不得回退"),
+    ("require", "YamaModel/Core/YMMeshOps2.cs", "Shell(YMMesh mesh, double thickness",
+     "SDF 抽壳算子不得回退"),
+    ("require", "YamaModel/Pipe/YMPipe.cs", "case \"chamfer\"",
+     "管道必须接入 chamfer 算子"),
+    ("require", ".github/workflows/build.yml", "box(2,2,2) | chamfer(0.25)",
+     "CLI 门禁必须覆盖倒角算子"),
+    ("require", "YamaUI.Demo/IterChecks.cs", "HR-33 120 fuzz frames",
+     "确定性 fuzz 红队断言必须留在自检里"),
 ]
 
 

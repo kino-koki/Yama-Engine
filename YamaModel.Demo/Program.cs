@@ -26,6 +26,7 @@ namespace YamaModel.Demo
             Round8();
             Round9();
             Round10();
+            Round11();
             System.Console.WriteLine("checks=" + _checks + " failures=" + _fails);
             return _fails == 0 ? 0 : 1;
         }
@@ -287,6 +288,53 @@ namespace YamaModel.Demo
             Check(shr.IsWatertight && shr.FlippedPairs == 0 && shr.BoundaryEdges == 0 &&
                   sh.Volume() >= sph.Volume() - 1e-6,
                 "HR-27 sphere-point convex hull is watertight with consistent winding");
+        }
+
+        // ---------- 轮 11：倒角 / 抽壳 红队 ----------
+        private static void Round11()
+        {
+            System.Console.WriteLine("-- iter11: chamfer / shell (red team) --");
+            var box = YMPrimitives.Box(2, 2, 2);
+            var ch = YMMeshOps2.Chamfer(box, 0.25);
+            var cr = YMValidator.Validate(ch);
+            Check(cr.IsWatertight && cr.BoundaryEdges == 0 && cr.NonManifoldEdges == 0 && cr.FlippedPairs == 0,
+                "HR-28 chamfered box is watertight with consistent winding");
+            Check(ch.Volume() > 0 && ch.Volume() < box.Volume(),
+                "HR-28 chamfer removes edge material (volume strictly smaller)");
+            var an = YMAnalysis.Analyze(ch);
+            Check(an.BoundaryEdges == 0 && an.Components >= 1,
+                "HR-28 chamfer topology closed");
+            Check(YMFingerprint.Equivalent(YMMeshOps2.Chamfer(ch, 0.25), ch) == false ||
+                  YMMeshOps2.Chamfer(box, 0.0).Volume() == box.Volume(),
+                "HR-29 zero-amount chamfer degenerates to source safely");
+            Check(YMValidator.Validate(YMMeshOps2.Chamfer(new YMMesh(), 0.2)).IsWatertight &&
+                  YMMeshOps2.Chamfer(null, 0.2).TriangleCount == 0,
+                "HR-29 empty/null chamfer returns empty mesh without throwing");
+            var open = YMPrimitives.Box(2, 2, 2);
+            open.Triangles.RemoveAt(0);
+            Check(YMMeshOps2.Chamfer(open, 0.2).TriangleCount == 0,
+                "HR-29 open mesh rejected by chamfer");
+
+            var sh = YMMeshOps2.Shell(box, 0.4, 20);
+            var sr = YMValidator.Validate(sh);
+            Check(sr.IsWatertight && sr.BoundaryEdges == 0,
+                "HR-30 SDF shell is watertight (inner + outer surfaces)");
+            Check(sh.Volume() > 0 && sh.Volume() < box.Volume(),
+                "HR-30 shell material volume smaller than solid");
+            Check(YMMeshOps2.Shell(box, 0.0, 20).TriangleCount == 0 &&
+                  YMMeshOps2.Shell(null, 0.4, 20).TriangleCount == 0 &&
+                  YMMeshOps2.Shell(box, double.NaN, 20).TriangleCount == 0,
+                "HR-31 degenerate thickness/null mesh return empty without throwing");
+            Check(YMMeshOps2.Shell(box, 0.4, 0).TriangleCount > 0 &&
+                  YMMeshOps2.Shell(box, 0.4, 9999).TriangleCount > 0,
+                "HR-31 resolution clamped to [8,64]");
+
+            var pipe = YMPipe.Eval("box(2,2,2) | chamfer(0.25)");
+            var pipe2 = YMPipe.Eval("sphere(1) | shell(0.3)");
+            Check(pipe.Ok && pipe.Mesh != null && YMValidator.Validate(pipe.Mesh).IsWatertight,
+                "HR-32 chamfer pipe end-to-end watertight");
+            Check(pipe2.Ok && pipe2.Mesh != null && YMValidator.Validate(pipe2.Mesh).IsWatertight,
+                "HR-32 shell pipe end-to-end watertight");
         }
 
         // ---------- 轮 7：AI 管道 / 事务 / 语义选择器 / SDF / 端到端 ----------

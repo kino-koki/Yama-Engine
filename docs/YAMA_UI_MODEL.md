@@ -30,6 +30,7 @@
   ScrollViewer、ListBox、ListView（虚拟化）、TreeView、DataGrid、PropertyGrid、TabControl、MenuBar、
   Image、Splitter、Canvas、ToolTip、UI3DViewport
 - **即时模式**：`UIImmediate` + ID 栈路径，与保留模式共用同一命令流/后端，可一帧混用
+- **进阶建模算子**：`YMMeshOps2` 凸体边倒角（半空间交）与任意闭合网格 SDF 抽壳（对偶轮廓等值面），管道 `chamfer/shell` 接入；退化/非凸/非有限输入由红队断言守护
 - **建模算子**：`YMMeshOps` 镜像 / 线性阵列 / 居中 / 增量式 3D 凸包，管道 `mirror/array/hull/center` 端到端接入；畸形与退化输入经红队断言守护
 - **内容指纹 / 操作日志**：`YMFingerprint`（规范化几何 SHA256，几何等价判定）与 `YMPipeLog`（可复现脚本序列 + 逐步重放指纹校验），供 AI 迭代与结果复现
 - **帧录制/回放**：`UIFrameReplay`（JSON 录制 / 字节保真回放 / Describe 统计串），`yama ui frame / replay / diff` 为 CLI 出口（JSON 录制、离线 PPM 出图、命令流差分），可离线诊断

@@ -29,7 +29,7 @@ namespace YamaUI.Demo
         public static int RunAll()
         {
             _checks = 0; _fails = 0;
-            Round1(); Round2(); Round3(); Round4(); Round6(); Round7(); Round8(); Round9(); Round10();
+            Round1(); Round2(); Round3(); Round4(); Round6(); Round7(); Round8(); Round9(); Round10(); Round11();
             System.Console.WriteLine("iter-checks=" + _checks + " failures=" + _fails);
             return _fails;
         }
@@ -162,6 +162,70 @@ namespace YamaUI.Demo
                 "HR-17 frame diff detects the added DrawText command");
             Check(!UIFrameReplay.Diff(a, a).Changed && !UIFrameReplay.Diff("bad", b).Valid,
                 "HR-17 identical frames unchanged / malformed diff rejected");
+        }
+
+        // ---------- 轮 11：确定性 fuzz 红队（命令流 / 帧录制 / 出图） ----------
+        private static void Round11()
+        {
+            System.Console.WriteLine("-- iter11: deterministic fuzz (red team) --");
+            uint seed = 0x1234567u;
+            System.Func<int> next = () => { seed = seed * 1664525u + 1013904223u; return (int)((seed >> 16) & 0x7FFF); };
+            // HR-33：随机命令流（含极端值 / 非有限值）不得让录制、回放或离线出图抛异常
+            bool safe = true; int frames = 0;
+            for (int f = 0; f < 120 && safe; f++)
+            {
+                var list = new UIRenderList();
+                int n = 6 + next() % 24;
+                for (int i = 0; i < n; i++)
+                {
+                    int op = next() % 10;
+                    float x = (float)(next() % 400 - 100), y = (float)(next() % 300 - 80);
+                    float w = (float)(next() % 90), h = (float)(next() % 70);
+                    switch (op)
+                    {
+                        case 0: list.PushClip(new UIRect(x, y, w, h)); break;
+                        case 1: list.PopClip(); break;
+                        case 2: list.PushOpacity((float)(next() % 100) / 100f); break;
+                        case 3: list.PopOpacity(); break;
+                        case 4: list.FillRect(new UIRect(x, y, w, h), UIColor.White); break;
+                        case 5: list.DrawText("fuzz", new UIPoint(x, y), UIColor.White, 7f); break;
+                        case 6: list.FillTriangle(new UIPoint(x, y), new UIPoint(x + w, y), new UIPoint(x, y + h), UIColor.White); break;
+                        case 7: list.DrawLine(new UIPoint(x, y), new UIPoint(x + w, y + h), UIColor.White); break;
+                        case 8: list.FillRoundedRect(new UIRect(x, y, w, h), UIColor.White, (float)(next() % 20)); break;
+                        default: list.DrawImage(next() % 4, new UIRect(x, y, w, h), new UIRect(0, 0, 1, 1), UIColor.White); break;
+                    }
+                }
+                try
+                {
+                    string json = UIFrameReplay.Capture(list);
+                    if (!UIFrameReplay.TryReplay(json, out var back)) { safe = false; break; }
+                    if (UIFrameReplay.Capture(back) != json) { safe = false; break; }
+                    byte[] ppm = UIFrameReplay.RenderToPpm(json, 64, 48);
+                    if (ppm.Length == 0 || ppm[0] != (byte)'P') { safe = false; break; }
+                    var d = UIFrameReplay.Diff(json, json);
+                    if (!d.Valid || d.Changed) { safe = false; break; }
+                    frames++;
+                }
+                catch (System.Exception) { safe = false; break; }
+            }
+            Check(safe && frames == 120, "HR-33 120 fuzz frames: capture/replay/render/diff all safe");
+
+            // HR-34：非有限数值命令不得污染 JSON 帧（NaN/Infinity 必须被净化而非抛异常）
+            bool finiteSafe = false;
+            try
+            {
+                var bad = new UIRenderList();
+                bad.FillRect(new UIRect(float.NaN, 0, 10, 10), UIColor.White);
+                bad.DrawLine(new UIPoint(0, 0), new UIPoint(float.PositiveInfinity, 1), UIColor.White);
+                bad.PushOpacity(float.NaN);
+                bad.PopOpacity();
+                string j = UIFrameReplay.Capture(bad);
+                finiteSafe = UIFrameReplay.TryReplay(j, out var b2) &&
+                             UIFrameReplay.Capture(b2) == j &&
+                             !j.Contains("NaN") && !j.Contains("Infinity");
+            }
+            catch (System.Exception) { finiteSafe = false; }
+            Check(finiteSafe, "HR-34 non-finite command fields sanitized into finite frame JSON");
         }
 
         // ---------- 轮 1：渲染管线 ----------

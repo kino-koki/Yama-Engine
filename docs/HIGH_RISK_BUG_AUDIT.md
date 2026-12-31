@@ -45,7 +45,7 @@
 
 ## 四、持续化：静态守卫
 
-`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 56 条）：
+`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 61 条）：
 
 - **危险模式黑名单**：已修复实现不得回退（如 Pop 分支重新出现 `_hasClip = false` / `_opacity = 1f`、
   合批器重新出现无保护的 `size / font.NominalSize`、BSP 输入失去退化面过滤）。
@@ -60,6 +60,10 @@
 - 本轮是「红队断言 + 静态模式守卫」，不是形式化验证；未覆盖的是
   **自交实体的 BSP 行为**与 **L4 证据包归档**（不是 GPU 渲染本身——Vulkan 三角形早已真机出图，
   见 `docs/GPU_RENDERING_STATUS.md`）。
+- r21 新增 `YMMeshOps2`（凸体边倒角 / SDF 抽壳）与管道 `chamfer/shell`，
+  并引入 `YamaUI.Demo` 确定性 fuzz 红队（120 帧随机命令流 + 非有限数值注入，HR-33/34）；
+  门禁 20 命令 / 18 产物，守卫 61 条。倒角仅适用于凸闭合网格，抽壳是等值面近似
+  （不保留原拓扑），这两条精度边界是设计而非缺陷，不得被文档夸大成精确 B-rep。
 - r20 `1392b57f` 三平台一致红灯：`model eval "sphere(1) | hull()"` 报
   "rejected by watertight check after hull"（HR-H）。Python 复现算法定位到
   初始四面体用顶点 d 作内部参考点时 flipped=3，改用重心后 flipped=0、体积
