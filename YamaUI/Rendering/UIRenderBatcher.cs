@@ -21,6 +21,10 @@ namespace YamaUI.Rendering
         private UIRect _clip = new UIRect(0f, 0f, 0f, 0f);
         private bool _hasClip;
         private float _opacity = 1f;
+        // 与 UISoftwareBackend 一致：Pop 必须恢复父状态，而不是清空/重置为 1。
+        // 否则 GPU 录制路径在嵌套裁剪/半透明层叠时会丢裁剪域与透明度。
+        private readonly List<UIRect> _clipStack = new List<UIRect>();
+        private readonly List<float> _opacityStack = new List<float>();
         private UIBatch _current;
         private bool _open;
 
@@ -30,19 +34,33 @@ namespace YamaUI.Rendering
             target.Clear();
             _clip = new UIRect(0f, 0f, 0f, 0f); _hasClip = false;
             _opacity = 1f; _open = false;
+            _clipStack.Clear(); _opacityStack.Clear();
             int merged = 0;
             foreach (var c in list.Commands)
             {
                 switch (c.Op)
                 {
                     case UIRenderOp.PushClip:
+                        _clipStack.Add(_clip);
                         _clip = _hasClip ? _clip.Intersect(c.Rect) : c.Rect; _hasClip = true; break;
                     case UIRenderOp.PopClip:
-                        _hasClip = false; _clip = new UIRect(0f, 0f, 0f, 0f); break;
+                        if (_clipStack.Count > 0)
+                        {
+                            _clip = _clipStack[_clipStack.Count - 1];
+                            _clipStack.RemoveAt(_clipStack.Count - 1);
+                            _hasClip = _clipStack.Count > 0 || _clip.Width > 0f;
+                        }
+                        break;
                     case UIRenderOp.PushOpacity:
+                        _opacityStack.Add(_opacity);
                         _opacity = UIAlignment.Clamp(_opacity * c.Opacity, 0f, 1f); break;
                     case UIRenderOp.PopOpacity:
-                        _opacity = 1f; break;
+                        if (_opacityStack.Count > 0)
+                        {
+                            _opacity = _opacityStack[_opacityStack.Count - 1];
+                            _opacityStack.RemoveAt(_opacityStack.Count - 1);
+                        }
+                        break;
                     case UIRenderOp.DrawText:
                         EmitText(c, target, ref merged); break;
                     case UIRenderOp.DrawImage:
@@ -142,8 +160,13 @@ namespace YamaUI.Rendering
                 { provider = new UIBitmapFontProvider(c.Font); _providers[c.Font] = provider; }
                 font = provider;
             }
-            float size = c.FontSize <= 0f ? font.NominalSize : c.FontSize;
-            float scale = size / font.NominalSize;
+            // 自定义 IUIFontProvider 可能给出 0/NaN 的 NominalSize：直接相除会产出
+            // Infinity 顶点坐标，污染 GPU 顶点缓冲（HR-3）。做有限性防护并退化为 1:1。
+            float nominal = font.NominalSize;
+            float size = c.FontSize <= 0f ? nominal : c.FontSize;
+            if (!(nominal > 1e-6f) || float.IsNaN(size) || float.IsInfinity(size)) nominal = 7f;
+            float scale = (float.IsNaN(nominal) || float.IsInfinity(nominal)) ? 1f : size / nominal;
+            if (!(scale > 0f) || float.IsNaN(scale) || float.IsInfinity(scale)) scale = 1f;
             float advance = font.Advance * scale;
             float x = c.A.X;
             if ((c.Flags & UITextFlags.Center) != 0) x -= font.Measure(c.Text) * scale * 0.5f;
