@@ -17,7 +17,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, ubuntu-latest, macos-latest]
+        include:
+          # macOS 最新 runner 为 arm64：x64 PlatformTarget 的程序集需 Rosetta，否则进程 SIGABRT(134)。
+          - os: windows-2022
+            platform: x64
+          - os: ubuntu-latest
+            platform: x64
+          - os: macos-latest
+            platform: AnyCPU
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -42,19 +49,32 @@ jobs:
           dotnet build YamaUI/YamaUI.csproj -c Debug --no-restore -warnaserror
           dotnet build YamaUI.Demo/YamaUI.Demo.csproj -c Debug --no-restore -warnaserror
           dotnet build YamaEditor/YamaEditor.csproj -c Debug --no-restore -warnaserror
-          dotnet build YamaEngine/YamaEngine.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
-          dotnet build YamaModel.Bridge/YamaModel.Bridge.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
-          dotnet build YamaBridge.Smoke/YamaBridge.Smoke.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
-          dotnet build YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
-          dotnet build YamaCLI/YamaCLI.csproj -c Debug -p:Platform=x64 --no-restore -warnaserror
+          dotnet build YamaEngine/YamaEngine.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-restore -warnaserror
+          dotnet build YamaModel.Bridge/YamaModel.Bridge.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-restore -warnaserror
+          dotnet build YamaBridge.Smoke/YamaBridge.Smoke.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-restore -warnaserror
+          dotnet build YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-restore -warnaserror
+          dotnet build YamaCLI/YamaCLI.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-restore -warnaserror
       - name: YamaModel/Engine/UI bridge smoke (no GPU, regression gate)
-        run: dotnet run --project YamaBridge.Smoke/YamaBridge.Smoke.csproj -c Debug -p:Platform=x64 --no-build
+        run: dotnet run --project YamaBridge.Smoke/YamaBridge.Smoke.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-build
       - name: yama model CLI (pipe -> STL / engine asset / roundtrip, regression gate)
+        shell: pwsh
         run: |
-          dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model inspect "box(2,2,2) | diff(cylinder(0.6,3))"
-          dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model eval "box(2,2,2) | diff(cylinder(0.6,3))" --out yama_cli_part.stl
-          dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model engine "box(2,2,2) | diff(cylinder(0.6,3))" --out yama_cli_part.mesh.json
-          dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model convert "box(2,2,2) | diff(cylinder(0.6,3))" --out yama_cli_roundtrip.stl
+          $pipe = 'box(2,2,2) | diff(cylinder(0.6,3))'
+          $cases = @(
+            @('inspect', $pipe),
+            @('eval', $pipe, '--out', 'yama_cli_part.stl'),
+            @('engine', $pipe, '--out', 'yama_cli_part.mesh.json'),
+            @('convert', $pipe, '--out', 'yama_cli_roundtrip.stl')
+          )
+          $fails = 0
+          foreach ($c in $cases) {
+            $label = "model " + ($c -join ' ')
+            Write-Host "::group::$label"
+            & dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model @c
+            if ($LASTEXITCODE -ne 0) { $fails++; Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::CLI failed ($LASTEXITCODE): $label" }
+            Write-Host "::endgroup::"
+          }
+          if ($fails -gt 0) { exit 1 }
       - name: YamaModel self-check (kernel, boolean, pipe, SDF, regression gate)
         run: dotnet run --project YamaModel.Demo/YamaModel.Demo.csproj -c Debug --no-build -- yama_model.stl
       - name: YamaUI self-check (7 iterations, regression gate)
@@ -62,7 +82,7 @@ jobs:
       - name: Editor shell smoke
         run: dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- 3
       - name: Test (xUnit suite, regression gate)
-        run: dotnet test YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=x64 --no-build --logger trx --results-directory TestResults
+        run: dotnet test YamaEngine.Tests/YamaEngine.Tests.csproj -c Debug -p:Platform=${{ matrix.platform }} --no-build --logger trx --results-directory TestResults
       - name: Report xUnit failures (annotations)
         if: always()
         shell: pwsh
