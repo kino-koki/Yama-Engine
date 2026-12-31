@@ -133,6 +133,41 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.True(rep.JsonChunkLength % 4 == 0 && rep.BinChunkLength % 4 == 0);
     }
 
+    public static void CheckYamaModel3mfExport()
+    {
+        var mesh = YMBoolean.Subtract(YMPrimitives.Box(2, 2, 2), YMPrimitives.Cylinder(0.6, 3.0, 24));
+        var data = YM3mf.To3mf(mesh);
+        var rep = YM3mf.Inspect(data);
+        Xunit.Assert.True(rep.Valid, "3MF OPC + mesh structure must be valid");
+        Xunit.Assert.Equal(mesh.TriangleCount, rep.TriangleCount);
+        Xunit.Assert.Equal(mesh.VertexCount, rep.VertexCount);
+        Near(rep.Volume, mesh.Volume(), 1e-3, "3MF round-trip volume");
+        Xunit.Assert.True(rep.Validation.IsWatertight);
+        Xunit.Assert.Equal("millimeter", rep.Unit);
+        Xunit.Assert.Equal(3, rep.Entries.Length);
+        Xunit.Assert.Equal(1, rep.BuildItems);
+    }
+
+    public static void CheckYamaModelAnalysis()
+    {
+        var box = YMPrimitives.Box(2, 2, 2);
+        var r = YMAnalysis.Analyze(box);
+        Xunit.Assert.Equal(8, r.Vertices);
+        Xunit.Assert.Equal(12, r.Triangles);
+        Xunit.Assert.Equal(18, r.Edges);
+        Xunit.Assert.Equal(2, r.EulerCharacteristic);
+        Xunit.Assert.Equal(0, r.Genus);
+        Xunit.Assert.Equal(0, r.BoundaryEdges);
+        Xunit.Assert.Equal(1, r.Components);
+        Near(r.Volume, 8.0, 1e-9, "analysis volume");
+        Near(r.SurfaceArea, 24.0, 1e-9, "analysis surface area");
+        Near(r.VolumeCentroid.X, 0.0, 1e-9, "analysis centroid");
+        Xunit.Assert.Contains("genus=0", YMAnalysis.Describe(box));
+        var cleaned = YMRepair.Clean(box);
+        Xunit.Assert.True(YMValidator.Validate(cleaned).IsWatertight);
+        Xunit.Assert.Equal(box.TriangleCount, cleaned.TriangleCount);
+    }
+
     // ── AI 管道 / 事务 / 选择器 ──────────────────────────────────
     public static void CheckYamaModelPipeBuildsSolid()
     {
@@ -241,6 +276,8 @@ public static class YamaModelIntegrationTests
             ("BooleanWatertight", CheckYamaModelBooleanWatertight),
             ("StlRoundTrip", CheckYamaModelStlRoundTrip),
             ("GlbExport", CheckYamaModelGlbExport),
+            ("3mfExport", CheckYamaModel3mfExport),
+            ("Analysis", CheckYamaModelAnalysis),
             ("TextExports", CheckYamaModelTextExports),
             ("PipeBuildsSolid", CheckYamaModelPipeBuildsSolid),
             ("TransactionRollback", CheckYamaModelTransactionRollback),

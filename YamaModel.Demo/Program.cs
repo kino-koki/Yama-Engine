@@ -83,6 +83,30 @@ namespace YamaModel.Demo
                 "GLB glTF 2.0 triangle primitive + 4-byte chunk alignment");
             System.IO.File.WriteAllBytes("yama_model_demo.glb", glb);
 
+            // 3MF 核心规范导出 / 回读：OPC 结构 + 水密几何 + 体积
+            var mf = YM3mf.To3mf(cut);
+            var m3 = YM3mf.Inspect(mf);
+            Check(m3.Valid && m3.TriangleCount == cut.TriangleCount && m3.VertexCount == cut.VertexCount,
+                "3MF export/import OPC + mesh");
+            Check(Near(m3.Volume, cut.Volume(), 1e-3) && m3.Validation.IsWatertight,
+                "3MF round-trip volume / watertight");
+            System.IO.File.WriteAllBytes("yama_model_demo.3mf", mf);
+
+            // 几何观察面：拓扑不变量、质心、包围球、退化面统计
+            var an = YMAnalysis.Analyze(cut);
+            Check(an.Vertices == cut.VertexCount && an.Triangles == cut.TriangleCount && an.Edges > 0 &&
+                  an.BoundaryEdges == 0 && an.Components == 1 && an.Genus >= 0,
+                "analysis topology invariants (closed connected)");
+            Check(Near(an.Volume, cut.Volume(), 1e-9) && Near(an.SurfaceArea, cut.SurfaceArea(), 1e-9) &&
+                  an.BoundingSphereRadius > 0 && !double.IsNaN(an.VolumeCentroid.X),
+                "analysis volume / area / centroid / bounding sphere");
+            Check(YMAnalysis.Describe(box).Contains("genus=0") && YMAnalysis.Describe(uni).Contains("comps=2"),
+                "analysis describe: genus / multi-component");
+            var cleaned = YMRepair.Clean(cut);
+            Check(YMValidator.Validate(cleaned).IsWatertight &&
+                  cleaned.TriangleCount == cut.TriangleCount && Near(cleaned.Volume(), cut.Volume(), 1e-6),
+                "YMRepair.Clean idempotent on closed mesh");
+
             var broken = cut.Clone();
             if (broken.Triangles.Count > 0) broken.Triangles.RemoveAt(0);
             Check(YMValidator.Validate(broken).BoundaryEdges > 0, "validator detects hole");

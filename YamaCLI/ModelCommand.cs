@@ -26,6 +26,7 @@ internal static class ModelCommand
             case "engine": return Engine(args);
             case "convert": return Convert(args);
             case "glb": return Glb(args);
+            case "3mf": return ThreeMf(args);
             default:
                 Console.Error.WriteLine("未知 model 子命令: " + sub);
                 PrintUsage();
@@ -48,6 +49,7 @@ internal static class ModelCommand
         Console.WriteLine("[yama] " + report);
         Console.WriteLine("[yama] YMSelectors side  : " + YMSelectors.Describe(ws.Current!, "side"));
         Console.WriteLine("[yama] YMSelectors vertical edges: " + YMSelectors.Describe(ws.Current!, "vertical"));
+        Console.WriteLine("[yama] " + YMAnalysis.Describe(ws.Current!));
         return report.IsWatertight ? 0 : 1;
     }
 
@@ -124,6 +126,27 @@ internal static class ModelCommand
         return 0;
     }
 
+    private static int ThreeMf(string[] args)
+    {
+        string script = Script(args);
+        string outPath = System.IO.Path.GetFullPath(Out(args, "yama_model.3mf"));
+        var ws = new YMPipeWorkspace();
+        if (!ws.Eval(script)) { Console.Error.WriteLine("[yama] 管道失败: " + ws.LastMessage); return 1; }
+        var mesh = ws.Current!;
+        var report = YMValidator.Validate(mesh);
+        if (!report.IsWatertight) { Console.Error.WriteLine("[yama] 拒绝导出: " + report); return 1; }
+        YM3mf.Write3mf(outPath, mesh);
+        var check = YM3mf.Inspect(System.IO.File.ReadAllBytes(outPath));
+        if (!check.Valid || check.TriangleCount != mesh.TriangleCount ||
+            System.Math.Abs(check.Volume - mesh.Volume()) > 1e-3)
+        {
+            Console.Error.WriteLine("[yama] 3MF 回读校验失败: " + check);
+            return 1;
+        }
+        Console.WriteLine("[yama] 已导出 " + outPath + " (" + check + ")");
+        return 0;
+    }
+
     private static string Script(string[] args) =>
         args.Length >= 3 && !args[2].StartsWith("--", StringComparison.Ordinal) ? args[2] : DefaultPipe;
 
@@ -143,6 +166,7 @@ internal static class ModelCommand
         Console.WriteLine("  yama model engine <脚本> --out <.mesh.json> 生成引擎 EditableMesh 资产 + .shmeta");
         Console.WriteLine("  yama model convert <脚本> --out <.stl>      YMMesh<->EditableMesh 往返后导出");
         Console.WriteLine("  yama model glb <脚本> --out <.glb>            导出 GLB 2.0 并回读校验结构/体积");
+        Console.WriteLine("  yama model 3mf <脚本> --out <.3mf>            导出 3MF 并回读校验 OPC/水密/体积");
         Console.WriteLine("示例脚本: " + DefaultPipe);
         Console.WriteLine("原语: box/cylinder/sphere/cone/torus/gear | 布尔: union/diff/inter | 选项: at=(x,y,z)/rotate/name");
     }

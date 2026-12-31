@@ -58,14 +58,17 @@ namespace YamaModel.Core
         public static bool Strict(YMMesh mesh) => Validate(mesh).IsWatertight;
     }
 
-    /// <summary>轻量修复：weld + 去退化 + 保证朝外。不声称能修任意自交，但覆盖布尔常见输出。</summary>
+    /// <summary>轻量修复：邻格焊点 + 按需 T-junction 消除 + 保证朝外。不声称能修任意自交。</summary>
     public static class YMRepair
     {
         public static YMMesh Clean(YMMesh mesh, double eps = YMMesh.Epsilon)
         {
-            // BSP-CSG 的裁剪边界普遍带 T-junction；先焊点，再把边内 T 点插入相邻三角形，
-            // 使每条子边被两个面反向共享，最后统一朝外。体积不变，只重建索引。
-            var welded = mesh.Weld(eps);
+            // 焊点不删面：布尔网格的共线零面积扇形面承载 T-junction 子边配对，
+            // 删掉会留下边界洞（CI 实测 boundary=270）。
+            var welded = mesh.Weld(eps, false);
+            // 已闭合的网格不能再跑 T-junction 消除：重复插入边内点会过剖分（nonmanifold=342）。
+            if (Validate(welded, eps).IsWatertight) return welded.EnsureOutward();
+            // BSP-CSG 裁剪边界带 T-junction 时，把边内 T 点插入相邻三角形使子边成对共享。
             var closed = YMTJunctions.Remove(welded, eps);
             return closed.EnsureOutward();
         }
