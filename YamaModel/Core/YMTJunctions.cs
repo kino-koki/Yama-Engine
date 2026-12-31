@@ -45,7 +45,7 @@ namespace YamaModel.Core
             {
                 var a = verts[e.A]; var b = verts[e.B];
                 var ab = b - a;
-                double len2 = ab.LengthSquared();
+                double len2 = ab.LengthSquared;
                 if (len2 < eps2) continue;
                 for (int v = 0; v < nv; v++)
                 {
@@ -54,7 +54,7 @@ namespace YamaModel.Core
                     double t = YMVector3.Dot(p - a, ab) / len2;
                     if (t <= 1e-9 || t >= 1.0 - 1e-9) continue;
                     var proj = a + ab * t;
-                    if ((p - proj).LengthSquared() > eps2) continue;
+                    if ((p - proj).LengthSquared > eps2) continue;
                     var key = Key(e.A, e.B);
                     List<(int V, double T)> l;
                     if (!splits.TryGetValue(key, out l)) { l = new List<(int, double)>(); splits[key] = l; }
