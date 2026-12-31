@@ -63,8 +63,11 @@ namespace YamaModel.Core
     {
         public static YMMesh Clean(YMMesh mesh, double eps = YMMesh.Epsilon)
         {
-            var m = mesh.Weld(eps).EnsureOutward();
-            return m;
+            // BSP-CSG 的裁剪边界普遍带 T-junction；先焊点，再把边内 T 点插入相邻三角形，
+            // 使每条子边被两个面反向共享，最后统一朝外。体积不变，只重建索引。
+            var welded = mesh.Weld(eps);
+            var closed = YMTJunctions.Remove(welded, eps);
+            return closed.EnsureOutward();
         }
     }
 }

@@ -58,7 +58,7 @@ namespace YamaModel.Bridge
                 if (!ok)
                 {
                     fails++;
-                    Console.WriteLine("::error file=YamaModel.Bridge/YamaModelSceneBinding.cs,line=1::YamaBridgeSmoke failed: " + what);
+                    Console.WriteLine("YamaBridgeSmoke failed: " + what);
                 }
             }
             var mesh = YamaModel.Primitives.YMPrimitives.Box(2, 2, 2);
@@ -76,12 +76,12 @@ namespace YamaModel.Bridge
             var boxD = YamaModel.Primitives.YMPrimitives.Box(2, 2, 2);
             var cylD = YamaModel.Primitives.YMPrimitives.Cylinder(0.6, 3.0, 24);
             var subD = YamaModel.Boolean.YMBoolean.Subtract(boxD, cylD);
-            Console.WriteLine("::error file=YamaModel.Bridge/YamaModelSceneBinding.cs,line=1::DIAG raw subtract=" +
+            Console.WriteLine("DIAG raw subtract=" +
                 YMValidator.Validate(subD) + " verts=" + subD.VertexCount + " tris=" + subD.TriangleCount);
             foreach (double eps in new double[] { 1e-9, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2 })
             {
                 var w = YMRepair.Clean(subD, eps);
-                Console.WriteLine("::error file=YamaModel.Bridge/YamaModelSceneBinding.cs,line=1::DIAG eps=" +
+                Console.WriteLine("DIAG eps=" +
                     eps.ToString("0.###e+00") + " " + YMValidator.Validate(w) +
                     " verts=" + w.VertexCount + " tris=" + w.TriangleCount);
             }
@@ -89,7 +89,7 @@ namespace YamaModel.Bridge
             string diag = pipe.Mesh == null
                 ? "DIAG pipe mesh=null log=" + string.Join(" | ", pipe.Log)
                 : "DIAG pipe report=" + YMValidator.Validate(pipe.Mesh) + " log=" + string.Join(" | ", pipe.Log);
-            Console.WriteLine("::error file=YamaModel.Bridge/YamaModelSceneBinding.cs,line=1::" + diag);
+            Console.WriteLine("" + diag);
             Check(pipe.Ok && pipe.Mesh != null && pipe.Mesh.Triangles.Count > 0, "pipe builds mesh");
             var doc = new UIModelDocument();
             Check(doc.Add(pipe.Mesh!, "Pipe"), "pipe mesh into UI document");
