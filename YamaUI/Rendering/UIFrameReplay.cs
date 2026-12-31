@@ -85,6 +85,45 @@ namespace YamaUI.Rendering
             catch (Exception) { list = new UIRenderList(); return false; }
         }
 
+        /// <summary>
+        /// 把录制帧真正执行成像素：回放命令流 → 软件光栅后端 → PPM bytes。
+        /// 证明「AI 可观察的 JSON 帧」不只是序列化往返，而是可离线渲染出图。
+        /// viewport 由调用方给出（默认 320×200，与 yama ui frame 的画布一致）。
+        /// </summary>
+        public static byte[] RenderToPpm(string json, int width = 320, int height = 200)
+        {
+            if (!TryReplay(json, out var list)) return Array.Empty<byte>();
+            if (width < 1) width = 1; if (height < 1) height = 1;
+            if (width > 4096) width = 4096; if (height > 4096) height = 4096;
+            var backend = new UISoftwareBackend();
+            backend.Begin(new UISize(width, height));
+            backend.Execute(list);
+            backend.End();
+            return backend.ToPpm();
+        }
+
+        /// <summary>两帧命令流的差分统计（AI 判断 UI 状态变化，不做像素级比对）。</summary>
+        public static UIFrameDiff Diff(string a, string b)
+        {
+            var d = new UIFrameDiff();
+            if (!TryReplay(a, out var fa) || !TryReplay(b, out var fb))
+            { d.Valid = false; return d; }
+            d.Valid = true;
+            d.CommandsA = fa.Count; d.CommandsB = fb.Count;
+            d.BatchesA = fa.CountBatches(); d.BatchesB = fb.CountBatches();
+            var ops = new SortedDictionary<string, int>();
+            foreach (var c in fa.Commands) Inc(ops, c.Op.ToString(), 1);
+            foreach (var c in fb.Commands) Inc(ops, c.Op.ToString(), -1);
+            var parts = new List<string>();
+            foreach (var kv in ops) if (kv.Value != 0) parts.Add(kv.Key + ":" + (kv.Value > 0 ? "+" : "") + kv.Value);
+            d.OpDelta = string.Join(", ", parts);
+            d.Changed = d.CommandsA != d.CommandsB || parts.Count > 0;
+            return d;
+        }
+
+        private static void Inc(SortedDictionary<string, int> d, string k, int v)
+        { int n; d.TryGetValue(k, out n); d[k] = n + v; }
+
         /// <summary>紧凑统计串，给 AI/CLI 快速判断一帧规模与结构。</summary>
         public static string Describe(string json)
         {
@@ -124,6 +163,18 @@ namespace YamaUI.Rendering
             foreach (var x in v.EnumerateArray()) { if (i >= 4) break; f[i++] = (float)x.GetDouble(); }
             return new UIRect(f[0], f[1], f[2], f[3]);
         }
+        public sealed class UIFrameDiff
+        {
+            public bool Valid;
+            public bool Changed;
+            public int CommandsA, CommandsB, BatchesA, BatchesB;
+            public string OpDelta = "";
+            public override string ToString() => Valid
+                ? "ui-frame-diff changed=" + Changed + " commands " + CommandsA + "->" + CommandsB +
+                  " batches " + BatchesA + "->" + BatchesB + " ops[" + OpDelta + "]"
+                : "ui-frame-diff INVALID";
+        }
+
         private static UIPoint GetPoint(JsonElement d, string key)
         {
             if (!d.TryGetProperty(key, out var v) || v.ValueKind != JsonValueKind.Array) return UIPoint.Zero;

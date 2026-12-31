@@ -44,7 +44,7 @@
 
 ## 四、持续化：静态守卫
 
-`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 37 条）：
+`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 42 条）：
 
 - **危险模式黑名单**：已修复实现不得回退（如 Pop 分支重新出现 `_hasClip = false` / `_opacity = 1f`、
   合批器重新出现无保护的 `size / font.NominalSize`、BSP 输入失去退化面过滤）。
@@ -59,7 +59,8 @@
 - 本轮是「红队断言 + 静态模式守卫」，不是形式化验证；未覆盖的是
   **自交实体的 BSP 行为**与 **L4 证据包归档**（不是 GPU 渲染本身——Vulkan 三角形早已真机出图，
   见 `docs/GPU_RENDERING_STATUS.md`）。
-- 帧回放的保真范围是**命令流本身**（不含后端像素帧）；像素级比对仍由 `YamaUI.Demo`
-  的软件光栅出图自检覆盖，二者不互相替代。
+- r18 起帧回放已能经 `UIFrameReplay.RenderToPpm` 离线渲染出像素帧（HR-15/16 断言守护），
+  并新增 `UIFrameDiff` 命令流差分（HR-17）；二者与「命令流字节保真」是互补的三层观察面，
+  像素出图不替代命令流保真，命令流保真也不声称像素级等价。
 - 零面积扇形面是刻意保留的设计契约（承载 T-junction 子边配对）；
   HR-A 的修复**只在布尔输入侧**过滤，导出/渲染/往返链一条都没动。

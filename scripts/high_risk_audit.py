@@ -90,6 +90,16 @@ RULES = [
      "CLI 门禁必须覆盖 UI 帧出口"),
     ("require", ".github/workflows/build.yml", "'yama_cli_ui_frame.json'",
      "UI 帧产物必须纳入存在性检查"),
+    ("require", "YamaUI/Rendering/UIFrameReplay.cs", "RenderToPpm",
+     "帧回放必须具备像素出图能力"),
+    ("require", "YamaUI/Rendering/UIFrameReplay.cs", "UIFrameDiff Diff",
+     "帧差分能力不得回退"),
+    ("require", ".github/workflows/build.yml", "ui replay yama_cli_ui_frame.json",
+     "CLI 门禁必须覆盖帧回放出图"),
+    ("require", ".github/workflows/build.yml", "ui diff yama_cli_ui_frame.json",
+     "CLI 门禁必须覆盖帧差分"),
+    ("require", "YamaUI.Demo/IterChecks.cs", "HR-15 replay renders",
+     "像素出图红队断言必须留在自检里"),
 ]
 
 
