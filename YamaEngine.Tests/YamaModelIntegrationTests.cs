@@ -214,6 +214,31 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.True(YMValidator.Validate(mesh).IsWatertight);
     }
 
+    public static void CheckYamaModelMeshOps()
+    {
+        var box = YMPrimitives.Box(2, 2, 2);
+        var mir = YMMeshOps.Mirror(box, 'x');
+        Xunit.Assert.True(YMValidator.Validate(mir).IsWatertight);
+        Xunit.Assert.True(mir.Volume() > 0);
+        Xunit.Assert.True(YMFingerprint.Equivalent(box, YMMeshOps.Mirror(mir, 'x')));
+        var arr = YMMeshOps.LinearArray(box, 3, new YMVector3(3, 0, 0));
+        Xunit.Assert.True(YMValidator.Validate(arr).IsWatertight);
+        Xunit.Assert.Equal(3, YMAnalysis.Analyze(arr).Components);
+        var hull = YMMeshOps.ConvexHull(box);
+        Xunit.Assert.True(YMValidator.Validate(hull).IsWatertight);
+        Xunit.Assert.True(hull.Volume() >= box.Volume() - 1e-6);
+        Xunit.Assert.True(YMFingerprint.Equivalent(YMMeshOps.ConvexHull(hull), hull));
+        Xunit.Assert.Equal(0, YMMeshOps.ConvexHull(new YMMesh()).TriangleCount);
+        foreach (var sc in new[] { "box(2,2,2) | mirror(x) | center()",
+                                   "box(2,2,2) | array(3, step=(3,0,0))",
+                                   "sphere(1) | hull()" })
+        {
+            var res = YMPipe.Eval(sc);
+            Xunit.Assert.True(res.Ok, "pipe: " + sc);
+            Xunit.Assert.True(YMValidator.Validate(res.Mesh!).IsWatertight, "watertight: " + sc);
+        }
+    }
+
     // ── AI 管道 / 事务 / 选择器 ──────────────────────────────────
     public static void CheckYamaModelPipeBuildsSolid()
     {
@@ -327,6 +352,7 @@ public static class YamaModelIntegrationTests
             ("ImportRoundTrip", CheckYamaModelImportRoundTrip),
             ("UIFrameReplay", CheckYamaUIFrameReplay),
             ("FingerprintAndLog", CheckYamaModelFingerprintAndLog),
+            ("MeshOps", CheckYamaModelMeshOps),
             ("TextExports", CheckYamaModelTextExports),
             ("PipeBuildsSolid", CheckYamaModelPipeBuildsSolid),
             ("TransactionRollback", CheckYamaModelTransactionRollback),

@@ -112,6 +112,22 @@ RULES = [
      "门禁必须校验重放指纹与直接求值一致"),
     ("require", "YamaModel.Demo/Program.cs", "HR-19 replay reproduces",
      "操作日志重放红队断言必须留在自检里"),
+    ("require", "YamaModel/Core/YMMeshOps.cs", "ConvexHull(YMMesh mesh)",
+     "凸包算子不得回退"),
+    ("require", "YamaModel/Core/YMMeshOps.cs", "double.IsNaN(v.X)",
+     "凸包必须过滤非有限坐标"),
+    ("require", "YamaModel/Pipe/YMPipe.cs", "case \"hull\"",
+     "管道必须接入 hull 算子"),
+    ("require", ".github/workflows/build.yml", "sphere(1) | hull()",
+     "CLI 门禁必须覆盖凸包算子"),
+    ("require", "YamaModel.Demo/Program.cs", "HR-24 NaN/Infinity vertices filtered",
+     "畸形坐标红队断言必须留在自检里"),
+    ("require", "YamaEngine.Tests/YamaModelIntegrationTests.cs", "MeshOps",
+     "建模算子必须纳入 xUnit 聚合检查"),
+    ("require", "YamaModel/Core/YMMeshOps.cs", "(p[a] + p[b] + p[c] + p[d]) * 0.25",
+     "凸包初始四面体必须用重心作内部参考（HR-H 修复不得回退）"),
+    ("require", "YamaModel.Demo/Program.cs", "HR-27 sphere-point convex hull",
+     "球面点集凸包回归断言必须留在自检里"),
 ]
 
 

@@ -14,6 +14,7 @@
 | HR-D | 字体标称字号除零 | 自定义 `IUIFontProvider.NominalSize=0` → `scale=Infinity` → GPU 顶点缓冲被非有限值污染 | `scale = size / font.NominalSize` 无有限性检查 | `nominal > 1e-6f` 判定、`scale` 有限性终检，退化 1:1 | `HR-3 zero nominal-size font provider yields finite GPU vertices` |
 | HR-F | GLB 导入展开顶点未焊点 | `yama model import *.glb` 得到 boundary=1434 的非水密网格，严格模式拒绝 | GLB 导出按三角形展开顶点（flat normal），`YMGlb.Inspect` 直接按索引重建 `YMMesh`，共享顶点边配对全部失效 | 回读时 `rm.Weld(1e-5, false).EnsureOutward()` 合并位置重合顶点、保留零面积扇形面；float 量化容差 1e-5 | xUnit `ImportRoundTrip` + CLI `import *.glb` 门禁 |
 | HR-G | 帧回放二次 shade | UI 帧录制-回放-再录制不保真，半透明层颜色逐次衰减 | 回放若经 `UIRenderList` 公共绘制方法追加，会再次 `Shade` 应用当前透明度栈 | `UIFrameReplay.Emit` 直接 `Commands.Add(c)` 追加已定稿命令；裁剪/透明度栈由后端执行时自维护 | `HR-13 capture-replay-capture is byte-identical` |
+| HR-H | 增量凸包初始四面体绕向不一致 | `sphere(1) \| hull()` 产出 flipped=3 的非水密壳，管道严格模式直接回滚 | `AddTetra` 用四面体**顶点 d** 作内部参考点，而 d 落在含 d 的三个面上（`Dot=0`），这三面朝向无法判定，导致 3 条边绕向不一致 | 改用四面体**重心** `(a+b+c+d)/4` 作内部参考点统一朝外 | `HR-27 sphere-point convex hull is watertight with consistent winding` + CLI `sphere(1) \| hull()` 门禁 |
 | HR-E | 相机 Fov 非法值 | `Fov=0/π` → `Tan→0`、`fl→Infinity` → Infinity 屏幕坐标进入绘制命令 | `Fov` 是 public 字段，`Project` 未钳制 | 钳制到 [1°,179°]，`tan` 近零返回 false，投影结果有限性终检 | `HR-4 camera Fov=0 does not emit infinite screen coordinates` |
 
 **证据链**（三平台一致）：
@@ -44,7 +45,7 @@
 
 ## 四、持续化：静态守卫
 
-`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 48 条）：
+`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 56 条）：
 
 - **危险模式黑名单**：已修复实现不得回退（如 Pop 分支重新出现 `_hasClip = false` / `_opacity = 1f`、
   合批器重新出现无保护的 `size / font.NominalSize`、BSP 输入失去退化面过滤）。
@@ -59,6 +60,13 @@
 - 本轮是「红队断言 + 静态模式守卫」，不是形式化验证；未覆盖的是
   **自交实体的 BSP 行为**与 **L4 证据包归档**（不是 GPU 渲染本身——Vulkan 三角形早已真机出图，
   见 `docs/GPU_RENDERING_STATUS.md`）。
+- r20 `1392b57f` 三平台一致红灯：`model eval "sphere(1) | hull()"` 报
+  "rejected by watertight check after hull"（HR-H）。Python 复现算法定位到
+  初始四面体用顶点 d 作内部参考点时 flipped=3，改用重心后 flipped=0、体积
+  与原球网格吻合；`YamaModel.Demo` 加 HR-27 专项回归。
+- r20 新增 `YMMeshOps`（镜像 / 阵列 / 居中 / 增量凸包）与管道 `mirror/array/hull/center`；
+  红队断言 HR-21..26 覆盖双镜像还原、阵列多壳、凸包幂等与包络、NaN/Infinity 过滤、
+  共面/空/null 退化、管道端到端；门禁 18 命令 / 16 产物，守卫 54 条。
 - r19 起几何侧新增 `YMFingerprint`（顶点集/三角环规范化后 SHA256）与 `YMPipeLog`
   （完整管道脚本序列 + 逐步重放指纹比对）；门禁直接断言"日志最终指纹 == 直接求值指纹"，
   防止重放路径与求值路径漂移。
