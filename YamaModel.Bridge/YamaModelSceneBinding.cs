@@ -73,18 +73,6 @@ namespace YamaModel.Bridge
             Check(verts.Length == mesh.VertexCount && idx.Length == mesh.TriangleCount * 3,
                 "RenderVertex / index layout");
             Check(RenderVertex.SizeInBytes == 48, "RenderVertex stride 48B");
-            var boxD = YamaModel.Primitives.YMPrimitives.Box(2, 2, 2);
-            var cylD = YamaModel.Primitives.YMPrimitives.Cylinder(0.6, 3.0, 24);
-            var subD = YamaModel.Boolean.YMBoolean.Subtract(boxD, cylD);
-            Console.WriteLine("DIAG raw subtract=" +
-                YMValidator.Validate(subD) + " verts=" + subD.VertexCount + " tris=" + subD.TriangleCount);
-            foreach (double eps in new double[] { 1e-9, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2 })
-            {
-                var w = YMRepair.Clean(subD, eps);
-                Console.WriteLine("DIAG eps=" +
-                    eps.ToString("0.###e+00") + " " + YMValidator.Validate(w) +
-                    " verts=" + w.VertexCount + " tris=" + w.TriangleCount);
-            }
             var pipe = YMPipe.Eval("box(2,2,2) | diff(cylinder(0.6,3))");
             string diag = pipe.Mesh == null
                 ? "DIAG pipe mesh=null log=" + string.Join(" | ", pipe.Log)
