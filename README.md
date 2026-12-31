@@ -30,7 +30,7 @@
 **全部托管 C# 项目均以 0 错误 / 0 警告通过 `dotnet build`。** `Directory.Build.props` 统一维护可空性
 等存量噪声的显式抑制清单，`-warnaserror` 让任何未被抑制的警告直接失败。
 2026-12-31 起 `build.yml` 是**三平台矩阵门禁**（`windows-2022` / `ubuntu-latest` / `macos-latest`）：
-10 个项目 `-warnaserror` 编译、YamaModel / 桥 / YamaUI / 编辑器自检、4 条 `yama model` CLI、
+10 个项目 `-warnaserror` 编译、YamaModel / 桥 / YamaUI / 编辑器自检、5 条 `yama model` CLI、
 `dotnet test`（xUnit 套件 + 建模内核集成检查）、`smoke 60` 无头引擎冒烟，三平台全绿后合入 main（PR #206）。
 
 | 项目 | 类型 | 编译错误 | 编译警告 |
@@ -202,6 +202,7 @@ dotnet run --project YamaBridge.Smoke\YamaBridge.Smoke.csproj
 dotnet run --project YamaEditor\YamaEditor.csproj
 # 声明式建模管道 -> STL / 引擎资产 / 往返
 dotnet run --project YamaCLI\YamaCLI.csproj -- model eval "box(2,2,2) | diff(cylinder(0.6,3))" --out part.stl
+dotnet run --project YamaCLI\YamaCLI.csproj -- model glb "box(2,2,2) | diff(cylinder(0.6,3))" --out part.glb
 ```
 
 ---

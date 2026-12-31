@@ -74,6 +74,7 @@ jobs:
             @('eval', $pipe, '--out', 'yama_cli_part.stl'),
             @('engine', $pipe, '--out', 'yama_cli_part.mesh.json'),
             @('convert', $pipe, '--out', 'yama_cli_roundtrip.stl')
+            @('glb', $pipe, '--out', 'yama_cli_part.glb')
           )
           $fails = 0
           foreach ($c in $cases) {
