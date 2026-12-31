@@ -74,6 +74,16 @@ RULES = [
      "analyze 必须输出 AI 友好 JSON"),
     ("require", "YamaEngine.Tests/YamaModelIntegrationTests.cs", "ImportRoundTrip",
      "导入往返必须纳入 xUnit 聚合检查"),
+    ("require", "YamaModel/Export/YMGlb.cs", "Weld(1e-5, false).EnsureOutward()",
+     "GLB 回读焊点修复不得回退（HR-F）"),
+    ("require", "YamaUI/Rendering/UIFrameReplay.cs", "list.Commands.Add(c)",
+     "帧回放必须直接追加定稿命令（HR-G）"),
+    ("require", "YamaUI.Demo/IterChecks.cs", "capture-replay-capture is byte-identical",
+     "帧回放保真断言必须留在自检里"),
+    ("require", "YamaEngine.Tests/YamaModelIntegrationTests.cs", "UIFrameReplay",
+     "帧回放必须纳入 xUnit 聚合检查"),
+    ("require", "docs/HIGH_RISK_BUG_AUDIT.md", "HR-F | GLB 导入展开顶点未焊点",
+     "高危台账必须收录 HR-F"),
 ]
 
 
