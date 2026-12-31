@@ -73,19 +73,45 @@ namespace YamaModel.Core
         /// <summary>按量化键合并重复顶点，并重映射索引。布尔后再 weld 是关键一步。</summary>
         public YMMesh Weld(double eps = Epsilon, bool removeDegenerate = true)
         {
-            var map = new Dictionary<string, int>();
+            // 邻格哈希：单格量化会让「距离 < eps 但跨格边界」的 BSP 分割交点
+            // 落到相邻格子而无法合并，残留 boundary / nonmanifold 边。
+            // 对 3x3x3 邻格做真实距离检查，保证 eps 内的点一定焊合。
+            var map = new Dictionary<string, List<int>>();
             var verts = new List<YMVector3>();
             var remap = new int[Vertices.Count];
             double inv = 1.0 / System.Math.Max(eps, 1e-12);
+            double eps2 = System.Math.Max(eps, 1e-12) * System.Math.Max(eps, 1e-12);
             for (int i = 0; i < Vertices.Count; i++)
             {
                 var v = Vertices[i];
-                string key = ((long)System.Math.Round(v.X * inv)).ToString() + ":" +
-                             ((long)System.Math.Round(v.Y * inv)).ToString() + ":" +
-                             ((long)System.Math.Round(v.Z * inv)).ToString();
-                int idx;
-                if (!map.TryGetValue(key, out idx)) { idx = verts.Count; map[key] = idx; verts.Add(v); }
-                remap[i] = idx;
+                long gx = (long)System.Math.Round(v.X * inv);
+                long gy = (long)System.Math.Round(v.Y * inv);
+                long gz = (long)System.Math.Round(v.Z * inv);
+                int found = -1;
+                for (int dx = -1; dx <= 1 && found < 0; dx++)
+                for (int dy = -1; dy <= 1 && found < 0; dy++)
+                for (int dz = -1; dz <= 1 && found < 0; dz++)
+                {
+                    string key = (gx + dx) + ":" + (gy + dy) + ":" + (gz + dz);
+                    List<int> cell;
+                    if (!map.TryGetValue(key, out cell)) continue;
+                    for (int k = 0; k < cell.Count; k++)
+                    {
+                        var u = verts[cell[k]];
+                        double ddx = u.X - v.X, ddy = u.Y - v.Y, ddz = u.Z - v.Z;
+                        if (ddx * ddx + ddy * ddy + ddz * ddz <= eps2) { found = cell[k]; break; }
+                    }
+                }
+                if (found < 0)
+                {
+                    found = verts.Count;
+                    string key = gx + ":" + gy + ":" + gz;
+                    List<int> cell;
+                    if (!map.TryGetValue(key, out cell)) { cell = new List<int>(); map[key] = cell; }
+                    cell.Add(found);
+                    verts.Add(v);
+                }
+                remap[i] = found;
             }
             var tris = new List<YMTriangle>(Triangles.Count);
             for (int i = 0; i < Triangles.Count; i++)

@@ -19,18 +19,17 @@ namespace YamaModel.Pipe
 
         public bool Eval(string script)
         {
-            var before = Current == null ? null : Current.Clone();
             var result = YMPipe.Eval(script);
             LastResult = result;
             LastReport = result.Report;
             if (!result.Ok || result.Mesh == null ||
                 (Strict && result.Report != null && !result.Report.IsWatertight))
             {
-                Current = before;
+                // copy-on-write：失败时不触碰 Current，引用保持不变（可 == 比较）。
                 LastMessage = "rolled back: " + string.Join(" | ", result.Log);
                 return false;
             }
-            _snapshots.Push(before);
+            _snapshots.Push(Current == null ? null : Current.Clone());
             Current = result.Mesh;
             Revision++;
             LastMessage = "committed rev " + Revision;
