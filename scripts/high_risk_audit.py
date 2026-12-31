@@ -100,6 +100,18 @@ RULES = [
      "CLI 门禁必须覆盖帧差分"),
     ("require", "YamaUI.Demo/IterChecks.cs", "HR-15 replay renders",
      "像素出图红队断言必须留在自检里"),
+    ("require", "YamaModel/Core/YMFingerprint.cs", "SHA256.Create()",
+     "网格内容指纹必须基于 SHA256"),
+    ("require", "YamaModel/Pipe/YMPipeLog.cs", "TryReplay(out YMMesh mesh",
+     "管道日志重放能力不得回退"),
+    ("require", ".github/workflows/build.yml", "@('log', 'box(2,2,2)'",
+     "CLI 门禁必须覆盖管道日志编排"),
+    ("require", ".github/workflows/build.yml", "@('replay', 'yama_cli_pipe_log.json'",
+     "CLI 门禁必须覆盖日志重放"),
+    ("require", ".github/workflows/build.yml", "$lg.entries[1].Fingerprint -ne $fp.fingerprint",
+     "门禁必须校验重放指纹与直接求值一致"),
+    ("require", "YamaModel.Demo/Program.cs", "HR-19 replay reproduces",
+     "操作日志重放红队断言必须留在自检里"),
 ]
 
 

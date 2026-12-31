@@ -30,6 +30,7 @@
   ScrollViewer、ListBox、ListView（虚拟化）、TreeView、DataGrid、PropertyGrid、TabControl、MenuBar、
   Image、Splitter、Canvas、ToolTip、UI3DViewport
 - **即时模式**：`UIImmediate` + ID 栈路径，与保留模式共用同一命令流/后端，可一帧混用
+- **内容指纹 / 操作日志**：`YMFingerprint`（规范化几何 SHA256，几何等价判定）与 `YMPipeLog`（可复现脚本序列 + 逐步重放指纹校验），供 AI 迭代与结果复现
 - **帧录制/回放**：`UIFrameReplay`（JSON 录制 / 字节保真回放 / Describe 统计串），`yama ui frame / replay / diff` 为 CLI 出口（JSON 录制、离线 PPM 出图、命令流差分），可离线诊断
 - **生态**：零反射绑定、命令注册表、本地化、无障碍元数据、平台事件适配、11 种缓动
 
@@ -103,6 +104,8 @@ dotnet run --project YamaCLI -- model analyze "box(2,2,2)" --out analysis.json
 dotnet run --project YamaCLI -- ui frame --out frame.json
 dotnet run --project YamaCLI -- ui replay frame.json --out frame.ppm
 dotnet run --project YamaCLI -- ui diff frame.json frame.json
+dotnet run --project YamaCLI -- model log "box(2,2,2)" "box(2,2,2) | diff(cylinder(0.6,3))" --out ops.json
+dotnet run --project YamaCLI -- model replay ops.json --out replayed.stl
 dotnet test YamaEngine.Tests/YamaEngine.Tests.csproj
 ```
 

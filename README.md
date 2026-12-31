@@ -214,6 +214,9 @@ dotnet run --project YamaCLI\YamaCLI.csproj -- model analyze "box(2,2,2)" --out 
 dotnet run --project YamaCLI\YamaCLI.csproj -- ui frame --out frame.json
 dotnet run --project YamaCLI\YamaCLI.csproj -- ui replay frame.json --out frame.ppm
 dotnet run --project YamaCLI\YamaCLI.csproj -- ui diff frame.json frame.json
+dotnet run --project YamaCLI\YamaCLI.csproj -- model fingerprint "box(2,2,2)" --out fp.json
+dotnet run --project YamaCLI\YamaCLI.csproj -- model log "box(2,2,2)" "box(2,2,2) | diff(cylinder(0.6,3))" --out ops.json
+dotnet run --project YamaCLI\YamaCLI.csproj -- model replay ops.json --out replayed.stl
 ```
 
 ---

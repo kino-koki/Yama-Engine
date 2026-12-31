@@ -29,6 +29,9 @@ internal static class ModelCommand
             case "3mf": return ThreeMf(args);
             case "import": return Import(args);
             case "analyze": return Analyze(args);
+            case "fingerprint": return Fingerprint(args);
+            case "replay": return ReplayLog(args);
+            case "log": return MakeLog(args);
             default:
                 Console.Error.WriteLine("未知 model 子命令: " + sub);
                 PrintUsage();
@@ -231,6 +234,77 @@ internal static class ModelCommand
         return rep.IsWatertight ? 0 : 1;
     }
 
+    /// <summary>网格内容指纹：AI 判断"这一步是否真改变了实体"。</summary>
+    private static int Fingerprint(string[] args)
+    {
+        string script = Script(args);
+        var ws = new YMPipeWorkspace();
+        if (!ws.Eval(script)) { Console.Error.WriteLine("[yama] 管道失败: " + ws.LastMessage); return 1; }
+        string fp = YMFingerprint.Compute(ws.Current!);
+        Console.WriteLine("[yama] fingerprint=" + fp);
+        Console.WriteLine("[yama] " + YMAnalysis.Describe(ws.Current!));
+        string outPath = Out(args, "");
+        if (outPath.Length > 0)
+            File.WriteAllText(Path.GetFullPath(outPath),
+                "{\"kind\":\"yama-model-fingerprint\",\"fingerprint\":\"" + fp + "\"}\n");
+        return 0;
+    }
+
+    /// <summary>把若干完整管道脚本编成可重放的操作日志 JSON。</summary>
+    private static int MakeLog(string[] args)
+    {
+        string outPath = Path.GetFullPath(Out(args, "yama_model_log.json"));
+        var log = new YMPipeLog();
+        var scripts = new List<string>();
+        for (int i = 2; i < args.Length; i++)
+        {
+            if (args[i].Equals("--out", StringComparison.OrdinalIgnoreCase)) { i++; continue; }
+            scripts.Add(args[i]);
+        }
+        if (scripts.Count == 0) { Console.Error.WriteLine("[yama] 至少需要一个完整管道脚本"); return 1; }
+        foreach (string script in scripts)
+        {
+            var r = YMPipe.Eval(script);
+            if (r == null || !r.Ok || r.Mesh == null || !log.Append(script, r.Mesh))
+            {
+                Console.Error.WriteLine("[yama] 日志步骤失败: " + script);
+                return 1;
+            }
+        }
+        log.Save(outPath);
+        Console.WriteLine("[yama] 已保存 " + outPath + " :: " + log.Describe());
+        return 0;
+    }
+
+    /// <summary>载入管道日志并逐步重放校验指纹，最终按 --out 扩展名导出。</summary>
+    private static int ReplayLog(string[] args)
+    {
+        if (args.Length < 3) { Console.Error.WriteLine("[yama] 用法: yama model replay <log.json> [--out <.stl>]"); return 1; }
+        if (!YMPipeLog.TryLoadFile(args[2], out var log))
+        { Console.Error.WriteLine("[yama] 日志载入失败: " + args[2]); return 1; }
+        if (!log.TryReplay(out var mesh, out string msg))
+        { Console.Error.WriteLine("[yama] 重放失败: " + msg); return 1; }
+        Console.WriteLine("[yama] " + log.Describe() + " :: " + msg);
+        var rep = YMValidator.Validate(mesh);
+        if (!rep.IsWatertight) { Console.Error.WriteLine("[yama] 重放结果非水密: " + rep); return 1; }
+        string outPath = Out(args, "");
+        if (outPath.Length > 0)
+        {
+            outPath = Path.GetFullPath(outPath);
+            string ext = Path.GetExtension(outPath).ToLowerInvariant();
+            switch (ext)
+            {
+                case ".stl": YMExporters.WriteStl(outPath, mesh); break;
+                case ".obj": YMExporters.WriteObj(outPath, mesh); break;
+                case ".glb": YMGlb.WriteGlb(outPath, mesh); break;
+                case ".3mf": YM3mf.Write3mf(outPath, mesh); break;
+                default: Console.Error.WriteLine("[yama] 不支持的导出格式: " + ext); return 1;
+            }
+            Console.WriteLine("[yama] 重放导出 " + outPath + " (" + rep + ")");
+        }
+        return 0;
+    }
+
     private static string Script(string[] args) =>
         args.Length >= 3 && !args[2].StartsWith("--", StringComparison.Ordinal) ? args[2] : DefaultPipe;
 
@@ -253,6 +327,9 @@ internal static class ModelCommand
         Console.WriteLine("  yama model 3mf <脚本> --out <.3mf>            导出 3MF 并回读校验 OPC/水密/体积");
         Console.WriteLine("  yama model import <文件.glb|.3mf|.stl> --out <目标>  导入并按扩展名转出（stl/obj/glb/3mf/mesh.json）");
         Console.WriteLine("  yama model analyze <脚本> --out <.json>       结构化几何观察（AI 友好 JSON）");
+        Console.WriteLine("  yama model fingerprint <脚本> --out <.json>   网格内容指纹（几何等价判定）");
+        Console.WriteLine("  yama model log <脚本> [<脚本>...] --out <.json>  编成可重放操作日志");
+        Console.WriteLine("  yama model replay <log.json> --out <.stl>    管道日志逐步重放 + 指纹校验");
         Console.WriteLine("示例脚本: " + DefaultPipe);
         Console.WriteLine("原语: box/cylinder/sphere/cone/torus/gear | 布尔: union/diff/inter | 选项: at=(x,y,z)/rotate/name");
     }
