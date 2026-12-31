@@ -159,6 +159,32 @@ namespace YamaModel.Export
                     }
                     rep.Volume = vol / 6.0;
                     rep.TriangleCount = count / 3;
+                    // 从索引 bufferView 重建 YMMesh，供 CLI 导入 / 往返校验；
+                    // 对外部 GLB（共享顶点索引）同样成立，不假定展开顶点布局。
+                    try
+                    {
+                        int io = bv[rep.IndicesAccessor].GetProperty("byteOffset").GetInt32();
+                        int ilen = bv[rep.IndicesAccessor].GetProperty("byteLength").GetInt32();
+                        if (io >= 0 && ilen >= count * 4 && io + ilen <= bin.Length)
+                        {
+                            var idx = new uint[count];
+                            Buffer.BlockCopy(bin, io, idx, 0, count * 4);
+                            var rm = new YMMesh { Name = "glb" };
+                            for (int i = 0; i < count; i++)
+                                rm.AddVertex(new YMVector3(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]));
+                            for (int i = 0; i + 2 < count; i += 3)
+                            {
+                                uint a = idx[i], b2 = idx[i + 1], c = idx[i + 2];
+                                if (a < (uint)count && b2 < (uint)count && c < (uint)count)
+                                    rm.AddTriangle((int)a, (int)b2, (int)c);
+                            }
+                            // GLB 导出是三角形展开顶点（flat normal），直接按索引重建会让
+                            // 每条边都成为边界边；做位置焊点恢复共享顶点索引，且不删零面积
+                            // 扇形面（与内核 T-junction 契约一致）。float 量化误差取 1e-5。
+                            rep.Mesh = rm.Weld(1e-5, false).EnsureOutward();
+                        }
+                    }
+                    catch (Exception) { /* Mesh 保持默认空网格，Valid 由结构条件决定 */ }
                     rep.Valid = true;
                 }
                 catch (Exception) { rep.Valid = false; }
@@ -181,6 +207,7 @@ namespace YamaModel.Export
         public int Mode;
         public int IndicesAccessor;
         public double Volume;
+        public YMMesh Mesh = new YMMesh();
         public override string ToString() => "glb " + (Valid ? "valid" : "INVALID") +
             " tris=" + TriangleCount + " pos=" + PositionCount + " vol=" + Volume.ToString("0.####") +
             " json=" + JsonChunkLength + " bin=" + BinChunkLength;
