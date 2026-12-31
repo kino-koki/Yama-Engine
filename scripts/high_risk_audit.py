@@ -66,6 +66,14 @@ RULES = [
      "GPU 真机证据台账必须引用出图证据字符串"),
     ("require", "README.md", "docs/GPU_RENDERING_STATUS.md",
      "README 必须指向 GPU 真机证据台账"),
+    ("require", ".github/workflows/build.yml", "@('import', 'yama_cli_part.glb'",
+     "CLI 门禁必须覆盖 GLB 导入转出"),
+    ("require", ".github/workflows/build.yml", "yama_cli_analysis.json",
+     "CLI 门禁必须覆盖结构化分析产物"),
+    ("require", "YamaCLI/ModelCommand.cs", "kind = \"yama-model-analysis\"",
+     "analyze 必须输出 AI 友好 JSON"),
+    ("require", "YamaEngine.Tests/YamaModelIntegrationTests.cs", "ImportRoundTrip",
+     "导入往返必须纳入 xUnit 聚合检查"),
 ]
 
 

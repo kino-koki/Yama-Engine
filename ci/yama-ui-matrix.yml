@@ -80,6 +80,9 @@ jobs:
           $cases.Add([object[]]@('convert', $pipe, '--out', 'yama_cli_roundtrip.stl'))
           $cases.Add([object[]]@('glb', $pipe, '--out', 'yama_cli_part.glb'))
           $cases.Add([object[]]@('3mf', $pipe, '--out', 'yama_cli_part.3mf'))
+          $cases.Add([object[]]@('import', 'yama_cli_part.glb', '--out', 'yama_cli_import.stl'))
+          $cases.Add([object[]]@('import', 'yama_cli_part.3mf', '--out', 'yama_cli_import.glb'))
+          $cases.Add([object[]]@('analyze', $pipe, '--out', 'yama_cli_analysis.json'))
           $fails = 0
           foreach ($c in $cases) {
             $label = "model " + ($c -join ' ')
@@ -95,16 +98,25 @@ jobs:
             Write-Host "::endgroup::"
           }
           if ($fails -gt 0) { exit 1 }
-          # 证明 6 条命令确实携带了 --out 参数（否则只有默认管道、无产物）
+          # 证明 8 条命令确实携带了 --out 参数（否则只有默认管道、无产物）
           foreach ($p in @('yama_cli_part.stl', 'yama_cli_part.mesh.json',
                             'yama_cli_roundtrip.stl', 'yama_cli_part.glb',
-                            'yama_cli_part.3mf')) {
+                            'yama_cli_part.3mf', 'yama_cli_import.stl',
+                            'yama_cli_import.glb', 'yama_cli_analysis.json')) {
             if (-not (Test-Path $p)) {
               Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::CLI 未产出 $p"
               exit 1
             }
           }
-          Write-Host "CLI artifacts verified: 6 commands, 5 outputs"
+          Write-Host "CLI artifacts verified: 8 commands, 8 outputs"
+          # 结构化分析 JSON 必须是真实几何观察，而非占位
+          $a = Get-Content yama_cli_analysis.json -Raw | ConvertFrom-Json
+          if ($a.kind -ne 'yama-model-analysis' -or $a.volume -le 0 -or
+              -not $a.watertight -or $a.triangles -le 0) {
+            Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::analyze JSON 字段异常"
+            exit 1
+          }
+          Write-Host ("analyze JSON verified: volume={0} tris={1} genus={2}" -f $a.volume, $a.triangles, $a.genus)
       - name: YamaModel self-check (kernel, boolean, pipe, SDF, regression gate)
         shell: pwsh
         run: |

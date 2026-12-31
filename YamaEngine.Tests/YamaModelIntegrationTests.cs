@@ -168,6 +168,21 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.Equal(box.TriangleCount, cleaned.TriangleCount);
     }
 
+    public static void CheckYamaModelImportRoundTrip()
+    {
+        var src = YMBoolean.Subtract(YMPrimitives.Box(2, 2, 2), YMPrimitives.Cylinder(0.6, 3.0, 24));
+        var glbMesh = YMGlb.Inspect(YMGlb.ToGlb(src)).Mesh;
+        var mfMesh = YM3mf.Inspect(YM3mf.To3mf(src)).Mesh;
+        Xunit.Assert.True(YMValidator.Validate(glbMesh).IsWatertight, "GLB import mesh watertight");
+        Xunit.Assert.True(YMValidator.Validate(mfMesh).IsWatertight, "3MF import mesh watertight");
+        Xunit.Assert.Equal(src.TriangleCount, glbMesh.TriangleCount);
+        Xunit.Assert.Equal(src.TriangleCount, mfMesh.TriangleCount);
+        Near(glbMesh.Volume(), src.Volume(), 1e-3, "GLB import volume");
+        Near(mfMesh.Volume(), src.Volume(), 1e-3, "3MF import volume");
+        // 导入后再导出仍闭合（CLI import --out 的内核级回归）
+        Xunit.Assert.True(YMValidator.Validate(YMImporters.FromStlBinary(YMExporters.ToStlBinary(src))).IsWatertight);
+    }
+
     // ── AI 管道 / 事务 / 选择器 ──────────────────────────────────
     public static void CheckYamaModelPipeBuildsSolid()
     {
@@ -278,6 +293,7 @@ public static class YamaModelIntegrationTests
             ("GlbExport", CheckYamaModelGlbExport),
             ("3mfExport", CheckYamaModel3mfExport),
             ("Analysis", CheckYamaModelAnalysis),
+            ("ImportRoundTrip", CheckYamaModelImportRoundTrip),
             ("TextExports", CheckYamaModelTextExports),
             ("PipeBuildsSolid", CheckYamaModelPipeBuildsSolid),
             ("TransactionRollback", CheckYamaModelTransactionRollback),

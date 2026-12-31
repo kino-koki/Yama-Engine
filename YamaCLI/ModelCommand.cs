@@ -27,6 +27,8 @@ internal static class ModelCommand
             case "convert": return Convert(args);
             case "glb": return Glb(args);
             case "3mf": return ThreeMf(args);
+            case "import": return Import(args);
+            case "analyze": return Analyze(args);
             default:
                 Console.Error.WriteLine("未知 model 子命令: " + sub);
                 PrintUsage();
@@ -147,6 +149,88 @@ internal static class ModelCommand
         return 0;
     }
 
+    /// <summary>按扩展名导入 GLB / 3MF / STL，再按 --out 扩展名转出（或仅分析）。</summary>
+    private static int Import(string[] args)
+    {
+        string src = Script(args);
+        if (!System.IO.File.Exists(src)) { Console.Error.WriteLine("[yama] 导入文件不存在: " + src); return 1; }
+        YMMesh mesh;
+        string ext = System.IO.Path.GetExtension(src).ToLowerInvariant();
+        try
+        {
+            byte[] data = System.IO.File.ReadAllBytes(src);
+            switch (ext)
+            {
+                case ".glb":
+                    var g = YMGlb.Inspect(data);
+                    if (!g.Valid || g.Mesh.Triangles.Count == 0) { Console.Error.WriteLine("[yama] GLB 回读失败: " + g); return 1; }
+                    mesh = g.Mesh; break;
+                case ".3mf":
+                    var m = YM3mf.Inspect(data);
+                    if (!m.Valid || m.Mesh.Triangles.Count == 0) { Console.Error.WriteLine("[yama] 3MF 回读失败: " + m); return 1; }
+                    mesh = m.Mesh; break;
+                case ".stl":
+                    mesh = YMImporters.FromStlBinary(data); break;
+                default:
+                    Console.Error.WriteLine("[yama] 不支持的导入格式: " + ext + "（支持 .glb/.3mf/.stl）");
+                    return 1;
+            }
+        }
+        catch (Exception ex) { Console.Error.WriteLine("[yama] 导入失败: " + ex.Message); return 1; }
+        var report = YMValidator.Validate(mesh);
+        if (!report.IsWatertight) { Console.Error.WriteLine("[yama] 导入网格非水密: " + report); return 1; }
+        Console.WriteLine("[yama] 导入 " + src + " -> " + YMAnalysis.Describe(mesh));
+        string outPath = Out(args, "");
+        if (outPath.Length == 0) return 0;
+        outPath = System.IO.Path.GetFullPath(outPath);
+        string oe = System.IO.Path.GetExtension(outPath).ToLowerInvariant();
+        switch (oe)
+        {
+            case ".stl": YMExporters.WriteStl(outPath, mesh); break;
+            case ".obj": YMExporters.WriteObj(outPath, mesh); break;
+            case ".glb": YMGlb.WriteGlb(outPath, mesh); break;
+            case ".3mf": YM3mf.Write3mf(outPath, mesh); break;
+            case ".json":
+                var em = YamaModelBridge.ToEngineAsset(mesh, outPath);
+                var errors = em.Validate();
+                if (errors.Count > 0) { Console.Error.WriteLine("[yama] 引擎网格无效: " + string.Join("; ", errors)); return 1; }
+                break;
+            default:
+                Console.Error.WriteLine("[yama] 不支持的导出格式: " + oe);
+                return 1;
+        }
+        Console.WriteLine("[yama] 转出 " + outPath + " (" + mesh.TriangleCount + " 三角形, " + report + ")");
+        return 0;
+    }
+
+    /// <summary>结构化几何观察（AI 友好 JSON，纯 BCL）。</summary>
+    private static int Analyze(string[] args)
+    {
+        string script = Script(args);
+        var ws = new YMPipeWorkspace();
+        if (!ws.Eval(script)) { Console.Error.WriteLine("[yama] 管道失败: " + ws.LastMessage); return 1; }
+        var r = YMAnalysis.Analyze(ws.Current!);
+        var rep = YMValidator.Validate(ws.Current!);
+        string json = System.Text.Json.JsonSerializer.Serialize(new
+        {
+            kind = "yama-model-analysis",
+            name = ws.Current!.Name,
+            vertices = r.Vertices, triangles = r.Triangles, edges = r.Edges,
+            boundaryEdges = r.BoundaryEdges, components = r.Components,
+            eulerCharacteristic = r.EulerCharacteristic, genus = r.Genus,
+            degenerateTriangles = r.DegenerateTriangles,
+            volume = r.Volume, surfaceArea = r.SurfaceArea,
+            volumeCentroid = new[] { r.VolumeCentroid.X, r.VolumeCentroid.Y, r.VolumeCentroid.Z },
+            boundsSize = new[] { r.BoundsSize.X, r.BoundsSize.Y, r.BoundsSize.Z },
+            boundingSphereRadius = r.BoundingSphereRadius,
+            watertight = rep.IsWatertight
+        }, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+        Console.WriteLine(json);
+        string outPath = Out(args, "");
+        if (outPath.Length > 0) System.IO.File.WriteAllText(System.IO.Path.GetFullPath(outPath), json);
+        return rep.IsWatertight ? 0 : 1;
+    }
+
     private static string Script(string[] args) =>
         args.Length >= 3 && !args[2].StartsWith("--", StringComparison.Ordinal) ? args[2] : DefaultPipe;
 
@@ -167,6 +251,8 @@ internal static class ModelCommand
         Console.WriteLine("  yama model convert <脚本> --out <.stl>      YMMesh<->EditableMesh 往返后导出");
         Console.WriteLine("  yama model glb <脚本> --out <.glb>            导出 GLB 2.0 并回读校验结构/体积");
         Console.WriteLine("  yama model 3mf <脚本> --out <.3mf>            导出 3MF 并回读校验 OPC/水密/体积");
+        Console.WriteLine("  yama model import <文件.glb|.3mf|.stl> --out <目标>  导入并按扩展名转出（stl/obj/glb/3mf/mesh.json）");
+        Console.WriteLine("  yama model analyze <脚本> --out <.json>       结构化几何观察（AI 友好 JSON）");
         Console.WriteLine("示例脚本: " + DefaultPipe);
         Console.WriteLine("原语: box/cylinder/sphere/cone/torus/gear | 布尔: union/diff/inter | 选项: at=(x,y,z)/rotate/name");
     }
