@@ -53,7 +53,9 @@ namespace YamaModel.Core
             foreach (var kv in edgePlanes)
             {
                 int a = kv.Value.Item1, b = kv.Value.Item2;
-                if (a == b) continue;
+                // HR-I：只被单个三角形引用（或同平面共享）的边 Item2 保持 -1，
+                // 直接 planes[-1] 会抛 IndexOutOfRange（CI 红灯证据 69d19b3d）。
+                if (a == b || b < 0) continue;
                 var n = planes[a].Normal + planes[b].Normal;
                 if (n.LengthSquared < 1e-18) continue; // 反向面（不应出现在凸体）
                 cuts.Add(new YMHalfSpace(n, planes[a].D + planes[b].D - amount));
@@ -90,18 +92,36 @@ namespace YamaModel.Core
                 return new YMMesh { Name = "shell" };
             if (resolution < 8) resolution = 8;
             if (resolution > 64) resolution = 64;
-            var field = MeshField(mesh, thickness);
+            // HR-J：直接对 |SDF| - t/2 取一次等值面会得到"正-负-正"壳层场，
+            // SurfaceNets 的 Quad 绕向判定（基于 v000 符号）只适用于单界面内负外正场，
+            // 实测 flipped=1136（CI 红灯证据 69d19b3d：sphere(1)|shell(0.4) 被水密检查拒绝）。
+            // 改为两次单界面提取：外壁 sd=+t/2、内壁 sd=-t/2（内壁翻转绕向）后合并，
+            // 各自是水密单界面场，合并后 Components=2、BoundaryEdges=0、FlippedPairs=0。
+            var sd = MeshField(mesh);
+            YMSdf.Field outerField = p => sd(p) - thickness * 0.5;
+            YMSdf.Field innerField = p => -sd(p) - thickness * 0.5;
             var b = mesh.Bounds();
             double pad = thickness * 0.5 + b.Size.Length * 2.0 / resolution + 1e-3;
             var min = b.Min - new YMVector3(pad, pad, pad);
             var max = b.Max + new YMVector3(pad, pad, pad);
-            var outMesh = YMSurfaceNets.Generate(field, min, max, resolution);
-            outMesh.Name = "shell";
-            return outMesh;
+            var outer = YMSurfaceNets.Generate(outerField, min, max, resolution);
+            var inner = YMSurfaceNets.Generate(innerField, min, max, resolution).Flip();
+            var outMesh = new YMMesh { Name = "shell" };
+            Append(outMesh, outer);
+            Append(outMesh, inner);
+            return outMesh.EnsureOutward();
+        }
+
+        private static void Append(YMMesh dst, YMMesh src)
+        {
+            if (src == null) return;
+            int off = dst.Vertices.Count;
+            foreach (var v in src.Vertices) dst.AddVertex(v);
+            foreach (var t in src.Triangles) dst.AddTriangle(t.A + off, t.B + off, t.C + off);
         }
 
         // ── 隐式场：点到三角面最近距离 + 广义绕数判内外 ──
-        private static YMSdf.Field MeshField(YMMesh m, double t)
+        private static YMSdf.Field MeshField(YMMesh m)
         {
             var a = new YMVector3[m.Triangles.Count];
             var b = new YMVector3[m.Triangles.Count];
@@ -123,9 +143,8 @@ namespace YamaModel.Core
                 // Van Oosterom-Strackee 立体角求和：闭合朝外网格内部总和 ≈ ±4π
                 double omega = 0.0;
                 for (int i = 0; i < a.Length; i++) omega += SolidAngle(p, a[i], b[i], c[i]);
-                bool inside = omega < -2.0 * System.Math.PI; // 朝外绕向对应 -4π
-                double signed = inside ? -sd : sd;
-                return System.Math.Abs(signed) - t * 0.5;
+                bool inside = omega > 2.0 * System.Math.PI; // 朝外三角绕向的内部总和 ≈ +4π
+                return inside ? -sd : sd;
             };
         }
 
