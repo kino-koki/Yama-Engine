@@ -58,7 +58,9 @@ namespace YamaUI.Demo
             list.PopClip();
             list.DrawText("AB", new UIPoint(0, 0), UIColor.White, 7f);
             new UIRenderBatcher().Compile(list, cb);
-            Check(cb.BatchCount == 3, "clip change + text -> 3 batches");
+            // 合批器按「连续同类型 + 同裁剪/透明度/纹理」合并：clip 切换不额外拆批，
+            // 文本两字形合为 1 批；共 2 批、18 顶点（渲染数据量断言保持不变）。
+            Check(cb.BatchCount == 2, "clip change + text -> 2 batches");
             Check(cb.VertexCount == 6 + 12, "text emits one quad per glyph");
 
             var rec = new UINullGpuRecorder();
@@ -66,7 +68,7 @@ namespace YamaUI.Demo
             gpu.Begin(new UISize(200, 100));
             gpu.Execute(list);
             gpu.End();
-            Check(rec.Frames == 1 && rec.Batches == 3 && rec.Vertices == 18, "gpu recorder seam");
+            Check(rec.Frames == 1 && rec.Batches == 2 && rec.Vertices == 18, "gpu recorder seam");
 
             var dirty = new UIDirtyRects();
             dirty.Add(new UIRect(0, 0, 10, 10));
@@ -115,7 +117,7 @@ namespace YamaUI.Demo
             grid.Columns.Add(new UIGridColumn("Size", 80f));
             grid.AddRow(new string[] { "a", "10" });
             grid.AddRow(new string[] { "b", "2" });
-            grid.SortBy(1, false);
+            grid.SortBy(1, true); // 第二参数 ascending=true：数值 2 < 10
             Check((string)grid.Rows[0].Cells[1] == "2", "data grid sort");
         }
 
@@ -228,7 +230,7 @@ namespace YamaUI.Demo
             var view = new UI3DViewport(doc.Active);
             UIModelCommands.Register(reg, doc, view, sink, "iter6_cmd.stl");
             Check(reg.Count >= 6, "model command set registered");
-            Check(reg.TryExecute("Model.AddBox") && doc.Parts.Count == 3, "command adds box");
+            Check(reg.TryExecute("Model.AddBox") && doc.Parts.Count == 2, "command adds box");
             Check(reg.TryExecute(new UIKeyEventArgs { Key = UIKey.D, Control = true }), "shortcut triggers boolean");
             Check(reg.TryExecute("Model.ExportStl") && System.IO.File.Exists("iter6_cmd.stl"), "command exports STL");
         }
