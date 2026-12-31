@@ -136,6 +136,25 @@ namespace YamaModel.Demo
             bool glbSafe = false, mfSafe = false;
             try { glbSafe = !YMGlb.Inspect(new byte[] { 0x67, 0x6C, 0x54, 0x46, 2, 0, 0, 0, 12, 0, 0, 0 }).Valid; }
             catch (System.Exception) { glbSafe = false; }
+            // HR-10：事务工作区连续 Rollback 超出快照数必须安全返回 false，不抛异常、
+            // 不把 Current 变成非法状态；Inspect 始终可解析。
+            var hold = new YMPipeWorkspace();
+            hold.Eval("box(1,1,1)");
+            bool rbOk = hold.Rollback() && !hold.Rollback() &&
+                        hold.Inspect().Contains("rev=");
+            Check(rbOk, "HR-10 rolled-back workspace stays inspectable (no double-pop)");
+            // HR-11：空网格导出三种格式均不得抛异常（OPC / GLB header / STL）。
+            bool emptySafe = false;
+            try
+            {
+                var empty = new YMMesh { Name = "empty" };
+                YMGlb.ToGlb(empty); YM3mf.To3mf(empty);
+                YMExporters.ToStlBinary(empty); YMExporters.ToObj(empty);
+                emptySafe = true;
+            }
+            catch (System.Exception) { emptySafe = false; }
+            Check(emptySafe, "HR-11 empty mesh exports to GLB/3MF/STL/OBJ without throwing");
+
             Check(glbSafe, "HR-7 truncated GLB rejected without throwing");
             try { mfSafe = !YM3mf.Inspect(new byte[64]).Valid; }
             catch (System.Exception) { mfSafe = false; }

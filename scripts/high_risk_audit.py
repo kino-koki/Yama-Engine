@@ -47,6 +47,12 @@ RULES = [
      "红队断言必须留在自检里"),
     ("require", "YamaModel.Demo/Program.cs", "HR-6 Batch sequential union",
      "红队断言必须留在自检里"),
+    ("require", ".github/workflows/build.yml", "@('3mf', $pipe",
+     "CLI 门禁必须覆盖 yama model 3mf 子命令"),
+    ("require", ".github/workflows/build.yml", "'yama_cli_part.3mf'",
+     "CLI 产物检查必须覆盖 3MF"),
+    ("require", "YamaModel.Demo/Program.cs", "HR-10 rolled-back workspace",
+     "事务边界回归断言必须留在自检里"),
 ]
 
 
