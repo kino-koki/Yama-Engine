@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""高危防护静态守卫：确认 r12 挖掘出的 6 类高危 bug 的修复没有被回退。
+
+规则分两类：
+  - forbid：危险模式不得重现（旧实现特征）
+  - require：关键防护代码必须存在
+纯标准库，输出 high_risk_audit.json；--gate 时任一失败返回非 0。
+三平台 CI 门禁调用：python3 scripts/high_risk_audit.py --gate
+"""
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# (kind, 相对路径, 模式, 说明)
+RULES = [
+    ("forbid", "YamaUI/Rendering/UIRenderBatcher.cs", "_hasClip = false; _clip = new UIRect(0f, 0f, 0f, 0f);",
+     "PopClip 不得直接清空裁剪域（HR-B）"),
+    ("forbid", "YamaUI/Rendering/UIRenderBatcher.cs", "_opacity = 1f; break;",
+     "PopOpacity 不得重置为 1（HR-C）"),
+    ("forbid", "YamaUI/Rendering/UIRenderBatcher.cs", "size / font.NominalSize",
+     "字体标称字号不得裸除（HR-D）"),
+    ("require", "YamaUI/Rendering/UIRenderBatcher.cs", "_clipStack",
+     "合批器必须有裁剪栈（HR-B 修复）"),
+    ("require", "YamaUI/Rendering/UIRenderBatcher.cs", "_opacityStack",
+     "合批器必须有透明度栈（HR-C 修复）"),
+    ("require", "YamaUI/Rendering/UIRenderBatcher.cs", "nominal > 1e-6f",
+     "字体标称字号有限性防护（HR-D 修复）"),
+    ("require", "YamaUI/Modeling/YM3DCamera.cs", "3.1241393",
+     "相机 Fov 上限钳制（HR-E 修复）"),
+    ("require", "YamaUI/Modeling/YM3DCamera.cs", "double.IsNaN(sx)",
+     "投影结果有限性终检（HR-E 修复）"),
+    ("require", "YamaModel/Boolean/YMBsp.cs", "Normal.LengthSquared > 1e-24",
+     "BSP 分割平面零法线防护（HR-A 修复）"),
+    ("require", "YamaModel/Boolean/YMBoolean.cs", "LengthSquared < 1e-20",
+     "布尔输入侧退化三角形过滤（HR-A 修复）"),
+    ("require", "YamaModel/Core/YMValidator.cs", "YMValidator.Validate(welded, eps).IsWatertight",
+     "YMRepair.Clean 幂等短路（避免重复 T-junction 过剖分）"),
+    ("require", "YamaModel/Core/YMAnalysis.cs", "2.0 * r.Components - r.EulerCharacteristic",
+     "多连通壳 genus 公式"),
+    ("require", "YamaModel/Export/YMGlb.cs", "catch (Exception)",
+     "GLB 回读异常兜底（HR-7 对照项）"),
+    ("require", "YamaModel/Export/YM3mf.cs", "catch (Exception)",
+     "3MF 回读异常兜底（HR-8 对照项）"),
+    ("require", "YamaUI.Demo/IterChecks.cs", "HR-1 nested clip pop",
+     "红队断言必须留在自检里"),
+    ("require", "YamaModel.Demo/Program.cs", "HR-6 Batch sequential union",
+     "红队断言必须留在自检里"),
+]
+
+
+def main():
+    gate = "--gate" in sys.argv
+    results = []
+    ok = True
+    for kind, rel, pattern, why in RULES:
+        path = os.path.join(ROOT, rel)
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                text = f.read()
+        except OSError:
+            results.append({"rule": kind, "file": rel, "pattern": pattern,
+                            "ok": False, "why": why, "detail": "file missing"})
+            ok = False
+            continue
+        found = pattern in text
+        passed = (not found) if kind == "forbid" else found
+        if not passed:
+            ok = False
+        results.append({"rule": kind, "file": rel, "pattern": pattern,
+                        "ok": passed, "why": why})
+    report = {"rules": len(results), "passed": sum(1 for r in results if r["ok"]),
+              "failed": sum(1 for r in results if not r["ok"]), "ok": ok,
+              "results": results}
+    out = os.path.join(ROOT, "high_risk_audit.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+    print("high-risk-audit rules=%d passed=%d failed=%d ok=%s -> %s" %
+          (report["rules"], report["passed"], report["failed"], ok, out))
+    for r in results:
+        if not r["ok"]:
+            print("  FAIL [%s] %s :: %s (%s)" % (r["rule"], r["file"], r["why"], r.get("pattern")))
+    return 0 if (ok or not gate) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

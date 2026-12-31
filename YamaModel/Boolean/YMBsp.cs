@@ -123,11 +123,31 @@ namespace YamaModel.Boolean
         public void Build(List<YMPolygon> polygons)
         {
             if (polygons == null || polygons.Count == 0) return;
-            if (Plane == null) Plane = polygons[0].Plane.Clone();
+            // 高危防护：共线/零面积三角形会得到 Normal=Zero 的退化平面
+            // （SignedDistance 恒为 0 → 所有点判 Coplanar → 整棵树塌成一层，
+            //   后续 ClipTo/Invert 语义崩坏，迭代布尔输出非流形）。
+            // 退化多边形不参与分割；选择第一个法线长度 > 0 的平面作为分割面。
+            if (Plane == null)
+            {
+                for (int i = 0; i < polygons.Count; i++)
+                {
+                    var pl = polygons[i].Plane;
+                    if (pl != null && pl.Normal.LengthSquared > 1e-24) { Plane = pl.Clone(); break; }
+                }
+            }
+            if (Plane == null || Plane.Normal.LengthSquared <= 1e-24)
+            {
+                foreach (var p in polygons) Polygons.Add(p);
+                return;
+            }
             var front = new List<YMPolygon>();
             var back = new List<YMPolygon>();
             for (int i = 0; i < polygons.Count; i++)
-                Plane.SplitPolygon(polygons[i], Polygons, Polygons, front, back);
+            {
+                var p = polygons[i];
+                if (p.Plane == null || p.Plane.Normal.LengthSquared <= 1e-24) { Polygons.Add(p); continue; }
+                Plane.SplitPolygon(p, Polygons, Polygons, front, back);
+            }
             if (front.Count > 0) { if (Front == null) Front = new YMBspNode(); Front.Build(front); }
             if (back.Count > 0) { if (Back == null) Back = new YMBspNode(); Back.Build(back); }
         }

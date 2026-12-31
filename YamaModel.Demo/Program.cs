@@ -23,6 +23,7 @@ namespace YamaModel.Demo
             System.Console.WriteLine("=== YamaModel self-check ===");
             Round5(args);
             Round7();
+            Round8();
             System.Console.WriteLine("checks=" + _checks + " failures=" + _fails);
             return _fails == 0 ? 0 : 1;
         }
@@ -83,6 +84,32 @@ namespace YamaModel.Demo
                 "GLB glTF 2.0 triangle primitive + 4-byte chunk alignment");
             System.IO.File.WriteAllBytes("yama_model_demo.glb", glb);
 
+            // 3MF 核心规范导出 / 回读：OPC 结构 + 水密几何 + 体积
+            var mf = YM3mf.To3mf(cut);
+            var m3 = YM3mf.Inspect(mf);
+            Check(m3.Valid && m3.TriangleCount == cut.TriangleCount && m3.VertexCount == cut.VertexCount,
+                "3MF export/import OPC + mesh");
+            Check(Near(m3.Volume, cut.Volume(), 1e-3) && m3.Validation.IsWatertight,
+                "3MF round-trip volume / watertight");
+            System.IO.File.WriteAllBytes("yama_model_demo.3mf", mf);
+
+            // 几何观察面：拓扑不变量、质心、包围球、退化面统计
+            var an = YMAnalysis.Analyze(cut);
+            // cut = box 减内嵌 box（空腔）：内外两层壳不共享顶点，是 2 个连通分量、
+            // Euler=4、genus=0；断言按真实拓扑而非"单连通"假设。
+            Check(an.Vertices == cut.VertexCount && an.Triangles == cut.TriangleCount && an.Edges > 0 &&
+                  an.BoundaryEdges == 0 && an.Components == 2 && an.EulerCharacteristic == 4 && an.Genus == 0,
+                "analysis topology invariants (closed, 2 shells for cavity)");
+            Check(Near(an.Volume, cut.Volume(), 1e-9) && Near(an.SurfaceArea, cut.SurfaceArea(), 1e-9) &&
+                  an.BoundingSphereRadius > 0 && !double.IsNaN(an.VolumeCentroid.X),
+                "analysis volume / area / centroid / bounding sphere");
+            Check(YMAnalysis.Describe(box).Contains("genus=0") && YMAnalysis.Describe(uni).Contains("comps=2"),
+                "analysis describe: genus / multi-component");
+            var cleaned = YMRepair.Clean(cut);
+            Check(YMValidator.Validate(cleaned).IsWatertight &&
+                  cleaned.TriangleCount == cut.TriangleCount && Near(cleaned.Volume(), cut.Volume(), 1e-6),
+                "YMRepair.Clean idempotent on closed mesh");
+
             var broken = cut.Clone();
             if (broken.Triangles.Count > 0) broken.Triangles.RemoveAt(0);
             Check(YMValidator.Validate(broken).BoundaryEdges > 0, "validator detects hole");
@@ -93,6 +120,34 @@ namespace YamaModel.Demo
             YMExporters.WriteObj("yama_model_demo.obj", gear);
             System.Console.WriteLine("export -> " + outPath + " (+ .obj), gear tris=" + gear.TriangleCount +
                 ", " + YMValidator.Validate(gear));
+        }
+
+        // ---------- 轮 8：高危回归（红队） ----------
+        private static void Round8()
+        {
+            System.Console.WriteLine("-- iter8: high-risk regression (red team) --");
+            var a = YMPrimitives.Box(2, 2, 2);
+            var b = YMPrimitives.Box(2, 2, 2).Translate(new YMVector3(1, 0, 0));
+            var xr = YMBoolean.Xor(a, b);
+            Check(YMValidator.Validate(xr).IsWatertight, "HR-5 Xor of overlapping boxes stays watertight");
+            var batch = YMBoolean.Batch(new[] { a, b, b.Translate(new YMVector3(1, 0, 0)) }, 0);
+            Check(YMValidator.Validate(batch).IsWatertight, "HR-6 Batch sequential union stays watertight");
+
+            bool glbSafe = false, mfSafe = false;
+            try { glbSafe = !YMGlb.Inspect(new byte[] { 0x67, 0x6C, 0x54, 0x46, 2, 0, 0, 0, 12, 0, 0, 0 }).Valid; }
+            catch (System.Exception) { glbSafe = false; }
+            Check(glbSafe, "HR-7 truncated GLB rejected without throwing");
+            try { mfSafe = !YM3mf.Inspect(new byte[64]).Valid; }
+            catch (System.Exception) { mfSafe = false; }
+            Check(mfSafe, "HR-8 malformed 3MF package rejected without throwing");
+
+            var iso = YMPrimitives.Box(1, 1, 1);
+            iso.AddVertex(new YMVector3(99, 99, 99)); // 未被引用的孤立顶点
+            // 法线累积路径与 YamaRhiBridge 同源：零向量必须产出有限值而非 NaN
+            var zeroAcc = new YMVector3[1];
+            var n = zeroAcc[0].Normalized;
+            Check(!double.IsNaN(n.X) && !double.IsInfinity(n.X) && n.Length <= 1.0,
+                "HR-9 zero-accumulated vertex normal stays finite (GPU buffer)");
         }
 
         // ---------- 轮 7：AI 管道 / 事务 / 语义选择器 / SDF / 端到端 ----------

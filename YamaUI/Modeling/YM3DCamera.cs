@@ -47,11 +47,21 @@ namespace YamaUI.Modeling
             depth = z;
             if (z <= 0.01) { screen = UIPoint.Zero; return false; }
             double x = YMVector3.Dot(rel, r), y = YMVector3.Dot(rel, u);
-            double fl = 1.0 / System.Math.Tan(Fov * 0.5);
+            // Fov 是 public 字段：0 或接近 π 会让 Tan 趋于 0/∞，fl 变为 Infinity，
+            // 投影出 Infinity 屏幕坐标（HR-4）。钳制到 [1°, 179°] 并做有限性终检。
+            double fov = Fov;
+            if (double.IsNaN(fov) || double.IsInfinity(fov) || fov < 0.0174533) fov = 0.0174533;
+            if (fov > 3.1241393) fov = 3.1241393;
+            double tan = System.Math.Tan(fov * 0.5);
+            if (System.Math.Abs(tan) < 1e-9) { screen = UIPoint.Zero; return false; }
+            double fl = 1.0 / tan;
             double aspect = viewport.Width / System.Math.Max(1f, viewport.Height);
             double nx = fl * x / (z * aspect), ny = fl * y / z;
-            screen = new UIPoint((float)(viewport.Center.X + nx * viewport.Width * 0.5),
-                                 (float)(viewport.Center.Y - ny * viewport.Height * 0.5));
+            double sx = viewport.Center.X + nx * viewport.Width * 0.5;
+            double sy = viewport.Center.Y - ny * viewport.Height * 0.5;
+            if (double.IsNaN(sx) || double.IsInfinity(sx) || double.IsNaN(sy) || double.IsInfinity(sy))
+            { screen = UIPoint.Zero; return false; }
+            screen = new UIPoint((float)sx, (float)sy);
             return true;
         }
     }

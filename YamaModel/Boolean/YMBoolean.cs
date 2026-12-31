@@ -63,8 +63,12 @@ namespace YamaModel.Boolean
             for (int i = 0; i < mesh.Triangles.Count; i++)
             {
                 var t = mesh.Triangles[i];
-                var verts = new List<YMVector3> { mesh.Vertices[t.A], mesh.Vertices[t.B], mesh.Vertices[t.C] };
-                r.Add(new YMPolygon(verts));
+                var a = mesh.Vertices[t.A]; var b = mesh.Vertices[t.B]; var c = mesh.Vertices[t.C];
+                // 内核刻意保留零面积扇形面承载 T-junction 子边配对，但它们不能进 BSP：
+                // 共线三点的平面法线为零向量，会使 BSP 分割平面退化（见 YMBspNode.Build）。
+                // 仅在布尔输入侧过滤，网格本体与导出链不变；输出仍由 YMRepair.Clean 收敛闭合。
+                if (YMVector3.Cross(b - a, c - a).LengthSquared < 1e-20) continue;
+                r.Add(new YMPolygon(new List<YMVector3> { a, b, c }));
             }
             return r;
         }

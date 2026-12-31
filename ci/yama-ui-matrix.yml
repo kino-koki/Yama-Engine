@@ -42,6 +42,8 @@ jobs:
           dotnet restore YamaEngine/YamaEngine.csproj
           dotnet restore YamaEngine.Tests/YamaEngine.Tests.csproj
           dotnet restore YamaCLI/YamaCLI.csproj
+      - name: High-risk guard (static repair-regression audit)
+        run: python3 scripts/high_risk_audit.py --gate
       - name: Build (Debug | -warnaserror)
         run: |
           dotnet build YamaModel/YamaModel.csproj -c Debug --no-restore -warnaserror

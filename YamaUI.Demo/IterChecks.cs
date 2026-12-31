@@ -29,9 +29,69 @@ namespace YamaUI.Demo
         public static int RunAll()
         {
             _checks = 0; _fails = 0;
-            Round1(); Round2(); Round3(); Round4(); Round6(); Round7();
+            Round1(); Round2(); Round3(); Round4(); Round6(); Round7(); Round8();
             System.Console.WriteLine("iter-checks=" + _checks + " failures=" + _fails);
             return _fails;
+        }
+
+        /// <summary>零标称字号的自定义字体提供者：用于暴露合批器的除零路径。</summary>
+        private sealed class ZeroFontProvider : IUIFontProvider
+        {
+            public string Name => "zero";
+            public float NominalSize => 0f;
+            public float GlyphHeight => 7f;
+            public float Advance => 6f;
+            public int TextureId => 7;
+            public UIGlyphMetrics GetGlyph(char c) => new UIGlyphMetrics { Width = 5f, Height = 7f, UV = new UIRect(0, 0, 1, 1) };
+            public float Measure(string text) => text == null ? 0f : text.Length * 6f;
+        }
+
+        // ---------- 轮 8：高危回归（红队） ----------
+        private static void Round8()
+        {
+            System.Console.WriteLine("-- iter8: high-risk regression (red team) --");
+            var list = new UIRenderList();
+            list.PushClip(new UIRect(0, 0, 100, 100));
+            list.PushClip(new UIRect(10, 10, 50, 50));
+            list.FillRect(new UIRect(20, 20, 5, 5), UIColor.White);
+            list.PopClip();
+            list.FillRect(new UIRect(20, 20, 5, 5), UIColor.White);
+            var cb = new UICommandBuffer();
+            new UIRenderBatcher().Compile(list, cb);
+            UIRect lastClip = cb.Batches.Count > 0 ? cb.Batches[cb.Batches.Count - 1].Clip : new UIRect();
+            Check(System.Math.Abs(lastClip.Width - 100f) < 0.01f,
+                "HR-1 nested clip pop restores parent clip (GPU batcher)");
+
+            list.Clear();
+            list.PushOpacity(0.5f);
+            list.PushOpacity(0.5f);
+            list.FillRect(new UIRect(0, 0, 10, 10), UIColor.White);
+            list.PopOpacity();
+            list.FillRect(new UIRect(20, 0, 10, 10), UIColor.White);
+            cb = new UICommandBuffer();
+            new UIRenderBatcher().Compile(list, cb);
+            float lastOpacity = cb.Batches.Count > 0 ? cb.Batches[cb.Batches.Count - 1].Opacity : -1f;
+            Check(System.Math.Abs(lastOpacity - 0.5f) < 0.001f,
+                "HR-2 nested opacity pop restores parent opacity (GPU batcher)");
+
+            list.Clear();
+            list.DrawText("AB", new UIPoint(0, 0), UIColor.White, 7f);
+            cb = new UICommandBuffer();
+            new UIRenderBatcher { Font = new ZeroFontProvider() }.Compile(list, cb);
+            bool finite = true;
+            for (int i = 0; i < cb.Vertices.Count; i++)
+            {
+                var v = cb.Vertices.Get(i);
+                if (float.IsNaN(v.X) || float.IsInfinity(v.X) || float.IsNaN(v.U) || float.IsInfinity(v.U))
+                { finite = false; break; }
+            }
+            Check(finite, "HR-3 zero nominal-size font provider yields finite GPU vertices");
+
+            var cam = new YamaUI.Modeling.YM3DCamera { Fov = 0.0 };
+            YamaUI.Core.UIPoint sp; double depth;
+            bool ok = cam.Project(new YMVector3(0, 0, 0), new UIRect(0, 0, 200, 100), out sp, out depth);
+            Check(!ok || (!float.IsNaN(sp.X) && !float.IsInfinity(sp.X)),
+                "HR-4 camera Fov=0 does not emit infinite screen coordinates");
         }
 
         // ---------- 轮 1：渲染管线 ----------
