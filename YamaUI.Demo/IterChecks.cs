@@ -29,7 +29,7 @@ namespace YamaUI.Demo
         public static int RunAll()
         {
             _checks = 0; _fails = 0;
-            Round1(); Round2(); Round3(); Round4(); Round6(); Round7(); Round8(); Round9();
+            Round1(); Round2(); Round3(); Round4(); Round6(); Round7(); Round8(); Round9(); Round10();
             System.Console.WriteLine("iter-checks=" + _checks + " failures=" + _fails);
             return _fails;
         }
@@ -124,6 +124,44 @@ namespace YamaUI.Demo
             Check(!UIFrameReplay.TryReplay("{\"kind\":\"bogus\"}", out _) &&
                   !UIFrameReplay.TryReplay("not json", out _),
                 "HR-14 malformed frame rejected without throwing");
+        }
+
+        // ---------- 轮 10：帧回放像素出图 / 帧差分 ----------
+        private static void Round10()
+        {
+            System.Console.WriteLine("-- iter10: frame render / diff --");
+            var f = new UIRenderList();
+            f.PushClip(new UIRect(0, 0, 32, 24));
+            f.FillRect(new UIRect(0, 0, 32, 24), UIColor.FromRgb(20, 24, 32));
+            f.FillRect(new UIRect(2, 2, 8, 6), UIColor.White);
+            f.PopClip();
+            string a = UIFrameReplay.Capture(f);
+            var g = new UIRenderList();
+            g.PushClip(new UIRect(0, 0, 32, 24));
+            g.FillRect(new UIRect(0, 0, 32, 24), UIColor.FromRgb(20, 24, 32));
+            g.FillRect(new UIRect(2, 2, 8, 6), UIColor.White);
+            g.DrawText("X", new UIPoint(12, 4), UIColor.White, 7f);
+            g.PopClip();
+            string b = UIFrameReplay.Capture(g);
+
+            byte[] ppm = UIFrameReplay.RenderToPpm(a, 32, 24);
+            Check(ppm.Length == 32 * 24 * 3 + "P6\n32 24\n255\n".Length,
+                "HR-15 replay renders a correctly-sized PPM frame");
+            Check(ppm.Length > 0 && ppm[0] == (byte)'P' && ppm[1] == (byte)'6',
+                "HR-15 replay PPM has P6 magic");
+            // 白色矩形区域确实被光栅写出（非纯清屏色）
+            int idx = ("P6\n32 24\n255\n").Length + (4 * 32 + 4) * 3;
+            Check(idx + 2 < ppm.Length && ppm[idx] > 200 && ppm[idx + 1] > 200 && ppm[idx + 2] > 200,
+                "HR-15 replay pixels show the recorded fill command");
+            Check(UIFrameReplay.RenderToPpm("bad", 32, 24).Length == 0,
+                "HR-16 invalid frame renders empty PPM without throwing");
+
+            var d = UIFrameReplay.Diff(a, b);
+            Check(d.Valid && d.Changed && d.CommandsA == f.Count && d.CommandsB == g.Count &&
+                  d.CommandsB == d.CommandsA + 1 && d.OpDelta.Contains("DrawText"),
+                "HR-17 frame diff detects the added DrawText command");
+            Check(!UIFrameReplay.Diff(a, a).Changed && !UIFrameReplay.Diff("bad", b).Valid,
+                "HR-17 identical frames unchanged / malformed diff rejected");
         }
 
         // ---------- 轮 1：渲染管线 ----------

@@ -212,6 +212,8 @@ dotnet run --project YamaCLI\YamaCLI.csproj -- model glb "box(2,2,2) | diff(cyli
 dotnet run --project YamaCLI\YamaCLI.csproj -- model import part.glb --out from_glb.stl
 dotnet run --project YamaCLI\YamaCLI.csproj -- model analyze "box(2,2,2)" --out analysis.json
 dotnet run --project YamaCLI\YamaCLI.csproj -- ui frame --out frame.json
+dotnet run --project YamaCLI\YamaCLI.csproj -- ui replay frame.json --out frame.ppm
+dotnet run --project YamaCLI\YamaCLI.csproj -- ui diff frame.json frame.json
 ```
 
 ---
