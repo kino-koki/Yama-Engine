@@ -125,7 +125,8 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.True(ws.Eval("box(2,2,2) | diff(cylinder(0.6,3), at=(0,0,0))"), ws.LastMessage);
         Xunit.Assert.NotNull(ws.Current);
         Watertight(ws.Current!, "pipe solid");
-        Near(ws.Current!.Volume(), 8.0 - Math.PI * 0.36 * 3.0, 0.4, "pipe through-hole volume");
+        // 圆柱 h=3 贯穿 box(2,2,2)，实际相交高度只有 2（与 YamaModel.Demo 口径一致）。
+        Near(ws.Current!.Volume(), 8.0 - Math.PI * 0.36 * 2.0, 0.4, "pipe through-hole volume");
         Xunit.Assert.Contains("watertight", ws.Inspect());
         Xunit.Assert.Equal(1, ws.Revision);
     }
