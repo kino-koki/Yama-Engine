@@ -44,7 +44,7 @@
 
 ## 四、持续化：静态守卫
 
-`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 48 条）：
+`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 54 条）：
 
 - **危险模式黑名单**：已修复实现不得回退（如 Pop 分支重新出现 `_hasClip = false` / `_opacity = 1f`、
   合批器重新出现无保护的 `size / font.NominalSize`、BSP 输入失去退化面过滤）。
@@ -59,6 +59,9 @@
 - 本轮是「红队断言 + 静态模式守卫」，不是形式化验证；未覆盖的是
   **自交实体的 BSP 行为**与 **L4 证据包归档**（不是 GPU 渲染本身——Vulkan 三角形早已真机出图，
   见 `docs/GPU_RENDERING_STATUS.md`）。
+- r20 新增 `YMMeshOps`（镜像 / 阵列 / 居中 / 增量凸包）与管道 `mirror/array/hull/center`；
+  红队断言 HR-21..26 覆盖双镜像还原、阵列多壳、凸包幂等与包络、NaN/Infinity 过滤、
+  共面/空/null 退化、管道端到端；门禁 18 命令 / 16 产物，守卫 54 条。
 - r19 起几何侧新增 `YMFingerprint`（顶点集/三角环规范化后 SHA256）与 `YMPipeLog`
   （完整管道脚本序列 + 逐步重放指纹比对）；门禁直接断言"日志最终指纹 == 直接求值指纹"，
   防止重放路径与求值路径漂移。

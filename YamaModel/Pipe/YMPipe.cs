@@ -168,6 +168,20 @@ namespace YamaModel.Pipe
                     r.Exports.Add(path);
                     return cur;
                 }
+                case "mirror":
+                {
+                    char ax = cmd.Args.Count > 0 && cmd.Args[0].Length > 0
+                        ? char.ToLowerInvariant(YMPipeParser.Str(cmd.Args[0])[0]) : 'x';
+                    return YMMeshOps.Mirror(cur, ax);
+                }
+                case "array":
+                {
+                    int n = cmd.Args.Count > 0 ? (int)YMPipeParser.Num(cmd.Args[0]) : 2;
+                    string step = cmd.Options.ContainsKey("step") ? cmd.Options["step"] : "(2,0,0)";
+                    return YMMeshOps.LinearArray(cur, n, YMPipeParser.Vec(step, new YMVector3(2, 0, 0)));
+                }
+                case "hull": return YMMeshOps.ConvexHull(cur);
+                case "center": return YMMeshOps.Center(cur);
                 case "validate": return cur;
                 default: throw new System.InvalidOperationException("unknown pipe command: " + cmd.Name);
             }

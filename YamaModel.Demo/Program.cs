@@ -25,6 +25,7 @@ namespace YamaModel.Demo
             Round7();
             Round8();
             Round9();
+            Round10();
             System.Console.WriteLine("checks=" + _checks + " failures=" + _fails);
             return _fails == 0 ? 0 : 1;
         }
@@ -213,6 +214,71 @@ namespace YamaModel.Demo
                 "HR-19 replay reproduces identical final geometry");
             Check(!YMPipeLog.TryLoad("{\"kind\":\"bogus\"}", out _),
                 "HR-20 malformed pipe-log rejected without throwing");
+        }
+
+        // ---------- 轮 10：建模算子 / 凸包 红队 ----------
+        private static void Round10()
+        {
+            System.Console.WriteLine("-- iter10: mesh ops / convex hull (red team) --");
+            var box = YMPrimitives.Box(2, 2, 2);
+            var mir = YMMeshOps.Mirror(box, 'x');
+            Check(YMValidator.Validate(mir).IsWatertight && mir.Volume() > 0,
+                "HR-21 mirror keeps watertight + outward orientation");
+            Check(YMFingerprint.Equivalent(box, YMMeshOps.Mirror(mir, 'x')),
+                "HR-21 double mirror restores original geometry");
+
+            var arr = YMMeshOps.LinearArray(box, 3, new YMVector3(3, 0, 0));
+            var an = YMAnalysis.Analyze(arr);
+            Check(YMValidator.Validate(arr).IsWatertight && an.Components == 3 && an.BoundaryEdges == 0,
+                "HR-22 linear array yields 3 closed shells");
+            Check(Near(arr.Volume(), 3 * box.Volume(), 1e-6),
+                "HR-22 linear array volume scales by count");
+            Check(YMValidator.Validate(YMMeshOps.LinearArray(box, 0, new YMVector3(3, 0, 0))).IsWatertight &&
+                  YMMeshOps.LinearArray(box, 100000, new YMVector3(3, 0, 0)).VertexCount <= 1024 * 8,
+                "HR-22 array count clamped / non-positive handled");
+
+            var hull = YMMeshOps.ConvexHull(box);
+            var hr = YMValidator.Validate(hull);
+            Check(hr.IsWatertight && hull.Volume() > 0, "HR-23 convex hull is watertight + positive volume");
+            Check(hull.VertexCount <= box.VertexCount && hull.Volume() >= box.Volume() - 1e-6,
+                "HR-23 hull uses subset of vertices and encloses source");
+            Check(YMFingerprint.Equivalent(YMMeshOps.ConvexHull(hull), hull),
+                "HR-23 hull of hull is idempotent (geometry-equivalent)");
+
+            // HR-24/25：畸形与退化输入不得抛异常 / 不得污染输出
+            var dirty = box.Clone();
+            dirty.AddVertex(new YMVector3(double.NaN, 0, 0));
+            dirty.AddVertex(new YMVector3(double.PositiveInfinity, 1, 1));
+            var cleanHull = YMMeshOps.ConvexHull(dirty);
+            bool finite = true;
+            foreach (var v in cleanHull.Vertices)
+                if (double.IsNaN(v.X) || double.IsInfinity(v.X) ||
+                    double.IsNaN(v.Y) || double.IsInfinity(v.Y) ||
+                    double.IsNaN(v.Z) || double.IsInfinity(v.Z)) { finite = false; break; }
+            Check(finite && YMValidator.Validate(cleanHull).IsWatertight,
+                "HR-24 NaN/Infinity vertices filtered out of hull");
+            var flat = new YMMesh { Name = "flat" };
+            flat.AddVertex(new YMVector3(0, 0, 0)); flat.AddVertex(new YMVector3(1, 0, 0));
+            flat.AddVertex(new YMVector3(0, 1, 0)); flat.AddVertex(new YMVector3(1, 1, 0));
+            Check(YMMeshOps.ConvexHull(flat).TriangleCount == 0 &&
+                  YMMeshOps.ConvexHull(new YMMesh()).TriangleCount == 0 &&
+                  YMMeshOps.ConvexHull(null).TriangleCount == 0,
+                "HR-25 coplanar/empty/null hull returns empty mesh without throwing");
+
+            // HR-26：管道端到端接入
+            string[] scripts = {
+                "box(2,2,2) | mirror(x) | center()",
+                "box(2,2,2) | array(3, step=(3,0,0))",
+                "sphere(1) | hull()"
+            };
+            bool pipeOk = true;
+            foreach (var sc in scripts)
+            {
+                var res = YMPipe.Eval(sc);
+                if (res == null || !res.Ok || res.Mesh == null ||
+                    !YMValidator.Validate(res.Mesh).IsWatertight) { pipeOk = false; break; }
+            }
+            Check(pipeOk, "HR-26 mirror/array/hull/center pipe end-to-end watertight");
         }
 
         // ---------- 轮 7：AI 管道 / 事务 / 语义选择器 / SDF / 端到端 ----------
