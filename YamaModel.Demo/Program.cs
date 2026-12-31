@@ -356,15 +356,19 @@ namespace YamaModel.Demo
                 "union(sphere(0.7),box(0.5,0.5,0.5))",
                 "-sphere(0.6) & box(1.2,1.2,1.2)"
             };
-            bool ok = true;
+            int passed = 0;
             foreach (var ex in exprs)
             {
                 var m = YMSdfExpr.ToMesh(ex, min, max, 24);
                 var r = YMValidator.Validate(m);
-                if (!r.IsWatertight || r.BoundaryEdges != 0 || r.NonManifoldEdges != 0 ||
-                    m.Volume() <= 0) { ok = false; break; }
+                bool good = r.IsWatertight && r.BoundaryEdges == 0 &&
+                            r.NonManifoldEdges == 0 && m.Volume() > 0;
+                System.Console.WriteLine("  [expr] " + ex + " -> " + r +
+                    " vol=" + m.Volume().ToString("0.####"));
+                if (!good) Check(false, "HR-36 expr failed: " + ex);
+                else passed++;
             }
-            Check(ok, "HR-36 10 composed SDF expressions all yield watertight meshes");
+            Check(passed == exprs.Length, "HR-36 10 composed SDF expressions all yield watertight meshes");
 
             var st = YMSdfExpr.Analyze("sphere(1) & box(0.9,0.9,0.9)");
             Check(st.Primitives == 2 && st.Operators == 1 && st.Tokens > 10,
