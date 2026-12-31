@@ -63,7 +63,7 @@ YMPipe.Eval("box(2,2,2) | diff(cylinder(0.6,3))")
   -> UIModelDocument / UI3DViewport（FillTriangle 软件着色）
   -> YamaModelBridge.ToEditableMesh -> EditableMesh（引擎建模/资产系统）
   -> ToRenderVertices -> RenderVertex[] (48B) + uint[]
-  -> MeshGpuResource（RHIDevice 上的 Vulkan 顶点/索引缓冲，编译已过、待真机）
+  -> MeshGpuResource（RHIDevice 上的 Vulkan 顶点/索引缓冲；同一套 RHI/Vulkan 设备路径已真机渲染出三角形）
   -> YMExporters（STL / OBJ / GLB / .mesh.json + .shmeta）
 ```
 
@@ -102,7 +102,9 @@ dotnet test YamaEngine.Tests/YamaEngine.Tests.csproj
 
 ## 7. 已知限制（不粉饰）
 
-- **GPU 真机路径未验证**：`MeshGpuResource` 上传与 Vulkan 出图需要真实 `RHIDevice`；CI 只覆盖编译与无 GPU 装配。
+- **GPU 真机渲染已成功**：Vulkan 1.4 彩色三角形闭环与编辑器内嵌 SPIR-V 三角形早已在真实 GPU 上出图（逐文件证据见 `docs/GPU_RENDERING_STATUS.md`）。
+  本框架/内核的几何数据经同一 `RHIDevice` 路径上传；三平台 CI 覆盖 `RenderVertex`(48B) 三方装配与无 GPU 命令流自检，
+  尚未按 `gpu_validation_capture.py --verify` 契约归档 L4 证据包（出图 SHA256 / ≥30 帧帧时间序列 / 崩溃根因）。
 - **零面积扇形面是设计契约**：承载 T-junction 子边配对；任何下游 `RemoveDegenerate` / 重复拓扑修复都会破坏水密性。
 - **软件光栅是 5×7 位图 ASCII 字体**：非平台字体排版，复杂脚本/字距不在覆盖内。
 - **SDF/GLB/3MF 面**：GLB 是最小单 mesh 导出（无材质/动画/多节点）；3MF 尚未实现。

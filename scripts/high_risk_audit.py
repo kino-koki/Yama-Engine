@@ -53,6 +53,19 @@ RULES = [
      "CLI 产物检查必须覆盖 3MF"),
     ("require", "YamaModel.Demo/Program.cs", "HR-10 rolled-back workspace",
      "事务边界回归断言必须留在自检里"),
+    # GPU 口径守卫：已真机验证的 Vulkan 三角形不得再被写成"从未实测"
+    ("forbid", "README.md", "GPU 从未实测",
+     "禁止把 L4 证据归档缺口写成 GPU 从未实测"),
+    ("forbid", "docs/YAMA_UI_MODEL.md", "GPU 真机路径未验证",
+     "禁止把已验证闭环写成未验证"),
+    ("forbid", "docs/PLATFORM_MATRIX.md", "仅编译通过，尚需真机验证",
+     "禁止把已验证闭环写成仅编译通过"),
+    ("require", "docs/GPU_RENDERING_STATUS.md", "VulkanTriangleRenderer.cs",
+     "GPU 真机证据台账必须引用三角形渲染器"),
+    ("require", "docs/GPU_RENDERING_STATUS.md", "应看到一个彩色三角形",
+     "GPU 真机证据台账必须引用出图证据字符串"),
+    ("require", "README.md", "docs/GPU_RENDERING_STATUS.md",
+     "README 必须指向 GPU 真机证据台账"),
 ]
 
 
