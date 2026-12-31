@@ -79,6 +79,7 @@ jobs:
           $cases.Add([object[]]@('engine', $pipe, '--out', 'yama_cli_part.mesh.json'))
           $cases.Add([object[]]@('convert', $pipe, '--out', 'yama_cli_roundtrip.stl'))
           $cases.Add([object[]]@('glb', $pipe, '--out', 'yama_cli_part.glb'))
+          $cases.Add([object[]]@('3mf', $pipe, '--out', 'yama_cli_part.3mf'))
           $fails = 0
           foreach ($c in $cases) {
             $label = "model " + ($c -join ' ')
@@ -94,15 +95,16 @@ jobs:
             Write-Host "::endgroup::"
           }
           if ($fails -gt 0) { exit 1 }
-          # 证明 5 条命令确实携带了 --out 参数（否则只有默认管道、无产物）
+          # 证明 6 条命令确实携带了 --out 参数（否则只有默认管道、无产物）
           foreach ($p in @('yama_cli_part.stl', 'yama_cli_part.mesh.json',
-                            'yama_cli_roundtrip.stl', 'yama_cli_part.glb')) {
+                            'yama_cli_roundtrip.stl', 'yama_cli_part.glb',
+                            'yama_cli_part.3mf')) {
             if (-not (Test-Path $p)) {
               Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::CLI 未产出 $p"
               exit 1
             }
           }
-          Write-Host "CLI artifacts verified: 5 commands, 4 outputs"
+          Write-Host "CLI artifacts verified: 6 commands, 5 outputs"
       - name: YamaModel self-check (kernel, boolean, pipe, SDF, regression gate)
         shell: pwsh
         run: |

@@ -87,6 +87,13 @@ namespace YamaUI.Demo
             }
             Check(finite, "HR-3 zero nominal-size font provider yields finite GPU vertices");
 
+            // HR-12：多余的 PopClip/PopOpacity 不得产生悬空命令（命令流栈保护）。
+            list.Clear();
+            list.PopClip(); list.PopClip(); list.PopOpacity(); list.PopOpacity();
+            list.FillRect(new UIRect(0, 0, 4, 4), UIColor.White);
+            Check(list.Count == 1 && list.ClipDepth == 0,
+                "HR-12 extra clip/opacity pops emit no dangling commands");
+
             var cam = new YamaUI.Modeling.YM3DCamera { Fov = 0.0 };
             YamaUI.Core.UIPoint sp; double depth;
             bool ok = cam.Project(new YMVector3(0, 0, 0), new UIRect(0, 0, 200, 100), out sp, out depth);

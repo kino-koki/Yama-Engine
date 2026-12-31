@@ -68,7 +68,7 @@ YMPipe.Eval("box(2,2,2) | diff(cylinder(0.6,3))")
 ```
 
 `YamaENGINE/Modeling/YamaModelBridge.cs` 由已有 `Modeling\**\*.cs` 规则自动编入，依赖单向无循环。
-CLI：`yama model inspect|eval|engine|convert|glb`（glb 子命令导出 GLB 2.0 并回读校验 chunk 结构与体积）。
+CLI：`yama model inspect|eval|engine|convert|glb|3mf`（glb 子命令导出 GLB 2.0 并回读校验 chunk 结构与体积）。
 
 ## 5. CI 证据（三平台全绿）
 
@@ -77,7 +77,7 @@ CLI：`yama model inspect|eval|engine|convert|glb`（glb 子命令导出 GLB 2.0
 
 1. 10 个项目 `Debug -warnaserror` 编译
 2. `YamaBridge.Smoke`：YMMesh ↔ EditableMesh ↔ RenderVertex 三方装配
-3. 5 条 `yama model` CLI（inspect / eval / engine / convert 往返 / glb 导出回读）
+3. 6 条 `yama model` CLI（inspect / eval / engine / convert 往返 / glb 导出回读）
 4. `YamaModel.Demo`：原语体积、布尔水密、齿轮、STL 往返、管道事务、选择器、SDF 闭合、导出
 5. `YamaUI.Demo`：布局/命中/事件/文本/动画/软件光栅像素，以及 7 轮迭代自检（60 项）
 6. `YamaEditor` 无头 3 帧 + 导出 STL/OBJ/PPM
