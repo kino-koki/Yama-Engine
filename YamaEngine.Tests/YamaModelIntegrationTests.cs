@@ -235,18 +235,20 @@ public static class YamaModelIntegrationTests
             ("BridgeSmokeCheck", CheckYamaBridgeSmokeCheck)
         };
         int fails = 0;
+        string failedNames = "";
         foreach (var c in checks)
         {
             try { c.Run(); }
             catch (Exception ex)
             {
                 fails++;
+                failedNames += c.Name + "; ";
                 string msg = c.Name + " => " + ex.Message.Replace('\n', ' ');
                 Console.WriteLine("::error::YamaModel check failed: " + msg);
                 Console.Error.WriteLine("YamaEngine.Tests/YamaModelIntegrationTests.cs(1,1): error YMTEST: " + msg);
             }
         }
-        Xunit.Assert.True(fails == 0, fails + " / " + checks.Length + " YamaModel checks failed");
+        Xunit.Assert.True(fails == 0, fails + " / " + checks.Length + " YamaModel checks failed: " + failedNames);
     }
 
 }
