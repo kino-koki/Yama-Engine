@@ -6,7 +6,6 @@ namespace YamaBridge.Smoke
         {
             Console.WriteLine("=== YamaModel / YamaEngine / YamaUI bridge smoke ===");
             try {
-                YamaModel.Bridge.YamaModelSceneBinding.Diagnostics();
                 return YamaModel.Bridge.YamaModelSceneBinding.SmokeCheck();
             }
             catch (System.Exception ex)

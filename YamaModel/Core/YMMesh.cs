@@ -71,7 +71,7 @@ namespace YamaModel.Core
         }
 
         /// <summary>按量化键合并重复顶点，并重映射索引。布尔后再 weld 是关键一步。</summary>
-        public YMMesh Weld(double eps = Epsilon)
+        public YMMesh Weld(double eps = Epsilon, bool removeDegenerate = true)
         {
             var map = new Dictionary<string, int>();
             var verts = new List<YMVector3>();
@@ -97,7 +97,8 @@ namespace YamaModel.Core
             var m = new YMMesh { Name = Name };
             m.Vertices.AddRange(verts);
             m.Triangles.AddRange(tris);
-            return m.RemoveDegenerate();
+            // 零面积三角形可能承载 T-junction 消除后的子边配对；导入路径需保留它们。
+            return removeDegenerate ? m.RemoveDegenerate() : m;
         }
 
         public YMMesh RemoveDegenerate(double minArea = 1e-12)

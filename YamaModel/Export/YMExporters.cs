@@ -98,7 +98,8 @@ namespace YamaModel.Export
                     m.AddTriangle(a, b, c);
                 }
             }
-            return m.Weld().EnsureOutward();
+            // 不删零面积面：布尔网格的共线扇形面承载子边配对，删掉会破坏水密与面数一致性。
+            return m.Weld(YMMesh.Epsilon, false).EnsureOutward();
         }
         public static YMMesh ReadStl(string path) => FromStlBinary(File.ReadAllBytes(path));
     }
