@@ -183,6 +183,20 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.True(YMValidator.Validate(YMImporters.FromStlBinary(YMExporters.ToStlBinary(src))).IsWatertight);
     }
 
+    public static void CheckYamaUIFrameReplay()
+    {
+        var f = new YamaUI.Rendering.UIRenderList();
+        f.PushClip(new YamaUI.Core.UIRect(0, 0, 100, 50));
+        f.FillRect(new YamaUI.Core.UIRect(1, 2, 3, 4), YamaUI.Core.UIColor.White);
+        f.DrawText("AB", new YamaUI.Core.UIPoint(0, 0), YamaUI.Core.UIColor.White, 7f);
+        f.PopClip();
+        string json = YamaUI.Rendering.UIFrameReplay.Capture(f);
+        Xunit.Assert.True(YamaUI.Rendering.UIFrameReplay.TryReplay(json, out var back));
+        Xunit.Assert.Equal(f.Count, back.Count);
+        Xunit.Assert.Equal(json, YamaUI.Rendering.UIFrameReplay.Capture(back));
+        Xunit.Assert.False(YamaUI.Rendering.UIFrameReplay.TryReplay("{bad", out _));
+    }
+
     // ── AI 管道 / 事务 / 选择器 ──────────────────────────────────
     public static void CheckYamaModelPipeBuildsSolid()
     {
@@ -294,6 +308,7 @@ public static class YamaModelIntegrationTests
             ("3mfExport", CheckYamaModel3mfExport),
             ("Analysis", CheckYamaModelAnalysis),
             ("ImportRoundTrip", CheckYamaModelImportRoundTrip),
+            ("UIFrameReplay", CheckYamaUIFrameReplay),
             ("TextExports", CheckYamaModelTextExports),
             ("PipeBuildsSolid", CheckYamaModelPipeBuildsSolid),
             ("TransactionRollback", CheckYamaModelTransactionRollback),

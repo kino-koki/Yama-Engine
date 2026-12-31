@@ -29,7 +29,7 @@ namespace YamaUI.Demo
         public static int RunAll()
         {
             _checks = 0; _fails = 0;
-            Round1(); Round2(); Round3(); Round4(); Round6(); Round7(); Round8();
+            Round1(); Round2(); Round3(); Round4(); Round6(); Round7(); Round8(); Round9();
             System.Console.WriteLine("iter-checks=" + _checks + " failures=" + _fails);
             return _fails;
         }
@@ -99,6 +99,31 @@ namespace YamaUI.Demo
             bool ok = cam.Project(new YMVector3(0, 0, 0), new UIRect(0, 0, 200, 100), out sp, out depth);
             Check(!ok || (!float.IsNaN(sp.X) && !float.IsInfinity(sp.X)),
                 "HR-4 camera Fov=0 does not emit infinite screen coordinates");
+        }
+
+        // ---------- 轮 9：帧录制 / 回放 ----------
+        private static void Round9()
+        {
+            System.Console.WriteLine("-- iter9: UI frame replay --");
+            var frame = new UIRenderList();
+            frame.PushClip(new UIRect(0, 0, 200, 100));
+            frame.FillRect(new UIRect(1, 2, 30, 40), UIColor.FromArgb(255, 10, 20, 30));
+            frame.PushOpacity(0.5f);
+            frame.DrawText("OK", new UIPoint(4, 5), UIColor.White, 7f);
+            frame.FillTriangle(new UIPoint(0, 0), new UIPoint(9, 0), new UIPoint(0, 9), UIColor.White);
+            frame.PopOpacity();
+            frame.PopClip();
+            string json = UIFrameReplay.Capture(frame);
+            Check(json.Contains("\"yama-ui-frame\""), "HR-13 frame capture emits kind tag");
+            Check(UIFrameReplay.TryReplay(json, out var back), "HR-13 frame replay parses");
+            Check(back.Count == frame.Count && back.CountBatches() == frame.CountBatches(),
+                "HR-13 replay preserves command / batch counts");
+            Check(UIFrameReplay.Capture(back) == json, "HR-13 capture-replay-capture is byte-identical");
+            Check(UIFrameReplay.Describe(json).Contains("commands=" + frame.Count),
+                "HR-13 describe gives AI-readable frame stats");
+            Check(!UIFrameReplay.TryReplay("{\"kind\":\"bogus\"}", out _) &&
+                  !UIFrameReplay.TryReplay("not json", out _),
+                "HR-14 malformed frame rejected without throwing");
         }
 
         // ---------- 轮 1：渲染管线 ----------

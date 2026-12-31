@@ -30,6 +30,7 @@
   ScrollViewer、ListBox、ListView（虚拟化）、TreeView、DataGrid、PropertyGrid、TabControl、MenuBar、
   Image、Splitter、Canvas、ToolTip、UI3DViewport
 - **即时模式**：`UIImmediate` + ID 栈路径，与保留模式共用同一命令流/后端，可一帧混用
+- **帧录制/回放**：`UIFrameReplay`（JSON 录制 / 字节保真回放 / Describe 统计串），命令流可离线诊断
 - **生态**：零反射绑定、命令注册表、本地化、无障碍元数据、平台事件适配、11 种缓动
 
 开源范式参照（**仅二次深度开发、不 vendor 源码**）：Dear ImGui(MIT) 的即时模式与 `ImDrawList→ImDrawData`、
@@ -81,7 +82,7 @@ CLI：`yama model inspect|eval|engine|convert|glb|3mf|import|analyze`（glb 子�
 4. `YamaModel.Demo`：原语体积、布尔水密、齿轮、STL 往返、管道事务、选择器、SDF 闭合、导出
 5. `YamaUI.Demo`：布局/命中/事件/文本/动画/软件光栅像素，以及 7 轮迭代自检（60 项）
 6. `YamaEditor` 无头 3 帧 + 导出 STL/OBJ/PPM
-7. `dotnet test`（xUnit 反射套件 + `YamaModelIntegrationTests` 16 组内核/桥检查）、`smoke 60`
+7. `dotnet test`（xUnit 反射套件 + `YamaModelIntegrationTests` 21 组内核/桥/UI 检查）、`smoke 60`
 
 失败时 pwsh 捕获完整输出为 `::error::` 注解并解析 TRX 报告失败用例名。
 PR #206 共 42 次迭代提交、145 文件变更；合入 main 后三平台再次全绿。
