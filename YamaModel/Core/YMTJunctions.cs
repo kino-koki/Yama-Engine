@@ -82,7 +82,15 @@ namespace YamaModel.Core
                 foreach (var v in poly) if (clean.Count == 0 || clean[clean.Count - 1] != v) clean.Add(v);
                 if (clean.Count > 2 && clean[0] == clean[clean.Count - 1]) clean.RemoveAt(clean.Count - 1);
                 for (int k = 1; k < clean.Count - 1; k++)
-                    outMesh.Triangles.Add(new YMTriangle(clean[0], clean[k], clean[k + 1]));
+                {
+                    int a = clean[0], c1 = clean[k], c2 = clean[k + 1];
+                    // 共线三点扇形三角形面积为 0：不能输出，否则后续任何 Weld/RemoveDegenerate
+                    // 会把它删掉而留下边界洞（CI 实测 boundary=270）。相邻面同样跳过，
+                    // 每条真实子边仍被两个非退化面反向共享，闭合性不变。
+                    var p0 = verts[a]; var p1 = verts[c1]; var p2 = verts[c2];
+                    if (YMVector3.Cross(p1 - p0, p2 - p0).LengthSquared < 4e-24) continue;
+                    outMesh.Triangles.Add(new YMTriangle(a, c1, c2));
+                }
             }
             return outMesh;
         }

@@ -50,11 +50,11 @@ namespace YamaEngine.Modeling
                 m.AddVertex(new YMVector3(v.X, v.Y, v.Z));
             foreach (var f in em.Faces)
                 if (f.IsValidFor(m.Vertices.Count)) m.AddTriangle(f.A, f.B, f.C);
-            // 顶点已在内核侧按 1e-6 焊点且引擎侧索引拓扑不变，回读只需 1e-9 幂等焊点
-            // （不同 float 值间距 >= 1e-6，不会被再次合并）+ 统一朝外。
-            // 此处不能再跑 T-junction 消除：对已闭合网格重复插入边内点会过剖分，
-            // 产生退化面与非流形边（CI 实测 boundary=0 nonmanifold=342）。
-            return m.Weld().EnsureOutward();
+            // 顶点已在内核侧按 1e-6 焊点，引擎侧索引拓扑与内核完全一致。
+            // 回读只统一朝外，不做任何 Weld / T-junction 消除：前者会删掉量化产生的
+            // 零面积面并留下边界洞（boundary=270），后者会对已闭合网格过剖分
+            // （nonmanifold=342）。顶点一一对应即保证每条边仍被两个面反向共享。
+            return m.EnsureOutward();
         }
 
         /// <summary>写引擎 .mesh 资产（EditableMesh.Write 会同时产出 .shmeta 资产元数据）。</summary>
