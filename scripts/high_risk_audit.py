@@ -160,6 +160,8 @@ RULES = [
      "多连通分量绕向传播不得回退（HR-M）"),
     ("require", "YamaModel.Demo/Program.cs", "return _fails == 0 ? 0 : 1;",
      "自检入口必须保留退出码（防诊断代码误删破坏 Main 结构）"),
+    ("require", "YamaUI/Input/UIInputRouter.cs", "HR-L：落空 PointerDown",
+     "落空 PointerDown 清旧捕获不得回退（HR-L）"),
 ]
 
 
