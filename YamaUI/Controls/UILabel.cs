@@ -18,7 +18,11 @@ namespace YamaUI.Controls
 
         public override void Measure(UISize available)
         {
-            var inner = new UISize(available.Width, available.Height).Deflate(Margin.Horizontal + Padding.Horizontal, Margin.Vertical + Padding.Vertical);
+            // 与 UIElement.Measure 一致：显式 Width/Height 优先于字体测量值，
+            // 否则父布局给子级设定的固定尺寸会被忽略（stack 等布局契约失效）。
+            float aw = float.IsNaN(Width) ? available.Width : Width;
+            float ah = float.IsNaN(Height) ? available.Height : Height;
+            var inner = new UISize(aw, ah).Deflate(Margin.Horizontal + Padding.Horizontal, Margin.Vertical + Padding.Vertical);
             float w = _layout.MeasureWidth(Text, FontSize);
             if (Wrapping != UITextWrapping.NoWrap && !float.IsPositiveInfinity(inner.Width)) w = Math.Min(w, inner.Width);
             float h = FontSize * 1.4f;
@@ -26,8 +30,10 @@ namespace YamaUI.Controls
                 h = _layout.MeasureHeight(Text, inner.Width, FontSize, Wrapping);
             w = UIAlignment.Clamp(w + Padding.Horizontal + Margin.Horizontal, MinWidth, MaxWidth);
             h = UIAlignment.Clamp(h + Padding.Vertical + Margin.Vertical, MinHeight, MaxHeight);
-            if (!float.IsPositiveInfinity(available.Width)) w = Math.Min(w, available.Width);
-            if (!float.IsPositiveInfinity(available.Height)) h = Math.Min(h, available.Height);
+            if (!float.IsPositiveInfinity(aw)) w = Math.Min(w, aw);
+            if (!float.IsPositiveInfinity(ah)) h = Math.Min(h, ah);
+            if (!float.IsNaN(Width)) w = Math.Min(aw, Width + Margin.Horizontal);
+            if (!float.IsNaN(Height)) h = Math.Min(ah, Height + Margin.Vertical);
             DesiredSize = new UISize(w, h);
         }
 
