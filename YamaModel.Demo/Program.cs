@@ -95,9 +95,11 @@ namespace YamaModel.Demo
 
             // 几何观察面：拓扑不变量、质心、包围球、退化面统计
             var an = YMAnalysis.Analyze(cut);
+            // cut = box 减内嵌 box（空腔）：内外两层壳不共享顶点，是 2 个连通分量、
+            // Euler=4、genus=0；断言按真实拓扑而非"单连通"假设。
             Check(an.Vertices == cut.VertexCount && an.Triangles == cut.TriangleCount && an.Edges > 0 &&
-                  an.BoundaryEdges == 0 && an.Components == 1 && an.Genus >= 0,
-                "analysis topology invariants (closed connected)");
+                  an.BoundaryEdges == 0 && an.Components == 2 && an.EulerCharacteristic == 4 && an.Genus == 0,
+                "analysis topology invariants (closed, 2 shells for cavity)");
             Check(Near(an.Volume, cut.Volume(), 1e-9) && Near(an.SurfaceArea, cut.SurfaceArea(), 1e-9) &&
                   an.BoundingSphereRadius > 0 && !double.IsNaN(an.VolumeCentroid.X),
                 "analysis volume / area / centroid / bounding sphere");

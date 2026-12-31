@@ -41,9 +41,10 @@ namespace YamaModel.Core
             var roots = new HashSet<int>();
             foreach (var v in used) roots.Add(Find(parent, v));
             r.Components = roots.Count;
-            // 闭合连通可定向曲面：V-E+F = 2-2g
-            if (r.BoundaryEdges == 0 && r.Components == 1)
-                r.Genus = Math.Max(0, (int)Math.Round((2.0 - r.EulerCharacteristic) / 2.0));
+            // 闭合可定向曲面（可含多个连通壳，如带空腔实体）：V-E+F = 2C-2g
+            // 只按 C=1 算会把「两个不连通球壳」误判成 genus=-1 之类奇异值。
+            if (r.BoundaryEdges == 0 && r.Components > 0)
+                r.Genus = Math.Max(0, (int)Math.Round((2.0 * r.Components - r.EulerCharacteristic) / 2.0));
 
             double minA = double.MaxValue, maxA = 0, sumArea = 0;
             var surf = YMVector3.Zero;
