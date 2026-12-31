@@ -138,6 +138,12 @@ RULES = [
      "CLI 门禁必须覆盖倒角算子"),
     ("require", "YamaUI.Demo/IterChecks.cs", "HR-33 120 fuzz frames",
      "确定性 fuzz 红队断言必须留在自检里"),
+    ("require", "YamaUI/Rendering/UIFrameReplay.cs", "private static float Fin(float v)",
+     "帧录制非有限值净化不得回退（HR-K）"),
+    ("require", "YamaModel/Core/YMMeshOps2.cs", "b < 0) continue",
+     "倒角边平面 -1 越界防护不得回退（HR-I）"),
+    ("require", "YamaModel/Core/YMMeshOps2.cs", "outerField = sd",
+     "抽壳双界面/向内语义不得回退（HR-J）"),
 ]
 
 

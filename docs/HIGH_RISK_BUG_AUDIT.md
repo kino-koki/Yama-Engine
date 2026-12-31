@@ -15,6 +15,9 @@
 | HR-F | GLB 导入展开顶点未焊点 | `yama model import *.glb` 得到 boundary=1434 的非水密网格，严格模式拒绝 | GLB 导出按三角形展开顶点（flat normal），`YMGlb.Inspect` 直接按索引重建 `YMMesh`，共享顶点边配对全部失效 | 回读时 `rm.Weld(1e-5, false).EnsureOutward()` 合并位置重合顶点、保留零面积扇形面；float 量化容差 1e-5 | xUnit `ImportRoundTrip` + CLI `import *.glb` 门禁 |
 | HR-G | 帧回放二次 shade | UI 帧录制-回放-再录制不保真，半透明层颜色逐次衰减 | 回放若经 `UIRenderList` 公共绘制方法追加，会再次 `Shade` 应用当前透明度栈 | `UIFrameReplay.Emit` 直接 `Commands.Add(c)` 追加已定稿命令；裁剪/透明度栈由后端执行时自维护 | `HR-13 capture-replay-capture is byte-identical` |
 | HR-H | 增量凸包初始四面体绕向不一致 | `sphere(1) \| hull()` 产出 flipped=3 的非水密壳，管道严格模式直接回滚 | `AddTetra` 用四面体**顶点 d** 作内部参考点，而 d 落在含 d 的三个面上（`Dot=0`），这三面朝向无法判定，导致 3 条边绕向不一致 | 改用四面体**重心** `(a+b+c+d)/4` 作内部参考点统一朝外 | `HR-27 sphere-point convex hull is watertight with consistent winding` + CLI `sphere(1) \| hull()` 门禁 |
+| HR-I | 倒角边平面索引 -1 越界 | `box(2,2,2) \| chamfer(0.25)` 抛 `IndexOutOfRange`，管道回滚 | `edgePlanes` 中仅被单三角形引用或同平面共享的边 `Item2` 保持 -1，消费端未过滤就 `planes[-1]` | `if (a == b \|\| b < 0) continue` | CLI `chamfer` 门禁 + `HR-29` 退化断言 |
+| HR-J | 抽壳壳层场绕向不一致 | `sphere(1) \| shell(0.4)` 被水密检查拒绝 | 对 `\|SDF\|-t/2` 的"正-负-正"壳层场直接取等值面，SurfaceNets 的 `Quad` 绕向判定基于 `v000` 符号，只适用于单界面内负外正场；Python 复现实测 `flipped=1136` | 改为两次单界面提取（外壁 `sd=0`、内壁 `sd=-t` 翻转绕向）后合并；广义绕数符号订正为 `+4π` 判内部 | `HR-30/32` + CLI `shell` 门禁 |
+| HR-K | 帧 JSON 录制未净化非有限值 | 命令流含 NaN/Infinity 时 `UIFrameReplay.Capture` 抛异常或污染 JSON/GPU 顶点缓冲 | System.Text.Json 不允许非有限数，而 `UIRenderList` 允许任意 float 坐标 | 序列化边界 `Fin(float)` 归零非有限值，回放端 `Num/GetRect/GetPoint` 同步净化 | `HR-34 non-finite command fields sanitized` |
 | HR-E | 相机 Fov 非法值 | `Fov=0/π` → `Tan→0`、`fl→Infinity` → Infinity 屏幕坐标进入绘制命令 | `Fov` 是 public 字段，`Project` 未钳制 | 钳制到 [1°,179°]，`tan` 近零返回 false，投影结果有限性终检 | `HR-4 camera Fov=0 does not emit infinite screen coordinates` |
 
 **证据链**（三平台一致）：
@@ -45,7 +48,7 @@
 
 ## 四、持续化：静态守卫
 
-`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 61 条）：
+`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 64 条）：
 
 - **危险模式黑名单**：已修复实现不得回退（如 Pop 分支重新出现 `_hasClip = false` / `_opacity = 1f`、
   合批器重新出现无保护的 `size / font.NominalSize`、BSP 输入失去退化面过滤）。
@@ -60,9 +63,14 @@
 - 本轮是「红队断言 + 静态模式守卫」，不是形式化验证；未覆盖的是
   **自交实体的 BSP 行为**与 **L4 证据包归档**（不是 GPU 渲染本身——Vulkan 三角形早已真机出图，
   见 `docs/GPU_RENDERING_STATUS.md`）。
+- r21 红队证据链（每次红灯都由三平台 CI 一致复现）：
+  `69d19b3d` 暴露 HR-I / HR-J → `78a01f5f` 修复后 CLI 全绿但 `YamaModel.Demo`
+  报 HR-30 体积契约失败（抽壳语义为两侧对称偏移，外壁反而变大）→
+  `d8cc8f81` 改为标准"向内抽壳"后 `YamaModel.Demo` 全绿，`YamaUI.Demo` 暴露 HR-K
+  （fuzz 注入 NaN 的 HR-34 红灯）→ 序列化边界净化后收口。
 - r21 新增 `YMMeshOps2`（凸体边倒角 / SDF 抽壳）与管道 `chamfer/shell`，
   并引入 `YamaUI.Demo` 确定性 fuzz 红队（120 帧随机命令流 + 非有限数值注入，HR-33/34）；
-  门禁 20 命令 / 18 产物，守卫 61 条。倒角仅适用于凸闭合网格，抽壳是等值面近似
+  门禁 20 命令 / 18 产物，守卫 64 条。倒角仅适用于凸闭合网格，抽壳是等值面近似
   （不保留原拓扑），这两条精度边界是设计而非缺陷，不得被文档夸大成精确 B-rep。
 - r20 `1392b57f` 三平台一致红灯：`model eval "sphere(1) | hull()"` 报
   "rejected by watertight check after hull"（HR-H）。Python 复现算法定位到
