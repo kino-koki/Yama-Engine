@@ -102,13 +102,14 @@ jobs:
           foreach ($p in @('yama_cli_part.stl', 'yama_cli_part.mesh.json',
                             'yama_cli_roundtrip.stl', 'yama_cli_part.glb',
                             'yama_cli_part.3mf', 'yama_cli_import.stl',
-                            'yama_cli_import.glb', 'yama_cli_analysis.json')) {
+                            'yama_cli_import.glb', 'yama_cli_analysis.json',
+                            'yama_cli_ui_frame.json')) {
             if (-not (Test-Path $p)) {
               Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::CLI 未产出 $p"
               exit 1
             }
           }
-          Write-Host "CLI artifacts verified: 8 commands, 8 outputs"
+          Write-Host "CLI artifacts verified: 9 commands, 9 outputs"
           # 结构化分析 JSON 必须是真实几何观察，而非占位
           $a = Get-Content yama_cli_analysis.json -Raw | ConvertFrom-Json
           if ($a.kind -ne 'yama-model-analysis' -or $a.volume -le 0 -or
@@ -117,6 +118,18 @@ jobs:
             exit 1
           }
           Write-Host ("analyze JSON verified: volume={0} tris={1} genus={2}" -f $a.volume, $a.triangles, $a.genus)
+          $ui = & dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- ui frame --out yama_cli_ui_frame.json 2>&1 | Out-String
+          Write-Host $ui
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::error file=YamaCLI/UICommand.cs,line=1::ui frame CLI failed :: $ui"
+            exit 1
+          }
+          $f = Get-Content yama_cli_ui_frame.json -Raw | ConvertFrom-Json
+          if ($f.kind -ne 'yama-ui-frame' -or $f.commands.Count -lt 4) {
+            Write-Host "::error file=YamaCLI/UICommand.cs,line=1::ui frame JSON 字段异常"
+            exit 1
+          }
+          Write-Host ("ui frame verified: commands={0}" -f $f.commands.Count)
       - name: YamaModel self-check (kernel, boolean, pipe, SDF, regression gate)
         shell: pwsh
         run: |

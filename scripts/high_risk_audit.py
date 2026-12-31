@@ -84,6 +84,12 @@ RULES = [
      "帧回放必须纳入 xUnit 聚合检查"),
     ("require", "docs/HIGH_RISK_BUG_AUDIT.md", "HR-F | GLB 导入展开顶点未焊点",
      "高危台账必须收录 HR-F"),
+    ("require", "YamaCLI/UICommand.cs", "UIFrameReplay.Capture(back) != json",
+     "ui frame 必须做录制-回放保真校验"),
+    ("require", ".github/workflows/build.yml", "ui frame --out yama_cli_ui_frame.json",
+     "CLI 门禁必须覆盖 UI 帧出口"),
+    ("require", ".github/workflows/build.yml", "'yama_cli_ui_frame.json'",
+     "UI 帧产物必须纳入存在性检查"),
 ]
 
 

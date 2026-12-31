@@ -30,7 +30,7 @@
   ScrollViewer、ListBox、ListView（虚拟化）、TreeView、DataGrid、PropertyGrid、TabControl、MenuBar、
   Image、Splitter、Canvas、ToolTip、UI3DViewport
 - **即时模式**：`UIImmediate` + ID 栈路径，与保留模式共用同一命令流/后端，可一帧混用
-- **帧录制/回放**：`UIFrameReplay`（JSON 录制 / 字节保真回放 / Describe 统计串），命令流可离线诊断
+- **帧录制/回放**：`UIFrameReplay`（JSON 录制 / 字节保真回放 / Describe 统计串），`yama ui frame` 为 CLI 出口，命令流可离线诊断
 - **生态**：零反射绑定、命令注册表、本地化、无障碍元数据、平台事件适配、11 种缓动
 
 开源范式参照（**仅二次深度开发、不 vendor 源码**）：Dear ImGui(MIT) 的即时模式与 `ImDrawList→ImDrawData`、
@@ -100,6 +100,7 @@ dotnet run --project YamaCLI -- model eval "box(2,2,2) | diff(cylinder(0.6,3))" 
 dotnet run --project YamaCLI -- model glb "box(2,2,2) | diff(cylinder(0.6,3))" --out part.glb
 dotnet run --project YamaCLI -- model import part.glb --out from_glb.stl
 dotnet run --project YamaCLI -- model analyze "box(2,2,2)" --out analysis.json
+dotnet run --project YamaCLI -- ui frame --out frame.json
 dotnet test YamaEngine.Tests/YamaEngine.Tests.csproj
 ```
 
