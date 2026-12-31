@@ -220,6 +220,7 @@ dotnet run --project YamaCLI\YamaCLI.csproj -- model replay ops.json --out repla
 dotnet run --project YamaCLI\YamaCLI.csproj -- model eval "sphere(1) | hull()" --out hull.stl
 dotnet run --project YamaCLI\YamaCLI.csproj -- model eval "box(2,2,2) | chamfer(0.25)" --out chamfer.stl
 dotnet run --project YamaCLI\YamaCLI.csproj -- model eval "sphere(1) | shell(0.4)" --out shell.stl
+dotnet run --project YamaCLI\YamaCLI.csproj -- model sdf "sphere(1) & box(0.9,0.9,0.9)" --out sdf.stl
 ```
 
 ---

@@ -144,6 +144,18 @@ RULES = [
      "倒角边平面 -1 越界防护不得回退（HR-I）"),
     ("require", "YamaModel/Core/YMMeshOps2.cs", "outerField = sd",
      "抽壳双界面/向内语义不得回退（HR-J）"),
+    ("require", "YamaModel/Implicit/YMSdfExpr.cs", "public static YMSdf.Field Eval(string text)",
+     "SDF 表达式前端不得回退"),
+    ("require", "YamaModel/Implicit/YMSdfExpr.cs", "expression too long",
+     "表达式长度/递归深度守卫不得回退"),
+    ("require", "YamaModel/Pipe/YMPipe.cs", "case \"sdf\"",
+     "管道必须接入 sdf 表达式命令"),
+    ("require", ".github/workflows/build.yml", "@('sdf', 'sphere(1) & box",
+     "CLI 门禁必须覆盖 SDF 表达式前端"),
+    ("require", "YamaModel.Demo/Program.cs", "HR-37 malformed expressions rejected",
+     "表达式畸形输入红队断言必须留在自检里"),
+    ("require", "YamaUI.Demo/IterChecks.cs", "HR-39 240 input-router fuzz steps",
+     "输入路由 fuzz 红队断言必须留在自检里"),
 ]
 
 
