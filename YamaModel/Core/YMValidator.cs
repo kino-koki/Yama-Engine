@@ -67,7 +67,7 @@ namespace YamaModel.Core
             // 删掉会留下边界洞（CI 实测 boundary=270）。
             var welded = mesh.Weld(eps, false);
             // 已闭合的网格不能再跑 T-junction 消除：重复插入边内点会过剖分（nonmanifold=342）。
-            if (Validate(welded, eps).IsWatertight) return welded.EnsureOutward();
+            if (YMValidator.Validate(welded, eps).IsWatertight) return welded.EnsureOutward();
             // BSP-CSG 裁剪边界带 T-junction 时，把边内 T 点插入相邻三角形使子边成对共享。
             var closed = YMTJunctions.Remove(welded, eps);
             return closed.EnsureOutward();

@@ -23,6 +23,7 @@ namespace YamaModel.Demo
             System.Console.WriteLine("=== YamaModel self-check ===");
             Round5(args);
             Round7();
+            Round8();
             System.Console.WriteLine("checks=" + _checks + " failures=" + _fails);
             return _fails == 0 ? 0 : 1;
         }
@@ -117,6 +118,34 @@ namespace YamaModel.Demo
             YMExporters.WriteObj("yama_model_demo.obj", gear);
             System.Console.WriteLine("export -> " + outPath + " (+ .obj), gear tris=" + gear.TriangleCount +
                 ", " + YMValidator.Validate(gear));
+        }
+
+        // ---------- 轮 8：高危回归（红队） ----------
+        private static void Round8()
+        {
+            System.Console.WriteLine("-- iter8: high-risk regression (red team) --");
+            var a = YMPrimitives.Box(2, 2, 2);
+            var b = YMPrimitives.Box(2, 2, 2).Translate(new YMVector3(1, 0, 0));
+            var xr = YMBoolean.Xor(a, b);
+            Check(YMValidator.Validate(xr).IsWatertight, "HR-5 Xor of overlapping boxes stays watertight");
+            var batch = YMBoolean.Batch(new[] { a, b, b.Translate(new YMVector3(1, 0, 0)) }, 0);
+            Check(YMValidator.Validate(batch).IsWatertight, "HR-6 Batch sequential union stays watertight");
+
+            bool glbSafe = false, mfSafe = false;
+            try { glbSafe = !YMGlb.Inspect(new byte[] { 0x67, 0x6C, 0x54, 0x46, 2, 0, 0, 0, 12, 0, 0, 0 }).Valid; }
+            catch (System.Exception) { glbSafe = false; }
+            Check(glbSafe, "HR-7 truncated GLB rejected without throwing");
+            try { mfSafe = !YM3mf.Inspect(new byte[64]).Valid; }
+            catch (System.Exception) { mfSafe = false; }
+            Check(mfSafe, "HR-8 malformed 3MF package rejected without throwing");
+
+            var iso = YMPrimitives.Box(1, 1, 1);
+            iso.AddVertex(new YMVector3(99, 99, 99)); // 未被引用的孤立顶点
+            // 法线累积路径与 YamaRhiBridge 同源：零向量必须产出有限值而非 NaN
+            var zeroAcc = new YMVector3[1];
+            var n = zeroAcc[0].Normalized;
+            Check(!double.IsNaN(n.X) && !double.IsInfinity(n.X) && n.Length <= 1.0,
+                "HR-9 zero-accumulated vertex normal stays finite (GPU buffer)");
         }
 
         // ---------- 轮 7：AI 管道 / 事务 / 语义选择器 / SDF / 端到端 ----------
