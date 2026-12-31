@@ -24,14 +24,14 @@ namespace YamaEngine.Modeling
         public static EditableMesh ToEditableMesh(YMMesh mesh, string? name = null)
         {
             if (mesh is null) throw new ArgumentNullException(nameof(mesh));
-            // 双精度 -> float 的边界：先按 float 量级在 double 域焊点，避免量化把
-            // 「接近但不相同」的两个顶点折叠成同一 float 值，回读时产生退化面与边界洞。
-            // 焊点只发生在内核侧一次，引擎侧的索引拓扑与内核完全一致。
-            var src = mesh.Weld(1e-6);
-            var em = new EditableMesh { Name = name ?? src.Name ?? "YamaModel" };
-            foreach (var v in src.Vertices)
+            // 双精度 -> float 的边界只做数值近似，索引拓扑逐字搬运：
+            // 内核输出已由 Weld + T-junction 消除闭合，其中的零面积扇形面承载子边配对，
+            // 任何焊点/删面都会破坏水密性。float 量化可能让个别近邻顶点坐标重合，
+            // 但面与边配对不变，YMValidator 仍判定 watertight。
+            var em = new EditableMesh { Name = name ?? mesh.Name ?? "YamaModel" };
+            foreach (var v in mesh.Vertices)
                 em.Vertices.Add(new Vector3((float)v.X, (float)v.Y, (float)v.Z));
-            foreach (var t in src.Triangles)
+            foreach (var t in mesh.Triangles)
                 em.Faces.Add(new MeshFace(t.A, t.B, t.C));
             em.RecalculateNormals();
             for (int i = 0; i < em.Vertices.Count; i++)
