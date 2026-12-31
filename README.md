@@ -5,7 +5,7 @@
 ![License](https://img.shields.io/badge/license-MITNC--1.0-olive.svg)
 ![.NET](https://img.shields.io/badge/.NET-10.0--203-512bd4.svg)
 ![Vulkan](https://img.shields.io/badge/Vulkan-1.4-b71b1b.svg)
-![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078d4.svg)
+![Platform](https://img.shields.io/badge/CI-Windows%20%2F%20Linux%20%2F%20macOS-0078d4.svg)
 ![Build](https://github.com/kino-koki/Yama-Engine/actions/workflows/build.yml/badge.svg)
 ![Tests](https://github.com/kino-koki/Yama-Engine/actions/workflows/build.yml/badge.svg)
 
@@ -28,17 +28,22 @@
 ## ✅ 当前真实构建状态（2026-11-15 实测）
 
 **全部托管 C# 项目均以 0 错误 / 0 警告通过 `dotnet build`。** `Directory.Build.props` 统一维护可空性
-等存量噪声的显式抑制清单，`-warnaserror` 让任何未被抑制的警告直接失败。CI 门禁：
-`build.yml` 以 `-warnaserror` 构建三个托管项目，并以 `dotnet test`（xUnit 套件，2508 用例）作为回归门禁。
+等存量噪声的显式抑制清单，`-warnaserror` 让任何未被抑制的警告直接失败。
+2026-12-31 起 `build.yml` 是**三平台矩阵门禁**（`windows-2022` / `ubuntu-latest` / `macos-latest`）：
+10 个项目 `-warnaserror` 编译、YamaModel / 桥 / YamaUI / 编辑器自检、4 条 `yama model` CLI、
+`dotnet test`（xUnit 套件 + 建模内核集成检查）、`smoke 60` 无头引擎冒烟，三平台全绿后合入 main（PR #206）。
 
 | 项目 | 类型 | 编译错误 | 编译警告 |
 |---|---|---|---|
 | `YamaEngine`（引擎核心库） | C# net10.0 | **0** | **0** |
-| `YamaEngine.Tests`（单元测试） | C# net10.0-windows（xUnit） | **0** | **0** |
-| `YamaCLI`（无头引擎 smoke） | C# net10.0 | **0** | **0** |
-| `YamaEditor`（WinUI 3 编辑器） | C# net10.0-windows | 需 Windows App SDK / VS 环境，不在无头门禁内 | — |
-| `YamaRuntime` | C# net10.0-windows | 同上 | — |
-| `BlenderBridge` / `YamaCel2DSandbox` / `YamaVulkanSandbox` | C# net10.0 | 同上 | — |
+| `YamaEngine.Tests`（单元测试 + 建模集成检查） | C# net10.0（xUnit） | **0** | **0** |
+| `YamaCLI`（无头引擎 smoke / `yama model`） | C# net10.0 | **0** | **0** |
+| `YamaUI`（自研跨平台 UI 框架） | C# net10.0，零 NuGet / 零 XAML | **0** | **0** |
+| `YamaModel`（内置 3D 建模内核） | C# net10.0，零依赖、双精度 | **0** | **0** |
+| `YamaEditor`（YamaUI 编辑器外壳，无头可运行） | C# net10.0 | **0** | **0** |
+| `YamaModel.Bridge` / `YamaBridge.Smoke` | C# net10.0 | **0** | **0** |
+| `YamaRuntime` / `BlenderBridge` | C# net10.0（原 net10.0-windows 已解绑） | **0** | **0** |
+| `YamaCel2DSandbox` / `YamaVulkanSandbox` | C# net10.0 | 仍在三平台门禁外（信息项） | — |
 | `YamaEngineBridge`（C++ 原生桥接） | C++ vcxproj | 需 Visual Studio MSBuild（`dotnet CLI` 无法导入 `Microsoft.Cpp.Default.props`，属构建环境限制，非代码错误） | — |
 
 > **历史轨迹**：2026-08-07 引擎库实测 1414 个编译错误（177/766 文件受影响）→ 2026-08-22 降至 374 → 逐步清零。2026-11-01 完成 `YamaEngine.Tests`（115→0，commit `2f4f8b8`）与 `YamaEditor`（56→0，commit `b900c87`）收尾，实现**全部托管项目 0 错误**。
@@ -82,6 +87,26 @@
 
 ---
 
+## 自研 UI 框架与内置 3D 建模内核（2026-12-31，PR #206）
+
+移除全部 WinUI 3 / Windows App SDK / XAML 依赖后，编辑器外壳由**自研 YamaUI** 重建，并内置**双精度建模内核 YamaModel**。
+两者均为纯 C# / `net10.0`、**零 NuGet 包、零原生窗口库、零 XAML**，三平台 `-warnaserror` 编译 + 自检门禁全绿。
+
+| 层 | 内容 |
+| --- | --- |
+| YamaUI | 元素树 + 稀疏属性槽 + 路由事件；Stack/Wrap/Grid/Flex/Dock/Absolute 两阶段布局；指针/键盘/手势/焦点；保留模式 + 即时模式共用一份命令流；可插拔 `IUIRenderBackend`（纯 C# 软件光栅 / GPU 录制器）；18 类控件、本地化、无障碍、命令注册表 |
+| YamaModel | 双精度网格/变换、水密性校验与严格模式、8 类解析式原语（含耳切法齿轮）、BSP-CSG 精确布尔 + T-junction 消除、STL 二进制/ASCII + OBJ + GLB 往返、Forma-Pipe 风格声明式管道与事务快照、语义选择器、SDF + Surface Nets 对偶轮廓 |
+| 引擎接入 | `YamaEngine/Modeling/YamaModelBridge.cs`：`YMMesh ↔ EditableMesh ↔ RenderVertex[]`(48B) `↔ MeshGpuResource`；`yama model inspect/eval/engine/convert` 四条 CLI；`UI3DViewport` 直接对着色三角形出命令 |
+
+一条端到端链路：`box(2,2,2) | diff(cylinder(0.6,3))` → 严格水密实体（volume ≈ 5.76）→ `UIModelDocument` → 3D 视口 `FillTriangle` → `IYamaMeshSink` → STL/OBJ/GLB 与引擎 `.mesh.json` 资产。
+
+**许可证边界**：Forma(GPL-3.0)、Fidget(MPL-2.0) 等 copyleft 项目只作算法与 API 范式参照，
+**不 vendor 任何第三方源码/二进制**；Manifold(Apache-2.0) 的「保证流形输出」目标由自研 BSP-CSG + 拓扑修复达成。
+详见 `docs/YAMA_UI_MODEL.md`。
+
+**已知限制**：Vulkan 真机 GPU 上传/出图（`MeshGpuResource` 编译已过）仍缺真机验证；
+布尔网格刻意保留少量零面积扇形面以承载 T-junction 子边配对，下游不得再跑 `RemoveDegenerate`。
+
 ## 技术栈（设计意图；算法层真实，基础渲染闭环已真机验证，高级特性已接主循环、待 L4 GPU 集成）
 
 | 领域 | 技术 |
@@ -93,7 +118,7 @@
 | 动画 | Motion Matching · IK · 动画图表 · 重定向 |
 | 音频 | WASAPI · 3D 空间 · DSP · 卷积混响 |
 | 脚本 | Roslyn C# Scripting · 可视化脚本 |
-| 编辑器 | WinUI 3 外壳 + 视口/大纲/内容浏览器/检查器/序列编辑器（编译通过） |
+| 编辑器 | 自研 YamaUI 外壳 + 3D 视口/大纲/检查器/菜单/快捷键（无头帧循环，CI 冒烟）；WinUI 3 / Windows App SDK 已整体移除 |
 | 网络 | LiteNetLib · 状态复制 · 客户端预测 |
 | DCC 桥接 | Blender · Maya · 3ds Max LiveLink（骨架级） |
 
@@ -107,7 +132,7 @@
 > **856,993 行强有效代码**（= A1 调用链 792,164 + T 门禁实际执行的测试码 64,829），
 > 占「csproj 编译集 + 门禁测试码」的 **88.20%**、占全仓可计行文本 39.09%。
 > A1 进一步拆为 **A1a 原生业务/框架链 479,455** 与 **A1b 执行驱动链 312,709**（能力自检/运行时引导真实执行，单列披露）。
-> 仅剩 **13,350 行 A2 登记面**：主要是 `SubsystemRegistry.cs` 自身与 WinUI 面板/GPU 设备等宿主依赖文件，
+> 仅剩 **13,350 行 A2 登记面**：主要是 `SubsystemRegistry.cs` 自身与原 WinUI 面板/GPU 设备等宿主依赖文件（WinUI 外壳已移除，此为该台账生成时的历史口径），
 > 不强凑无头执行；含 A2 的广口径有效代码为 870,343 行（89.58%），仅作参考。
 > 判定已剔除注释、字符串字面量与逐字字符串内容；`gen_subsystem_runtime.py`（150 条执行计划）与
 > `gen_runtime_deep.py`（350 条深度执行，每文件最多 12 条真实方法/属性调用）
@@ -135,8 +160,12 @@ YamaEngine/              引擎核心库 (C# .NET 10, 2026-11 快照 909 文件 
   ├── Vulkan/              Vulkan 后端 (17 文件)
   ├── ECS/                 Archetype ECS (19 文件)
   └── ...                  其余子系统
-YamaEditor/              WinUI 3 编辑器外壳（编译通过）
-YamaEngine.Tests/        单元测试（179 文件，真实断言逻辑，编译通过）
+YamaEditor/              YamaUI 自研编辑器外壳（无头帧循环，导出 STL/OBJ/PPM）
+YamaUI/                  自研轻量跨平台 UI 框架（Core/Layout/Controls/Rendering/Text/Input/Animation/Immediate/Modeling）
+YamaModel/               内置 3D 建模内核（Core/Boolean/Primitives/Pipe/Implicit/Export）
+YamaModel.Bridge/         内核 -> 引擎真实类型的接缝（IYamaMeshSink / UI 视口 / 场景绑定）
+YamaBridge.Smoke/         三方装配自检（无 GPU）
+YamaEngine.Tests/        单元测试 + YamaModelIntegrationTests（真实断言逻辑，编译通过）
 YamaEngineBridge/        C++ native 桥接 (Assimp)
 BlenderBridge / MayaBridge / MaxBridge   DCC 端插件
 ```
@@ -148,10 +177,10 @@ BlenderBridge / MayaBridge / MaxBridge   DCC 端插件
 | 依赖 | 版本 |
 |------|------|
 | [.NET SDK](https://dotnet.microsoft.com/download) | 10.0.203（仓库 `global.json` 锁定；旧文误写为 8.0.422，2026-11-02 更正） |
-| [Visual Studio 2022](https://visualstudio.microsoft.com/) | 17.8+（含桌面开发 & C++ 工作负载） |
-| Windows App SDK | 1.8+ |
-| Vulkan 驱动 | 1.3+（推荐 1.4） |
-| 平台 | Windows 10/11 x64 |
+| [Visual Studio 2022](https://visualstudio.microsoft.com/) | 17.8+（仅 C++ 原生桥 `YamaEngineBridge` 需要 MSBuild） |
+| Windows App SDK | 不再需要（WinUI 3 依赖已移除） |
+| Vulkan 驱动 | 1.3+（推荐 1.4，仅真机 GPU 路径） |
+| 平台 | CI 覆盖 Windows / Linux / macOS；真机渲染验证仍以 Windows x64 为主 |
 
 ```powershell
 # 还原依赖（sln 只收 7 个工程，下面 3 个 sln 外工程需单独 restore）
@@ -159,14 +188,20 @@ dotnet restore YamaEditor.sln
 dotnet restore YamaVulkanSandbox\YamaVulkanSandbox.csproj
 dotnet restore YamaCel2DSandbox\YamaCel2DSandbox.csproj
 dotnet restore tools\NanRepro\NanRepro.csproj
-# 构建引擎核心库（0 错误）
-dotnet build YamaEngine\YamaEngine.csproj -c Debug
-# 构建编辑器（0 错误，需 Windows App SDK / VS 环境）
-dotnet build YamaEditor\YamaEditor.csproj -c Debug
-# CI 回归门禁：xUnit 适配层反射发现 Test* 方法（门禁口径 2508 用例）
+# 三平台门禁的全部项目均可用 dotnet CLI 构建（无需 VS / Windows App SDK）
+dotnet build YamaEngine\YamaEngine.csproj -c Debug -warnaserror
+dotnet build YamaUI\YamaUI.csproj -c Debug -warnaserror
+dotnet build YamaModel\YamaModel.csproj -c Debug -warnaserror
+dotnet build YamaEditor\YamaEditor.csproj -c Debug -warnaserror
+# CI 回归门禁：xUnit 适配层反射发现 Test* 方法 + 建模内核集成检查
 dotnet test YamaEngine.Tests\YamaEngine.Tests.csproj
-# 手动入口：自研控制台运行器（与 CI 的 dotnet test 是两套口径）
-dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
+# 建模内核 / UI / 桥 / 编辑器自检（CI 中作为独立门禁步骤）
+dotnet run --project YamaModel.Demo\YamaModel.Demo.csproj
+dotnet run --project YamaUI.Demo\YamaUI.Demo.csproj
+dotnet run --project YamaBridge.Smoke\YamaBridge.Smoke.csproj
+dotnet run --project YamaEditor\YamaEditor.csproj
+# 声明式建模管道 -> STL / 引擎资产 / 往返
+dotnet run --project YamaCLI\YamaCLI.csproj -- model eval "box(2,2,2) | diff(cylinder(0.6,3))" --out part.stl
 ```
 
 ---
@@ -198,7 +233,11 @@ dotnet run --project YamaEngine.Tests\YamaEngine.Tests.csproj
 1. **主管线 L4 集成**：L3 主循环挂点接线已由 PR #188/#189 完成（`docs/PIPELINE_WIRING.md` 三条管线均 L3），下一步是 GPU command-list 级集成，并补齐 `docs/GPU_VALIDATION.md` 的真机出图与帧时间基线（目前零公开性能数据）。
 2. **运行时根因**：定位 0xC0000005 在描述符生命周期/同步原语/资源销毁竞态处的来源，而非只依赖空 PSO 句柄的托管防御。
 3. **分支合流收口**：已合入 20 个引擎实现文件（NPC/Runtime、Physics/Reality、YrDistributedCombustion）、20 个资产与文档、以及经云端 CI 逐个验证的 19 个深度测试；剩余 9 个判定失败/未获判定者隔离在 `ci/quarantine-tests/`，逐文件 sha 与结论见 `docs/DEPTH_TEST_LANDING.md`。
-4. **门禁落地**：`build.yml` 仍是唯一 active workflow；`docs/GATE_COVERAGE.md`（由 `scripts/gate_coverage_audit.py` 静态解析）判定 **9 套守卫云端生效 0/9、仅副本 9**（PR #195 新增 `scripts/test_inventory_gate.py` 测试清单漂移门禁），6 份落地副本为 `ci/repo-guards.yml`、`ci/cli-e2e.yml`、`ci/codeoss-gate.yml`、`ci/godot3-capability-gate.yml`、`ci/npc-reality-ci.yml`、`ci/build.matrix.yml`。此前「静态守卫全绿」是本地完整 main 镜像证据、不是云端背书。启用需带 `workflow` scope 的令牌或网页端上传，当前 `repo` scope 令牌写 `.github/workflows/` 会被拒绝。落地后 3 个 sln 外工程将首次进 CI（信息项 job）；11 个孤儿源码的可选编译入口方案经 CI 实测导致 Restore 失败已撤回，改为静态判定 + 待具备 SDK 的环境验证；YamaEditor / YamaEngineBridge 仍受 Windows App SDK / VS MSBuild 环境限制；解析式 `packages.lock.json` 待具备 SDK 的环境生成。
+4. **门禁落地（2026-12-31 已推进）**：`build.yml` 已应用三平台矩阵（带 `workflow` scope 的凭证落地），
+   `windows-2022` / `ubuntu-latest` / `macos-latest` 各自执行 10 项目编译与全部自检门禁并已全绿；
+   `YamaEditor` 不再受 Windows App SDK 限制，其与 `YamaModel` / `YamaUI` / `YamaModel.Bridge` 一并进入 `-warnaserror` 门禁。
+   其余 `ci/*.yml` 守卫副本（9 套）仍未逐个启用，`docs/GATE_COVERAGE.md` 的旧判定需按新矩阵重跑；
+   `YamaEngineBridge` 仍受 VS MSBuild 限制；解析式 `packages.lock.json` 待具备 SDK 的环境生成。
 5. **重复实现收敛**：84 组近似重复实现中，静态判定无人调用的 19 份多于在用的 14 份，需逐组确认活跃实现并清理死代码。
 
 ## API 参考与深度文档（2026-12-24 新增）
