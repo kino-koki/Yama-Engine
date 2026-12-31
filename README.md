@@ -104,8 +104,14 @@
 **不 vendor 任何第三方源码/二进制**；Manifold(Apache-2.0) 的「保证流形输出」目标由自研 BSP-CSG + 拓扑修复达成。
 详见 `docs/YAMA_UI_MODEL.md`。
 
-**已知限制**：Vulkan 真机 GPU 上传/出图（`MeshGpuResource` 编译已过）仍缺真机验证；
-布尔网格刻意保留少量零面积扇形面以承载 T-junction 子边配对，下游不得再跑 `RemoveDegenerate`。
+**已真机验证**：Vulkan 1.4 彩色三角形闭环（`YamaVulkanSandbox` + 编辑器 `TriangleRenderer.cs`
+内嵌 SPIR-V）早已在真实 GPU 上渲染成功，交换链/管线/PSO/顶点缓冲/绘制/呈现与 FPS 帧循环俱全，
+详见 `docs/GPU_RENDERING_STATUS.md` 的逐文件证据。剩余待归档的是
+`docs/GPU_VALIDATION.md` 的 L4 证据包（出图 SHA256 / ≥30 帧帧时间序列 / 崩溃根因），
+渲染闭环本身早已实测，不属于未验证项。
+
+**已知限制**：布尔网格刻意保留少量零面积扇形面以承载 T-junction 子边配对，
+下游不得再跑 `RemoveDegenerate`；L4 证据包尚未按 `gpu_validation_capture.py --verify` 契约归档。
 
 ## 技术栈（设计意图；算法层真实，基础渲染闭环已真机验证，高级特性已接主循环、待 L4 GPU 集成）
 
@@ -231,7 +237,7 @@ dotnet run --project YamaCLI\YamaCLI.csproj -- model glb "box(2,2,2) | diff(cyli
 
 ## 下一步（在"能编译"基础上继续）
 
-1. **主管线 L4 集成**：L3 主循环挂点接线已由 PR #188/#189 完成（`docs/PIPELINE_WIRING.md` 三条管线均 L3），下一步是 GPU command-list 级集成，并补齐 `docs/GPU_VALIDATION.md` 的真机出图与帧时间基线（目前零公开性能数据）。
+1. **主管线 L4 集成**：L3 主循环挂点接线已由 PR #188/#189 完成（`docs/PIPELINE_WIRING.md` 三条管线均 L3），下一步是 GPU command-list 级集成，并补齐 `docs/GPU_VALIDATION.md` 的证据包（出图/帧时间基线，目前零公开性能数据）。基础 Vulkan 三角形闭环**已真机验证**，见 `docs/GPU_RENDERING_STATUS.md`。
 2. **运行时根因**：定位 0xC0000005 在描述符生命周期/同步原语/资源销毁竞态处的来源，而非只依赖空 PSO 句柄的托管防御。
 3. **分支合流收口**：已合入 20 个引擎实现文件（NPC/Runtime、Physics/Reality、YrDistributedCombustion）、20 个资产与文档、以及经云端 CI 逐个验证的 19 个深度测试；剩余 9 个判定失败/未获判定者隔离在 `ci/quarantine-tests/`，逐文件 sha 与结论见 `docs/DEPTH_TEST_LANDING.md`。
 4. **门禁落地（2026-12-31 已推进）**：`build.yml` 已应用三平台矩阵（带 `workflow` scope 的凭证落地），

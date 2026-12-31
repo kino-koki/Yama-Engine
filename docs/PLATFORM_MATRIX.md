@@ -65,4 +65,5 @@ Godot 3 也是靠第三方发行商解决主机。建议：
 YamaModel（双精度 BSP-CSG 内核）与 YamaUI（零依赖保留/即时双模 UI 框架）在三平台门禁中
 都执行真实自检而非仅编译：原语体积、精确布尔与水密性、STL/OBJ/GLB 往返、声明式管道严格回滚、
 SDF 对偶轮廓闭合、UI 布局/命中/合批/软件光栅像素、3D 视口着色三角形、编辑器无头帧循环与导出。
-GPU 相关路径（`MeshGpuResource` 上传、Vulkan 出图）仅编译通过，尚需真机验证；参见 `docs/YAMA_UI_MODEL.md`。
+Vulkan 1.4 彩色三角形闭环**已在真实 GPU 上渲染成功**（`YamaVulkanSandbox` / `YamaEditor/Controls/TriangleRenderer.cs`），
+建模内核的网格上传复用同一 `RHIDevice` 路径；逐文件证据与剩余 L4 证据归档项见 `docs/GPU_RENDERING_STATUS.md`。
