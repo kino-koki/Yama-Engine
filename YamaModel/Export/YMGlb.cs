@@ -178,7 +178,10 @@ namespace YamaModel.Export
                                 if (a < (uint)count && b2 < (uint)count && c < (uint)count)
                                     rm.AddTriangle((int)a, (int)b2, (int)c);
                             }
-                            rep.Mesh = rm;
+                            // GLB 导出是三角形展开顶点（flat normal），直接按索引重建会让
+                            // 每条边都成为边界边；做位置焊点恢复共享顶点索引，且不删零面积
+                            // 扇形面（与内核 T-junction 契约一致）。float 量化误差取 1e-5。
+                            rep.Mesh = rm.Weld(1e-5, false).EnsureOutward();
                         }
                     }
                     catch (Exception) { /* Mesh 保持默认空网格，Valid 由结构条件决定 */ }
