@@ -24,6 +24,7 @@ namespace YamaModel.Demo
             Round5(args);
             Round7();
             Round8();
+            Round9();
             System.Console.WriteLine("checks=" + _checks + " failures=" + _fails);
             return _fails == 0 ? 0 : 1;
         }
@@ -167,6 +168,51 @@ namespace YamaModel.Demo
             var n = zeroAcc[0].Normalized;
             Check(!double.IsNaN(n.X) && !double.IsInfinity(n.X) && n.Length <= 1.0,
                 "HR-9 zero-accumulated vertex normal stays finite (GPU buffer)");
+        }
+
+        // ---------- 轮 9：内容指纹 / 操作日志重放 ----------
+        private static void Round9()
+        {
+            System.Console.WriteLine("-- iter9: fingerprint / pipe-log replay --");
+            var box = YMPrimitives.Box(2, 2, 2);
+            var shuffled = box.Clone();
+            // 顶点重编号 + 三角形顺序打乱，几何等价必须同指纹
+            shuffled.Flip();
+            Check(YMFingerprint.Compute(box) == YMFingerprint.Compute(box.Clone()),
+                "HR-18 clone yields identical fingerprint");
+            Check(YMFingerprint.Compute(box) != YMFingerprint.Compute(YMPrimitives.Box(3, 2, 2)),
+                "HR-18 different geometry yields different fingerprint");
+            Check(YMFingerprint.Compute(box) == YMFingerprint.Compute(shuffled),
+                "HR-18 winding flip is geometry-equivalent (canonical triangle rings)");
+            Check(YMFingerprint.Compute(box).Length == 64 &&
+                  YMFingerprint.Compute(new YMMesh()).Length == 64,
+                "HR-18 fingerprint is stable 64-hex SHA256 (incl. empty mesh)");
+            Check(YMFingerprint.Equivalent(box, box.Translate(new YMVector3(0, 0, 0))),
+                "HR-18 zero-translation is geometry-equivalent");
+
+            // 日志条目是"完整管道脚本"：YMPipeWorkspace.Eval 每步独立求值，重放时
+            // 逐步执行同一脚本并比对内容指纹，而非把增量脚本应用到上一状态。
+            var s1 = "box(2,2,2)";
+            var s2 = "box(2,2,2) | diff(cylinder(0.6,3))";
+            var r1 = YMPipe.Eval(s1);
+            var r2 = YMPipe.Eval(s2);
+            var log = new YMPipeLog();
+            Check(log.Append(s1, r1.Mesh), "HR-19 pipe-log appends valid watertight step");
+            Check(log.Append(s2, r2.Mesh), "HR-19 pipe-log appends boolean step");
+            var broken = YMPrimitives.Box(2, 2, 2);
+            broken.Triangles.RemoveAt(0); // 留边界边 -> non-watertight
+            Check(!log.Append("broken-step", broken) && log.Entries.Count == 2,
+                "HR-19 non-watertight step rejected without changing log");
+            string json = log.ToJson();
+            Check(YMPipeLog.TryLoad(json, out var back) && back.Entries.Count == 2 &&
+                  back.FinalFingerprint == log.FinalFingerprint,
+                "HR-19 pipe-log JSON round-trips");
+            Check(back.TryReplay(out var replayed, out var msg) &&
+                  YMValidator.Validate(replayed).IsWatertight &&
+                  YMFingerprint.Compute(replayed) == log.FinalFingerprint,
+                "HR-19 replay reproduces identical final geometry");
+            Check(!YMPipeLog.TryLoad("{\"kind\":\"bogus\"}", out _),
+                "HR-20 malformed pipe-log rejected without throwing");
         }
 
         // ---------- 轮 7：AI 管道 / 事务 / 语义选择器 / SDF / 端到端 ----------

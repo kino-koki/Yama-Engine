@@ -83,6 +83,9 @@ jobs:
           $cases.Add([object[]]@('import', 'yama_cli_part.glb', '--out', 'yama_cli_import.stl'))
           $cases.Add([object[]]@('import', 'yama_cli_part.3mf', '--out', 'yama_cli_import.glb'))
           $cases.Add([object[]]@('analyze', $pipe, '--out', 'yama_cli_analysis.json'))
+          $cases.Add([object[]]@('fingerprint', $pipe, '--out', 'yama_cli_fingerprint.json'))
+          $cases.Add([object[]]@('log', 'box(2,2,2)', $pipe, '--out', 'yama_cli_pipe_log.json'))
+          $cases.Add([object[]]@('replay', 'yama_cli_pipe_log.json', '--out', 'yama_cli_replay.stl'))
           $fails = 0
           foreach ($c in $cases) {
             $label = "model " + ($c -join ' ')
@@ -129,18 +132,20 @@ jobs:
             exit 1
           }
           Write-Host "ui diff verified: identical frames unchanged"
-          # 证明 9 条命令确实携带了 --out 参数（否则只有默认管道、无产物）
+          # 证明各用例确实携带了 --out 参数（否则只有默认管道、无产物）
           foreach ($p in @('yama_cli_part.stl', 'yama_cli_part.mesh.json',
                             'yama_cli_roundtrip.stl', 'yama_cli_part.glb',
                             'yama_cli_part.3mf', 'yama_cli_import.stl',
                             'yama_cli_import.glb', 'yama_cli_analysis.json',
-                            'yama_cli_ui_frame.json', 'yama_cli_ui_replay.ppm')) {
+                            'yama_cli_ui_frame.json', 'yama_cli_ui_replay.ppm',
+                            'yama_cli_fingerprint.json', 'yama_cli_pipe_log.json',
+                            'yama_cli_replay.stl')) {
             if (-not (Test-Path $p)) {
               Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::CLI 未产出 $p"
               exit 1
             }
           }
-          Write-Host "CLI artifacts verified: 11 commands, 10 outputs"
+          Write-Host "CLI artifacts verified: 15 commands, 13 outputs"
           # 结构化分析 JSON 必须是真实几何观察，而非占位
           $a = Get-Content yama_cli_analysis.json -Raw | ConvertFrom-Json
           if ($a.kind -ne 'yama-model-analysis' -or $a.volume -le 0 -or
@@ -149,6 +154,19 @@ jobs:
             exit 1
           }
           Write-Host ("analyze JSON verified: volume={0} tris={1} genus={2}" -f $a.volume, $a.triangles, $a.genus)
+          # 内容指纹必须是 64 位十六进制；操作日志重放产物指纹与最终步骤一致
+          $fp = Get-Content yama_cli_fingerprint.json -Raw | ConvertFrom-Json
+          if ($fp.kind -ne 'yama-model-fingerprint' -or $fp.fingerprint.Length -ne 64) {
+            Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::fingerprint JSON 异常"
+            exit 1
+          }
+          $lg = Get-Content yama_cli_pipe_log.json -Raw | ConvertFrom-Json
+          if ($lg.kind -ne 'yama-pipe-log' -or $lg.entries.Count -ne 2 -or
+              $lg.entries[1].Fingerprint -ne $fp.fingerprint) {
+            Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::pipe-log 最终指纹与 fingerprint 不一致"
+            exit 1
+          }
+          Write-Host ("fingerprint / pipe-log verified: {0}, steps={1}" -f $fp.fingerprint.Substring(0,12), $lg.entries.Count)
       - name: YamaModel self-check (kernel, boolean, pipe, SDF, regression gate)
         shell: pwsh
         run: |

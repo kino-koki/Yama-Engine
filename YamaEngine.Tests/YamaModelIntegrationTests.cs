@@ -197,6 +197,23 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.False(YamaUI.Rendering.UIFrameReplay.TryReplay("{bad", out _));
     }
 
+    public static void CheckYamaModelFingerprintAndLog()
+    {
+        var box = YMPrimitives.Box(2, 2, 2);
+        var cut = YMBoolean.Subtract(box, YMPrimitives.Cylinder(0.6, 3.0, 24));
+        Xunit.Assert.Equal(YMFingerprint.Compute(box), YMFingerprint.Compute(box.Clone()));
+        Xunit.Assert.NotEqual(YMFingerprint.Compute(box), YMFingerprint.Compute(cut));
+        Xunit.Assert.Equal(64, YMFingerprint.Compute(box).Length);
+        var log = new YMPipeLog();
+        Xunit.Assert.True(log.Append("box(2,2,2)", YMPipe.Eval("box(2,2,2)").Mesh));
+        Xunit.Assert.True(log.Append("box(2,2,2) | diff(cylinder(0.6,3))",
+            YMPipe.Eval("box(2,2,2) | diff(cylinder(0.6,3))").Mesh));
+        Xunit.Assert.True(YMPipeLog.TryLoad(log.ToJson(), out var back));
+        Xunit.Assert.True(back.TryReplay(out var mesh, out _));
+        Xunit.Assert.Equal(log.FinalFingerprint, YMFingerprint.Compute(mesh));
+        Xunit.Assert.True(YMValidator.Validate(mesh).IsWatertight);
+    }
+
     // ── AI 管道 / 事务 / 选择器 ──────────────────────────────────
     public static void CheckYamaModelPipeBuildsSolid()
     {
@@ -309,6 +326,7 @@ public static class YamaModelIntegrationTests
             ("Analysis", CheckYamaModelAnalysis),
             ("ImportRoundTrip", CheckYamaModelImportRoundTrip),
             ("UIFrameReplay", CheckYamaUIFrameReplay),
+            ("FingerprintAndLog", CheckYamaModelFingerprintAndLog),
             ("TextExports", CheckYamaModelTextExports),
             ("PipeBuildsSolid", CheckYamaModelPipeBuildsSolid),
             ("TransactionRollback", CheckYamaModelTransactionRollback),
