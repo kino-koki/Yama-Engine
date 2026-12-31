@@ -24,10 +24,14 @@ namespace YamaEngine.Modeling
         public static EditableMesh ToEditableMesh(YMMesh mesh, string? name = null)
         {
             if (mesh is null) throw new ArgumentNullException(nameof(mesh));
-            var em = new EditableMesh { Name = name ?? mesh.Name ?? "YamaModel" };
-            foreach (var v in mesh.Vertices)
+            // 双精度 -> float 的边界：先按 float 量级在 double 域焊点，避免量化把
+            // 「接近但不相同」的两个顶点折叠成同一 float 值，回读时产生退化面与边界洞。
+            // 焊点只发生在内核侧一次，引擎侧的索引拓扑与内核完全一致。
+            var src = mesh.Weld(1e-6);
+            var em = new EditableMesh { Name = name ?? src.Name ?? "YamaModel" };
+            foreach (var v in src.Vertices)
                 em.Vertices.Add(new Vector3((float)v.X, (float)v.Y, (float)v.Z));
-            foreach (var t in mesh.Triangles)
+            foreach (var t in src.Triangles)
                 em.Faces.Add(new MeshFace(t.A, t.B, t.C));
             em.RecalculateNormals();
             for (int i = 0; i < em.Vertices.Count; i++)
@@ -46,9 +50,11 @@ namespace YamaEngine.Modeling
                 m.AddVertex(new YMVector3(v.X, v.Y, v.Z));
             foreach (var f in em.Faces)
                 if (f.IsValidFor(m.Vertices.Count)) m.AddTriangle(f.A, f.B, f.C);
-            // Engine 网格是 float(System.Numerics.Vector3)，转回双精度内核后
-            // 需做完整拓扑清理：焊点 -> 消 T-junction -> 统一朝外，保证严格水密契约。
-            return YMRepair.Clean(m, 1e-6);
+            // 顶点已在内核侧按 1e-6 焊点且引擎侧索引拓扑不变，回读只需 1e-9 幂等焊点
+            // （不同 float 值间距 >= 1e-6，不会被再次合并）+ 统一朝外。
+            // 此处不能再跑 T-junction 消除：对已闭合网格重复插入边内点会过剖分，
+            // 产生退化面与非流形边（CI 实测 boundary=0 nonmanifold=342）。
+            return m.Weld().EnsureOutward();
         }
 
         /// <summary>写引擎 .mesh 资产（EditableMesh.Write 会同时产出 .shmeta 资产元数据）。</summary>
