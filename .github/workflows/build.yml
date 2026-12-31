@@ -70,8 +70,14 @@ jobs:
           foreach ($c in $cases) {
             $label = "model " + ($c -join ' ')
             Write-Host "::group::$label"
-            & dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model @c
-            if ($LASTEXITCODE -ne 0) { $fails++; Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::CLI failed ($LASTEXITCODE): $label" }
+            $out = & dotnet run --project YamaCLI/YamaCLI.csproj -c Debug --no-build -- model @c 2>&1 | Out-String
+            Write-Host $out
+            if ($LASTEXITCODE -ne 0) {
+              $fails++
+              $msg = ($out -replace "`r?`n", " ").Trim()
+              if ($msg.Length -gt 600) { $msg = $msg.Substring(0, 600) }
+              Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::CLI failed ($LASTEXITCODE): $label :: $msg"
+            }
             Write-Host "::endgroup::"
           }
           if ($fails -gt 0) { exit 1 }
