@@ -89,6 +89,8 @@ jobs:
           $cases.Add([object[]]@('eval', 'box(2,2,2) | mirror(x) | center()', '--out', 'yama_cli_ops_mirror.stl'))
           $cases.Add([object[]]@('eval', 'box(2,2,2) | array(3, step=(3,0,0))', '--out', 'yama_cli_ops_array.stl'))
           $cases.Add([object[]]@('eval', 'sphere(1) | hull()', '--out', 'yama_cli_ops_hull.stl'))
+          $cases.Add([object[]]@('eval', 'box(2,2,2) | chamfer(0.25)', '--out', 'yama_cli_chamfer.stl'))
+          $cases.Add([object[]]@('eval', 'sphere(1) | shell(0.4)', '--out', 'yama_cli_shell.stl'))
           $fails = 0
           foreach ($c in $cases) {
             $label = "model " + ($c -join ' ')
@@ -143,13 +145,14 @@ jobs:
                             'yama_cli_ui_frame.json', 'yama_cli_ui_replay.ppm',
                             'yama_cli_fingerprint.json', 'yama_cli_pipe_log.json',
                             'yama_cli_replay.stl', 'yama_cli_ops_mirror.stl',
-                            'yama_cli_ops_array.stl', 'yama_cli_ops_hull.stl')) {
+                            'yama_cli_ops_array.stl', 'yama_cli_ops_hull.stl',
+                            'yama_cli_chamfer.stl', 'yama_cli_shell.stl')) {
             if (-not (Test-Path $p)) {
               Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::CLI 未产出 $p"
               exit 1
             }
           }
-          Write-Host "CLI artifacts verified: 18 commands, 16 outputs"
+          Write-Host "CLI artifacts verified: 20 commands, 18 outputs"
           # 结构化分析 JSON 必须是真实几何观察，而非占位
           $a = Get-Content yama_cli_analysis.json -Raw | ConvertFrom-Json
           if ($a.kind -ne 'yama-model-analysis' -or $a.volume -le 0 -or

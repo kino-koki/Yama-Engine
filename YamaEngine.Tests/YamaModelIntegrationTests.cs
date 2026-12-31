@@ -239,6 +239,25 @@ public static class YamaModelIntegrationTests
         }
     }
 
+    public static void CheckYamaModelAdvOps()
+    {
+        var box = YMPrimitives.Box(2, 2, 2);
+        var ch = YMMeshOps2.Chamfer(box, 0.25);
+        Xunit.Assert.True(YMValidator.Validate(ch).IsWatertight);
+        Xunit.Assert.True(ch.Volume() > 0 && ch.Volume() < box.Volume());
+        Xunit.Assert.Equal(0, YMMeshOps2.Chamfer(new YMMesh(), 0.2).TriangleCount);
+        var sh = YMMeshOps2.Shell(box, 0.4, 20);
+        Xunit.Assert.True(YMValidator.Validate(sh).IsWatertight);
+        Xunit.Assert.True(sh.Volume() > 0 && sh.Volume() < box.Volume());
+        Xunit.Assert.Equal(0, YMMeshOps2.Shell(box, double.NaN, 20).TriangleCount);
+        foreach (var sc in new[] { "box(2,2,2) | chamfer(0.25)", "sphere(1) | shell(0.3)" })
+        {
+            var r = YMPipe.Eval(sc);
+            Xunit.Assert.True(r.Ok, "pipe: " + sc);
+            Xunit.Assert.True(YMValidator.Validate(r.Mesh!).IsWatertight, "watertight: " + sc);
+        }
+    }
+
     // ── AI 管道 / 事务 / 选择器 ──────────────────────────────────
     public static void CheckYamaModelPipeBuildsSolid()
     {
@@ -353,6 +372,7 @@ public static class YamaModelIntegrationTests
             ("UIFrameReplay", CheckYamaUIFrameReplay),
             ("FingerprintAndLog", CheckYamaModelFingerprintAndLog),
             ("MeshOps", CheckYamaModelMeshOps),
+            ("AdvOps", CheckYamaModelAdvOps),
             ("TextExports", CheckYamaModelTextExports),
             ("PipeBuildsSolid", CheckYamaModelPipeBuildsSolid),
             ("TransactionRollback", CheckYamaModelTransactionRollback),

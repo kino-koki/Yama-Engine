@@ -218,6 +218,8 @@ dotnet run --project YamaCLI\YamaCLI.csproj -- model fingerprint "box(2,2,2)" --
 dotnet run --project YamaCLI\YamaCLI.csproj -- model log "box(2,2,2)" "box(2,2,2) | diff(cylinder(0.6,3))" --out ops.json
 dotnet run --project YamaCLI\YamaCLI.csproj -- model replay ops.json --out replayed.stl
 dotnet run --project YamaCLI\YamaCLI.csproj -- model eval "sphere(1) | hull()" --out hull.stl
+dotnet run --project YamaCLI\YamaCLI.csproj -- model eval "box(2,2,2) | chamfer(0.25)" --out chamfer.stl
+dotnet run --project YamaCLI\YamaCLI.csproj -- model eval "sphere(1) | shell(0.4)" --out shell.stl
 ```
 
 ---

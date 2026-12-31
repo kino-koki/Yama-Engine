@@ -29,16 +29,16 @@ namespace YamaUI.Rendering
                         ["op"] = (int)c.Op,
                         ["rect"] = Rect(c.Rect),
                         ["color"] = c.Color.ToUint(),
-                        ["radius"] = c.Radius,
-                        ["thickness"] = c.Thickness,
+                        ["radius"] = Fin(c.Radius),
+                        ["thickness"] = Fin(c.Thickness),
                         ["a"] = Point(c.A), ["b"] = Point(c.B), ["c"] = Point(c.C),
                         ["text"] = c.Text ?? "",
-                        ["size"] = c.FontSize,
+                        ["size"] = Fin(c.FontSize),
                         ["font"] = c.Font == null ? 0 : 1,
                         ["flags"] = (int)c.Flags,
                         ["image"] = c.ImageId,
                         ["source"] = Rect(c.Source),
-                        ["opacity"] = c.Opacity
+                        ["opacity"] = Fin(c.Opacity)
                     };
                     cmds.Add(d);
                 }
@@ -152,15 +152,25 @@ namespace YamaUI.Rendering
             list.Commands.Add(c);
         }
 
-        private static float[] Rect(UIRect r) => new[] { r.X, r.Y, r.Width, r.Height };
-        private static float[] Point(UIPoint p) => new[] { p.X, p.Y };
-        private static double Num(JsonElement d, string key) =>
-            d.TryGetProperty(key, out var v) && v.ValueKind == JsonValueKind.Number ? v.GetDouble() : 0.0;
+        /// <summary>
+        /// 序列化边界净化：System.Text.Json 不允许 NaN/Infinity，且非有限坐标会污染
+        /// GPU 顶点缓冲 / 软件光栅（HR-K，CI 证据 d8cc8f81 的 HR-34 红灯）。
+        /// 非有限值统一退化为 0，保证帧 JSON 始终有限且可回放。
+        /// </summary>
+        private static float Fin(float v) => float.IsNaN(v) || float.IsInfinity(v) ? 0f : v;
+        private static float[] Rect(UIRect r) => new[] { Fin(r.X), Fin(r.Y), Fin(r.Width), Fin(r.Height) };
+        private static float[] Point(UIPoint p) => new[] { Fin(p.X), Fin(p.Y) };
+        private static double Num(JsonElement d, string key)
+        {
+            if (!d.TryGetProperty(key, out var v) || v.ValueKind != JsonValueKind.Number) return 0.0;
+            double x = v.GetDouble();
+            return double.IsNaN(x) || double.IsInfinity(x) ? 0.0 : x;
+        }
         private static UIRect GetRect(JsonElement d, string key)
         {
             if (!d.TryGetProperty(key, out var v) || v.ValueKind != JsonValueKind.Array) return new UIRect();
             var f = new float[4]; int i = 0;
-            foreach (var x in v.EnumerateArray()) { if (i >= 4) break; f[i++] = (float)x.GetDouble(); }
+            foreach (var x in v.EnumerateArray()) { if (i >= 4) break; f[i++] = (float)Fin((float)x.GetDouble()); }
             return new UIRect(f[0], f[1], f[2], f[3]);
         }
         public sealed class UIFrameDiff
@@ -179,7 +189,7 @@ namespace YamaUI.Rendering
         {
             if (!d.TryGetProperty(key, out var v) || v.ValueKind != JsonValueKind.Array) return UIPoint.Zero;
             var f = new float[2]; int i = 0;
-            foreach (var x in v.EnumerateArray()) { if (i >= 2) break; f[i++] = (float)x.GetDouble(); }
+            foreach (var x in v.EnumerateArray()) { if (i >= 2) break; f[i++] = Fin((float)x.GetDouble()); }
             return new UIPoint(f[0], f[1]);
         }
     }
