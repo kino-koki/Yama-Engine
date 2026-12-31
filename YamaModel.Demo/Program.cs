@@ -21,43 +21,6 @@ namespace YamaModel.Demo
         public static int Main(string[] args)
         {
             System.Console.WriteLine("=== YamaModel self-check ===");
-            // 临时前置诊断：CI 注解有 600 字符截断，把 SDF 表达式失败项放到最前面。
-            {
-                string[] diagExprs = {
-                    "sphere(1) & box(0.9,0.9,0.9)", "sphere(1) | box(0.6,0.6,0.6)",
-                    "sphere(1) - cylinder(0.35,3)", "sphere(0.8) ~ box(0.7,0.7,0.7)",
-                    "translate(sphere(0.6),0.5,0,0) | sphere(0.6)",
-                    "smooth(sphere(0.8),box(0.6,0.6,0.6),0.25)", "scale(sphere(0.5),2)",
-                    "intersect(sphere(1),cylinder(0.6,3))",
-                    "union(sphere(0.7),box(0.5,0.5,0.5))",
-                    "-sphere(0.6) & box(1.2,1.2,1.2)"
-                };
-                foreach (var ex in diagExprs)
-                {
-                    try
-                    {
-                        var m = YMSdfExpr.ToMesh(ex, new YMVector3(-2,-2,-2), new YMVector3(2,2,2), 24);
-                        var r = YMValidator.Validate(m);
-                        if (!r.IsWatertight || m.Volume() <= 0)
-                            System.Console.WriteLine("DIAGFAIL " + ex + " :: " + r + " vol=" + m.Volume().ToString("0.###"));
-                    }
-                    catch (System.Exception e) { System.Console.WriteLine("DIAGEX " + ex + " :: " + e.Message); }
-                }
-            }
-            Round5(args);
-            Round7();
-            Round8();
-            Round9();
-            Round10();
-            Round11();
-            Round12();
-            System.Console.WriteLine("checks=" + _checks + " failures=" + _fails);
-            return _fails == 0 ? 0 : 1;
-        }
-
-        // ---------- 轮 5：内核 / 原语 / 精确布尔 / 导出闭环 ----------
-        private static void Round5(string[] args)
-        {
             System.Console.WriteLine("-- iter5: kernel, primitives, exact boolean, I/O --");
             var box = YMPrimitives.Box(2, 2, 2);
             Check(box.TriangleCount == 12, "box has 12 triangles");

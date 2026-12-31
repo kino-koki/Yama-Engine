@@ -156,6 +156,8 @@ RULES = [
      "表达式畸形输入红队断言必须留在自检里"),
     ("require", "YamaUI.Demo/IterChecks.cs", "HR-39 240 input-router fuzz steps",
      "输入路由 fuzz 红队断言必须留在自检里"),
+    ("require", "YamaModel/Core/YMOrientation.cs", "for (int start = 0; start < n; start++)",
+     "多连通分量绕向传播不得回退（HR-M）"),
 ]
 
 
