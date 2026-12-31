@@ -69,13 +69,14 @@ jobs:
         shell: pwsh
         run: |
           $pipe = 'box(2,2,2) | diff(cylinder(0.6,3))'
-          $cases = @(
-            @('inspect', $pipe),
-            @('eval', $pipe, '--out', 'yama_cli_part.stl'),
-            @('engine', $pipe, '--out', 'yama_cli_part.mesh.json'),
-            @('convert', $pipe, '--out', 'yama_cli_roundtrip.stl')
-            @('glb', $pipe, '--out', 'yama_cli_part.glb')
-          )
+          # PowerShell 会把 @(@(...), @(...)) 自动扁平化，必须显式用 List[object[]]
+          # 保留「每个用例是一个参数数组」，否则 splatting @c 退化成单个字符串。
+          $cases = [System.Collections.Generic.List[object[]]]::new()
+          $cases.Add([object[]]@('inspect', $pipe))
+          $cases.Add([object[]]@('eval', $pipe, '--out', 'yama_cli_part.stl'))
+          $cases.Add([object[]]@('engine', $pipe, '--out', 'yama_cli_part.mesh.json'))
+          $cases.Add([object[]]@('convert', $pipe, '--out', 'yama_cli_roundtrip.stl'))
+          $cases.Add([object[]]@('glb', $pipe, '--out', 'yama_cli_part.glb'))
           $fails = 0
           foreach ($c in $cases) {
             $label = "model " + ($c -join ' ')
