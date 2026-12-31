@@ -95,13 +95,14 @@ namespace YamaModel.Core
             // HR-J：直接对 |SDF| - t/2 取一次等值面会得到"正-负-正"壳层场，
             // SurfaceNets 的 Quad 绕向判定（基于 v000 符号）只适用于单界面内负外正场，
             // 实测 flipped=1136（CI 红灯证据 69d19b3d：sphere(1)|shell(0.4) 被水密检查拒绝）。
-            // 改为两次单界面提取：外壁 sd=+t/2、内壁 sd=-t/2（内壁翻转绕向）后合并，
-            // 各自是水密单界面场，合并后 Components=2、BoundaryEdges=0、FlippedPairs=0。
+            // 改为两次单界面提取，语义是标准"向内抽壳"：外壁 = 原表面 sd=0，
+            // 内壁 = 向内偏移 t 的 sd=-t（内壁翻转绕向）后合并；各自是水密单界面场，
+            // 合并后 Components=2、BoundaryEdges=0、FlippedPairs=0，材料体积小于原实体。
             var sd = MeshField(mesh);
-            YMSdf.Field outerField = p => sd(p) - thickness * 0.5;
-            YMSdf.Field innerField = p => -sd(p) - thickness * 0.5;
+            YMSdf.Field outerField = sd;
+            YMSdf.Field innerField = p => -sd(p) - thickness;
             var b = mesh.Bounds();
-            double pad = thickness * 0.5 + b.Size.Length * 2.0 / resolution + 1e-3;
+            double pad = thickness + b.Size.Length * 2.0 / resolution + 1e-3;
             var min = b.Min - new YMVector3(pad, pad, pad);
             var max = b.Max + new YMVector3(pad, pad, pad);
             var outer = YMSurfaceNets.Generate(outerField, min, max, resolution);
