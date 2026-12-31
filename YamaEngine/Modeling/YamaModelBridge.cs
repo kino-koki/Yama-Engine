@@ -46,7 +46,9 @@ namespace YamaEngine.Modeling
                 m.AddVertex(new YMVector3(v.X, v.Y, v.Z));
             foreach (var f in em.Faces)
                 if (f.IsValidFor(m.Vertices.Count)) m.AddTriangle(f.A, f.B, f.C);
-            return m.Weld().EnsureOutward();
+            // Engine 网格是 float(System.Numerics.Vector3)，转回双精度内核后
+            // 需做完整拓扑清理：焊点 -> 消 T-junction -> 统一朝外，保证严格水密契约。
+            return YMRepair.Clean(m, 1e-6);
         }
 
         /// <summary>写引擎 .mesh 资产（EditableMesh.Write 会同时产出 .shmeta 资产元数据）。</summary>
