@@ -73,6 +73,16 @@ namespace YamaModel.Demo
             Check(Near(back.Volume(), cut.Volume(), 1e-4), "STL round-trip volume");
             Check(YMExporters.ToObj(cut).Contains("f ") && YMExporters.ToStlAscii(cut).Contains("facet normal"), "OBJ / ASCII STL text");
 
+            // GLB 2.0 导出 / 回读：chunk 结构、glTF primitive、展开顶点体积
+            var glb = YMGlb.ToGlb(cut);
+            var g = YMGlb.Inspect(glb);
+            Check(g.Valid && g.TriangleCount == cut.TriangleCount && g.PositionCount == cut.TriangleCount * 3,
+                "GLB export/import chunk + accessor structure");
+            Check(Near(g.Volume, cut.Volume(), 1e-3), "GLB round-trip volume");
+            Check(g.Mode == 4 && g.IndicesAccessor == 2 && g.Generator == "YamaModel" && g.JsonChunkLength % 4 == 0,
+                "GLB glTF 2.0 triangle primitive + 4-byte chunk alignment");
+            System.IO.File.WriteAllBytes("yama_model_demo.glb", glb);
+
             var broken = cut.Clone();
             if (broken.Triangles.Count > 0) broken.Triangles.RemoveAt(0);
             Check(YMValidator.Validate(broken).BoundaryEdges > 0, "validator detects hole");

@@ -118,6 +118,21 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.Contains("f ", YMExporters.ToObj(box));
     }
 
+    public static void CheckYamaModelGlbExport()
+    {
+        var mesh = YMBoolean.Subtract(YMPrimitives.Box(2, 2, 2), YMPrimitives.Cylinder(0.6, 3.0, 24));
+        var glb = YMGlb.ToGlb(mesh);
+        var rep = YMGlb.Inspect(glb);
+        Xunit.Assert.True(rep.Valid, "GLB structure must be valid");
+        Xunit.Assert.Equal(mesh.TriangleCount, rep.TriangleCount);
+        Xunit.Assert.Equal(mesh.TriangleCount * 3, rep.PositionCount);
+        Near(rep.Volume, mesh.Volume(), 1e-3, "GLB round-trip volume");
+        Xunit.Assert.Equal(4, rep.Mode);
+        Xunit.Assert.Equal("YamaModel", rep.Generator);
+        Xunit.Assert.Equal(glb.Length, (int)rep.TotalLength);
+        Xunit.Assert.True(rep.JsonChunkLength % 4 == 0 && rep.BinChunkLength % 4 == 0);
+    }
+
     // ── AI 管道 / 事务 / 选择器 ──────────────────────────────────
     public static void CheckYamaModelPipeBuildsSolid()
     {
@@ -225,6 +240,7 @@ public static class YamaModelIntegrationTests
             ("BooleanVolumes", CheckYamaModelBooleanVolumes),
             ("BooleanWatertight", CheckYamaModelBooleanWatertight),
             ("StlRoundTrip", CheckYamaModelStlRoundTrip),
+            ("GlbExport", CheckYamaModelGlbExport),
             ("TextExports", CheckYamaModelTextExports),
             ("PipeBuildsSolid", CheckYamaModelPipeBuildsSolid),
             ("TransactionRollback", CheckYamaModelTransactionRollback),

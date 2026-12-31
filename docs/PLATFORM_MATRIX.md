@@ -6,10 +6,10 @@
 
 | 平台 | Godot 3.5 | Yama 对应 | 渲染后端 | 状态 | 下一步 |
 |---|---|---|---|---|---|
-| Windows 7+ x64 | ✅ | `Win32Window.cs`(535) / `YamaEditor`(WinUI3) | Vulkan 1.4 | **唯一主目标** | 真机 S3–S12 |
+| Windows 7+ x64 | ✅ | `Win32Window.cs`(535) / `YamaEditor`(自研 YamaUI) | Vulkan 1.4 | **唯一主目标** | 真机 S3–S12 |
 | Windows 32-bit | ✅ | `Platforms=x64`（csproj 固定） | — | ❌ | 若要 32 位需改 csproj |
-| macOS 10.12+ (x86/ARM) | ✅ | 仅 `SDL2Window.cs` 通用层 | 无 Metal / 无 GL | ❌ 缺失 | `macos-latest` runner + 适配层 |
-| Linux (x86/ARM) | ✅ | `LinuxAdapter.cs`(831) + SDL2 | 无 GL | ⚠️ 部分 | `ubuntu-latest` 冒烟 |
+| macOS 10.12+ (x86/ARM) | ✅ | 仅 `SDL2Window.cs` 通用层 | 无 Metal / 无 GL | ⚠️ CI 编译/自检已过，运行导出缺失 | `macos-latest` 门禁已落地，补适配层 / MoltenVK |
+| Linux (x86/ARM) | ✅ | `LinuxAdapter.cs`(831) + SDL2 | 无 GL | ⚠️ 部分 | `ubuntu-latest` 门禁已落地（编译 + 自检 + smoke） |
 | HTML5 / WebAssembly | ✅ | 无 | **无 GLES2 后端** | ❌ 阻断 | 先补 GLES2 或砍宣称 |
 | Android 4.4+ | ✅ | `AndroidAdapter.cs`(788) | Vulkan(部分设备) | ⚠️ 未出包 | 出包 + 真机安装 |
 | iOS 10+ | ✅ | 无适配层 | — | ❌ 缺失 | Xcode 工程 + MoltenVK |
@@ -53,7 +53,16 @@ Godot 3 也是靠第三方发行商解决主机。建议：
 ## 验收
 
 - S12：`YamaCLI build --platform <p>` 每平台出包，干净机器解压即运行
-- 三平台 CI：`windows-2022` / `ubuntu-latest` / `macos-latest` 各跑一次 build
+- 三平台 CI：`windows-2022` / `ubuntu-latest` / `macos-latest` ✅ 已达成（build + 建模/UI/桥自检 + xUnit + smoke 全绿，PR #206）
 
-> 测试工程当前 TFM 是 `net10.0-windows10.0.19041.0`，**绑死 Windows**，这是 Linux/macOS CI 的前置阻断；
-> 建议降到 `net10.0` 并对少数 Win32 用例加 `[SupportedOSPlatform("windows")]`。
+> **前置阻断已解除（2026-12-31）**：`YamaEngine.Tests` / `YamaRuntime` / `BlenderBridge` 全部降到 `net10.0`，
+> `RuntimeIdentifier win-x64` 与 `UseWinUI` 已移除；`YamaEditor` 改用自研 YamaUI，无 Windows App SDK 依赖。
+> macOS 最新 runner 为 arm64，矩阵中该平台用 `AnyCPU`，Windows/Ubuntu 用 `x64`。
+> 若个别测试确需 Win32 用例，按 `[SupportedOSPlatform("windows")]` 收口。
+
+## 内置建模与自研 UI 的三平台可运行面
+
+YamaModel（双精度 BSP-CSG 内核）与 YamaUI（零依赖保留/即时双模 UI 框架）在三平台门禁中
+都执行真实自检而非仅编译：原语体积、精确布尔与水密性、STL/OBJ/GLB 往返、声明式管道严格回滚、
+SDF 对偶轮廓闭合、UI 布局/命中/合批/软件光栅像素、3D 视口着色三角形、编辑器无头帧循环与导出。
+GPU 相关路径（`MeshGpuResource` 上传、Vulkan 出图）仅编译通过，尚需真机验证；参见 `docs/YAMA_UI_MODEL.md`。

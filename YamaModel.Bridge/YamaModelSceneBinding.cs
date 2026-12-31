@@ -79,6 +79,26 @@ namespace YamaModel.Bridge
             Check(doc.Add(pipe.Mesh!, "Pipe"), "pipe mesh into UI document");
             Check(doc.SubmitTo(new YMNullMeshSink()) > 0, "UI document -> IYamaMeshSink seam");
             Check(YamaModelBridge.ToRenderVertices(pipe.Mesh!).Length > 0, "pipe mesh -> engine vertices");
+            // UI 命令流 -> 引擎 GPU 侧交错顶点（真实 IUIGpuRecorder 接缝，无 GPU 可验证）
+            var uiList = new YamaUI.Rendering.UIRenderList();
+            uiList.FillRect(new YamaUI.Core.UIRect(0, 0, 20, 20), YamaUI.Core.UIColor.White);
+            uiList.DrawText("AB", new YamaUI.Core.UIPoint(0, 0), YamaUI.Core.UIColor.White, 7f);
+            var recorder = new YamaEngineUIRecorder();
+            var gpu = new YamaUI.Rendering.UIGpuBackend(recorder);
+            gpu.Begin(new YamaUI.Core.UISize(200, 100));
+            gpu.Execute(uiList);
+            gpu.End();
+            Check(recorder.FrameCount == 1 && recorder.BatchCount >= 2 && recorder.VertexCount == 18,
+                "UI -> engine GPU recorder batches/vertices");
+            bool layoutOk = recorder.Frames.Count > 0;
+            foreach (var f in recorder.Frames)
+            {
+                if (f.Interleaved.Length != f.Batch.VertexCount * 8) { layoutOk = false; break; }
+                if (f.Interleaved.Length >= 8 && !(f.Interleaved[7] > 0f)) { layoutOk = false; break; }
+                if (f.Viewport.Width != 200f) { layoutOk = false; break; }
+            }
+            Check(layoutOk, "UI GPU interleaved vertex layout (8 floats / vertex)");
+            Console.WriteLine(recorder.Describe());
             Console.WriteLine("YamaBridgeSmoke failures=" + fails);
             return fails;
         }
