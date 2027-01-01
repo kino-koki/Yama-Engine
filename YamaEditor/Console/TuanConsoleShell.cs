@@ -27,6 +27,8 @@ namespace YamaEditor.TuanConsole
         /// <summary>证据单行摘要（数据面）：可视面已拆成 Details 面板的分行列表。</summary>
         public static string LastEvidenceLine { get; private set; } = "";
         public static UIPanel LastEvidencePanel { get; private set; }
+        public static UILabel LastPickLabel { get; private set; }
+        public static int LastPickIndex { get; private set; } = -1;
         public static UIButton LastEvidenceToggle { get; private set; }
         public static UILabel LastSlotStatus { get; private set; }
         public static bool EvidenceVisible { get; private set; } = true;
@@ -92,6 +94,7 @@ namespace YamaEditor.TuanConsole
             LastFrameChanged = false;
             LastResultJson = "";
             LastEvidenceLine = "";
+            LastPickIndex = -1;
             EvidenceVisible = true;
             _frames = 60;
             _app = null; _host = null;
@@ -174,6 +177,9 @@ namespace YamaEditor.TuanConsole
                 "Cycle Shading (F8)", "Cycle Material (F9)", "Toggle Theme (F10)" };
             for (int i = 0; i < wfCmds.Length; i++)
                 menu.Items[3].Children.Add(new UIMenuItem(wfLabels[i], Run(wfCmds[i])));
+            // 第五组：几何检视（点视口选中面，菜单/空白处清空）
+            menu.AddItem(new UIMenuItem("Inspect", null));
+            menu.Items[4].Children.Add(new UIMenuItem("Clear pick", Run("Viewport.ClearPick")));
             UIDockLayout.SetDock(menu, UIDock.Top);
             root.Add(menu);
 
@@ -260,9 +266,16 @@ namespace YamaEditor.TuanConsole
             var right = new UIPanel { Theme = theme, Width = WebDesignTokens.DockW };
             right.Padding = new UIThickness(WebDesignTokens.S2);
             right.Add(new UILabel("Engine output") { Theme = theme, Bold = true });
-            var output = new UIListBox { Theme = theme, Height = 320f, Name = "output", ItemHeight = 20f };
+            var output = new UIListBox { Theme = theme, Height = 240f, Name = "output", ItemHeight = 20f };
             right.Add(output);
             right.Add(new UILabel("read_only=true | fail-closed") { Theme = theme });
+
+            // r38：几何检视器。数值全部来自 YMMesh 的 TriangleNormal / TriangleArea /
+            // TriangleCenter，是点击视口后的真实属性面，不是占位文本。
+            right.Add(new UILabel("Geometry inspector") { Theme = theme, Bold = true });
+            var pickLabel = new UILabel("pick=none") { Theme = theme };
+            right.Add(pickLabel);
+            LastPickLabel = pickLabel;
 
             // r35：证据条不再挤在状态栏，改成分行 Details 面板，可 F5 折叠。
             // 每行一个可观察面，避免长串把状态栏压成不可读的一坨。
@@ -271,8 +284,9 @@ namespace YamaEditor.TuanConsole
             evidencePanel.Add(new UILabel("Evidence details") { Theme = theme, Bold = true });
             var evidenceToggle = new UIButton("Hide evidence (F5)") { Theme = theme, Width = 200f };
             evidencePanel.Add(evidenceToggle);
-            var evidence = new UIListBox { Theme = theme, Height = 140f,
-                Name = "evidence", ItemHeight = 20f };
+            // 11 行 × 16px 行距：面板高度不变也能完整显示，不再靠滚动条藏证据。
+            var evidence = new UIListBox { Theme = theme, Height = 180f,
+                Name = "evidence", ItemHeight = 16f };
             evidencePanel.Add(evidence);
             right.Add(evidencePanel);
             LastEvidencePanel = evidencePanel;
@@ -301,6 +315,24 @@ namespace YamaEditor.TuanConsole
                 viewport.Camera.Distance = 8.0; viewport.Camera.Target = YMVector3.Zero;
                 viewport.InvalidateRender();
                 status.Text = "view reset | " + ConsoleCameraGate.Capture(viewport).Describe();
+            });
+
+            // ── r38：点选三角面 → 几何检视器 / 状态栏 / 证据面 ──
+            Action<int> showPick = idx =>
+            {
+                LastPickIndex = idx;
+                string text = DescribePick(idx);
+                if (LastPickLabel != null) LastPickLabel.Text = text;
+                status.Text = (idx < 0 ? "pick cleared" : "pick=#" + idx) + " | " + workflow.Describe();
+                Log(output, "pick: " + text);
+                RefreshEvidence();
+            };
+            viewport.SelectionChanged = showPick;
+            commands.Register("Viewport.ClearPick", null, () =>
+            {
+                viewport.Renderer.SelectedTriangle = -1;
+                viewport.InvalidateRender();
+                showPick(-1);
             });
 
             // ── UE 风格工作流：快捷键 / 菜单 / 状态栏共用同一批命令 ──
@@ -618,7 +650,8 @@ namespace YamaEditor.TuanConsole
                     EditorWorkflow.ShadingModeNames[LastWorkflow.Shading] + "/" +
                     EditorWorkflow.MaterialNames[LastWorkflow.Material]),
                 "theme=" + (LastWorkflow == null ? "-" :
-                    EditorWorkflow.ThemeSchemeNames[LastWorkflow.Dark ? 1 : 0])
+                    EditorWorkflow.ThemeSchemeNames[LastWorkflow.Dark ? 1 : 0]),
+                "pick=" + (LastViewport == null ? "-" : LastViewport.SelectedTriangle)
             };
             LastEvidenceLine = string.Join(" | ", parts);
             if (LastEvidence != null)
@@ -630,6 +663,24 @@ namespace YamaEditor.TuanConsole
             if (LastSlotStatus != null)
                 LastSlotStatus.Text = "layout slot: " +
                     (LastWorkflow != null && LastWorkflow.HasLayoutSlot ? "saved" : "none");
+        }
+
+        /// <summary>
+        /// r38：把选中的三角面索引换成底层几何内核的真实属性（法线/面积/中心），
+        /// InvariantCulture 格式化保证三平台与录像双跑字节一致。
+        /// </summary>
+        public static string DescribePick(int idx)
+        {
+            var vp = LastViewport;
+            var mesh = vp == null ? null : vp.Mesh;
+            if (idx < 0 || mesh == null || idx >= mesh.Triangles.Count) return "pick=none";
+            var ci = System.Globalization.CultureInfo.InvariantCulture;
+            var n = mesh.TriangleNormal(idx);
+            var c = mesh.TriangleCenter(idx);
+            return "pick=#" + idx +
+                   " n=(" + n.X.ToString("F2", ci) + "," + n.Y.ToString("F2", ci) + "," + n.Z.ToString("F2", ci) + ")" +
+                   " area=" + mesh.TriangleArea(idx).ToString("F2", ci) +
+                   " c=(" + c.X.ToString("F2", ci) + "," + c.Y.ToString("F2", ci) + "," + c.Z.ToString("F2", ci) + ")";
         }
 
         /// <summary>日志可读面：契约路径只显示文件名；数据面仍是完整路径。</summary>

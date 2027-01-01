@@ -90,7 +90,12 @@ namespace YamaEditor.TuanConsole
             var actions = TuanConsoleShell.LastActionList;
             var vp = TuanConsoleShell.LastViewport.Bounds.Center;
             var ev = new List<PipeEvent>();
-            void Click(UIPoint p) { ev.Add(P("move", p)); ev.Add(P("down", p)); ev.Add(P("up", p)); }
+            void Click(UIPoint p, string tag = "", string beforeTag = "")
+            {
+                ev.Add(P("move", p, false, beforeTag));
+                ev.Add(P("down", p));
+                ev.Add(P("up", p, false, tag));
+            }
 
             // ── 控制台命令链 ──
             Click(b["smoke"].Bounds.Center);                       // 工具栏按钮 → 物理 60 tick
@@ -109,7 +114,8 @@ namespace YamaEditor.TuanConsole
             ev.Add(new PipeEvent { Type = "key", Char = "\r" });  // Enter → Submitted → dispatch
 
             // ── 3D 视口交互链（真实 Drag 手势，不直接碰 Camera）──
-            Click(vp);                                             // 点击视口取得焦点（F 键复位前提）
+            // r38：同一次真实点击既取得焦点（F 键复位前提），也点选三角面
+            Click(vp, "pick-face", "pick-before");
             ev.Add(P("down", vp, false, "orbit-start"));
             ev.Add(P("move", vp.Offset(30f, 12f)));
             ev.Add(P("move", vp.Offset(65f, 28f), false, "orbit-end"));
@@ -173,6 +179,7 @@ namespace YamaEditor.TuanConsole
             public readonly List<string> Workflows = new List<string>();
             public readonly List<string> Shadings = new List<string>();
             public readonly List<string> Themes = new List<string>();
+            public readonly List<int> Picks = new List<int>();
             public readonly List<Dictionary<string, object>> Frames = new List<Dictionary<string, object>>();
             public readonly List<string> PngPaths = new List<string>();
             public readonly Dictionary<string, byte[]> KeyPixels = new Dictionary<string, byte[]>();
@@ -228,6 +235,7 @@ namespace YamaEditor.TuanConsole
                         "/" + renderer.LastTriangleCount.ToString(System.Globalization.CultureInfo.InvariantCulture));
                     s.Themes.Add(TuanConsoleShell.LastTokenScheme + "/" +
                         TuanConsoleShell.LastTheme.Background.ToUint().ToString("X8"));
+                    s.Picks.Add(TuanConsoleShell.LastViewport.SelectedTriangle);
 
                     string png = "";
                     int bytes = 0;
@@ -479,6 +487,26 @@ namespace YamaEditor.TuanConsole
             Check(themeDiff.Valid && themeDiff.ChangedPixels > 1000,
                   "token switch repainted the whole console surface: " + themeDiff);
 
+            // ── r38：拾取序列可复现 + 视口区域高亮重绘 + 真实三角面索引 ──
+            bool pickSame = a.Picks.Count == b.Picks.Count;
+            for (int i = 0; i < a.Picks.Count && pickSame; i++)
+                if (a.Picks[i] != b.Picks[i]) pickSame = false;
+            Check(pickSame, "replay triangle pick sequence identical");
+            int PickAt(string tag)
+            {
+                for (int i = 0; i < events.Count; i++) if (events[i].Tag == tag) return a.Picks[i];
+                return -1;
+            }
+            int pickedIndex = PickAt("pick-face");
+            Check(PickAt("pick-before") == -1 && pickedIndex >= 0 &&
+                  TuanConsoleShell.DescribePick(pickedIndex).Contains("area="),
+                  "real pointer click picked a face with real geometry attributes");
+            var pickInside = ConsolePixelGate.DiffRegion(
+                a.KeyPixels["pick-before"], a.KeyPixels["pick-face"],
+                a.Width, a.Height, a.Viewport, true);
+            Check(pickInside.Valid && pickInside.ChangedPixels > 0,
+                  "triangle pick repainted pixels inside the viewport only: " + pickInside);
+
             // 首末帧整体差分包围盒
             var region = ConsolePixelGate.Diff(a.FirstPixels, a.LastPixels, a.Width, a.Height);
             Check(region.Valid && region.ChangedPixels > 0, "pixel diff valid: " + region);
@@ -562,6 +590,11 @@ namespace YamaEditor.TuanConsole
             report["theme_schemes_seen"] = new string[] { thDark, thLight };
             report["theme_pixels"] = themeDiff.ChangedPixels;
             report["theme_final"] = a.Themes[a.Themes.Count - 1].Split('/')[0];
+            report["pick_replay_match"] = pickSame;
+            report["pick_index"] = pickedIndex;
+            report["pick_viewport_pixels"] = pickInside.ChangedPixels;
+            report["pick_final"] = a.Picks[a.Picks.Count - 1];
+            report["pick_inspector"] = TuanConsoleShell.DescribePick(a.Picks[a.Picks.Count - 1]);
             report["distinct_pixel_hashes"] = distinct.Count;
             report["command_history"] = a.HistoryCount;
             report["completion"] = a.Completion;

@@ -54,6 +54,8 @@ WORKFLOW_GUIDE = {
     "shading_modes": ["Lit", "Unlit", "Normals", "Wireframe"],
     "materials": ["Clay", "Satin", "Metal", "Paper"],
     "theme_schemes": ["YamaPaper", "YamaPaperDark"],
+    "inspect": {"pick": "Click", "clear": "Viewport.ClearPick",
+                "faces": ["normal", "area", "center"]},
     "panels": ["Outliner", "Details", "Viewport", "Output Log", "Content/Commands", "Status Bar"],
     "layouts": ["Default", "Modeling", "Console"],
     "show_flags": ["Grid", "Axes", "Shaded", "Wireframe"],
@@ -191,6 +193,18 @@ def validate_workflow():
     panels = _cs_array(src, "PanelNames")
     if panels is None or any(p not in WORKFLOW_GUIDE["panels"] for p in panels):
         bad.append("PanelNames not covered by workflow guide")
+    # 检视动作：指南里登记的清空命令必须真存在于命令注册表，
+    # 且视口点选确实接线到 SelectionChanged，否则 Agent 读到的是空动作。
+    shell = os.path.join(ROOT, "YamaEditor", "Console", "TuanConsoleShell.cs")
+    if not os.path.isfile(shell):
+        bad.append("missing TuanConsoleShell.cs")
+    else:
+        with open(shell, "r", encoding="utf-8") as fh:
+            sh = fh.read()
+        for anchor in ('commands.Register("' + WORKFLOW_GUIDE["inspect"]["clear"] + '"',
+                       "viewport.SelectionChanged =", "pick="):
+            if anchor not in sh:
+                bad.append("inspect anchor missing: " + anchor)
     return bad
 
 
