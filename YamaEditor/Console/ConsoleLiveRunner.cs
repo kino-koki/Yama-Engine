@@ -152,8 +152,19 @@ namespace YamaEditor.TuanConsole
             for (int i = 0; i < events.Count; i++)
             {
                 var ev = events[i];
-                if (!host.Apply(app, ev)) s.Rejected++;
-                app.Tick(1.0 / 60.0);
+                // 平台事件链里任何未捕获异常都会让整个进程崩掉、报告无法生成；
+                // 改成 fail-closed 收集，把异常落到 [FAIL] 行与 EventsRejected 计数上。
+                try
+                {
+                    if (!host.Apply(app, ev)) s.Rejected++;
+                    app.Tick(1.0 / 60.0);
+                }
+                catch (Exception ex)
+                {
+                    s.Rejected++;
+                    System.Console.WriteLine("  [FAIL] event " + i + " (" + ev.Type +
+                        ") threw " + ex.GetType().Name + ": " + ex.Message);
+                }
                 // 关键帧取"该事件渲染完成之后"的像素，tag 语义与 camera 快照一致
                 if (ev.Tag.Length > 0 && writePng)
                     s.KeyPixels[ev.Tag] = (byte[])host.Backend.Pixels.Clone();

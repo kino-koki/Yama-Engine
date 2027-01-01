@@ -236,9 +236,16 @@ jobs:
         run: |
           $out = & dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- console-live --demo 2>&1 | Out-String
           Write-Host $out
+          foreach ($line in ($out -split "`r?`n")) {
+            if ($line -match '\[FAIL\]|\[png invalid\]') {
+              $clean = ($line -replace '::', ' -').Trim()
+              if ($clean.Length -gt 900) { $clean = $clean.Substring(0, 900) }
+              Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::$clean"
+            }
+          }
           if ($LASTEXITCODE -ne 0) {
             $msg = ($out -replace "`r?`n", " ").Trim()
-            if ($msg.Length -gt 800) { $msg = $msg.Substring(0, 800) }
+            if ($msg.Length -gt 1400) { $msg = $msg.Substring(0, 1400) }
             Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Yama Console live platform-event loop failed ($LASTEXITCODE) :: $msg"
             exit 1
           }
