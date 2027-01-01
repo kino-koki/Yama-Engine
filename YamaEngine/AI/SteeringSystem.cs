@@ -54,6 +54,14 @@ namespace YamaEngine.AI
         /// <summary>当前目标速度。</summary>
         public Vector3 DesiredVelocity;
 
+        // ── 转向速率限制状态 ──
+        // 限制角速度必须跨帧比较朝向：上一帧朝向是本帧转向的起算基准。
+        private Vector3 _lastForward = Vector3.UnitZ;
+        private bool _hasLastForward;
+
+        /// <summary>上一帧（经转向限制后）的朝向，供诊断与回归观察。</summary>
+        public Vector3 LastForward => _hasLastForward ? _lastForward : Forward;
+
         public SteeringAgent(int id) { Id = id; }
 
         /// <summary>限制力的大小。</summary>
@@ -72,16 +80,71 @@ namespace YamaEngine.AI
             // 限制加速度
             accel = Truncate(accel, MaxAcceleration);
             // 速度更新
-            Velocity = Truncate(Velocity + accel * dt, MaxSpeed);
-            // 转向限制(2D 模式下限制水平角速度)
-            if (MaxTurnRate < float.MaxValue && Velocity.LengthSquared() > 0.01f)
+            var next = Truncate(Velocity + accel * dt, MaxSpeed);
+
+            // 转向限制：以 _lastForward 为本帧起算基准，把角速度钳在 MaxTurnRate 内。
+            // 2D 模式只旋转水平分量（Y 速度保持不变，避免回归）；3D 模式旋转整体方向。
+            if (MaxTurnRate < float.MaxValue && next.LengthSquared() > 0.01f && dt > 0f)
             {
-                // TODO: 实际转向限制需要保存上一帧朝向，这里简化
+                float maxAngle = Math.Max(0f, MaxTurnRate * dt);
+                if (Is2D)
+                {
+                    float hLen = MathF.Sqrt(next.X * next.X + next.Z * next.Z);
+                    if (hLen > 1e-5f)
+                    {
+                        var desired = new Vector3(next.X / hLen, 0f, next.Z / hLen);
+                        Vector3 current;
+                        if (_hasLastForward)
+                        {
+                            current = _lastForward;
+                        }
+                        else
+                        {
+                            float vl = MathF.Sqrt(Velocity.X * Velocity.X + Velocity.Z * Velocity.Z);
+                            current = vl > 1e-5f
+                                ? new Vector3(Velocity.X / vl, 0f, Velocity.Z / vl)
+                                : desired;
+                        }
+                        var limited = LimitTurnDirection(current, desired, maxAngle);
+                        next = new Vector3(limited.X * hLen, next.Y, limited.Z * hLen);
+                        _lastForward = limited;
+                        _hasLastForward = true;
+                    }
+                }
+                else
+                {
+                    float speed = next.Length();
+                    var desired = next / speed;
+                    var current = _hasLastForward
+                        ? _lastForward
+                        : (Velocity.LengthSquared() > 1e-5f ? Vector3.Normalize(Velocity) : desired);
+                    var limited = LimitTurnDirection(current, desired, maxAngle);
+                    next = limited * speed;
+                    _lastForward = limited;
+                    _hasLastForward = true;
+                }
             }
+            Velocity = next;
             // 位置更新
             Position += Velocity * dt;
             // 清空力
             SteeringForce = Vector3.Zero;
+        }
+
+        /// <summary>
+        /// 从 current 朝 desired 最多转 maxAngle 弧度。与 MassCrowdSystem 的
+        /// SteerTowardsStatic 同口径（角度 → Lerp 比例 → 归一化）；
+        /// 反向退化（Lerp 近零向量）时保持 current，不产生 NaN、不超过限速。
+        /// </summary>
+        private static Vector3 LimitTurnDirection(Vector3 current, Vector3 desired, float maxAngle)
+        {
+            float dot = Math.Clamp(Vector3.Dot(current, desired), -1f, 1f);
+            float angle = MathF.Acos(dot);
+            if (angle <= maxAngle) return desired;
+            float t = maxAngle / angle;
+            var lerped = Vector3.Lerp(current, desired, t);
+            if (lerped.LengthSquared() < 1e-10f) return current;
+            return Vector3.Normalize(lerped);
         }
     }
 

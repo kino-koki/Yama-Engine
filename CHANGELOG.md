@@ -5,6 +5,31 @@
 
 ## [Unreleased]
 
+### 占位落地（2/N）：SteeringAgent 转向角速度限制（2027-01-01）
+
+- **问题**：`YamaEngine/AI/SteeringSystem.cs` 的 `SteeringAgent.Integrate` 里，
+  `MaxTurnRate` 字段与「转向限制」分支都已存在，但分支体只有一行
+  `// TODO: 实际转向限制需要保存上一帧朝向，这里简化`——**参数被读取、行为未实现**，
+  角速度约束形同虚设。这是 `docs/PLACEHOLDER_TRIAGE.md` 分类里的
+  `production + TODO`（真实未完成），不是合法 stub 或测试 Mock。
+- **做实**：新增跨帧状态 `_lastForward` / `_hasLastForward` 与只读
+  `LastForward`（首帧以当前速度方向为基准，之后以限制后朝向为基准），
+  把角速度钳在 `MaxTurnRate * dt` 内。2D 模式只旋转 XZ 水平分量、
+  **保留 Y 竖直分量与水平速率大小**（零回归）；3D 模式旋转整体方向、保持速率。
+  转向插值与 `MassCrowdSystem.MassBehaviorBase.SteerTowardsStatic` 同口径
+  （角度 → Lerp 比例 → 归一化），并在 Lerp 退化为近零向量（180° 反向、
+  `t=0.5`）时保持 current，不产生 NaN、不超过限速。
+  `MaxTurnRate == float.MaxValue` 时仍完全跳过限制，保持既有行为。
+- **4 个纯 CPU 回归**（`YamaEngine.Tests/AITests.cs`，经 `Program.cs` 的 `RunAI` 登记执行）：
+  `SteeringTurnRateLimitsAngularVelocity`（单帧转角 ≤ 0.5 rad 且确实发生转向、
+  Y 分量与水平速率不变、LastForward 对齐）、
+  `SteeringTurnRateUnlimitedWhenMaxValue`（不限速时直接跟随新速度方向）、
+  `SteeringTurnRateUsesLastForwardAcrossFrames`（无力帧不产生朝向突变）、
+  `SteeringTurnRate3DReversalGuard`（3D 反向退化无 NaN、位置按速度推进）。
+  本地以独立数值模拟逐项核对断言边界，不依赖 RHI/GPU。
+- **口径**：这一步消除的是「参数存在但行为为空」的实现债，与 L4 真机证据包无关；
+  `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 仍不生成。
+
 ### 判据落地：L4 接线门禁与真机证据校验器进入 main 与三平台 CI（2027-01-01）
 
 - **问题**：`docs/PIPELINE_WIRING.md`、`docs/GPU_VALIDATION_TEMPLATE.md` 与

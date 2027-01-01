@@ -1796,6 +1796,10 @@ try
     RunAI("AlignmentBehavior", () => AITests.TestAlignmentBehaviorMatchesNeighborVelocity());
     RunAI("CohesionBehavior", () => AITests.TestCohesionBehaviorSeeksGroupCenter());
     RunAI("PathOptimizationCornersTortuosity", () => AITests.TestPathOptimizationCornersAndTortuosity());
+    RunAI("SteeringTurnRateLimitsAngularVelocity", () => AITests.TestSteeringTurnRateLimitsAngularVelocity());
+    RunAI("SteeringTurnRateUnlimitedWhenMaxValue", () => AITests.TestSteeringTurnRateUnlimitedWhenMaxValue());
+    RunAI("SteeringTurnRateUsesLastForwardAcrossFrames", () => AITests.TestSteeringTurnRateUsesLastForwardAcrossFrames());
+    RunAI("SteeringTurnRate3DReversalGuard", () => AITests.TestSteeringTurnRate3DReversalGuard());
     Console.WriteLine($"  == AIDepth: {aiPass}/{aiTotal} passed ==");
 
     // ── UE5.8 级 Enhanced Input 深度验证 ──

@@ -196,5 +196,108 @@ namespace YamaEngine.Tests
             AssertNearValue(PathOptimizationUtils.Tortuosity(path), 4f / (2f * MathF.Sqrt(2f)), 0.001f,
                 "L-shaped path tortuosity should be total length over straight-line distance.");
         }
+
+        private static float AngleFrom(Vector3 dir, Vector3 reference)
+        {
+            float dot = Math.Clamp(Vector3.Dot(dir, reference), -1f, 1f);
+            return MathF.Acos(dot);
+        }
+
+        private static Vector3 HorizontalDir(Vector3 v)
+        {
+            float len = MathF.Sqrt(v.X * v.X + v.Z * v.Z);
+            return len > 1e-5f ? new Vector3(v.X / len, 0f, v.Z / len) : Vector3.UnitZ;
+        }
+
+        /// <summary>转向速率限制：单帧水平转角不得超过 MaxTurnRate*dt，且不改水平速率/Y 分量。</summary>
+        public static void TestSteeringTurnRateLimitsAngularVelocity()
+        {
+            var a = new SteeringAgent(1)
+            {
+                Velocity = new Vector3(0f, 2f, 5f), // 2D 模式：Y 为竖直分量，XZ 为水平面
+                MaxSpeed = 1000f,
+                MaxAcceleration = 1000f,
+                MaxTurnRate = 0.5f,
+                Is2D = true
+            };
+            a.SteeringForce = new Vector3(100f, 0f, 0f);
+            a.Integrate(1f);
+
+            var dir = HorizontalDir(a.Velocity);
+            float angle = AngleFrom(dir, Vector3.UnitZ);
+            AssertTrue(angle <= 0.5f + 1e-3f, $"单帧转角不得超过 MaxTurnRate*dt (got {angle:F4}).");
+            AssertTrue(angle >= 0.3f, "受限但仍应发生真实转向，不是空实现。");
+            AssertNearValue(a.Velocity.Y, 2f, 1e-3f, "2D 转向限制不得改 Y 速度分量。");
+            AssertNearValue(MathF.Sqrt(a.Velocity.X * a.Velocity.X + a.Velocity.Z * a.Velocity.Z),
+                MathF.Sqrt(100f * 100f + 5f * 5f), 1e-2f, "2D 转向限制应保持水平速率大小。");
+            AssertTrue(MathF.Abs(AngleFrom(a.LastForward, dir)) < 1e-3f,
+                "LastForward 应为本帧限制后的朝向。");
+        }
+
+        /// <summary>MaxTurnRate=MaxValue 时不限制（保持既有行为）。</summary>
+        public static void TestSteeringTurnRateUnlimitedWhenMaxValue()
+        {
+            var a = new SteeringAgent(2)
+            {
+                Velocity = new Vector3(0f, 0f, 5f),
+                MaxSpeed = 1000f,
+                MaxAcceleration = 1000f,
+                MaxTurnRate = float.MaxValue,
+                Is2D = true
+            };
+            a.SteeringForce = new Vector3(100f, 0f, 0f);
+            a.Integrate(1f);
+
+            var dir = HorizontalDir(a.Velocity);
+            float unlimited = AngleFrom(dir, Vector3.UnitZ);
+            AssertTrue(unlimited > 1.4f, $"不限速时应直接转向新速度方向 (got {unlimited:F4}).");
+        }
+
+        /// <summary>跨帧基准：第二帧从 LastForward 起算，静止帧不得产生朝向突变。</summary>
+        public static void TestSteeringTurnRateUsesLastForwardAcrossFrames()
+        {
+            var a = new SteeringAgent(3)
+            {
+                Velocity = new Vector3(0f, 0f, 5f),
+                MaxSpeed = 1000f,
+                MaxAcceleration = 1000f,
+                MaxTurnRate = 0.5f,
+                Is2D = true
+            };
+            a.SteeringForce = new Vector3(100f, 0f, 0f);
+            a.Integrate(1f);
+            var f1 = a.LastForward;
+
+            a.SteeringForce = Vector3.Zero; // 无力帧
+            a.Integrate(1f);
+            var f2 = a.LastForward;
+
+            AssertTrue(AngleFrom(f1, f2) < 1e-3f, "无力帧的朝向应保持上一帧基准。");
+            AssertTrue(AngleFrom(f2, HorizontalDir(a.Velocity)) < 1e-3f,
+                "LastForward 应与当前速度方向一致。");
+        }
+
+        /// <summary>3D 模式反向退化：Lerp 近零向量时保持当前朝向，不得产生 NaN。</summary>
+        public static void TestSteeringTurnRate3DReversalGuard()
+        {
+            var a = new SteeringAgent(4)
+            {
+                Velocity = new Vector3(0f, 0f, 5f),
+                MaxSpeed = 1000f,
+                MaxAcceleration = 1000f,
+                MaxTurnRate = MathF.PI * 0.5f, // π 反向角时 t=0.5，Lerp 恰为零向量
+                Is2D = false
+            };
+            a.SteeringForce = new Vector3(0f, 0f, -100f);
+            a.Integrate(1f);
+
+            AssertTrue(!float.IsNaN(a.Velocity.X) && !float.IsNaN(a.Velocity.Y) && !float.IsNaN(a.Velocity.Z),
+                "反向退化不得产生 NaN 速度。");
+            AssertTrue(!float.IsNaN(a.LastForward.X) && !float.IsNaN(a.LastForward.Y) && !float.IsNaN(a.LastForward.Z),
+                "反向退化不得产生 NaN 朝向。");
+            AssertTrue(AngleFrom(a.LastForward, Vector3.UnitZ) < 1e-3f,
+                "退化时应保持 current 朝向（0 转角，不超过限速）。");
+            AssertTrue(a.Position.Z > 0f, "保持朝向后仍应按速度推进位置。");
+        }
     }
 }
