@@ -318,6 +318,20 @@ jobs:
             $r.camera_orbit, $r.camera_pan, $r.camera_zoom, $r.camera_reset, $r.camera_triangles, `
             $r.viewport_diff.inside.changed_pixels, $r.viewport_diff.outside.changed_pixels)
           Write-Host "Console live platform-event artifacts verified"
+      - name: Yama Console live diagnostics (always)
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path yama_console_live_diag.txt) {
+            foreach ($line in (Get-Content yama_console_live_diag.txt)) {
+              $clean = ($line -replace '::', ' -').Trim()
+              if ($clean.Length -gt 900) { $clean = $clean.Substring(0, 900) }
+              Write-Host "::error title=live-diag::$clean"
+            }
+          } else { Write-Host "::error title=live-diag::diag MISSING - process never reached ConsoleLiveRunner.Run" }
+          if (Test-Path yama_console_live.json) {
+            Write-Host ("::notice title=live-diag::report bytes={0}" -f (Get-Item yama_console_live.json).Length)
+          } else { Write-Host "::notice title=live-diag::report MISSING" }
       - name: Test (xUnit suite, regression gate)
         shell: pwsh
         run: |

@@ -20,10 +20,37 @@ namespace YamaEditor.TuanConsole
     public static class ConsoleLiveRunner
     {
         private static int _fails;
+        private const string DiagPath = "yama_console_live_diag.txt";
+        private static readonly List<string> _diag = new List<string>();
 
         private static void Check(bool ok, string what)
         {
-            if (!ok) { _fails++; System.Console.WriteLine("  [FAIL] " + what); }
+            if (!ok)
+            {
+                _fails++;
+                System.Console.WriteLine("  [FAIL] " + what);
+                _diag.Add("[FAIL] " + what);
+                Flush();
+            }
+        }
+
+        /// <summary>诊断镜像落盘：CI 的 pwsh step 可能在 native 退出时提前终止，
+        /// 只要进程跑过就能由 always() 步骤读到这份文件。</summary>
+        private static void Flush()
+        {
+            try
+            {
+                var lines = new List<string> { "console-live start", "fails=" + _fails };
+                lines.AddRange(_diag);
+                System.IO.File.WriteAllLines(DiagPath, lines);
+            }
+            catch { }
+        }
+
+        public static void ReportFatal(string text)
+        {
+            _diag.Add("[FATAL] " + text);
+            Flush();
         }
 
         private static string Ev(PipeEvent e)
@@ -196,8 +223,11 @@ namespace YamaEditor.TuanConsole
                 catch (Exception ex)
                 {
                     s.Rejected++;
-                    System.Console.WriteLine("  [FAIL] event " + i + " (" + ev.Type +
-                        ") threw " + ex.GetType().Name + ": " + ex.Message);
+                    string line = "[FAIL] event " + i + " (" + ev.Type +
+                        ") threw " + ex.GetType().Name + ": " + ex.Message;
+                    System.Console.WriteLine("  " + line);
+                    _diag.Add(line);
+                    Flush();
                 }
             }
             s.LastPixels = (byte[])host.Backend.Pixels.Clone();
@@ -212,6 +242,8 @@ namespace YamaEditor.TuanConsole
         public static int Run(string[] args)
         {
             _fails = 0;
+            _diag.Clear();
+            Flush();
             string eventsPath = "yama_console_live_events.jsonl";
             bool demo = true;
             for (int i = 0; i < args.Length; i++)

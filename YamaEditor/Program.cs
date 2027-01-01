@@ -26,6 +26,8 @@ namespace YamaEditor
                     // 诊断写 stdout：native stderr 会让 CI 的 pwsh step 直接终止且丢掉全部上下文
                     System.Console.WriteLine("  [FAIL] console-live threw " + ex.GetType().Name + ": " + ex.Message);
                     System.Console.WriteLine("  [FAIL] " + ex.StackTrace);
+                    YamaEditor.TuanConsole.ConsoleLiveRunner.ReportFatal(
+                        ex.GetType().Name + ": " + ex.Message + " @ " + ex.StackTrace);
                     return 1;
                 }
             }
