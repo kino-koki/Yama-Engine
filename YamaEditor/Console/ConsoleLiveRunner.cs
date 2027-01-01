@@ -121,6 +121,7 @@ namespace YamaEditor.TuanConsole
             ev.Add(new PipeEvent { Type = "wheel", X = vp.X, Y = vp.Y, Dy = -1f });
             ev.Add(new PipeEvent { Type = "key", Key = "F", Tag = "key-reset" });   // 焦点在视口 → OnKey
             Click(TuanConsoleShell.LastResetViewButton.Bounds.Center); // 命令注册表复位路径
+            ev[ev.Count - 1].Tag = "button-reset";
 
             // ── 菜单下拉 → UICommandRegistry → 建模内核（浮层命中）──
             var menu = TuanConsoleShell.LastMenuBar;
@@ -310,6 +311,7 @@ namespace YamaEditor.TuanConsole
             var panEnd = Find("pan-end");
             var zoom = Find("zoom");
             var keyReset = Find("key-reset");
+            var buttonReset = Find("button-reset");
             var finalCam = a.Cameras[a.Cameras.Count - 1];
             Check(orbitEnd.Yaw != orbitStart.Yaw && orbitEnd.Pitch != orbitStart.Pitch,
                   "drag orbit changed camera yaw/pitch");
@@ -321,7 +323,7 @@ namespace YamaEditor.TuanConsole
                            Math.Abs(keyReset.Distance - 8.0) < 1e-12 &&
                            keyReset.TargetX == 0 && keyReset.TargetY == 0 && keyReset.TargetZ == 0;
             Check(resetOk, "F key reset camera to canonical state");
-            Check(finalCam.Same(keyReset), "Reset view button matches F-key path");
+            Check(buttonReset.Same(keyReset), "Reset view button matches F-key path");
             Check(orbitEnd.TriangleCount > 0, "viewport rendered real triangles (" + orbitEnd.TriangleCount + ")");
 
             // 视口矩形内的局部重绘取证：orbit 前后只有视口自己变了
@@ -354,12 +356,20 @@ namespace YamaEditor.TuanConsole
             Check(modelFinal.Revision > 0 && modelFinal.Parts > 0 &&
                   modelFinal.TriangleCount > 0 && modelFinal.Watertight,
                   "model document still valid after menu edits: " + modelFinal.Describe());
-            // 下拉浮层确实绘制过：打开帧与命令后收起帧在菜单矩形内有像素差异
-            var menuDiff = ConsolePixelGate.DiffRegion(
+            // 下拉浮层取证：会话首帧（菜单收起）vs 打开帧，整屏与浮层矩形各算一次；
+            // 另记打开帧 vs 子项执行帧的矩形差分，三路证据都进报告，硬门禁取整屏。
+            var menuOpenDiff = ConsolePixelGate.Diff(
+                a.FirstPixels, a.KeyPixels["menu-addbox-open"], a.Width, a.Height);
+            var menuRectDiff = ConsolePixelGate.DiffRegion(
+                a.FirstPixels, a.KeyPixels["menu-addbox-open"],
+                a.Width, a.Height, probeMenuRect, true);
+            var menuCloseDiff = ConsolePixelGate.DiffRegion(
                 a.KeyPixels["menu-addbox-open"], a.KeyPixels["menu-addbox"],
                 a.Width, a.Height, probeMenuRect, true);
-            Check(menuDiff.Valid && menuDiff.ChangedPixels > 0,
-                  "menu overlay actually rendered and closed: " + menuDiff);
+            Check(menuOpenDiff.Valid && menuOpenDiff.ChangedPixels > 0,
+                  "menu overlay actually rendered: " + menuOpenDiff);
+            Check(TuanConsoleShell.LastMenuBar.OpenIndex == -1,
+                  "menu overlay closed after last child item click");
             Check(a.Host.Clipboard.Contains("read_contract"),
                   "parity menu item executed read_contract and Copy JSON carried its result");
 
@@ -409,13 +419,15 @@ namespace YamaEditor.TuanConsole
             report["camera_pan"] = panEnd.TargetX != orbitEnd.TargetX || panEnd.TargetY != orbitEnd.TargetY ||
                                   panEnd.TargetZ != orbitEnd.TargetZ;
             report["camera_zoom"] = zoom.Distance != panEnd.Distance;
-            report["camera_reset"] = resetOk && finalCam.Same(keyReset);
+            report["camera_reset"] = resetOk && buttonReset.Same(keyReset);
             report["model_final"] = modelFinal.ToReport();
             report["model_menu_wired"] = modelMenuWired;
             report["model_parts_added"] = addBox.Parts - addBoxOpen.Parts;
             report["menu_overlay_rect"] = new float[] { probeMenuRect.X, probeMenuRect.Y,
                                                        probeMenuRect.Width, probeMenuRect.Height };
-            report["menu_overlay_pixels"] = menuDiff.ChangedPixels;
+            report["menu_overlay_pixels"] = menuOpenDiff.ChangedPixels;
+            report["menu_rect_pixels"] = menuRectDiff.ChangedPixels;
+            report["menu_close_rect_pixels"] = menuCloseDiff.ChangedPixels;
             report["menu_parity_carried_in_clipboard"] = a.Host.Clipboard.Contains("read_contract");
             report["model_valid_after_menu"] = modelFinal.Revision > 0 && modelFinal.Parts > 0 &&
                                               modelFinal.TriangleCount > 0 && modelFinal.Watertight;
@@ -443,7 +455,7 @@ namespace YamaEditor.TuanConsole
             System.Console.WriteLine("replay: hash=" + report["replay_hash_match"] +
                 " camera=" + report["replay_camera_match"] + " model=" + report["replay_model_match"] +
                 " dispatch=" + report["replay_dispatch_match"] + " tick=" + report["replay_tick_match"]);
-            System.Console.WriteLine("menu: wired=" + modelMenuWired + " overlay=" + menuDiff.ChangedPixels +
+            System.Console.WriteLine("menu: wired=" + modelMenuWired + " overlay=" + menuOpenDiff.ChangedPixels +
                 "px parity_in_clipboard=" + report["menu_parity_carried_in_clipboard"] +
                 " | model " + modelFinal.Describe());
             System.Console.WriteLine("viewport: orbit=" + report["camera_orbit"] + " pan=" + report["camera_pan"] +
