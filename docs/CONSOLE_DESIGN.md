@@ -248,3 +248,19 @@ F1 补全、Up/Down 历史与输出行回填。
 **取证**：`console-live` 的 Session 逐帧记录 `方案名/背景色`，做双跑序列比对；断言 F10 前后方案名与背景色不同，并用整屏差分证明切换重绘了大面积像素（>1000，实测远大于此）。`ConsoleSmoke` 验证共享主题实例、`root.Background`、`Renderer.TokenLayer`、`ModelColor`、`FillTriangle` 颜色序列、证据行，以及布局槽恢复连令牌层一起恢复。CI 新增 `theme_replay_match` / `theme_pixels` / `theme_final` 门禁。
 
 **口径**：亮暗是同一套令牌的两层，不是两套近似色板；尺寸、圆角、字体仍只由 `:root` 提供，深色层只覆盖颜色。切换不改变任何业务状态、不落盘、不读系统外观，录像双跑仍是同一份事件脚本下的确定性命令流。
+
+## 几何检视：点选三角面与真实属性面（r38）
+
+**起点**：前几轮把视口做成了有光照/材质/档位的编辑器视图，但点它只会 orbit/pan/zoom，选不中任何东西；右栏只有输出日志与证据行，缺 UE 里"选中对象 → Details 看属性"这条最基本的链路。
+
+**拾取与渲染同源**：`YMViewportRenderer.BuildTriangles()` 抽出为唯一的投影 + 背面剔除 + 着色 + 画家算法排序入口，`Render()` 与 `Pick()` 共用。`Pick()` 不另写射线求交，而是在同一份屏幕三角形上按近到远做重心坐标（Edge 函数，与 `UISoftwareBackend.FillTriangle` 同口径）判定，返回**原始 `mesh.Triangles` 索引**；空白处点击返回 -1，fail-closed 不猜"差不多"的面。这条同源约束保证"点得到的一定看得见"。
+
+**接线**：`UI3DViewport` 注册 `Click` 手势 → `Renderer.Pick` → `SelectedTriangle` → `SelectionChanged` 回调；外壳把索引交给 `DescribePick()`，用 `YMMesh.TriangleNormal / TriangleArea / TriangleCenter` 格式化法线、面积、中心（`InvariantCulture`，三平台与录像双跑字节一致）。右栏新增 `Geometry inspector` 一行，状态栏与输出日志同步，证据面板加 `pick=` 行（共 11 行，行距压到 16px 让 11 行都能显示，不再靠滚动条藏证据）。空白处点击或 `Inspect → Clear pick` 清空，命令走 `UICommandRegistry`。
+
+**高亮反馈**：选中面用 `--send` 柠檬绿填充、`--send-ink` 描边，且在 `Wireframe` 档也强制填充——任何显示档位下都有明确反馈。索引随网格变化越界时 `Render()` 自动清空选择。
+
+**生态**：`WORKFLOW_GUIDE["inspect"]` 登记点选/清空动作与三类属性面；`validate_workflow()` 加锚点校验，确认 `Viewport.ClearPick` 真注册、`SelectionChanged` 真接线、证据面真有 `pick=`。
+
+**取证**：`ConsoleSmoke` 用真实指针事件在视口候选点上点选，断言命中索引、检视器文本取自几何内核、`FillTriangle` 颜色序列变化、证据行同步、空白处清空与菜单命令清空；`console-live` 的 Session 逐帧记录选中索引做双跑序列比对，用 `DiffRegion` 断言点选前后重绘只发生在视口内，并把 `pick_index / pick_viewport_pixels / pick_inspector` 写进报告，CI 新增门禁。
+
+**口径**：这是屏幕空间三角面拾取与属性只读，不是 GPU picking、也不是零件级 Outliner 多选；选中状态是视口临时选择，不进内存布局槽、不改文档 Revision。

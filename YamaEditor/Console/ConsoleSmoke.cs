@@ -280,8 +280,8 @@ namespace YamaEditor.TuanConsole
 
             // ⑬ r35：证据详情分行 / 折叠 / 布局记忆槽
             var ev = TuanConsoleShell.LastEvidence;
-            Check(ev != null && ev.Count == 10,
-                  "evidence details panel shows one row per observable face (incl. shading/theme)");
+            Check(ev != null && ev.Count == 11,
+                  "evidence details panel shows one row per observable face (incl. shading/theme/pick)");
             Check(TuanConsoleShell.LastEvidenceLine.Contains("layout_slot=none"),
                   "clean session starts with no layout slot");
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F6 });
@@ -308,7 +308,7 @@ namespace YamaEditor.TuanConsole
                   "F5 collapsed evidence panel through the command registry");
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F5 });
             app.Tick(1.0 / 60.0);
-            Check(TuanConsoleShell.EvidenceVisible && ev.Count == 10,
+            Check(TuanConsoleShell.EvidenceVisible && ev.Count == 11,
                   "F5 re-expanded evidence panel with intact rows");
 
             // ⑬b r36：视口显示档位 / 材质预设真接到渲染器
@@ -389,6 +389,48 @@ namespace YamaEditor.TuanConsole
             app.Tick(1.0 / 60.0);
             Check(!wf.Dark && themeObj.Name == "YamaPaper",
                   "clean light token layer restored for the final frame");
+
+            // ⑬d r38：真实指针点选三角面 → 几何检视器 / 高亮 / 证据面
+            // 前面"焦点到视口"那次 Click 现在也会拾取一个面，先点空白处清成无选择基准，
+            // 否则拿"已高亮"当 before，颜色序列自然看不出变化。
+            Click(app, new UIPoint(vp.Bounds.X + 6f, vp.Bounds.Y + 6f));
+            app.Tick(1.0 / 60.0);
+            Check(vp.SelectedTriangle == -1,
+                  "empty-space click cleared the focus-click selection for a clean baseline");
+            string beforePick = triangleColors(UIFrameReplay.Capture(app.RecordOnly(host.ClientSize)));
+            var c0 = vp.Bounds.Center;
+            UIPoint[] probes = { c0, c0.Offset(20f, 0f), c0.Offset(-20f, 0f),
+                                 c0.Offset(0f, 20f), c0.Offset(0f, -20f),
+                                 c0.Offset(40f, 20f), c0.Offset(-40f, -20f) };
+            int picked = -1;
+            foreach (var q in probes)
+            {
+                Click(app, q);
+                app.Tick(1.0 / 60.0);
+                if (vp.SelectedTriangle >= 0) { picked = vp.SelectedTriangle; break; }
+            }
+            Check(picked >= 0, "real pointer click picked a visible triangle in the viewport");
+            Check(TuanConsoleShell.LastPickIndex == picked &&
+                  TuanConsoleShell.LastPickLabel.Text == TuanConsoleShell.DescribePick(picked),
+                  "geometry inspector shows the picked face's real attributes");
+            Check(TuanConsoleShell.DescribePick(picked).Contains("n=(") &&
+                  TuanConsoleShell.DescribePick(picked).Contains("area=") &&
+                  TuanConsoleShell.DescribePick(picked).Contains("c=("),
+                  "inspector reads TriangleNormal / TriangleArea / TriangleCenter from YMMesh");
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("pick=" + picked),
+                  "evidence data line reflects the selected triangle");
+            string afterPick = triangleColors(UIFrameReplay.Capture(app.RecordOnly(host.ClientSize)));
+            Check(beforePick.Length > 0 && beforePick != afterPick,
+                  "picked triangle is highlighted in the real render command stream");
+            // 空白处点击清空；菜单 Clear pick 走同一注册表入口
+            Click(app, new UIPoint(vp.Bounds.X + 6f, vp.Bounds.Y + 6f));
+            app.Tick(1.0 / 60.0);
+            Check(vp.SelectedTriangle == -1 && TuanConsoleShell.LastPickLabel.Text == "pick=none",
+                  "clicking empty viewport space cleared the selection");
+            TuanConsoleShell.LastCommands.TryExecute("Viewport.ClearPick");
+            app.Tick(1.0 / 60.0);
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("pick=-1"),
+                  "Clear pick command reaches the evidence data line");
 
             // ⑭ UI 帧差分：交互确实改变了界面命令流
             app.Tick(1.0 / 60.0);

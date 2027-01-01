@@ -1,3 +1,4 @@
+using System;
 using YamaModel.Core;
 using YamaUI.Core;
 using YamaUI.Modeling;
@@ -15,6 +16,9 @@ namespace YamaUI.Controls
         public readonly YMViewportRenderer Renderer = new YMViewportRenderer();
         public YMMesh Mesh { get; set; }
         public int LastTriangleCount { get; private set; }
+        /// <summary>选中三角面变化（含取消选中传 -1）；供编辑器外壳接 Details/证据面。</summary>
+        public Action<int> SelectionChanged;
+        public int SelectedTriangle => Renderer.SelectedTriangle;
 
         public UI3DViewport(YMMesh mesh = null)
         {
@@ -24,9 +28,25 @@ namespace YamaUI.Controls
             AutoState = false;
             CornerRadius = 3f;
             BorderThickness = 1f;
+            AddHandler("Click", OnClick);
             AddHandler("Drag", OnDrag);
             AddHandler("Wheel", OnWheel);
             AddHandler("KeyDown", OnKey);
+        }
+
+        /// <summary>
+        /// r38：点选三角面。拾取几何与渲染几何同为 Renderer.BuildTriangles，
+        /// 空白处点击清空选择；不设 Handled，保留原有焦点链与冒泡。
+        /// </summary>
+        private void OnClick(UIElement s, UIEventArgs e)
+        {
+            var p = e as UIPointerEventArgs;
+            if (p == null) return;
+            int idx;
+            Renderer.Pick(p.Position, Bounds, Mesh, Camera, out idx);
+            Renderer.SelectedTriangle = idx;
+            InvalidateRender();
+            if (SelectionChanged != null) SelectionChanged(idx);
         }
 
         private void OnDrag(UIElement s, UIEventArgs e)
