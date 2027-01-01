@@ -446,6 +446,11 @@ namespace YamaEditor.TuanConsole
             report["host"] = "PipeWindowHost";
             report["token_scheme"] = TuanConsoleShell.LastTokenScheme;
             report["token_source"] = WebDesignTokens.Source;
+            report["evidence_rows"] = TuanConsoleShell.LastEvidence == null ? 0 :
+                TuanConsoleShell.LastEvidence.Count;
+            report["evidence_visible"] = TuanConsoleShell.EvidenceVisible;
+            report["layout_slot"] = TuanConsoleShell.LastWorkflow != null &&
+                TuanConsoleShell.LastWorkflow.HasLayoutSlot ? "saved" : "none";
             report["token_send"] = "#" + (TuanConsoleShell.LastTheme == null ? "" :
                 TuanConsoleShell.LastTheme.Send.ToUint().ToString("X8").Substring(2));
             report["events"] = events.Count;

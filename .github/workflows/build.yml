@@ -280,6 +280,10 @@ jobs:
             Write-Host "::error file=YamaEditor/Console/ConsolePixelGate.cs,line=1::Console live viewport repaint gate failed"
             exit 1
           }
+          if ($r.evidence_rows -ne 8 -or -not $r.evidence_visible -or $r.layout_slot -ne 'none') {
+            Write-Host "::error file=YamaEditor/Console/TuanConsoleShell.cs,line=1::Console live evidence details panel gate failed"
+            exit 1
+          }
           if ($r.token_scheme -ne 'YamaPaper' -or $r.token_send -ne '#B8D640') {
             Write-Host "::error file=YamaUI/Core/WebDesignTokens.cs,line=1::Console live Web token scheme gate failed"
             exit 1
