@@ -231,6 +231,25 @@ jobs:
             }
           }
           Write-Host "Console interaction artifacts verified: 4 outputs"
+      - name: Yama Console live platform-event loop (regression gate)
+        shell: pwsh
+        run: |
+          $out = & dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- console-live --demo 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) {
+            $msg = ($out -replace "`r?`n", " ").Trim()
+            if ($msg.Length -gt 800) { $msg = $msg.Substring(0, 800) }
+            Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Yama Console live platform-event loop failed ($LASTEXITCODE) :: $msg"
+            exit 1
+          }
+          foreach ($f in @('yama_console_live_events.jsonl', 'yama_console_live.json',
+                           'yama_console_live_final.png', 'yama_console_live_00.png')) {
+            if (-not (Test-Path $f)) {
+              Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Console live artifact missing: $f"
+              exit 1
+            }
+          }
+          Write-Host "Console live platform-event artifacts verified"
       - name: Test (xUnit suite, regression gate)
         shell: pwsh
         run: |

@@ -20,6 +20,8 @@
     <Compile Include="Console\ConsoleDispatcher.cs" />
     <Compile Include="Console\TuanConsoleShell.cs" />
     <Compile Include="Console\ConsoleSmoke.cs" />
+    <Compile Include="Console\PipeWindowHost.cs" />
+    <Compile Include="Console\ConsoleLiveRunner.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\YamaUI\YamaUI.csproj" />
