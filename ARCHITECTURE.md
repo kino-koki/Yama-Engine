@@ -67,7 +67,7 @@ yama引擎采用分层架构，从底层 RHI 到上层编辑器。**全部托管
 | 子系统 | 真实状态 |
 |--------|------|
 | SceneRendererReal | 真实 DrawIndexedInstanced + PBR + 阴影 + 骨骼蒙皮；Rendering 目录 **0 文件含编译错误** |
-| MicroCluster | 虚拟几何（簇化 + LOD + 量化），CPU 剔除 + GPU pass 录制已落地，缺画面质量/性能公开数据 |
+| MicroCluster | 虚拟几何（簇化 + LOD + 量化），CPU 剔除 + 帧统计快照 + 逐簇可见性绘制录制已落地，缺真机出图与画质/性能数据 |
 | ReSTIR / SVGF | 已进 `RenderScene` 主循环（L3），数组进/数组出的 CPU 桥接链路，缺 L4 GPU command-list 集成 |
 | ShadowSystem | 级联阴影 |
 | TSR | 时序超分辨率 |

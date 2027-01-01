@@ -5,6 +5,39 @@
 
 ## [Unreleased]
 
+### 占位落地（1/N）：MicroCluster 帧统计与逐簇可见性绘制录制（2027-01-01）
+
+- **问题**：`docs/PHASE1_GPU_VALIDATION_GUIDE.md` §4 更新表登记的两处真实占位——
+  `MicroClusterVisibility.EndFrame` 为「统计占位（无帧统计写入）」、
+  `RenderClusterToVisibility` 为「空方法」。二者使帧级可观察性与可见性缓冲的
+  逐簇绘制录制停在纸面：CPU 剔除正确，但「本帧到底发生了什么」没有可断言的产物。
+- **EndFrame 做实**：新增 `MicroClusterFrameStats`（同文件 public 快照类型），
+  由 `EndFrame` 固化 8 项**本帧真实状态**：帧索引 / 注册总数 / 可见数 / 视锥剔除数 /
+  流式卸载数 / 可见性绘制录制数 / 可见聚类 LOD 位掩码 / 可见性耗时。
+  `BeginFrame` 同步清零 `_recordedClusterCount`，保持帧生命周期闭合。
+  LOD 掩码由可见 ID 反查 `_clusterById` 生成，`Math.Clamp(level, 0, 30)` 防止移位溢出；
+  不写合成值、不把耗时或计数冒充性能基线。
+- **RenderClusterToVisibility 做实**：由空方法改为逐簇录制
+  `SetGraphicsRoot32BitConstants(0u, ref VisibilityDrawConstants)`（4×uint：
+  clusterId / firstTriangle / lodLevel / materialIndex，正好匹配便捷重载
+  `Marshal.SizeOf<T>() / sizeof(uint)` 的 4 个 32 位常量）+
+  `DrawIndexed(indexCount, 1u, firstTriangle*3u, 0)`，并递增本帧录制簇数。
+  索引数按「显式 Indices → Triangles×3 → Vertices」回退取真实值；
+  **不伪造 PSO 句柄**——PSO / 根签名仍由渲染面 pass 层绑定，
+  空句柄路径继续按 `SetPipelineState` 的既有约束抛异常。
+- **3 个纯 CPU 回归**（`YamaEngine.Tests/MicroClusterVisibilityTests.cs`，
+  已在 `YamaEngine.Tests/Program.cs` 登记执行）：
+  `TestEndFrameSnapshotsRealFrameState`（4 簇 / 2 可见 / 2 剔除 / LOD 掩码 0+2）、
+  `TestEndFrameIsIdempotentAndBeginFrameClearsRecording`（同帧重复 EndFrame 不累加、
+  BeginFrame 清零录制计数、新帧帧索引递增）、
+  `TestFrameStatsTrackStreamingAndLod`（流式卸载计入 StreamedOutCount 而非剔除数、
+  LOD 掩码只含第 3 级）。全部空设备容忍，不依赖 RHI/GPU。
+- **口径**：这一步把「统计占位 / 空方法」变成可编译、可回归的真实代码，
+  **不等于** L4 真机出图或画质/性能基线；`docs/GPU_VALIDATION.md` 与
+  `artifacts/gpu_validation.json` 仍不生成。真机侧 §3 出图检查仍是可见性缓冲
+  / Mesh Shader 路径生效与否的唯一判据，`docs/PHASE1_GPU_VALIDATION_GUIDE.md` §4 表与
+  `ARCHITECTURE.md` 渲染模块清单已同步订正。
+
 ### 文档口径统一：Vulkan 三角形真机验证时间线补登记（2027-01-01）
 
 - **问题**：Vulkan 1.4 彩色三角形的基础渲染闭环约在 2026-11 初即在真实 GPU 上跑通并出图，

@@ -7,6 +7,38 @@ using YamaEngine.Rendering;
 namespace YamaEngine.MicroCluster
 {
     /// <summary>
+    /// 每帧可见性管线的统计快照，由 <see cref="MicroClusterVisibility.EndFrame"/> 固化。
+    /// 所有字段来自本帧真实状态（剔除结果 / 流式状态 / 绘制录制计数），不合成数值；
+    /// 用于诊断、可观察输出与纯 CPU 回归，不替代真机出图证据。
+    /// </summary>
+    public sealed class MicroClusterFrameStats
+    {
+        /// <summary>快照所属帧索引。</summary>
+        public int FrameIndex { get; internal set; }
+
+        /// <summary>注册的聚类总数。</summary>
+        public int TotalClusterCount { get; internal set; }
+
+        /// <summary>本帧可见聚类数。</summary>
+        public int VisibleClusterCount { get; internal set; }
+
+        /// <summary>本帧视锥剔除数。</summary>
+        public int FrustumCulledCount { get; internal set; }
+
+        /// <summary>本帧被标记为流式卸载的聚类数。</summary>
+        public int StreamedOutCount { get; internal set; }
+
+        /// <summary>本帧实际录制可见性绘制命令的聚类数。</summary>
+        public int RecordedClusterCount { get; internal set; }
+
+        /// <summary>本帧可见聚类的 LOD 层级位掩码 (bit n 表示该层有可见簇)。</summary>
+        public int VisibleLodMask { get; internal set; }
+
+        /// <summary>本帧可见性计算耗时 (毫秒)。</summary>
+        public double VisibilityMs { get; internal set; }
+    }
+
+    /// <summary>
     /// MicroCluster可见性系统 — GPU驱动的遮挡剔除和LOD选择。
     /// 使用硬件光栅化进行可见性缓冲生成。
     /// CPU 侧提供确定性的视锥剔除 + LOD 选择管线（<see cref="UpdateVisibility"/> /
@@ -45,6 +77,14 @@ namespace YamaEngine.MicroCluster
         private int _frameIndex;
         private int _frustumCulledCount;
         private long _lastVisibilityTicks;
+        private readonly MicroClusterFrameStats _lastFrameStats = new();
+        private int _recordedClusterCount;
+
+        /// <summary>上一帧结束时的可见性统计快照 (纯 CPU 确定性)。</summary>
+        public MicroClusterFrameStats LastFrameStats => _lastFrameStats;
+
+        /// <summary>本帧已录制可见性绘制命令的聚类数。</summary>
+        public int RecordedClusterCount => _recordedClusterCount;
 
         /// <summary>当前帧索引 (BeginFrame 递增)。</summary>
         public int FrameIndex => _frameIndex;
@@ -302,12 +342,21 @@ namespace YamaEngine.MicroCluster
             _visibleClusters.Clear();
             _visibleClusterSet.Clear();
             _frustumCulledCount = 0;
+            _recordedClusterCount = 0;
         }
 
-        /// <summary>场景帧结束 (推进缓冲/统计)。由 OnSceneEndFrame 驱动。</summary>
+        /// <summary>场景帧结束 (固化本帧统计快照)。由 OnSceneEndFrame 驱动。</summary>
         public void EndFrame()
         {
-            // 可见性统计已在 UpdateVisibility 中更新; 此处仅推进帧统计占位。
+            // 数值全部来自本帧真实状态，不写合成值；快照供诊断与纯 CPU 回归观察。
+            _lastFrameStats.FrameIndex = _frameIndex;
+            _lastFrameStats.TotalClusterCount = _clusters.Count;
+            _lastFrameStats.VisibleClusterCount = _visibleClusters.Count;
+            _lastFrameStats.FrustumCulledCount = _frustumCulledCount;
+            _lastFrameStats.StreamedOutCount = _streamedOutClusters.Count;
+            _lastFrameStats.RecordedClusterCount = _recordedClusterCount;
+            _lastFrameStats.VisibleLodMask = ComputeVisibleLodMask();
+            _lastFrameStats.VisibilityMs = LastVisibilityMs;
         }
 
         // ════════════════════════════════════════════════════════════
@@ -416,10 +465,60 @@ namespace YamaEngine.MicroCluster
             return !TestAabbOutside(ExtractPlanes(viewProj), aabb);
         }
 
+        /// <summary>绘制命令携带的 32 位 root constants (与可见性缓冲 shader 约定)。</summary>
+        private struct VisibilityDrawConstants
+        {
+            public uint ClusterId;
+            public uint FirstTriangle;
+            public uint LodLevel;
+            public uint MaterialIndex;
+        }
+
         private void RenderClusterToVisibility(RHICommandList cmd, MicroClusterCluster cluster)
         {
-            // 使用cluster的简化表示进行可见性渲染
-            // 实际实现中，这会使用硬件实例化绘制所有三角形
+            if (cmd == null || cluster == null) return;
+
+            // 逐簇真实录制可见性绘制命令：把 (clusterId, firstTriangle, lod, material)
+            // 作为 root constants 送入可见性 shader，并以 FirstTriangle 定位全局三角形缓冲。
+            // PSO / 根签名由渲染面的 pass 层绑定；这里不伪造 PSO 句柄（空句柄路径必须抛异常）。
+            uint indexCount = GetClusterIndexCount(cluster);
+            if (indexCount == 0u) return;
+
+            var constants = new VisibilityDrawConstants
+            {
+                ClusterId = (uint)cluster.ClusterId,
+                FirstTriangle = (uint)cluster.FirstTriangle,
+                LodLevel = (uint)cluster.LODLevel,
+                MaterialIndex = (uint)cluster.MaterialIndex
+            };
+            cmd.SetGraphicsRoot32BitConstants(0u, ref constants);
+            cmd.DrawIndexed(indexCount, 1u, (uint)cluster.FirstTriangle * 3u, 0);
+            _recordedClusterCount++;
+        }
+
+        /// <summary>聚类索引数：优先显式索引表，其次三角形集合，最后顶点数。</summary>
+        private static uint GetClusterIndexCount(MicroClusterCluster cluster)
+        {
+            if (cluster.Indices != null && cluster.Indices.Count > 0)
+                return (uint)cluster.Indices.Count;
+            if (cluster.Triangles != null && cluster.Triangles.Count > 0)
+                return (uint)(cluster.Triangles.Count * 3);
+            if (cluster.Vertices != null && cluster.Vertices.Count > 0)
+                return (uint)cluster.Vertices.Count;
+            return 0u;
+        }
+
+        /// <summary>由本帧可见聚类 ID 反查 LOD 层级生成位掩码 (clamp 到 30 防止移位溢出)。</summary>
+        private int ComputeVisibleLodMask()
+        {
+            int mask = 0;
+            foreach (var id in _visibleClusters)
+            {
+                if (!_clusterById.TryGetValue(id, out var c) || c == null) continue;
+                int level = Math.Clamp(c.LODLevel, 0, 30);
+                mask |= 1 << level;
+            }
+            return mask;
         }
 
         public void Dispose()

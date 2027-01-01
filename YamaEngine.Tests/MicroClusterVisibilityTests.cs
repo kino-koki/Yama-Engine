@@ -2,7 +2,7 @@
 // 覆盖:
 //   * 视锥剔除: 视锥内聚类可见, 视锥外/相机背后聚类被剔除
 //   * LOD 选择: 远距离小子聚类回退父聚类, 近距离选自身
-//   * 帧生命周期: BeginFrame 重置上一帧可见性 / 递增 FrameIndex
+//   * 帧生命周期: BeginFrame 重置上一帧可见性 / 递增 FrameIndex / EndFrame 固化帧统计快照
 //   * PopulateCullResult: 填充正确聚类 ID
 //   * 流式加载: HandleStreamingRequest 卸载后即使视锥内也不可见
 //   * 聚类注册/移除/清空: 自动分配 ID / RemoveCluster / ClearClusters
@@ -265,5 +265,72 @@ public sealed class MicroClusterVisibilityTests
         vis.PopulateCullResult(result);
         AssertEqual(1, result.Count, "剔除结果不应含已删除聚类。");
         AssertEqual(2u, result.VisiblePrimitives[0], "剔除结果应只含保留的聚类。");
+    }
+
+    /// <summary>EndFrame 固化本帧真实状态：可见/剔除/流式/LOD 掩码均来自本帧。</summary>
+    public static void TestEndFrameSnapshotsRealFrameState()
+    {
+        var vis = new MicroClusterVisibility(null);
+        vis.RegisterCluster(MakeCluster(1, new Vector3(0, 0, 0), 1f));      // 可见, LOD 0
+        vis.RegisterCluster(MakeCluster(2, new Vector3(100, 0, 0), 1f));    // 剔除
+        vis.RegisterCluster(MakeCluster(3, new Vector3(0, 0, 50), 1f));     // 背后剔除
+        var lod2 = MakeCluster(4, new Vector3(-1, 0, 0), 1f);
+        lod2.LODLevel = 2;
+        vis.RegisterCluster(lod2);                                          // 可见, LOD 2
+
+        vis.BeginFrame();
+        vis.UpdateVisibility(View, Proj, MakeFrustum());
+        AssertEqual(0, vis.LastFrameStats.VisibleClusterCount, "EndFrame 之前不应提前发布快照。");
+        vis.EndFrame();
+
+        var s = vis.LastFrameStats;
+        AssertEqual(vis.FrameIndex, s.FrameIndex, "快照帧索引应等于当前帧。");
+        AssertEqual(4, s.TotalClusterCount, "快照应记录 4 个注册聚类。");
+        AssertEqual(2, s.VisibleClusterCount, "快照应有 2 个可见聚类。");
+        AssertEqual(2, s.FrustumCulledCount, "快照应记录 2 个视锥剔除。");
+        AssertEqual(0, s.StreamedOutCount, "本帧无流式卸载。");
+        AssertEqual(0, s.RecordedClusterCount, "空设备不应录制可见性绘制。");
+        AssertEqual(1 | (1 << 2), s.VisibleLodMask, "LOD 掩码应含第 0 与第 2 级。");
+        AssertTrue(s.VisibilityMs >= 0.0, "可见性耗时应非负。");
+    }
+
+    /// <summary>EndFrame 同帧幂等；BeginFrame 清零录制计数与可见集合。</summary>
+    public static void TestEndFrameIsIdempotentAndBeginFrameClearsRecording()
+    {
+        var vis = new MicroClusterVisibility(null);
+        vis.RegisterCluster(MakeCluster(1, new Vector3(0, 0, 0), 1f));
+        vis.UpdateVisibility(View, Proj, MakeFrustum());
+        vis.EndFrame();
+        AssertEqual(1, vis.LastFrameStats.VisibleClusterCount, "首帧快照应有 1 个可见聚类。");
+
+        vis.EndFrame(); // 同帧重复调用不得累加或漂移
+        AssertEqual(1, vis.LastFrameStats.VisibleClusterCount, "重复 EndFrame 不应累加可见数。");
+        AssertEqual(1, vis.LastFrameStats.FrameIndex, "重复 EndFrame 不应推进帧索引。");
+
+        vis.BeginFrame();
+        AssertEqual(0, vis.RecordedClusterCount, "BeginFrame 应清零本帧录制计数。");
+        AssertEqual(0, vis.VisibleClusterCount, "BeginFrame 应清空可见集合。");
+        vis.EndFrame();
+        AssertEqual(2, vis.LastFrameStats.FrameIndex, "新帧快照帧索引应递增。");
+        AssertEqual(0, vis.LastFrameStats.VisibleClusterCount, "新帧未剔除时可见数应为 0。");
+    }
+
+    /// <summary>帧统计跟踪流式卸载状态与非零 LOD 层级。</summary>
+    public static void TestFrameStatsTrackStreamingAndLod()
+    {
+        var vis = new MicroClusterVisibility(null);
+        var a = MakeCluster(1, new Vector3(0, 0, 0), 1f);
+        a.LODLevel = 3;
+        vis.RegisterCluster(a);
+        vis.RegisterCluster(MakeCluster(2, new Vector3(1, 0, 0), 1f));
+        vis.HandleStreamingRequest(new SceneStreamingRequest { ClusterOffset = 2, ShouldLoad = false });
+        vis.UpdateVisibility(View, Proj, MakeFrustum());
+        vis.EndFrame();
+
+        var s = vis.LastFrameStats;
+        AssertEqual(1, s.StreamedOutCount, "快照应记录 1 个流式卸载聚类。");
+        AssertEqual(1, s.VisibleClusterCount, "仅 LOD 3 聚类可见。");
+        AssertEqual(1 << 3, s.VisibleLodMask, "LOD 掩码应只含第 3 级。");
+        AssertEqual(0, s.FrustumCulledCount, "流式卸载不计入视锥剔除。");
     }
 }

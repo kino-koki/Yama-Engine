@@ -62,7 +62,7 @@
 | 渲染驱动闭环 | ✅ 已接通 | `EngineApplication` 主循环：Reset→RenderScene(PBR+阴影)→粒子→UI→Execute→Present；`SceneRendererReal` 已接入 ShadowMap+PostProcess(Bloom/Tonemap)+粒子 |
 | 后处理注入 | ✅ 已注入 | `EditorViewport.SetPostProcessSystem`（822 行） |
 | 高级特性（ReSTIR/SVGF/PathTracer） | ⚠️ 真实实现**未接入主管线** | `ReSTIRPipeline`/`SVGFPipeline`/`PathTracer` 完整，但 `SceneRendererReal` 未调用 |
-| MicroCluster 可见性 | ⚠️ CPU 管线已落地，GPU 侧待真机 | 见下方「§4 更新」；`BeginFrame` 已实现帧重置，`UpdateVisibility` 已实现确定性视锥剔除 + LOD 选择；`EndFrame` 仍为统计占位，`RenderClusterToVisibility` 仍为空 |
+| MicroCluster 可见性 | ⚠️ CPU 管线已落地，GPU 侧待真机 | 见下方「§4 更新」；`BeginFrame` 帧重置、`UpdateVisibility` 视锥剔除 + LOD 选择、`EndFrame` 帧统计快照、`RenderClusterToVisibility` 逐簇绘制录制均已实现；仍缺真机出图与画质/性能数据 |
 
 ---
 
@@ -77,8 +77,8 @@
 | `UpdateVisibility` | 已实现：Gribb-Hartmann 六平面提取 + AABB 视锥剔除 + 投影像素 LOD 选择，纯 CPU 确定性 |
 | `PopulateCullResult` / `HandleStreamingRequest` | 已实现：剔除结果填充与 LOD 页流式加载/卸载 |
 | `RenderClusters` / `BuildVisibilityTexture` | 已接通可见性纹理创建、清屏与逐簇视锥复核 |
-| `EndFrame` | 仍为**统计占位**（无帧统计写入），不影响 CPU 剔除正确性 |
-| `RenderClusterToVisibility` | 仍为**空方法**，硬件实例化绘制由渲染管线以 `ClusterBuffer` + `VisibleClusterBuffer` 驱动 |
+| `EndFrame` | 已实现：固化本帧统计快照（`MicroClusterFrameStats`：帧索引 / 总数 / 可见数 / 剔除数 / 流式卸载数 / 绘制录制数 / LOD 掩码 / 可见性耗时），纯 CPU 确定性，由 `YamaEngine.Tests/MicroClusterVisibilityTests.cs` 回归 |
+| `RenderClusterToVisibility` | 已实现：逐簇录制 root constants（clusterId / firstTriangle / lod / material）与 `DrawIndexed`，并累计本帧录制簇数；PSO / 根签名由 pass 层绑定，不伪造 PSO 句柄 |
 
 因此真机侧 §3 的出图检查仍是判定「可见性缓冲 / Mesh Shader 路径是否真正生效」的唯一依据；
 CPU 侧结论可由 `YamaEngine.Tests/MicroClusterVisibilityTests.cs` 的纯 CPU 套件回归，

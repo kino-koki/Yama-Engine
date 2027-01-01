@@ -2533,6 +2533,9 @@ try
     MicroClusterVisibilityTests.TestAutoIdAfterHighExplicitId();
     MicroClusterVisibilityTests.TestDuplicateExplicitIdGetsUniqueId();
     MicroClusterVisibilityTests.TestRemoveClusterClearsVisibleState();
+    MicroClusterVisibilityTests.TestEndFrameSnapshotsRealFrameState();
+    MicroClusterVisibilityTests.TestEndFrameIsIdempotentAndBeginFrameClearsRecording();
+    MicroClusterVisibilityTests.TestFrameStatsTrackStreamingAndLod();
     // ── 路径追踪渐进式累积：相机运动检测（纯 CPU，无 RHI 依赖） ──
     CameraMotionDetectorTests.TestCameraMotionFirstFrameResetsAndStoresHistory();
     CameraMotionDetectorTests.TestCameraMotionStaticFrameDoesNotReset();
