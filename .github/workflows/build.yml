@@ -330,6 +330,10 @@ jobs:
             Write-Host "::error file=YamaTui/Program.cs,line=1::TUI determinism/parity gate failed"
             exit 1
           }
+          if (-not $r.viewport_projected_triangles) {
+            Write-Host "::error file=YamaTui/TuiApp.cs,line=1::TUI viewport real-projection gate failed"
+            exit 1
+          }
           if ($r.events -lt 20 -or $r.frames -lt 20 -or $r.workflow_state.parity_tools -ne 13) {
             Write-Host "::error file=YamaTui/Program.cs,line=1::TUI tape/parity count gate failed"
             exit 1

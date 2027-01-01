@@ -320,7 +320,12 @@ namespace YamaTui
             _buf.Text(x + 2, 1, "cam=" + Workflow.Mode + " grid=" + Workflow.Grid +
                 " wire=" + Workflow.Wireframe);
             var mesh = _doc.Active;
-            if (mesh == null) return;
+            if (mesh == null)
+            {
+                // 空文档也必须留下可观察面：不能让视口静默空白被误读成"渲染失败"
+                _buf.Text(x + 2, h - 2, "tris_projected=0/0 (no active mesh)");
+                return;
+            }
             if (Workflow.Grid)
             {
                 for (int gy = 3; gy < h - 2; gy += 3)

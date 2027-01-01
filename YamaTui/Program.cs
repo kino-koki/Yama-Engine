@@ -123,7 +123,9 @@ namespace YamaTui
             Check(Convert.ToInt32(st["parity_tools"]) == 13 && Convert.ToInt32(st["parity_intents"]) == 13,
                   "parity 13 tools / 13 intents");
             Check(Convert.ToInt32(st["log_lines"]) > 10, "output log accumulated real command results");
-            Check(last.Contains("tris_projected="), "viewport projects YMMesh triangles with YM3DCamera");
+            Check(last.Contains("tris_projected="), "viewport always reports projection count");
+            bool projected = first.Contains("tris_projected=") && !first.Contains("tris_projected=0/");
+            Check(projected, "viewport projects real YMMesh triangles with YM3DCamera");
             Check(last.Contains("undo/redo="), "status bar carries transaction stack state");
             Check(a.Tagged.ContainsKey("layout-modeling") &&
                   (string)a.Tagged["layout-modeling"]["layout"] == "Modeling",
@@ -151,6 +153,7 @@ namespace YamaTui
             report["replay_hash_match"] = same;
             report["ansi_valid"] = a.Frames[0].Contains("\u001b");
             report["first_frame_changed"] = first != last;
+            report["viewport_projected_triangles"] = projected;
             report["workflow_state"] = st;
             report["tagged_states"] = a.Tagged;
             report["mode_keys"] = TuiWorkflow.ModeKeys;
