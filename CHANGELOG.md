@@ -26,6 +26,14 @@
   帧序列过短、显存字段缺失、占位结论、文档仍是模板、缺转写溯源等拦截用例）；
   `pipeline_wiring_gate --gate` **PASS**（三条均为 L3，下一级明确写 L4 缺什么）；
   `high_risk_audit --gate` 73/73 全绿。新增门禁未改写任何台账文档。
+- **CI 红灯与修复（如实登记，不包装成一次过）**：首次推送 `d6939d7` 的
+  `windows-2022` 在 step 6「Pipeline wiring level gate」失败（`diag MISSING` /
+  `Process completed with exit code 1`），而同 runner 上紧邻的
+  `high_risk_audit.py --gate` 通过。差异是判据脚本打印中文状态行
+  （「渲染主循环 / 下一级 / 报告」等），Windows runner 的 `python3` stdout 默认编码
+  可能为 cp1252，中文输出触发 `UnicodeEncodeError` 而非门禁判定失败；
+  `ubuntu` / `macos` 不受影响。修复不改写移植脚本、不动判定逻辑，
+  只给新增两步显式加 `env: PYTHONIOENCODING: utf-8`，把平台编码差异隔离在 workflow 层。
 - **口径**：这一步让「L4 达成」重新变成可机器判定的契约，
   **不等于** L4 已达成；`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json`
   仍不生成，基线级别仍为 3，真机出图与帧时间基线依旧是唯一剩余证据。

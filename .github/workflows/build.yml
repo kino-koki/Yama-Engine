@@ -45,10 +45,15 @@ jobs:
       - name: High-risk guard (static repair-regression audit)
         run: python3 scripts/high_risk_audit.py --gate
       # L4 判定不靠口头宣称：级别只升不降，且 L3 必须由 RenderScene 方法体内真实调用证明。
+      # Windows runner 的 python3 默认 stdout 可能是 cp1252，脚本有中文输出，显式固定 utf-8。
       - name: Pipeline wiring level gate (L0-L4, static)
+        env:
+          PYTHONIOENCODING: utf-8
         run: python3 scripts/pipeline_wiring_gate.py --gate
       # 证据校验器自测（好包放行 / 坏包拦截）；CI 不跑 --collect，真机产物不在 runner 上。
       - name: GPU validation evidence verifier (self-test)
+        env:
+          PYTHONIOENCODING: utf-8
         run: python3 scripts/gpu_validation_capture.py --self-test
       - name: Build (Debug | -warnaserror)
         run: |
