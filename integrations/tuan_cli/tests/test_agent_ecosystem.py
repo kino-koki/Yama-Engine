@@ -84,7 +84,8 @@ class TestClientProfiles(unittest.TestCase):
         for key, p in eco.CLIENT_PROFILES.items():
             path = os.path.join(ROOT, p["config"])
             self.assertTrue(os.path.isfile(path), key)
-            text = open(path, "r", encoding="utf-8").read()
+            with open(path, "r", encoding="utf-8") as fh:
+                text = fh.read()
             self.assertIn("mcp_server.py", text, key)
         self.assertEqual(eco.main(), 0)
 

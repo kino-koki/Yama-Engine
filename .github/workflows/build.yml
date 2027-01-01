@@ -348,7 +348,10 @@ jobs:
           $trc = $LASTEXITCODE
           Write-Host $tout
           if ($trc -ne 0) {
-            $tmsg = ($tout -replace "`r?`n", " ").Trim()
+            $tkey = ($tout -split "`r?`n") | Where-Object {
+              $_ -match '^(FAIL|ERROR|Ran |OK|FAILED)|AssertionError|UnicodeEncodeError|Traceback|^test_'
+            }
+            $tmsg = ($tkey -join " | ").Trim()
             if ($tmsg.Length -gt 1200) { $tmsg = $tmsg.Substring(0, 1200) }
             Write-Host "::error file=integrations/tuan_cli/mcp_server.py,line=1::MCP Agent ecosystem unittest failed :: $tmsg"
             exit 1

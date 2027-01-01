@@ -85,6 +85,9 @@ def checks():
 
 
 def main():
+    # Windows runner 默认 stdout 编码非 UTF-8，中文 reason/note 会 UnicodeEncodeError
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     ap = argparse.ArgumentParser()
     ap.add_argument("--event", default="PostToolUse")
     a = ap.parse_args()

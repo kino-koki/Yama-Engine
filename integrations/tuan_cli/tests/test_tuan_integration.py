@@ -222,8 +222,9 @@ class TestContract(unittest.TestCase):
         lock = json.loads(open(os.path.join(ROOT, "ide", "codeoss", "MINIMAL.lock.json"),
                               "r", encoding="utf-8").read())
         for rel, want in lock["config_sha256"].items():
-            got = hashlib.sha256(open(os.path.join(ROOT, rel), "rb").read()
-                                .replace(b"\r\n", b"\n"))
+            with open(os.path.join(ROOT, rel), "rb") as fh:
+                raw = fh.read()
+            got = hashlib.sha256(raw.replace(b"\r\n", b"\n"))
             self.assertEqual(got.hexdigest().upper(), want, rel)
 
 
