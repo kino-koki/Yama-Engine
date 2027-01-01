@@ -37,10 +37,15 @@ namespace YamaUI.Input
             if (!_dragging && dist >= DragThreshold)
             {
                 _dragging = true;
-                target.RaiseEvent(new UIPointerEventArgs { EventName = "DragStart", Position = e.Position, Delta = e.Delta, Timestamp = now });
+                target.RaiseEvent(new UIPointerEventArgs { EventName = "DragStart", Position = e.Position,
+                    Delta = e.Delta, PointerId = e.PointerId, Button = e.Button,
+                    Alt = e.Alt, Control = e.Control, Shift = e.Shift, Meta = e.Meta, Timestamp = now });
             }
             if (_dragging)
-                target.RaiseEvent(new UIPointerEventArgs { EventName = "Drag", Position = e.Position, Delta = e.Delta, Timestamp = now });
+                // 修饰键必须随 Drag 一起冒泡，否则 UI3DViewport 的 Shift+拖拽平移永远收不到 Shift（HR-手势保真）。
+                target.RaiseEvent(new UIPointerEventArgs { EventName = "Drag", Position = e.Position,
+                    Delta = e.Delta, PointerId = e.PointerId, Button = e.Button,
+                    Alt = e.Alt, Control = e.Control, Shift = e.Shift, Meta = e.Meta, Timestamp = now });
             if (!_longPressed && now - _lastDownTime > LongPressSeconds)
             {
                 _longPressed = true;
@@ -53,7 +58,9 @@ namespace YamaUI.Input
         public void OnUp(UIElement target, UIPointerEventArgs e, double now)
         {
             if (_dragging)
-                target.RaiseEvent(new UIPointerEventArgs { EventName = "DragEnd", Position = e.Position, Timestamp = now });
+                target.RaiseEvent(new UIPointerEventArgs { EventName = "DragEnd", Position = e.Position,
+                    PointerId = e.PointerId, Button = e.Button,
+                    Alt = e.Alt, Control = e.Control, Shift = e.Shift, Meta = e.Meta, Timestamp = now });
             target.RaiseEvent(new UIPointerEventArgs { EventName = "PointerUp", Position = e.Position,
                 PointerId = e.PointerId, Button = e.Button, ClickCount = _clicks, Timestamp = now });
             if (!_dragging && !_longPressed)

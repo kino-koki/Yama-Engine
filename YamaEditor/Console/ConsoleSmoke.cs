@@ -21,6 +21,21 @@ namespace YamaEditor.TuanConsole
             if (!ok) { _fails++; System.Console.WriteLine("  [FAIL] " + what); }
         }
 
+        /// <summary>真实指针拖拽：down → 两次 move（触发 DragStart/Drag 手势）→ up，修饰键随事件携带。</summary>
+        private static void Drag(UIApp app, UIPoint from, UIPoint to, bool shift)
+        {
+            var p0 = new UIPointerEventArgs { Position = from, PointerId = 1, Button = 0, Shift = shift };
+            app.Input.PointerDown(p0);
+            var mid = new UIPointerEventArgs
+            { Position = new UIPoint((from.X + to.X) * 0.5f, (from.Y + to.Y) * 0.5f), PointerId = 1, Button = 0, Shift = shift };
+            app.Input.PointerMove(mid);
+            var p1 = new UIPointerEventArgs { Position = to, PointerId = 1, Button = 0, Shift = shift };
+            app.Input.PointerMove(p1);
+            app.Input.PointerUp(p1);
+            app.Input.Advance(0.5);
+            app.Tick(1.0 / 60.0);
+        }
+
         private static void Click(UIApp app, UIPoint p, UIPlatformEventAdapter adapter = null)
         {
             var e = adapter == null
@@ -169,7 +184,34 @@ namespace YamaEditor.TuanConsole
             Check(TuanConsoleShell.LastEvidence.Text.Contains("frame_changed="),
                   "interaction evidence label reflects frame diff");
 
-            // ⑩ UI 帧差分：交互确实改变了界面命令流
+            // ⑩ 3D 视口真实交互：Drag → Orbit / Shift+Drag → Pan / Wheel → Zoom / F → 复位
+            var vp = TuanConsoleShell.LastViewport;
+            var center = vp.Bounds.Center;
+            var cam0 = ConsoleCameraGate.Capture(vp);
+            Drag(app, center, center.Offset(50f, 20f), false);
+            var cam1 = ConsoleCameraGate.Capture(vp);
+            Check(cam1.Yaw != cam0.Yaw && cam1.Pitch != cam0.Pitch, "Drag gesture orbited 3D camera");
+            Drag(app, center, center.Offset(40f, 10f), true);
+            var cam2 = ConsoleCameraGate.Capture(vp);
+            Check(cam2.TargetX != cam1.TargetX || cam2.TargetY != cam1.TargetY || cam2.TargetZ != cam1.TargetZ,
+                  "Shift modifier survived Drag routing → camera pan");
+            app.Input.Wheel(new UIWheelEventArgs { Position = center, DeltaY = 1f });
+            app.Tick(1.0 / 60.0);
+            var cam3 = ConsoleCameraGate.Capture(vp);
+            Check(cam3.Distance != cam2.Distance, "Wheel zoomed 3D camera");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F });
+            app.Tick(1.0 / 60.0);
+            var cam4 = ConsoleCameraGate.Capture(vp);
+            Check(Math.Abs(cam4.Yaw - 0.7) < 1e-12 && Math.Abs(cam4.Pitch - 0.45) < 1e-12 &&
+                  Math.Abs(cam4.Distance - 8.0) < 1e-12 &&
+                  cam4.TargetX == 0 && cam4.TargetY == 0 && cam4.TargetZ == 0,
+                  "F key reset camera to canonical state");
+            Check(cam1.TriangleCount > 0, "viewport rendered real triangles (" + cam1.TriangleCount + ")");
+            Click(app, TuanConsoleShell.LastResetViewButton.Bounds.Center);
+            app.Tick(1.0 / 60.0);
+            Check(ConsoleCameraGate.Capture(vp).Same(cam4), "Reset view button matches F-key path");
+
+            // ⑪ UI 帧差分：交互确实改变了界面命令流
             app.Tick(1.0 / 60.0);
             string frameAfter = UIFrameReplay.Capture(app.RecordOnly(host.ClientSize));
             var diff = UIFrameReplay.Diff(frameBefore, frameAfter);

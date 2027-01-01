@@ -137,5 +137,17 @@ r23/r24 的交互证据仍来自无头自检与 PPM 离屏出图。r25 把 `IUIW
 `distinct_pixel_hashes >= 2`。`ConsoleSmoke` 另用真实 KeyDown 事件验证
 F1 补全、Up/Down 历史与输出行回填。
 
+## 3D 视口进交互链（r27）
+
+此前 `UI3DViewport` 占 Fill 最大面积，却只是 `Fit()` 后的一张静态投影图。r27 把它接进完整事件链，并顺手修掉一个框架级真缺口：
+
+- **框架修复**：`UIGestureRecognizer` 生成 `DragStart` / `Drag` / `DragEnd` 时**没有把修饰键带上**，导致 `UI3DViewport.OnDrag` 里的 `if (p.Shift) Camera.Pan(...)` 永远不成立。现在 `Alt/Control/Shift/Meta/PointerId/Button` 随手势一起冒泡；`UIInputRouter` 的 `PointerMove` 已负责计算 `Delta`，无需改动。
+- **事件协议**：`pointer` 事件新增 `shift` / `control` / `alt` / `meta`，`PipeWindowHost.Apply` 交给 `UIPlatformEventAdapter.ToPointer`；新增 `tag` 字段用于录像定位关键帧（不参与路由）。
+- **交互链**：点击视口取焦点 → 拖拽 `Orbit` → `Shift`+拖拽 `Pan` → 滚轮 `Zoom` → `F` 键复位；另有 `Reset view` 按钮走 `UICommandRegistry` 的 `Console.ResetView`，与 `F` 键同一组常量，结果一致。全部经 `UIInputRouter` → 手势 → 控件 handler，自检不直接碰 `Camera`。
+- **相机可观察面**：`CameraSnapshot` 逐帧记录 `Yaw/Pitch/Distance/Target/TriangleCount`，双精度精确比对，格式化一律 `InvariantCulture`（避免三平台区域设置差异破坏确定性）。状态栏证据条也带相机摘要。
+- **区域像素取证**：`ConsolePixelGate.DiffRegion` 按视口 `Bounds` 只统计区域内/外的变化像素。Orbit 前后断言**区域内有重绘、区域外变化不足区域内的 1/10** —— 证明是视口自己的局部重绘，而不是整屏噪声；同时 `TriangleCount > 0` 证明真投影了三角面。
+
+**CI**：`build.yml` 门禁读 `yama_console_live.json` 新增断言 `replay_camera_match` / `camera_orbit` / `camera_pan` / `camera_zoom` / `camera_reset` / `camera_triangles` / `viewport_diff.localized`；`ConsoleSmoke` 另用真实 `Drag`/`Wheel`/`KeyDown` 事件验证整条链。双跑逐帧像素哈希序列与相机快照序列都必须一致。
+
 凭证口径与 Tuan CLI 一致：`read_only` + fail-closed，状态栏只显示环境变量是否
 存在，绝不显示 token 明文。

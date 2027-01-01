@@ -262,8 +262,23 @@ jobs:
             Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Console live history/pixel-variety gate failed"
             exit 1
           }
-          Write-Host ("Console live determinism: replay={0} pixel_diff={1}px history={2} hashes={3}" -f `
-            $r.replay_hash_match, $r.pixel_diff.changed_pixels, $r.command_history, $r.distinct_pixel_hashes)
+          foreach ($k in @('replay_camera_match', 'camera_orbit', 'camera_pan', 'camera_zoom', 'camera_reset')) {
+            if (-not $r.$k) {
+              Write-Host "::error file=YamaEditor/Console/ConsolePixelGate.cs,line=1::Console live camera gate failed: $k"
+              exit 1
+            }
+          }
+          if ($r.camera_triangles -le 0 -or -not $r.viewport_diff.localized -or
+              $r.viewport_diff.inside.changed_pixels -le 0) {
+            Write-Host "::error file=YamaEditor/Console/ConsolePixelGate.cs,line=1::Console live viewport repaint gate failed"
+            exit 1
+          }
+          Write-Host ("Console live determinism: replay={0} camera_replay={1} pixel_diff={2}px history={3} hashes={4}" -f `
+            $r.replay_hash_match, $r.replay_camera_match, $r.pixel_diff.changed_pixels, `
+            $r.command_history, $r.distinct_pixel_hashes)
+          Write-Host ("Console live viewport: orbit={0} pan={1} zoom={2} reset={3} tris={4} local={5}px/{6}px" -f `
+            $r.camera_orbit, $r.camera_pan, $r.camera_zoom, $r.camera_reset, $r.camera_triangles, `
+            $r.viewport_diff.inside.changed_pixels, $r.viewport_diff.outside.changed_pixels)
           Write-Host "Console live platform-event artifacts verified"
       - name: Test (xUnit suite, regression gate)
         shell: pwsh

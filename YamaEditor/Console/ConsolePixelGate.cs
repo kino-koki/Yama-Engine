@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.Globalization;
+using YamaUI.Core;
+using YamaUI.Modeling;
 
 namespace YamaEditor.TuanConsole
 {
@@ -75,6 +78,38 @@ namespace YamaEditor.TuanConsole
             return "";
         }
 
+        /// <summary>只统计视口矩形内（或外）的变化像素，用于证明变化是某个控件自己的重绘。</summary>
+        public static PixelRegion DiffRegion(byte[] a, byte[] b, int width, int height, UIRect region, bool inside)
+        {
+            int need = width * height * 4;
+            if (a == null || b == null || width <= 0 || height <= 0 ||
+                a.Length < need || b.Length < need)
+                return new PixelRegion(false, width, height, 0, 0, 0, 0, 0);
+
+            int changed = 0;
+            int minX = width, minY = height, maxX = -1, maxY = -1;
+            float x0 = region.X, y0 = region.Y, x1 = region.Right, y1 = region.Bottom;
+            for (int y = 0; y < height; y++)
+            {
+                int row = y * width * 4;
+                for (int x = 0; x < width; x++)
+                {
+                    bool within = x >= x0 && x < x1 && y >= y0 && y < y1;
+                    if (within != inside) continue;
+                    int i = row + x * 4;
+                    if (a[i] == b[i] && a[i + 1] == b[i + 1] &&
+                        a[i + 2] == b[i + 2] && a[i + 3] == b[i + 3]) continue;
+                    changed++;
+                    if (x < minX) minX = x;
+                    if (y < minY) minY = y;
+                    if (x > maxX) maxX = x;
+                    if (y > maxY) maxY = y;
+                }
+            }
+            if (changed == 0) return new PixelRegion(true, width, height, 0, 0, 0, 0, 0);
+            return new PixelRegion(true, width, height, changed, minX, minY, maxX, maxY);
+        }
+
         public static Dictionary<string, object> ToReport(PixelRegion r)
         {
             var d = new Dictionary<string, object>();
@@ -84,6 +119,71 @@ namespace YamaEditor.TuanConsole
             d["height"] = r.Height;
             d["bbox"] = new int[] { r.MinX, r.MinY, r.MaxX, r.MaxY };
             return d;
+        }
+    }
+
+    /// <summary>相机可观察面：双精度状态逐字段精确比对，格式化一律 InvariantCulture，
+    /// 避免三平台区域设置差异把界面文字/报告写成非确定性数据。</summary>
+    public readonly struct CameraSnapshot
+    {
+        public readonly double Yaw, Pitch, Distance;
+        public readonly double TargetX, TargetY, TargetZ;
+        public readonly int TriangleCount;
+
+        public CameraSnapshot(YM3DCamera c, int triangles)
+        {
+            Yaw = c.Yaw; Pitch = c.Pitch; Distance = c.Distance;
+            TargetX = c.Target.X; TargetY = c.Target.Y; TargetZ = c.Target.Z;
+            TriangleCount = triangles;
+        }
+
+        public bool Same(CameraSnapshot o)
+        {
+            return Yaw == o.Yaw && Pitch == o.Pitch && Distance == o.Distance &&
+                   TargetX == o.TargetX && TargetY == o.TargetY && TargetZ == o.TargetZ &&
+                   TriangleCount == o.TriangleCount;
+        }
+
+        public string Describe()
+        {
+            var ci = CultureInfo.InvariantCulture;
+            return "yaw=" + Yaw.ToString("F3", ci) + " pitch=" + Pitch.ToString("F3", ci) +
+                   " dist=" + Distance.ToString("F3", ci) +
+                   " target=" + TargetX.ToString("F2", ci) + "," + TargetY.ToString("F2", ci) +
+                   "," + TargetZ.ToString("F2", ci) + " tris=" + TriangleCount;
+        }
+
+        public Dictionary<string, object> ToReport()
+        {
+            var d = new Dictionary<string, object>();
+            d["yaw"] = Yaw; d["pitch"] = Pitch; d["distance"] = Distance;
+            d["target"] = new double[] { TargetX, TargetY, TargetZ };
+            d["triangles"] = TriangleCount;
+            return d;
+        }
+    }
+
+    public static class ConsoleCameraGate
+    {
+        public static CameraSnapshot Capture(YamaUI.Controls.UI3DViewport vp)
+        {
+            return vp == null ? new CameraSnapshot() : new CameraSnapshot(vp.Camera, vp.LastTriangleCount);
+        }
+
+        public static bool SameSequence(IList<CameraSnapshot> a, IList<CameraSnapshot> b)
+        {
+            if (a == null || b == null || a.Count != b.Count) return false;
+            for (int i = 0; i < a.Count; i++) if (!a[i].Same(b[i])) return false;
+            return true;
+        }
+
+        public static string FirstMismatch(IList<CameraSnapshot> a, IList<CameraSnapshot> b)
+        {
+            if (a == null || b == null) return "null sequence";
+            if (a.Count != b.Count) return "length " + a.Count + " vs " + b.Count;
+            for (int i = 0; i < a.Count; i++)
+                if (!a[i].Same(b[i])) return "frame " + i + " " + a[i].Describe() + " vs " + b[i].Describe();
+            return "";
         }
     }
 }
