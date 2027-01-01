@@ -45,6 +45,7 @@ namespace YamaEditor.Workflow
         public bool Grid = true, Axes = true, Shaded = true, Wireframe;
         public int Shading;   // 索引进 ShadingModeNames / YMShadingMode
         public int Material;  // 索引进 MaterialNames / YMViewportMaterial.Presets
+        public bool Dark;     // 令牌层：false=浅色 :root，true=深色 html[data-scheme="dark"]
 
         public static readonly string[] LayoutNames = { "Default", "Modeling", "Console" };
         public static readonly string[] PanelNames = { "Outliner", "Viewport", "Details", "Output Log" };
@@ -52,12 +53,14 @@ namespace YamaEditor.Workflow
         public static readonly string[] ModeNames = { "Select", "Move", "Rotate" };
         public static readonly string[] ShortcutKeys = {
             "Ctrl+Z", "Ctrl+Y", "Ctrl+S", "F", "Space", "Delete", "F1", "Tab",
-            "F5", "F6", "F7", "F8", "F9"
+            "F5", "F6", "F7", "F8", "F9", "F10"
         };
         /// <summary>视口显示档位名；顺序与 YamaUI.Modeling.YMShadingMode 逐项对应。</summary>
         public static readonly string[] ShadingModeNames = { "Lit", "Unlit", "Normals", "Wireframe" };
         /// <summary>材质预设名；顺序与 YamaUI.Modeling.YMViewportMaterial.Presets 逐项对应。</summary>
         public static readonly string[] MaterialNames = { "Clay", "Satin", "Metal", "Paper" };
+        /// <summary>令牌方案名；与 WebDesignTokens.Theme() 的 Name 逐项一致。</summary>
+        public static readonly string[] ThemeSchemeNames = { "YamaPaper", "YamaPaperDark" };
         /// <summary>布局预设对应的左栏宽度；Default/Console 直接取 Workbench 的
         /// --sidebar-w / --dock-w，Modeling 用紧凑档给视口让位。与 TUI 的 leftW 同口径。</summary>
         public static readonly float[] LayoutLeftWidths =
@@ -72,13 +75,13 @@ namespace YamaEditor.Workflow
         // 只保存"视图状态"，不碰事务栈与 PIE，避免与可观察证据耦合。
         private bool _hasSlot;
         private int _slotMode, _slotLayout, _slotFocus, _slotShading, _slotMaterial;
-        private bool _slotGrid, _slotAxes, _slotShaded, _slotWireframe;
+        private bool _slotGrid, _slotAxes, _slotShaded, _slotWireframe, _slotDark;
         public bool HasLayoutSlot => _hasSlot;
 
         public void SaveLayout()
         {
             _slotMode = (int)Mode; _slotLayout = Layout; _slotFocus = Focus;
-            _slotShading = Shading; _slotMaterial = Material;
+            _slotShading = Shading; _slotMaterial = Material; _slotDark = Dark;
             _slotGrid = Grid; _slotAxes = Axes; _slotShaded = Shaded; _slotWireframe = Wireframe;
             _hasSlot = true;
         }
@@ -92,6 +95,7 @@ namespace YamaEditor.Workflow
             Focus = Math.Max(0, Math.Min(_slotFocus, PanelNames.Length - 1));
             Shading = Math.Max(0, Math.Min(_slotShading, ShadingModeNames.Length - 1));
             Material = Math.Max(0, Math.Min(_slotMaterial, MaterialNames.Length - 1));
+            Dark = _slotDark;
             Grid = _slotGrid; Axes = _slotAxes; Shaded = _slotShaded; Wireframe = _slotWireframe;
             return true;
         }
@@ -146,6 +150,13 @@ namespace YamaEditor.Workflow
             return ShadingModeNames[Shading];
         }
 
+        /// <summary>亮暗令牌层切换（F10）；返回新方案名给状态栏与日志复用。</summary>
+        public string ToggleTheme()
+        {
+            Dark = !Dark;
+            return ThemeSchemeNames[Dark ? 1 : 0];
+        }
+
         /// <summary>循环切换材质预设（F9）。</summary>
         public string CycleMaterial()
         {
@@ -169,6 +180,7 @@ namespace YamaEditor.Workflow
             d["layout_slot"] = _hasSlot ? "saved" : "none";
             d["shading"] = ShadingModeNames[Shading];
             d["material"] = MaterialNames[Material];
+            d["theme"] = ThemeSchemeNames[Dark ? 1 : 0];
             d["mode_keys"] = ModeKeys;
             d["shortcuts"] = ShortcutKeys;
             d["panels"] = PanelNames;
@@ -185,7 +197,8 @@ namespace YamaEditor.Workflow
                    " flags=" + (Grid ? "G" : "-") + (Axes ? "A" : "-") +
                    (Wireframe ? "W" : "-") +
                    " shading=" + ShadingModeNames[Shading] +
-                   " material=" + MaterialNames[Material];
+                   " material=" + MaterialNames[Material] +
+                   " theme=" + ThemeSchemeNames[Dark ? 1 : 0];
         }
     }
 }

@@ -232,3 +232,19 @@ F1 补全、Up/Down 历史与输出行回填。
 **证据链**：`Evidence details` 面板加 `shading=` 行（共 9 行），完整摘要仍在 `LastEvidenceLine` 数据面；`console-live` 的 Session 逐帧记录 `ShadingMode/Material/三角形数` 并做双跑序列比对，用 `DiffRegion` 断言 `Wireframe` 档 → `Lit` 档在视口区域内真实重绘了像素；`ConsoleSmoke` 验证 F8/F9 到达渲染器、改变 UI 命令流、循环回绕以及证据行同步。CI 新增 `shading_replay_match` / `shading_viewport_pixels` / `shading_final` 门禁。
 
 **口径**：这仍是 CPU 软件光栅里的材质求值，不是 GPU 着色器、不等于 L4 GPU command-list 集成；档位切换改变的是离屏 RGBA8 像素与录制命令流，验证方式是同机双跑哈希一致 + 区域内像素差分，不是画质基准。
+
+## 亮 / 暗令牌层：整套界面可切换（r37）
+
+**起点**：`design/web_design_tokens.json` 里躺着 41 个深色 token，`WebDesignTokens.Theme(dark: true)` 也能构造 `YamaPaperDark`，但界面只用浅色 `Theme()`——典型的"登记了却没生效"。r31 令牌化时留了这个切换入口的缺口，本轮补上。
+
+**切换入口**：`F10` + Workflow 菜单 `Toggle Theme (F10)`，经 `UICommandRegistry` → 共享 `EditorWorkflow.ToggleTheme()` → `TuanConsoleShell.ApplyTheme()`。左栏快捷键提示、`Describe()` 状态串、日志行同步。
+
+**不重建控件树**：所有控件共享同一个 `UITheme` 引用，`WebDesignTokens.Apply(theme, dark)` 原地重套一套令牌字段，下一帧 `UIApp.Tick` 无条件重录命令流即整树生效。显式设过的 `root.Background` 与视口渲染器色板在 `ApplyTheme` 里一并同步——否则会出现"界面暗了、视口还是亮色板"的半套切换。`Build()` 末尾也走一次 `ApplyTheme(false)`，初始浅色不再靠隐式默认值。
+
+**视口跟着切**：`YMViewportRenderer.TokenLayer` 指向 `WebDesignTokens.Light` / `Dark`，网格、坐标轴、视口底色、线色、雾色全按层取；`YMViewportMaterial.Presets` 把基色从固定 `UIColor` 改成**令牌名**（`Clay→--moss` 等），`Shade()` 增加 layer 参数，材质身份固定而色值随层求值，`ThemeTint` 再与主题 `Accent` 混合。仍是纯函数，不读时钟、不用随机数。
+
+**状态化**：`EditorWorkflow.Dark` 纳入内存布局槽，`F6`/`F7` 保存恢复会连令牌层一起带进真实渲染器；`Describe()` 与 `State()` 增加 `theme=`。证据面板加 `theme=` 行（共 10 行），`LastEvidenceLine` 数据面同步；`ShortcutKeys` 扩到 14 项，新增 `ThemeSchemeNames` 与 MCP `WORKFLOW_GUIDE["theme_schemes"]` 逐项比对，`validate_workflow()` 自动覆盖。
+
+**取证**：`console-live` 的 Session 逐帧记录 `方案名/背景色`，做双跑序列比对；断言 F10 前后方案名与背景色不同，并用整屏差分证明切换重绘了大面积像素（>1000，实测远大于此）。`ConsoleSmoke` 验证共享主题实例、`root.Background`、`Renderer.TokenLayer`、`ModelColor`、`FillTriangle` 颜色序列、证据行，以及布局槽恢复连令牌层一起恢复。CI 新增 `theme_replay_match` / `theme_pixels` / `theme_final` 门禁。
+
+**口径**：亮暗是同一套令牌的两层，不是两套近似色板；尺寸、圆角、字体仍只由 `:root` 提供，深色层只覆盖颜色。切换不改变任何业务状态、不落盘、不读系统外观，录像双跑仍是同一份事件脚本下的确定性命令流。

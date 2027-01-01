@@ -280,8 +280,8 @@ namespace YamaEditor.TuanConsole
 
             // ⑬ r35：证据详情分行 / 折叠 / 布局记忆槽
             var ev = TuanConsoleShell.LastEvidence;
-            Check(ev != null && ev.Count == 9,
-                  "evidence details panel shows one row per observable face (incl. shading)");
+            Check(ev != null && ev.Count == 10,
+                  "evidence details panel shows one row per observable face (incl. shading/theme)");
             Check(TuanConsoleShell.LastEvidenceLine.Contains("layout_slot=none"),
                   "clean session starts with no layout slot");
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F6 });
@@ -308,7 +308,7 @@ namespace YamaEditor.TuanConsole
                   "F5 collapsed evidence panel through the command registry");
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F5 });
             app.Tick(1.0 / 60.0);
-            Check(TuanConsoleShell.EvidenceVisible && ev.Count == 9,
+            Check(TuanConsoleShell.EvidenceVisible && ev.Count == 10,
                   "F5 re-expanded evidence panel with intact rows");
 
             // ⑬b r36：视口显示档位 / 材质预设真接到渲染器
@@ -351,6 +351,44 @@ namespace YamaEditor.TuanConsole
                   "F8 wraps the shading cycle back to Lit");
             Check(TuanConsoleShell.LastEvidenceLine.Contains("shading=Lit/Satin"),
                   "cycle ends with Lit/Satin in the evidence data line");
+
+            // ⑬c r37：亮/暗令牌层切换真套到整棵控件树与视口渲染器
+            var themeObj = TuanConsoleShell.LastTheme;
+            uint lightBg = themeObj.Background.ToUint();
+            string lightColors = triangleColors(UIFrameReplay.Capture(app.RecordOnly(host.ClientSize)));
+            Check(themeObj.Name == "YamaPaper" && TuanConsoleShell.LastTokenScheme == "YamaPaper",
+                  "console starts on the light token layer");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F10 });
+            app.Tick(1.0 / 60.0);
+            Check(wf.Dark && themeObj.Name == "YamaPaperDark" &&
+                  TuanConsoleShell.LastTokenScheme == "YamaPaperDark",
+                  "F10 switched the shared theme instance to the dark token layer");
+            Check(themeObj.Background.ToUint() != lightBg &&
+                  TuanConsoleShell.LastRoot.Background.ToUint() == themeObj.Background.ToUint(),
+                  "explicit root background re-synced with the token layer");
+            Check(ReferenceEquals(renderer.TokenLayer, WebDesignTokens.Dark) &&
+                  renderer.ModelColor.ToUint() == themeObj.Accent.ToUint(),
+                  "viewport renderer took the dark token layer and theme accent");
+            string darkColors = triangleColors(UIFrameReplay.Capture(app.RecordOnly(host.ClientSize)));
+            Check(lightColors.Length > 0 && lightColors != darkColors,
+                  "theme switch changed real triangle fill colors through the token layer");
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("theme=YamaPaperDark"),
+                  "evidence data line reflects the active token scheme");
+            // 布局槽要连令牌层一起恢复，而不是只恢复视图参数
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F6 });
+            app.Tick(1.0 / 60.0);
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F10 });
+            app.Tick(1.0 / 60.0);
+            Check(!wf.Dark && themeObj.Name == "YamaPaper", "F10 toggled back to light");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F7 });
+            app.Tick(1.0 / 60.0);
+            Check(wf.Dark && themeObj.Name == "YamaPaperDark" &&
+                  ReferenceEquals(renderer.TokenLayer, WebDesignTokens.Dark),
+                  "F7 layout slot restored the token layer into the real renderer");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F10 });
+            app.Tick(1.0 / 60.0);
+            Check(!wf.Dark && themeObj.Name == "YamaPaper",
+                  "clean light token layer restored for the final frame");
 
             // ⑭ UI 帧差分：交互确实改变了界面命令流
             app.Tick(1.0 / 60.0);

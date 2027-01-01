@@ -168,6 +168,44 @@ namespace YamaUI.Core
             return t;
         }
 
+        /// <summary>
+        /// 原地重套一套令牌层到已有 UITheme 实例。所有控件共享同一个 Theme 引用，
+        /// 改字段即整树生效，不需要重建控件树、也不改任何引用（r37 亮暗切换）。
+        /// 返回 target 本身，便于链式使用。
+        /// </summary>
+        public static UITheme Apply(UITheme target, bool dark, bool threePx = false)
+        {
+            if (target == null) return null;
+            var fresh = Theme(dark, threePx);
+            target.Name = fresh.Name;
+            target.Background = fresh.Background;
+            target.Surface = fresh.Surface;
+            target.SurfaceRaised = fresh.SurfaceRaised;
+            target.Border = fresh.Border;
+            target.BorderStrong = fresh.BorderStrong;
+            target.Text = fresh.Text;
+            target.TextMuted = fresh.TextMuted;
+            target.Accent = fresh.Accent;
+            target.AccentHover = fresh.AccentHover;
+            target.AccentPressed = fresh.AccentPressed;
+            target.Selection = fresh.Selection;
+            target.Error = fresh.Error;
+            target.Success = fresh.Success;
+            target.Send = fresh.Send;
+            target.SendInk = fresh.SendInk;
+            target.AccentSoft = fresh.AccentSoft;
+            target.Warn = fresh.Warn;
+            target.Info = fresh.Info;
+            target.Hair = fresh.Hair;
+            target.CornerRadius = fresh.CornerRadius;
+            target.BorderThickness = fresh.BorderThickness;
+            target.FontSize = fresh.FontSize;
+            target.LineHeight = fresh.LineHeight;
+            target.Spacing = fresh.Spacing;
+            target.ControlHeight = fresh.ControlHeight;
+            return target;
+        }
+
         /// <summary>状态摘要（不含量测耗时，可进录像报告）。</summary>
         public static string Describe(bool dark = false, bool threePx = false)
         {

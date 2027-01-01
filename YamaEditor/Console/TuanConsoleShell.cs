@@ -39,6 +39,7 @@ namespace YamaEditor.TuanConsole
         public static EditorWorkflow LastWorkflow { get; private set; }
         public static string LastTokenScheme { get; private set; } = "";
         public static UITheme LastTheme { get; private set; }
+        public static UIElement LastRoot { get; private set; }
         public static UIPanel LastLeftPanel { get; private set; }
         public static Dictionary<string, UIButton> LastButtons { get; private set; }
         public static string LastFrameJson { get; private set; } = "";
@@ -56,6 +57,29 @@ namespace YamaEditor.TuanConsole
         {
             _app = app;
             _host = host;
+        }
+
+        /// <summary>
+        /// r37：原地重套令牌层。所有控件共享同一个 UITheme 引用，改字段即整树生效；
+        /// 显式设过的 root.Background 与视口渲染器色板也一并同步，避免"界面暗了视口没暗"。
+        /// 不重建控件树、不碰业务状态，录像双跑仍由 Build() 的干净会话保证。
+        /// </summary>
+        public static void ApplyTheme(bool dark)
+        {
+            var theme = LastTheme;
+            if (theme == null) return;
+            WebDesignTokens.Apply(theme, dark);
+            LastTokenScheme = theme.Name;
+            var layer = dark ? WebDesignTokens.Dark : WebDesignTokens.Light;
+            if (LastRoot != null) LastRoot.Background = theme.Background;
+            var vp = LastViewport;
+            if (vp != null)
+            {
+                vp.Renderer.TokenLayer = layer;
+                vp.Renderer.ModelColor = theme.Accent;
+                vp.Renderer.LineColor = WebDesignTokens.C(layer, "--ink-2");
+                vp.InvalidateRender();
+            }
         }
 
         public static UIElement Build(IUIWindowHost host)
@@ -139,7 +163,7 @@ namespace YamaEditor.TuanConsole
                 "Workflow.ToggleGrid", "Workflow.ToggleAxes", "Workflow.ToggleWireframe",
                 "Workflow.DeleteSelected", "Workflow.ToggleEvidence",
                 "Workflow.SaveLayout", "Workflow.RestoreLayout",
-                "Workflow.CycleShading", "Workflow.CycleMaterial" };
+                "Workflow.CycleShading", "Workflow.CycleMaterial", "Workflow.ToggleTheme" };
             string[] wfLabels = {
                 "Select (W)", "Move (E)", "Rotate (R)",
                 "Layout: Default (1)", "Layout: Modeling (2)", "Layout: Console (3)",
@@ -147,7 +171,7 @@ namespace YamaEditor.TuanConsole
                 "Toggle Grid (F2)", "Toggle Axes (F3)", "Toggle Wireframe (F4)",
                 "Delete active (Del)", "Toggle Evidence (F5)",
                 "Save Layout (F6)", "Restore Layout (F7)",
-                "Cycle Shading (F8)", "Cycle Material (F9)" };
+                "Cycle Shading (F8)", "Cycle Material (F9)", "Toggle Theme (F10)" };
             for (int i = 0; i < wfCmds.Length; i++)
                 menu.Items[3].Children.Add(new UIMenuItem(wfLabels[i], Run(wfCmds[i])));
             UIDockLayout.SetDock(menu, UIDock.Top);
@@ -226,6 +250,7 @@ namespace YamaEditor.TuanConsole
             left.Add(new UILabel("Viewport: drag orbit / Shift pan") { Theme = theme });
             left.Add(new UILabel("wheel zoom / F reset") { Theme = theme });
             left.Add(new UILabel("F8 shading / F9 material") { Theme = theme });
+            left.Add(new UILabel("F10 light / dark tokens") { Theme = theme });
             var resetView = new UIButton("Reset view") { Theme = theme, Width = 160f };
             left.Add(resetView);
             left.Add(new UILabel("3D viewport: YamaUI/UI3DViewport") { Theme = theme });
@@ -381,6 +406,15 @@ namespace YamaEditor.TuanConsole
                     Log(output, "viewport material: " + name);
                     RefreshEvidence();
                 });
+            commands.Register("Workflow.ToggleTheme", new UIKeyEventArgs { Key = UIKey.F10 },
+                () =>
+                {
+                    string name = workflow.ToggleTheme();
+                    ApplyTheme(workflow.Dark);
+                    status.Text = "theme=" + name + " | " + workflow.Describe();
+                    Log(output, "design tokens: " + name);
+                    RefreshEvidence();
+                });
             commands.Register("Workflow.RestoreLayout", new UIKeyEventArgs { Key = UIKey.F7 },
                 () =>
                 {
@@ -447,6 +481,8 @@ namespace YamaEditor.TuanConsole
             LastViewport = viewport;
             LastMenuBar = menu;
             LastButtons = buttons;
+            LastRoot = root;
+            ApplyTheme(false);   // 初始浅色层也走同一套同步入口，不留隐式默认值
             return root;
         }
 
@@ -578,7 +614,9 @@ namespace YamaEditor.TuanConsole
                 "layout_slot=" + (LastWorkflow != null && LastWorkflow.HasLayoutSlot ? "saved" : "none"),
                 "shading=" + (LastWorkflow == null ? "-" :
                     EditorWorkflow.ShadingModeNames[LastWorkflow.Shading] + "/" +
-                    EditorWorkflow.MaterialNames[LastWorkflow.Material])
+                    EditorWorkflow.MaterialNames[LastWorkflow.Material]),
+                "theme=" + (LastWorkflow == null ? "-" :
+                    EditorWorkflow.ThemeSchemeNames[LastWorkflow.Dark ? 1 : 0])
             };
             LastEvidenceLine = string.Join(" | ", parts);
             if (LastEvidence != null)
