@@ -49,9 +49,11 @@ WORKFLOW_GUIDE = {
         {"key": "F7", "action": "Workflow.RestoreLayout", "note": "从内存布局槽恢复视图状态"},
         {"key": "F8", "action": "Workflow.CycleShading", "note": "视口显示档位循环：Lit/Unlit/Normals/Wireframe"},
         {"key": "F9", "action": "Workflow.CycleMaterial", "note": "材质预设循环：Clay/Satin/Metal/Paper"},
+        {"key": "F10", "action": "Workflow.ToggleTheme", "note": "亮/暗令牌层切换：YamaPaper/YamaPaperDark"},
     ],
     "shading_modes": ["Lit", "Unlit", "Normals", "Wireframe"],
     "materials": ["Clay", "Satin", "Metal", "Paper"],
+    "theme_schemes": ["YamaPaper", "YamaPaperDark"],
     "panels": ["Outliner", "Details", "Viewport", "Output Log", "Content/Commands", "Status Bar"],
     "layouts": ["Default", "Modeling", "Console"],
     "show_flags": ["Grid", "Axes", "Shaded", "Wireframe"],
@@ -174,6 +176,7 @@ def validate_workflow():
         ("LayoutNames", WORKFLOW_GUIDE["layouts"]),
         ("ShadingModeNames", WORKFLOW_GUIDE["shading_modes"]),
         ("MaterialNames", WORKFLOW_GUIDE["materials"]),
+        ("ThemeSchemeNames", WORKFLOW_GUIDE["theme_schemes"]),
     )
     for name, expected in checks:
         got = _cs_array(src, name)

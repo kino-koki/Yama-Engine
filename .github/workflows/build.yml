@@ -280,7 +280,7 @@ jobs:
             Write-Host "::error file=YamaEditor/Console/ConsolePixelGate.cs,line=1::Console live viewport repaint gate failed"
             exit 1
           }
-          if ($r.evidence_rows -ne 9 -or -not $r.evidence_visible -or $r.layout_slot -ne 'none') {
+          if ($r.evidence_rows -ne 10 -or -not $r.evidence_visible -or $r.layout_slot -ne 'none') {
             Write-Host "::error file=YamaEditor/Console/TuanConsoleShell.cs,line=1::Console live evidence details panel gate failed"
             exit 1
           }
@@ -294,6 +294,11 @@ jobs:
               Write-Host "::error file=YamaEditor/Workflow/EditorWorkflow.cs,line=1::Console live workflow gate failed: $k"
               exit 1
             }
+          }
+          if (-not $r.theme_replay_match -or $r.theme_pixels -le 1000 -or
+              $r.theme_final -ne 'YamaPaper') {
+            Write-Host "::error file=YamaUI/Core/WebDesignTokens.cs,line=1::Console live token scheme gate failed"
+            exit 1
           }
           if (-not $r.shading_replay_match -or $r.shading_viewport_pixels -le 0 -or
               -not $r.shading_final.StartsWith('Lit/Satin')) {

@@ -155,6 +155,10 @@ namespace YamaEditor.TuanConsole
             ev.Add(new PipeEvent { Type = "key", Key = "F8", Tag = "shading-wireframe" });
             ev.Add(new PipeEvent { Type = "key", Key = "F9", Tag = "shading-material" });
             ev.Add(new PipeEvent { Type = "key", Key = "F8", Tag = "shading-lit" });
+
+            // ── r37：亮/暗令牌层整树切换，最后一帧切回浅色保证报告口径一致 ──
+            ev.Add(new PipeEvent { Type = "key", Key = "F10", Tag = "theme-dark" });
+            ev.Add(new PipeEvent { Type = "key", Key = "F10", Tag = "theme-light" });
             return ev;
         }
 
@@ -168,6 +172,7 @@ namespace YamaEditor.TuanConsole
             public readonly List<ModelSnapshot> Models = new List<ModelSnapshot>();
             public readonly List<string> Workflows = new List<string>();
             public readonly List<string> Shadings = new List<string>();
+            public readonly List<string> Themes = new List<string>();
             public readonly List<Dictionary<string, object>> Frames = new List<Dictionary<string, object>>();
             public readonly List<string> PngPaths = new List<string>();
             public readonly Dictionary<string, byte[]> KeyPixels = new Dictionary<string, byte[]>();
@@ -221,6 +226,8 @@ namespace YamaEditor.TuanConsole
                     var renderer = TuanConsoleShell.LastViewport.Renderer;
                     s.Shadings.Add(renderer.ShadingMode.ToString() + "/" + renderer.Material.Name +
                         "/" + renderer.LastTriangleCount.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                    s.Themes.Add(TuanConsoleShell.LastTokenScheme + "/" +
+                        TuanConsoleShell.LastTheme.Background.ToUint().ToString("X8"));
 
                     string png = "";
                     int bytes = 0;
@@ -453,6 +460,25 @@ namespace YamaEditor.TuanConsole
             Check(shadingInside.Valid && shadingInside.ChangedPixels > 0,
                   "shading switch repainted pixels inside the viewport only: " + shadingInside);
 
+            // ── r37：令牌层双跑一致性 + 整屏重绘取证 ──
+            bool themeSame = a.Themes.Count == b.Themes.Count;
+            for (int i = 0; i < a.Themes.Count && themeSame; i++)
+                if (a.Themes[i] != b.Themes[i]) themeSame = false;
+            Check(themeSame, "replay token scheme sequence identical");
+            string FindTheme(string tag)
+            {
+                for (int i = 0; i < events.Count; i++) if (events[i].Tag == tag) return a.Themes[i];
+                return "";
+            }
+            var thDark = FindTheme("theme-dark");
+            var thLight = FindTheme("theme-light");
+            Check(thDark.StartsWith("YamaPaperDark/") && thLight.StartsWith("YamaPaper/") &&
+                  thDark != thLight, "F10 cycled real token schemes with distinct background colors");
+            var themeDiff = ConsolePixelGate.Diff(
+                a.KeyPixels["shading-lit"], a.KeyPixels["theme-dark"], a.Width, a.Height);
+            Check(themeDiff.Valid && themeDiff.ChangedPixels > 1000,
+                  "token switch repainted the whole console surface: " + themeDiff);
+
             // 首末帧整体差分包围盒
             var region = ConsolePixelGate.Diff(a.FirstPixels, a.LastPixels, a.Width, a.Height);
             Check(region.Valid && region.ChangedPixels > 0, "pixel diff valid: " + region);
@@ -532,6 +558,10 @@ namespace YamaEditor.TuanConsole
             report["shading_final"] = a.Shadings[a.Shadings.Count - 1];
             report["shading_modes_seen"] = new string[] { shUnlit, shNormals, shWire, shLit };
             report["shading_viewport_pixels"] = shadingInside.ChangedPixels;
+            report["theme_replay_match"] = themeSame;
+            report["theme_schemes_seen"] = new string[] { thDark, thLight };
+            report["theme_pixels"] = themeDiff.ChangedPixels;
+            report["theme_final"] = a.Themes[a.Themes.Count - 1].Split('/')[0];
             report["distinct_pixel_hashes"] = distinct.Count;
             report["command_history"] = a.HistoryCount;
             report["completion"] = a.Completion;
