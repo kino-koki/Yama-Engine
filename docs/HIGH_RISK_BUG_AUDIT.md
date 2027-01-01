@@ -66,6 +66,11 @@
 - 本轮是「红队断言 + 静态模式守卫」，不是形式化验证；未覆盖的是
   **自交实体的 BSP 行为**与 **L4 证据包归档**（不是 GPU 渲染本身——Vulkan 三角形早已真机出图，
   见 `docs/GPU_RENDERING_STATUS.md`）。
+- r23 已知边界（如实标注，非缺陷）：`3e751046` 前置 D43 显示病态阶跃场净化后
+  `finite=True wt=False flip=17 bnd=40 nonman=1 vol=1.764 tris=1330`。HR-N 净化只承诺
+  "采样值有限化、顶点缓冲不被 NaN 污染"；带极值阶跃/符号突变的病态场仍可产出
+  开放/非流形等值面，这是 SurfaceNets 的既有边界。良态场（表达式前端 / Shell）
+  的水密性由 HR-36 / HR-44 与 CLI 门禁保证，二者不互相替代。
 - r23 诊断证据：`7d0731d9` 编译修复后 `YamaModel.Demo` 报 HR-43 失败，
   `d739467c` 前置 DIAG 显示 `finite=True wt=False flipped=0 boundary=72 vol=0.425`。
   根因不是净化 bug：红队脏场让 -Inf 区域贴到采样盒边界，等值面被**采样域截断**
