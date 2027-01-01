@@ -22,7 +22,7 @@ C# / .NET 10 从零构建的游戏与建模引擎原型：Vulkan 1.4 单后端�
 | 模块 | 内容 |
 |---|---|
 | `YamaEngine/` | 引擎核心：Rendering / Physics（手写 GJK-EPA-SAT）/ AI / Audio / Animation / Assets / ECS / RHI / Vulkan |
-| `YamaModel/` | 双精度建模内核：BSP-CSG 布尔、水密校验、声明式管道与事务快照、STL/OBJ/GLB/3MF 往返、SDF + Surface Nets |
+| `YamaModel/` | 双精度建模内核：BSP-CSG 布尔、水密校验、声明式管道与事务快照、STL/OBJ/GLB/3MF 往返、SDF 表达式前端 + Surface Nets |
 | `YamaUI/` | 零 NuGet、零 XAML 的自研 UI：元素树、两阶段布局、保留/即时模式共用命令流、帧录制回放与像素差分 |
 | `YamaEditor/` | 基于 YamaUI 的无头编辑器外壳 |
 | `YamaCLI/` | `yama model` / `yama ui frame` 等无头出口，产出 AI 可观察的 JSON、PPM、指纹与操作日志 |
@@ -48,6 +48,10 @@ dotnet test YamaEngine.Tests\YamaEngine.Tests.csproj
 dotnet run --project YamaCLI\YamaCLI.csproj -- model eval "box(2,2,2) | diff(cylinder(0.6,3))" --out part.stl
 dotnet run --project YamaCLI\YamaCLI.csproj -- ui frame --out frame.json
 dotnet run --project YamaCLI\YamaCLI.csproj -- ui replay frame.json --out frame.ppm
+dotnet run --project YamaCLI\YamaCLI.csproj -- ui diff frame.json frame.json
+dotnet run --project YamaCLI\YamaCLI.csproj -- model sdf "sphere(1) & box(0.9,0.9,0.9)" --out sdf.stl
+dotnet run --project YamaCLI\YamaCLI.csproj -- model log "box(2,2,2)" --out ops.json
+dotnet run --project YamaCLI\YamaCLI.csproj -- model replay ops.json --out replayed.stl
 ```
 
 `python3 scripts/high_risk_audit.py --gate` 是唯一的静态回归守卫，逐条核对高危修复不得回退。

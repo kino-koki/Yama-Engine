@@ -1,6 +1,7 @@
 using YamaModel.Boolean;
 using YamaModel.Core;
 using YamaModel.Export;
+using YamaModel.Implicit;
 using YamaModel.Primitives;
 
 namespace YamaModel.Pipe
@@ -190,6 +191,18 @@ namespace YamaModel.Pipe
                 {
                     double t = cmd.Args.Count > 0 ? YMPipeParser.Num(cmd.Args[0]) : 0.3;
                     return YMMeshOps2.Shell(cur, t);
+                }
+                case "sdf":
+                {
+                    // SDF 表达式前端：引号字符串里的 | 与 , 由 YMPipeParser 的引号/深度
+                    // 保护不被切分；解析失败由 Eval 的 try/catch 统一回滚。
+                    string expr = cmd.Args.Count > 0 ? YMPipeParser.Str(cmd.Args[0]) : "sphere(1)";
+                    int res = cmd.Options.ContainsKey("res") ? (int)YMPipeParser.Num(cmd.Options["res"]) : 24;
+                    string mn = cmd.Options.ContainsKey("min") ? cmd.Options["min"] : "(-2,-2,-2)";
+                    string mx = cmd.Options.ContainsKey("max") ? cmd.Options["max"] : "(2,2,2)";
+                    var minV = YMPipeParser.Vec(mn, new YMVector3(-2, -2, -2));
+                    var maxV = YMPipeParser.Vec(mx, new YMVector3(2, 2, 2));
+                    return YMSdfExpr.ToMesh(expr, minV, maxV, res);
                 }
                 case "center": return YMMeshOps.Center(cur);
                 case "validate": return cur;

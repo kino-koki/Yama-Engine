@@ -258,6 +258,23 @@ public static class YamaModelIntegrationTests
         }
     }
 
+    public static void CheckYamaSdfExpr()
+    {
+        var st = YMSdfExpr.Analyze("sphere(1) & box(0.9,0.9,0.9)");
+        Xunit.Assert.Equal(2, st.Primitives);
+        Xunit.Assert.Equal(1, st.Operators);
+        var m = YMSdfExpr.ToMesh("sphere(1) | box(0.6,0.6,0.6)",
+            new YMVector3(-2, -2, -2), new YMVector3(2, 2, 2), 24);
+        Xunit.Assert.True(YMValidator.Validate(m).IsWatertight);
+        Xunit.Assert.True(m.Volume() > 0);
+        Xunit.Assert.Throws<YMSdfExprException>(() => YMSdfExpr.Eval("sphere("));
+        Xunit.Assert.Throws<YMSdfExprException>(() => YMSdfExpr.Eval("foo(1)"));
+        var r = YMPipe.Eval("sdf(\"sphere(1) - cylinder(0.35,3)\")");
+        Xunit.Assert.True(r.Ok);
+        Xunit.Assert.True(YMValidator.Validate(r.Mesh!).IsWatertight);
+        Xunit.Assert.False(YMPipe.Eval("sdf(\"foo(1)\")").Ok);
+    }
+
     // ── AI 管道 / 事务 / 选择器 ──────────────────────────────────
     public static void CheckYamaModelPipeBuildsSolid()
     {
@@ -373,6 +390,7 @@ public static class YamaModelIntegrationTests
             ("FingerprintAndLog", CheckYamaModelFingerprintAndLog),
             ("MeshOps", CheckYamaModelMeshOps),
             ("AdvOps", CheckYamaModelAdvOps),
+            ("SdfExpr", CheckYamaSdfExpr),
             ("TextExports", CheckYamaModelTextExports),
             ("PipeBuildsSolid", CheckYamaModelPipeBuildsSolid),
             ("TransactionRollback", CheckYamaModelTransactionRollback),
