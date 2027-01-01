@@ -18,6 +18,8 @@ namespace YamaUI.Controls
         public int MaxLength { get; set; } = 4096;
         public bool IsPassword { get; set; }
         public event Action<string> TextChanged;
+        /// <summary>Enter 提交：UI 层消费 Enter 后通知外部，避免与冒泡路由互相依赖。</summary>
+        public event Action<string> Submitted;
         public YamaUI.Platform.IUIWindowHost ClipboardHost { get; set; }
 
         public string Text
@@ -118,7 +120,10 @@ namespace YamaUI.Controls
                     if (mod && ClipboardHost != null && !IsReadOnly && SelectionLength > 0)
                     { ClipboardHost.SetClipboardText(SelectedText); DeleteSelection(); ke.Handled = true; }
                     break;
-                case UIKey.Enter: ke.Handled = true; break;
+                case UIKey.Enter:
+                    ke.Handled = true;
+                    if (Submitted != null) Submitted(_text);
+                    break;
             }
             if (ke.Handled) InvalidateRender();
         }

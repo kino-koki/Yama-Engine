@@ -15,6 +15,10 @@
          等纯逻辑 .cs 作为待迁移资产留存，待接入 UICanvas 后再显式纳入编译。 -->
     <Compile Include="Program.cs" />
     <Compile Include="EditorShell.cs" />
+    <Compile Include="Console\TuanToken.cs" />
+    <Compile Include="Console\ConsoleDispatcher.cs" />
+    <Compile Include="Console\TuanConsoleShell.cs" />
+    <Compile Include="Console\ConsoleSmoke.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\YamaUI\YamaUI.csproj" />

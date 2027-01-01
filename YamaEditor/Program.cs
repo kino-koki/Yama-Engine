@@ -14,6 +14,9 @@ namespace YamaEditor
 
         public static int Main(string[] args)
         {
+            if (args.Length > 0 && args[0].Equals("console", StringComparison.OrdinalIgnoreCase))
+                return YamaEditor.TuanConsole.ConsoleSmoke.Run();
+
             var host = new UIHeadlessHost { ClientSize = new UISize(1280f, 800f) };
             var app = new UIApp(EditorShell.Build(host), host);
             app.Styles = EditorShell.DefaultStyles(app.Theme);

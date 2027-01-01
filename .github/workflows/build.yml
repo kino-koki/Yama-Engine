@@ -212,6 +212,17 @@ jobs:
             Write-Host "::error file=YamaEditor/Program.cs,line=1::Editor shell smoke failed ($LASTEXITCODE) :: $msg"
             exit 1
           }
+      - name: Tuan Console UI interaction smoke (regression gate)
+        shell: pwsh
+        run: |
+          $out = & dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- console 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) {
+            $msg = ($out -replace "`r?`n", " ").Trim()
+            if ($msg.Length -gt 800) { $msg = $msg.Substring(0, 800) }
+            Write-Host "::error file=YamaEditor/Console/ConsoleSmoke.cs,line=1::Tuan Console UI interaction smoke failed ($LASTEXITCODE) :: $msg"
+            exit 1
+          }
       - name: Test (xUnit suite, regression gate)
         shell: pwsh
         run: |
