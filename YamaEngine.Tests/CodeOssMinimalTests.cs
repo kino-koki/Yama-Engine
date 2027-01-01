@@ -9,7 +9,7 @@ namespace YamaEngine.Tests
 {
     /// <summary>
     /// 第十九轮回归（12 项）：Code - OSS 1.148.0 最轻量 web-only 干净 MIT
-    /// 构建面 + Tuan-CLI 真实被调用能力。
+    /// 构建面 + 上游 CLI 真实被调用能力。
     ///
     /// Python 侧 scripts/build_codeoss_minimal.py --check 与这里的 SHA-256
     /// 比对是同一套口径的双实现；任何一侧漂移都红灯。

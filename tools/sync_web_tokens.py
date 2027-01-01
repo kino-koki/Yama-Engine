@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""从 Tuan-CLI 真实 Web 工作台前端复现设计令牌快照（只读，不写上游）。
+"""从上游 Web 工作台前端复现设计令牌快照（只读，不写上游）。
 
 用法：
-  python3 tools/sync_web_tokens.py --source <Tuan-CLI 仓库根或 _frontend_preview.py>
-  python3 tools/sync_web_tokens.py --check          # 只校验 design/tuan_web_tokens.json 未漂移
+  python3 tools/sync_web_tokens.py --source <上游仓库根或 _frontend_preview.py>
+  python3 tools/sync_web_tokens.py --check          # 只校验 design/web_design_tokens.json 未漂移
 
-抽取口径与上游 ``tuan_cli/mediaengine/web_tokens.py`` 的注释一致：
+抽取口径与上游设计令牌模块的注释一致：
 ``:root`` / ``html[data-scheme="dark"]`` / ``TUAN-3PX-CSS`` 三层 CSS 变量，
-从 ``PREVIEW_FRONTEND_HTML`` 这个真正被 ``tuan web`` 服务的字符串里逐值解析，
+从 ``PREVIEW_FRONTEND_HTML`` 这个真正被上游 Web 工作台服务的字符串里逐值解析，
 不手抄近似色板。
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SNAP = os.path.join(ROOT, "design", "tuan_web_tokens.json")
+SNAP = os.path.join(ROOT, "design", "web_design_tokens.json")
 
 
 def extract(symbol_text: str):
@@ -55,7 +55,7 @@ def from_source(path: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", help="Tuan-CLI 仓库根或 _frontend_preview.py 路径")
+    ap.add_argument("--source", help="上游仓库根或 _frontend_preview.py 路径")
     ap.add_argument("--check", action="store_true", help="校验快照与 C# 常量同源")
     a = ap.parse_args()
     if a.source:

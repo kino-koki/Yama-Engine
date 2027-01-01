@@ -1,6 +1,6 @@
-# Yama Console：与 Tuan CLI 同源 token 的真实 UI 操作界面
+# Yama Console：与命令契约同源的真实 UI 操作界面
 
-`YamaEditor/Console/` 把 `integrations/tuan_cli/` 的命令体系搬进自研 YamaUI，
+`YamaEditor/Console/` 把契约层的命令体系搬进自研 YamaUI，
 做成可交互的操作台，并把每个 token 接到 Yama 已有的底层引擎上。
 入口：`dotnet run --project YamaEditor -- console`（三平台 CI 门禁步骤）。
 
@@ -116,7 +116,7 @@ r23/r24 的交互证据仍来自无头自检与 PPM 离屏出图。r25 把 `IUIW
 - `Enter` 提交（`UITextBox.Submitted`）、`Up`/`Down` 回溯命令历史（到头保持边界不循环）
 - `F1` 补全：以最后一个 token 为前缀，在 13 个子命令 + 7 个 bridge action +
   4 个长选项里找候选，取最长公共前缀；候选为空原样返回，不猜意图
-- `Escape` 清空；点击输出日志里的 `$ tuan yama ...` 行回填输入框，不触发执行
+- `Escape` 清空；点击输出日志里的 `$ yama ...` 行回填输入框，不触发执行
 - 事件协议新增显式键名：`{"type":"key","key":"F1"}` / `"Up"` / `"Down"`，
   由 `Enum.TryParse<UIKey>` 解析，未知键 fail-closed；`char` 路径仍走
   `UIPlatformEventAdapter.MapKey`，两条路并存
@@ -154,7 +154,7 @@ F1 补全、Up/Down 历史与输出行回填。
 前几轮把按钮、输入框、列表、3D 视口都接活了，但**菜单栏三个菜单项只有标题、没有下拉项**，是最后一块明显的死控件；同时仓库里已有 `UIModelCommands` + `UIModelDocument` 建模内核，界面却完全没有入口。
 
 - **框架缺口**：`UIMenuBar` 的下拉是自绘在 `Bounds` 之外的浮层，而 `UIElement.HitTest` 只按 `Bounds.Contains` 判定，且树序是"后添加的子级优先" —— 下拉区域的点击会被 `toolbar` 等下方控件吃掉，`OnClick` 的下拉分支永远收不到 `Click`。现在给 `UIElement` 加 `virtual UIRect? OverlayBounds`，`HitTest` 先扫直接子级的浮层区并优先返回宿主；`UIMenuBar` override 它，并暴露 `OpenIndex` / `HeaderPoint` / `ChildPoint` / `OverlayRect`，让平台层与自检用**控件自己的几何**生成点击坐标，而不是硬编码像素。
-- **三个真实下拉**：`Console`（run capabilities / snapshot / copy JSON / clear output）、`Engine`（Add Box / Add Cylinder / Cut Cylinder / Run Pipe / Validate / Export STL / Fit view / Reset view）、`Tuan-CLI parity`（read_contract / hook_gate / codeoss_manifest / capabilities）。全部经 `UIModelCommands.Register` 进同一个 `UICommandRegistry`，再由统一的 `Run(cmd)` 包装执行，之后 `RefreshEvidence()` 刷新证据条。
+- **三个真实下拉**：`Console`（run capabilities / snapshot / copy JSON / clear output）、`Engine`（Add Box / Add Cylinder / Cut Cylinder / Run Pipe / Validate / Export STL / Fit view / Reset view）、`Contracts`（read_contract / hook_gate / codeoss_manifest / capabilities）。全部经 `UIModelCommands.Register` 进同一个 `UICommandRegistry`，再由统一的 `Run(cmd)` 包装执行，之后 `RefreshEvidence()` 刷新证据条。
 - **建模可观察面**：`ModelSnapshot` 逐帧记录 `Revision / Parts / ActiveIndex / ActiveName / TriangleCount / ViewportTriangles / Volume / Watertight / Message`，双精度精确比对、格式化走 `InvariantCulture`。证据条同步显示 `model=` 摘要。
 - **验收链**：菜单头点击 → `OpenIndex` 变化 → 浮层区域像素差异 > 0；子项点击 → `doc.Parts` 增加、布尔/管道命令改变文档、`doc` 仍 watertight；`parity → read_contract` 的结果经 `Copy JSON` 进剪贴板，形成端到端证据。双跑的像素哈希 / 相机 / 模型三条序列都必须一致。
 
@@ -173,14 +173,14 @@ F1 补全、Up/Down 历史与输出行回填。
 
 **Agent 生态（不含 Claude Code）**：`mcp_server.py` 保持 13 个 tools 的契约锁不增不减，新增 MCP 标准 `resources/list` + `resources/read` + `prompts/list` + `prompts/get`：5 个资源（contract / actions / workflow / agent-clients / console-doc，内容来自仓库真实文件）、3 个提示词（triage / verify / workflow），`initialize` 同时声明三项 capabilities。`integrations/agents/` 提供 Cursor / Cline / Codex CLI / Gemini CLI / VS Code / OpenHands / Aider 七份 stdio 配置；`AGENTS.md` 固化只读、fail-closed、不谎报能力、署名等约定。不提供 Claude Code 接入配置 —— 许可证 MITNC-1.0 定向排除 Anthropic 系用途。CI 用 `unittest discover` 跑完整集成 + Agent 生态测试。
 
-凭证口径与 Tuan CLI 一致：`read_only` + fail-closed，状态栏只显示环境变量是否
+凭证口径与命令契约一致：`read_only` + fail-closed，状态栏只显示环境变量是否
 存在，绝不显示 token 明文。
 
 ## Web 工作台设计令牌重新设计（r31）
 
-**真源**：`kino-koki/Tuan-CLI` → `tuan_cli/web/_frontend_preview.py` 的 `PREVIEW_FRONTEND_HTML`，即 `tuan web` 真正服务的横屏工作台前端。从 `:root` / `html[data-scheme="dark"]` / `TUAN-3PX-CSS` 三层逐值抽取，本地快照 `design/tuan_web_tokens.json`（66 个浅色 token、41 个深色 token），复现脚本 `tools/sync_web_tokens.py`。**只读抽取，本轮未向上游写入任何文件**。
+**真源**：上游工作台前端 `_frontend_preview.py` 的 `PREVIEW_FRONTEND_HTML`，即上游真正服务的横屏工作台前端。从 `:root` / `html[data-scheme="dark"]` / `TUAN-3PX-CSS` 三层逐值抽取，本地快照 `design/web_design_tokens.json`（66 个浅色 token、41 个深色 token），复现脚本 `tools/sync_web_tokens.py`。**只读抽取，本轮未向上游写入任何文件**。
 
-> 口径说明：`docs/preview/工作台_优化设计.html` 是较早的设计稿副本（`--muted:#7C7861`、`--danger:#A8513F`），与部署版工作台（`#5E5A48` / `#C8161D`）不同；以部署版为准。`tuan_cli/mediaengine/web_tokens.py` 的 `WEB_ROOT_CSS` 与部署版一致，是同源抽取的旁证。
+> 口径说明：`docs/preview/工作台_优化设计.html` 是较早的设计稿副本（`--muted:#7C7861`、`--danger:#A8513F`），与部署版工作台（`#5E5A48` / `#C8161D`）不同；以部署版为准。上游令牌模块的 `WEB_ROOT_CSS` 与部署版一致，是同源抽取的旁证。
 
 **设计语言**：暖纸 `--canvas:#F4F0E4` / `--surface:#FBF8F0` / `--sunken:#E9E3D3`，墨色 `--ink:#23241B`，橄榄 `--olive:#5F6B43`，苔绿 `--moss:#7E8C56`，柠檬绿主操作 `--send:#B8D640`，危险 `--danger:#C8161D`。低对比发丝线、4px 主间距刻度、圆角 `--r-sm:8px`（3px 语言可切）、三套字体骨架、液态玻璃与新拟物阴影层。
 

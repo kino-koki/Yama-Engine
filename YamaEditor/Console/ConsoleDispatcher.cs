@@ -38,7 +38,7 @@ namespace YamaEditor.TuanConsole
     }
 
     /// <summary>
-    /// 操作台统一 dispatcher：Tuan CLI 的 13 个 token 不返回"意图字符串"，
+    /// 操作台统一 dispatcher：上游 CLI 的 13 个 token 不返回"意图字符串"，
     /// 而是真跑 Yama 底层引擎 —— YrPhysicsPipeline / YMPipeWorkspace /
     /// UIModelDocument / UIFrameReplay / 契约锁文件。
     /// 与 integrations/tuan_cli/yama_bridge.py 的 read_only + fail-closed 口径一致。
@@ -275,7 +275,7 @@ namespace YamaEditor.TuanConsole
             r.Detail = string.Join(" | ", parts) + " | fallbacks=" + _pipe.BlockLinearFallbackCount;
         }
 
-        // ── 契约锁（与 Tuan CLI 的 verify_codeoss_minimal / capabilities 同口径） ──
+        // ── 契约锁（与上游 CLI 的 verify_codeoss_minimal / capabilities 同口径） ──
         private void CodeOssMinimal(ConsoleResult r)
         {
             string p = Path.Combine(_root, "ide", "codeoss", "MINIMAL.lock.json");

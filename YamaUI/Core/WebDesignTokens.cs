@@ -5,20 +5,19 @@ using System.Globalization;
 namespace YamaUI.Core
 {
     /// <summary>
-    /// TUAN Web Workbench v3 设计令牌在 YamaUI 的唯一映射层。
+    /// Web 工作台 v3 设计令牌在 YamaUI 的唯一映射层。
     ///
-    /// 真源：kino-koki/Tuan-CLI → tuan_cli/web/_frontend_preview.py 的
-    /// PREVIEW_FRONTEND_HTML（真正被 `tuan web` 服务的前端），:root 与
+    /// 真源：上游工作台前端的 PREVIEW_FRONTEND_HTML（上游部署版工作台前端），:root 与
     /// html[data-scheme="dark"] 两层 CSS 变量逐值抽取；本地快照见
-    /// design/tuan_web_tokens.json，复现脚本 tools/sync_web_tokens.py。
+    /// design/web_design_tokens.json，复现脚本 tools/sync_web_tokens.py。
     ///
     /// 这是"同一套"而非"近似色板"：所有颜色、圆角、间距、布局宽度都带令牌名，
     /// CI 会把本文件的键集合与快照比对，漂移即失败。纯 BCL、零资源文件。
     /// </summary>
     public static class WebDesignTokens
     {
-        public const string Source = "kino-koki/Tuan-CLI:tuan_cli/web/_frontend_preview.py";
-        public const string Scheme = "TUAN Web Workbench v3 (Liquid Glass)";
+        public const string Source = "design/web_design_tokens.json (token snapshot)";
+        public const string Scheme = "Yama Console Design Tokens v3";
 
         // ── 浅色层 :root（部署版工作台，非 docs/preview 的较早设计稿副本）──
         public static readonly Dictionary<string, string> Light = new Dictionary<string, string>
@@ -139,7 +138,7 @@ namespace YamaUI.Core
             var ink = C(L, "--ink");
             var t = new UITheme
             {
-                Name = dark ? "TuanWebDark" : "TuanWeb",
+                Name = dark ? "YamaPaperDark" : "YamaPaper",
                 Background = C(L, "--canvas"),
                 Surface = C(L, "--surface"),
                 SurfaceRaised = C(L, "--elev"),

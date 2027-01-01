@@ -5,7 +5,7 @@ using YamaUI.Core;
 namespace YamaTui
 {
     /// <summary>
-    /// 与 TUAN Web Workbench 令牌同源的 TUI 调色板（truecolor SGR，零近似色板）。
+    /// 与 Web 工作台令牌同源的 TUI 调色板（truecolor SGR，零近似色板）。
     /// 每个索引直接取 WebDesignTokens 的 --ink / --muted / --olive / --send 等 hex，
     /// 由 UIColor 逐通道转成 38;2;R;G;B，不查 xterm 256 色近似表。
     /// </summary>

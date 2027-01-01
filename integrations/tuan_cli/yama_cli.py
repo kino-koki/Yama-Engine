@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 独立 CLI 入口：Tuan-CLI 无需安装本插件即可 subprocess 调用。
+# 独立 CLI 入口：上游 CLI 无需安装本插件即可 subprocess 调用。
 #   python integrations/tuan_cli/yama_cli.py capabilities
 #   python integrations/tuan_cli/yama_cli.py codeoss-minimal
 #   python integrations/tuan_cli/yama_cli.py invoke --action sota_status

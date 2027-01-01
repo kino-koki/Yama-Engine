@@ -60,11 +60,11 @@
 `ide/codeoss/product.json` 去品牌、去遥测端点、无 Marketplace gallery。
 不得把官方 VS Code 二进制或商标随仓库再分发。
 
-## E. Tuan-CLI（跨项目引用，非依赖）
+## E. 上游 CLI（跨项目引用，非依赖）
 
 | 项 | 来源 | SPDX |
 |---|---|---|
-| Tuan-CLI skill / hook / MCP 协议格式参考 | https://github.com/kino-koki/Tuan-CLI | MIT |
+| 上游 CLI skill / hook / MCP 协议格式参考 | https://github.com/kino-koki/Tuan-CLI | MIT |
 
 `integrations/tuan_cli/` 下的适配层代码为本项目自研；
-**本轮未向 Tuan-CLI 仓库写入任何文件**（遵循其 `TUAN.md` 的逐次确认规则）。
+**本轮未向上游 CLI 仓库写入任何文件**（遵循其 `TUAN.md` 的逐次确认规则）。

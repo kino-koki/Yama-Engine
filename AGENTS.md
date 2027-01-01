@@ -23,7 +23,7 @@
 - 编辑器控制台：`dotnet run --project YamaEditor -- console`
 - 事件录像：`dotnet run --project YamaEditor -- console-live --demo`
 - 终端 UI：`dotnet run --project YamaTui -- selftest`
-- UE 风格工作流口径：`yama://workflow` 资源与 `docs/TUAN_CONSOLE.md`
+- UE 风格工作流口径：`yama://workflow` 资源与 `docs/CONSOLE_DESIGN.md`
 
 ## 验证顺序
 

@@ -54,7 +54,7 @@ namespace YamaTui
 
         /// <summary>
         /// 令牌快照门禁：C# 映射层（WebDesignTokens.Light/Dark）的每一项都必须与
-        /// design/tuan_web_tokens.json 里从真实 Web 工作台抽出的值逐字节一致。
+        /// design/web_design_tokens.json 里从上游工作台抽出的值逐字节一致。
         /// 漂移即判定失败，不允许"近似色板"。
         /// </summary>
         private static bool TokenParity()
@@ -63,7 +63,7 @@ namespace YamaTui
             {
                 string root = YamaEditor.TuanConsole.TuanContract.FindRepoRoot();
                 if (root.Length == 0) return false;
-                string path = Path.Combine(root, "design", "tuan_web_tokens.json");
+                string path = Path.Combine(root, "design", "web_design_tokens.json");
                 using (var doc = JsonDocument.Parse(File.ReadAllText(path)))
                 {
                     foreach (var layer in new[] {
@@ -155,11 +155,11 @@ namespace YamaTui
 
             var st = a.App.State();
             bool tokenParity = TokenParity();
-            Check(tokenParity, "Web Workbench design-token snapshot matches C# mapping (no approximation)");
-            Check(Convert.ToString(st["token_scheme"]) == (dark ? "TuanWebDark" : "TuanWeb"),
-                  "TUI uses the Web Workbench token scheme");
+            Check(tokenParity, "Design-token snapshot matches C# mapping (no approximation)");
+            Check(Convert.ToString(st["token_scheme"]) == (dark ? "YamaPaperDark" : "YamaPaper"),
+                  "TUI uses the Yama design-token scheme");
             Check(first.Contains("\u001b[38;2;"), "frame carries true-color SGR from token palette");
-            Check(Convert.ToBoolean(st["parity_ok"]), "Tuan CLI token/intent parity verified at startup");
+            Check(Convert.ToBoolean(st["parity_ok"]), "Console token/intent parity verified at startup");
             Check(Convert.ToInt32(st["parity_tools"]) == 13 && Convert.ToInt32(st["parity_intents"]) == 13,
                   "parity 13 tools / 13 intents");
             Check(Convert.ToInt32(st["log_lines"]) > 10, "output log accumulated real command results");

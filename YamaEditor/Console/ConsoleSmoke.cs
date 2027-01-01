@@ -11,7 +11,7 @@ namespace YamaEditor.TuanConsole
     /// 云端可复现的交互自检：所有操作都通过 UIPlatformEventAdapter / UIInputRouter 的
     /// 真实指针、键码与文本事件完成，不直接调 dispatcher 方法；
     /// 每一步断言引擎状态、输出日志、命令流与 UI 帧确实发生变化。
-    /// 由 build.yml 的 "Tuan Console UI interaction smoke" 步骤在三平台执行。
+    /// 由 build.yml 的 "Yama Console UI interaction smoke" 步骤在三平台执行。
     /// </summary>
     public static class ConsoleSmoke
     {
@@ -65,7 +65,7 @@ namespace YamaEditor.TuanConsole
             Check(TuanConsoleShell.LastActionList.Count == 7, "7 action list entries wired");
 
             var parity = TuanContract.Verify();
-            Check(parity.Ok, "Tuan CLI contract parity: " + parity.Detail);
+            Check(parity.Ok, "Console contract parity: " + parity.Detail);
             Check(parity.Intents == 13, "INTENTS 13/13 与 contract.json mcp_tools 同源");
 
             string frameBefore = UIFrameReplay.Capture(app.RecordOnly(host.ClientSize));
@@ -164,13 +164,13 @@ namespace YamaEditor.TuanConsole
             Check(TuanConsoleShell.LastInput.Text.Length == 0, "Down past newest cleared input");
             int dollar = -1;
             for (int i = 0; i < output.Count; i++)
-                if (output.Items[i].StartsWith("$ tuan yama ", StringComparison.Ordinal)) { dollar = i; break; }
+                if (output.Items[i].StartsWith("$ yama ", StringComparison.Ordinal)) { dollar = i; break; }
             Check(dollar >= 0, "output log contains replayable command line");
             if (dollar >= 0)
             {
                 TuanConsoleShell.LastInput.Text = "";
                 output.SelectedIndex = dollar;   // UIListBox.Select → SelectionChanged 事件链
-                Check(TuanConsoleShell.LastInput.Text == output.Items[dollar].Substring("$ tuan yama ".Length),
+                Check(TuanConsoleShell.LastInput.Text == output.Items[dollar].Substring("$ yama ".Length),
                       "clicking command line refilled input from output log");
             }
             app.Input.Advance(0.5);
@@ -232,8 +232,8 @@ namespace YamaEditor.TuanConsole
                   "parity menu item executed read_contract through dispatcher");
 
             // ⑪.5 Web 工作台设计令牌：主题色必须来自真实 token 层，不是近似色板
-            Check(TuanConsoleShell.LastTokenScheme == "TuanWeb",
-                  "GUI uses TUAN Web Workbench token scheme");
+            Check(TuanConsoleShell.LastTokenScheme == "YamaPaper",
+                  "GUI uses Yama design-token scheme");
             var th = TuanConsoleShell.LastTheme;
             Check(th != null && th.Send.ToUint() == WebDesignTokens.C(WebDesignTokens.Light, "--send").ToUint(),
                   "Run CTA color == --send (B8D640)");

@@ -17,7 +17,7 @@ namespace YamaUI.Core
         public UIColor Selection;
         public UIColor Error;
         public UIColor Success;
-        // 与 TUAN Web Workbench 令牌对齐的扩展面（见 WebDesignTokens.cs）
+        // 与 Web 工作台令牌对齐的扩展面（见 WebDesignTokens.cs）
         public UIColor Send;        // --send  柠檬绿主 CTA
         public UIColor SendInk;     // --send-ink
         public UIColor AccentSoft;  // --accent-soft

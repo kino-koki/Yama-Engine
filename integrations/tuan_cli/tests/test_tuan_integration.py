@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tuan-CLI 集成契约测试（纯 stdlib unittest，不依赖 tuan_cli / .NET）。"""
+"""上游 CLI 集成契约测试（纯 stdlib unittest，不依赖 tuan_cli / .NET）。"""
 from __future__ import annotations
 import json, os, re, subprocess, sys, unittest
 

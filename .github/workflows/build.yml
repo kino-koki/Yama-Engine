@@ -280,7 +280,7 @@ jobs:
             Write-Host "::error file=YamaEditor/Console/ConsolePixelGate.cs,line=1::Console live viewport repaint gate failed"
             exit 1
           }
-          if ($r.token_scheme -ne 'TuanWeb' -or $r.token_send -ne '#B8D640') {
+          if ($r.token_scheme -ne 'YamaPaper' -or $r.token_send -ne '#B8D640') {
             Write-Host "::error file=YamaUI/Core/WebDesignTokens.cs,line=1::Console live Web token scheme gate failed"
             exit 1
           }
@@ -298,8 +298,8 @@ jobs:
               exit 1
             }
           }
-          if ($r.model_parts_added -le 0 -or $r.menu_overlay_pixels -le 0) {
-            Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Console live menu overlay gate failed"
+          if ($r.model_parts_added -le 0 -or $r.menu_overlay_pixels -le 0 -or -not $r.menu_overlay_visible) {
+            Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Console live menu overlay gate failed (must be visible inside its own rect)"
             exit 1
           }
           Write-Host ("Console live menu: wired={0} parts_added={1} overlay={2}px parity={3} model_rev={4} tris={5}" -f `
@@ -349,7 +349,7 @@ jobs:
             Write-Host "::error file=YamaTui/Program.cs,line=1::TUI tape/parity count gate failed"
             exit 1
           }
-          if ($r.token_scheme -ne 'TuanWeb' -or $r.token_palette.Count -lt 10) {
+          if ($r.token_scheme -ne 'YamaPaper' -or $r.token_palette.Count -lt 10) {
             Write-Host "::error file=YamaUI/Core/WebDesignTokens.cs,line=1::TUI Web token scheme gate failed"
             exit 1
           }
@@ -383,7 +383,13 @@ jobs:
             Write-Host "::error file=YamaUI/Core/WebDesignTokens.cs,line=1::Web design-token snapshot / C# mapping drifted"
             exit 1
           }
-          Write-Host "MCP Agent ecosystem + Web design tokens gate verified"
+          $bout = & python3 tools/brand_audit.py 2>&1 | Out-String
+          Write-Host $bout
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::error file=tools/brand_audit.py,line=1::Yama product surface must not expose host-CLI branding :: $bout"
+            exit 1
+          }
+          Write-Host "MCP Agent ecosystem + Web design tokens + brand audit gate verified"
       - name: Yama Console live diagnostics (always)
         if: always()
         shell: pwsh

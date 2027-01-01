@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """自研 Yama MCP Server（JSON-RPC 2.0 over stdio，纯 stdlib）。
 
-对齐 Tuan-CLI 的零依赖 MCP 客户端协议：
+对齐 上游 CLI 的零依赖 MCP 客户端协议：
   initialize / notifications/initialized / tools/list / tools/call
 第十九轮：tools/call 从「返回意图字符串」升级为**真实委派**到
 yama_bridge.invoke()（真跑离线校验、真读契约、真跑 hook、真读差距文档）。

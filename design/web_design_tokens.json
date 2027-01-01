@@ -1,6 +1,6 @@
 {
-  "schema": "yama-web-design-tokens/1",
-  "name": "TUAN Web Workbench v3 (Liquid Glass)",
+  "schema": "yama-design-tokens/1",
+  "name": "Yama Console Design Tokens v3",
   "source": {
     "repo": "kino-koki/Tuan-CLI",
     "branch": "main",
@@ -13,9 +13,9 @@
     ],
     "upstream_module": "tuan_cli/mediaengine/web_tokens.py",
     "source_sha256": "bfc769010977644640728590cc02f9cfa2065115df152b85adb5812fd205ee84",
-    "access": "read-only; 本轮未向 Tuan-CLI 写入任何文件"
+    "access": "read-only; 未向上游写入任何文件"
   },
-  "note": "从真实部署的 tuan web 横屏工作台前端逐值抽取。docs/preview/工作台_优化设计.html 是较早设计稿副本（--muted/--danger 不同），以本快照为准。",
+  "note": "从上游部署版 Web 工作台前端逐值抽取。docs/preview/工作台_优化设计.html 是较早设计稿副本（--muted/--danger 不同），以本快照为准。",
   "light": {
     "--canvas": "#F4F0E4",
     "--surface": "#FBF8F0",

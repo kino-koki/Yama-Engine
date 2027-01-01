@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tuan-CLI 插件式子命令适配层（纯 stdlib，不 import tuan_cli）。
+"""上游 CLI 插件式子命令适配层（纯 stdlib，不 import tuan_cli）。
 
 提供 build_parser()/handle()，由 Tuan 的插件加载器注册为 `tuan yama ...`。
 第十九轮：`codeoss-minimal` / `invoke` / `capabilities` 真委派到

@@ -274,7 +274,7 @@ namespace YamaEngine.Tests
             Require(!sh.GetProperty("vmImplemented").GetBoolean(), "不得谎报 VM");
             var ct = JsonDocument.Parse(Rd("integrations/tuan_cli/contract.json")).RootElement;
             Require(ct.GetProperty("script_host").GetProperty("frame_loop_wired").GetBoolean(),
-                    "Tuan 契约应同步");
+                    "契约应同步");
             string spec = Rd("docs/SCRIPTING_ABI_SPEC.md");
             Require(spec.Contains("帧级", StringComparison.Ordinal)
                  && spec.Contains("不是 PDB", StringComparison.Ordinal), "规格文档应写明帧级断点边界");
@@ -373,7 +373,7 @@ namespace YamaEngine.Tests
                     "契约不得谎报求解器精度");
             var ct = JsonDocument.Parse(Rd("integrations/tuan_cli/contract.json")).RootElement;
             Require(ct.GetProperty("script_host").GetProperty("physics_fixed_step").GetBoolean(),
-                    "Tuan 契约应同步");
+                    "契约应同步");
             string spec = Rd("docs/SCRIPTING_ABI_SPEC.md");
             Require(spec.Contains("调度层", StringComparison.Ordinal)
                  && spec.Contains("不是物理求解器精度", StringComparison.Ordinal)
