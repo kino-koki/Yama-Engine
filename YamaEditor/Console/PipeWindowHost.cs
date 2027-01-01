@@ -17,7 +17,8 @@ namespace YamaEditor.TuanConsole
         public int Button;
         public bool Down;              // pointer 的 down/up；move 时 Down=false 且带 Phase
         public string Phase = "";      // down | up | move
-        public string Char = "";       // key 的原始键码字符
+        public string Char = "";       // key 的原始键码字符（经 UIPlatformEventAdapter.MapKey）
+        public string Key = "";        // 显式 UIKey 名（Up / Down / F1 ...），绕过 char 映射
         public string Text = "";       // text 事件的输入串
         public double Dt = 1.0 / 60.0;
 
@@ -31,6 +32,7 @@ namespace YamaEditor.TuanConsole
                 e.Type = Str(t, "type");
                 e.Phase = Str(t, "phase");
                 e.Char = Str(t, "char");
+                e.Key = Str(t, "key");
                 e.Text = Str(t, "text");
                 e.X = Num(t, "x", 0f);
                 e.Y = Num(t, "y", 0f);
@@ -116,8 +118,16 @@ namespace YamaEditor.TuanConsole
                 }
                 case "key":
                 {
-                    if (e.Char.Length == 0) { EventsRejected++; return false; }
-                    app.Input.KeyDown(_adapter.ToKey(e.Char[0], false, false, false, false));
+                    if (e.Key.Length > 0)
+                    {
+                        UIKey k;
+                        if (!Enum.TryParse<UIKey>(e.Key, true, out k) || k == UIKey.None)
+                        { EventsRejected++; return false; }
+                        app.Input.KeyDown(new UIKeyEventArgs { Key = k });
+                    }
+                    else if (e.Char.Length > 0)
+                        app.Input.KeyDown(_adapter.ToKey(e.Char[0], false, false, false, false));
+                    else { EventsRejected++; return false; }
                     break;
                 }
                 case "text":

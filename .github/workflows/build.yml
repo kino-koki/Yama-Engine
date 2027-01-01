@@ -249,6 +249,21 @@ jobs:
               exit 1
             }
           }
+          $r = Get-Content yama_console_live.json -Raw | ConvertFrom-Json
+          if (-not $r.replay_hash_match -or -not $r.replay_dispatch_match -or -not $r.replay_tick_match) {
+            Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Console live replay determinism gate failed"
+            exit 1
+          }
+          if ($r.pixel_diff.changed_pixels -le 0 -or -not $r.pixel_diff.valid) {
+            Write-Host "::error file=YamaEditor/Console/ConsolePixelGate.cs,line=1::Console live pixel diff gate failed"
+            exit 1
+          }
+          if ($r.command_history -le 0 -or $r.distinct_pixel_hashes -lt 2) {
+            Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Console live history/pixel-variety gate failed"
+            exit 1
+          }
+          Write-Host ("Console live determinism: replay={0} pixel_diff={1}px history={2} hashes={3}" -f `
+            $r.replay_hash_match, $r.pixel_diff.changed_pixels, $r.command_history, $r.distinct_pixel_hashes)
           Write-Host "Console live platform-event artifacts verified"
       - name: Test (xUnit suite, regression gate)
         shell: pwsh

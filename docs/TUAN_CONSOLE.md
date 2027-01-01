@@ -108,5 +108,34 @@ r23/r24 的交互证据仍来自无头自检与 PPM 离屏出图。r25 把 `IUIW
 平台层接法：把 stdout/文件里的 PNG 或 RGBA8 贴到窗口纹理，把窗口原始事件
 按上述协议写回即可 —— 这一步不需要改 YamaUI 框架本身。
 
+## 操作手感与录像确定性（r26）
+
+**控制台手感**（全部走 `UIInputRouter.KeyDown` 冒泡 → 根元素 handler →
+`UICommandRegistry`，不改 YamaUI 框架）：
+
+- `Enter` 提交（`UITextBox.Submitted`）、`Up`/`Down` 回溯命令历史（到头保持边界不循环）
+- `F1` 补全：以最后一个 token 为前缀，在 13 个子命令 + 7 个 bridge action +
+  4 个长选项里找候选，取最长公共前缀；候选为空原样返回，不猜意图
+- `Escape` 清空；点击输出日志里的 `$ tuan yama ...` 行回填输入框，不触发执行
+- 事件协议新增显式键名：`{"type":"key","key":"F1"}` / `"Up"` / `"Down"`，
+  由 `Enum.TryParse<UIKey>` 解析，未知键 fail-closed；`char` 路径仍走
+  `UIPlatformEventAdapter.MapKey`，两条路并存
+
+**录像确定性契约**（`ConsolePixelGate`）：
+
+- 同一份事件脚本重放两次，逐帧 `FNV-1a` 像素哈希序列必须**完全相同**，
+  同时比对 dispatch 数、物理 tick、命令历史与补全状态；失配时 `FirstMismatch`
+  直接报出第几帧两个哈希值。硬编码基线不跨机器，与
+  `YrPhysicsPipeline.Snapshot` 的「位级确定性」口径一致。
+- 首末帧做 RGBA8 逐像素差分，给出 `changed_pixels` 与变化包围盒 `bbox`，
+  并断言包围盒宽度小于屏宽 —— 证明变化是局部界面重绘而非整屏噪声。
+- `Build()` 每次重置全部静态面（历史/补全/帧/结果），这是双跑一致的前提。
+
+**CI**：`build.yml` 的 console-live 门禁读 `yama_console_live.json`，断言
+`replay_hash_match` / `replay_dispatch_match` / `replay_tick_match`、
+`pixel_diff.changed_pixels > 0`、`command_history > 0`、
+`distinct_pixel_hashes >= 2`。`ConsoleSmoke` 另用真实 KeyDown 事件验证
+F1 补全、Up/Down 历史与输出行回填。
+
 凭证口径与 Tuan CLI 一致：`read_only` + fail-closed，状态栏只显示环境变量是否
 存在，绝不显示 token 明文。

@@ -130,7 +130,36 @@ namespace YamaEditor.TuanConsole
             var badAct = TuanConsoleShell.Execute("invoke --action nope");
             Check(!badAct.Ok && badAct.Detail.Contains("unknown action"), "unknown action fail-closed");
 
-            // ⑧ 真实控件交互：Copy JSON 走剪贴板宿主、Tab 走焦点链
+            // ⑧ 控制台操作手感：F1 补全、Up 历史、输出点击回填
+            int historyBefore = TuanConsoleShell.LastHistory.Count;
+            Click(app, TuanConsoleShell.LastInput.Bounds.Center);
+            TuanConsoleShell.LastInput.Text = "snap";
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F1 });
+            Check(TuanConsoleShell.LastInput.Text == "snapshot", "F1 completed 'snap' to real token");
+            Check(TuanConsoleShell.LastCompletion.Contains("snapshot"), "completion candidates exposed");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Enter });
+            Check(TuanConsoleShell.LastHistory.Count == historyBefore + 1 &&
+                  TuanConsoleShell.LastHistory[TuanConsoleShell.LastHistory.Count - 1] == "snapshot",
+                  "executed command recorded in history");
+            TuanConsoleShell.LastInput.Text = "";
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Up });
+            Check(TuanConsoleShell.LastInput.Text == "snapshot", "Up recalled command history");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Down });
+            Check(TuanConsoleShell.LastInput.Text.Length == 0, "Down past newest cleared input");
+            int dollar = -1;
+            for (int i = 0; i < output.Count; i++)
+                if (output.Items[i].StartsWith("$ tuan yama ", StringComparison.Ordinal)) { dollar = i; break; }
+            Check(dollar >= 0, "output log contains replayable command line");
+            if (dollar >= 0)
+            {
+                TuanConsoleShell.LastInput.Text = "";
+                output.SelectedIndex = dollar;   // UIListBox.Select → SelectionChanged 事件链
+                Check(TuanConsoleShell.LastInput.Text == output.Items[dollar].Substring("$ tuan yama ".Length),
+                      "clicking command line refilled input from output log");
+            }
+            app.Input.Advance(0.5);
+
+            // ⑨ 真实控件交互：Copy JSON 走剪贴板宿主、Tab 走焦点链
             Click(app, TuanConsoleShell.LastCopyButton.Bounds.Center);
             Check(host.Clipboard.Contains("\"ok\"") && host.Clipboard.Contains("\"action\""),
                   "Copy JSON button wrote structured result to clipboard host");
@@ -140,7 +169,7 @@ namespace YamaEditor.TuanConsole
             Check(TuanConsoleShell.LastEvidence.Text.Contains("frame_changed="),
                   "interaction evidence label reflects frame diff");
 
-            // ⑨ UI 帧差分：交互确实改变了界面命令流
+            // ⑩ UI 帧差分：交互确实改变了界面命令流
             app.Tick(1.0 / 60.0);
             string frameAfter = UIFrameReplay.Capture(app.RecordOnly(host.ClientSize));
             var diff = UIFrameReplay.Diff(frameBefore, frameAfter);
