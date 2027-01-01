@@ -17,9 +17,11 @@ namespace YamaEditor.TuanConsole
         public int Button;
         public bool Down;              // pointer 的 down/up；move 时 Down=false 且带 Phase
         public string Phase = "";      // down | up | move
+        public bool Shift, Control, Alt, Meta;  // 修饰键随手势冒泡（Shift+拖拽 = 相机平移）
         public string Char = "";       // key 的原始键码字符（经 UIPlatformEventAdapter.MapKey）
         public string Key = "";        // 显式 UIKey 名（Up / Down / F1 ...），绕过 char 映射
         public string Text = "";       // text 事件的输入串
+        public string Tag = "";        // 录像标记：定位关键帧做像素区域取证，不参与路由
         public double Dt = 1.0 / 60.0;
 
         public static PipeEvent Parse(string line)
@@ -34,12 +36,17 @@ namespace YamaEditor.TuanConsole
                 e.Char = Str(t, "char");
                 e.Key = Str(t, "key");
                 e.Text = Str(t, "text");
+                e.Tag = Str(t, "tag");
                 e.X = Num(t, "x", 0f);
                 e.Y = Num(t, "y", 0f);
                 e.Dx = Num(t, "dx", 0f);
                 e.Dy = Num(t, "dy", 0f);
                 e.Button = (int)Num(t, "button", 0f);
                 e.Down = e.Phase == "down" || Bool(t, "down");
+                e.Shift = Bool(t, "shift");
+                e.Control = Bool(t, "control");
+                e.Alt = Bool(t, "alt");
+                e.Meta = Bool(t, "meta");
                 e.Dt = Num(t, "dt", 1.0f / 60.0f);
                 if (e.Type.Length == 0) throw new JsonException("missing type");
                 return e;
@@ -104,7 +111,7 @@ namespace YamaEditor.TuanConsole
             {
                 case "pointer":
                 {
-                    var p = _adapter.ToPointer(e.X, e.Y, e.Button, false, false, false, false);
+                    var p = _adapter.ToPointer(e.X, e.Y, e.Button, e.Alt, e.Control, e.Shift, e.Meta);
                     string phase = e.Phase.Length > 0 ? e.Phase : (e.Down ? "down" : "move");
                     if (phase == "down") app.Input.PointerDown(p);
                     else if (phase == "up")

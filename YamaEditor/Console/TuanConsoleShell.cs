@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using YamaModel.Core;
 using YamaUI.Controls;
 using YamaUI.Core;
 using YamaUI.Layout;
@@ -24,6 +25,7 @@ namespace YamaEditor.TuanConsole
         public static UILabel LastEvidence { get; private set; }
         public static UIListBox LastActionList { get; private set; }
         public static UIButton LastCopyButton { get; private set; }
+        public static UIButton LastResetViewButton { get; private set; }
         public static UICommandRegistry LastCommands { get; private set; }
         public static UI3DViewport LastViewport { get; private set; }
         public static Dictionary<string, UIButton> LastButtons { get; private set; }
@@ -142,6 +144,10 @@ namespace YamaEditor.TuanConsole
             left.Add(actions);
             left.Add(new UILabel("Enter run | Up/Down history") { Theme = theme });
             left.Add(new UILabel("F1 complete | Esc clear") { Theme = theme });
+            left.Add(new UILabel("Viewport: drag orbit / Shift pan") { Theme = theme });
+            left.Add(new UILabel("wheel zoom / F reset") { Theme = theme });
+            var resetView = new UIButton("Reset view") { Theme = theme, Width = 160f };
+            left.Add(resetView);
             left.Add(new UILabel("3D viewport: YamaUI/UI3DViewport") { Theme = theme });
             UIDockLayout.SetDock(left, UIDock.Left);
             root.Add(left);
@@ -169,9 +175,18 @@ namespace YamaEditor.TuanConsole
             commands.Register("Console.RunInput", null, () => Execute(input.Text));
             commands.Register("Console.CopyJson", null,
                 () => { if (host != null) host.SetClipboardText(LastResultJson); });
+            // 与 UI3DViewport.OnKey 的 F 复位同一组常量，按钮/快捷键两条路径结果一致
+            commands.Register("Console.ResetView", null, () =>
+            {
+                viewport.Camera.Yaw = 0.7; viewport.Camera.Pitch = 0.45;
+                viewport.Camera.Distance = 8.0; viewport.Camera.Target = YMVector3.Zero;
+                viewport.InvalidateRender();
+                status.Text = "view reset | " + ConsoleCameraGate.Capture(viewport).Describe();
+            });
 
             run.Command += () => commands.TryExecute("Console.RunInput");
             copy.Command += () => commands.TryExecute("Console.CopyJson");
+            resetView.Command += () => commands.TryExecute("Console.ResetView");
             clear.Command += () => { output.ClearItems(); status.Text = "output cleared"; };
             input.TextChanged += t => tokenLabel.Text = "tok: [" + string.Join(" ", (t ?? "").Split(' ')) + "]";
             // Enter 由 UITextBox 自身消费并通过 Submitted 事件提交，命令流仍走注册表
@@ -212,6 +227,7 @@ namespace YamaEditor.TuanConsole
             LastEvidence = evidence;
             LastActionList = actions;
             LastCopyButton = copy;
+            LastResetViewButton = resetView;
             LastCommands = commands;
             LastViewport = viewport;
             LastButtons = buttons;
@@ -325,7 +341,8 @@ namespace YamaEditor.TuanConsole
                     LastEvidence.Text = "frame_changed=" + LastFrameChanged +
                                         " | ui_commands=" + list.Count +
                                         " | dispatch=" + LastDispatcher.DispatchCount +
-                                        " | tick=" + LastDispatcher.Pipeline.Tick;
+                                        " | tick=" + LastDispatcher.Pipeline.Tick +
+                                        " | cam=" + ConsoleCameraGate.Capture(LastViewport).Describe();
             }
             return result;
         }

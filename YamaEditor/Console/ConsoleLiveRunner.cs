@@ -10,10 +10,12 @@ namespace YamaEditor.TuanConsole
 {
     /// <summary>
     /// 平台事件循环运行器：逐条消费平台原始事件 → UIPlatformEventAdapter →
-    /// UIInputRouter → UICommandRegistry → ConsoleDispatcher → 引擎 → 每帧 RGBA8 → PNG。
+    /// UIInputRouter → UIGestureRecognizer → 控件 / UICommandRegistry →
+    /// ConsoleDispatcher → 引擎 → 每帧 RGBA8 → PNG。
     ///
-    /// r26：同一份事件脚本重放两次，逐帧像素哈希序列必须完全相同（确定性回归契约），
-    /// 并对首末帧做像素级差分包围盒，证明变化是局部界面重绘。
+    /// r27：3D 视口进入真实交互链（拖拽 Orbit、Shift+拖拽 Pan、滚轮 Zoom、F/按钮复位），
+    /// 相机双精度状态逐帧进报告，并用视口矩形做区域像素取证。
+    /// 全链仍满足同脚本双跑逐帧像素哈希序列完全相同。
     /// </summary>
     public static class ConsoleLiveRunner
     {
@@ -28,7 +30,14 @@ namespace YamaEditor.TuanConsole
         {
             var d = new Dictionary<string, object>();
             d["type"] = e.Type;
-            if (e.Type == "pointer") { d["phase"] = e.Phase; d["x"] = e.X; d["y"] = e.Y; d["button"] = e.Button; }
+            if (e.Type == "pointer")
+            {
+                d["phase"] = e.Phase; d["x"] = e.X; d["y"] = e.Y; d["button"] = e.Button;
+                if (e.Shift) d["shift"] = true;
+                if (e.Control) d["control"] = true;
+                if (e.Alt) d["alt"] = true;
+                if (e.Meta) d["meta"] = true;
+            }
             if (e.Type == "key")
             {
                 if (e.Key.Length > 0) d["key"] = e.Key; else d["char"] = e.Char;
@@ -36,23 +45,26 @@ namespace YamaEditor.TuanConsole
             if (e.Type == "text") d["text"] = e.Text;
             if (e.Type == "wheel") { d["x"] = e.X; d["y"] = e.Y; d["dx"] = e.Dx; d["dy"] = e.Dy; }
             if (e.Type == "idle") d["dt"] = e.Dt;
+            if (e.Tag.Length > 0) d["tag"] = e.Tag;
             return JsonSerializer.Serialize(d);
         }
 
-        private static PipeEvent P(string phase, UIPoint p)
+        private static PipeEvent P(string phase, UIPoint p, bool shift = false, string tag = "")
         {
-            return new PipeEvent { Type = "pointer", Phase = phase, X = p.X, Y = p.Y };
+            return new PipeEvent { Type = "pointer", Phase = phase, X = p.X, Y = p.Y, Shift = shift, Tag = tag };
         }
 
-        /// <summary>用户视角的一整套真实鼠标/键盘操作，不直接调任何 dispatcher 方法。</summary>
+        /// <summary>用户视角的一整套真实鼠标/键盘操作，不直接调任何 dispatcher / camera 方法。</summary>
         private static List<PipeEvent> DemoEvents()
         {
             var b = TuanConsoleShell.LastButtons;
             var input = TuanConsoleShell.LastInput;
             var actions = TuanConsoleShell.LastActionList;
+            var vp = TuanConsoleShell.LastViewport.Bounds.Center;
             var ev = new List<PipeEvent>();
             void Click(UIPoint p) { ev.Add(P("move", p)); ev.Add(P("down", p)); ev.Add(P("up", p)); }
 
+            // ── 控制台命令链 ──
             Click(b["smoke"].Bounds.Center);                       // 工具栏按钮 → 物理 60 tick
             Click(input.Bounds.Center);                            // 聚焦输入框
             ev.Add(new PipeEvent { Type = "text", Text = "snap" });
@@ -67,6 +79,21 @@ namespace YamaEditor.TuanConsole
             Click(actions.Bounds.Center.Offset(0f, 10f));          // 选中 action 列表首项 → 自动填命令
             Click(input.Bounds.Center);                            // 焦点回到输入框再提交
             ev.Add(new PipeEvent { Type = "key", Char = "\r" });  // Enter → Submitted → dispatch
+
+            // ── 3D 视口交互链（真实 Drag 手势，不直接碰 Camera）──
+            Click(vp);                                             // 点击视口取得焦点（F 键复位前提）
+            ev.Add(P("down", vp, false, "orbit-start"));
+            ev.Add(P("move", vp.Offset(30f, 12f)));
+            ev.Add(P("move", vp.Offset(65f, 28f), false, "orbit-end"));
+            ev.Add(P("up", vp.Offset(65f, 28f)));
+            ev.Add(P("down", vp, true, "pan-start"));
+            ev.Add(P("move", vp.Offset(28f, 0f), true));
+            ev.Add(P("move", vp.Offset(55f, 14f), true, "pan-end"));
+            ev.Add(P("up", vp.Offset(55f, 14f), true));
+            ev.Add(new PipeEvent { Type = "wheel", X = vp.X, Y = vp.Y, Dy = 1f, Tag = "zoom" });
+            ev.Add(new PipeEvent { Type = "wheel", X = vp.X, Y = vp.Y, Dy = -1f });
+            ev.Add(new PipeEvent { Type = "key", Key = "F", Tag = "key-reset" });   // 焦点在视口 → OnKey
+            Click(TuanConsoleShell.LastResetViewButton.Bounds.Center); // 命令注册表复位路径
             return ev;
         }
 
@@ -76,9 +103,12 @@ namespace YamaEditor.TuanConsole
             public UIApp App;
             public ConsoleDispatcher Disp;
             public readonly List<uint> Hashes = new List<uint>();
+            public readonly List<CameraSnapshot> Cameras = new List<CameraSnapshot>();
             public readonly List<Dictionary<string, object>> Frames = new List<Dictionary<string, object>>();
             public readonly List<string> PngPaths = new List<string>();
+            public readonly Dictionary<string, byte[]> KeyPixels = new Dictionary<string, byte[]>();
             public byte[] FirstPixels, LastPixels;
+            public UIRect Viewport;
             public int Width, Height;
             public int Rejected;
             public int HistoryCount;
@@ -87,7 +117,7 @@ namespace YamaEditor.TuanConsole
             public long TickStart, TickEnd;
         }
 
-        /// <summary>一次干净会话：Build 重置全部静态面，逐事件渲染并采集像素证据。</summary>
+        /// <summary>一次干净会话：Build 重置全部静态面，逐事件渲染并采集像素/相机证据。</summary>
         private static Session RunSession(List<PipeEvent> events, bool writePng, string prefix)
         {
             var host = new PipeWindowHost { ClientSize = new UISize(1280f, 800f), DpiScale = 1f };
@@ -100,14 +130,21 @@ namespace YamaEditor.TuanConsole
             s.Height = host.Backend.Height;
             s.DispatchStart = disp.DispatchCount;
             s.TickStart = disp.Pipeline.Tick;
+            s.Viewport = TuanConsoleShell.LastViewport.Bounds;
             s.FirstPixels = (byte[])host.Backend.Pixels.Clone();
 
             for (int i = 0; i < events.Count; i++)
             {
-                if (!host.Apply(app, events[i])) s.Rejected++;
+                var ev = events[i];
+                if (!host.Apply(app, ev)) s.Rejected++;
                 app.Tick(1.0 / 60.0);
+                // 关键帧取"该事件渲染完成之后"的像素，tag 语义与 camera 快照一致
+                if (ev.Tag.Length > 0 && writePng)
+                    s.KeyPixels[ev.Tag] = (byte[])host.Backend.Pixels.Clone();
                 uint hash = PipeWindowHost.PixelHash(host.Backend.Pixels);
                 s.Hashes.Add(hash);
+                var cam = ConsoleCameraGate.Capture(TuanConsoleShell.LastViewport);
+                s.Cameras.Add(cam);
 
                 string png = "";
                 int bytes = 0;
@@ -119,12 +156,14 @@ namespace YamaEditor.TuanConsole
                 }
                 var frame = new Dictionary<string, object>();
                 frame["frame"] = i + 1;
-                frame["event"] = events[i].Type +
-                    (events[i].Key.Length > 0 ? ":" + events[i].Key : "") +
-                    (events[i].Phase.Length > 0 ? ":" + events[i].Phase : "");
+                frame["event"] = ev.Type +
+                    (ev.Key.Length > 0 ? ":" + ev.Key : "") +
+                    (ev.Phase.Length > 0 ? ":" + ev.Phase : "") +
+                    (ev.Tag.Length > 0 ? "@" + ev.Tag : "");
                 frame["dispatch"] = disp.DispatchCount;
                 frame["tick"] = disp.Pipeline.Tick;
                 frame["pixel_hash"] = "0x" + hash.ToString("X8");
+                frame["camera"] = cam.ToReport();
                 frame["ui_commands"] = app.RenderList.Count;
                 frame["png"] = png;
                 frame["png_bytes"] = bytes;
@@ -170,16 +209,18 @@ namespace YamaEditor.TuanConsole
                 var e = PipeEvent.Parse(line);
                 if (e != null) events.Add(e);
             }
-            Check(events.Count >= 12, "platform event script has real interaction (" + events.Count + " events)");
+            Check(events.Count >= 20, "platform event script has real interaction (" + events.Count + " events)");
 
-            // ① 主会话：逐帧出 PNG
+            // ① 主会话：逐帧出 PNG + 关键帧像素克隆
             var a = RunSession(events, true, "yama_console_live_");
-            // ② 重放会话：同一脚本，不出 PNG，只比对像素哈希序列
+            // ② 重放会话：同一脚本，不出 PNG，只比对哈希与相机序列
             var b = RunSession(events, false, "");
 
             Check(a.Rejected == 0 && b.Rejected == 0, "no event rejected by fail-closed adapter");
             Check(ConsolePixelGate.SameSequence(a.Hashes, b.Hashes),
                   "replay hash sequence identical: " + ConsolePixelGate.FirstMismatch(a.Hashes, b.Hashes));
+            Check(ConsoleCameraGate.SameSequence(a.Cameras, b.Cameras),
+                  "replay camera sequence identical: " + ConsoleCameraGate.FirstMismatch(a.Cameras, b.Cameras));
             Check(a.DispatchEnd - a.DispatchStart == b.DispatchEnd - b.DispatchStart,
                   "replay dispatch count identical");
             Check(a.TickEnd == b.TickEnd, "replay physics tick identical");
@@ -192,7 +233,42 @@ namespace YamaEditor.TuanConsole
             Check(distinct.Count >= 2, "frame pixels actually changed across interaction (" + distinct.Count + " distinct hashes)");
             Check(a.Host.Clipboard.Length > 0, "clipboard host received Copy JSON result");
 
-            // 像素级差分：首末帧局部重绘证据
+            // ── 3D 视口交互的证据 ──
+            CameraSnapshot Find(string tag)
+            {
+                for (int i = 0; i < events.Count; i++) if (events[i].Tag == tag) return a.Cameras[i];
+                return new CameraSnapshot();
+            }
+            var orbitStart = Find("orbit-start");
+            var orbitEnd = Find("orbit-end");
+            var panEnd = Find("pan-end");
+            var zoom = Find("zoom");
+            var keyReset = Find("key-reset");
+            var finalCam = a.Cameras[a.Cameras.Count - 1];
+            Check(orbitEnd.Yaw != orbitStart.Yaw && orbitEnd.Pitch != orbitStart.Pitch,
+                  "drag orbit changed camera yaw/pitch");
+            Check(panEnd.TargetX != orbitEnd.TargetX || panEnd.TargetY != orbitEnd.TargetY ||
+                  panEnd.TargetZ != orbitEnd.TargetZ,
+                  "Shift+drag pan changed camera target");
+            Check(zoom.Distance != panEnd.Distance, "wheel zoom changed camera distance");
+            bool resetOk = Math.Abs(keyReset.Yaw - 0.7) < 1e-12 && Math.Abs(keyReset.Pitch - 0.45) < 1e-12 &&
+                           Math.Abs(keyReset.Distance - 8.0) < 1e-12 &&
+                           keyReset.TargetX == 0 && keyReset.TargetY == 0 && keyReset.TargetZ == 0;
+            Check(resetOk, "F key reset camera to canonical state");
+            Check(finalCam.Same(keyReset), "Reset view button matches F-key path");
+            Check(orbitEnd.TriangleCount > 0, "viewport rendered real triangles (" + orbitEnd.TriangleCount + ")");
+
+            // 视口矩形内的局部重绘取证：orbit 前后只有视口自己变了
+            var inside = ConsolePixelGate.DiffRegion(a.KeyPixels["orbit-start"], a.KeyPixels["orbit-end"],
+                a.Width, a.Height, a.Viewport, true);
+            var outside = ConsolePixelGate.DiffRegion(a.KeyPixels["orbit-start"], a.KeyPixels["orbit-end"],
+                a.Width, a.Height, a.Viewport, false);
+            Check(inside.Valid && inside.ChangedPixels > 0, "viewport region repainted: " + inside);
+            Check(outside.ChangedPixels * 10 < inside.ChangedPixels,
+                  "repaint localized to viewport (outside=" + outside.ChangedPixels +
+                  " vs inside=" + inside.ChangedPixels + ")");
+
+            // 首末帧整体差分包围盒
             var region = ConsolePixelGate.Diff(a.FirstPixels, a.LastPixels, a.Width, a.Height);
             Check(region.Valid && region.ChangedPixels > 0, "pixel diff valid: " + region);
             Check(region.MaxX - region.MinX < a.Width, "changed region is a sub-rectangle, not whole-screen noise");
@@ -204,7 +280,7 @@ namespace YamaEditor.TuanConsole
                 if (PipeWindowHost.VerifyPng(p, out detail)) pngOk++;
                 else System.Console.WriteLine("  [png invalid] " + p + " :: " + detail);
             }
-            Check(pngOk == a.PngPaths.Count && a.PngPaths.Count >= 12,
+            Check(pngOk == a.PngPaths.Count && a.PngPaths.Count >= 20,
                   "every live frame produced a valid PNG (" + pngOk + "/" + a.PngPaths.Count + ")");
 
             string finalPng = "yama_console_live_final.png";
@@ -221,9 +297,23 @@ namespace YamaEditor.TuanConsole
             report["frames"] = a.Frames;
             report["hash_sequence"] = hashes;
             report["replay_hash_match"] = ConsolePixelGate.SameSequence(a.Hashes, b.Hashes);
+            report["replay_camera_match"] = ConsoleCameraGate.SameSequence(a.Cameras, b.Cameras);
             report["replay_dispatch_match"] = a.DispatchEnd - a.DispatchStart == b.DispatchEnd - b.DispatchStart;
             report["replay_tick_match"] = a.TickEnd == b.TickEnd;
             report["pixel_diff"] = ConsolePixelGate.ToReport(region);
+            report["viewport_rect"] = new float[] { a.Viewport.X, a.Viewport.Y, a.Viewport.Width, a.Viewport.Height };
+            var vd = new Dictionary<string, object>();
+            vd["inside"] = ConsolePixelGate.ToReport(inside);
+            vd["outside"] = ConsolePixelGate.ToReport(outside);
+            vd["localized"] = outside.ChangedPixels * 10 < inside.ChangedPixels;
+            report["viewport_diff"] = vd;
+            report["camera_final"] = finalCam.ToReport();
+            report["camera_triangles"] = orbitEnd.TriangleCount;
+            report["camera_orbit"] = orbitEnd.Yaw != orbitStart.Yaw && orbitEnd.Pitch != orbitStart.Pitch;
+            report["camera_pan"] = panEnd.TargetX != orbitEnd.TargetX || panEnd.TargetY != orbitEnd.TargetY ||
+                                  panEnd.TargetZ != orbitEnd.TargetZ;
+            report["camera_zoom"] = zoom.Distance != panEnd.Distance;
+            report["camera_reset"] = resetOk && finalCam.Same(keyReset);
             report["distinct_pixel_hashes"] = distinct.Count;
             report["command_history"] = a.HistoryCount;
             report["completion"] = a.Completion;
@@ -245,9 +335,13 @@ namespace YamaEditor.TuanConsole
             System.Console.WriteLine("Yama Console live: " + events.Count + " platform events / " +
                 a.Frames.Count + " rendered frames / " + distinct.Count + " distinct pixel hashes / " +
                 (a.DispatchEnd - a.DispatchStart) + " dispatches / tick=" + a.TickEnd);
-            System.Console.WriteLine("replay: hash_sequence=" + report["replay_hash_match"] +
-                " dispatch=" + report["replay_dispatch_match"] + " tick=" + report["replay_tick_match"] +
-                " | pixel_diff=" + region);
+            System.Console.WriteLine("replay: hash=" + report["replay_hash_match"] +
+                " camera=" + report["replay_camera_match"] + " dispatch=" + report["replay_dispatch_match"] +
+                " tick=" + report["replay_tick_match"]);
+            System.Console.WriteLine("viewport: orbit=" + report["camera_orbit"] + " pan=" + report["camera_pan"] +
+                " zoom=" + report["camera_zoom"] + " reset=" + report["camera_reset"] +
+                " tris=" + orbitEnd.TriangleCount + " | local repaint " + inside.ChangedPixels +
+                "px inside / " + outside.ChangedPixels + "px outside");
             System.Console.WriteLine("files: " + eventsPath + ", yama_console_live.json, " +
                 finalPng + ", " + a.PngPaths.Count + " per-frame PNGs");
             System.Console.WriteLine("console-live failures=" + _fails);
