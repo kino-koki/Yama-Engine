@@ -7,8 +7,9 @@ using YamaUI.Rendering;
 namespace YamaEditor.TuanConsole
 {
     /// <summary>
-    /// 云端可复现的交互自检：所有操作都通过 UIInputRouter 的真实指针/键盘事件完成，
-    /// 不直接调 dispatcher 方法；每一步断言引擎状态、输出日志与 UI 帧确实发生变化。
+    /// 云端可复现的交互自检：所有操作都通过 UIPlatformEventAdapter / UIInputRouter 的
+    /// 真实指针、键码与文本事件完成，不直接调 dispatcher 方法；
+    /// 每一步断言引擎状态、输出日志、命令流与 UI 帧确实发生变化。
     /// 由 build.yml 的 "Tuan Console UI interaction smoke" 步骤在三平台执行。
     /// </summary>
     public static class ConsoleSmoke
@@ -20,9 +21,11 @@ namespace YamaEditor.TuanConsole
             if (!ok) { _fails++; System.Console.WriteLine("  [FAIL] " + what); }
         }
 
-        private static void Click(UIApp app, UIPoint p)
+        private static void Click(UIApp app, UIPoint p, UIPlatformEventAdapter adapter = null)
         {
-            var e = new UIPointerEventArgs { Position = p, PointerId = 1, Button = 0 };
+            var e = adapter == null
+                ? new UIPointerEventArgs { Position = p, PointerId = 1, Button = 0 }
+                : adapter.ToPointer(p.X, p.Y, 0, false, false, false, false);
             app.Input.PointerMove(e);
             app.Input.PointerDown(e);
             app.Input.PointerUp(e);
@@ -33,6 +36,7 @@ namespace YamaEditor.TuanConsole
         {
             _fails = 0;
             var host = new UIHeadlessHost { ClientSize = new UISize(1280f, 800f) };
+            var adapter = new UIPlatformEventAdapter { DpiScale = 1f };
             var app = new UIApp(TuanConsoleShell.Build(host), host);
             TuanConsoleShell.Attach(app, host);
             app.Tick(1.0 / 60.0);
@@ -42,9 +46,11 @@ namespace YamaEditor.TuanConsole
             var input = TuanConsoleShell.LastInput;
             Check(disp != null && output != null && input != null, "console shell built");
             Check(TuanConsoleShell.LastButtons.Count == 13, "13 token buttons wired");
+            Check(TuanConsoleShell.LastActionList.Count == 7, "7 action list entries wired");
 
             var parity = TuanContract.Verify();
             Check(parity.Ok, "Tuan CLI contract parity: " + parity.Detail);
+            Check(parity.Intents == 13, "INTENTS 13/13 与 contract.json mcp_tools 同源");
 
             string frameBefore = UIFrameReplay.Capture(app.RecordOnly(host.ClientSize));
             Check(frameBefore.Length > 100, "initial UI frame captured");
@@ -54,35 +60,69 @@ namespace YamaEditor.TuanConsole
             long tick0 = disp.Pipeline.Tick;
             int out0 = output.Count;
             var smokeButton = TuanConsoleShell.LastButtons["smoke"];
-            Click(app, smokeButton.Bounds.Center);
+            Click(app, smokeButton.Bounds.Center, adapter);
             Check(disp.DispatchCount == dispatch0 + 1, "pointer click dispatched one token");
             Check(disp.Pipeline.Tick == tick0 + 60, "smoke button stepped physics 60 ticks");
             Check(output.Count > out0, "pointer click appended engine output");
 
-            // ② 真实键盘输入 → 文本框 → Enter → token 解析 → dispatcher
+            // ② 平台键码映射 → 文本框 → Enter(Submitted) → token 解析 → dispatcher
+            Check(adapter.MapKey('\r') == UIKey.Enter, "UIPlatformEventAdapter 键码映射接入路由器");
             Click(app, input.Bounds.Center);
             input.Text = "";
-            app.Input.TextInput(new UITextEventArgs { Text = "snapshot" });
+            app.Input.TextInput(adapter.ToText("snapshot"));
             Check(input.Text == "snapshot", "TextInput routed into UITextBox");
-            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Enter });
+            app.Input.KeyDown(adapter.ToKey('\r', false, false, false, false));
             Check(disp.DispatchCount == dispatch0 + 2, "Enter key dispatched typed token");
             Check(TuanConsoleShell.LastResultJson.Contains("fnv1a"),
                   "keyboard token reached YrPhysicsPipeline.Snapshot");
+            Check(disp.LastSnapshotTick >= 0, "snapshot tick exposed for rollback button");
             app.Input.Advance(0.5);
 
-            // ③ 13 个 token 全部接线可用（与 Tuan CLI 子命令逐一对应）
+            // ③ 13 个 token 全部接线可用（rollback 接上一次 snapshot 的真实 tick）
             int wired = 0;
             foreach (var tok in TuanTokenLexer.Subcommands)
             {
-                var r = TuanConsoleShell.Execute(tok == "smoke" ? "smoke --frames 8" : tok);
+                string cmd = tok == "smoke" ? "smoke --frames 8"
+                           : tok == "rollback" ? "rollback --tick " + disp.LastSnapshotTick : tok;
+                var r = TuanConsoleShell.Execute(cmd);
                 if (r.Ok) wired++;
                 else System.Console.WriteLine("  [token not ok] " + tok + " :: " + r.Detail);
             }
-            // rollback 目标 tick 需先 snapshot 才存在，属于预期 fail-closed
-            Check(wired >= 12, "tokens wired to real engine (" + wired + "/13, rollback may fail-closed)");
+            Check(wired == 13, "13/13 tokens wired to real engine (" + wired + "/13)");
             Check(disp.Pipeline.Tick > tick0 + 60, "physics tick advanced across interaction");
 
-            // ④ invoke 通用委派与 fail-closed 边界
+            // ④ snapshot → rollback 按钮闭环：点按钮即可回滚到上次快照
+            long beforeStep = disp.Pipeline.Tick;
+            TuanConsoleShell.Execute("smoke --frames 5");
+            Check(disp.Pipeline.Tick == beforeStep + 5, "rollback pre-step advanced 5 ticks");
+            Click(app, TuanConsoleShell.LastButtons["rollback"].Bounds.Center);
+            Check(disp.Pipeline.Tick == disp.LastSnapshotTick, "rollback button rewound to snapshot tick");
+            Check(TuanConsoleShell.LastResultJson.Contains("restored=True"),
+                  "rollback button produced real RewindTo success");
+
+            // ⑤ 7 个 yama_bridge action 逐一真实落点（不再默认兜底 capabilities）
+            int actionsOk = 0;
+            foreach (var act in TuanTokenLexer.Actions)
+            {
+                string cmd = "invoke --action " + act;
+                if (act == "command_intent")
+                    cmd += " --params {\"tool\":\"yama_capabilities\"}";
+                var r = TuanConsoleShell.Execute(cmd);
+                if (r.Ok && r.Source.Contains("yama_bridge.invoke(" + act + ")")) actionsOk++;
+                else System.Console.WriteLine("  [action not ok] " + act + " :: " + r.Detail);
+            }
+            Check(actionsOk == 7, "7/7 bridge actions landed on real implementations");
+
+            // ⑥ --params 真正参与求值：与 yama_bridge._command_intent 同口径
+            var intent = TuanConsoleShell.Execute(
+                "invoke --action command_intent --params {\"tool\":\"yama_smoke\",\"arguments\":{\"frames\":17}}");
+            Check(intent.Ok && intent.Detail.Contains("smoke 17"),
+                  "--params drives command_intent (frames=17)");
+            var badTool = TuanConsoleShell.Execute(
+                "invoke --action command_intent --params {\"tool\":\"nope\"}");
+            Check(!badTool.Ok && badTool.Detail.Contains("unknown tool"), "unknown tool fail-closed");
+
+            // ⑦ invoke 委派与两类 fail-closed 边界
             var inv = TuanConsoleShell.Execute("invoke --action sota_status");
             Check(inv.Ok && inv.Detail.Contains("NOT SOTA"), "invoke delegates like yama_bridge.invoke");
             var bad = TuanConsoleShell.Execute("bogus --x 1");
@@ -90,7 +130,17 @@ namespace YamaEditor.TuanConsole
             var badAct = TuanConsoleShell.Execute("invoke --action nope");
             Check(!badAct.Ok && badAct.Detail.Contains("unknown action"), "unknown action fail-closed");
 
-            // ⑤ UI 帧差分：交互确实改变了界面命令流
+            // ⑧ 真实控件交互：Copy JSON 走剪贴板宿主、Tab 走焦点链
+            Click(app, TuanConsoleShell.LastCopyButton.Bounds.Center);
+            Check(host.Clipboard.Contains("\"ok\"") && host.Clipboard.Contains("\"action\""),
+                  "Copy JSON button wrote structured result to clipboard host");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Tab });
+            Check(app.Focus.Focused != null && app.Focus.Focused.Focusable,
+                  "Tab moved focus through YamaUI focus chain");
+            Check(TuanConsoleShell.LastEvidence.Text.Contains("frame_changed="),
+                  "interaction evidence label reflects frame diff");
+
+            // ⑨ UI 帧差分：交互确实改变了界面命令流
             app.Tick(1.0 / 60.0);
             string frameAfter = UIFrameReplay.Capture(app.RecordOnly(host.ClientSize));
             var diff = UIFrameReplay.Diff(frameBefore, frameAfter);
@@ -104,7 +154,7 @@ namespace YamaEditor.TuanConsole
             File.WriteAllBytes("yama_console_shell.ppm", host.Backend.ToPpm());
             File.WriteAllText("yama_console_result.json", TuanConsoleShell.LastResultJson);
 
-            System.Console.WriteLine("Yama Console ready: 13 tokens / " + disp.DispatchCount +
+            System.Console.WriteLine("Yama Console ready: 13 tokens / 7 actions / " + disp.DispatchCount +
                 " dispatches / tick=" + disp.Pipeline.Tick + " / " +
                 UIFrameReplay.Describe(frameAfter));
             System.Console.WriteLine("files: yama_console_frame.json, yama_console_frame.ppm, " +

@@ -21,6 +21,9 @@ namespace YamaEditor.TuanConsole
         public static UITextBox LastInput { get; private set; }
         public static UILabel LastStatus { get; private set; }
         public static UILabel LastTokenStatus { get; private set; }
+        public static UILabel LastEvidence { get; private set; }
+        public static UIListBox LastActionList { get; private set; }
+        public static UIButton LastCopyButton { get; private set; }
         public static UICommandRegistry LastCommands { get; private set; }
         public static UI3DViewport LastViewport { get; private set; }
         public static Dictionary<string, UIButton> LastButtons { get; private set; }
@@ -83,8 +86,10 @@ namespace YamaEditor.TuanConsole
             };
             var run = new UIButton("Run") { Theme = theme, Width = 80f, IsDefault = true };
             var clear = new UIButton("Clear") { Theme = theme, Width = 80f };
+            var copy = new UIButton("Copy JSON") { Theme = theme, Width = 100f };
             var tokenLabel = new UILabel("tok: [capabilities]") { Theme = theme };
-            inputBar.Add(input); inputBar.Add(run); inputBar.Add(clear); inputBar.Add(tokenLabel);
+            inputBar.Add(input); inputBar.Add(run); inputBar.Add(clear); inputBar.Add(copy);
+            inputBar.Add(tokenLabel);
             UIDockLayout.SetDock(inputBar, UIDock.Top);
             root.Add(inputBar);
 
@@ -92,8 +97,9 @@ namespace YamaEditor.TuanConsole
             { Theme = theme, Height = 26f };
             statusBar.Padding = new UIThickness(8f, 3f, 8f, 3f);
             var status = new UILabel("ready") { Theme = theme };
+            var evidence = new UILabel("frame=none") { Theme = theme };
             var envStatus = new UILabel(CredentialStatus()) { Theme = theme };
-            statusBar.Add(status); statusBar.Add(envStatus);
+            statusBar.Add(status); statusBar.Add(evidence); statusBar.Add(envStatus);
             UIDockLayout.SetDock(statusBar, UIDock.Bottom);
             root.Add(statusBar);
 
@@ -112,6 +118,15 @@ namespace YamaEditor.TuanConsole
             var slider = new UISlider { Theme = theme, Minimum = 1f, Maximum = 240f, Value = 60f };
             slider.ValueChanged += v => { _frames = (int)v; };
             left.Add(slider);
+            left.Add(new UILabel("yama_bridge actions (7)") { Theme = theme, Bold = true });
+            var actions = new UIListBox { Theme = theme, Height = 160f, Name = "actions", ItemHeight = 20f };
+            foreach (var a in TuanTokenLexer.Actions) actions.AddItem(a);
+            actions.SelectionChanged += idx =>
+            {
+                if (idx < 0 || idx >= TuanTokenLexer.Actions.Length) return;
+                input.Text = "invoke --action " + TuanTokenLexer.Actions[idx];
+            };
+            left.Add(actions);
             left.Add(new UILabel("3D viewport: YamaUI/UI3DViewport") { Theme = theme });
             UIDockLayout.SetDock(left, UIDock.Left);
             root.Add(left);
@@ -134,11 +149,14 @@ namespace YamaEditor.TuanConsole
             {
                 string captured = tok;
                 commands.Register("Console." + captured, null,
-                    () => Execute(captured == "smoke" ? "smoke --frames " + _frames : captured));
+                    () => Execute(CommandFor(captured)));
             }
             commands.Register("Console.RunInput", null, () => Execute(input.Text));
+            commands.Register("Console.CopyJson", null,
+                () => { if (host != null) host.SetClipboardText(LastResultJson); });
 
             run.Command += () => commands.TryExecute("Console.RunInput");
+            copy.Command += () => commands.TryExecute("Console.CopyJson");
             clear.Command += () => { output.ClearItems(); status.Text = "output cleared"; };
             input.TextChanged += t => tokenLabel.Text = "tok: [" + string.Join(" ", (t ?? "").Split(' ')) + "]";
             // Enter 由 UITextBox 自身消费并通过 Submitted 事件提交，命令流仍走注册表
@@ -157,10 +175,25 @@ namespace YamaEditor.TuanConsole
             LastInput = input;
             LastStatus = status;
             LastTokenStatus = tokenLabel;
+            LastEvidence = evidence;
+            LastActionList = actions;
+            LastCopyButton = copy;
             LastCommands = commands;
             LastViewport = viewport;
             LastButtons = buttons;
             return root;
+        }
+
+        /// <summary>按钮 → 命令串：smoke 取 slider 帧数；rollback 自动接上一次 snapshot 的 tick。</summary>
+        private static string CommandFor(string token)
+        {
+            if (token == "smoke") return "smoke --frames " + _frames;
+            if (token == "rollback")
+            {
+                long t = LastDispatcher == null ? -1 : LastDispatcher.LastSnapshotTick;
+                return t >= 0 ? "rollback --tick " + t : "rollback";
+            }
+            return token;
         }
 
         private static string CredentialStatus()
@@ -201,6 +234,11 @@ namespace YamaEditor.TuanConsole
                 if (LastFrameJson.Length > 0)
                     LastFrameChanged = UIFrameReplay.Diff(LastFrameJson, json).Changed;
                 LastFrameJson = json;
+                if (LastEvidence != null)
+                    LastEvidence.Text = "frame_changed=" + LastFrameChanged +
+                                        " | ui_commands=" + list.Count +
+                                        " | dispatch=" + LastDispatcher.DispatchCount +
+                                        " | tick=" + LastDispatcher.Pipeline.Tick;
             }
             return result;
         }

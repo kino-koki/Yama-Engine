@@ -223,6 +223,14 @@ jobs:
             Write-Host "::error file=YamaEditor/Console/ConsoleSmoke.cs,line=1::Tuan Console UI interaction smoke failed ($LASTEXITCODE) :: $msg"
             exit 1
           }
+          foreach ($f in @('yama_console_frame.json', 'yama_console_frame.ppm',
+                           'yama_console_shell.ppm', 'yama_console_result.json')) {
+            if (-not (Test-Path $f)) {
+              Write-Host "::error file=YamaEditor/Console/ConsoleSmoke.cs,line=1::Console artifact missing: $f"
+              exit 1
+            }
+          }
+          Write-Host "Console interaction artifacts verified: 4 outputs"
       - name: Test (xUnit suite, regression gate)
         shell: pwsh
         run: |
