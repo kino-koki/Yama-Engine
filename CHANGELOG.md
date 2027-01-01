@@ -32,6 +32,12 @@
   BeginFrame 清零录制计数、新帧帧索引递增）、
   `TestFrameStatsTrackStreamingAndLod`（流式卸载计入 StreamedOutCount 而非剔除数、
   LOD 掩码只含第 3 级）。全部空设备容忍，不依赖 RHI/GPU。
+- **CI 红灯与修复（如实登记，不包装成一次过）**：首次推送 `2342ad7` 的三平台
+  `Build (Debug | -warnaserror)` 全绿、`Test (xUnit suite, regression gate)` 三平台统一红灯：
+  `TestEndFrameIsIdempotentAndBeginFrameClearsRecording` 断言「重复 EndFrame 不应推进帧索引
+  Expected: 1; Actual: 0」。根因是**测试用例自身漏了 `BeginFrame()`**，导致 `_frameIndex`
+  仍为 0，与实现无关；补上前置 `BeginFrame()` 后帧索引序列 1→2 与断言一致。
+  这恰好说明帧统计快照确实取自真实帧状态，没有合成帧号。
 - **口径**：这一步把「统计占位 / 空方法」变成可编译、可回归的真实代码，
   **不等于** L4 真机出图或画质/性能基线；`docs/GPU_VALIDATION.md` 与
   `artifacts/gpu_validation.json` 仍不生成。真机侧 §3 出图检查仍是可见性缓冲

@@ -299,6 +299,7 @@ public sealed class MicroClusterVisibilityTests
     {
         var vis = new MicroClusterVisibility(null);
         vis.RegisterCluster(MakeCluster(1, new Vector3(0, 0, 0), 1f));
+        vis.BeginFrame(); // 真实帧生命周期从 BeginFrame 起，帧索引先推进到 1
         vis.UpdateVisibility(View, Proj, MakeFrustum());
         vis.EndFrame();
         AssertEqual(1, vis.LastFrameStats.VisibleClusterCount, "首帧快照应有 1 个可见聚类。");
