@@ -124,6 +124,7 @@ namespace YamaEditor.TuanConsole
         public int Subcommands;
         public int Tools;
         public int Actions;
+        public int Intents;
         public string Detail = "";
     }
 
@@ -169,6 +170,20 @@ namespace YamaEditor.TuanConsole
                     var top = doc.RootElement;
                     r.Subcommands = ReadArray(top, "subcommands", TuanTokenLexer.Subcommands, ref r.Detail);
                     r.Tools = ReadArray(top, "mcp_tools", null, ref r.Detail);
+                    if (top.TryGetProperty("mcp_tools", out var toolsEl))
+                    {
+                        var cliTools = new List<string>();
+                        foreach (var x in toolsEl.EnumerateArray()) cliTools.Add(x.GetString() ?? "");
+                        cliTools.Sort();
+                        var uiTools = TuanIntents.Tools;
+                        if (cliTools.Count != uiTools.Length) r.Detail += " INTENTS 数量不一致;";
+                        else
+                            for (int i = 0; i < uiTools.Length; i++)
+                                if (cliTools[i] != uiTools[i]) r.Detail += " INTENTS 漂移 " + uiTools[i] + ";";
+                        foreach (var t in uiTools)
+                            if (!TuanIntents.Map.ContainsKey(t)) r.Detail += " INTENTS 缺 " + t + ";";
+                        r.Intents = uiTools.Length;
+                    }
                 }
                 using (var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "integrations", "tuan_cli", "yama_actions.json"))))
                 {
@@ -192,9 +207,11 @@ namespace YamaEditor.TuanConsole
                 r.Detail += " " + e.GetType().Name + ": " + e.Message;
             }
             r.Ok = r.Detail.Length == 0 && r.Subcommands == TuanTokenLexer.Subcommands.Length
-                   && r.Tools == 13 && r.Actions == TuanTokenLexer.Actions.Length;
+                   && r.Tools == 13 && r.Actions == TuanTokenLexer.Actions.Length
+                   && r.Intents == TuanIntents.Map.Count;
             if (r.Ok) r.Detail = "13/13 subcommands, 13/13 tools, " + r.Actions + "/" +
-                                 TuanTokenLexer.Actions.Length + " actions, root=" + root;
+                                 TuanTokenLexer.Actions.Length + " actions, " + r.Intents +
+                                 "/13 intents, root=" + root;
             return r;
         }
 

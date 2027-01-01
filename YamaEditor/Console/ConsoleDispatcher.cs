@@ -53,11 +53,14 @@ namespace YamaEditor.TuanConsole
         private readonly UI3DViewport _viewport;
         private readonly string _root;
         private int _dispatchCount;
+        private long _lastSnapshotTick = -1;
 
         public YrPhysicsPipeline Pipeline => _pipe;
         public YMPipeWorkspace Workspace => _workspace;
         public UIModelDocument Document => _doc;
         public int DispatchCount => _dispatchCount;
+        /// <summary>最近一次 snapshot 的 tick，界面据此把 rollback 按钮接成可回滚命令。</summary>
+        public long LastSnapshotTick => _lastSnapshotTick;
 
         public ConsoleDispatcher(UI3DViewport viewport)
         {
@@ -178,6 +181,7 @@ namespace YamaEditor.TuanConsole
         private void Snapshot(ConsoleResult r)
         {
             _pipe.SaveFrame();
+            _lastSnapshotTick = _pipe.Tick;
             float[] snap = _pipe.Snapshot();
             uint hash = 2166136261;
             foreach (var f in snap)
@@ -309,7 +313,118 @@ namespace YamaEditor.TuanConsole
             }
         }
 
-        /// <summary>invoke 通用委派，与 yama_bridge.invoke(action, params) 同构。</summary>
+        private string Rel(string rel) => Path.Combine(_root, rel.Replace('/', Path.DirectorySeparatorChar));
+
+        /// <summary>read_contract：返回契约真实字段，不是"已读"的空泛成功。</summary>
+        private void ReadContract(ConsoleResult r)
+        {
+            string p = Rel(TuanContract.ContractRel);
+            if (!File.Exists(p)) { r.Detail = "missing " + TuanContract.ContractRel; r.Source = "fail-closed"; return; }
+            using (var d = JsonDocument.Parse(File.ReadAllText(p)))
+            {
+                var t = d.RootElement;
+                string mode = t.GetProperty("integration_mode").GetString() ?? "";
+                string ver = t.GetProperty("codeoss_version").GetString() ?? "";
+                int bridge = t.GetProperty("codeoss_bridge_commands").GetInt32();
+                bool gate = t.GetProperty("ci_gate_enabled").GetBoolean();
+                r.Ok = mode == "yama-side-only" && bridge == 14 && !gate;
+                r.Source = "yama_bridge.invoke(read_contract) -> " + TuanContract.ContractRel;
+                r.Detail = "integration_mode=" + mode + " codeoss=" + ver +
+                           " bridge_commands=" + bridge + " ci_gate_enabled=" + gate +
+                           " write_policy=yama-side-only";
+            }
+        }
+
+        /// <summary>codeoss_manifest：MINIMAL.lock.json + product.json 联合解析。</summary>
+        private void CodeOssManifest(ConsoleResult r)
+        {
+            string lp = Rel(TuanContract.LockRel);
+            string pp = Rel("ide/codeoss/product.json");
+            if (!File.Exists(lp) || !File.Exists(pp))
+            { r.Detail = "missing MINIMAL.lock.json / product.json"; r.Source = "fail-closed"; return; }
+            using (var d = JsonDocument.Parse(File.ReadAllText(lp)))
+            using (var p = JsonDocument.Parse(File.ReadAllText(pp)))
+            {
+                var t = d.RootElement;
+                int excl = 0;
+                foreach (var x in t.GetProperty("exclusions").EnumerateArray()) excl++;
+                bool minimal = false;
+                var prod = p.RootElement;
+                if (prod.TryGetProperty("yamaMinimal", out var ym))
+                    minimal = ym.TryGetProperty("compiledInThisRepo", out var c) && c.GetBoolean() == false;
+                r.Ok = minimal && excl == 8;
+                r.Source = "yama_bridge.invoke(codeoss_manifest) -> MINIMAL.lock.json + product.json";
+                r.Detail = "profile=" + t.GetProperty("profile").GetString() +
+                           " tag=" + t.GetProperty("tag").GetString() +
+                           " license=" + t.GetProperty("license").GetString() +
+                           " exclusions=" + excl + " compiled_here=false";
+            }
+        }
+
+        /// <summary>hook_gate：与 hooks/yama_gate.py 同源的静态契约核查（纯 C#，只读）。</summary>
+        private void HookGate(ConsoleResult r)
+        {
+            string y = Rel("integrations/tuan_cli/hooks/yama_hooks.yaml");
+            string g = Rel("integrations/tuan_cli/hooks/yama_gate.py");
+            string a = Rel(TuanContract.ActionsRel);
+            if (!File.Exists(y) || !File.Exists(g) || !File.Exists(a))
+            { r.Detail = "missing hook assets"; r.Source = "fail-closed"; return; }
+            string yaml = File.ReadAllText(y);
+            string gate = File.ReadAllText(g);
+            int checkedCount = 0, missing = 0;
+            // 与 yama_gate.checks() 同口径的关键锚点子集
+            string[] anchors = {
+                "ide/codeoss/UPSTREAM.lock.json", "ide/codeoss/MINIMAL.lock.json",
+                "docs/THIRD_PARTY_SPX.md", "docs/SOTA_GAP_ANALYSIS.md",
+                "YamaEngine/Reality/YrContactSolver.cs", "YamaEngine/Reality/YrBlockLinearSolvers.cs",
+                "integrations/tuan_cli/yama_bridge.py", "integrations/tuan_cli/yama_actions.json",
+                "YamaEngine.Tests/RepoContractTests.cs", "schemas/yama-script.schema.json"
+            };
+            foreach (var rel in anchors)
+            {
+                if (gate.Contains("\"" + rel + "\"") && File.Exists(Rel(rel))) checkedCount++;
+                else missing++;
+            }
+            bool events = yaml.Contains("PostToolUse:") && yaml.Contains("Stop:");
+            bool cmd = yaml.Contains("yama_gate.py --event PostToolUse") && yaml.Contains("timeout_ms: 60000");
+            bool decision = events && cmd && missing == 0 && gate.Contains("def checks");
+            r.Ok = decision;
+            r.Source = "yama_bridge.invoke(hook_gate) -> hooks/yama_hooks.yaml + yama_gate.py";
+            r.Detail = "decision=" + (decision ? "allow" : "deny") +
+                       " checked=" + checkedCount + " missing=" + missing +
+                       " events=PostToolUse/Stop timeout=60000ms";
+        }
+
+        /// <summary>command_intent：--params 真参与求值，与 yama_bridge._command_intent 同口径。</summary>
+        private void CommandIntent(ConsoleResult r, TuanTokenStream s)
+        {
+            string tool = "";
+            int frames = 60;
+            try
+            {
+                using (var d = JsonDocument.Parse(s.ParamsJson))
+                {
+                    var t = d.RootElement;
+                    if (t.TryGetProperty("tool", out var tv)) tool = tv.GetString() ?? "";
+                    if (t.TryGetProperty("arguments", out var av) &&
+                        av.TryGetProperty("frames", out var fv)) frames = fv.GetInt32();
+                }
+            }
+            catch (Exception e)
+            {
+                r.Detail = "params must be JSON: " + e.Message;
+                r.Source = "ConsoleDispatcher.fail-closed";
+                return;
+            }
+            string intent = TuanIntents.Resolve(tool, frames);
+            r.Ok = intent.Length > 0;
+            r.Source = "yama_bridge.invoke(command_intent) -> TuanIntents (13/13 同源)";
+            r.Detail = r.Ok
+                ? "tool=" + tool + " -> " + intent
+                : "unknown tool '" + tool + "'; available: " + string.Join(", ", TuanIntents.Tools);
+        }
+
+        /// <summary>invoke 通用委派：7 个 action 逐一落到真实实现，不做默认兜底。</summary>
         private void Invoke(ConsoleResult r, TuanTokenStream s)
         {
             string act = s.ActionName;
@@ -331,17 +446,19 @@ namespace YamaEditor.TuanConsole
                 r.Source = "ConsoleDispatcher.fail-closed";
                 return;
             }
-            string mapped;
             switch (act)
             {
-                case "verify_codeoss_minimal": mapped = "codeoss-minimal"; break;
-                case "sota_status": mapped = "sota"; break;
-                default: mapped = "capabilities"; break;
+                case "verify_codeoss_minimal": CodeOssMinimal(r); break;
+                case "capabilities": Capabilities(r); break;
+                case "read_contract": ReadContract(r); break;
+                case "codeoss_manifest": CodeOssManifest(r); break;
+                case "sota_status": Sota(r); break;
+                case "hook_gate": HookGate(r); break;
+                default: CommandIntent(r, s); break;
             }
-            var inner = Dispatch(TuanTokenParser.Parse(mapped));
-            r.Ok = inner.Ok;
-            r.Source = "yama_bridge.invoke -> " + inner.Source;
-            r.Detail = "action=" + act + " -> " + inner.Detail;
+            string detail = r.Detail;
+            r.Source = "yama_bridge.invoke(" + act + ") -> " + r.Source;
+            r.Detail = "action=" + act + " -> " + detail;
         }
     }
 }

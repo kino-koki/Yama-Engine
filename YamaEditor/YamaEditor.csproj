@@ -16,6 +16,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="EditorShell.cs" />
     <Compile Include="Console\TuanToken.cs" />
+    <Compile Include="Console\TuanIntents.cs" />
     <Compile Include="Console\ConsoleDispatcher.cs" />
     <Compile Include="Console\TuanConsoleShell.cs" />
     <Compile Include="Console\ConsoleSmoke.cs" />
