@@ -16,6 +16,18 @@ namespace YamaUI.Controls
         public IList<string> Items => _items;
         public int Count => _items.Count;
         public int SelectedIndex { get => _selected.Count == 0 ? -1 : FirstSelected(); set { Select(value); } }
+        /// <summary>只读多选集合；供 Outliner 之类的容器做批量操作（不暴露可变引用语义）。</summary>
+        public IReadOnlyCollection<int> SelectedIndices => _selected;
+        public int SelectedCount => _selected.Count;
+        /// <summary>静默恢复选中态：不触发 SelectionChanged，避免"同步 UI → 又触发命令 → 再同步"递归。</summary>
+        public void SetSelectedIndices(IEnumerable<int> indices)
+        {
+            _selected.Clear();
+            if (indices != null)
+                foreach (int i in indices)
+                    if (i >= 0 && i < _items.Count) _selected.Add(i);
+            InvalidateRender();
+        }
 
         public UIListBox()
         {

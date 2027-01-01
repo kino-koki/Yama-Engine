@@ -264,3 +264,20 @@ F1 补全、Up/Down 历史与输出行回填。
 **取证**：`ConsoleSmoke` 用真实指针事件在视口候选点上点选，断言命中索引、检视器文本取自几何内核、`FillTriangle` 颜色序列变化、证据行同步、空白处清空与菜单命令清空；`console-live` 的 Session 逐帧记录选中索引做双跑序列比对，用 `DiffRegion` 断言点选前后重绘只发生在视口内，并把 `pick_index / pick_viewport_pixels / pick_inspector` 写进报告，CI 新增门禁。
 
 **口径**：这是屏幕空间三角面拾取与属性只读，不是 GPU picking、也不是零件级 Outliner 多选；选中状态是视口临时选择，不进内存布局槽、不改文档 Revision。
+
+## World Outliner：零件级大纲与多选事务（r39）
+
+**起点**：r38 明确留了"不是零件级 Outliner 多选"的口径。文档 `UIModelDocument.Parts` 一直有真实零件表，但界面只有 13 个 token 按钮与右栏证据，看不到零件、切不了激活件；`Workflow.DeleteSelected` 也只能删当前激活件。
+
+**框架侧补了两处真缺口**：
+
+1. `UIListBox` 只暴露 `SelectedIndex`，多选集合 `_selected` 是私有的——加了 `SelectedIndices` / `SelectedCount` 只读面，以及 `SetSelectedIndices()` 静默恢复（不触发 `SelectionChanged`，避免"同步 UI → 又触发命令 → 再同步"的递归）。
+2. `UIGestureRecognizer.OnUp` 生成 `Click` / `DoubleClick` / `PointerUp` 时**不带修饰键**，而 `UIListBox.OnClick` 用 `p.Control || p.Meta` 判断 additive——所以 Ctrl+点击多选写了却永远不成立。这与 r27 给 `Drag` 补修饰键是同一类（HR-手势保真）缺口，本轮补齐。
+
+**零件表接线**：右栏新增 `World Outliner`（`AllowMultiSelect=true`），行文本 `[i] Name  tris=N` 直接来自 `doc.Parts[i]` 的 `Name` 与 `TriangleCount`；`SyncOutliner()` 用 `i:name:tris;` 结构签名判断是否重建，签名不变时**不动用户的多选状态**——否则每次 `RefreshEvidence()` 都会把 Ctrl+click 选中的第二行冲掉。首帧 Build 末尾就同步，不等第一次交互。
+
+**两条命令走同一个 `UICommandRegistry`**：`Outliner.SetActive`（单选时设 `doc.ActiveIndex`、`syncMesh()` 切视口网格、清空已失效的三角面拾取并同步检视器；多选状态只记选中数，不偷偷改激活件）、`Outliner.DeleteSelected`（读多选集合倒序删除，先 `workflow.Commit(doc)` 记事务快照，Ctrl+Z 可整体恢复；无选中时退化到激活件）。Inspect 菜单加同名入口，MCP 工作流指南登记动作与锚点校验。
+
+**可观察面**：证据面板加 `outliner=选中数/零件数 active=索引` 行（共 12 行，行距 16px，面板 200 完整显示）。`ConsoleSmoke` 用真实指针点行验证激活件/网格切换/拾取清空，用 Ctrl+click 验证多选不误改激活件、批量删除与撤销；`console-live` 的 Session 逐帧记录 `选中数/零件数/激活索引` 做双跑序列比对，demo 末尾加平台事件路径的 Ctrl+click 多选，报告写 `outliner_replay_match / outliner_multi / outliner_pixels`，CI 新增门禁。
+
+**口径**：单选/多选是零件级视图选择，事务删除走 `EditorTransaction` 快照（不改 `Revision` 的严格布尔语义）；仍不是 GPU picking、不是跨文档层级树，Outliner 选择态也不进内存布局槽。

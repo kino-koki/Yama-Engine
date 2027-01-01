@@ -29,6 +29,9 @@ namespace YamaEditor.TuanConsole
         public static UIPanel LastEvidencePanel { get; private set; }
         public static UILabel LastPickLabel { get; private set; }
         public static int LastPickIndex { get; private set; } = -1;
+        public static UIListBox LastOutliner { get; private set; }
+        private static string _outlinerSignature = "";
+        public static int LastOutlinerSelected { get; private set; }
         public static UIButton LastEvidenceToggle { get; private set; }
         public static UILabel LastSlotStatus { get; private set; }
         public static bool EvidenceVisible { get; private set; } = true;
@@ -95,6 +98,8 @@ namespace YamaEditor.TuanConsole
             LastResultJson = "";
             LastEvidenceLine = "";
             LastPickIndex = -1;
+            _outlinerSignature = "";
+            LastOutlinerSelected = 0;
             EvidenceVisible = true;
             _frames = 60;
             _app = null; _host = null;
@@ -180,6 +185,8 @@ namespace YamaEditor.TuanConsole
             // 第五组：几何检视（点视口选中面，菜单/空白处清空）
             menu.AddItem(new UIMenuItem("Inspect", null));
             menu.Items[4].Children.Add(new UIMenuItem("Clear pick", Run("Viewport.ClearPick")));
+            menu.Items[4].Children.Add(new UIMenuItem("Activate selected", Run("Outliner.SetActive")));
+            menu.Items[4].Children.Add(new UIMenuItem("Delete selected parts", Run("Outliner.DeleteSelected")));
             UIDockLayout.SetDock(menu, UIDock.Top);
             root.Add(menu);
 
@@ -265,8 +272,18 @@ namespace YamaEditor.TuanConsole
 
             var right = new UIPanel { Theme = theme, Width = WebDesignTokens.DockW };
             right.Padding = new UIThickness(WebDesignTokens.S2);
+            // r39：World Outliner——零件级大纲，直接读 UIModelDocument.Parts，
+            // Ctrl/⌘+点击多选可批量删除；选中项即激活件，视口与检视器跟着走。
+            right.Add(new UILabel("World Outliner") { Theme = theme, Bold = true });
+            var outliner = new UIListBox { Theme = theme, Height = 140f, Name = "outliner",
+                ItemHeight = 20f, AllowMultiSelect = true };
+            right.Add(outliner);
+            right.Add(new UILabel("Ctrl+click multi-select | Del removes active") { Theme = theme });
+            LastOutliner = outliner;
+            // 点选/多选统一走命令注册表，与菜单、快捷键、Agent 管道同源
+            outliner.SelectionChanged += idx => { commands.TryExecute("Outliner.SetActive"); RefreshEvidence(); };
             right.Add(new UILabel("Engine output") { Theme = theme, Bold = true });
-            var output = new UIListBox { Theme = theme, Height = 240f, Name = "output", ItemHeight = 20f };
+            var output = new UIListBox { Theme = theme, Height = 180f, Name = "output", ItemHeight = 20f };
             right.Add(output);
             right.Add(new UILabel("read_only=true | fail-closed") { Theme = theme });
 
@@ -284,8 +301,8 @@ namespace YamaEditor.TuanConsole
             evidencePanel.Add(new UILabel("Evidence details") { Theme = theme, Bold = true });
             var evidenceToggle = new UIButton("Hide evidence (F5)") { Theme = theme, Width = 200f };
             evidencePanel.Add(evidenceToggle);
-            // 11 行 × 16px 行距：面板高度不变也能完整显示，不再靠滚动条藏证据。
-            var evidence = new UIListBox { Theme = theme, Height = 180f,
+            // 12 行 × 16px 行距：面板高度不变也能完整显示，不再靠滚动条藏证据。
+            var evidence = new UIListBox { Theme = theme, Height = 200f,
                 Name = "evidence", ItemHeight = 16f };
             evidencePanel.Add(evidence);
             right.Add(evidencePanel);
@@ -401,6 +418,54 @@ namespace YamaEditor.TuanConsole
                     doc.ActiveIndex = Math.Max(0, Math.Min(doc.ActiveIndex, doc.Parts.Count - 1));
                     syncMesh(); showWf();
                 });
+            // ── r39：零件级大纲（World Outliner）→ 激活件 / 批量删除 ──
+            commands.Register("Outliner.SetActive", null, () =>
+            {
+                var box = LastOutliner;
+                var doc = dispatcher.Document;
+                // 多选状态下只记选中数，不偷偷改激活件（UE 惯例）
+                if (box == null || box.SelectedCount != 1) { RefreshEvidence(); return; }
+                int idx = box.SelectedIndex;
+                if (idx < 0 || idx >= doc.Parts.Count || idx == doc.ActiveIndex) { RefreshEvidence(); return; }
+                doc.ActiveIndex = idx;
+                syncMesh();
+                // 换了网格，原三角面索引失效：清空拾取并同步检视器
+                viewport.Renderer.SelectedTriangle = -1;
+                LastPickIndex = -1;
+                if (LastPickLabel != null) LastPickLabel.Text = "pick=none";
+                status.Text = "active=[" + idx + "] " + doc.Active.Name + " | " + workflow.Describe();
+                Log(output, "outliner: active=[" + idx + "] " + doc.Active.Name);
+                RefreshEvidence();
+            });
+            commands.Register("Outliner.DeleteSelected", null, () =>
+            {
+                var box = LastOutliner;
+                var doc = dispatcher.Document;
+                if (doc.Parts.Count == 0) { status.Text = "outliner: empty document"; return; }
+                var picked = box == null ? new List<int>() : new List<int>(box.SelectedIndices);
+                // 无选中时退化到激活件，与 Workflow.DeleteSelected 语义一致
+                if (picked.Count == 0)
+                    picked.Add(Math.Max(0, Math.Min(doc.ActiveIndex, doc.Parts.Count - 1)));
+                picked.Sort();
+                workflow.Commit(doc);   // 事务快照：Ctrl+Z 可整体恢复
+                var names = new List<string>();
+                for (int i = picked.Count - 1; i >= 0; i--)
+                {
+                    int k = picked[i];
+                    if (k < 0 || k >= doc.Parts.Count) continue;
+                    names.Add(doc.Parts[k].Name ?? "part");
+                    doc.Parts.RemoveAt(k);
+                }
+                doc.ActiveIndex = Math.Max(0, Math.Min(doc.ActiveIndex, doc.Parts.Count - 1));
+                syncMesh();
+                viewport.Renderer.SelectedTriangle = -1;
+                LastPickIndex = -1;
+                if (LastPickLabel != null) LastPickLabel.Text = "pick=none";
+                status.Text = "outliner: removed " + names.Count + " part(s) | " + workflow.Describe();
+                Log(output, "outliner: removed " + string.Join(",", names));
+                RefreshEvidence();
+            });
+
             // r35：证据详情折叠 / 布局记忆槽，全部走同一注册表，菜单与快捷键同源
             commands.Register("Workflow.ToggleEvidence", new UIKeyEventArgs { Key = UIKey.F5 },
                 () =>
@@ -517,6 +582,7 @@ namespace YamaEditor.TuanConsole
             LastButtons = buttons;
             LastRoot = root;
             ApplyTheme(false);   // 初始浅色层也走同一套同步入口，不留隐式默认值
+            SyncOutliner();      // 首帧就列出真实零件，不等第一次交互
             return root;
         }
 
@@ -651,7 +717,10 @@ namespace YamaEditor.TuanConsole
                     EditorWorkflow.MaterialNames[LastWorkflow.Material]),
                 "theme=" + (LastWorkflow == null ? "-" :
                     EditorWorkflow.ThemeSchemeNames[LastWorkflow.Dark ? 1 : 0]),
-                "pick=" + (LastViewport == null ? "-" : LastViewport.SelectedTriangle)
+                "pick=" + (LastViewport == null ? "-" : LastViewport.SelectedTriangle),
+                "outliner=" + (LastOutliner == null ? "-" :
+                    LastOutliner.SelectedCount + "/" + LastDispatcher.Document.Parts.Count +
+                    " active=" + LastDispatcher.Document.ActiveIndex)
             };
             LastEvidenceLine = string.Join(" | ", parts);
             if (LastEvidence != null)
@@ -663,6 +732,39 @@ namespace YamaEditor.TuanConsole
             if (LastSlotStatus != null)
                 LastSlotStatus.Text = "layout slot: " +
                     (LastWorkflow != null && LastWorkflow.HasLayoutSlot ? "saved" : "none");
+            SyncOutliner();
+        }
+
+        /// <summary>
+        /// r39：Outliner 只在文档零件结构签名变化时重建，避免刷新证据时把用户的
+        /// Ctrl+click 多选状态冲掉；静默恢复选中态不触发 SelectionChanged 递归。
+        /// 行文本直接来自 UIModelDocument.Parts 的 Name 与 TriangleCount。
+        /// </summary>
+        public static void SyncOutliner()
+        {
+            var box = LastOutliner;
+            var doc = LastDispatcher == null ? null : LastDispatcher.Document;
+            if (box == null || doc == null) return;
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < doc.Parts.Count; i++)
+            {
+                var m = doc.Parts[i];
+                sb.Append(i).Append(':').Append(m.Name ?? "").Append(':').Append(m.TriangleCount).Append(';');
+            }
+            string sig = sb.ToString();
+            if (sig != _outlinerSignature)
+            {
+                _outlinerSignature = sig;
+                box.ClearItems();
+                for (int i = 0; i < doc.Parts.Count; i++)
+                {
+                    var m = doc.Parts[i];
+                    box.AddItem("[" + i + "] " + (m.Name ?? "part") + "  tris=" + m.TriangleCount);
+                }
+                box.SetSelectedIndices(doc.Parts.Count == 0 ? new int[0] :
+                    new int[] { Math.Max(0, Math.Min(doc.ActiveIndex, doc.Parts.Count - 1)) });
+            }
+            LastOutlinerSelected = box.SelectedCount;
         }
 
         /// <summary>

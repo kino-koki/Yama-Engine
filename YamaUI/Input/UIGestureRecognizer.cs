@@ -61,12 +61,16 @@ namespace YamaUI.Input
                 target.RaiseEvent(new UIPointerEventArgs { EventName = "DragEnd", Position = e.Position,
                     PointerId = e.PointerId, Button = e.Button,
                     Alt = e.Alt, Control = e.Control, Shift = e.Shift, Meta = e.Meta, Timestamp = now });
+            // 修饰键必须随抬手/点击一起冒泡：UIListBox 的 Ctrl/⌘+点击多选、
+            // 根路由的快捷键分发都依赖它（与 Drag 的 HR-手势保真同源）。
             target.RaiseEvent(new UIPointerEventArgs { EventName = "PointerUp", Position = e.Position,
-                PointerId = e.PointerId, Button = e.Button, ClickCount = _clicks, Timestamp = now });
+                PointerId = e.PointerId, Button = e.Button, ClickCount = _clicks,
+                Alt = e.Alt, Control = e.Control, Shift = e.Shift, Meta = e.Meta, Timestamp = now });
             if (!_dragging && !_longPressed)
             {
                 target.RaiseEvent(new UIPointerEventArgs { EventName = _clicks >= 2 ? "DoubleClick" : "Click",
-                    Position = e.Position, Button = e.Button, ClickCount = _clicks, Timestamp = now });
+                    Position = e.Position, Button = e.Button, ClickCount = _clicks,
+                    Alt = e.Alt, Control = e.Control, Shift = e.Shift, Meta = e.Meta, Timestamp = now });
             }
             _dragging = false;
         }
