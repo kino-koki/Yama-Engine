@@ -27,6 +27,7 @@ namespace YamaModel.Implicit
             for (int k = 0; k <= nz; k++)
                 for (int j = 0; j <= ny; j++)
                     for (int i = 0; i <= nx; i++)
+                    {
                         // HR-N：场委托可能返回 NaN/Infinity（表达式数值溢出、除零、用户自定义场）。
                         // 非有限采样会让符号判定与零交点插值 t = v[a]/(v[a]-v[b]) 产出 NaN 顶点，
                         // 污染 Weld 的哈希键与 GPU 顶点缓冲。统一净化为有限的大幅值：
@@ -36,6 +37,7 @@ namespace YamaModel.Implicit
                         if (double.IsNaN(fv) || double.IsPositiveInfinity(fv)) fv = Big;
                         else if (double.IsNegativeInfinity(fv)) fv = -Big;
                         values[i, j, k] = fv;
+                    }
 
             var mesh = new YMMesh { Name = "sdf" };
             var cellVertex = new int[nx, ny, nz];
