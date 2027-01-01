@@ -148,6 +148,13 @@ namespace YamaEditor.TuanConsole
             ev.Add(new PipeEvent { Type = "key", Key = "B", Control = true, Tag = "wf-addbox" });
             ev.Add(new PipeEvent { Type = "key", Key = "Z", Control = true, Tag = "wf-undo" });
             ev.Add(new PipeEvent { Type = "key", Key = "Y", Control = true, Tag = "wf-redo" });
+
+            // ── r36：视口显示档位 / 材质预设（不碰相机与文档，纯渲染层取证）──
+            ev.Add(new PipeEvent { Type = "key", Key = "F8", Tag = "shading-unlit" });
+            ev.Add(new PipeEvent { Type = "key", Key = "F8", Tag = "shading-normals" });
+            ev.Add(new PipeEvent { Type = "key", Key = "F8", Tag = "shading-wireframe" });
+            ev.Add(new PipeEvent { Type = "key", Key = "F9", Tag = "shading-material" });
+            ev.Add(new PipeEvent { Type = "key", Key = "F8", Tag = "shading-lit" });
             return ev;
         }
 
@@ -160,6 +167,7 @@ namespace YamaEditor.TuanConsole
             public readonly List<CameraSnapshot> Cameras = new List<CameraSnapshot>();
             public readonly List<ModelSnapshot> Models = new List<ModelSnapshot>();
             public readonly List<string> Workflows = new List<string>();
+            public readonly List<string> Shadings = new List<string>();
             public readonly List<Dictionary<string, object>> Frames = new List<Dictionary<string, object>>();
             public readonly List<string> PngPaths = new List<string>();
             public readonly Dictionary<string, byte[]> KeyPixels = new Dictionary<string, byte[]>();
@@ -210,6 +218,9 @@ namespace YamaEditor.TuanConsole
                     var wf = TuanConsoleShell.LastWorkflow;
                     string wfText = wf == null ? "" : wf.Describe();
                     s.Workflows.Add(wfText);
+                    var renderer = TuanConsoleShell.LastViewport.Renderer;
+                    s.Shadings.Add(renderer.ShadingMode.ToString() + "/" + renderer.Material.Name +
+                        "/" + renderer.LastTriangleCount.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
                     string png = "";
                     int bytes = 0;
@@ -419,6 +430,29 @@ namespace YamaEditor.TuanConsole
             Check(wfTx, "Ctrl+B / Ctrl+Z / Ctrl+Y drove real document transactions (" +
                   wfPieModel.Parts + "→" + wfAdd.Parts + "→" + wfUndo.Parts + "→" + wfRedo.Parts + ")");
 
+            // ── r36：档位/材质序列的可复现性 + 视口区域内真实重绘 ──
+            bool shadingSame = a.Shadings.Count == b.Shadings.Count;
+            for (int i = 0; i < a.Shadings.Count && shadingSame; i++)
+                if (a.Shadings[i] != b.Shadings[i]) shadingSame = false;
+            Check(shadingSame, "replay viewport shading sequence identical");
+            string FindShading(string tag)
+            {
+                for (int i = 0; i < events.Count; i++) if (events[i].Tag == tag) return a.Shadings[i];
+                return "";
+            }
+            var shUnlit = FindShading("shading-unlit");
+            var shNormals = FindShading("shading-normals");
+            var shWire = FindShading("shading-wireframe");
+            var shLit = FindShading("shading-lit");
+            Check(shUnlit.StartsWith("Unlit/Clay") && shNormals.StartsWith("Normals/Clay") &&
+                  shWire.StartsWith("Wireframe/Clay") && shLit.StartsWith("Lit/Satin"),
+                  "F8/F9 cycled the real renderer modes and material presets");
+            var shadingInside = ConsolePixelGate.DiffRegion(
+                a.KeyPixels["shading-wireframe"], a.KeyPixels["shading-lit"],
+                a.Width, a.Height, a.Viewport, true);
+            Check(shadingInside.Valid && shadingInside.ChangedPixels > 0,
+                  "shading switch repainted pixels inside the viewport only: " + shadingInside);
+
             // 首末帧整体差分包围盒
             var region = ConsolePixelGate.Diff(a.FirstPixels, a.LastPixels, a.Width, a.Height);
             Check(region.Valid && region.ChangedPixels > 0, "pixel diff valid: " + region);
@@ -494,6 +528,10 @@ namespace YamaEditor.TuanConsole
             report["workflow_pie"] = wfPie.Contains("PIE=PLAY");
             report["workflow_transactions"] = wfTx;
             report["workflow_final"] = a.Workflows[a.Workflows.Count - 1];
+            report["shading_replay_match"] = shadingSame;
+            report["shading_final"] = a.Shadings[a.Shadings.Count - 1];
+            report["shading_modes_seen"] = new string[] { shUnlit, shNormals, shWire, shLit };
+            report["shading_viewport_pixels"] = shadingInside.ChangedPixels;
             report["distinct_pixel_hashes"] = distinct.Count;
             report["command_history"] = a.HistoryCount;
             report["completion"] = a.Completion;

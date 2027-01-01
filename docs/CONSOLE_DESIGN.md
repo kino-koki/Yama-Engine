@@ -207,3 +207,28 @@ F1 补全、Up/Down 历史与输出行回填。
 **三端同源**：`EditorWorkflow.ShortcutKeys` 扩到 11 项（新增 F5/F6/F7），MCP `WORKFLOW_GUIDE["shortcuts"]` 同步登记三条真实命令名，`validate_workflow()` 继续逐项比对；Agent 侧因此能读到新工作流，不只是 UI 上多了几个按钮。
 
 **门禁**：`ConsoleSmoke` 断言 8 行证据、干净会话无槽、F6 保存→D3/F3 改动→F7 恢复到真实面板与渲染器、F5 折叠/展开且行不丢；`console-live` 报告新增 `evidence_rows` / `evidence_visible` / `layout_slot`，CI 断言 8 行 / 可见 / 无槽。品牌守卫与令牌守卫继续覆盖新增报告字段。
+
+## 编辑器视图：CPU 材质着色与显示档位（r36）
+
+**起点**：视口此前是「12 个三角的单色线框 + 点阵网格 + 三色轴」的调试视图——`YMViewportRenderer` 只有 `Abs(Dot(n, Light))` 一个 Lambert 项，整屏统一 tint，没有材质、没有视角相关高光。这不叫编辑器视图，叫占位图。
+
+**显示档位**（`YMShadingMode`，对标 UE 的视图模式）：
+
+| 档位 | 行为 |
+|---|---|
+| `Lit` | Lambert 漫反射 + Blinn-Phong 高光 + 环境项 + 固定尺度深度雾 |
+| `Unlit` | 纯材质基色，仅保留深度雾 |
+| `Normals` | 法线 `[-1,1] → [0,255]` 的 Buffer Visualization 风格调试档 |
+| `Wireframe` | 只画边线，等同旧调试视图 |
+
+`F8` 循环切档、`F9` 循环切材质（`Clay / Satin / Metal / Paper`），两者都经 `UICommandRegistry` → 共享 `EditorWorkflow` → `applyFlags()` → 真实 `YMViewportRenderer`，Workflow 菜单有同名入口，左栏有快捷键提示。
+
+**真光照而非假 tint**：每个三角面独立计算 `viewDir = (camera.Eye - TriangleCenter).Normalized`，背面剔除后把法线翻向观察者再求光照；高光用 `half = (light + viewDir).Normalized`，`shininess = 2 + (1-Roughness)²·96`，所以转动相机时高光位置会变。`Roughness / Specular / Ambient / ThemeTint` 四组材质参数进纯函数 `YMViewportMaterial.Shade()`，`ThemeTint` 让主题强调色（`ModelColor`）按材质比例参与基色混合——不是死字段。
+
+**确定性**：`Shade()` 是纯函数，不读时钟、不用随机数、不碰平台 API；`UIColor.Lerp` 是 byte 运算，`Fog` 只用 `depth` 与常量。档位与材质是视图状态，纳入 `EditorWorkflow` 的内存布局槽，`F6`/`F7` 保存/恢复会一起带到渲染器。
+
+**三端同源**：`ShadingModeNames` / `MaterialNames` 在共享工作流层定义，`WORKFLOW_GUIDE` 登记 F8/F9 两条真实命令；`validate_workflow()` 继续逐项比对，新增 `validate_shading_presets()` 再锁一层——直接读 `YMShading.cs` 的枚举与 `Presets` 表比对，防止 Agent 读到的档位名与界面实际渲染的档位漂移。
+
+**证据链**：`Evidence details` 面板加 `shading=` 行（共 9 行），完整摘要仍在 `LastEvidenceLine` 数据面；`console-live` 的 Session 逐帧记录 `ShadingMode/Material/三角形数` 并做双跑序列比对，用 `DiffRegion` 断言 `Wireframe` 档 → `Lit` 档在视口区域内真实重绘了像素；`ConsoleSmoke` 验证 F8/F9 到达渲染器、改变 UI 命令流、循环回绕以及证据行同步。CI 新增 `shading_replay_match` / `shading_viewport_pixels` / `shading_final` 门禁。
+
+**口径**：这仍是 CPU 软件光栅里的材质求值，不是 GPU 着色器、不等于 L4 GPU command-list 集成；档位切换改变的是离屏 RGBA8 像素与录制命令流，验证方式是同机双跑哈希一致 + 区域内像素差分，不是画质基准。

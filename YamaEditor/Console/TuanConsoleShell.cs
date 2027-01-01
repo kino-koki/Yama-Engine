@@ -138,14 +138,16 @@ namespace YamaEditor.TuanConsole
                 "Workflow.Undo", "Workflow.Redo", "Workflow.PIE",
                 "Workflow.ToggleGrid", "Workflow.ToggleAxes", "Workflow.ToggleWireframe",
                 "Workflow.DeleteSelected", "Workflow.ToggleEvidence",
-                "Workflow.SaveLayout", "Workflow.RestoreLayout" };
+                "Workflow.SaveLayout", "Workflow.RestoreLayout",
+                "Workflow.CycleShading", "Workflow.CycleMaterial" };
             string[] wfLabels = {
                 "Select (W)", "Move (E)", "Rotate (R)",
                 "Layout: Default (1)", "Layout: Modeling (2)", "Layout: Console (3)",
                 "Undo (Ctrl+Z)", "Redo (Ctrl+Y)", "PIE play/pause (Space)",
                 "Toggle Grid (F2)", "Toggle Axes (F3)", "Toggle Wireframe (F4)",
                 "Delete active (Del)", "Toggle Evidence (F5)",
-                "Save Layout (F6)", "Restore Layout (F7)" };
+                "Save Layout (F6)", "Restore Layout (F7)",
+                "Cycle Shading (F8)", "Cycle Material (F9)" };
             for (int i = 0; i < wfCmds.Length; i++)
                 menu.Items[3].Children.Add(new UIMenuItem(wfLabels[i], Run(wfCmds[i])));
             UIDockLayout.SetDock(menu, UIDock.Top);
@@ -223,6 +225,7 @@ namespace YamaEditor.TuanConsole
             left.Add(new UILabel("F1 complete | Esc clear") { Theme = theme });
             left.Add(new UILabel("Viewport: drag orbit / Shift pan") { Theme = theme });
             left.Add(new UILabel("wheel zoom / F reset") { Theme = theme });
+            left.Add(new UILabel("F8 shading / F9 material") { Theme = theme });
             var resetView = new UIButton("Reset view") { Theme = theme, Width = 160f };
             left.Add(resetView);
             left.Add(new UILabel("3D viewport: YamaUI/UI3DViewport") { Theme = theme });
@@ -286,8 +289,12 @@ namespace YamaEditor.TuanConsole
             {
                 viewport.Renderer.ShowGrid = workflow.Grid;
                 viewport.Renderer.ShowAxes = workflow.Axes;
-                viewport.Renderer.Shaded = workflow.Shaded;
                 viewport.Renderer.Wireframe = workflow.Wireframe;
+                // Shading 是权威档位；Shaded 作为总填充开关，false 时强制回调试线框档。
+                // 不再用旧的 Shaded 代理 setter，否则 F8 切档会被 applyFlags 打回 Lit。
+                viewport.Renderer.ShadingMode = workflow.Shaded
+                    ? (YMShadingMode)workflow.Shading : YMShadingMode.Wireframe;
+                viewport.Renderer.MaterialIndex = workflow.Material;
                 viewport.InvalidateRender();
             };
             Action applyLayout = () =>
@@ -353,6 +360,25 @@ namespace YamaEditor.TuanConsole
                     workflow.SaveLayout();
                     slotStatus.Text = "layout slot: saved";
                     status.Text = "layout saved | " + workflow.Describe();
+                    RefreshEvidence();
+                });
+            // r36：视口显示档位 / 材质预设循环，命令 → 共享工作流 → 真实渲染器
+            commands.Register("Workflow.CycleShading", new UIKeyEventArgs { Key = UIKey.F8 },
+                () =>
+                {
+                    string name = workflow.CycleShading();
+                    applyFlags();
+                    status.Text = "shading=" + name + " | " + workflow.Describe();
+                    Log(output, "viewport shading: " + name);
+                    RefreshEvidence();
+                });
+            commands.Register("Workflow.CycleMaterial", new UIKeyEventArgs { Key = UIKey.F9 },
+                () =>
+                {
+                    string name = workflow.CycleMaterial();
+                    applyFlags();
+                    status.Text = "material=" + name + " | " + workflow.Describe();
+                    Log(output, "viewport material: " + name);
                     RefreshEvidence();
                 });
             commands.Register("Workflow.RestoreLayout", new UIKeyEventArgs { Key = UIKey.F7 },
@@ -549,7 +575,10 @@ namespace YamaEditor.TuanConsole
                 "wf=" + (LastWorkflow == null ? "-" :
                     EditorWorkflow.ModeNames[(int)LastWorkflow.Mode] + "/" +
                     EditorWorkflow.LayoutNames[LastWorkflow.Layout] + "/" + LastWorkflow.UndoDepth),
-                "layout_slot=" + (LastWorkflow != null && LastWorkflow.HasLayoutSlot ? "saved" : "none")
+                "layout_slot=" + (LastWorkflow != null && LastWorkflow.HasLayoutSlot ? "saved" : "none"),
+                "shading=" + (LastWorkflow == null ? "-" :
+                    EditorWorkflow.ShadingModeNames[LastWorkflow.Shading] + "/" +
+                    EditorWorkflow.MaterialNames[LastWorkflow.Material])
             };
             LastEvidenceLine = string.Join(" | ", parts);
             if (LastEvidence != null)

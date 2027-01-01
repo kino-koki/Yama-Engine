@@ -14,12 +14,27 @@ namespace YamaUI.Modeling
     }
 
     /// <summary>
-    /// 把 YMMesh 投影成 YamaUI 的 2D 绘制命令流（画家算法 + Lambert 着色 + 背面剔除 + 网格/坐标轴）。
+    /// 把 YMMesh 投影成 YamaUI 的 2D 绘制命令流（画家算法 + CPU 材质着色 + 背面剔除 + 网格/坐标轴）。
     /// 纯托管、零 GPU：软件光栅后端即可出图；接入 Vulkan 时同一份网格走 YamaRhiBridge。
+    /// 显示档位与材质由 YMViewportMaterial.Shade 纯函数求值，录像双跑字节确定。
     /// </summary>
     public sealed class YMViewportRenderer
     {
-        public bool Shaded { get; set; } = true;
+        // 权威档位；Shaded 是兼容旧接线的代理（Wireframe 档 = 不填充）。
+        public YMShadingMode ShadingMode { get; set; } = YMShadingMode.Lit;
+        public int MaterialIndex
+        {
+            get => _materialIndex;
+            set => _materialIndex = value < 0 ? 0 :
+                (value >= YMViewportMaterial.Presets.Length ? YMViewportMaterial.Presets.Length - 1 : value);
+        }
+        private int _materialIndex;
+        public YMViewportMaterial Material => YMViewportMaterial.Presets[MaterialIndex];
+        public bool Shaded
+        {
+            get => ShadingMode != YMShadingMode.Wireframe;
+            set => ShadingMode = value ? YMShadingMode.Lit : YMShadingMode.Wireframe;
+        }
         public bool Wireframe { get; set; } = true;
         public bool ShowGrid { get; set; } = true;
         public bool ShowAxes { get; set; } = true;
@@ -54,17 +69,23 @@ namespace YamaUI.Modeling
                     float cross = (b.X - a.X) * (c.Y - a.Y) - (b.Y - a.Y) * (c.X - a.X);
                     if (cross >= 0f) continue;
                     var n = mesh.TriangleNormal(i);
-                    double lambert = System.Math.Max(0.18, System.Math.Abs(YMVector3.Dot(n, camera.Light)));
-                    var color = UIColor.Lerp(
-                        WebDesignTokens.C(WebDesignTokens.Light, "--olive"), ModelColor, (float)lambert);
-                    tris.Add(new YMScreenTriangle { A = a, B = b, C = c, Color = color, Depth = (da + db + dc) / 3.0 });
+                    // 每面独立视线向量：高光随视角变化，不是整屏统一 tint。
+                    var view = (camera.Eye - mesh.TriangleCenter(i)).Normalized;
+                    // 背面剔除后法线仍可能朝内，翻向观察者再求光照（双面材质口径）。
+                    if (YMVector3.Dot(n, view) < 0.0) n = -n;
+                    double depth = (da + db + dc) / 3.0;
+                    var color = YMViewportMaterial.Shade(
+                        ShadingMode, n, view, camera.Light, Material, depth, ModelColor);
+                    tris.Add(new YMScreenTriangle { A = a, B = b, C = c, Color = color, Depth = depth });
                 }
                 tris.Sort((x, y) => y.Depth.CompareTo(x.Depth)); // 远到近
+                bool fill = ShadingMode != YMShadingMode.Wireframe;
+                bool edges = Wireframe || ShadingMode == YMShadingMode.Wireframe;
                 for (int i = 0; i < tris.Count; i++)
                 {
                     var t = tris[i];
-                    if (Shaded) list.FillTriangle(t.A, t.B, t.C, t.Color);
-                    if (Wireframe)
+                    if (fill) list.FillTriangle(t.A, t.B, t.C, t.Color);
+                    if (edges)
                     {
                         list.DrawLine(t.A, t.B, LineColor, 1f);
                         list.DrawLine(t.B, t.C, LineColor, 1f);
