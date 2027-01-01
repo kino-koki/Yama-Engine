@@ -20,7 +20,14 @@ namespace YamaEditor
             {
                 var rest = new string[args.Length - 1];
                 System.Array.Copy(args, 1, rest, 0, rest.Length);
-                return YamaEditor.TuanConsole.ConsoleLiveRunner.Run(rest);
+                try { return YamaEditor.TuanConsole.ConsoleLiveRunner.Run(rest); }
+                catch (Exception ex)
+                {
+                    // 诊断写 stdout：native stderr 会让 CI 的 pwsh step 直接终止且丢掉全部上下文
+                    System.Console.WriteLine("  [FAIL] console-live threw " + ex.GetType().Name + ": " + ex.Message);
+                    System.Console.WriteLine("  [FAIL] " + ex.StackTrace);
+                    return 1;
+                }
             }
 
             var host = new UIHeadlessHost { ClientSize = new UISize(1280f, 800f) };

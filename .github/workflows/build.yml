@@ -234,9 +234,13 @@ jobs:
       - name: Yama Console live platform-event loop (regression gate)
         shell: pwsh
         run: |
+          # native stderr 在 pwsh 默认 ErrorActionPreference=Stop 下会终止整个 step，
+          # 导致诊断输出全部丢失、只剩 "Process completed with exit code 1"。
+          $ErrorActionPreference = 'Continue'
           $out = & dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- console-live --demo 2>&1 | Out-String
+          $rc = $LASTEXITCODE
           Write-Host $out
-          Write-Host ("::notice title=live-diag::rc={0} outlen={1}" -f $LASTEXITCODE, $out.Length)
+          Write-Host ("::notice title=live-diag::rc={0} outlen={1}" -f $rc, $out.Length)
           $flat = ($out -replace "`r?`n", " | ").Trim()
           for ($i = 0; $i -lt $flat.Length -and $i -lt 5400; $i += 900) {
             $chunk = $flat.Substring($i, [Math]::Min(900, $flat.Length - $i)) -replace '::', ' -'
@@ -252,10 +256,10 @@ jobs:
               Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::$clean"
             }
           }
-          if ($LASTEXITCODE -ne 0) {
+          if ($rc -ne 0) {
             $msg = ($out -replace "`r?`n", " ").Trim()
             if ($msg.Length -gt 1400) { $msg = $msg.Substring(0, 1400) }
-            Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Yama Console live platform-event loop failed ($LASTEXITCODE) :: $msg"
+            Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Yama Console live platform-event loop failed ($rc) :: $msg"
             exit 1
           }
           foreach ($f in @('yama_console_live_events.jsonl', 'yama_console_live.json',

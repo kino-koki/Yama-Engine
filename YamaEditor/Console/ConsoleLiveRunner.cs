@@ -158,6 +158,40 @@ namespace YamaEditor.TuanConsole
                 {
                     if (!host.Apply(app, ev)) s.Rejected++;
                     app.Tick(1.0 / 60.0);
+                    // 关键帧取"该事件渲染完成之后"的像素，tag 语义与 camera 快照一致
+                    if (ev.Tag.Length > 0 && writePng)
+                        s.KeyPixels[ev.Tag] = (byte[])host.Backend.Pixels.Clone();
+                    uint hash = PipeWindowHost.PixelHash(host.Backend.Pixels);
+                    s.Hashes.Add(hash);
+                    var cam = ConsoleCameraGate.Capture(TuanConsoleShell.LastViewport);
+                    s.Cameras.Add(cam);
+                    var model = ConsoleModelGate.Capture(disp.Document, TuanConsoleShell.LastViewport);
+                    s.Models.Add(model);
+
+                    string png = "";
+                    int bytes = 0;
+                    if (writePng)
+                    {
+                        png = prefix + i.ToString("00") + ".png";
+                        bytes = host.WritePng(png);
+                        s.PngPaths.Add(png);
+                    }
+                    var frame = new Dictionary<string, object>();
+                    frame["frame"] = i + 1;
+                    frame["event"] = ev.Type +
+                        (ev.Key.Length > 0 ? ":" + ev.Key : "") +
+                        (ev.Phase.Length > 0 ? ":" + ev.Phase : "") +
+                        (ev.Tag.Length > 0 ? "@" + ev.Tag : "");
+                    frame["dispatch"] = disp.DispatchCount;
+                    frame["tick"] = disp.Pipeline.Tick;
+                    frame["pixel_hash"] = "0x" + hash.ToString("X8");
+                    frame["camera"] = cam.ToReport();
+                    frame["model"] = model.ToReport();
+                    frame["ui_commands"] = app.RenderList.Count;
+                    frame["png"] = png;
+                    frame["png_bytes"] = bytes;
+                    frame["clipboard_len"] = host.Clipboard.Length;
+                    s.Frames.Add(frame);
                 }
                 catch (Exception ex)
                 {
@@ -165,40 +199,6 @@ namespace YamaEditor.TuanConsole
                     System.Console.WriteLine("  [FAIL] event " + i + " (" + ev.Type +
                         ") threw " + ex.GetType().Name + ": " + ex.Message);
                 }
-                // 关键帧取"该事件渲染完成之后"的像素，tag 语义与 camera 快照一致
-                if (ev.Tag.Length > 0 && writePng)
-                    s.KeyPixels[ev.Tag] = (byte[])host.Backend.Pixels.Clone();
-                uint hash = PipeWindowHost.PixelHash(host.Backend.Pixels);
-                s.Hashes.Add(hash);
-                var cam = ConsoleCameraGate.Capture(TuanConsoleShell.LastViewport);
-                s.Cameras.Add(cam);
-                var model = ConsoleModelGate.Capture(disp.Document, TuanConsoleShell.LastViewport);
-                s.Models.Add(model);
-
-                string png = "";
-                int bytes = 0;
-                if (writePng)
-                {
-                    png = prefix + i.ToString("00") + ".png";
-                    bytes = host.WritePng(png);
-                    s.PngPaths.Add(png);
-                }
-                var frame = new Dictionary<string, object>();
-                frame["frame"] = i + 1;
-                frame["event"] = ev.Type +
-                    (ev.Key.Length > 0 ? ":" + ev.Key : "") +
-                    (ev.Phase.Length > 0 ? ":" + ev.Phase : "") +
-                    (ev.Tag.Length > 0 ? "@" + ev.Tag : "");
-                frame["dispatch"] = disp.DispatchCount;
-                frame["tick"] = disp.Pipeline.Tick;
-                frame["pixel_hash"] = "0x" + hash.ToString("X8");
-                frame["camera"] = cam.ToReport();
-                frame["model"] = model.ToReport();
-                frame["ui_commands"] = app.RenderList.Count;
-                frame["png"] = png;
-                frame["png_bytes"] = bytes;
-                frame["clipboard_len"] = host.Clipboard.Length;
-                s.Frames.Add(frame);
             }
             s.LastPixels = (byte[])host.Backend.Pixels.Clone();
             s.Rejected += host.EventsRejected;
