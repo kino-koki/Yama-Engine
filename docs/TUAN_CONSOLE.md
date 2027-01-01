@@ -158,5 +158,20 @@ F1 补全、Up/Down 历史与输出行回填。
 - **建模可观察面**：`ModelSnapshot` 逐帧记录 `Revision / Parts / ActiveIndex / ActiveName / TriangleCount / ViewportTriangles / Volume / Watertight / Message`，双精度精确比对、格式化走 `InvariantCulture`。证据条同步显示 `model=` 摘要。
 - **验收链**：菜单头点击 → `OpenIndex` 变化 → 浮层区域像素差异 > 0；子项点击 → `doc.Parts` 增加、布尔/管道命令改变文档、`doc` 仍 watertight；`parity → read_contract` 的结果经 `Copy JSON` 进剪贴板，形成端到端证据。双跑的像素哈希 / 相机 / 模型三条序列都必须一致。
 
+## UE 风格工作流 / TUI / Agent 生态（r30）
+
+**工作流口径**：借鉴 UE 编辑器的操作逻辑，把模式、面板、事务、布局、PIE 与显示标志统一成一张映射表（`agent_ecosystem.WORKFLOW_GUIDE` 与 `YamaTui/TuiWorkflow.cs` 同源）：
+
+- 模式键 `W/E/R` → Select / Move / Rotate；`Tab` 切焦点面板；`1/2/3` 切布局预设 Default / Modeling / Console
+- 事务栈 `Ctrl+Z` / `Ctrl+Y`：快照 = 零件表克隆 + 激活索引，`redo` 分支按编辑器惯例清空；**Revision 不回退**（诚实口径，不假称文档修订号可逆）
+- `F` 视口聚焦、`Space` PIE 播放/暂停（调度层，不是物理求解器）、`Delete` 删除激活件、`Ctrl+S` 导出（`ExportStl` 只报字节数、不落盘）
+- 面板：Outliner / Viewport / Details / Output Log / Status Bar；显示标志 Grid / Axes / Shaded / Wireframe（`F2/F3/F4`）
+
+**YamaTui**（`dotnet run --project YamaTui -- selftest`）：纯 BCL 的 ANSI/VT 字符网格，零 NuGet、零终端库、零 P/Invoke。Viewport 用 `YM3DCamera.Project` 把 `YMMesh` 三角形真投影成 Bresenham 字符线；Details 显示真三角数/体积/水密；Outliner 接 `UIModelDocument.Parts`；命令模式用共享源文件 `TuanToken.cs` + `TuanIntents.cs` 的同一个 `TuanTokenParser` 解析，并跑 `TuanContract.Verify()` 做 13/13 同源校验。命令真跑内存里的 `YMPipeWorkspace` / `UIModelDocument` / 契约校验，**不起外部进程**；未接线 token 明确标注，不用意图字符串冒充执行。
+
+`selftest` 生成事件 tape 后双跑，逐帧 VT 串哈希序列必须完全相同；帧录像 `yama_tui_frames.jsonl` 用 base64 存 ANSI 文本，`yama_tui.json` 存哈希序列与工作流状态。`--tape <file>` 可由外部终端层实时喂事件。CI 门禁断言 `replay_hash_match` / `ansi_valid` / `first_frame_changed` / `parity_ok` / 13 tools。
+
+**Agent 生态（不含 Claude Code）**：`mcp_server.py` 保持 13 个 tools 的契约锁不增不减，新增 MCP 标准 `resources/list` + `resources/read` + `prompts/list` + `prompts/get`：5 个资源（contract / actions / workflow / agent-clients / console-doc，内容来自仓库真实文件）、3 个提示词（triage / verify / workflow），`initialize` 同时声明三项 capabilities。`integrations/agents/` 提供 Cursor / Cline / Codex CLI / Gemini CLI / VS Code / OpenHands / Aider 七份 stdio 配置；`AGENTS.md` 固化只读、fail-closed、不谎报能力、署名等约定。不提供 Claude Code 接入配置 —— 许可证 MITNC-1.0 定向排除 Anthropic 系用途。CI 用 `unittest discover` 跑完整集成 + Agent 生态测试。
+
 凭证口径与 Tuan CLI 一致：`read_only` + fail-closed，状态栏只显示环境变量是否
 存在，绝不显示 token 明文。

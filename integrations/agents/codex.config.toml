@@ -1,0 +1,5 @@
+# Codex CLI (Rust) MCP server 片段，追加到 ~/.codex/config.toml
+[mcp_servers.yama-engine]
+command = "python3"
+args = ["integrations/tuan_cli/mcp_server.py"]
+# 工具全部只读、fail-closed；无需额外审批策略

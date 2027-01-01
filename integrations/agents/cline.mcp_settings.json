@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "yama-engine": {
+      "command": "python3",
+      "args": ["integrations/tuan_cli/mcp_server.py"],
+      "disabled": false,
+      "alwaysAllow": ["yama_capabilities", "yama_invoke", "yama_codeoss_minimal"]
+    }
+  }
+}

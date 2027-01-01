@@ -72,12 +72,37 @@ def handle(method, params, rid):
     if method == "initialize":
         return {"jsonrpc": "2.0", "id": rid, "result": {
             "protocolVersion": PROTOCOL,
-            "capabilities": {"tools": {"listChanged": False}},
-            "serverInfo": {"name": "yama-engine", "version": "1.0.0"}}}
+            "capabilities": {"tools": {"listChanged": False},
+                            "resources": {"subscribe": False, "listChanged": False},
+                            "prompts": {"listChanged": False}},
+            "serverInfo": {"name": "yama-engine", "version": "1.1.0"}}}
     if method == "notifications/initialized":
         return None
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": rid, "result": {"tools": TOOLS}}
+    # Agent 生态面：不扩 13 个 tools 的契约锁，改用 MCP 标准 resources / prompts
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import agent_ecosystem as eco
+    if method == "resources/list":
+        return {"jsonrpc": "2.0", "id": rid, "result": {"resources": eco.RESOURCES}}
+    if method == "resources/read":
+        uri = (params or {}).get("uri", "")
+        contents = eco.read_resource(uri)
+        if contents is None:
+            return {"jsonrpc": "2.0", "id": rid,
+                    "error": {"code": -32602, "message": "unknown resource: " + str(uri)}}
+        return {"jsonrpc": "2.0", "id": rid, "result": {"contents": contents}}
+    if method == "prompts/list":
+        return {"jsonrpc": "2.0", "id": rid, "result": {"prompts": eco.PROMPTS}}
+    if method == "prompts/get":
+        name = (params or {}).get("name", "")
+        args = (params or {}).get("arguments") or {}
+        got = eco.get_prompt(name, args)
+        if got is None:
+            return {"jsonrpc": "2.0", "id": rid,
+                    "error": {"code": -32602, "message": "unknown prompt: " + str(name)}}
+        return {"jsonrpc": "2.0", "id": rid, "result": got}
     if method == "tools/call":
         name = (params or {}).get("name", "")
         args = (params or {}).get("arguments") or {}
@@ -115,6 +140,12 @@ def handle(method, params, rid):
 
 
 def main():
+    # Windows runner 的 stdout 默认非 UTF-8；ensure_ascii=False 的中文响应会
+    # UnicodeEncodeError 让 stdio 协议静默断流。三平台统一显式 UTF-8。
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8")
     for line in sys.stdin:
         line = line.strip()
         if not line:
