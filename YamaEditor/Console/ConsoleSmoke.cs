@@ -211,7 +211,26 @@ namespace YamaEditor.TuanConsole
             app.Tick(1.0 / 60.0);
             Check(ConsoleCameraGate.Capture(vp).Same(cam4), "Reset view button matches F-key path");
 
-            // ⑪ UI 帧差分：交互确实改变了界面命令流
+            // ⑪ 菜单浮层命中 → 建模命令真的改了 YMMesh 文档
+            var menu = TuanConsoleShell.LastMenuBar;
+            var docBefore = ConsoleModelGate.Capture(disp.Document, vp);
+            Click(app, menu.HeaderPoint(1));
+            Check(menu.OpenIndex == 1, "menu header click opened Engine dropdown");
+            Click(app, menu.ChildPoint(1, 0));   // Add Box
+            app.Tick(1.0 / 60.0);
+            Check(menu.OpenIndex == -1, "dropdown closed after child item click");
+            var docAfter = ConsoleModelGate.Capture(disp.Document, vp);
+            Check(docAfter.Parts == docBefore.Parts + 1 && docAfter.Revision > docBefore.Revision,
+                  "menu command reached UIModelDocument: " + docAfter.Describe());
+            Check(docAfter.Watertight && docAfter.TriangleCount > 0, "added primitive is a valid solid");
+            Check(TuanConsoleShell.LastEvidence.Text.Contains("model="),
+                  "interaction evidence label reflects model document");
+            Click(app, menu.HeaderPoint(2));
+            Click(app, menu.ChildPoint(2, 0));   // parity → read_contract
+            Check(TuanConsoleShell.LastResultJson.Contains("read_contract"),
+                  "parity menu item executed read_contract through dispatcher");
+
+            // ⑫ UI 帧差分：交互确实改变了界面命令流
             app.Tick(1.0 / 60.0);
             string frameAfter = UIFrameReplay.Capture(app.RecordOnly(host.ClientSize));
             var diff = UIFrameReplay.Diff(frameBefore, frameAfter);

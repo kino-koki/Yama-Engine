@@ -149,5 +149,14 @@ F1 补全、Up/Down 历史与输出行回填。
 
 **CI**：`build.yml` 门禁读 `yama_console_live.json` 新增断言 `replay_camera_match` / `camera_orbit` / `camera_pan` / `camera_zoom` / `camera_reset` / `camera_triangles` / `viewport_diff.localized`；`ConsoleSmoke` 另用真实 `Drag`/`Wheel`/`KeyDown` 事件验证整条链。双跑逐帧像素哈希序列与相机快照序列都必须一致。
 
+## 菜单浮层与建模内核接线（r29）
+
+前几轮把按钮、输入框、列表、3D 视口都接活了，但**菜单栏三个菜单项只有标题、没有下拉项**，是最后一块明显的死控件；同时仓库里已有 `UIModelCommands` + `UIModelDocument` 建模内核，界面却完全没有入口。
+
+- **框架缺口**：`UIMenuBar` 的下拉是自绘在 `Bounds` 之外的浮层，而 `UIElement.HitTest` 只按 `Bounds.Contains` 判定，且树序是"后添加的子级优先" —— 下拉区域的点击会被 `toolbar` 等下方控件吃掉，`OnClick` 的下拉分支永远收不到 `Click`。现在给 `UIElement` 加 `virtual UIRect? OverlayBounds`，`HitTest` 先扫直接子级的浮层区并优先返回宿主；`UIMenuBar` override 它，并暴露 `OpenIndex` / `HeaderPoint` / `ChildPoint` / `OverlayRect`，让平台层与自检用**控件自己的几何**生成点击坐标，而不是硬编码像素。
+- **三个真实下拉**：`Console`（run capabilities / snapshot / copy JSON / clear output）、`Engine`（Add Box / Add Cylinder / Cut Cylinder / Run Pipe / Validate / Export STL / Fit view / Reset view）、`Tuan-CLI parity`（read_contract / hook_gate / codeoss_manifest / capabilities）。全部经 `UIModelCommands.Register` 进同一个 `UICommandRegistry`，再由统一的 `Run(cmd)` 包装执行，之后 `RefreshEvidence()` 刷新证据条。
+- **建模可观察面**：`ModelSnapshot` 逐帧记录 `Revision / Parts / ActiveIndex / ActiveName / TriangleCount / ViewportTriangles / Volume / Watertight / Message`，双精度精确比对、格式化走 `InvariantCulture`。证据条同步显示 `model=` 摘要。
+- **验收链**：菜单头点击 → `OpenIndex` 变化 → 浮层区域像素差异 > 0；子项点击 → `doc.Parts` 增加、布尔/管道命令改变文档、`doc` 仍 watertight；`parity → read_contract` 的结果经 `Copy JSON` 进剪贴板，形成端到端证据。双跑的像素哈希 / 相机 / 模型三条序列都必须一致。
+
 凭证口径与 Tuan CLI 一致：`read_only` + fail-closed，状态栏只显示环境变量是否
 存在，绝不显示 token 明文。
