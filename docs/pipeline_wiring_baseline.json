@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "kind": "yama-pipeline-wiring-baseline",
+  "note": "接线级别只升不降；升级须显式 --init-baseline 并附云端 -warnaserror 与真机证据。",
+  "levels": {
+    "ReSTIR": 3,
+    "SVGF": 3,
+    "PathTracer": 3
+  }
+}

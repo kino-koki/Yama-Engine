@@ -5,6 +5,31 @@
 
 ## [Unreleased]
 
+### 判据落地：L4 接线门禁与真机证据校验器进入 main 与三平台 CI（2027-01-01）
+
+- **问题**：`docs/PIPELINE_WIRING.md`、`docs/GPU_VALIDATION_TEMPLATE.md` 与
+  `docs/GPU_RENDERING_STATUS.md` 都引用 `scripts/pipeline_wiring_gate.py` /
+  `scripts/gpu_validation_capture.py` 作为 L4 判据与 `--verify` 契约，但 `main`
+  精简树里这两个脚本并不存在——**台账有判据、仓库无判据**，L3→L4 无法被机器判定，
+  也无法防「文件存在即升级」。脚本此前只存在于 `feat/m2-l4-evidence-collect` 等特性分支。
+- **移植**：把 `feat/m2-l4-evidence-collect` 上的两个纯 Python 判据脚本原样落地到
+  `scripts/`（不做功能改写），并补齐 `docs/pipeline_wiring_baseline.json`
+  （`ReSTIR/SVGF/PathTracer = 3`，与 `main` 当前源码实扫结果一致，不是抬级）。
+  `docs/PIPELINE_WIRING.md` 与 `docs/GPU_VALIDATION_TEMPLATE.md` 经 diff 核对与 `main` 版本
+  逐字一致，无需改动；脚本生成的 `artifacts/pipeline_wiring.json` 属 `.gitignore` 范围。
+- **进 CI**：`.github/workflows/build.yml` 在 High-risk guard 之后新增两步，
+  三平台矩阵都会执行 `pipeline_wiring_gate.py --gate` 与
+  `gpu_validation_capture.py --self-test`（纯静态、无需 .NET SDK / Windows / GPU，秒级）。
+  沿用带 workflow scope 的凭证落地 workflow 改动；CI **只跑 `--self-test`，不跑 `--collect`**，
+  runner 上没有真机产物可采集。
+- **本地实测**：`gpu_validation_capture --self-test` **18/18 PASS**（含出图哈希不符、
+  帧序列过短、显存字段缺失、占位结论、文档仍是模板、缺转写溯源等拦截用例）；
+  `pipeline_wiring_gate --gate` **PASS**（三条均为 L3，下一级明确写 L4 缺什么）；
+  `high_risk_audit --gate` 73/73 全绿。新增门禁未改写任何台账文档。
+- **口径**：这一步让「L4 达成」重新变成可机器判定的契约，
+  **不等于** L4 已达成；`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json`
+  仍不生成，基线级别仍为 3，真机出图与帧时间基线依旧是唯一剩余证据。
+
 ### 占位落地（1/N）：MicroCluster 帧统计与逐簇可见性绘制录制（2027-01-01）
 
 - **问题**：`docs/PHASE1_GPU_VALIDATION_GUIDE.md` §4 更新表登记的两处真实占位——

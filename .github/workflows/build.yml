@@ -44,6 +44,12 @@ jobs:
           dotnet restore YamaCLI/YamaCLI.csproj
       - name: High-risk guard (static repair-regression audit)
         run: python3 scripts/high_risk_audit.py --gate
+      # L4 判定不靠口头宣称：级别只升不降，且 L3 必须由 RenderScene 方法体内真实调用证明。
+      - name: Pipeline wiring level gate (L0-L4, static)
+        run: python3 scripts/pipeline_wiring_gate.py --gate
+      # 证据校验器自测（好包放行 / 坏包拦截）；CI 不跑 --collect，真机产物不在 runner 上。
+      - name: GPU validation evidence verifier (self-test)
+        run: python3 scripts/gpu_validation_capture.py --self-test
       - name: Build (Debug | -warnaserror)
         run: |
           dotnet build YamaModel/YamaModel.csproj -c Debug --no-restore -warnaserror
