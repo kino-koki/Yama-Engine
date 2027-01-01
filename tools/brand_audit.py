@@ -25,7 +25,7 @@ WHITELIST = re.compile(
     r"CODEOSS_MINIMAL_TUAN_PLAN|THIRD_PARTY_INVENTORY|THIRD_PARTY_SPX", re.I)
 
 TEXT_EXT = (".md", ".cs", ".py", ".yml", ".yaml", ".json", ".toml")
-SELF = os.path.join("tools", "brand_audit.py")
+SELF = "tools/brand_audit.py"  # rel 已统一成正斜杠，Windows 上不能用 os.path.join
 SKIP_DIRS = (".git", "__pycache__", "TestResults")
 
 
