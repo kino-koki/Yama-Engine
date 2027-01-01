@@ -11,7 +11,8 @@ namespace YamaTui
     /// </summary>
     public static class TuiPalette
     {
-        public const int Ink = 0, Muted = 1, Faint = 2, Olive = 3, Moss = 4,
+        // 必须是 byte 常量：条件表达式（如 ? Olive : Ink）也才能直接传给 cell 的 byte 参数
+        public const byte Ink = 0, Muted = 1, Faint = 2, Olive = 3, Moss = 4,
                          Send = 5, Danger = 6, Warn = 7, Info = 8, Line2 = 9, Sunken = 10;
         public static readonly string[] TokenNames = {
             "--ink", "--muted", "--faint", "--olive", "--moss", "--send",
