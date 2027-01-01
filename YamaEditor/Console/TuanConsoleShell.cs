@@ -30,6 +30,8 @@ namespace YamaEditor.TuanConsole
         public static UILabel LastPickLabel { get; private set; }
         public static int LastPickIndex { get; private set; } = -1;
         public static UIListBox LastOutliner { get; private set; }
+        public static UIListBox LastDetails { get; private set; }
+        public static string LastTransformMessage { get; private set; } = "";
         private static string _outlinerSignature = "";
         public static int LastOutlinerSelected { get; private set; }
         public static UIButton LastEvidenceToggle { get; private set; }
@@ -100,6 +102,7 @@ namespace YamaEditor.TuanConsole
             LastPickIndex = -1;
             _outlinerSignature = "";
             LastOutlinerSelected = 0;
+            LastTransformMessage = "";
             EvidenceVisible = true;
             _frames = 60;
             _app = null; _host = null;
@@ -187,6 +190,14 @@ namespace YamaEditor.TuanConsole
             menu.Items[4].Children.Add(new UIMenuItem("Clear pick", Run("Viewport.ClearPick")));
             menu.Items[4].Children.Add(new UIMenuItem("Activate selected", Run("Outliner.SetActive")));
             menu.Items[4].Children.Add(new UIMenuItem("Delete selected parts", Run("Outliner.DeleteSelected")));
+            // 第六组：变换工具（W/E/R 模式决定 G/H 的几何语义，J/K 为等比缩放）
+            menu.AddItem(new UIMenuItem("Transform", null));
+            string[] trCmds = { "Transform.Apply", "Transform.ApplyBack",
+                                "Transform.ScaleUp", "Transform.ScaleDown" };
+            string[] trLabels = { "Apply tool + (G)", "Apply tool - (H)",
+                                  "Scale up (J)", "Scale down (K)" };
+            for (int i = 0; i < trCmds.Length; i++)
+                menu.Items[5].Children.Add(new UIMenuItem(trLabels[i], Run(trCmds[i])));
             UIDockLayout.SetDock(menu, UIDock.Top);
             root.Add(menu);
 
@@ -264,6 +275,7 @@ namespace YamaEditor.TuanConsole
             left.Add(new UILabel("wheel zoom / F reset") { Theme = theme });
             left.Add(new UILabel("F8 shading / F9 material") { Theme = theme });
             left.Add(new UILabel("F10 light / dark tokens") { Theme = theme });
+            left.Add(new UILabel("W/E/R tool | G/H apply | J/K scale") { Theme = theme });
             var resetView = new UIButton("Reset view") { Theme = theme, Width = 160f };
             left.Add(resetView);
             left.Add(new UILabel("3D viewport: YamaUI/UI3DViewport") { Theme = theme });
@@ -283,16 +295,20 @@ namespace YamaEditor.TuanConsole
             // 点选/多选统一走命令注册表，与菜单、快捷键、Agent 管道同源
             outliner.SelectionChanged += idx => { commands.TryExecute("Outliner.SetActive"); RefreshEvidence(); };
             right.Add(new UILabel("Engine output") { Theme = theme, Bold = true });
-            var output = new UIListBox { Theme = theme, Height = 180f, Name = "output", ItemHeight = 20f };
+            var output = new UIListBox { Theme = theme, Height = 140f, Name = "output", ItemHeight = 20f };
             right.Add(output);
             right.Add(new UILabel("read_only=true | fail-closed") { Theme = theme });
 
-            // r38：几何检视器。数值全部来自 YMMesh 的 TriangleNormal / TriangleArea /
-            // TriangleCenter，是点击视口后的真实属性面，不是占位文本。
+            // r40：Details 面板（UE 惯例的选中对象属性面）。r38 的拾取行保留在上方，
+            // 下面 4 行直读激活件的 Name / TriangleCount / Volume / Bounds.Center 与当前工具。
             right.Add(new UILabel("Geometry inspector") { Theme = theme, Bold = true });
             var pickLabel = new UILabel("pick=none") { Theme = theme };
             right.Add(pickLabel);
             LastPickLabel = pickLabel;
+            var details = new UIListBox { Theme = theme, Height = 64f,
+                Name = "details", ItemHeight = 16f };
+            right.Add(details);
+            LastDetails = details;
 
             // r35：证据条不再挤在状态栏，改成分行 Details 面板，可 F5 折叠。
             // 每行一个可观察面，避免长串把状态栏压成不可读的一坨。
@@ -302,7 +318,7 @@ namespace YamaEditor.TuanConsole
             var evidenceToggle = new UIButton("Hide evidence (F5)") { Theme = theme, Width = 200f };
             evidencePanel.Add(evidenceToggle);
             // 12 行 × 16px 行距：面板高度不变也能完整显示，不再靠滚动条藏证据。
-            var evidence = new UIListBox { Theme = theme, Height = 200f,
+            var evidence = new UIListBox { Theme = theme, Height = 216f,
                 Name = "evidence", ItemHeight = 16f };
             evidencePanel.Add(evidence);
             right.Add(evidencePanel);
@@ -465,6 +481,39 @@ namespace YamaEditor.TuanConsole
                 Log(output, "outliner: removed " + string.Join(",", names));
                 RefreshEvidence();
             });
+
+            // ── r40：变换工具。W/E/R 模式真参与几何求值，不是只改状态串 ──
+            Action<bool, int, string> doTransform = (useMode, dir, label) =>
+            {
+                var doc = dispatcher.Document;
+                if (useMode && workflow.Mode == EditorMode.Select)
+                {
+                    status.Text = "transform: no tool in Select mode (W/E/R)";
+                    Log(output, "transform: fail-closed (Select mode)");
+                    LastTransformMessage = "fail-closed";
+                    RefreshEvidence();
+                    return;
+                }
+                workflow.Commit(doc);   // 事务快照：Ctrl+Z 可整体恢复顶点坐标
+                bool ok = useMode ? workflow.TransformActive(doc, dir) : workflow.ScaleActive(doc, dir);
+                if (!ok) { status.Text = "transform: empty document"; RefreshEvidence(); return; }
+                // 网格实例已替换：不 Fit（保住相机取证基线），只换引用并重录命令流
+                viewport.Mesh = doc.Active;
+                viewport.InvalidateRender();
+                var snap = ConsoleTransformGate.Capture(doc, workflow);
+                LastTransformMessage = label + "/" + workflow.ToolName + " sig=" + snap.Signature;
+                status.Text = label + " " + workflow.ToolName + " | " + snap.Describe();
+                Log(output, "transform: " + LastTransformMessage);
+                RefreshEvidence();
+            };
+            commands.Register("Transform.Apply", new UIKeyEventArgs { Key = UIKey.G },
+                () => doTransform(true, 1, "apply+"));
+            commands.Register("Transform.ApplyBack", new UIKeyEventArgs { Key = UIKey.H },
+                () => doTransform(true, -1, "apply-"));
+            commands.Register("Transform.ScaleUp", new UIKeyEventArgs { Key = UIKey.J },
+                () => doTransform(false, 1, "scale+"));
+            commands.Register("Transform.ScaleDown", new UIKeyEventArgs { Key = UIKey.K },
+                () => doTransform(false, -1, "scale-"));
 
             // r35：证据详情折叠 / 布局记忆槽，全部走同一注册表，菜单与快捷键同源
             commands.Register("Workflow.ToggleEvidence", new UIKeyEventArgs { Key = UIKey.F5 },
@@ -720,7 +769,8 @@ namespace YamaEditor.TuanConsole
                 "pick=" + (LastViewport == null ? "-" : LastViewport.SelectedTriangle),
                 "outliner=" + (LastOutliner == null ? "-" :
                     LastOutliner.SelectedCount + "/" + LastDispatcher.Document.Parts.Count +
-                    " active=" + LastDispatcher.Document.ActiveIndex)
+                    " active=" + LastDispatcher.Document.ActiveIndex),
+                "transform=" + (LastTransformMessage.Length == 0 ? "none" : LastTransformMessage)
             };
             LastEvidenceLine = string.Join(" | ", parts);
             if (LastEvidence != null)
@@ -733,6 +783,30 @@ namespace YamaEditor.TuanConsole
                 LastSlotStatus.Text = "layout slot: " +
                     (LastWorkflow != null && LastWorkflow.HasLayoutSlot ? "saved" : "none");
             SyncOutliner();
+            SyncDetails();
+        }
+
+        /// <summary>
+        /// r40：Details 面板直读激活件的 Name / TriangleCount / Volume / Bounds.Center
+        /// 与当前变换工具，4 行固定，InvariantCulture 格式化保证三端口径一致。
+        /// </summary>
+        public static void SyncDetails()
+        {
+            var box = LastDetails;
+            var doc = LastDispatcher == null ? null : LastDispatcher.Document;
+            var wf = LastWorkflow;
+            if (box == null || doc == null || wf == null) return;
+            var ci = System.Globalization.CultureInfo.InvariantCulture;
+            var m = doc.Active;
+            var c = m == null ? new YMVector3() : m.Bounds().Center;
+            box.ClearItems();
+            box.AddItem("part=[" + doc.ActiveIndex + "] " + (m == null ? "-" : (m.Name ?? "part")));
+            box.AddItem("tris=" + (m == null ? 0 : m.TriangleCount) +
+                        " vol=" + (m == null ? 0 : m.Volume()).ToString("F2", ci));
+            box.AddItem("center=(" + c.X.ToString("F2", ci) + "," + c.Y.ToString("F2", ci) +
+                        "," + c.Z.ToString("F2", ci) + ")");
+            box.AddItem("tool=" + wf.ToolName + " | " +
+                        (LastTransformMessage.Length == 0 ? "idle" : LastTransformMessage));
         }
 
         /// <summary>

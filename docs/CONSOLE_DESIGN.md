@@ -281,3 +281,17 @@ F1 补全、Up/Down 历史与输出行回填。
 **可观察面**：证据面板加 `outliner=选中数/零件数 active=索引` 行（共 12 行，行距 16px，面板 200 完整显示）。`ConsoleSmoke` 用真实指针点行验证激活件/网格切换/拾取清空，用 Ctrl+click 验证多选不误改激活件、批量删除与撤销；`console-live` 的 Session 逐帧记录 `选中数/零件数/激活索引` 做双跑序列比对，demo 末尾加平台事件路径的 Ctrl+click 多选，报告写 `outliner_replay_match / outliner_multi / outliner_pixels`，CI 新增门禁。
 
 **口径**：单选/多选是零件级视图选择，事务删除走 `EditorTransaction` 快照（不改 `Revision` 的严格布尔语义）；仍不是 GPU picking、不是跨文档层级树，Outliner 选择态也不进内存布局槽。
+
+## Details 面板与真实变换工具：W/E/R 从状态变成几何（r40）
+
+**起点**：`EditorWorkflow.Mode`（W/E/R）从 r30 起就是纯状态串，`SetMode()` 只改枚举；界面显示 `mode=Move`，但点视口或按任何键都不会对模型做平移/旋转。`ShortcutKeys` 里也没有变换动作。这是"登记了却没生效"最典型的一处，而 `YMMesh` 早就有 `Translate / RotateY / Scale`（纯函数，返回新网格）。
+
+**共享工作流层补真工具**：`EditorWorkflow` 新增固定常量 `TransformStep=0.5` / `TransformAngle=15°` / `TransformScaleFactor=1.25`（不读时钟不用随机，三平台与录像双跑字节一致），以及 `TransformActive(doc, dir)` 与 `ScaleActive(doc, dir)`。前者按 `Mode` 分派：`Move → mesh.Translate(0.5*dir, 0, 0)`、`Rotate → mesh.RotateY(15°*dir)`、`Select → 返回 false 且一个顶点都不碰`（fail-closed）。后者等比缩放，保持拓扑与水密性。`ToolName` 供三端同源读取。
+
+**GUI 接线**：`Transform` 菜单组 + G/H/J/K 四个快捷键，经 `UICommandRegistry` → `doTransform` → `workflow.Commit(doc)` 记事务快照 → 共享工作流层的真实几何操作 → 换 `viewport.Mesh` 引用并重录命令流（**不调用 Fit()**，保住相机取证基线，让平移在视口里真的看得见）。状态栏、输出日志、`LastEvidenceLine` 与 `LastTransformMessage` 同步。右栏 `Geometry inspector` 下方新增 `Details` UIListBox（4 行：`part= / tris+vol / center= / tool+transform`），直读 `Name / TriangleCount / Volume / Bounds.Center`，`InvariantCulture` 格式化。
+
+**TUI 同源**：`YamaTui` 本来 Link 同一份 `EditorWorkflow.cs`，加 G/H/J/K 四个 case 直接复用 `TransformActive/ScaleActive`，不做第二套实现。`ShortcutKeys` 扩到 18 项，MCP `WORKFLOW_GUIDE["shortcuts"]` 与 `"transform"` 节同步登记动作、工具集、步长/角度/缩放系数与事务键，`validate_workflow()` 增加命令注册、共享层函数、常量与 `SyncDetails()` 锚点校验。
+
+**取证升级**：新增 `ConsoleTransformGate` / `TransformSnapshot`，签名是**全部顶点量化到 1e-3 后的 FNV-1a**——能抓到"平移不改体积"这类 `ModelSnapshot` 看不见的真实几何变化；量化吸收跨平台 `Math.Sin/Cos` 末位差异。`ConsoleSmoke` 验证 Select 模式 fail-closed 且不压空事务、Move 位移恰为固定步长且体积/拓扑不变、Rotate 保体积、Scale 体积按 factor³ 变化、Ctrl+Z 逐次恢复到**完全相同的顶点签名**。`console-live` 的 Session 逐帧记录快照做双跑序列比对，demo 末尾加完整变换/撤销链，报告写 `transform_replay_match / transform_fail_closed / transform_move_delta / transform_scale_volume / transform_undo_restored / transform_pixels`，CI 新增门禁。证据面板加 `transform=` 行（共 13 行）。
+
+**口径**：这是 CPU 网格顶点的离线变换，不是 GPU transform gizmo，也不是拖拽视口直接操纵；W/E/R 决定 G/H 的语义，J/K 独立于模式。每次变换都是一次可撤销事务（`EditorTransaction` 深克隆零件表），文档 `Revision` 不回退。视口拖拽仍为 orbit/pan/zoom，与 r27 口径一致。

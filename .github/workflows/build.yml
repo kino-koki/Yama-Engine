@@ -280,7 +280,7 @@ jobs:
             Write-Host "::error file=YamaEditor/Console/ConsolePixelGate.cs,line=1::Console live viewport repaint gate failed"
             exit 1
           }
-          if ($r.evidence_rows -ne 12 -or -not $r.evidence_visible -or $r.layout_slot -ne 'none') {
+          if ($r.evidence_rows -ne 13 -or -not $r.evidence_visible -or $r.layout_slot -ne 'none') {
             Write-Host "::error file=YamaEditor/Console/TuanConsoleShell.cs,line=1::Console live evidence details panel gate failed"
             exit 1
           }
@@ -294,6 +294,12 @@ jobs:
               Write-Host "::error file=YamaEditor/Workflow/EditorWorkflow.cs,line=1::Console live workflow gate failed: $k"
               exit 1
             }
+          }
+          if (-not $r.transform_replay_match -or -not $r.transform_fail_closed -or
+              -not $r.transform_undo_restored -or $r.transform_pixels -le 0 -or
+              [Math]::Abs($r.transform_move_delta - 0.5) -gt 0.000001) {
+            Write-Host "::error file=YamaEditor/Workflow/EditorWorkflow.cs,line=1::Console live transform gate failed"
+            exit 1
           }
           if (-not $r.outliner_replay_match -or -not $r.outliner_multi.StartsWith('2/') -or
               $r.outliner_pixels -le 0) {
