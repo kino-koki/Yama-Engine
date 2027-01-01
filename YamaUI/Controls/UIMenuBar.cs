@@ -28,6 +28,33 @@ namespace YamaUI.Controls
         public void AddItem(UIMenuItem i) { if (i != null) { _items.Add(i); InvalidateRender(); } }
         private float ItemWidth(UIMenuItem i) => UIBitmapFont.Instance.Measure(i.Header) * (FontSize / 7f) + 20f;
 
+        /// <summary>当前展开的菜单索引（-1 为收起），供交互自检确认下拉真的开了。</summary>
+        public int OpenIndex => _open;
+        /// <summary>菜单头中心：平台层据此生成真实点击坐标，不在测试里硬编码宽度。</summary>
+        public UIPoint HeaderPoint(int index)
+        {
+            if (index < 0 || index >= _items.Count) return UIPoint.Zero;
+            float x = Bounds.X;
+            for (int i = 0; i < index; i++) x += ItemWidth(_items[i]);
+            return new UIPoint(x + ItemWidth(_items[index]) * 0.5f, Bounds.Y + HeightOfBar * 0.5f);
+        }
+        /// <summary>第 index 个菜单的第 child 个下拉项中心（与 OnClick 的 22f 行距同源）。</summary>
+        public UIPoint ChildPoint(int index, int child)
+        {
+            var r = OverlayRect(index);
+            return new UIPoint(r.X + 50f, r.Y + 22f * child + 11f);
+        }
+        /// <summary>下拉浮层矩形，与 OnRender 的绘制几何逐字段一致。</summary>
+        public UIRect OverlayRect(int index)
+        {
+            if (index < 0 || index >= _items.Count) return UIRect.Empty;
+            float ox = Bounds.X;
+            for (int i = 0; i < index; i++) ox += ItemWidth(_items[i]);
+            float mh = Math.Max(22f, _items[index].Children.Count * 22f + 8f);
+            return new UIRect(ox, Bounds.Y + HeightOfBar, Math.Max(140f, ItemWidth(_items[index])), mh);
+        }
+        public override UIRect? OverlayBounds => _open >= 0 && _open < _items.Count ? OverlayRect(_open) : (UIRect?)null;
+
         private void OnClick(UIElement s, UIEventArgs e)
         {
             var p = e as UIPointerEventArgs;

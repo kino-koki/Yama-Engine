@@ -28,6 +28,7 @@ namespace YamaEditor.TuanConsole
         public static UIButton LastResetViewButton { get; private set; }
         public static UICommandRegistry LastCommands { get; private set; }
         public static UI3DViewport LastViewport { get; private set; }
+        public static UIMenuBar LastMenuBar { get; private set; }
         public static Dictionary<string, UIButton> LastButtons { get; private set; }
         public static string LastFrameJson { get; private set; } = "";
         public static bool LastFrameChanged { get; private set; }
@@ -70,10 +71,44 @@ namespace YamaEditor.TuanConsole
             var root = new UIPanel(new UIDockLayout()) { Name = "console-root", Theme = theme };
             root.Background = theme.Background;
 
-            var menu = new UIMenuBar { Theme = theme, Height = 26f };
-            menu.AddItem(new UIMenuItem("Console"));
-            menu.AddItem(new UIMenuItem("Engine"));
-            menu.AddItem(new UIMenuItem("Tuan-CLI parity"));
+            // 菜单先于输出列表构造：用延迟绑定让菜单项与 Clear 按钮共用同一段逻辑
+            Action outputClear = null;
+
+            // 建模命令接进同一个 UICommandRegistry：菜单 / 快捷键 / AI 管道共用入口
+            UIModelCommands.Register(commands, dispatcher.Document, viewport,
+                exportPath: "yama_console_model.stl",
+                workspace: dispatcher.Workspace, pipeScript: ConsoleDispatcher.DefaultPipe);
+            commands.Register("Console.ClearOutput", null, () => outputClear?.Invoke());
+            commands.Register("Console.ParityReadContract", null,
+                () => TuanConsoleShell.Execute("invoke --action read_contract"));
+            commands.Register("Console.ParityHookGate", null,
+                () => TuanConsoleShell.Execute("invoke --action hook_gate"));
+            commands.Register("Console.ParityManifest", null,
+                () => TuanConsoleShell.Execute("invoke --action codeoss_manifest"));
+            // 菜单项统一经注册表执行，再刷新交互证据条（引擎 / 相机 / 模型三套可观察面）
+            Action Run(string cmd) => () => { commands.TryExecute(cmd); RefreshEvidence(); };
+
+            var menu = new UIMenuBar { Theme = theme, Height = 26f, Name = "menubar" };
+            menu.AddItem(new UIMenuItem("Console", null));
+            menu.Items[0].Children.Add(new UIMenuItem("Run capabilities", Run("Console.capabilities")));
+            menu.Items[0].Children.Add(new UIMenuItem("Run snapshot", Run("Console.snapshot")));
+            menu.Items[0].Children.Add(new UIMenuItem("Copy JSON", Run("Console.CopyJson")));
+            menu.Items[0].Children.Add(new UIMenuItem("Clear output", Run("Console.ClearOutput")));
+
+            menu.AddItem(new UIMenuItem("Engine", null));
+            string[] modelCmds = { "Model.AddBox", "Model.AddCylinder", "Model.CutCylinder",
+                                  "Model.RunPipe", "Model.Validate", "Model.ExportStl",
+                                  "Viewport.Fit", "Console.ResetView" };
+            string[] modelLabels = { "Add Box", "Add Cylinder", "Cut Cylinder", "Run Pipe",
+                                    "Validate", "Export STL", "Fit view", "Reset view" };
+            for (int i = 0; i < modelCmds.Length; i++)
+                menu.Items[1].Children.Add(new UIMenuItem(modelLabels[i], Run(modelCmds[i])));
+
+            menu.AddItem(new UIMenuItem("Tuan-CLI parity", null));
+            menu.Items[2].Children.Add(new UIMenuItem("read_contract", Run("Console.ParityReadContract")));
+            menu.Items[2].Children.Add(new UIMenuItem("hook_gate", Run("Console.ParityHookGate")));
+            menu.Items[2].Children.Add(new UIMenuItem("codeoss_manifest", Run("Console.ParityManifest")));
+            menu.Items[2].Children.Add(new UIMenuItem("capabilities", Run("Console.capabilities")));
             UIDockLayout.SetDock(menu, UIDock.Top);
             root.Add(menu);
 
@@ -187,7 +222,8 @@ namespace YamaEditor.TuanConsole
             run.Command += () => commands.TryExecute("Console.RunInput");
             copy.Command += () => commands.TryExecute("Console.CopyJson");
             resetView.Command += () => commands.TryExecute("Console.ResetView");
-            clear.Command += () => { output.ClearItems(); status.Text = "output cleared"; };
+            outputClear = () => { output.ClearItems(); status.Text = "output cleared"; };
+            clear.Command += () => outputClear();
             input.TextChanged += t => tokenLabel.Text = "tok: [" + string.Join(" ", (t ?? "").Split(' ')) + "]";
             // Enter 由 UITextBox 自身消费并通过 Submitted 事件提交，命令流仍走注册表
             input.Submitted += t => commands.TryExecute("Console.RunInput");
@@ -230,6 +266,7 @@ namespace YamaEditor.TuanConsole
             LastResetViewButton = resetView;
             LastCommands = commands;
             LastViewport = viewport;
+            LastMenuBar = menu;
             LastButtons = buttons;
             return root;
         }
@@ -329,22 +366,29 @@ namespace YamaEditor.TuanConsole
             if (LastTokenStatus != null)
                 LastTokenStatus.Text = "tok: [" + string.Join(" ", stream.Tokens) + "]";
 
-            // 每次交互后录制一帧 UI 命令流并差分：证明界面状态真的随引擎动作变化
-            if (_app != null && _host != null)
-            {
-                var list = _app.RecordOnly(_host.ClientSize);
-                string json = UIFrameReplay.Capture(list);
-                if (LastFrameJson.Length > 0)
-                    LastFrameChanged = UIFrameReplay.Diff(LastFrameJson, json).Changed;
-                LastFrameJson = json;
-                if (LastEvidence != null)
-                    LastEvidence.Text = "frame_changed=" + LastFrameChanged +
-                                        " | ui_commands=" + list.Count +
-                                        " | dispatch=" + LastDispatcher.DispatchCount +
-                                        " | tick=" + LastDispatcher.Pipeline.Tick +
-                                        " | cam=" + ConsoleCameraGate.Capture(LastViewport).Describe();
-            }
+            RefreshEvidence();
             return result;
+        }
+
+        /// <summary>
+        /// 任何一次交互（token 执行 / 菜单命令 / 按钮）后录制一帧 UI 命令流并差分，
+        /// 把引擎、相机、模型三套可观察面一并写进状态栏证据条。
+        /// </summary>
+        public static void RefreshEvidence()
+        {
+            if (_app == null || _host == null) return;
+            var list = _app.RecordOnly(_host.ClientSize);
+            string json = UIFrameReplay.Capture(list);
+            if (LastFrameJson.Length > 0)
+                LastFrameChanged = UIFrameReplay.Diff(LastFrameJson, json).Changed;
+            LastFrameJson = json;
+            if (LastEvidence != null)
+                LastEvidence.Text = "frame_changed=" + LastFrameChanged +
+                                    " | ui_commands=" + list.Count +
+                                    " | dispatch=" + LastDispatcher.DispatchCount +
+                                    " | tick=" + LastDispatcher.Pipeline.Tick +
+                                    " | cam=" + ConsoleCameraGate.Capture(LastViewport).Describe() +
+                                    " | model=" + ConsoleModelGate.Capture(LastDispatcher.Document, LastViewport).Describe();
         }
 
         private static void Log(UIListBox box, string text)

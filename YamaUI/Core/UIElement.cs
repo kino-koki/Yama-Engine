@@ -191,11 +191,25 @@ namespace YamaUI.Core
 
         protected virtual void OnRender(UIRenderList list) { }
 
-        /// <summary>命中测试：后添加的子级优先（视觉上在上），支持裁剪与命中可见性。</summary>
+        /// <summary>
+        /// 浮层命中区：自绘超出 Bounds 的弹出层（下拉菜单 / popup / tooltip）。
+        /// 默认 null；宿主自己按坐标分派，因此 HitTest 直接返回该子级而不是递归其内部。
+        /// </summary>
+        public virtual UIRect? OverlayBounds => null;
+
+        /// <summary>命中测试：浮层优先，其后按后添加的子级优先（视觉上在上），支持裁剪与命中可见性。</summary>
         public virtual UIElement HitTest(UIPoint p)
         {
             if (!IsVisible || !IsHitTestVisible) return null;
             if (ClipToBounds && !Bounds.Contains(p)) return null;
+            // 浮层优先：下拉画在 Bounds 之外，若按常规树序命中会先被下方控件吃掉，
+            // 导致 UIMenuBar.OnClick 的下拉分支永远收不到 Click（HR-浮层命中保真）。
+            for (int i = _children.Count - 1; i >= 0; i--)
+            {
+                var c = _children[i];
+                var ob = c.OverlayBounds;
+                if (ob.HasValue && ob.Value.Contains(p) && c.IsVisible && c.IsHitTestVisible) return c;
+            }
             for (int i = _children.Count - 1; i >= 0; i--)
             {
                 var hit = _children[i].HitTest(p);

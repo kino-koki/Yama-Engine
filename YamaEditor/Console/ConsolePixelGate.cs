@@ -163,6 +163,88 @@ namespace YamaEditor.TuanConsole
         }
     }
 
+    /// <summary>
+    /// 模型文档可观察面：建模命令是否真的改了 YMMesh，不能只看"菜单点开了"。
+    /// 逐帧记录文档修订、零件表、激活件几何与视口投影三角数，精确比对保确定性。
+    /// </summary>
+    public readonly struct ModelSnapshot
+    {
+        public readonly int Revision, Parts, ActiveIndex, TriangleCount, ViewportTriangles;
+        public readonly double Volume;
+        public readonly bool Watertight;
+        public readonly string ActiveName, Message;
+
+        public ModelSnapshot(YamaUI.Modeling.UIModelDocument doc, YamaUI.Controls.UI3DViewport vp)
+        {
+            var active = doc == null ? null : doc.Active;
+            Revision = doc == null ? 0 : doc.Revision;
+            Parts = doc == null ? 0 : doc.Parts.Count;
+            ActiveIndex = doc == null ? 0 : doc.ActiveIndex;
+            ActiveName = active == null ? "" : (active.Name ?? "");
+            TriangleCount = active == null ? 0 : active.TriangleCount;
+            Volume = active == null ? 0 : active.Volume();
+            Watertight = doc != null && doc.LastReport != null && doc.LastReport.IsWatertight;
+            Message = doc == null ? "" : (doc.LastMessage ?? "");
+            ViewportTriangles = vp == null ? 0 : vp.LastTriangleCount;
+        }
+
+        public bool Same(ModelSnapshot o)
+        {
+            return Revision == o.Revision && Parts == o.Parts && ActiveIndex == o.ActiveIndex &&
+                   TriangleCount == o.TriangleCount && ViewportTriangles == o.ViewportTriangles &&
+                   Volume == o.Volume && Watertight == o.Watertight &&
+                   ActiveName == o.ActiveName && Message == o.Message;
+        }
+
+        public bool ChangedFrom(ModelSnapshot o)
+        {
+            return Revision != o.Revision || Parts != o.Parts || TriangleCount != o.TriangleCount ||
+                   ActiveName != o.ActiveName || Volume != o.Volume;
+        }
+
+        public string Describe()
+        {
+            var ci = CultureInfo.InvariantCulture;
+            return "rev=" + Revision + " parts=" + Parts + " active=" + ActiveName +
+                   " tris=" + TriangleCount + " vp=" + ViewportTriangles +
+                   " vol=" + Volume.ToString("F3", ci) + " watertight=" + Watertight;
+        }
+
+        public Dictionary<string, object> ToReport()
+        {
+            var d = new Dictionary<string, object>();
+            d["revision"] = Revision; d["parts"] = Parts; d["active_index"] = ActiveIndex;
+            d["active_name"] = ActiveName; d["triangles"] = TriangleCount;
+            d["viewport_triangles"] = ViewportTriangles; d["volume"] = Volume;
+            d["watertight"] = Watertight; d["message"] = Message;
+            return d;
+        }
+    }
+
+    public static class ConsoleModelGate
+    {
+        public static ModelSnapshot Capture(YamaUI.Modeling.UIModelDocument doc, YamaUI.Controls.UI3DViewport vp)
+        {
+            return new ModelSnapshot(doc, vp);
+        }
+
+        public static bool SameSequence(IList<ModelSnapshot> a, IList<ModelSnapshot> b)
+        {
+            if (a == null || b == null || a.Count != b.Count) return false;
+            for (int i = 0; i < a.Count; i++) if (!a[i].Same(b[i])) return false;
+            return true;
+        }
+
+        public static string FirstMismatch(IList<ModelSnapshot> a, IList<ModelSnapshot> b)
+        {
+            if (a == null || b == null) return "null sequence";
+            if (a.Count != b.Count) return "length " + a.Count + " vs " + b.Count;
+            for (int i = 0; i < a.Count; i++)
+                if (!a[i].Same(b[i])) return "frame " + i + " " + a[i].Describe() + " vs " + b[i].Describe();
+            return "";
+        }
+    }
+
     public static class ConsoleCameraGate
     {
         public static CameraSnapshot Capture(YamaUI.Controls.UI3DViewport vp)

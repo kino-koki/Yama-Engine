@@ -238,9 +238,16 @@ jobs:
           Write-Host $out
           if ($LASTEXITCODE -ne 0) {
             $msg = ($out -replace "`r?`n", " ").Trim()
-            if ($msg.Length -gt 800) { $msg = $msg.Substring(0, 800) }
+            if ($msg.Length -gt 1200) { $msg = $msg.Substring(0, 1200) }
             Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Yama Console live platform-event loop failed ($LASTEXITCODE) :: $msg"
             exit 1
+          }
+          foreach ($line in ($out -split "`r?`n")) {
+            if ($line -match '\[FAIL\]|\[png invalid\]') {
+              $clean = ($line -replace '::', ' -').Trim()
+              if ($clean.Length -gt 900) { $clean = $clean.Substring(0, 900) }
+              Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::$clean"
+            }
           }
           foreach ($f in @('yama_console_live_events.jsonl', 'yama_console_live.json',
                            'yama_console_live_final.png', 'yama_console_live_00.png')) {
@@ -273,13 +280,43 @@ jobs:
             Write-Host "::error file=YamaEditor/Console/ConsolePixelGate.cs,line=1::Console live viewport repaint gate failed"
             exit 1
           }
-          Write-Host ("Console live determinism: replay={0} camera_replay={1} pixel_diff={2}px history={3} hashes={4}" -f `
-            $r.replay_hash_match, $r.replay_camera_match, $r.pixel_diff.changed_pixels, `
-            $r.command_history, $r.distinct_pixel_hashes)
+          foreach ($k in @('replay_model_match', 'model_menu_wired', 'model_valid_after_menu',
+                           'menu_parity_carried_in_clipboard')) {
+            if (-not $r.$k) {
+              Write-Host "::error file=YamaEditor/Console/ConsolePixelGate.cs,line=1::Console live model/menu gate failed: $k"
+              exit 1
+            }
+          }
+          if ($r.model_parts_added -le 0 -or $r.menu_overlay_pixels -le 0) {
+            Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Console live menu overlay gate failed"
+            exit 1
+          }
+          Write-Host ("Console live menu: wired={0} parts_added={1} overlay={2}px parity={3} model_rev={4} tris={5}" -f `
+            $r.model_menu_wired, $r.model_parts_added, $r.menu_overlay_pixels, `
+            $r.menu_parity_carried_in_clipboard, $r.model_final.revision, $r.model_final.triangles)
+          Write-Host ("Console live determinism: replay={0} camera_replay={1} model_replay={2} pixel_diff={3}px history={4} hashes={5}" -f `
+            $r.replay_hash_match, $r.replay_camera_match, $r.replay_model_match, `
+            $r.pixel_diff.changed_pixels, $r.command_history, $r.distinct_pixel_hashes)
           Write-Host ("Console live viewport: orbit={0} pan={1} zoom={2} reset={3} tris={4} local={5}px/{6}px" -f `
             $r.camera_orbit, $r.camera_pan, $r.camera_zoom, $r.camera_reset, $r.camera_triangles, `
             $r.viewport_diff.inside.changed_pixels, $r.viewport_diff.outside.changed_pixels)
           Write-Host "Console live platform-event artifacts verified"
+      - name: Yama Console live diagnostics (always)
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path yama_console_live_diag.txt) {
+            foreach ($line in (Get-Content yama_console_live_diag.txt)) {
+              $clean = ($line -replace '::', ' -').Trim()
+              if ($clean.Length -gt 900) { $clean = $clean.Substring(0, 900) }
+              if ($line -match '\[FAIL\]|\[FATAL\]|MISSING') {
+                Write-Host "::error title=live-diag::$clean"
+              } else { Write-Host "::notice title=live-diag::$clean" }
+            }
+          } else { Write-Host "::error title=live-diag::diag MISSING - process never reached ConsoleLiveRunner.Run" }
+          if (Test-Path yama_console_live.json) {
+            Write-Host ("::notice title=live-diag::report bytes={0}" -f (Get-Item yama_console_live.json).Length)
+          } else { Write-Host "::notice title=live-diag::report MISSING" }
       - name: Test (xUnit suite, regression gate)
         shell: pwsh
         run: |

@@ -20,10 +20,37 @@ namespace YamaEditor.TuanConsole
     public static class ConsoleLiveRunner
     {
         private static int _fails;
+        private const string DiagPath = "yama_console_live_diag.txt";
+        private static readonly List<string> _diag = new List<string>();
 
         private static void Check(bool ok, string what)
         {
-            if (!ok) { _fails++; System.Console.WriteLine("  [FAIL] " + what); }
+            if (!ok)
+            {
+                _fails++;
+                System.Console.WriteLine("  [FAIL] " + what);
+                _diag.Add("[FAIL] " + what);
+                Flush();
+            }
+        }
+
+        /// <summary>诊断镜像落盘：CI 的 pwsh step 可能在 native 退出时提前终止，
+        /// 只要进程跑过就能由 always() 步骤读到这份文件。</summary>
+        private static void Flush()
+        {
+            try
+            {
+                var lines = new List<string> { "console-live start", "fails=" + _fails };
+                lines.AddRange(_diag);
+                System.IO.File.WriteAllLines(DiagPath, lines);
+            }
+            catch { }
+        }
+
+        public static void ReportFatal(string text)
+        {
+            _diag.Add("[FATAL] " + text);
+            Flush();
         }
 
         private static string Ev(PipeEvent e)
@@ -94,6 +121,22 @@ namespace YamaEditor.TuanConsole
             ev.Add(new PipeEvent { Type = "wheel", X = vp.X, Y = vp.Y, Dy = -1f });
             ev.Add(new PipeEvent { Type = "key", Key = "F", Tag = "key-reset" });   // 焦点在视口 → OnKey
             Click(TuanConsoleShell.LastResetViewButton.Bounds.Center); // 命令注册表复位路径
+            ev[ev.Count - 1].Tag = "button-reset";
+
+            // ── 菜单下拉 → UICommandRegistry → 建模内核（浮层命中）──
+            var menu = TuanConsoleShell.LastMenuBar;
+            void Menu(int idx, int child, string tag)
+            {
+                var hp = menu.HeaderPoint(idx);
+                ev.Add(P("down", hp)); ev.Add(P("up", hp, false, tag + "-open"));
+                var cp = menu.ChildPoint(idx, child);
+                ev.Add(P("down", cp)); ev.Add(P("up", cp, false, tag));
+            }
+            Menu(1, 0, "menu-addbox");      // Engine → Add Box → doc.Add(YMPrimitives.Box)
+            Menu(1, 2, "menu-cut");         // Engine → Cut Cylinder → ApplyBoolean(Subtract)
+            Menu(1, 3, "menu-pipe");        // Engine → Run Pipe → YMPipeWorkspace.Current 入文档
+            Menu(2, 0, "menu-parity");      // Tuan-CLI parity → read_contract
+            Menu(0, 2, "menu-copy");        // Console → Copy JSON
             return ev;
         }
 
@@ -104,6 +147,7 @@ namespace YamaEditor.TuanConsole
             public ConsoleDispatcher Disp;
             public readonly List<uint> Hashes = new List<uint>();
             public readonly List<CameraSnapshot> Cameras = new List<CameraSnapshot>();
+            public readonly List<ModelSnapshot> Models = new List<ModelSnapshot>();
             public readonly List<Dictionary<string, object>> Frames = new List<Dictionary<string, object>>();
             public readonly List<string> PngPaths = new List<string>();
             public readonly Dictionary<string, byte[]> KeyPixels = new Dictionary<string, byte[]>();
@@ -136,39 +180,56 @@ namespace YamaEditor.TuanConsole
             for (int i = 0; i < events.Count; i++)
             {
                 var ev = events[i];
-                if (!host.Apply(app, ev)) s.Rejected++;
-                app.Tick(1.0 / 60.0);
-                // 关键帧取"该事件渲染完成之后"的像素，tag 语义与 camera 快照一致
-                if (ev.Tag.Length > 0 && writePng)
-                    s.KeyPixels[ev.Tag] = (byte[])host.Backend.Pixels.Clone();
-                uint hash = PipeWindowHost.PixelHash(host.Backend.Pixels);
-                s.Hashes.Add(hash);
-                var cam = ConsoleCameraGate.Capture(TuanConsoleShell.LastViewport);
-                s.Cameras.Add(cam);
-
-                string png = "";
-                int bytes = 0;
-                if (writePng)
+                // 平台事件链里任何未捕获异常都会让整个进程崩掉、报告无法生成；
+                // 改成 fail-closed 收集，把异常落到 [FAIL] 行与 EventsRejected 计数上。
+                try
                 {
-                    png = prefix + i.ToString("00") + ".png";
-                    bytes = host.WritePng(png);
-                    s.PngPaths.Add(png);
+                    if (!host.Apply(app, ev)) s.Rejected++;
+                    app.Tick(1.0 / 60.0);
+                    // 关键帧取"该事件渲染完成之后"的像素，tag 语义与 camera 快照一致
+                    if (ev.Tag.Length > 0 && writePng)
+                        s.KeyPixels[ev.Tag] = (byte[])host.Backend.Pixels.Clone();
+                    uint hash = PipeWindowHost.PixelHash(host.Backend.Pixels);
+                    s.Hashes.Add(hash);
+                    var cam = ConsoleCameraGate.Capture(TuanConsoleShell.LastViewport);
+                    s.Cameras.Add(cam);
+                    var model = ConsoleModelGate.Capture(disp.Document, TuanConsoleShell.LastViewport);
+                    s.Models.Add(model);
+
+                    string png = "";
+                    int bytes = 0;
+                    if (writePng)
+                    {
+                        png = prefix + i.ToString("00") + ".png";
+                        bytes = host.WritePng(png);
+                        s.PngPaths.Add(png);
+                    }
+                    var frame = new Dictionary<string, object>();
+                    frame["frame"] = i + 1;
+                    frame["event"] = ev.Type +
+                        (ev.Key.Length > 0 ? ":" + ev.Key : "") +
+                        (ev.Phase.Length > 0 ? ":" + ev.Phase : "") +
+                        (ev.Tag.Length > 0 ? "@" + ev.Tag : "");
+                    frame["dispatch"] = disp.DispatchCount;
+                    frame["tick"] = disp.Pipeline.Tick;
+                    frame["pixel_hash"] = "0x" + hash.ToString("X8");
+                    frame["camera"] = cam.ToReport();
+                    frame["model"] = model.ToReport();
+                    frame["ui_commands"] = app.RenderList.Count;
+                    frame["png"] = png;
+                    frame["png_bytes"] = bytes;
+                    frame["clipboard_len"] = host.Clipboard.Length;
+                    s.Frames.Add(frame);
                 }
-                var frame = new Dictionary<string, object>();
-                frame["frame"] = i + 1;
-                frame["event"] = ev.Type +
-                    (ev.Key.Length > 0 ? ":" + ev.Key : "") +
-                    (ev.Phase.Length > 0 ? ":" + ev.Phase : "") +
-                    (ev.Tag.Length > 0 ? "@" + ev.Tag : "");
-                frame["dispatch"] = disp.DispatchCount;
-                frame["tick"] = disp.Pipeline.Tick;
-                frame["pixel_hash"] = "0x" + hash.ToString("X8");
-                frame["camera"] = cam.ToReport();
-                frame["ui_commands"] = app.RenderList.Count;
-                frame["png"] = png;
-                frame["png_bytes"] = bytes;
-                frame["clipboard_len"] = host.Clipboard.Length;
-                s.Frames.Add(frame);
+                catch (Exception ex)
+                {
+                    s.Rejected++;
+                    string line = "[FAIL] event " + i + " (" + ev.Type +
+                        ") threw " + ex.GetType().Name + ": " + ex.Message;
+                    System.Console.WriteLine("  " + line);
+                    _diag.Add(line);
+                    Flush();
+                }
             }
             s.LastPixels = (byte[])host.Backend.Pixels.Clone();
             s.Rejected += host.EventsRejected;
@@ -182,6 +243,8 @@ namespace YamaEditor.TuanConsole
         public static int Run(string[] args)
         {
             _fails = 0;
+            _diag.Clear();
+            Flush();
             string eventsPath = "yama_console_live_events.jsonl";
             bool demo = true;
             for (int i = 0; i < args.Length; i++)
@@ -195,6 +258,8 @@ namespace YamaEditor.TuanConsole
             var probeApp = new UIApp(TuanConsoleShell.Build(probeHost), probeHost);
             TuanConsoleShell.Attach(probeApp, probeHost);
             probeApp.Tick(1.0 / 60.0);
+            // 浮层几何与渲染/命中同源，且布局确定性保证两次 RunSession 的菜单位置一致
+            var probeMenuRect = TuanConsoleShell.LastMenuBar.OverlayRect(1);
 
             if (demo)
             {
@@ -221,6 +286,8 @@ namespace YamaEditor.TuanConsole
                   "replay hash sequence identical: " + ConsolePixelGate.FirstMismatch(a.Hashes, b.Hashes));
             Check(ConsoleCameraGate.SameSequence(a.Cameras, b.Cameras),
                   "replay camera sequence identical: " + ConsoleCameraGate.FirstMismatch(a.Cameras, b.Cameras));
+            Check(ConsoleModelGate.SameSequence(a.Models, b.Models),
+                  "replay model sequence identical: " + ConsoleModelGate.FirstMismatch(a.Models, b.Models));
             Check(a.DispatchEnd - a.DispatchStart == b.DispatchEnd - b.DispatchStart,
                   "replay dispatch count identical");
             Check(a.TickEnd == b.TickEnd, "replay physics tick identical");
@@ -244,6 +311,7 @@ namespace YamaEditor.TuanConsole
             var panEnd = Find("pan-end");
             var zoom = Find("zoom");
             var keyReset = Find("key-reset");
+            var buttonReset = Find("button-reset");
             var finalCam = a.Cameras[a.Cameras.Count - 1];
             Check(orbitEnd.Yaw != orbitStart.Yaw && orbitEnd.Pitch != orbitStart.Pitch,
                   "drag orbit changed camera yaw/pitch");
@@ -255,7 +323,7 @@ namespace YamaEditor.TuanConsole
                            Math.Abs(keyReset.Distance - 8.0) < 1e-12 &&
                            keyReset.TargetX == 0 && keyReset.TargetY == 0 && keyReset.TargetZ == 0;
             Check(resetOk, "F key reset camera to canonical state");
-            Check(finalCam.Same(keyReset), "Reset view button matches F-key path");
+            Check(buttonReset.Same(keyReset), "Reset view button matches F-key path");
             Check(orbitEnd.TriangleCount > 0, "viewport rendered real triangles (" + orbitEnd.TriangleCount + ")");
 
             // 视口矩形内的局部重绘取证：orbit 前后只有视口自己变了
@@ -267,6 +335,43 @@ namespace YamaEditor.TuanConsole
             Check(outside.ChangedPixels * 10 < inside.ChangedPixels,
                   "repaint localized to viewport (outside=" + outside.ChangedPixels +
                   " vs inside=" + inside.ChangedPixels + ")");
+
+            // ── 菜单浮层 → 建模内核的证据 ──
+            ModelSnapshot FindModel(string tag)
+            {
+                for (int i = 0; i < events.Count; i++) if (events[i].Tag == tag) return a.Models[i];
+                return new ModelSnapshot();
+            }
+            var addBoxOpen = FindModel("menu-addbox-open");
+            var addBox = FindModel("menu-addbox");
+            var cutOpen = FindModel("menu-cut-open");
+            var cut = FindModel("menu-cut");
+            var pipeOpen = FindModel("menu-pipe-open");
+            var pipe = FindModel("menu-pipe");
+            var modelFinal = a.Models[a.Models.Count - 1];
+            bool modelMenuWired = addBox.Parts == addBoxOpen.Parts + 1 &&
+                                 !cut.Same(cutOpen) && !pipe.Same(pipeOpen);
+            Check(modelMenuWired, "menu commands reached UIModelDocument (parts " +
+                  addBoxOpen.Parts + "→" + addBox.Parts + ", boolean/pipe changed doc)");
+            Check(modelFinal.Revision > 0 && modelFinal.Parts > 0 &&
+                  modelFinal.TriangleCount > 0 && modelFinal.Watertight,
+                  "model document still valid after menu edits: " + modelFinal.Describe());
+            // 下拉浮层取证：会话首帧（菜单收起）vs 打开帧，整屏与浮层矩形各算一次；
+            // 另记打开帧 vs 子项执行帧的矩形差分，三路证据都进报告，硬门禁取整屏。
+            var menuOpenDiff = ConsolePixelGate.Diff(
+                a.FirstPixels, a.KeyPixels["menu-addbox-open"], a.Width, a.Height);
+            var menuRectDiff = ConsolePixelGate.DiffRegion(
+                a.FirstPixels, a.KeyPixels["menu-addbox-open"],
+                a.Width, a.Height, probeMenuRect, true);
+            var menuCloseDiff = ConsolePixelGate.DiffRegion(
+                a.KeyPixels["menu-addbox-open"], a.KeyPixels["menu-addbox"],
+                a.Width, a.Height, probeMenuRect, true);
+            Check(menuOpenDiff.Valid && menuOpenDiff.ChangedPixels > 0,
+                  "menu overlay actually rendered: " + menuOpenDiff);
+            Check(TuanConsoleShell.LastMenuBar.OpenIndex == -1,
+                  "menu overlay closed after last child item click");
+            Check(a.Host.Clipboard.Contains("read_contract"),
+                  "parity menu item executed read_contract and Copy JSON carried its result");
 
             // 首末帧整体差分包围盒
             var region = ConsolePixelGate.Diff(a.FirstPixels, a.LastPixels, a.Width, a.Height);
@@ -298,6 +403,7 @@ namespace YamaEditor.TuanConsole
             report["hash_sequence"] = hashes;
             report["replay_hash_match"] = ConsolePixelGate.SameSequence(a.Hashes, b.Hashes);
             report["replay_camera_match"] = ConsoleCameraGate.SameSequence(a.Cameras, b.Cameras);
+            report["replay_model_match"] = ConsoleModelGate.SameSequence(a.Models, b.Models);
             report["replay_dispatch_match"] = a.DispatchEnd - a.DispatchStart == b.DispatchEnd - b.DispatchStart;
             report["replay_tick_match"] = a.TickEnd == b.TickEnd;
             report["pixel_diff"] = ConsolePixelGate.ToReport(region);
@@ -313,7 +419,18 @@ namespace YamaEditor.TuanConsole
             report["camera_pan"] = panEnd.TargetX != orbitEnd.TargetX || panEnd.TargetY != orbitEnd.TargetY ||
                                   panEnd.TargetZ != orbitEnd.TargetZ;
             report["camera_zoom"] = zoom.Distance != panEnd.Distance;
-            report["camera_reset"] = resetOk && finalCam.Same(keyReset);
+            report["camera_reset"] = resetOk && buttonReset.Same(keyReset);
+            report["model_final"] = modelFinal.ToReport();
+            report["model_menu_wired"] = modelMenuWired;
+            report["model_parts_added"] = addBox.Parts - addBoxOpen.Parts;
+            report["menu_overlay_rect"] = new float[] { probeMenuRect.X, probeMenuRect.Y,
+                                                       probeMenuRect.Width, probeMenuRect.Height };
+            report["menu_overlay_pixels"] = menuOpenDiff.ChangedPixels;
+            report["menu_rect_pixels"] = menuRectDiff.ChangedPixels;
+            report["menu_close_rect_pixels"] = menuCloseDiff.ChangedPixels;
+            report["menu_parity_carried_in_clipboard"] = a.Host.Clipboard.Contains("read_contract");
+            report["model_valid_after_menu"] = modelFinal.Revision > 0 && modelFinal.Parts > 0 &&
+                                              modelFinal.TriangleCount > 0 && modelFinal.Watertight;
             report["distinct_pixel_hashes"] = distinct.Count;
             report["command_history"] = a.HistoryCount;
             report["completion"] = a.Completion;
@@ -336,8 +453,11 @@ namespace YamaEditor.TuanConsole
                 a.Frames.Count + " rendered frames / " + distinct.Count + " distinct pixel hashes / " +
                 (a.DispatchEnd - a.DispatchStart) + " dispatches / tick=" + a.TickEnd);
             System.Console.WriteLine("replay: hash=" + report["replay_hash_match"] +
-                " camera=" + report["replay_camera_match"] + " dispatch=" + report["replay_dispatch_match"] +
-                " tick=" + report["replay_tick_match"]);
+                " camera=" + report["replay_camera_match"] + " model=" + report["replay_model_match"] +
+                " dispatch=" + report["replay_dispatch_match"] + " tick=" + report["replay_tick_match"]);
+            System.Console.WriteLine("menu: wired=" + modelMenuWired + " overlay=" + menuOpenDiff.ChangedPixels +
+                "px parity_in_clipboard=" + report["menu_parity_carried_in_clipboard"] +
+                " | model " + modelFinal.Describe());
             System.Console.WriteLine("viewport: orbit=" + report["camera_orbit"] + " pan=" + report["camera_pan"] +
                 " zoom=" + report["camera_zoom"] + " reset=" + report["camera_reset"] +
                 " tris=" + orbitEnd.TriangleCount + " | local repaint " + inside.ChangedPixels +
