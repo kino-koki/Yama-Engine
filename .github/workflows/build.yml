@@ -234,11 +234,13 @@ jobs:
       - name: Yama Console live platform-event loop (regression gate)
         shell: pwsh
         run: |
-          # native stderr 在 pwsh 默认 ErrorActionPreference=Stop 下会终止整个 step，
-          # 导致诊断输出全部丢失、只剩 "Process completed with exit code 1"。
+          # native stderr / 非零退出在 pwsh 下会终止整个 step，导致诊断输出全部丢失、
+          # 只剩 "Process completed with exit code 1"。全部重定向到文件再读回。
           $ErrorActionPreference = 'Continue'
-          $out = & dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- console-live --demo 2>&1 | Out-String
+          $PSNativeCommandUseErrorActionPreference = $false
+          & dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- console-live --demo *> yama_console_live_stdout.txt
           $rc = $LASTEXITCODE
+          $out = Get-Content yama_console_live_stdout.txt -Raw
           Write-Host $out
           Write-Host ("::notice title=live-diag::rc={0} outlen={1}" -f $rc, $out.Length)
           $flat = ($out -replace "`r?`n", " | ").Trim()
