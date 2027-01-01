@@ -66,6 +66,12 @@
 - 本轮是「红队断言 + 静态模式守卫」，不是形式化验证；未覆盖的是
   **自交实体的 BSP 行为**与 **L4 证据包归档**（不是 GPU 渲染本身——Vulkan 三角形早已真机出图，
   见 `docs/GPU_RENDERING_STATUS.md`）。
+- r23 诊断证据：`7d0731d9` 编译修复后 `YamaModel.Demo` 报 HR-43 失败，
+  `d739467c` 前置 DIAG 显示 `finite=True wt=False flipped=0 boundary=72 vol=0.425`。
+  根因不是净化 bug：红队脏场让 -Inf 区域贴到采样盒边界，等值面被**采样域截断**
+  必然开放（SurfaceNets 的 Quad 需要 4 个相邻 cell，边界外 cell 为 -1 被丢弃）。
+  修为"非有限值只出现在盒内部、场在边界全为正"的红队输入，并把该前提登记为
+  `YMSurfaceNets.Generate` 的调用契约（与 `YMMeshOps2.Shell` 的 pad 设计一致）。
 - r23 能力：`YMSdfReport`（表达式指纹 + 网格内容指纹 + 校验结论的结构化 JSON，
   `--report` CLI 出口与门禁字段校验），`YamaModel.Demo` Round13 / xUnit 26 组，
   门禁 24 命令 / 23 产物，守卫 79 条。红队挖出 HR-N（非有限场采样污染）并修复。

@@ -286,7 +286,13 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.True(back.watertight);
         Xunit.Assert.Equal(64, YMSdfReport.Fingerprint("sphere(1)").Length);
         Xunit.Assert.False(YMSdfReport.TryLoad("{\"kind\":\"bogus\"}", out _));
-        YMSdf.Field dirty = p => p.X > 0.3 ? double.NaN : (p.Y < -0.9 ? double.NegativeInfinity : p.Length - 0.8);
+        YMSdf.Field dirty = p =>
+        {
+            if (p.X > 0.3 && p.Y > 0.3 && p.Z > 0.3) return double.NaN;
+            if (p.X < -0.3 && p.Y < -0.3 && p.Z < -0.3) return double.PositiveInfinity;
+            if (p.X > 0.5 && p.Y < -0.4 && p.Z > 0.4) return double.NegativeInfinity;
+            return p.Length - 0.8;
+        };
         var dm = YMSurfaceNets.Generate(dirty, new YMVector3(-1.5,-1.5,-1.5), new YMVector3(1.5,1.5,1.5), 20);
         Xunit.Assert.True(YMValidator.Validate(dm).IsWatertight);
         foreach (var v in dm.Vertices)

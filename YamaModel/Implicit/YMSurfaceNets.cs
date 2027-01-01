@@ -18,6 +18,7 @@ namespace YamaModel.Implicit
             {0,0,0},{1,0,0},{1,1,0},{0,1,0},{0,0,1},{1,0,1},{1,1,1},{0,1,1}
         };
 
+        /// <summary>调用契约：场在采样盒边界上应为正（外部），否则等值面被采样域截断必然开放。</summary>
         public static YMMesh Generate(YMSdf.Field field, YMVector3 min, YMVector3 max, int resolution = 24)
         {
             if (resolution < 4) resolution = 4;
