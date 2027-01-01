@@ -383,7 +383,7 @@ jobs:
             Write-Host "::error file=YamaUI/Core/WebDesignTokens.cs,line=1::Web design-token snapshot / C# mapping drifted"
             exit 1
           }
-          $bout = & python3 tools/brand_audit.py 2>&1 | Out-String
+          $bout = & python3 tools/brand_audit.py --reports 2>&1 | Out-String
           Write-Host $bout
           if ($LASTEXITCODE -ne 0) {
             Write-Host "::error file=tools/brand_audit.py,line=1::Yama product surface must not expose host-CLI branding :: $bout"

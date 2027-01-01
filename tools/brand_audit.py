@@ -88,11 +88,57 @@ def audit_scheme():
     return bad
 
 
+REPORTS = ("yama_console_live.json", "yama_tui.json")
+
+
+def strings_of(node, where, out):
+    """递归收集 JSON 里的字符串值，带路径便于定位。"""
+    if isinstance(node, str):
+        out.append((where, node))
+    elif isinstance(node, dict):
+        for k, v in node.items():
+            strings_of(v, where + "." + str(k), out)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            strings_of(v, where + "[" + str(i) + "]", out)
+
+
+def audit_reports(base="."):
+    """CI 运行时产物也是产品面：报告里的字符串值不得露出品牌字样。"""
+    bad = []
+    for name in REPORTS:
+        p = os.path.join(base, name)
+        if not os.path.isfile(p):
+            continue
+        try:
+            data = json.load(open(p, "r", encoding="utf-8"))
+        except Exception as e:
+            bad.append(name + ": unreadable " + str(e))
+            continue
+        vals = []
+        strings_of(data, name, vals)
+        for where, s in vals:
+            if WHITELIST.search(s):
+                continue
+            if BANNED.search(s):
+                bad.append(where + ": " + repr(s[:160]))
+    return bad
+
+
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--reports", action="store_true",
+                    help="额外扫描 CI 运行时报告 " + "/".join(REPORTS))
+    ap.add_argument("--reports-dir", default=".")
+    a = ap.parse_args()
     bad = audit_narrative() + audit_ui_strings() + audit_scheme()
+    scope = "narrative + C# UI string literals + token scheme"
+    if a.reports:
+        bad += audit_reports(a.reports_dir)
+        scope += " + runtime reports"
     print(json.dumps({"ok": not bad, "findings": len(bad),
-                      "scope": "narrative + C# UI string literals + token scheme",
-                      "detail": bad[:40]}, ensure_ascii=False))
+                      "scope": scope, "detail": bad[:40]}, ensure_ascii=False))
     return 0 if not bad else 1
 
 
