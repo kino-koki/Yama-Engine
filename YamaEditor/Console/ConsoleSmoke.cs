@@ -322,9 +322,21 @@ namespace YamaEditor.TuanConsole
                   "F8 cycled shading through shared workflow into real renderer");
             Check(TuanConsoleShell.LastEvidenceLine.Contains("shading=Unlit/Clay"),
                   "evidence data line reflects the active shading/material");
-            Check(UIFrameReplay.Diff(litFrame,
-                  UIFrameReplay.Capture(app.RecordOnly(host.ClientSize))).Changed,
-                  "shading switch changed the recorded UI render command stream");
+            // UIFrameReplay.Diff 只比命令数与 op 分布，看不到颜色；这里直接取
+            // FillTriangle 的颜色序列，精准证明材质着色进了真实绘制命令流。
+            Func<string, string> triangleColors = json =>
+            {
+                UIFrameReplay.TryReplay(json, out var l);
+                var sb = new System.Text.StringBuilder();
+                foreach (var c in l.Commands)
+                    if (c.Op == UIRenderOp.FillTriangle)
+                        sb.Append(c.Color.ToUint().ToString("X8")).Append(';');
+                return sb.ToString();
+            };
+            string unlitFrame = UIFrameReplay.Capture(app.RecordOnly(host.ClientSize));
+            Check(triangleColors(unlitFrame).Length > 0 &&
+                  triangleColors(litFrame) != triangleColors(unlitFrame),
+                  "shading switch changed real triangle fill colors in UI render stream");
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F9 });
             app.Tick(1.0 / 60.0);
             Check(renderer.Material.Name == "Satin" && wf.Material == 1 &&
