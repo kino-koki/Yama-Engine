@@ -453,7 +453,9 @@ namespace YamaEditor.TuanConsole
                 Log(outBox, "$ yama " + (line ?? ""));
                 Log(outBox, (result.Ok ? "[ok] " : "[fail] ") + result.Command + " :: " + result.Detail);
                 // 不渲染实测耗时：Stopwatch 毫秒会让录像双跑的像素哈希漂移
-                Log(outBox, "  source=" + result.Source);
+                // 展示层只留文件名：完整路径仍在 LastResultJson（Copy JSON）里，
+                // 但界面日志不露出上游适配层目录名。
+                Log(outBox, "  source=" + DisplaySource(result.Source));
                 if (outBox.Count > 200) outBox.ClearItems();
                 outBox.SelectedIndex = outBox.Count - 1;
             }
@@ -491,6 +493,14 @@ namespace YamaEditor.TuanConsole
                                         EditorWorkflow.ModeNames[(int)LastWorkflow.Mode] + "/" +
                                         EditorWorkflow.LayoutNames[LastWorkflow.Layout] +
                                         "/" + LastWorkflow.UndoDepth);
+        }
+
+        /// <summary>日志可读面：契约路径只显示文件名；数据面仍是完整路径。</summary>
+        private static string DisplaySource(string source)
+        {
+            if (string.IsNullOrEmpty(source)) return "-";
+            int i = source.LastIndexOf('/');
+            return i >= 0 ? source.Substring(i + 1) : source;
         }
 
         private static void Log(UIListBox box, string text)

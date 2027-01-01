@@ -166,6 +166,10 @@ namespace YamaEditor.TuanConsole
             for (int i = 0; i < output.Count; i++)
                 if (output.Items[i].StartsWith("$ yama ", StringComparison.Ordinal)) { dollar = i; break; }
             Check(dollar >= 0, "output log contains replayable command line");
+            bool logClean = true;
+            for (int i = 0; i < output.Count; i++)
+                if (output.Items[i].IndexOf("tuan", StringComparison.OrdinalIgnoreCase) >= 0) logClean = false;
+            Check(logClean, "visible output log carries no upstream-CLI branding");
             if (dollar >= 0)
             {
                 TuanConsoleShell.LastInput.Text = "";

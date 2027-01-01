@@ -93,7 +93,7 @@ namespace YamaEditor.TuanConsole
             if (s == null || !s.Ok)
             {
                 r.Detail = s == null ? "null token stream" : s.Error;
-                r.Source = "TuanTokenParser.fail-closed";
+                r.Source = "TokenParser.fail-closed";
                 r.ElapsedMs = sw.ElapsedMilliseconds;
                 return r;
             }
@@ -418,7 +418,7 @@ namespace YamaEditor.TuanConsole
             }
             string intent = TuanIntents.Resolve(tool, frames);
             r.Ok = intent.Length > 0;
-            r.Source = "yama_bridge.invoke(command_intent) -> TuanIntents (13/13 同源)";
+            r.Source = "yama_bridge.invoke(command_intent) -> Intents (13/13 同源)";
             r.Detail = r.Ok
                 ? "tool=" + tool + " -> " + intent
                 : "unknown tool '" + tool + "'; available: " + string.Join(", ", TuanIntents.Tools);
