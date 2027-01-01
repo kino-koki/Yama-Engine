@@ -114,7 +114,8 @@ namespace YamaTui
             for (int i = 0; i < a.Hashes.Count && same; i++) if (a.Hashes[i] != b.Hashes[i]) same = false;
             Check(same, "replay VT frame hash sequence identical");
             Check(a.Frames.Count > 0 && a.Frames[0].Contains("\u001b"), "frame is a real ANSI/VT sequence");
-            var first = a.Frames[0], last = a.Frames[a.Frames.Count - 1];
+            var first = a.Frames[0];
+            var last = a.Frames[a.Frames.Count - 1];
             Check(first != last, "screen actually changed across interaction");
 
             var st = a.App.State();
