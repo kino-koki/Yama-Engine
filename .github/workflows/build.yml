@@ -234,35 +234,20 @@ jobs:
       - name: Yama Console live platform-event loop (regression gate)
         shell: pwsh
         run: |
-          # native stderr / 非零退出在 pwsh 下会终止整个 step，导致诊断输出全部丢失、
-          # 只剩 "Process completed with exit code 1"。全部重定向到文件再读回。
-          $ErrorActionPreference = 'Continue'
-          $PSNativeCommandUseErrorActionPreference = $false
-          & dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- console-live --demo *> yama_console_live_stdout.txt
-          $rc = $LASTEXITCODE
-          $out = Get-Content yama_console_live_stdout.txt -Raw
+          $out = & dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- console-live --demo 2>&1 | Out-String
           Write-Host $out
-          Write-Host ("::notice title=live-diag::rc={0} outlen={1}" -f $rc, $out.Length)
-          $flat = ($out -replace "`r?`n", " | ").Trim()
-          for ($i = 0; $i -lt $flat.Length -and $i -lt 5400; $i += 900) {
-            $chunk = $flat.Substring($i, [Math]::Min(900, $flat.Length - $i)) -replace '::', ' -'
-            Write-Host "::notice title=live-out::$chunk"
+          if ($LASTEXITCODE -ne 0) {
+            $msg = ($out -replace "`r?`n", " ").Trim()
+            if ($msg.Length -gt 1200) { $msg = $msg.Substring(0, 1200) }
+            Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Yama Console live platform-event loop failed ($LASTEXITCODE) :: $msg"
+            exit 1
           }
-          if (Test-Path yama_console_live.json) {
-            Write-Host ("::notice title=live-diag::report bytes={0}" -f (Get-Item yama_console_live.json).Length)
-          } else { Write-Host "::notice title=live-diag::report MISSING" }
           foreach ($line in ($out -split "`r?`n")) {
             if ($line -match '\[FAIL\]|\[png invalid\]') {
               $clean = ($line -replace '::', ' -').Trim()
               if ($clean.Length -gt 900) { $clean = $clean.Substring(0, 900) }
               Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::$clean"
             }
-          }
-          if ($rc -ne 0) {
-            $msg = ($out -replace "`r?`n", " ").Trim()
-            if ($msg.Length -gt 1400) { $msg = $msg.Substring(0, 1400) }
-            Write-Host "::error file=YamaEditor/Console/ConsoleLiveRunner.cs,line=1::Yama Console live platform-event loop failed ($rc) :: $msg"
-            exit 1
           }
           foreach ($f in @('yama_console_live_events.jsonl', 'yama_console_live.json',
                            'yama_console_live_final.png', 'yama_console_live_00.png')) {
@@ -312,8 +297,6 @@ jobs:
           Write-Host ("Console live determinism: replay={0} camera_replay={1} model_replay={2} pixel_diff={3}px history={4} hashes={5}" -f `
             $r.replay_hash_match, $r.replay_camera_match, $r.replay_model_match, `
             $r.pixel_diff.changed_pixels, $r.command_history, $r.distinct_pixel_hashes)
-            $r.replay_hash_match, $r.replay_camera_match, $r.pixel_diff.changed_pixels, `
-            $r.command_history, $r.distinct_pixel_hashes)
           Write-Host ("Console live viewport: orbit={0} pan={1} zoom={2} reset={3} tris={4} local={5}px/{6}px" -f `
             $r.camera_orbit, $r.camera_pan, $r.camera_zoom, $r.camera_reset, $r.camera_triangles, `
             $r.viewport_diff.inside.changed_pixels, $r.viewport_diff.outside.changed_pixels)
@@ -326,7 +309,9 @@ jobs:
             foreach ($line in (Get-Content yama_console_live_diag.txt)) {
               $clean = ($line -replace '::', ' -').Trim()
               if ($clean.Length -gt 900) { $clean = $clean.Substring(0, 900) }
-              Write-Host "::error title=live-diag::$clean"
+              if ($line -match '\[FAIL\]|\[FATAL\]|MISSING') {
+                Write-Host "::error title=live-diag::$clean"
+              } else { Write-Host "::notice title=live-diag::$clean" }
             }
           } else { Write-Host "::error title=live-diag::diag MISSING - process never reached ConsoleLiveRunner.Run" }
           if (Test-Path yama_console_live.json) {
