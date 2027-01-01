@@ -45,6 +45,15 @@ class TestMcpAgentEcosystem(unittest.TestCase):
         self.assertEqual(len(guide["layouts"]), 3)
         self.assertIn("确定性", rs[3]["result"]["contents"][0]["text"])
 
+    def test_design_tokens_resource_is_real_snapshot(self):
+        rs = rpc([req(1, "resources/read", {"uri": "yama://design-tokens"})])
+        snap = json.loads(rs[0]["result"]["contents"][0]["text"])
+        self.assertEqual(snap["source"]["repo"], "kino-koki/Tuan-CLI")
+        self.assertEqual(snap["light"]["--canvas"], "#F4F0E4")
+        self.assertEqual(snap["light"]["--send"], "#B8D640")
+        self.assertEqual(snap["dark"]["--canvas"], "#141610")
+        self.assertEqual(eco.validate_design_tokens(), [])
+
     def test_unknown_resource_fails_closed(self):
         r = rpc([req(9, "resources/read", {"uri": "yama://nope"})])[0]
         self.assertEqual(r["error"]["code"], -32602)
@@ -79,6 +88,14 @@ class TestClientProfiles(unittest.TestCase):
         keys = " ".join(eco.CLIENT_PROFILES).lower()
         self.assertNotIn("claude", keys)
         self.assertNotIn("anthropic", keys)
+
+    def test_workflow_guide_matches_shared_csharp(self):
+        # GUI / TUI 共享 EditorWorkflow.cs，MCP 的 yama://workflow 不得漂移
+        self.assertEqual(eco.validate_workflow(), [])
+        guide = json.loads(eco.read_resource("yama://workflow")[0]["text"])
+        self.assertEqual([m["key"] for m in guide["modes"]], list(eco._cs_array(
+            open(os.path.join(ROOT, "YamaEditor", "Workflow", "EditorWorkflow.cs"),
+                 "r", encoding="utf-8").read(), "ModeKeys")))
 
     def test_every_config_points_at_stdio_server(self):
         for key, p in eco.CLIENT_PROFILES.items():

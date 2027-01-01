@@ -280,6 +280,17 @@ jobs:
             Write-Host "::error file=YamaEditor/Console/ConsolePixelGate.cs,line=1::Console live viewport repaint gate failed"
             exit 1
           }
+          if ($r.token_scheme -ne 'TuanWeb' -or $r.token_send -ne '#B8D640') {
+            Write-Host "::error file=YamaUI/Core/WebDesignTokens.cs,line=1::Console live Web token scheme gate failed"
+            exit 1
+          }
+          foreach ($k in @('replay_workflow_match', 'workflow_mode', 'workflow_layout',
+                           'workflow_flags', 'workflow_pie', 'workflow_transactions')) {
+            if (-not $r.$k) {
+              Write-Host "::error file=YamaEditor/Workflow/EditorWorkflow.cs,line=1::Console live workflow gate failed: $k"
+              exit 1
+            }
+          }
           foreach ($k in @('replay_model_match', 'model_menu_wired', 'model_valid_after_menu',
                            'menu_parity_carried_in_clipboard')) {
             if (-not $r.$k) {
@@ -326,7 +337,7 @@ jobs:
           }
           $r = Get-Content yama_tui.json -Raw | ConvertFrom-Json
           if (-not $r.replay_hash_match -or -not $r.ansi_valid -or -not $r.first_frame_changed -or
-              -not $r.workflow_state.parity_ok) {
+              -not $r.workflow_state.parity_ok -or -not $r.token_parity_ok) {
             Write-Host "::error file=YamaTui/Program.cs,line=1::TUI determinism/parity gate failed"
             exit 1
           }
@@ -338,8 +349,13 @@ jobs:
             Write-Host "::error file=YamaTui/Program.cs,line=1::TUI tape/parity count gate failed"
             exit 1
           }
-          Write-Host ("Yama TUI gate: events={0} frames={1} replay={2} parity={3} mode={4}" -f `
-            $r.events, $r.frames, $r.replay_hash_match, $r.workflow_state.parity_ok, $r.workflow_state.mode)
+          if ($r.token_scheme -ne 'TuanWeb' -or $r.token_palette.Count -lt 10) {
+            Write-Host "::error file=YamaUI/Core/WebDesignTokens.cs,line=1::TUI Web token scheme gate failed"
+            exit 1
+          }
+          Write-Host ("Yama TUI gate: events={0} frames={1} replay={2} parity={3} tokens={4} mode={5}" -f `
+            $r.events, $r.frames, $r.replay_hash_match, $r.workflow_state.parity_ok, `
+            $r.token_scheme, $r.workflow_state.mode)
       - name: MCP Agent ecosystem (resources/prompts, regression gate)
         shell: pwsh
         run: |
@@ -361,7 +377,13 @@ jobs:
             Write-Host "::error file=integrations/tuan_cli/agent_ecosystem.py,line=1::Agent client profile validation failed"
             exit 1
           }
-          Write-Host "MCP Agent ecosystem gate verified"
+          $sout = & python3 tools/sync_web_tokens.py --check 2>&1 | Out-String
+          Write-Host $sout
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::error file=YamaUI/Core/WebDesignTokens.cs,line=1::Web design-token snapshot / C# mapping drifted"
+            exit 1
+          }
+          Write-Host "MCP Agent ecosystem + Web design tokens gate verified"
       - name: Yama Console live diagnostics (always)
         if: always()
         shell: pwsh

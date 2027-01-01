@@ -12,7 +12,7 @@ UE 风格编辑器工作流映射（WORKFLOW_GUIDE）与
 YamaEditor/Workflow/EditorWorkflow.cs 逐项同源，改一处必须同步另一处。
 """
 from __future__ import annotations
-import json, os
+import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -43,6 +43,7 @@ WORKFLOW_GUIDE = {
         {"key": "Space", "action": "Play.Toggle", "note": "PIE 播放/暂停"},
         {"key": "Delete", "action": "Edit.DeleteSelected", "note": "删除激活件"},
         {"key": "F1", "action": "Console.Complete", "note": "命令补全"},
+        {"key": "Tab", "action": "Focus.Next", "note": "焦点面板轮转"},
     ],
     "panels": ["Outliner", "Details", "Viewport", "Output Log", "Content/Commands", "Status Bar"],
     "layouts": ["Default", "Modeling", "Console"],
@@ -60,6 +61,8 @@ RESOURCES = [
      "description": "通用 MCP 客户端的配置入口清单"},
     {"uri": "yama://console-doc", "name": "Yama Console 设计口径", "mimeType": "text/markdown",
      "description": "交互链、确定性门禁与平台宿主协议的完整说明"},
+    {"uri": "yama://design-tokens", "name": "TUAN Web Workbench 设计令牌", "mimeType": "application/json",
+     "description": "从真实 tuan web 前端抽取的 :root / dark 令牌快照，YamaUI/TUI/GUI 共用"},
 ]
 
 PROMPTS = [
@@ -92,6 +95,8 @@ def read_resource(uri):
         text = json.dumps(CLIENT_PROFILES, ensure_ascii=False, indent=2)
     elif uri == "yama://console-doc":
         text = _read("docs/TUAN_CONSOLE.md")
+    elif uri == "yama://design-tokens":
+        text = _read("design/tuan_web_tokens.json")
     else:
         return None
     mime = next((r["mimeType"] for r in RESOURCES if r["uri"] == uri), "text/plain")
@@ -137,11 +142,82 @@ def validate_profiles():
     return bad
 
 
+def _cs_array(src, name):
+    """从共享 C# 文件里取 public static readonly string[] 数组的字面量。"""
+    m = re.search(r"public static readonly string\[\]\s+" + re.escape(name) +
+                  r"\s*=\s*\{([^}]*)\}", src, re.S)
+    return re.findall(r'"([^"]+)"', m.group(1)) if m else None
+
+
+def validate_workflow():
+    """MCP 的 yama://workflow 必须与 GUI/TUI 共享的 EditorWorkflow.cs 逐项同源。
+
+    三端只要有一处改了模式键 / 快捷键 / 布局 / 面板名而没同步另外两处，
+    这里返回非空错误列表，CI 与 unittest 都会红。
+    """
+    path = os.path.join(ROOT, "YamaEditor", "Workflow", "EditorWorkflow.cs")
+    if not os.path.isfile(path):
+        return ["missing shared workflow: " + path]
+    with open(path, "r", encoding="utf-8") as fh:
+        src = fh.read()
+    bad = []
+    checks = (
+        ("ModeKeys", [m["key"] for m in WORKFLOW_GUIDE["modes"]]),
+        ("ShortcutKeys", [s["key"] for s in WORKFLOW_GUIDE["shortcuts"]]),
+        ("LayoutNames", WORKFLOW_GUIDE["layouts"]),
+    )
+    for name, expected in checks:
+        got = _cs_array(src, name)
+        if got is None:
+            bad.append("C# missing array " + name)
+        elif got != expected:
+            bad.append(name + " drift: C#=" + str(got) + " MCP=" + str(expected))
+    # ModeNames 是模式显示名，与 modes[i].mode 同序比对
+    names = _cs_array(src, "ModeNames")
+    if names != [m["mode"] for m in WORKFLOW_GUIDE["modes"]]:
+        bad.append("ModeNames drift")
+    panels = _cs_array(src, "PanelNames")
+    if panels is None or any(p not in WORKFLOW_GUIDE["panels"] for p in panels):
+        bad.append("PanelNames not covered by workflow guide")
+    return bad
+
+
+def validate_design_tokens():
+    """令牌快照必须与 Tuan-CLI 部署版工作台的关键值逐项一致。
+
+    权威值来自 tuan_cli/mediaengine/web_tokens.py 的 token_values()；这里只锁
+    Yama 侧真正用到的色板/尺寸，防止"抄一份近似色板"。
+    """
+    path = os.path.join(ROOT, "design", "tuan_web_tokens.json")
+    if not os.path.isfile(path):
+        return ["missing design/tuan_web_tokens.json"]
+    with open(path, "r", encoding="utf-8") as fh:
+        snap = json.load(fh)
+    upstream = {
+        "--canvas": "#F4F0E4", "--surface": "#FBF8F0", "--sunken": "#E9E3D3",
+        "--ink": "#23241B", "--ink-2": "#4E4C3B", "--muted": "#5E5A48",
+        "--olive": "#5F6B43", "--moss": "#7E8C56", "--send": "#B8D640",
+        "--danger": "#C8161D", "--warn": "#A87A2C", "--info": "#5A7A8C",
+        "--r-sm": "8px", "--sidebar-w": "264px", "--dock-w": "340px",
+        "--topbar-h": "58px", "--sp-1": "4px", "--sp-2": "8px",
+    }
+    bad = []
+    for k, v in upstream.items():
+        if snap.get("light", {}).get(k) != v:
+            bad.append("light " + k + " drift: " + str(snap.get("light", {}).get(k)))
+    if snap.get("dark", {}).get("--canvas") != "#141610":
+        bad.append("dark --canvas drift")
+    if snap.get("source", {}).get("repo") != "kino-koki/Tuan-CLI":
+        bad.append("token source is not the upstream Web Workbench")
+    return bad
+
+
 def main():
+    perr, werr, terr = validate_profiles(), validate_workflow(), validate_design_tokens()
     print(json.dumps({"resources": len(RESOURCES), "prompts": len(PROMPTS),
-                      "clients": len(CLIENT_PROFILES), "profile_errors": validate_profiles()},
-                     ensure_ascii=False))
-    return 0 if not validate_profiles() else 1
+                      "clients": len(CLIENT_PROFILES), "profile_errors": perr,
+                      "workflow_errors": werr, "token_errors": terr}, ensure_ascii=False))
+    return 0 if not perr and not werr and not terr else 1
 
 
 if __name__ == "__main__":

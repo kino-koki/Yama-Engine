@@ -23,6 +23,7 @@
     <Compile Include="Console\PipeWindowHost.cs" />
     <Compile Include="Console\ConsoleLiveRunner.cs" />
     <Compile Include="Console\ConsolePixelGate.cs" />
+    <Compile Include="Workflow\EditorWorkflow.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\YamaUI\YamaUI.csproj" />

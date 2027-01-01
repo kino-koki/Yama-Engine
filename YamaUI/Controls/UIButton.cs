@@ -34,10 +34,14 @@ namespace YamaUI.Controls
                 case UIState.Hover: return Theme.AccentHover;
                 case UIState.Pressed: return Theme.AccentPressed;
                 case UIState.Focused: return Theme.Accent;
-                default: return IsDefault ? Theme.Accent : Theme.SurfaceRaised;
+                // 主 CTA 走 Web 工作台的 --send（柠檬绿），不是 --accent（橄榄）
+                default: return IsDefault ? (Theme.Send.A == 0 ? Theme.Accent : Theme.Send)
+                                          : Theme.SurfaceRaised;
             }
         }
-        protected override UIColor CurrentForeground() => IsEnabled ? Theme.Text : Theme.TextMuted;
+        protected override UIColor CurrentForeground() =>
+            !IsEnabled ? Theme.TextMuted :
+            (IsDefault && Theme.SendInk.A != 0 ? Theme.SendInk : Theme.Text);
 
         protected override void OnRender(UIRenderList list)
         {

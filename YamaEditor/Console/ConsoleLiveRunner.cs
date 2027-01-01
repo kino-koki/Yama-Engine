@@ -57,13 +57,14 @@ namespace YamaEditor.TuanConsole
         {
             var d = new Dictionary<string, object>();
             d["type"] = e.Type;
+            // 修饰键对 pointer 与 key 都写：Ctrl+Z / Ctrl+B 走 UICommandRegistry 快捷键
+            if (e.Shift) d["shift"] = true;
+            if (e.Control) d["control"] = true;
+            if (e.Alt) d["alt"] = true;
+            if (e.Meta) d["meta"] = true;
             if (e.Type == "pointer")
             {
                 d["phase"] = e.Phase; d["x"] = e.X; d["y"] = e.Y; d["button"] = e.Button;
-                if (e.Shift) d["shift"] = true;
-                if (e.Control) d["control"] = true;
-                if (e.Alt) d["alt"] = true;
-                if (e.Meta) d["meta"] = true;
             }
             if (e.Type == "key")
             {
@@ -137,6 +138,16 @@ namespace YamaEditor.TuanConsole
             Menu(1, 3, "menu-pipe");        // Engine → Run Pipe → YMPipeWorkspace.Current 入文档
             Menu(2, 0, "menu-parity");      // Tuan-CLI parity → read_contract
             Menu(0, 2, "menu-copy");        // Console → Copy JSON
+
+            // ── UE 风格工作流快捷键（走 UICommandRegistry 快捷键分发）──
+            ev.Add(new PipeEvent { Type = "key", Key = "W", Tag = "wf-mode-w" });
+            ev.Add(new PipeEvent { Type = "key", Key = "E", Tag = "wf-mode-e" });
+            ev.Add(new PipeEvent { Type = "key", Key = "D2", Tag = "wf-layout" });
+            ev.Add(new PipeEvent { Type = "key", Key = "F2", Tag = "wf-grid" });
+            ev.Add(new PipeEvent { Type = "key", Key = "Space", Tag = "wf-pie" });
+            ev.Add(new PipeEvent { Type = "key", Key = "B", Control = true, Tag = "wf-addbox" });
+            ev.Add(new PipeEvent { Type = "key", Key = "Z", Control = true, Tag = "wf-undo" });
+            ev.Add(new PipeEvent { Type = "key", Key = "Y", Control = true, Tag = "wf-redo" });
             return ev;
         }
 
@@ -148,6 +159,7 @@ namespace YamaEditor.TuanConsole
             public readonly List<uint> Hashes = new List<uint>();
             public readonly List<CameraSnapshot> Cameras = new List<CameraSnapshot>();
             public readonly List<ModelSnapshot> Models = new List<ModelSnapshot>();
+            public readonly List<string> Workflows = new List<string>();
             public readonly List<Dictionary<string, object>> Frames = new List<Dictionary<string, object>>();
             public readonly List<string> PngPaths = new List<string>();
             public readonly Dictionary<string, byte[]> KeyPixels = new Dictionary<string, byte[]>();
@@ -195,6 +207,9 @@ namespace YamaEditor.TuanConsole
                     s.Cameras.Add(cam);
                     var model = ConsoleModelGate.Capture(disp.Document, TuanConsoleShell.LastViewport);
                     s.Models.Add(model);
+                    var wf = TuanConsoleShell.LastWorkflow;
+                    string wfText = wf == null ? "" : wf.Describe();
+                    s.Workflows.Add(wfText);
 
                     string png = "";
                     int bytes = 0;
@@ -215,6 +230,7 @@ namespace YamaEditor.TuanConsole
                     frame["pixel_hash"] = "0x" + hash.ToString("X8");
                     frame["camera"] = cam.ToReport();
                     frame["model"] = model.ToReport();
+                frame["workflow"] = wfText;
                     frame["ui_commands"] = app.RenderList.Count;
                     frame["png"] = png;
                     frame["png_bytes"] = bytes;
@@ -373,6 +389,34 @@ namespace YamaEditor.TuanConsole
             Check(a.Host.Clipboard.Contains("read_contract"),
                   "parity menu item executed read_contract and Copy JSON carried its result");
 
+            // ── UE 工作流快捷键 → 共享状态层 → 建模文档的端到端证据 ──
+            string FindWf(string tag)
+            {
+                for (int i = 0; i < events.Count; i++) if (events[i].Tag == tag) return a.Workflows[i];
+                return "";
+            }
+            bool wfSame = a.Workflows.Count == b.Workflows.Count;
+            for (int i = 0; i < a.Workflows.Count && wfSame; i++)
+                if (a.Workflows[i] != b.Workflows[i]) wfSame = false;
+            Check(wfSame, "replay workflow state sequence identical");
+            var wfModeE = FindWf("wf-mode-e");
+            var wfLayout = FindWf("wf-layout");
+            var wfGrid = FindWf("wf-grid");
+            var wfPie = FindWf("wf-pie");
+            Check(wfModeE.Contains("mode=Move"), "W/E/R mode shortcut reached shared EditorWorkflow");
+            Check(wfLayout.Contains("layout=Modeling"), "layout preset shortcut reached shared EditorWorkflow");
+            Check(wfGrid.Contains("flags=-A-"), "F2 toggled viewport grid flag");
+            Check(wfPie.Contains("PIE=PLAY"), "Space toggled PIE play state");
+            var wfAdd = FindModel("wf-addbox");
+            var wfUndo = FindModel("wf-undo");
+            var wfRedo = FindModel("wf-redo");
+            var wfPieModel = FindModel("wf-pie");
+            bool wfTx = wfAdd.Parts == wfPieModel.Parts + 1 &&
+                        wfUndo.Parts == wfAdd.Parts - 1 &&
+                        wfRedo.Parts == wfAdd.Parts;
+            Check(wfTx, "Ctrl+B / Ctrl+Z / Ctrl+Y drove real document transactions (" +
+                  wfPieModel.Parts + "→" + wfAdd.Parts + "→" + wfUndo.Parts + "→" + wfRedo.Parts + ")");
+
             // 首末帧整体差分包围盒
             var region = ConsolePixelGate.Diff(a.FirstPixels, a.LastPixels, a.Width, a.Height);
             Check(region.Valid && region.ChangedPixels > 0, "pixel diff valid: " + region);
@@ -398,6 +442,10 @@ namespace YamaEditor.TuanConsole
             var report = new Dictionary<string, object>();
             report["kind"] = "yama-console-live";
             report["host"] = "PipeWindowHost";
+            report["token_scheme"] = TuanConsoleShell.LastTokenScheme;
+            report["token_source"] = WebDesignTokens.Source;
+            report["token_send"] = "#" + (TuanConsoleShell.LastTheme == null ? "" :
+                TuanConsoleShell.LastTheme.Send.ToUint().ToString("X8").Substring(2));
             report["events"] = events.Count;
             report["frames"] = a.Frames;
             report["hash_sequence"] = hashes;
@@ -431,6 +479,13 @@ namespace YamaEditor.TuanConsole
             report["menu_parity_carried_in_clipboard"] = a.Host.Clipboard.Contains("read_contract");
             report["model_valid_after_menu"] = modelFinal.Revision > 0 && modelFinal.Parts > 0 &&
                                               modelFinal.TriangleCount > 0 && modelFinal.Watertight;
+            report["replay_workflow_match"] = wfSame;
+            report["workflow_mode"] = wfModeE.Contains("mode=Move");
+            report["workflow_layout"] = wfLayout.Contains("layout=Modeling");
+            report["workflow_flags"] = wfGrid.Contains("flags=-A-");
+            report["workflow_pie"] = wfPie.Contains("PIE=PLAY");
+            report["workflow_transactions"] = wfTx;
+            report["workflow_final"] = a.Workflows[a.Workflows.Count - 1];
             report["distinct_pixel_hashes"] = distinct.Count;
             report["command_history"] = a.HistoryCount;
             report["completion"] = a.Completion;

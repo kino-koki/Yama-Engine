@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using YamaEditor.Workflow;
 using YamaModel.Core;
 using YamaUI.Controls;
 using YamaUI.Core;
@@ -29,6 +30,10 @@ namespace YamaEditor.TuanConsole
         public static UICommandRegistry LastCommands { get; private set; }
         public static UI3DViewport LastViewport { get; private set; }
         public static UIMenuBar LastMenuBar { get; private set; }
+        public static EditorWorkflow LastWorkflow { get; private set; }
+        public static string LastTokenScheme { get; private set; } = "";
+        public static UITheme LastTheme { get; private set; }
+        public static UIPanel LastLeftPanel { get; private set; }
         public static Dictionary<string, UIButton> LastButtons { get; private set; }
         public static string LastFrameJson { get; private set; } = "";
         public static bool LastFrameChanged { get; private set; }
@@ -59,8 +64,14 @@ namespace YamaEditor.TuanConsole
             _frames = 60;
             _app = null; _host = null;
 
-            var theme = UITheme.Dark();
+            // 设计语言来自 TUAN Web Workbench v3 的真实令牌层（暖纸/墨/橄榄/柠檬绿），
+            // 不再是早期 YamaDark 冷蓝皮肤。尺寸/圆角/间距同时走 4px 刻度。
+            var theme = WebDesignTokens.Theme();
+            LastTokenScheme = theme.Name;
+            LastTheme = theme;
             var commands = new UICommandRegistry();
+            var workflow = new EditorWorkflow();
+            LastWorkflow = workflow;
             var buttons = new Dictionary<string, UIButton>();
             var viewport = new UI3DViewport();
             var dispatcher = new ConsoleDispatcher(viewport);
@@ -88,7 +99,8 @@ namespace YamaEditor.TuanConsole
             // 菜单项统一经注册表执行，再刷新交互证据条（引擎 / 相机 / 模型三套可观察面）
             Action Run(string cmd) => () => { commands.TryExecute(cmd); RefreshEvidence(); };
 
-            var menu = new UIMenuBar { Theme = theme, Height = 26f, Name = "menubar" };
+            var menu = new UIMenuBar { Theme = theme, Height = WebDesignTokens.S7,
+                HeightOfBar = WebDesignTokens.S7, Name = "menubar" };
             menu.AddItem(new UIMenuItem("Console", null));
             menu.Items[0].Children.Add(new UIMenuItem("Run capabilities", Run("Console.capabilities")));
             menu.Items[0].Children.Add(new UIMenuItem("Run snapshot", Run("Console.snapshot")));
@@ -109,12 +121,29 @@ namespace YamaEditor.TuanConsole
             menu.Items[2].Children.Add(new UIMenuItem("hook_gate", Run("Console.ParityHookGate")));
             menu.Items[2].Children.Add(new UIMenuItem("codeoss_manifest", Run("Console.ParityManifest")));
             menu.Items[2].Children.Add(new UIMenuItem("capabilities", Run("Console.capabilities")));
+
+            // UE 编辑器惯例的第四组下拉：模式 / 布局 / 事务 / PIE / 显示标志
+            menu.AddItem(new UIMenuItem("Workflow", null));
+            string[] wfCmds = {
+                "Workflow.ModeSelect", "Workflow.ModeMove", "Workflow.ModeRotate",
+                "Workflow.LayoutDefault", "Workflow.LayoutModeling", "Workflow.LayoutConsole",
+                "Workflow.Undo", "Workflow.Redo", "Workflow.PIE",
+                "Workflow.ToggleGrid", "Workflow.ToggleAxes", "Workflow.ToggleWireframe",
+                "Workflow.DeleteSelected" };
+            string[] wfLabels = {
+                "Select (W)", "Move (E)", "Rotate (R)",
+                "Layout: Default (1)", "Layout: Modeling (2)", "Layout: Console (3)",
+                "Undo (Ctrl+Z)", "Redo (Ctrl+Y)", "PIE play/pause (Space)",
+                "Toggle Grid (F2)", "Toggle Axes (F3)", "Toggle Wireframe (F4)",
+                "Delete active (Del)" };
+            for (int i = 0; i < wfCmds.Length; i++)
+                menu.Items[3].Children.Add(new UIMenuItem(wfLabels[i], Run(wfCmds[i])));
             UIDockLayout.SetDock(menu, UIDock.Top);
             root.Add(menu);
 
             // 13 个 Tuan CLI token 动作按钮（点击 → 命令注册表 → dispatcher → 引擎）
-            var toolbar = new UIPanel(new UIWrapLayout()) { Theme = theme, Height = 96f };
-            toolbar.Padding = new UIThickness(8f, 6f, 8f, 6f);
+            var toolbar = new UIPanel(new UIWrapLayout()) { Theme = theme, Height = WebDesignTokens.S9 * 2f };
+            toolbar.Padding = new UIThickness(WebDesignTokens.S2, WebDesignTokens.SpTight, WebDesignTokens.S2, WebDesignTokens.SpTight);
             foreach (var tok in TuanTokenLexer.Subcommands)
             {
                 var b = new UIButton(tok) { Theme = theme, Width = 116f };
@@ -127,8 +156,8 @@ namespace YamaEditor.TuanConsole
             root.Add(toolbar);
 
             var inputBar = new UIPanel(new UIStackLayout(UIOrientation.Horizontal, 8f))
-            { Theme = theme, Height = 42f };
-            inputBar.Padding = new UIThickness(8f, 6f, 8f, 6f);
+            { Theme = theme, Height = WebDesignTokens.S8 };
+            inputBar.Padding = new UIThickness(WebDesignTokens.S2, WebDesignTokens.SpTight, WebDesignTokens.S2, WebDesignTokens.SpTight);
             var input = new UITextBox("capabilities")
             {
                 Theme = theme, Width = 520f, Placeholder = "tuan yama <token> [--frames N | --tick N | --action A]",
@@ -144,8 +173,8 @@ namespace YamaEditor.TuanConsole
             root.Add(inputBar);
 
             var statusBar = new UIPanel(new UIStackLayout(UIOrientation.Horizontal, 14f))
-            { Theme = theme, Height = 26f };
-            statusBar.Padding = new UIThickness(8f, 3f, 8f, 3f);
+            { Theme = theme, Height = WebDesignTokens.S7 };
+            statusBar.Padding = new UIThickness(WebDesignTokens.S2, WebDesignTokens.SpHair, WebDesignTokens.S2, WebDesignTokens.SpHair);
             var status = new UILabel("ready") { Theme = theme };
             var evidence = new UILabel("frame=none") { Theme = theme };
             var envStatus = new UILabel(CredentialStatus()) { Theme = theme };
@@ -153,8 +182,9 @@ namespace YamaEditor.TuanConsole
             UIDockLayout.SetDock(statusBar, UIDock.Bottom);
             root.Add(statusBar);
 
-            var left = new UIPanel { Theme = theme, Width = 250f };
-            left.Padding = new UIThickness(8f, 8f, 8f, 8f);
+            var left = new UIPanel { Theme = theme, Width = workflow.LeftWidth };
+            LastLeftPanel = left;
+            left.Padding = new UIThickness(WebDesignTokens.S2);
             left.Add(new UILabel("Tuan-CLI tokens (13)") { Theme = theme, Bold = true });
             var caps = new UIListBox { Theme = theme, Height = 300f, Name = "tokens" };
             foreach (var t in TuanTokenLexer.Subcommands) caps.AddItem(t);
@@ -187,8 +217,8 @@ namespace YamaEditor.TuanConsole
             UIDockLayout.SetDock(left, UIDock.Left);
             root.Add(left);
 
-            var right = new UIPanel { Theme = theme, Width = 420f };
-            right.Padding = new UIThickness(8f, 8f, 8f, 8f);
+            var right = new UIPanel { Theme = theme, Width = WebDesignTokens.DockW };
+            right.Padding = new UIThickness(WebDesignTokens.S2);
             right.Add(new UILabel("Engine output") { Theme = theme, Bold = true });
             var output = new UIListBox { Theme = theme, Height = 420f, Name = "output", ItemHeight = 20f };
             right.Add(output);
@@ -219,6 +249,69 @@ namespace YamaEditor.TuanConsole
                 status.Text = "view reset | " + ConsoleCameraGate.Capture(viewport).Describe();
             });
 
+            // ── UE 风格工作流：快捷键 / 菜单 / 状态栏共用同一批命令 ──
+            Action syncMesh = () =>
+            {
+                viewport.Mesh = dispatcher.Document.Active;
+                viewport.Fit();
+                viewport.InvalidateRender();
+            };
+            Action applyFlags = () =>
+            {
+                viewport.Renderer.ShowGrid = workflow.Grid;
+                viewport.Renderer.ShowAxes = workflow.Axes;
+                viewport.Renderer.Shaded = workflow.Shaded;
+                viewport.Renderer.Wireframe = workflow.Wireframe;
+                viewport.InvalidateRender();
+            };
+            Action applyLayout = () =>
+            {
+                left.Width = workflow.LeftWidth;
+                left.InvalidateMeasure();
+                root.InvalidateMeasure();
+            };
+            Action showWf = () =>
+            {
+                status.Text = workflow.Describe();
+                Log(output, "workflow: " + workflow.Describe());
+                RefreshEvidence();
+            };
+            commands.Register("Workflow.ModeSelect", new UIKeyEventArgs { Key = UIKey.W },
+                () => { workflow.SetMode(0); showWf(); });
+            commands.Register("Workflow.ModeMove", new UIKeyEventArgs { Key = UIKey.E },
+                () => { workflow.SetMode(1); showWf(); });
+            commands.Register("Workflow.ModeRotate", new UIKeyEventArgs { Key = UIKey.R },
+                () => { workflow.SetMode(2); showWf(); });
+            commands.Register("Workflow.LayoutDefault", new UIKeyEventArgs { Key = UIKey.D1 },
+                () => { workflow.SetLayout(0); applyLayout(); showWf(); });
+            commands.Register("Workflow.LayoutModeling", new UIKeyEventArgs { Key = UIKey.D2 },
+                () => { workflow.SetLayout(1); applyLayout(); showWf(); });
+            commands.Register("Workflow.LayoutConsole", new UIKeyEventArgs { Key = UIKey.D3 },
+                () => { workflow.SetLayout(2); applyLayout(); showWf(); });
+            commands.Register("Workflow.Undo", new UIKeyEventArgs { Key = UIKey.Z, Control = true },
+                () => { status.Text = "undo=" + workflow.Undo(dispatcher.Document); syncMesh(); showWf(); });
+            commands.Register("Workflow.Redo", new UIKeyEventArgs { Key = UIKey.Y, Control = true },
+                () => { status.Text = "redo=" + workflow.Redo(dispatcher.Document); syncMesh(); showWf(); });
+            commands.Register("Workflow.PIE", new UIKeyEventArgs { Key = UIKey.Space },
+                () => { workflow.Playing = !workflow.Playing; if (workflow.Playing) workflow.PlayTicks++; showWf(); });
+            commands.Register("Workflow.ToggleGrid", new UIKeyEventArgs { Key = UIKey.F2 },
+                () => { workflow.Grid = !workflow.Grid; applyFlags(); showWf(); });
+            commands.Register("Workflow.ToggleAxes", new UIKeyEventArgs { Key = UIKey.F3 },
+                () => { workflow.Axes = !workflow.Axes; applyFlags(); showWf(); });
+            commands.Register("Workflow.ToggleWireframe", new UIKeyEventArgs { Key = UIKey.F4 },
+                () => { workflow.Wireframe = !workflow.Wireframe; applyFlags(); showWf(); });
+            commands.Register("Workflow.DeleteSelected", new UIKeyEventArgs { Key = UIKey.Delete },
+                () =>
+                {
+                    var doc = dispatcher.Document;
+                    if (doc.Parts.Count == 0) { status.Text = "delete: empty document"; return; }
+                    workflow.Commit(doc);
+                    doc.Parts.RemoveAt(Math.Max(0, Math.Min(doc.ActiveIndex, doc.Parts.Count - 1)));
+                    doc.ActiveIndex = Math.Max(0, Math.Min(doc.ActiveIndex, doc.Parts.Count - 1));
+                    syncMesh(); showWf();
+                });
+            applyFlags();
+
             run.Command += () => commands.TryExecute("Console.RunInput");
             copy.Command += () => commands.TryExecute("Console.CopyJson");
             resetView.Command += () => commands.TryExecute("Console.ResetView");
@@ -239,6 +332,11 @@ namespace YamaEditor.TuanConsole
             {
                 var k = e as UIKeyEventArgs;
                 if (k == null) return;
+                // 注册表快捷键此前只登记不分发（UIModelCommands 的 Ctrl+B/Ctrl+D/Ctrl+S/F
+                // 与全部 Workflow 快捷键都靠这里真正生效）。结构性建模快捷键先记事务。
+                if (k.Control && (k.Key == UIKey.B || k.Key == UIKey.D))
+                    workflow.Commit(dispatcher.Document);
+                if (commands.TryExecute(k)) { k.Handled = true; RefreshEvidence(); return; }
                 switch (k.Key)
                 {
                     case UIKey.Escape:
@@ -253,7 +351,7 @@ namespace YamaEditor.TuanConsole
             });
 
             Log(output, "Yama Console ready | " + TuanTokenLexer.Subcommands.Length + " tokens | " + dispatcher.GetType().Name);
-            status.Text = "ready | dispatcher=" + dispatcher.GetType().Name + " | viewport=" + viewport.GetType().Name;
+            status.Text = "ready | " + workflow.Describe() + " | viewport=" + viewport.GetType().Name;
 
             LastDispatcher = dispatcher;
             LastOutput = output;
@@ -388,7 +486,11 @@ namespace YamaEditor.TuanConsole
                                     " | dispatch=" + LastDispatcher.DispatchCount +
                                     " | tick=" + LastDispatcher.Pipeline.Tick +
                                     " | cam=" + ConsoleCameraGate.Capture(LastViewport).Describe() +
-                                    " | model=" + ConsoleModelGate.Capture(LastDispatcher.Document, LastViewport).Describe();
+                                    " | model=" + ConsoleModelGate.Capture(LastDispatcher.Document, LastViewport).Describe() +
+                                    " | wf=" + (LastWorkflow == null ? "-" :
+                                        EditorWorkflow.ModeNames[(int)LastWorkflow.Mode] + "/" +
+                                        EditorWorkflow.LayoutNames[LastWorkflow.Layout] +
+                                        "/" + LastWorkflow.UndoDepth);
         }
 
         private static void Log(UIListBox box, string text)

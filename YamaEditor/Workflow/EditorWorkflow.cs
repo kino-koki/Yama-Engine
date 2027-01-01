@@ -1,24 +1,26 @@
 using System;
 using System.Collections.Generic;
-using YamaModel.Core;
+using YamaUI.Core;
 using YamaUI.Modeling;
 
-namespace YamaTui
+namespace YamaEditor.Workflow
 {
-    public enum TuiMode { Select, Move, Rotate }
+    public enum EditorMode { Select, Move, Rotate }
 
-    /// <summary>一次可撤销事务 = 零件表克隆 + 激活索引。Revision 不回退（诚实口径）。</summary>
-    public sealed class TuiTransaction
+    /// <summary>一次可撤销事务 = 零件表克隆 + 激活索引。文档 Revision 不回退（诚实口径）。</summary>
+    public sealed class EditorTransaction
     {
-        public readonly List<YMMesh> Parts = new List<YMMesh>();
+        public readonly List<YamaModel.Core.YMMesh> Parts = new List<YamaModel.Core.YMMesh>();
         public int ActiveIndex;
-        public static TuiTransaction Capture(UIModelDocument doc)
+
+        public static EditorTransaction Capture(UIModelDocument doc)
         {
-            var t = new TuiTransaction();
+            var t = new EditorTransaction();
             foreach (var m in doc.Parts) t.Parts.Add(m.Clone());
             t.ActiveIndex = doc.ActiveIndex;
             return t;
         }
+
         public void Apply(UIModelDocument doc)
         {
             doc.Parts.Clear();
@@ -28,13 +30,14 @@ namespace YamaTui
     }
 
     /// <summary>
-    /// 借鉴 UE 编辑器操作逻辑的工作流状态层：模式（W/E/R）、布局预设、显示标志、
-    /// 播放/暂停、焦点面板、事务栈。快捷键表与 agent_ecosystem.WORKFLOW_GUIDE
-    /// 逐项同源，纯状态、无渲染、无平台 API。
+    /// UE 编辑器惯例的状态层：模式（W/E/R）、布局预设、焦点面板、播放/暂停、
+    /// 显示标志、事务栈。GUI（YamaEditor）、TUI（YamaTui）Link 同一份源文件，
+    /// MCP 的 yama://workflow 资源由 agent_ecosystem.validate_workflow() 与此表逐项比对，
+    /// 三端口径代码级同源。纯状态、无渲染、无平台 API、无时间戳。
     /// </summary>
-    public sealed class TuiWorkflow
+    public sealed class EditorWorkflow
     {
-        public TuiMode Mode = TuiMode.Select;
+        public EditorMode Mode = EditorMode.Select;
         public int Layout;                      // 0 Default / 1 Modeling / 2 Console
         public int Focus;                       // 0 Outliner / 1 Viewport / 2 Details / 3 Output Log
         public bool Playing;
@@ -48,18 +51,22 @@ namespace YamaTui
         public static readonly string[] ShortcutKeys = {
             "Ctrl+Z", "Ctrl+Y", "Ctrl+S", "F", "Space", "Delete", "F1", "Tab"
         };
+        /// <summary>布局预设对应的左栏宽度；Default/Console 直接取 Workbench 的
+        /// --sidebar-w / --dock-w，Modeling 用紧凑档给视口让位。与 TUI 的 leftW 同口径。</summary>
+        public static readonly float[] LayoutLeftWidths =
+        { WebDesignTokens.SidebarW, 180f, WebDesignTokens.DockW };
 
-        private readonly List<TuiTransaction> _undo = new List<TuiTransaction>();
-        private readonly List<TuiTransaction> _redo = new List<TuiTransaction>();
+        private readonly List<EditorTransaction> _undo = new List<EditorTransaction>();
+        private readonly List<EditorTransaction> _redo = new List<EditorTransaction>();
         private const int Capacity = 32;
 
         public int UndoDepth => _undo.Count;
         public int RedoDepth => _redo.Count;
 
-        /// <summary>结构性改动前记录当前状态；redo 分支按编辑器惯例清空。</summary>
+        /// <summary>结构性改动前记录当前状态；产生新分支时按编辑器惯例清空 redo。</summary>
         public void Commit(UIModelDocument doc)
         {
-            _undo.Add(TuiTransaction.Capture(doc));
+            _undo.Add(EditorTransaction.Capture(doc));
             while (_undo.Count > Capacity) _undo.RemoveAt(0);
             _redo.Clear();
         }
@@ -67,7 +74,7 @@ namespace YamaTui
         public bool Undo(UIModelDocument doc)
         {
             if (_undo.Count == 0) return false;
-            _redo.Add(TuiTransaction.Capture(doc));
+            _redo.Add(EditorTransaction.Capture(doc));
             var t = _undo[_undo.Count - 1];
             _undo.RemoveAt(_undo.Count - 1);
             t.Apply(doc);
@@ -77,13 +84,28 @@ namespace YamaTui
         public bool Redo(UIModelDocument doc)
         {
             if (_redo.Count == 0) return false;
-            _undo.Add(TuiTransaction.Capture(doc));
+            _undo.Add(EditorTransaction.Capture(doc));
             var t = _redo[_redo.Count - 1];
             _redo.RemoveAt(_redo.Count - 1);
             t.Apply(doc);
             return true;
         }
 
+        public void SetMode(int index)
+        {
+            if (index < 0 || index >= ModeNames.Length) return;
+            Mode = (EditorMode)index;
+        }
+
+        public void SetLayout(int index)
+        {
+            if (index < 0 || index >= LayoutNames.Length) return;
+            Layout = index;
+        }
+
+        public float LeftWidth => LayoutLeftWidths[Math.Max(0, Math.Min(Layout, LayoutLeftWidths.Length - 1))];
+
+        /// <summary>只读状态摘要，格式化由调用方决定（一律 InvariantCulture）。</summary>
         public Dictionary<string, object> State()
         {
             var d = new Dictionary<string, object>();
@@ -99,6 +121,16 @@ namespace YamaTui
             d["panels"] = PanelNames;
             d["layouts"] = LayoutNames;
             return d;
+        }
+
+        /// <summary>状态栏紧凑摘要；不含实测耗时，保证录像双跑确定性。</summary>
+        public string Describe()
+        {
+            return "mode=" + ModeNames[(int)Mode] + " layout=" + LayoutNames[Layout] +
+                   " focus=" + PanelNames[Focus] + " undo/redo=" + UndoDepth + "/" + RedoDepth +
+                   " PIE=" + (Playing ? "PLAY" : "pause") + " ticks=" + PlayTicks +
+                   " flags=" + (Grid ? "G" : "-") + (Axes ? "A" : "-") +
+                   (Wireframe ? "W" : "-");
         }
     }
 }
