@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using YamaEditor.Workflow;
 using YamaUI.Core;
+using YamaUI.Modeling;
 using YamaUI.Platform;
 using YamaUI.Rendering;
 
@@ -279,8 +280,8 @@ namespace YamaEditor.TuanConsole
 
             // ⑬ r35：证据详情分行 / 折叠 / 布局记忆槽
             var ev = TuanConsoleShell.LastEvidence;
-            Check(ev != null && ev.Count == 8,
-                  "evidence details panel shows one row per observable face");
+            Check(ev != null && ev.Count == 9,
+                  "evidence details panel shows one row per observable face (incl. shading)");
             Check(TuanConsoleShell.LastEvidenceLine.Contains("layout_slot=none"),
                   "clean session starts with no layout slot");
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F6 });
@@ -307,8 +308,37 @@ namespace YamaEditor.TuanConsole
                   "F5 collapsed evidence panel through the command registry");
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F5 });
             app.Tick(1.0 / 60.0);
-            Check(TuanConsoleShell.EvidenceVisible && ev.Count == 8,
+            Check(TuanConsoleShell.EvidenceVisible && ev.Count == 9,
                   "F5 re-expanded evidence panel with intact rows");
+
+            // ⑬b r36：视口显示档位 / 材质预设真接到渲染器
+            var renderer = vp.Renderer;
+            Check(renderer.ShadingMode == YMShadingMode.Lit && renderer.Material.Name == "Clay",
+                  "viewport starts in Lit/Clay editor shading");
+            string litFrame = UIFrameReplay.Capture(app.RecordOnly(host.ClientSize));
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F8 });
+            app.Tick(1.0 / 60.0);
+            Check(renderer.ShadingMode == YMShadingMode.Unlit && wf.Shading == 1,
+                  "F8 cycled shading through shared workflow into real renderer");
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("shading=Unlit/Clay"),
+                  "evidence data line reflects the active shading/material");
+            Check(UIFrameReplay.Diff(litFrame,
+                  UIFrameReplay.Capture(app.RecordOnly(host.ClientSize))).Changed,
+                  "shading switch changed the recorded UI render command stream");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F9 });
+            app.Tick(1.0 / 60.0);
+            Check(renderer.Material.Name == "Satin" && wf.Material == 1 &&
+                  renderer.MaterialIndex == 1,
+                  "F9 cycled the material preset into the real renderer");
+            for (int i = 0; i < 3; i++)
+            {
+                app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F8 });
+                app.Tick(1.0 / 60.0);
+            }
+            Check(renderer.ShadingMode == YMShadingMode.Lit && wf.Shading == 0,
+                  "F8 wraps the shading cycle back to Lit");
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("shading=Lit/Satin"),
+                  "cycle ends with Lit/Satin in the evidence data line");
 
             // ⑭ UI 帧差分：交互确实改变了界面命令流
             app.Tick(1.0 / 60.0);

@@ -47,7 +47,11 @@ WORKFLOW_GUIDE = {
         {"key": "F5", "action": "Workflow.ToggleEvidence", "note": "证据详情面板展开/收起"},
         {"key": "F6", "action": "Workflow.SaveLayout", "note": "保存当前视图状态到内存布局槽"},
         {"key": "F7", "action": "Workflow.RestoreLayout", "note": "从内存布局槽恢复视图状态"},
+        {"key": "F8", "action": "Workflow.CycleShading", "note": "视口显示档位循环：Lit/Unlit/Normals/Wireframe"},
+        {"key": "F9", "action": "Workflow.CycleMaterial", "note": "材质预设循环：Clay/Satin/Metal/Paper"},
     ],
+    "shading_modes": ["Lit", "Unlit", "Normals", "Wireframe"],
+    "materials": ["Clay", "Satin", "Metal", "Paper"],
     "panels": ["Outliner", "Details", "Viewport", "Output Log", "Content/Commands", "Status Bar"],
     "layouts": ["Default", "Modeling", "Console"],
     "show_flags": ["Grid", "Axes", "Shaded", "Wireframe"],
@@ -168,6 +172,8 @@ def validate_workflow():
         ("ModeKeys", [m["key"] for m in WORKFLOW_GUIDE["modes"]]),
         ("ShortcutKeys", [s["key"] for s in WORKFLOW_GUIDE["shortcuts"]]),
         ("LayoutNames", WORKFLOW_GUIDE["layouts"]),
+        ("ShadingModeNames", WORKFLOW_GUIDE["shading_modes"]),
+        ("MaterialNames", WORKFLOW_GUIDE["materials"]),
     )
     for name, expected in checks:
         got = _cs_array(src, name)
@@ -182,6 +188,32 @@ def validate_workflow():
     panels = _cs_array(src, "PanelNames")
     if panels is None or any(p not in WORKFLOW_GUIDE["panels"] for p in panels):
         bad.append("PanelNames not covered by workflow guide")
+    return bad
+
+
+def validate_shading_presets():
+    """MCP 档位/材质清单必须与 YamaUI 渲染层的枚举与预设表逐项同源。
+
+    validate_workflow() 锁的是共享工作流层（EditorWorkflow.cs），这里再锁一层：
+    渲染器里真正在用的 YMShadingMode / YMViewportMaterial.Presets 也不能漂移，
+    否则 Agent 读到的档位名与界面实际渲染的档位会对不上。
+    """
+    path = os.path.join(ROOT, "YamaUI", "Modeling", "YMShading.cs")
+    if not os.path.isfile(path):
+        return ["missing YMShading.cs"]
+    with open(path, "r", encoding="utf-8") as fh:
+        src = fh.read()
+    bad = []
+    m = re.search(r"enum\s+YMShadingMode\s*\{([^}]*)\}", src, re.S)
+    if not m:
+        bad.append("YMShadingMode enum missing")
+    else:
+        names = [x.split("=")[0].strip() for x in m.group(1).split(",") if x.strip()]
+        if names != WORKFLOW_GUIDE["shading_modes"]:
+            bad.append("shading enum drift: " + str(names))
+    presets = re.findall(r"new\s+YMViewportMaterial\(\s*\"([^\"]+)\"", src)
+    if presets != WORKFLOW_GUIDE["materials"]:
+        bad.append("material presets drift: " + str(presets))
     return bad
 
 
@@ -216,11 +248,15 @@ def validate_design_tokens():
 
 
 def main():
-    perr, werr, terr = validate_profiles(), validate_workflow(), validate_design_tokens()
+    perr = validate_profiles()
+    werr = validate_workflow()
+    serr = validate_shading_presets()
+    terr = validate_design_tokens()
     print(json.dumps({"resources": len(RESOURCES), "prompts": len(PROMPTS),
                       "clients": len(CLIENT_PROFILES), "profile_errors": perr,
-                      "workflow_errors": werr, "token_errors": terr}, ensure_ascii=False))
-    return 0 if not perr and not werr and not terr else 1
+                      "workflow_errors": werr, "shading_errors": serr,
+                      "token_errors": terr}, ensure_ascii=False))
+    return 0 if not perr and not werr and not serr and not terr else 1
 
 
 if __name__ == "__main__":
