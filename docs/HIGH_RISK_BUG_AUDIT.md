@@ -20,6 +20,7 @@
 | HR-K | 帧 JSON 录制未净化非有限值 | 命令流含 NaN/Infinity 时 `UIFrameReplay.Capture` 抛异常或污染 JSON/GPU 顶点缓冲 | System.Text.Json 不允许非有限数，而 `UIRenderList` 允许任意 float 坐标 | 序列化边界 `Fin(float)` 归零非有限值，回放端 `Num/GetRect/GetPoint` 同步净化 | `HR-34 non-finite command fields sanitized` |
 | HR-L | 落空 PointerDown 残留旧指针捕获 | 同一 pointerId 先被捕获，再在控件树外按下后移动指针，`Hovered` 仍是旧捕获元素（"粘住"），输入状态泄漏 | `UIInputRouter.PointerDown` 只在命中时写 `_captures`，落空分支不清理；`PointerMove` 的 `Target` 优先返回捕获元素 | 落空分支 `_captures.Remove(e.PointerId)` | `HR-41 missed PointerDown clears stale capture` + 240 步输入 fuzz |
 | HR-M | 多连通分量绕向传播缺口 | `-sphere(0.6) & box(1.2,1.2,1.2)`（盒减球，外表面 + 内腔表面两个不连通分量）产出 `flipped=152` 的非水密壳 | `YMOrientation.Orient` 只从三角形 0 起一次 BFS，其余连通分量完全没被传播绕向 | 外层 `for (start=0..n-1)` 对每个未访问分量各起一轮 BFS | `HR-36` 十组组合表达式 + CLI `sdf` 门禁 |
+| HR-N | 非有限 SDF 采样污染网格 | 场委托返回 NaN/Inf 时符号判定与零交点插值 `t=v[a]/(v[a]-v[b])` 产出 NaN 顶点，污染 Weld 哈希键与 GPU 顶点缓冲 | `YMSurfaceNets.Generate` 直接把 `field(p)` 存入采样数组，无净化 | 采样边界净化：NaN/+Inf → `+1e6`（外部），-Inf → `-1e6`（内部），保证有限值与确定符号 | `HR-43 NaN/Inf field samples sanitized` + xUnit 顶点有限性 |
 | HR-E | 相机 Fov 非法值 | `Fov=0/π` → `Tan→0`、`fl→Infinity` → Infinity 屏幕坐标进入绘制命令 | `Fov` 是 public 字段，`Project` 未钳制 | 钳制到 [1°,179°]，`tan` 近零返回 false，投影结果有限性终检 | `HR-4 camera Fov=0 does not emit infinite screen coordinates` |
 
 **证据链**（三平台一致）：
@@ -50,7 +51,7 @@
 
 ## 四、持续化：静态守卫
 
-`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 73 条）：
+`python3 scripts/high_risk_audit.py --gate` 扫描源码，检查两类规则（当前 79 条）：
 
 - **危险模式黑名单**：已修复实现不得回退（如 Pop 分支重新出现 `_hasClip = false` / `_opacity = 1f`、
   合批器重新出现无保护的 `size / font.NominalSize`、BSP 输入失去退化面过滤）。
@@ -65,6 +66,9 @@
 - 本轮是「红队断言 + 静态模式守卫」，不是形式化验证；未覆盖的是
   **自交实体的 BSP 行为**与 **L4 证据包归档**（不是 GPU 渲染本身——Vulkan 三角形早已真机出图，
   见 `docs/GPU_RENDERING_STATUS.md`）。
+- r23 能力：`YMSdfReport`（表达式指纹 + 网格内容指纹 + 校验结论的结构化 JSON，
+  `--report` CLI 出口与门禁字段校验），`YamaModel.Demo` Round13 / xUnit 26 组，
+  门禁 24 命令 / 23 产物，守卫 79 条。红队挖出 HR-N（非有限场采样污染）并修复。
 - r22 输入路由 fuzz 证据：`4d2c1a23` 三平台一致报 HR-41 失败（前一轮
   `4a4db9c2` 先修了 HR-M 才让 UI 自检跑到该断言），由此定位 HR-L。
 - r22 诊断链：`190c0ff2` 报 HR-36 失败 → `9d8179d0` 加逐项输出但被注解
@@ -73,7 +77,7 @@
   由此挖出 HR-M（Orient 只覆盖首个连通分量）；修复后该断言转为长期回归保护。
 - r22 新增 `YMSdfExpr`（SDF 表达式前端：递归下降 + 长度/深度/数值守卫）与
   `YamaUI.Demo` 输入路由确定性 fuzz（240 步随机指针/键盘/滚轮/捕获事件，HR-39/40/41）；
-  门禁 23 命令 / 21 产物，守卫 73 条。表达式求值结果仍是**采样等值面近似**，
+  门禁 23 命令 / 21 产物，守卫 79 条。表达式求值结果仍是**采样等值面近似**，
   不是精确 B-rep；畸形表达式由 `YMSdfExprException` 回滚，不伪造网格。
 - r21 红队证据链（每次红灯都由三平台 CI 一致复现）：
   `69d19b3d` 暴露 HR-I / HR-J → `78a01f5f` 修复后 CLI 全绿但 `YamaModel.Demo`
@@ -82,7 +86,7 @@
   （fuzz 注入 NaN 的 HR-34 红灯）→ 序列化边界净化后收口。
 - r21 新增 `YMMeshOps2`（凸体边倒角 / SDF 抽壳）与管道 `chamfer/shell`，
   并引入 `YamaUI.Demo` 确定性 fuzz 红队（120 帧随机命令流 + 非有限数值注入，HR-33/34）；
-  门禁 20 命令 / 18 产物，守卫 73 条。倒角仅适用于凸闭合网格，抽壳是等值面近似
+  门禁 20 命令 / 18 产物，守卫 79 条。倒角仅适用于凸闭合网格，抽壳是等值面近似
   （不保留原拓扑），这两条精度边界是设计而非缺陷，不得被文档夸大成精确 B-rep。
 - r20 `1392b57f` 三平台一致红灯：`model eval "sphere(1) | hull()"` 报
   "rejected by watertight check after hull"（HR-H）。Python 复现算法定位到

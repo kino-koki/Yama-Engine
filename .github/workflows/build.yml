@@ -94,6 +94,7 @@ jobs:
           $cases.Add([object[]]@('sdf', 'sphere(1) & box(0.9,0.9,0.9)', '--out', 'yama_cli_sdf_expr.stl'))
           $cases.Add([object[]]@('eval', 'sdf("sphere(1) | box(0.6,0.6,0.6)")', '--out', 'yama_cli_sdf_pipe.stl'))
           $cases.Add([object[]]@('eval', 'sdf("translate(sphere(0.6),0.5,0,0) ~ sphere(0.6)")', '--out', 'yama_cli_sdf_smooth.stl'))
+          $cases.Add([object[]]@('sdf', 'sphere(1) - cylinder(0.35,3)', '--report', 'yama_cli_sdf_report.json', '--out', 'yama_cli_sdf_report.stl'))
           $fails = 0
           foreach ($c in $cases) {
             $label = "model " + ($c -join ' ')
@@ -151,13 +152,14 @@ jobs:
                             'yama_cli_ops_array.stl', 'yama_cli_ops_hull.stl',
                             'yama_cli_chamfer.stl', 'yama_cli_shell.stl',
                             'yama_cli_sdf_expr.stl', 'yama_cli_sdf_pipe.stl',
-                            'yama_cli_sdf_smooth.stl')) {
+                            'yama_cli_sdf_smooth.stl', 'yama_cli_sdf_report.json',
+                            'yama_cli_sdf_report.stl')) {
             if (-not (Test-Path $p)) {
               Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::CLI 未产出 $p"
               exit 1
             }
           }
-          Write-Host "CLI artifacts verified: 23 commands, 21 outputs"
+          Write-Host "CLI artifacts verified: 24 commands, 23 outputs"
           # 结构化分析 JSON 必须是真实几何观察，而非占位
           $a = Get-Content yama_cli_analysis.json -Raw | ConvertFrom-Json
           if ($a.kind -ne 'yama-model-analysis' -or $a.volume -le 0 -or
@@ -179,6 +181,13 @@ jobs:
             exit 1
           }
           Write-Host ("fingerprint / pipe-log verified: {0}, steps={1}" -f $fp.fingerprint.Substring(0,12), $lg.entries.Count)
+          $sr = Get-Content yama_cli_sdf_report.json -Raw | ConvertFrom-Json
+          if ($sr.kind -ne 'yama-sdf-report' -or $sr.expressionFingerprint.Length -ne 64 -or
+              $sr.meshFingerprint.Length -ne 64 -or -not $sr.watertight -or $sr.triangles -le 0) {
+            Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::sdf report JSON 字段异常"
+            exit 1
+          }
+          Write-Host ("sdf report verified: expr={0} mesh={1} tris={2}" -f $sr.expressionFingerprint.Substring(0,12), $sr.meshFingerprint.Substring(0,12), $sr.triangles)
       - name: YamaModel self-check (kernel, boolean, pipe, SDF, regression gate)
         shell: pwsh
         run: |

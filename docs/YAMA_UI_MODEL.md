@@ -30,6 +30,7 @@
   ScrollViewer、ListBox、ListView（虚拟化）、TreeView、DataGrid、PropertyGrid、TabControl、MenuBar、
   Image、Splitter、Canvas、ToolTip、UI3DViewport
 - **即时模式**：`UIImmediate` + ID 栈路径，与保留模式共用同一命令流/后端，可一帧混用
+- **SDF 可观察性**：`YMSdfReport` 把表达式规范化指纹、网格内容指纹、采样参数与校验结论绑成结构化 JSON（`yama model sdf --report`），回读校验防篡改；`YMSurfaceNets` 对非有限场采样做边界净化（HR-N）
 - **SDF 表达式前端**：`YMSdfExpr` 手写递归下降（原语 / 中缀 `& + | - ~` / 括号 / 变换组合 / 一元取反），文本 → 可组合隐式场 → 对偶轮廓网格；`Analyze/Describe` 给 AI 结构化统计，畸形输入抛带位置的专用异常；管道 `sdf("…", res=.., min=.., max=..)` 与 `yama model sdf` 接入
 - **进阶建模算子**：`YMMeshOps2` 凸体边倒角（半空间交）与任意闭合网格 SDF 抽壳（对偶轮廓等值面），管道 `chamfer/shell` 接入；退化/非凸/非有限输入由红队断言守护
 - **建模算子**：`YMMeshOps` 镜像 / 线性阵列 / 居中 / 增量式 3D 凸包，管道 `mirror/array/hull/center` 端到端接入；畸形与退化输入经红队断言守护

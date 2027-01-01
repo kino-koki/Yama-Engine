@@ -275,6 +275,31 @@ public static class YamaModelIntegrationTests
         Xunit.Assert.False(YMPipe.Eval("sdf(\"foo(1)\")").Ok);
     }
 
+    public static void CheckYamaSdfReportAndField()
+    {
+        var min = new YMVector3(-2, -2, -2); var max = new YMVector3(2, 2, 2);
+        var mesh = YMSdfExpr.ToMesh("sphere(1) - cylinder(0.35,3)", min, max, 24);
+        var obs = YMSdfReport.Build("sphere(1) - cylinder(0.35,3)", mesh, min, max, 24);
+        Xunit.Assert.True(YMSdfReport.TryLoad(YMSdfReport.ToJson(obs), out var back));
+        Xunit.Assert.Equal(obs.meshFingerprint, back.meshFingerprint);
+        Xunit.Assert.Equal(YMFingerprint.Compute(mesh), back.meshFingerprint);
+        Xunit.Assert.True(back.watertight);
+        Xunit.Assert.Equal(64, YMSdfReport.Fingerprint("sphere(1)").Length);
+        Xunit.Assert.False(YMSdfReport.TryLoad("{\"kind\":\"bogus\"}", out _));
+        YMSdf.Field dirty = p => p.X > 0.3 ? double.NaN : (p.Y < -0.9 ? double.NegativeInfinity : p.Length - 0.8);
+        var dm = YMSurfaceNets.Generate(dirty, new YMVector3(-1.5,-1.5,-1.5), new YMVector3(1.5,1.5,1.5), 20);
+        Xunit.Assert.True(YMValidator.Validate(dm).IsWatertight);
+        foreach (var v in dm.Vertices)
+        {
+            Xunit.Assert.False(double.IsNaN(v.X) || double.IsInfinity(v.X));
+            Xunit.Assert.False(double.IsNaN(v.Y) || double.IsInfinity(v.Y));
+            Xunit.Assert.False(double.IsNaN(v.Z) || double.IsInfinity(v.Z));
+        }
+        var cavity = YMSdfExpr.ToMesh("-sphere(0.6) & box(1.2,1.2,1.2)", min, max, 24);
+        Xunit.Assert.Equal(0, YMValidator.Validate(cavity).FlippedPairs);
+        Xunit.Assert.Equal(2, YMAnalysis.Analyze(cavity).Components);
+    }
+
     // ── AI 管道 / 事务 / 选择器 ──────────────────────────────────
     public static void CheckYamaModelPipeBuildsSolid()
     {
@@ -391,6 +416,7 @@ public static class YamaModelIntegrationTests
             ("MeshOps", CheckYamaModelMeshOps),
             ("AdvOps", CheckYamaModelAdvOps),
             ("SdfExpr", CheckYamaSdfExpr),
+            ("SdfReportAndField", CheckYamaSdfReportAndField),
             ("TextExports", CheckYamaModelTextExports),
             ("PipeBuildsSolid", CheckYamaModelPipeBuildsSolid),
             ("TransactionRollback", CheckYamaModelTransactionRollback),

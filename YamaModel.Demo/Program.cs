@@ -28,6 +28,7 @@ namespace YamaModel.Demo
             Round10();
             Round11();
             Round12();
+            Round13();
             System.Console.WriteLine("checks=" + _checks + " failures=" + _fails);
             return _fails == 0 ? 0 : 1;
         }
@@ -414,6 +415,64 @@ namespace YamaModel.Demo
             Check(pipeOk, "HR-38 sdf() pipe end-to-end watertight (quoted | and , preserved)");
             Check(!YMPipe.Eval("sdf(\"foo(1)\")").Ok,
                 "HR-38 bad expression rolls back the pipe");
+        }
+
+        // ---------- 轮 13：SDF 可观察性 / 非有限场 红队 ----------
+        private static void Round13()
+        {
+            System.Console.WriteLine("-- iter13: SDF report / non-finite field (red team) --");
+            var min = new YMVector3(-2, -2, -2);
+            var max = new YMVector3(2, 2, 2);
+            string expr = "sphere(1) - cylinder(0.35,3)";
+            var mesh = YMSdfExpr.ToMesh(expr, min, max, 24);
+            var obs = YMSdfReport.Build(expr, mesh, min, max, 24);
+            string json = YMSdfReport.ToJson(obs);
+            Check(YMSdfReport.TryLoad(json, out var back) &&
+                  back.expressionFingerprint == obs.expressionFingerprint &&
+                  back.meshFingerprint == obs.meshFingerprint &&
+                  back.triangles == mesh.TriangleCount && back.watertight,
+                "HR-42 sdf report round-trips with both fingerprints");
+            Check(YMSdfReport.Fingerprint(" sphere(1)-cylinder(0.35,3) ") ==
+                  YMSdfReport.Fingerprint("sphere(1)-cylinder(0.35,3)") &&
+                  YMSdfReport.Fingerprint("sphere(1)").Length == 64 &&
+                  YMSdfReport.Fingerprint("sphere(1)") != YMSdfReport.Fingerprint("sphere(2)"),
+                "HR-42 expression fingerprint is normalized + discriminative");
+            Check(back.meshFingerprint == YMFingerprint.Compute(mesh) &&
+                  back.primitives == 2 && back.tokens > 10,
+                "HR-42 report binds geometry fingerprint and expression stats");
+            Check(!YMSdfReport.TryLoad(json.Replace(back.meshFingerprint, "deadbeef"), out _) &&
+                  !YMSdfReport.TryLoad("{\"kind\":\"bogus\"}", out _),
+                "HR-42 tampered / foreign report rejected");
+
+            // HR-43：场委托返回 NaN/Inf 时采样必须净化，输出顶点全有限且水密
+            YMSdf.Field dirty = p =>
+            {
+                if (p.X > 0.3 && p.Y > 0.3) return double.NaN;
+                if (p.X < -0.7) return double.PositiveInfinity;
+                if (p.Y < -0.9) return double.NegativeInfinity;
+                return p.Length - 0.8;
+            };
+            var dm = YMSurfaceNets.Generate(dirty, new YMVector3(-1.5,-1.5,-1.5), new YMVector3(1.5,1.5,1.5), 20);
+            bool finite = true;
+            foreach (var v in dm.Vertices)
+                if (double.IsNaN(v.X) || double.IsInfinity(v.X) ||
+                    double.IsNaN(v.Y) || double.IsInfinity(v.Y) ||
+                    double.IsNaN(v.Z) || double.IsInfinity(v.Z)) { finite = false; break; }
+            Check(finite && YMValidator.Validate(dm).IsWatertight && dm.Volume() > 0,
+                "HR-43 NaN/Inf field samples sanitized into finite watertight mesh");
+            Check(YMFingerprint.Compute(dm).Length == 64,
+                "HR-43 sanitized mesh still fingerprintable");
+
+            // HR-44：HR-M 修复的长期定向回归（带内腔的双分量等值面）
+            var cavity = YMSdfExpr.ToMesh("-sphere(0.6) & box(1.2,1.2,1.2)", min, max, 24);
+            var cr = YMValidator.Validate(cavity);
+            Check(cr.IsWatertight && cr.FlippedPairs == 0 && cr.BoundaryEdges == 0 &&
+                  YMAnalysis.Analyze(cavity).Components == 2,
+                "HR-44 two-component cavity isosurface has consistent winding");
+            var cavObs = YMSdfReport.Build("-sphere(0.6) & box(1.2,1.2,1.2)", cavity, min, max, 24);
+            Check(cavObs.watertight && cavObs.flippedPairs == 0 &&
+                  YMSdfReport.Describe(cavObs).Contains("watertight=True"),
+                "HR-44 cavity report carries real validation data");
         }
 
         // ---------- 轮 7：AI 管道 / 事务 / 语义选择器 / SDF / 端到端 ----------

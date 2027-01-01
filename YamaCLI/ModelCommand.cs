@@ -287,6 +287,17 @@ internal static class ModelCommand
         var rep = YMValidator.Validate(mesh);
         Console.WriteLine("[yama] " + rep);
         if (!rep.IsWatertight) { Console.Error.WriteLine("[yama] SDF 表达式网格非水密"); return 1; }
+        var obs = YMSdfReport.Build(expr, mesh, new YMVector3(-2, -2, -2), new YMVector3(2, 2, 2), 24);
+        Console.WriteLine("[yama] " + YMSdfReport.Describe(obs));
+        string reportPath = "";
+        for (int i = 2; i < args.Length - 1; i++)
+            if (args[i].Equals("--report", StringComparison.OrdinalIgnoreCase))
+            { reportPath = args[i + 1]; break; }
+        if (reportPath.Length > 0)
+        {
+            YMSdfReport.Save(Path.GetFullPath(reportPath), obs);
+            Console.WriteLine("[yama] 已保存观察报告 " + Path.GetFullPath(reportPath));
+        }
         string outPath = Out(args, "");
         if (outPath.Length > 0)
         {
@@ -359,7 +370,7 @@ internal static class ModelCommand
         Console.WriteLine("  yama model fingerprint <脚本> --out <.json>   网格内容指纹（几何等价判定）");
         Console.WriteLine("  yama model log <脚本> [<脚本>...] --out <.json>  编成可重放操作日志");
         Console.WriteLine("  yama model replay <log.json> --out <.stl>    管道日志逐步重放 + 指纹校验");
-        Console.WriteLine("  yama model sdf <表达式> --out <.stl>         SDF 表达式前端（隐式曲面组合）");
+        Console.WriteLine("  yama model sdf <表达式> --out <.stl> [--report <.json>]   SDF 表达式前端 + 结构化观察报告");
         Console.WriteLine("示例脚本: " + DefaultPipe);
         Console.WriteLine("原语: box/cylinder/sphere/cone/torus/gear | 布尔: union/diff/inter | 选项: at=(x,y,z)/rotate/name");
     }

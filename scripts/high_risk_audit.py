@@ -162,6 +162,18 @@ RULES = [
      "自检入口必须保留退出码（防诊断代码误删破坏 Main 结构）"),
     ("require", "YamaUI/Input/UIInputRouter.cs", "HR-L：落空 PointerDown",
      "落空 PointerDown 清旧捕获不得回退（HR-L）"),
+    ("require", "YamaModel/Implicit/YMSdfReport.cs", "public static bool TryLoad(string json, out Model m)",
+     "SDF 结构化观察报告不得回退"),
+    ("require", "YamaModel/Implicit/YMSurfaceNets.cs", "double.IsNaN(fv) || double.IsPositiveInfinity(fv)",
+     "非有限场采样净化不得回退（HR-N）"),
+    ("require", "YamaCLI/ModelCommand.cs", "--report",
+     "yama model sdf 报告出口不得回退"),
+    ("require", ".github/workflows/build.yml", "yama_cli_sdf_report.json",
+     "CLI 门禁必须覆盖 SDF 报告产物"),
+    ("require", "YamaModel.Demo/Program.cs", "HR-43 NaN/Inf field samples sanitized",
+     "非有限场红队断言必须留在自检里"),
+    ("require", "YamaEngine.Tests/YamaModelIntegrationTests.cs", "SdfReportAndField",
+     "SDF 报告与场净化必须纳入 xUnit 聚合检查"),
 ]
 
 
