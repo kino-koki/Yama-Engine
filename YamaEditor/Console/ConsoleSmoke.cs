@@ -391,6 +391,12 @@ namespace YamaEditor.TuanConsole
                   "clean light token layer restored for the final frame");
 
             // ⑬d r38：真实指针点选三角面 → 几何检视器 / 高亮 / 证据面
+            // 前面"焦点到视口"那次 Click 现在也会拾取一个面，先点空白处清成无选择基准，
+            // 否则拿"已高亮"当 before，颜色序列自然看不出变化。
+            Click(app, new UIPoint(vp.Bounds.X + 6f, vp.Bounds.Y + 6f));
+            app.Tick(1.0 / 60.0);
+            Check(vp.SelectedTriangle == -1,
+                  "empty-space click cleared the focus-click selection for a clean baseline");
             string beforePick = triangleColors(UIFrameReplay.Capture(app.RecordOnly(host.ClientSize)));
             var c0 = vp.Bounds.Center;
             UIPoint[] probes = { c0, c0.Offset(20f, 0f), c0.Offset(-20f, 0f),
