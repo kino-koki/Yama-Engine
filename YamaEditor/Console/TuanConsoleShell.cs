@@ -419,7 +419,9 @@ namespace YamaEditor.TuanConsole
                 () =>
                 {
                     bool ok = workflow.RestoreLayout();
-                    if (ok) { applyLayout(); applyFlags(); }
+                    // 令牌层也是被保存的视图状态：恢复时一并重套，
+                    // 否则 wf.Dark 变了而渲染器/主题实例还停在另一套色板上。
+                    if (ok) { applyLayout(); applyFlags(); ApplyTheme(workflow.Dark); }
                     slotStatus.Text = "layout slot: " + (workflow.HasLayoutSlot ? "saved" : "none");
                     status.Text = "layout " + (ok ? "restored" : "restore: no slot") + " | " + workflow.Describe();
                     RefreshEvidence();
