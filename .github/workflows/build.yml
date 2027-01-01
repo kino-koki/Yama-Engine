@@ -236,6 +236,15 @@ jobs:
         run: |
           $out = & dotnet run --project YamaEditor/YamaEditor.csproj -c Debug --no-build -- console-live --demo 2>&1 | Out-String
           Write-Host $out
+          Write-Host ("::notice title=live-diag::rc={0} outlen={1}" -f $LASTEXITCODE, $out.Length)
+          $flat = ($out -replace "`r?`n", " | ").Trim()
+          for ($i = 0; $i -lt $flat.Length -and $i -lt 5400; $i += 900) {
+            $chunk = $flat.Substring($i, [Math]::Min(900, $flat.Length - $i)) -replace '::', ' -'
+            Write-Host "::notice title=live-out::$chunk"
+          }
+          if (Test-Path yama_console_live.json) {
+            Write-Host ("::notice title=live-diag::report bytes={0}" -f (Get-Item yama_console_live.json).Length)
+          } else { Write-Host "::notice title=live-diag::report MISSING" }
           foreach ($line in ($out -split "`r?`n")) {
             if ($line -match '\[FAIL\]|\[png invalid\]') {
               $clean = ($line -replace '::', ' -').Trim()
