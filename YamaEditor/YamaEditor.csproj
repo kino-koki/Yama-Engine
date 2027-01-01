@@ -22,6 +22,7 @@
     <Compile Include="Console\ConsoleSmoke.cs" />
     <Compile Include="Console\PipeWindowHost.cs" />
     <Compile Include="Console\ConsoleLiveRunner.cs" />
+    <Compile Include="Console\ConsolePixelGate.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\YamaUI\YamaUI.csproj" />

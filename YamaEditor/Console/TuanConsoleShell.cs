@@ -30,10 +30,13 @@ namespace YamaEditor.TuanConsole
         public static string LastFrameJson { get; private set; } = "";
         public static bool LastFrameChanged { get; private set; }
         public static string LastResultJson { get; private set; } = "";
+        public static IList<string> LastHistory { get; private set; } = new List<string>();
+        public static string LastCompletion { get; private set; } = "";
 
         private static UIApp _app;
         private static IUIWindowHost _host;
         private static int _frames = 60;
+        private static int _historyCursor;
 
         public static void Attach(UIApp app, IUIWindowHost host)
         {
@@ -43,6 +46,16 @@ namespace YamaEditor.TuanConsole
 
         public static UIElement Build(IUIWindowHost host)
         {
+            // 每次 Build 都是一次干净会话：录像双跑必须产生逐帧相同的像素序列
+            LastHistory = new List<string>();
+            _historyCursor = 0;
+            LastCompletion = "";
+            LastFrameJson = "";
+            LastFrameChanged = false;
+            LastResultJson = "";
+            _frames = 60;
+            _app = null; _host = null;
+
             var theme = UITheme.Dark();
             var commands = new UICommandRegistry();
             var buttons = new Dictionary<string, UIButton>();
@@ -127,6 +140,8 @@ namespace YamaEditor.TuanConsole
                 input.Text = "invoke --action " + TuanTokenLexer.Actions[idx];
             };
             left.Add(actions);
+            left.Add(new UILabel("Enter run | Up/Down history") { Theme = theme });
+            left.Add(new UILabel("F1 complete | Esc clear") { Theme = theme });
             left.Add(new UILabel("3D viewport: YamaUI/UI3DViewport") { Theme = theme });
             UIDockLayout.SetDock(left, UIDock.Left);
             root.Add(left);
@@ -161,10 +176,29 @@ namespace YamaEditor.TuanConsole
             input.TextChanged += t => tokenLabel.Text = "tok: [" + string.Join(" ", (t ?? "").Split(' ')) + "]";
             // Enter 由 UITextBox 自身消费并通过 Submitted 事件提交，命令流仍走注册表
             input.Submitted += t => commands.TryExecute("Console.RunInput");
+            // 输出日志里点击历史命令行即回填，不触发执行
+            output.SelectionChanged += idx =>
+            {
+                if (idx < 0 || idx >= output.Count) return;
+                string line = output.Items[idx];
+                if (line.StartsWith("$ tuan yama ", StringComparison.Ordinal))
+                    input.Text = line.Substring("$ tuan yama ".Length);
+            };
             root.AddHandler("KeyDown", (s, e) =>
             {
                 var k = e as UIKeyEventArgs;
-                if (k != null && k.Key == UIKey.Escape) { input.Text = ""; k.Handled = true; }
+                if (k == null) return;
+                switch (k.Key)
+                {
+                    case UIKey.Escape:
+                        input.Text = ""; k.Handled = true; break;
+                    case UIKey.Up:
+                        input.Text = Recall(true); input.CaretIndex = input.Text.Length; k.Handled = true; break;
+                    case UIKey.Down:
+                        input.Text = Recall(false); input.CaretIndex = input.Text.Length; k.Handled = true; break;
+                    case UIKey.F1:
+                        input.Text = Complete(input.Text); input.CaretIndex = input.Text.Length; k.Handled = true; break;
+                }
             });
 
             Log(output, "Yama Console ready | " + TuanTokenLexer.Subcommands.Length + " tokens | " + dispatcher.GetType().Name);
@@ -182,6 +216,57 @@ namespace YamaEditor.TuanConsole
             LastViewport = viewport;
             LastButtons = buttons;
             return root;
+        }
+
+        /// <summary>Up/Down 回溯命令历史；到头保持边界，不循环。</summary>
+        private static string Recall(bool backward)
+        {
+            var h = LastHistory;
+            if (h.Count == 0) return LastInput == null ? "" : LastInput.Text;
+            if (backward) _historyCursor = Math.Max(0, _historyCursor - 1);
+            else _historyCursor = Math.Min(h.Count, _historyCursor + 1);
+            return _historyCursor >= h.Count ? "" : h[_historyCursor];
+        }
+
+        /// <summary>
+        /// F1 补全：以当前输入的最后一个 token 为前缀，在 13 个 Tuan CLI 子命令、
+        /// 7 个 bridge action 与 4 个长选项里找候选，返回最长公共前缀。
+        /// 候选为空则原样返回并清空提示，不猜意图。
+        /// </summary>
+        private static string Complete(string text)
+        {
+            string t = text ?? "";
+            int cut = t.LastIndexOf(' ');
+            string head = cut < 0 ? "" : t.Substring(0, cut + 1);
+            string prefix = cut < 0 ? t : t.Substring(cut + 1);
+            var words = new List<string>();
+            foreach (var x in TuanTokenLexer.Subcommands) words.Add(x);
+            foreach (var x in TuanTokenLexer.Actions) words.Add(x);
+            words.Add("--frames"); words.Add("--tick"); words.Add("--action"); words.Add("--params");
+            var hits = new List<string>();
+            foreach (var w in words)
+                if (prefix.Length > 0 && w.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) hits.Add(w);
+            if (hits.Count == 0) { LastCompletion = ""; return t; }
+            string common = hits[0];
+            foreach (var w in hits)
+            {
+                int n = 0;
+                while (n < common.Length && n < w.Length &&
+                       char.ToLowerInvariant(common[n]) == char.ToLowerInvariant(w[n])) n++;
+                common = common.Substring(0, n);
+            }
+            LastCompletion = string.Join("|", hits);
+            return head + common;
+        }
+
+        private static void Record(string line)
+        {
+            string t = (line ?? "").Trim();
+            if (t.Length == 0) return;
+            if (LastHistory.Count > 0 && LastHistory[LastHistory.Count - 1] == t) { _historyCursor = LastHistory.Count; return; }
+            LastHistory.Add(t);
+            if (LastHistory.Count > 64) LastHistory.RemoveAt(0);
+            _historyCursor = LastHistory.Count;
         }
 
         /// <summary>按钮 → 命令串：smoke 取 slider 帧数；rollback 自动接上一次 snapshot 的 tick。</summary>
@@ -208,6 +293,7 @@ namespace YamaEditor.TuanConsole
         public static ConsoleResult Execute(string line)
         {
             var stream = TuanTokenParser.Parse(line);
+            Record(stream.Ok ? line : "");
             var result = LastDispatcher.Dispatch(stream);
             LastResultJson = result.ToJson();
             var outBox = LastOutput;
@@ -215,13 +301,14 @@ namespace YamaEditor.TuanConsole
             {
                 Log(outBox, "$ tuan yama " + (line ?? ""));
                 Log(outBox, (result.Ok ? "[ok] " : "[fail] ") + result.Command + " :: " + result.Detail);
-                Log(outBox, "  source=" + result.Source + " elapsed=" + result.ElapsedMs + "ms");
+                // 不渲染实测耗时：Stopwatch 毫秒会让录像双跑的像素哈希漂移
+                Log(outBox, "  source=" + result.Source);
                 if (outBox.Count > 200) outBox.ClearItems();
                 outBox.SelectedIndex = outBox.Count - 1;
             }
             if (LastStatus != null)
                 LastStatus.Text = (result.Ok ? "ok" : "fail") + " | " + result.Command +
-                                  " | " + result.ElapsedMs + "ms | tick=" + LastDispatcher.Pipeline.Tick +
+                                  " | tick=" + LastDispatcher.Pipeline.Tick +
                                   " | dispatch=" + LastDispatcher.DispatchCount;
             if (LastTokenStatus != null)
                 LastTokenStatus.Text = "tok: [" + string.Join(" ", stream.Tokens) + "]";
