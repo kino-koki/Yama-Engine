@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using YamaEditor.Workflow;
 using YamaUI.Core;
 using YamaUI.Platform;
 using YamaUI.Rendering;
@@ -230,7 +231,49 @@ namespace YamaEditor.TuanConsole
             Check(TuanConsoleShell.LastResultJson.Contains("read_contract"),
                   "parity menu item executed read_contract through dispatcher");
 
-            // ⑫ UI 帧差分：交互确实改变了界面命令流
+            // ⑪.5 Web 工作台设计令牌：主题色必须来自真实 token 层，不是近似色板
+            Check(TuanConsoleShell.LastTokenScheme == "TuanWeb",
+                  "GUI uses TUAN Web Workbench token scheme");
+            var th = TuanConsoleShell.LastTheme;
+            Check(th != null && th.Send.ToUint() == WebDesignTokens.C(WebDesignTokens.Light, "--send").ToUint(),
+                  "Run CTA color == --send (B8D640)");
+            Check(th != null && th.Background.ToUint() == WebDesignTokens.C(WebDesignTokens.Light, "--canvas").ToUint(),
+                  "canvas color == --canvas (F4F0E4)");
+
+            // ⑫ UE 工作流快捷键：注册表分发 → 共享 EditorWorkflow → 真实文档/视口
+            var wf = TuanConsoleShell.LastWorkflow;
+            Click(app, vp.Bounds.Center);   // 焦点到视口，非 F 键冒泡到根 handler
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.E });
+            app.Tick(1.0 / 60.0);
+            Check(wf.Mode == EditorMode.Move, "E shortcut reached shared workflow mode");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.D2 });
+            app.Tick(1.0 / 60.0);
+            Check(wf.Layout == 1 && Math.Abs(TuanConsoleShell.LastLeftPanel.Width -
+                  EditorWorkflow.LayoutLeftWidths[1]) < 0.01f,
+                  "layout preset actually resized the panel");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F2 });
+            app.Tick(1.0 / 60.0);
+            Check(!wf.Grid && !vp.Renderer.ShowGrid, "F2 toggled grid flag into viewport renderer");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Space });
+            app.Tick(1.0 / 60.0);
+            Check(wf.Playing, "Space toggled PIE play state");
+            int partsBefore = disp.Document.Parts.Count;
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.B, Control = true });
+            app.Tick(1.0 / 60.0);
+            Check(disp.Document.Parts.Count == partsBefore + 1,
+                  "Ctrl+B registry shortcut executed Model.AddBox");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Z, Control = true });
+            app.Tick(1.0 / 60.0);
+            Check(disp.Document.Parts.Count == partsBefore,
+                  "Ctrl+Z undid the structural edit through transaction stack");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Y, Control = true });
+            app.Tick(1.0 / 60.0);
+            Check(disp.Document.Parts.Count == partsBefore + 1,
+                  "Ctrl+Y redid the structural edit");
+            Check(TuanConsoleShell.LastEvidence.Text.Contains("wf="),
+                  "interaction evidence label reflects shared workflow state");
+
+            // ⑬ UI 帧差分：交互确实改变了界面命令流
             app.Tick(1.0 / 60.0);
             string frameAfter = UIFrameReplay.Capture(app.RecordOnly(host.ClientSize));
             var diff = UIFrameReplay.Diff(frameBefore, frameAfter);

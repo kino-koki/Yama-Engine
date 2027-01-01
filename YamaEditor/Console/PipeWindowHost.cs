@@ -130,10 +130,13 @@ namespace YamaEditor.TuanConsole
                         UIKey k;
                         if (!Enum.TryParse<UIKey>(e.Key, true, out k) || k == UIKey.None)
                         { EventsRejected++; return false; }
-                        app.Input.KeyDown(new UIKeyEventArgs { Key = k });
+                        // 修饰键必须随 KeyDown 一起进路由，否则 Ctrl+Z/Ctrl+Y 等
+                        // UICommandRegistry 快捷键在平台事件路径上永远匹配不到。
+                        app.Input.KeyDown(new UIKeyEventArgs { Key = k,
+                            Alt = e.Alt, Control = e.Control, Shift = e.Shift, Meta = e.Meta });
                     }
                     else if (e.Char.Length > 0)
-                        app.Input.KeyDown(_adapter.ToKey(e.Char[0], false, false, false, false));
+                        app.Input.KeyDown(_adapter.ToKey(e.Char[0], e.Alt, e.Control, e.Shift, e.Meta));
                     else { EventsRejected++; return false; }
                     break;
                 }

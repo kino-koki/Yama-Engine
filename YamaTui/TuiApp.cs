@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using YamaEditor.TuanConsole;
+using YamaEditor.Workflow;
 using YamaModel.Core;
 using YamaModel.Pipe;
 using YamaModel.Primitives;
@@ -58,8 +59,8 @@ namespace YamaTui
     {
         public const string Pipe = "box(2,2,2) | diff(cylinder(0.6,3), at=(0,0,0))";
 
-        public readonly TuiWorkflow Workflow = new TuiWorkflow();
-        private readonly TuiBuffer _buf = new TuiBuffer(80, 24);
+        public readonly EditorWorkflow Workflow = new EditorWorkflow();
+        private readonly TuiBuffer _buf;
         private readonly YMPipeWorkspace _workspace = new YMPipeWorkspace();
         private readonly UIModelDocument _doc = new UIModelDocument();
         private readonly YM3DCamera _camera = new YM3DCamera();
@@ -71,8 +72,12 @@ namespace YamaTui
         public int FrameCount { get; private set; }
         public TuanParityReport Parity { get; private set; }
 
-        public TuiApp()
+        public string TokenScheme { get; private set; }
+
+        public TuiApp(bool dark = false)
         {
+            _buf = new TuiBuffer(80, 24, dark);
+            TokenScheme = dark ? "TuanWebDark" : "TuanWeb";
             _workspace.Eval(Pipe);
             _doc.Add(YMPrimitives.Box(2, 2, 2), "Part");
             Parity = TuanContract.Verify();
@@ -138,9 +143,9 @@ namespace YamaTui
             }
             switch (k)
             {
-                case "W": Workflow.Mode = TuiMode.Select; break;
-                case "E": Workflow.Mode = TuiMode.Move; break;
-                case "R": Workflow.Mode = TuiMode.Rotate; break;
+                case "W": Workflow.Mode = EditorMode.Select; break;
+                case "E": Workflow.Mode = EditorMode.Move; break;
+                case "R": Workflow.Mode = EditorMode.Rotate; break;
                 case "Tab": Workflow.Focus = (Workflow.Focus + 1) % 4; break;
                 case "1": Workflow.Layout = 0; break;
                 case "2": Workflow.Layout = 1; break;
@@ -270,7 +275,9 @@ namespace YamaTui
         {
             _buf.Clear();
             int w = _buf.W, h = _buf.H;
-            int leftW = Workflow.Layout == 1 ? 18 : (Workflow.Layout == 2 ? 24 : 22);
+            // 与 Web 工作台 --sidebar-w / --dock-w 同口径（字符列按 12px 折算）
+            int leftW = Workflow.Layout == 1 ? 18 : (int)(WebDesignTokens.SidebarW / 12f);
+            if (Workflow.Layout == 2) leftW = (int)(WebDesignTokens.DockW / 12f);
             int topH = Workflow.Layout == 2 ? 10 : 14;
             int bottomY = topH + 1;
 
@@ -278,58 +285,63 @@ namespace YamaTui
             _buf.Box(leftW, 0, w - leftW, topH, "Viewport");
             _buf.Box(0, bottomY, w / 2, h - bottomY - 2, "Details");
             _buf.Box(w / 2, bottomY, w - w / 2, h - bottomY - 2, "Output Log");
-            _buf.Box(0, h - 2, w, 2, "Status");
+            // 状态栏用一条发丝线分隔，不用方框：框线会与两行证据文字重叠
+            _buf.Text(0, h - 3, new string('-', w), TuiPalette.Line2);
 
             // Outliner：真实零件表
             for (int i = 0; i < _doc.Parts.Count && i < topH - 3; i++)
             {
                 string mark = i == _doc.ActiveIndex ? ">" : " ";
-                _buf.Text(2, 2 + i, mark + " " + _doc.Parts[i].Name);
+                _buf.Text(2, 2 + i, mark + " " + _doc.Parts[i].Name,
+                    i == _doc.ActiveIndex ? TuiPalette.Olive : TuiPalette.Ink);
             }
             _buf.Text(2, topH - 2, "parts=" + _doc.Parts.Count + " focus=" +
-                TuiWorkflow.PanelNames[Workflow.Focus]);
+                EditorWorkflow.PanelNames[Workflow.Focus], TuiPalette.Muted);
 
             // Details：真实几何可观察面
             var m = _doc.Active;
-            _buf.Text(2, bottomY + 1, "name=" + (m == null ? "-" : m.Name));
-            _buf.Text(2, bottomY + 2, "tris=" + YMTriCount(m) + " verts=" + (m == null ? 0 : m.VertexCount));
-            _buf.Text(2, bottomY + 3, "vol=" + (m == null ? "0" : m.Volume().ToString("0.###")));
+            _buf.Text(2, bottomY + 1, "name=" + (m == null ? "-" : m.Name), TuiPalette.Ink);
+            _buf.Text(2, bottomY + 2, "tris=" + YMTriCount(m) + " verts=" + (m == null ? 0 : m.VertexCount), TuiPalette.Ink);
+            _buf.Text(2, bottomY + 3, "vol=" + (m == null ? "0" : m.Volume().ToString("0.###")), TuiPalette.Ink);
             var rep = _doc.LastReport;
-            _buf.Text(2, bottomY + 4, "watertight=" + (rep != null && rep.IsWatertight));
+            _buf.Text(2, bottomY + 4, "watertight=" + (rep != null && rep.IsWatertight),
+                rep != null && rep.IsWatertight ? TuiPalette.Moss : TuiPalette.Danger);
 
             // Output Log：最后若干行
             int logRows = h - bottomY - 4;
             for (int i = 0; i < logRows && i < _log.Count; i++)
-                _buf.Text(w / 2 + 2, bottomY + 1 + i, _log[_log.Count - 1 - i]);
+                _buf.Text(w / 2 + 2, bottomY + 1 + i, _log[_log.Count - 1 - i], TuiPalette.Muted);
 
             DrawViewport(leftW, topH, w - leftW);
 
-            _buf.Text(2, h - 2, "mode=" + TuiWorkflow.ModeNames[(int)Workflow.Mode] +
-                " layout=" + TuiWorkflow.LayoutNames[Workflow.Layout] +
-                " focus=" + TuiWorkflow.PanelNames[Workflow.Focus] +
+            _buf.Text(2, h - 2, "mode=" + EditorWorkflow.ModeNames[(int)Workflow.Mode] +
+                " layout=" + EditorWorkflow.LayoutNames[Workflow.Layout] +
+                " focus=" + EditorWorkflow.PanelNames[Workflow.Focus] +
                 " undo/redo=" + Workflow.UndoDepth + "/" + Workflow.RedoDepth +
-                " PIE=" + (Workflow.Playing ? "PLAY" : "pause") + " ticks=" + Workflow.PlayTicks);
+                " PIE=" + (Workflow.Playing ? "PLAY" : "pause") + " ticks=" + Workflow.PlayTicks,
+                TuiPalette.Olive);
             _buf.Text(2, h - 1, (_commandMode ? ":" : "#") + " " + _command +
-                (_commandMode ? "" : "  " + _lastResult));
+                (_commandMode ? "" : "  " + _lastResult),
+                _commandMode ? TuiPalette.Send : TuiPalette.Muted);
         }
 
         /// <summary>真投影：YM3DCamera.Project 把 YMMesh 三角形映射到字符网格。</summary>
         private void DrawViewport(int x, int h, int w)
         {
             var vp = new UIRect(x + 1, 1, Math.Max(2, w - 2), Math.Max(2, h - 2));
-            _buf.Text(x + 2, 1, "cam=" + Workflow.Mode + " grid=" + Workflow.Grid +
-                " wire=" + Workflow.Wireframe);
+            _buf.Text(x + 2, 2, "cam=" + Workflow.Mode + " grid=" + Workflow.Grid +
+                " wire=" + Workflow.Wireframe, TuiPalette.Muted);
             var mesh = _doc.Active;
             if (mesh == null)
             {
                 // 空文档也必须留下可观察面：不能让视口静默空白被误读成"渲染失败"
-                _buf.Text(x + 2, h - 2, "tris_projected=0/0 (no active mesh)");
+                _buf.Text(x + 2, h - 3, "tris_projected=0/0 (no active mesh)", TuiPalette.Warn);
                 return;
             }
             if (Workflow.Grid)
             {
                 for (int gy = 3; gy < h - 2; gy += 3)
-                    for (int gx = x + 2; gx < x + w - 2; gx += 6) _buf.Put(gx, gy, '.');
+                    for (int gx = x + 2; gx < x + w - 2; gx += 6) _buf.Put(gx, gy, '.', TuiPalette.Faint);
             }
             int drawn = 0;
             for (int i = 0; i < mesh.Triangles.Count && drawn < 120; i++)
@@ -341,12 +353,12 @@ namespace YamaTui
                 if (!_camera.Project(mesh.Vertices[t.B], vp, out b, out db)) continue;
                 if (!_camera.Project(mesh.Vertices[t.C], vp, out c, out dc)) continue;
                 char ch = Workflow.Wireframe ? '#' : '+';
-                _buf.Line((int)a.X, (int)a.Y, (int)b.X, (int)b.Y, ch);
-                _buf.Line((int)b.X, (int)b.Y, (int)c.X, (int)c.Y, ch);
-                _buf.Line((int)c.X, (int)c.Y, (int)a.X, (int)a.Y, ch);
+                _buf.Line((int)a.X, (int)a.Y, (int)b.X, (int)b.Y, ch, TuiPalette.Olive);
+                _buf.Line((int)b.X, (int)b.Y, (int)c.X, (int)c.Y, ch, TuiPalette.Olive);
+                _buf.Line((int)c.X, (int)c.Y, (int)a.X, (int)a.Y, ch, TuiPalette.Olive);
                 drawn++;
             }
-            _buf.Text(x + 2, h - 2, "tris_projected=" + drawn + "/" + mesh.TriangleCount);
+            _buf.Text(x + 2, h - 3, "tris_projected=" + drawn + "/" + mesh.TriangleCount, TuiPalette.Muted);
         }
 
         public Dictionary<string, object> State()
@@ -365,6 +377,8 @@ namespace YamaTui
             d["parity_ok"] = Parity.Ok;
             d["parity_tools"] = Parity.Tools;
             d["parity_intents"] = Parity.Intents;
+            d["token_scheme"] = TokenScheme;
+            d["tokens"] = WebDesignTokens.Scheme;
             return d;
         }
     }

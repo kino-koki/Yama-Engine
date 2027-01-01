@@ -23,8 +23,10 @@ namespace YamaUI.Modeling
         public bool Wireframe { get; set; } = true;
         public bool ShowGrid { get; set; } = true;
         public bool ShowAxes { get; set; } = true;
-        public UIColor ModelColor { get; set; } = UIColor.FromRgb(96, 158, 232);
-        public UIColor LineColor { get; set; } = UIColor.FromRgb(150, 170, 200);
+        // 默认色全部取自 TUAN Web Workbench 令牌层（见 WebDesignTokens.cs），
+        // 不再硬编码早期 YamaDark 的冷蓝；调用方可继续覆盖。
+        public UIColor ModelColor { get; set; } = WebDesignTokens.C(WebDesignTokens.Light, "--moss");
+        public UIColor LineColor { get; set; } = WebDesignTokens.C(WebDesignTokens.Light, "--ink-2");
         public float GridExtent { get; set; } = 6f;
         public float GridStep { get; set; } = 1f;
         public int LastTriangleCount { get; private set; }
@@ -34,7 +36,7 @@ namespace YamaUI.Modeling
             LastTriangleCount = 0;
             if (list == null || bounds.Width <= 0f || bounds.Height <= 0f) return 0;
             list.PushClip(bounds);
-            list.FillRect(bounds, UIColor.FromRgb(30, 33, 40));
+            list.FillRect(bounds, WebDesignTokens.C(WebDesignTokens.Light, "--sunken"));
             if (ShowGrid) DrawGrid(list, bounds, camera);
             if (ShowAxes) DrawAxes(list, bounds, camera);
             if (mesh != null && mesh.Triangles.Count > 0)
@@ -53,7 +55,8 @@ namespace YamaUI.Modeling
                     if (cross >= 0f) continue;
                     var n = mesh.TriangleNormal(i);
                     double lambert = System.Math.Max(0.18, System.Math.Abs(YMVector3.Dot(n, camera.Light)));
-                    var color = UIColor.Lerp(UIColor.FromRgb(28, 42, 64), ModelColor, (float)lambert);
+                    var color = UIColor.Lerp(
+                        WebDesignTokens.C(WebDesignTokens.Light, "--olive"), ModelColor, (float)lambert);
                     tris.Add(new YMScreenTriangle { A = a, B = b, C = c, Color = color, Depth = (da + db + dc) / 3.0 });
                 }
                 tris.Sort((x, y) => y.Depth.CompareTo(x.Depth)); // 远到近
@@ -76,7 +79,7 @@ namespace YamaUI.Modeling
 
         private void DrawGrid(UIRenderList list, UIRect bounds, YM3DCamera cam)
         {
-            var c = UIColor.FromRgb(52, 58, 70);
+            var c = WebDesignTokens.C(WebDesignTokens.Light, "--line");
             for (float x = -GridExtent; x <= GridExtent; x += GridStep)
                 ProjectLine(list, bounds, cam, new YMVector3(x, 0, -GridExtent), new YMVector3(x, 0, GridExtent), c);
             for (float z = -GridExtent; z <= GridExtent; z += GridStep)
@@ -84,9 +87,12 @@ namespace YamaUI.Modeling
         }
         private void DrawAxes(UIRenderList list, UIRect bounds, YM3DCamera cam)
         {
-            ProjectLine(list, bounds, cam, YMVector3.Zero, new YMVector3(1.5, 0, 0), UIColor.FromRgb(220, 90, 90));
-            ProjectLine(list, bounds, cam, YMVector3.Zero, new YMVector3(0, 1.5, 0), UIColor.FromRgb(100, 210, 120));
-            ProjectLine(list, bounds, cam, YMVector3.Zero, new YMVector3(0, 0, 1.5), UIColor.FromRgb(100, 150, 230));
+            ProjectLine(list, bounds, cam, YMVector3.Zero, new YMVector3(1.5, 0, 0),
+                WebDesignTokens.C(WebDesignTokens.Light, "--danger"));
+            ProjectLine(list, bounds, cam, YMVector3.Zero, new YMVector3(0, 1.5, 0),
+                WebDesignTokens.C(WebDesignTokens.Light, "--moss"));
+            ProjectLine(list, bounds, cam, YMVector3.Zero, new YMVector3(0, 0, 1.5),
+                WebDesignTokens.C(WebDesignTokens.Light, "--info"));
         }
         private static void ProjectLine(UIRenderList list, UIRect bounds, YM3DCamera cam,
             YMVector3 a, YMVector3 b, UIColor c)

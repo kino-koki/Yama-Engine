@@ -17,6 +17,13 @@ namespace YamaUI.Core
         public UIColor Selection;
         public UIColor Error;
         public UIColor Success;
+        // 与 TUAN Web Workbench 令牌对齐的扩展面（见 WebDesignTokens.cs）
+        public UIColor Send;        // --send  柠檬绿主 CTA
+        public UIColor SendInk;     // --send-ink
+        public UIColor AccentSoft;  // --accent-soft
+        public UIColor Warn;        // --warn
+        public UIColor Info;        // --info
+        public UIColor Hair;        // --hair 发丝线
         public float CornerRadius = 4f;
         public float BorderThickness = 1f;
         public float FontSize = 13f;
@@ -41,7 +48,13 @@ namespace YamaUI.Core
                 AccentPressed = UIColor.FromRgb(66, 122, 202),
                 Selection = UIColor.FromArgb(90, 86, 148, 232),
                 Error = UIColor.FromRgb(230, 96, 92),
-                Success = UIColor.FromRgb(94, 196, 132)
+                Success = UIColor.FromRgb(94, 196, 132),
+                Send = UIColor.FromRgb(86, 148, 232),
+                SendInk = UIColor.White,
+                AccentSoft = UIColor.FromRgb(43, 47, 56),
+                Warn = UIColor.FromRgb(206, 170, 92),
+                Info = UIColor.FromRgb(120, 164, 190),
+                Hair = UIColor.FromArgb(24, 228, 232, 240)
             };
         }
 
@@ -62,7 +75,13 @@ namespace YamaUI.Core
                 AccentPressed = UIColor.FromRgb(36, 96, 184),
                 Selection = UIColor.FromArgb(70, 46, 116, 214),
                 Error = UIColor.FromRgb(206, 62, 58),
-                Success = UIColor.FromRgb(48, 156, 96)
+                Success = UIColor.FromRgb(48, 156, 96),
+                Send = UIColor.FromRgb(46, 116, 214),
+                SendInk = UIColor.White,
+                AccentSoft = UIColor.FromRgb(224, 234, 250),
+                Warn = UIColor.FromRgb(168, 122, 44),
+                Info = UIColor.FromRgb(90, 122, 140),
+                Hair = UIColor.FromArgb(18, 32, 36, 44)
             };
         }
     }

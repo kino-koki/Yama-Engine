@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Text.Json;
+using YamaEditor.Workflow;
 
 namespace YamaTui
 {
@@ -51,10 +52,42 @@ namespace YamaTui
             public TuiApp App;
         }
 
-        private static Session RunOnce(List<TuiEvent> tape, bool keepFrames)
+        /// <summary>
+        /// 令牌快照门禁：C# 映射层（WebDesignTokens.Light/Dark）的每一项都必须与
+        /// design/tuan_web_tokens.json 里从真实 Web 工作台抽出的值逐字节一致。
+        /// 漂移即判定失败，不允许"近似色板"。
+        /// </summary>
+        private static bool TokenParity()
+        {
+            try
+            {
+                string root = YamaEditor.TuanConsole.TuanContract.FindRepoRoot();
+                if (root.Length == 0) return false;
+                string path = Path.Combine(root, "design", "tuan_web_tokens.json");
+                using (var doc = JsonDocument.Parse(File.ReadAllText(path)))
+                {
+                    foreach (var layer in new[] {
+                        new { Name = "light", Map = YamaUI.Core.WebDesignTokens.Light },
+                        new { Name = "dark", Map = YamaUI.Core.WebDesignTokens.Dark } })
+                    {
+                        var src = doc.RootElement.GetProperty(layer.Name);
+                        foreach (var kv in layer.Map)
+                        {
+                            JsonElement v;
+                            if (!src.TryGetProperty(kv.Key, out v)) return false;
+                            if (v.GetString() != kv.Value) return false;
+                        }
+                    }
+                }
+                return true;
+            }
+            catch { return false; }
+        }
+
+        private static Session RunOnce(List<TuiEvent> tape, bool keepFrames, bool dark)
         {
             var s = new Session();
-            s.App = new TuiApp();
+            s.App = new TuiApp(dark);
             foreach (var e in tape)
             {
                 s.App.Apply(e);
@@ -85,10 +118,12 @@ namespace YamaTui
             _fails = 0;
             string tapePath = "yama_tui_events.jsonl";
             bool selftest = true;
+            bool dark = false;
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--tape" && i + 1 < args.Length) { tapePath = args[++i]; selftest = false; }
                 if (args[i] == "selftest") selftest = true;
+                if (args[i] == "--dark") dark = true;
             }
 
             var tape = new List<TuiEvent>();
@@ -108,8 +143,8 @@ namespace YamaTui
                 }
             Check(tape.Count >= 20, "tape has real interaction (" + tape.Count + " events)");
 
-            var a = RunOnce(tape, true);
-            var b = RunOnce(tape, false);
+            var a = RunOnce(tape, true, dark);
+            var b = RunOnce(tape, false, dark);
             bool same = a.Hashes.Count == b.Hashes.Count;
             for (int i = 0; i < a.Hashes.Count && same; i++) if (a.Hashes[i] != b.Hashes[i]) same = false;
             Check(same, "replay VT frame hash sequence identical");
@@ -119,6 +154,11 @@ namespace YamaTui
             Check(first != last, "screen actually changed across interaction");
 
             var st = a.App.State();
+            bool tokenParity = TokenParity();
+            Check(tokenParity, "Web Workbench design-token snapshot matches C# mapping (no approximation)");
+            Check(Convert.ToString(st["token_scheme"]) == (dark ? "TuanWebDark" : "TuanWeb"),
+                  "TUI uses the Web Workbench token scheme");
+            Check(first.Contains("\u001b[38;2;"), "frame carries true-color SGR from token palette");
             Check(Convert.ToBoolean(st["parity_ok"]), "Tuan CLI token/intent parity verified at startup");
             Check(Convert.ToInt32(st["parity_tools"]) == 13 && Convert.ToInt32(st["parity_intents"]) == 13,
                   "parity 13 tools / 13 intents");
@@ -154,12 +194,17 @@ namespace YamaTui
             report["ansi_valid"] = a.Frames[0].Contains("\u001b");
             report["first_frame_changed"] = first != last;
             report["viewport_projected_triangles"] = projected;
+            report["token_parity_ok"] = tokenParity;
+            report["token_scheme"] = st["token_scheme"];
+            report["tokens"] = st["tokens"];
+            report["token_source"] = YamaUI.Core.WebDesignTokens.Source;
+            report["token_palette"] = TuiPalette.TokenNames;
             report["workflow_state"] = st;
             report["tagged_states"] = a.Tagged;
-            report["mode_keys"] = TuiWorkflow.ModeKeys;
-            report["shortcuts"] = TuiWorkflow.ShortcutKeys;
-            report["layouts"] = TuiWorkflow.LayoutNames;
-            report["panels"] = TuiWorkflow.PanelNames;
+            report["mode_keys"] = EditorWorkflow.ModeKeys;
+            report["shortcuts"] = EditorWorkflow.ShortcutKeys;
+            report["layouts"] = EditorWorkflow.LayoutNames;
+            report["panels"] = EditorWorkflow.PanelNames;
             report["files"] = new string[] { tapePath, "yama_tui_frames.jsonl", "yama_tui.json" };
             File.WriteAllText("yama_tui.json",
                 JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));

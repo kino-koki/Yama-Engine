@@ -175,3 +175,21 @@ F1 补全、Up/Down 历史与输出行回填。
 
 凭证口径与 Tuan CLI 一致：`read_only` + fail-closed，状态栏只显示环境变量是否
 存在，绝不显示 token 明文。
+
+## Web 工作台设计令牌重新设计（r31）
+
+**真源**：`kino-koki/Tuan-CLI` → `tuan_cli/web/_frontend_preview.py` 的 `PREVIEW_FRONTEND_HTML`，即 `tuan web` 真正服务的横屏工作台前端。从 `:root` / `html[data-scheme="dark"]` / `TUAN-3PX-CSS` 三层逐值抽取，本地快照 `design/tuan_web_tokens.json`（66 个浅色 token、41 个深色 token），复现脚本 `tools/sync_web_tokens.py`。**只读抽取，本轮未向上游写入任何文件**。
+
+> 口径说明：`docs/preview/工作台_优化设计.html` 是较早的设计稿副本（`--muted:#7C7861`、`--danger:#A8513F`），与部署版工作台（`#5E5A48` / `#C8161D`）不同；以部署版为准。`tuan_cli/mediaengine/web_tokens.py` 的 `WEB_ROOT_CSS` 与部署版一致，是同源抽取的旁证。
+
+**设计语言**：暖纸 `--canvas:#F4F0E4` / `--surface:#FBF8F0` / `--sunken:#E9E3D3`，墨色 `--ink:#23241B`，橄榄 `--olive:#5F6B43`，苔绿 `--moss:#7E8C56`，柠檬绿主操作 `--send:#B8D640`，危险 `--danger:#C8161D`。低对比发丝线、4px 主间距刻度、圆角 `--r-sm:8px`（3px 语言可切）、三套字体骨架、液态玻璃与新拟物阴影层。
+
+**映射层**：`YamaUI/Core/WebDesignTokens.cs` 是唯一映射面，`Light`/`Dark` 字典里每一项都与快照逐值一致（CI 用 `sync_web_tokens.py --check` 比对，零近似色板）。`Theme()` 产出 `UITheme`，字段对应关系：Background←`--canvas`、Surface←`--surface`、SurfaceRaised←`--elev`、Border←`--line`、BorderStrong←`--line-2`、Text←`--ink`、TextMuted←`--muted`、Accent←`--olive`、AccentHover←`--moss`、Error←`--danger`、Send←`--send`、SendInk←`--send-ink`；仅 `AccentPressed` 是 olive→ink 的派生暗化（工作台没有该状态令牌），已显式标注。
+
+**GUI**：`TuanConsoleShell.Build` 默认主题从 `UITheme.Dark()` 换成 `WebDesignTokens.Theme()`。布局尺寸同步令牌化：菜单/状态栏 `--sp-7`(32)、工具栏 96、输入栏 `--sp-8`(40)、左栏 `--sidebar-w`(264)、右栏 `--dock-w`(340)、内边距 `--sp-2`/`--sp-tight`；`EditorWorkflow.LayoutLeftWidths` 的 Default/Console 直接取 `--sidebar-w`/`--dock-w`。`UIButton.IsDefault` 改走 `--send`（柠檬绿 CTA + `--send-ink` 文字）。`YMViewportRenderer` 的视口底色、网格、线框、Lambert 暗部与三色坐标轴全部改由 token 派生，不再硬编码冷蓝。
+
+**TUI**：`TuiPalette` 把 11 个 token 直接转成 truecolor `38;2;R;G;B` SGR（不查 256 色近似表），`TuiBuffer` 每 cell 带调色板索引、`Render()` 按连续同色段输出，保证 `tris_projected=` 等文本子串不被转义打断、双跑帧哈希仍确定。背景用 `--canvas` 的 `48;2` 落在暖纸底上；框线 `--line-2`、标题 `--olive`、正文 `--ink`、静音 `--muted`、投影 `--olive`、命令态 `--send`、水密 `--moss`、危险 `--danger`。`--dark` 切深色层。顺手修了状态栏方框压字、视口标题与 `cam=` 行相撞、Outliner 与视口统计行重叠三处字符网格缺陷。
+
+**Agent 生态**：`mcp_server.py` 新增 `yama://design-tokens` 资源；`agent_ecosystem.validate_design_tokens()` 锁 18 个关键 token 与上游一致，`yama://workflow` 仍与共享 `EditorWorkflow.cs` 同源。
+
+**门禁**：`sync_web_tokens.py --check`（快照/C#）、TUI `token_parity_ok` + `token_scheme` + truecolor SGR 断言、GUI `ConsoleSmoke` 的 `--send`/`--canvas` 色值断言、`console-live` 报告的 `token_scheme`/`token_send` 断言、MCP unittest 的令牌资源用例。任何一处把颜色改回近似值都会红。
