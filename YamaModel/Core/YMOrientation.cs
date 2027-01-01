@@ -20,14 +20,22 @@ namespace YamaModel.Core
             }
             var visited = new bool[n];
             var queue = new Queue<int>();
-            queue.Enqueue(0); visited[0] = true;
-            while (queue.Count > 0)
+            // HR-M：原先只从三角形 0 做一次 BFS，多连通分量（如带内腔的"盒减球"
+            // 等值面，外表面 + 内腔表面互不连通）的其余分量完全没被传播绕向，
+            // 实测 flipped=152（CI 证据 f4252bdb）。对每个未访问分量各起一轮 BFS。
+            for (int start = 0; start < n; start++)
             {
-                int cur = queue.Dequeue();
-                var t = m.Triangles[cur];
-                Propagate(m, edgeTris, visited, queue, cur, t.A, t.B);
-                Propagate(m, edgeTris, visited, queue, cur, t.B, t.C);
-                Propagate(m, edgeTris, visited, queue, cur, t.C, t.A);
+                if (visited[start]) continue;
+                visited[start] = true;
+                queue.Enqueue(start);
+                while (queue.Count > 0)
+                {
+                    int cur = queue.Dequeue();
+                    var t = m.Triangles[cur];
+                    Propagate(m, edgeTris, visited, queue, cur, t.A, t.B);
+                    Propagate(m, edgeTris, visited, queue, cur, t.B, t.C);
+                    Propagate(m, edgeTris, visited, queue, cur, t.C, t.A);
+                }
             }
             return m;
         }

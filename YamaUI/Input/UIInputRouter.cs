@@ -60,6 +60,13 @@ namespace YamaUI.Input
                 t.RaiseEvent(new UIEventArgs { EventName = "PreviewPointerDown", Strategy = UIRoutingStrategy.Tunnel });
                 _gestures.OnDown(t, e, _time);
             }
+            else
+            {
+                // HR-L：落空 PointerDown 必须清掉同一 pointerId 的旧捕获。
+                // 否则后续 PointerMove 的 Target 会返回旧元素，指针被"粘住"
+                // （CI 证据 4d2c1a23：HR-41 missed PointerDown clears stale capture 红灯）。
+                _captures.Remove(e.PointerId);
+            }
         }
 
         public void PointerMove(UIPointerEventArgs e)

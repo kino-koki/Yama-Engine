@@ -91,6 +91,9 @@ jobs:
           $cases.Add([object[]]@('eval', 'sphere(1) | hull()', '--out', 'yama_cli_ops_hull.stl'))
           $cases.Add([object[]]@('eval', 'box(2,2,2) | chamfer(0.25)', '--out', 'yama_cli_chamfer.stl'))
           $cases.Add([object[]]@('eval', 'sphere(1) | shell(0.4)', '--out', 'yama_cli_shell.stl'))
+          $cases.Add([object[]]@('sdf', 'sphere(1) & box(0.9,0.9,0.9)', '--out', 'yama_cli_sdf_expr.stl'))
+          $cases.Add([object[]]@('eval', 'sdf("sphere(1) | box(0.6,0.6,0.6)")', '--out', 'yama_cli_sdf_pipe.stl'))
+          $cases.Add([object[]]@('eval', 'sdf("translate(sphere(0.6),0.5,0,0) ~ sphere(0.6)")', '--out', 'yama_cli_sdf_smooth.stl'))
           $fails = 0
           foreach ($c in $cases) {
             $label = "model " + ($c -join ' ')
@@ -146,13 +149,15 @@ jobs:
                             'yama_cli_fingerprint.json', 'yama_cli_pipe_log.json',
                             'yama_cli_replay.stl', 'yama_cli_ops_mirror.stl',
                             'yama_cli_ops_array.stl', 'yama_cli_ops_hull.stl',
-                            'yama_cli_chamfer.stl', 'yama_cli_shell.stl')) {
+                            'yama_cli_chamfer.stl', 'yama_cli_shell.stl',
+                            'yama_cli_sdf_expr.stl', 'yama_cli_sdf_pipe.stl',
+                            'yama_cli_sdf_smooth.stl')) {
             if (-not (Test-Path $p)) {
               Write-Host "::error file=YamaCLI/ModelCommand.cs,line=1::CLI 未产出 $p"
               exit 1
             }
           }
-          Write-Host "CLI artifacts verified: 20 commands, 18 outputs"
+          Write-Host "CLI artifacts verified: 23 commands, 21 outputs"
           # 结构化分析 JSON 必须是真实几何观察，而非占位
           $a = Get-Content yama_cli_analysis.json -Raw | ConvertFrom-Json
           if ($a.kind -ne 'yama-model-analysis' -or $a.volume -le 0 -or

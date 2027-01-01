@@ -29,7 +29,7 @@ namespace YamaUI.Demo
         public static int RunAll()
         {
             _checks = 0; _fails = 0;
-            Round1(); Round2(); Round3(); Round4(); Round6(); Round7(); Round8(); Round9(); Round10(); Round11();
+            Round1(); Round2(); Round3(); Round4(); Round6(); Round7(); Round8(); Round9(); Round10(); Round11(); Round12();
             System.Console.WriteLine("iter-checks=" + _checks + " failures=" + _fails);
             return _fails;
         }
@@ -226,6 +226,77 @@ namespace YamaUI.Demo
             }
             catch (System.Exception) { finiteSafe = false; }
             Check(finiteSafe, "HR-34 non-finite command fields sanitized into finite frame JSON");
+        }
+
+        // ---------- 轮 12：输入路由确定性 fuzz 红队 ----------
+        private static void Round12()
+        {
+            System.Console.WriteLine("-- iter12: input router fuzz (red team) --");
+            var host = new UIHeadlessHost { ClientSize = new UISize(200f, 140f) };
+            var root = new UIPanel(new UIAbsoluteLayout());
+            var b1 = new UIButton("A") { Focusable = true };
+            UIAbsoluteLayout.SetPosition(b1, 10f, 10f); b1.Width = 50f; b1.Height = 24f;
+            var b2 = new UIButton("B") { Focusable = true };
+            UIAbsoluteLayout.SetPosition(b2, 80f, 10f); b2.Width = 50f; b2.Height = 24f;
+            var tb = new UITextBox("") { Focusable = true };
+            UIAbsoluteLayout.SetPosition(tb, 10f, 60f); tb.Width = 120f; tb.Height = 24f;
+            root.Add(b1); root.Add(b2); root.Add(tb);
+            root.Measure(new UISize(200f, 140f));
+            root.Arrange(new UIRect(0, 0, 200f, 140f));
+            var router = new UIInputRouter(root, host);
+            var flat = new System.Collections.Generic.HashSet<UIElement>(UITree.Flatten(root));
+
+            uint seed = 0x9e3779b9u;
+            System.Func<int> next = () => { seed = seed * 1664525u + 1013904223u; return (int)((seed >> 16) & 0x7FFF); };
+            bool safe = true; int steps = 0;
+            for (int s = 0; s < 240 && safe; s++)
+            {
+                try
+                {
+                    int op = next() % 12;
+                    int pid = 1 + next() % 3;
+                    float x = (float)(next() % 260 - 30), y = (float)(next() % 180 - 20);
+                    var pe = new UIPointerEventArgs { Position = new UIPoint(x, y), PointerId = pid, Button = 1 };
+                    switch (op)
+                    {
+                        case 0: router.PointerDown(pe); break;
+                        case 1: router.PointerMove(pe); break;
+                        case 2: router.PointerUp(pe); break;
+                        case 3: router.Wheel(new UIWheelEventArgs { Position = new UIPoint(x, y), DeltaY = 1f }); break;
+                        case 4: router.KeyDown(new UIKeyEventArgs { Key = (UIKey)(next() % 120) }); break;
+                        case 5: router.KeyUp(new UIKeyEventArgs { Key = UIKey.A }); break;
+                        case 6: router.TextInput(new UITextEventArgs { Text = "x" }); break;
+                        case 7: router.Capture(pid, b1); break;
+                        case 8: router.ReleaseCapture(pid); break;
+                        case 9: router.Capture(pid, b2); break;
+                        case 10: router.PointerDown(new UIPointerEventArgs { Position = new UIPoint(-999, -999), PointerId = pid, Button = 1 }); break;
+                        default: router.Advance(0.016); break;
+                    }
+                    router.Advance(0.016);
+                    var f = router.Focus.Focused;
+                    if (f != null && !flat.Contains(f)) { safe = false; break; }
+                    steps++;
+                }
+                catch (System.Exception) { safe = false; break; }
+            }
+            Check(safe && steps == 240, "HR-39 240 input-router fuzz steps safe (focus stays in tree)");
+
+            // HR-40：所有指针抬起后捕获必须清空，hover 与命中测试一致
+            for (int pid = 1; pid <= 3; pid++)
+                router.PointerUp(new UIPointerEventArgs { Position = new UIPoint(85f, 20f), PointerId = pid, Button = 1 });
+            var hp = new UIPoint(85f, 20f);
+            router.PointerMove(new UIPointerEventArgs { Position = hp, PointerId = 1 });
+            Check(router.Hovered == root.HitTest(hp),
+                "HR-40 captures released after all pointers up (hover == hit test)");
+
+            // HR-41 / HR-L：PointerDown 落空时必须清掉同一 pointerId 的旧捕获，
+            // 否则后续 PointerMove 会被旧捕获元素"粘住"（输入状态泄漏）。
+            router.Capture(9, b1);
+            router.PointerDown(new UIPointerEventArgs { Position = new UIPoint(999f, 999f), PointerId = 9, Button = 1 });
+            router.PointerMove(new UIPointerEventArgs { Position = hp, PointerId = 9 });
+            Check(router.Hovered == root.HitTest(hp),
+                "HR-41 missed PointerDown clears stale capture (no sticky pointer)");
+            router.PointerUp(new UIPointerEventArgs { Position = hp, PointerId = 9, Button = 1 });
         }
 
         // ---------- 轮 1：渲染管线 ----------

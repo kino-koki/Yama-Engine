@@ -27,6 +27,7 @@ namespace YamaModel.Demo
             Round9();
             Round10();
             Round11();
+            Round12();
             System.Console.WriteLine("checks=" + _checks + " failures=" + _fails);
             return _fails == 0 ? 0 : 1;
         }
@@ -335,6 +336,84 @@ namespace YamaModel.Demo
                 "HR-32 chamfer pipe end-to-end watertight");
             Check(pipe2.Ok && pipe2.Mesh != null && YMValidator.Validate(pipe2.Mesh).IsWatertight,
                 "HR-32 shell pipe end-to-end watertight");
+        }
+
+        // ---------- 轮 12：SDF 表达式前端 红队 ----------
+        private static void Round12()
+        {
+            System.Console.WriteLine("-- iter12: SDF expression frontend (red team) --");
+            var min = new YMVector3(-2, -2, -2);
+            var max = new YMVector3(2, 2, 2);
+            string[] exprs = {
+                "sphere(1) & box(0.9,0.9,0.9)",
+                "sphere(1) | box(0.6,0.6,0.6)",
+                "sphere(1) - cylinder(0.35,3)",
+                "sphere(0.8) ~ box(0.7,0.7,0.7)",
+                "translate(sphere(0.6),0.5,0,0) | sphere(0.6)",
+                "smooth(sphere(0.8),box(0.6,0.6,0.6),0.25)",
+                "scale(sphere(0.5),2)",
+                "intersect(sphere(1),cylinder(0.6,3))",
+                "union(sphere(0.7),box(0.5,0.5,0.5))",
+                "-sphere(0.6) & box(1.2,1.2,1.2)"
+            };
+            int passed = 0;
+            foreach (var ex in exprs)
+            {
+                var m = YMSdfExpr.ToMesh(ex, min, max, 24);
+                var r = YMValidator.Validate(m);
+                bool good = r.IsWatertight && r.BoundaryEdges == 0 &&
+                            r.NonManifoldEdges == 0 && m.Volume() > 0;
+                System.Console.WriteLine("  [expr] " + ex + " -> " + r +
+                    " vol=" + m.Volume().ToString("0.####"));
+                if (!good) Check(false, "HR-36 expr failed: " + ex);
+                else passed++;
+            }
+            Check(passed == exprs.Length, "HR-36 10 composed SDF expressions all yield watertight meshes");
+
+            var st = YMSdfExpr.Analyze("sphere(1) & box(0.9,0.9,0.9)");
+            Check(st.Primitives == 2 && st.Operators == 1 && st.Tokens > 10,
+                "HR-36 expression stats are AI-observable");
+            Check(YMSdfExpr.Describe("sphere(1) | box(0.6,0.6,0.6)").Contains("sdf-expr tokens="),
+                "HR-36 Describe emits compact observable string");
+
+            // HR-37：畸形表达式必须抛带位置的专用异常、不吞不伪造成立
+            string[] bad = { "", "sphere(", "foo(1)", "sphere(-1)", "sphere(NaN)",
+                             "sphere(1) && box(1,1,1)", "sphere(1) +",
+                             "((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((sphere(1))" };
+            bool badOk = true;
+            foreach (var b in bad)
+            {
+                try { YMSdfExpr.Eval(b); badOk = false; break; }
+                catch (YMSdfExprException) { }
+                catch (System.Exception) { badOk = false; break; }
+            }
+            Check(badOk && YMSdfExpr.Describe("sphere(").Contains("INVALID"),
+                "HR-37 malformed expressions rejected with positioned exception");
+            try
+            {
+                YMSdfExpr.Eval(new string('(', 9000));
+                badOk = false;
+            }
+            catch (YMSdfExprException) { }
+            Check(badOk, "HR-37 oversized expression rejected by length guard");
+
+            // HR-38：管道端到端（引号保护 | 与 , 不被切分）
+            string[] pipes = {
+                "sdf(\"sphere(1) & box(0.9,0.9,0.9)\")",
+                "sdf(\"sphere(1) | box(0.6,0.6,0.6)\")",
+                "sdf(\"translate(sphere(0.6),0.5,0,0) ~ sphere(0.6)\")",
+                "sdf(\"sphere(1) - cylinder(0.35,3)\")"
+            };
+            bool pipeOk = true;
+            foreach (var sc in pipes)
+            {
+                var r = YMPipe.Eval(sc);
+                if (r == null || !r.Ok || r.Mesh == null ||
+                    !YMValidator.Validate(r.Mesh).IsWatertight) { pipeOk = false; break; }
+            }
+            Check(pipeOk, "HR-38 sdf() pipe end-to-end watertight (quoted | and , preserved)");
+            Check(!YMPipe.Eval("sdf(\"foo(1)\")").Ok,
+                "HR-38 bad expression rolls back the pipe");
         }
 
         // ---------- 轮 7：AI 管道 / 事务 / 语义选择器 / SDF / 端到端 ----------

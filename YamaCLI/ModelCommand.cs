@@ -1,6 +1,7 @@
 using YamaEngine.Modeling;
 using YamaModel.Core;
 using YamaModel.Export;
+using YamaModel.Implicit;
 using YamaModel.Pipe;
 
 namespace YamaCLI;
@@ -32,6 +33,7 @@ internal static class ModelCommand
             case "fingerprint": return Fingerprint(args);
             case "replay": return ReplayLog(args);
             case "log": return MakeLog(args);
+            case "sdf": return Sdf(args);
             default:
                 Console.Error.WriteLine("未知 model 子命令: " + sub);
                 PrintUsage();
@@ -276,6 +278,33 @@ internal static class ModelCommand
         return 0;
     }
 
+    /// <summary>SDF 表达式前端：结构化描述 + 水密性校验 + 按扩展名导出。</summary>
+    private static int Sdf(string[] args)
+    {
+        string expr = args.Length >= 3 ? args[2] : "sphere(1)";
+        Console.WriteLine("[yama] " + YMSdfExpr.Describe(expr));
+        var mesh = YMSdfExpr.ToMesh(expr, new YMVector3(-2, -2, -2), new YMVector3(2, 2, 2), 24);
+        var rep = YMValidator.Validate(mesh);
+        Console.WriteLine("[yama] " + rep);
+        if (!rep.IsWatertight) { Console.Error.WriteLine("[yama] SDF 表达式网格非水密"); return 1; }
+        string outPath = Out(args, "");
+        if (outPath.Length > 0)
+        {
+            outPath = Path.GetFullPath(outPath);
+            string ext = Path.GetExtension(outPath).ToLowerInvariant();
+            switch (ext)
+            {
+                case ".stl": YMExporters.WriteStl(outPath, mesh); break;
+                case ".obj": YMExporters.WriteObj(outPath, mesh); break;
+                case ".glb": YMGlb.WriteGlb(outPath, mesh); break;
+                case ".3mf": YM3mf.Write3mf(outPath, mesh); break;
+                default: Console.Error.WriteLine("[yama] 不支持的导出格式: " + ext); return 1;
+            }
+            Console.WriteLine("[yama] 已导出 " + outPath + " (" + mesh.TriangleCount + " 三角形)");
+        }
+        return 0;
+    }
+
     /// <summary>载入管道日志并逐步重放校验指纹，最终按 --out 扩展名导出。</summary>
     private static int ReplayLog(string[] args)
     {
@@ -330,6 +359,7 @@ internal static class ModelCommand
         Console.WriteLine("  yama model fingerprint <脚本> --out <.json>   网格内容指纹（几何等价判定）");
         Console.WriteLine("  yama model log <脚本> [<脚本>...] --out <.json>  编成可重放操作日志");
         Console.WriteLine("  yama model replay <log.json> --out <.stl>    管道日志逐步重放 + 指纹校验");
+        Console.WriteLine("  yama model sdf <表达式> --out <.stl>         SDF 表达式前端（隐式曲面组合）");
         Console.WriteLine("示例脚本: " + DefaultPipe);
         Console.WriteLine("原语: box/cylinder/sphere/cone/torus/gear | 布尔: union/diff/inter | 选项: at=(x,y,z)/rotate/name");
     }
