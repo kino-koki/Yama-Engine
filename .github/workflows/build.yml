@@ -343,9 +343,14 @@ jobs:
       - name: MCP Agent ecosystem (resources/prompts, regression gate)
         shell: pwsh
         run: |
-          python3 -m unittest discover -s integrations/tuan_cli/tests -p 'test_*.py' -v
-          if ($LASTEXITCODE -ne 0) {
-            Write-Host "::error file=integrations/tuan_cli/mcp_server.py,line=1::MCP Agent ecosystem unittest failed"
+          $ErrorActionPreference = 'Continue'
+          $tout = & python3 -m unittest discover -s integrations/tuan_cli/tests -p 'test_*.py' -v 2>&1 | Out-String
+          $trc = $LASTEXITCODE
+          Write-Host $tout
+          if ($trc -ne 0) {
+            $tmsg = ($tout -replace "`r?`n", " ").Trim()
+            if ($tmsg.Length -gt 1200) { $tmsg = $tmsg.Substring(0, 1200) }
+            Write-Host "::error file=integrations/tuan_cli/mcp_server.py,line=1::MCP Agent ecosystem unittest failed :: $tmsg"
             exit 1
           }
           python3 integrations/tuan_cli/agent_ecosystem.py

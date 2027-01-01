@@ -168,6 +168,8 @@ def invoke(action, params=None):
             "read_only": True, "elapsed_ms": int((time.time()-t0)*1000)}
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     a = sys.argv[1:]
     action = a[0] if a else "capabilities"
     params = json.loads(a[1]) if len(a) > 1 else {}

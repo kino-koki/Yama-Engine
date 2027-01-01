@@ -9,6 +9,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import subcommand
 
 def main():
+    # 与 mcp_server 同口径：Windows 默认编码会吞掉中文 JSON 响应
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     print(json.dumps(subcommand.handle(sys.argv[1:]), ensure_ascii=False))
     return 0
 

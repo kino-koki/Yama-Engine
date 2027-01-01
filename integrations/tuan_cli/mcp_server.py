@@ -140,6 +140,12 @@ def handle(method, params, rid):
 
 
 def main():
+    # Windows runner 的 stdout 默认非 UTF-8；ensure_ascii=False 的中文响应会
+    # UnicodeEncodeError 让 stdio 协议静默断流。三平台统一显式 UTF-8。
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8")
     for line in sys.stdin:
         line = line.strip()
         if not line:

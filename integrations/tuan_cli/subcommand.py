@@ -98,4 +98,6 @@ def handle(argv):
 
 if __name__ == "__main__":
     import json, sys
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     print(json.dumps(handle(sys.argv[1:]), ensure_ascii=False))
