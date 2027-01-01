@@ -2,7 +2,7 @@
 """Yama 的 Agent 生态接入面（纯 stdlib，零第三方依赖）。
 
 设计口径：
-  * MCP 的 13 个 tools 是 Tuan-CLI 契约锁，不增不减；Agent 生态的扩展走
+  * MCP 的 13 个 tools 是契约锁，不增不减；Agent 生态的扩展走
     resources/list + resources/read + prompts/list + prompts/get 这三个
     MCP 标准能力面，任何遵循 MCP 的客户端都能发现并使用。
   * 只暴露只读、fail-closed 的仓库真实能力面；不执行写操作、不启动子进程。
@@ -51,7 +51,7 @@ WORKFLOW_GUIDE = {
 }
 
 RESOURCES = [
-    {"uri": "yama://contract", "name": "Tuan-CLI 契约锁", "mimeType": "application/json",
+    {"uri": "yama://contract", "name": "Yama Console 契约锁", "mimeType": "application/json",
      "description": "13 tools / 13 subcommands / 7 actions 的真实契约"},
     {"uri": "yama://actions", "name": "可调用动作注册表", "mimeType": "application/json",
      "description": "yama_bridge.invoke 的 7 个只读动作"},
@@ -61,8 +61,8 @@ RESOURCES = [
      "description": "通用 MCP 客户端的配置入口清单"},
     {"uri": "yama://console-doc", "name": "Yama Console 设计口径", "mimeType": "text/markdown",
      "description": "交互链、确定性门禁与平台宿主协议的完整说明"},
-    {"uri": "yama://design-tokens", "name": "TUAN Web Workbench 设计令牌", "mimeType": "application/json",
-     "description": "从真实 tuan web 前端抽取的 :root / dark 令牌快照，YamaUI/TUI/GUI 共用"},
+    {"uri": "yama://design-tokens", "name": "Yama Console 设计令牌", "mimeType": "application/json",
+     "description": "从上游工作台前端抽取的 :root / dark 令牌快照，YamaUI/TUI/GUI 共用"},
 ]
 
 PROMPTS = [
@@ -94,9 +94,9 @@ def read_resource(uri):
     elif uri == "yama://agent-clients":
         text = json.dumps(CLIENT_PROFILES, ensure_ascii=False, indent=2)
     elif uri == "yama://console-doc":
-        text = _read("docs/TUAN_CONSOLE.md")
+        text = _read("docs/CONSOLE_DESIGN.md")
     elif uri == "yama://design-tokens":
-        text = _read("design/tuan_web_tokens.json")
+        text = _read("design/web_design_tokens.json")
     else:
         return None
     mime = next((r["mimeType"] for r in RESOURCES if r["uri"] == uri), "text/plain")
@@ -183,14 +183,14 @@ def validate_workflow():
 
 
 def validate_design_tokens():
-    """令牌快照必须与 Tuan-CLI 部署版工作台的关键值逐项一致。
+    """令牌快照必须与上游部署版工作台的关键值逐项一致。
 
-    权威值来自 tuan_cli/mediaengine/web_tokens.py 的 token_values()；这里只锁
+    权威值来自上游设计令牌模块的 token_values()；这里只锁
     Yama 侧真正用到的色板/尺寸，防止"抄一份近似色板"。
     """
-    path = os.path.join(ROOT, "design", "tuan_web_tokens.json")
+    path = os.path.join(ROOT, "design", "web_design_tokens.json")
     if not os.path.isfile(path):
-        return ["missing design/tuan_web_tokens.json"]
+        return ["missing design/web_design_tokens.json"]
     with open(path, "r", encoding="utf-8") as fh:
         snap = json.load(fh)
     upstream = {

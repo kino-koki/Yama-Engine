@@ -61,12 +61,12 @@ K_kl[α,β] = (invM_a+invM_b)(d_k^α·d_l^β)
 三个开关可回读、快照长度/内容不变、Restore 逐位一致、默认路径三个
 trace 全为 0。第十六轮留下的「联动验证」待办本轮闭合。
 
-## 3. Tuan-CLI 融合（仍只改 Yama 侧）
+## 3. 上游 CLI 融合（仍只改 Yama 侧）
 
 新增 MCP 工具 `yama_global_blocks` 与子命令 `tuan yama globalblocks`；
 `contract.json` → 5 skills / **9** MCP 工具 / **9** 子命令；
 skill 增补全局块求解核查步骤、hook 契约增加 `YrContactBlockMatrix.cs` 与
-`UseGlobalBlockSolve` 检查、unittest 同步。**未向 Tuan-CLI 仓库写入**。
+`UseGlobalBlockSolve` 检查、unittest 同步。**未向上游 CLI 仓库写入**。
 
 ## 推 CI 前的 float32 预演（定标，不放宽阈值）
 

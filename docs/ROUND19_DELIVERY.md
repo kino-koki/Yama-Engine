@@ -1,4 +1,4 @@
-# 第十九轮交付：Code - OSS 最轻量新版本集成 + Tuan-CLI 真实被调用能力
+# 第十九轮交付：Code - OSS 最轻量新版本集成 + 上游 CLI 真实被调用能力
 
 基线 `df15cd5cb275`（第十八轮双绿）｜详细计划见 `docs/CODEOSS_MINIMAL_TUAN_PLAN.md`
 
@@ -34,7 +34,7 @@ workbench 编译」口径切成**最轻量 web-only 干净 MIT 构建面**，并
 workbench 已在 CI 编译验收；不分发官方 VS Code 二进制或商标；G4 仍未闭合。
 这条声明被写进 product.json、MINIMAL.lock、CI 模板注释和 C# 断言。
 
-## 3. Tuan-CLI 协同 / 被调用能力（从「意图字符串」到「真调用」）
+## 3. 上游 CLI 协同 / 被调用能力（从「意图字符串」到「真调用」）
 
 上一版 `mcp_server.py` 的 `tools/call` 只返回 `INTENTS` 字典里的字符串，
 **不是真调用**。本轮：
@@ -87,5 +87,5 @@ workbench 已在 CI 编译验收；不分发官方 VS Code 二进制或商标；
 ## 6. 下一步
 
 带 Node 24 / 网络的机器上按 `--plan` 真编译 web-only 产物（G4 才可能闭合）、
-网页端启用轻量门禁、按 `TUAN.md` 逐次授权后合并适配层进 Tuan-CLI、
+网页端启用轻量门禁、按 `TUAN.md` 逐次授权后合并适配层进上游 CLI、
 零空间投影预条件、精确锥互补、真机 GPU 帧循环。

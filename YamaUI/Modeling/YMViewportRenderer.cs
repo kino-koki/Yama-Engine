@@ -23,7 +23,7 @@ namespace YamaUI.Modeling
         public bool Wireframe { get; set; } = true;
         public bool ShowGrid { get; set; } = true;
         public bool ShowAxes { get; set; } = true;
-        // 默认色全部取自 TUAN Web Workbench 令牌层（见 WebDesignTokens.cs），
+        // 默认色全部取自 Web 工作台令牌层（见 WebDesignTokens.cs），
         // 不再硬编码早期 YamaDark 的冷蓝；调用方可继续覆盖。
         public UIColor ModelColor { get; set; } = WebDesignTokens.C(WebDesignTokens.Light, "--moss");
         public UIColor LineColor { get; set; } = WebDesignTokens.C(WebDesignTokens.Light, "--ink-2");

@@ -117,7 +117,7 @@ namespace YamaEditor.TuanConsole
         }
     }
 
-    /// <summary>运行时同源校验：UI token 集合必须与 Tuan CLI 契约逐项一致，否则界面拒绝启动。</summary>
+    /// <summary>运行时同源校验：UI token 集合必须与上游 CLI 契约逐项一致，否则界面拒绝启动。</summary>
     public sealed class TuanParityReport
     {
         public bool Ok;

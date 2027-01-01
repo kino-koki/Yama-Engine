@@ -78,13 +78,13 @@ trace 逐位确定；非正定块预条件安全退回；四种模式守恒 / �
 `RepoContractTests` 的 12 个 xunit `[Fact]`。无 Skip、无吞异常、
 无阈值放宽。
 
-## 4. Tuan-CLI 融合（仍只改 Yama 侧）
+## 4. 上游 CLI 融合（仍只改 Yama 侧）
 
 新增 MCP 工具 `yama_solver_spectrum` 与子命令 `tuan yama solver-spectrum`；
 `contract.json` → 5 skills / **10** 工具 / **10** 子命令；
 `RepoContractTests.cs` 的硬编码工具数**同一次提交**同步到 10（第十七轮
 就是漏了这一处而红灯，本轮把它连 `subcommands` 断言一起改到位）；
-skill / hook / unittest / README 同步。**未向 Tuan-CLI 仓库写入**。
+skill / hook / unittest / README 同步。**未向上游 CLI 仓库写入**。
 
 ### Code - OSS Node 20 workbench 的状态（如实）
 

@@ -136,7 +136,7 @@ namespace YamaEditor.TuanConsole
             Menu(1, 0, "menu-addbox");      // Engine → Add Box → doc.Add(YMPrimitives.Box)
             Menu(1, 2, "menu-cut");         // Engine → Cut Cylinder → ApplyBoolean(Subtract)
             Menu(1, 3, "menu-pipe");        // Engine → Run Pipe → YMPipeWorkspace.Current 入文档
-            Menu(2, 0, "menu-parity");      // Tuan-CLI parity → read_contract
+            Menu(2, 0, "menu-parity");      // Contracts 菜单 → read_contract
             Menu(0, 2, "menu-copy");        // Console → Copy JSON
 
             // ── UE 风格工作流快捷键（走 UICommandRegistry 快捷键分发）──
@@ -384,6 +384,8 @@ namespace YamaEditor.TuanConsole
                 a.Width, a.Height, probeMenuRect, true);
             Check(menuOpenDiff.Valid && menuOpenDiff.ChangedPixels > 0,
                   "menu overlay actually rendered: " + menuOpenDiff);
+            Check(menuRectDiff.Valid && menuRectDiff.ChangedPixels > 0,
+                  "menu overlay visible inside its own rect (render-order fix): " + menuRectDiff);
             Check(TuanConsoleShell.LastMenuBar.OpenIndex == -1,
                   "menu overlay closed after last child item click");
             Check(a.Host.Clipboard.Contains("read_contract"),
@@ -475,6 +477,7 @@ namespace YamaEditor.TuanConsole
                                                        probeMenuRect.Width, probeMenuRect.Height };
             report["menu_overlay_pixels"] = menuOpenDiff.ChangedPixels;
             report["menu_rect_pixels"] = menuRectDiff.ChangedPixels;
+            report["menu_overlay_visible"] = menuRectDiff.Valid && menuRectDiff.ChangedPixels > 0;
             report["menu_close_rect_pixels"] = menuCloseDiff.ChangedPixels;
             report["menu_parity_carried_in_clipboard"] = a.Host.Clipboard.Contains("read_contract");
             report["model_valid_after_menu"] = modelFinal.Revision > 0 && modelFinal.Parts > 0 &&

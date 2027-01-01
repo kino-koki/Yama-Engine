@@ -33,7 +33,7 @@
 | 完整 3×3 接触有效质量矩阵（Cholesky / Jacobi / K^-1/2 白化） | 第十四轮 | ✅ CI |
 | 自研边界审计 + 13 个 PackageReference 全 SPDX 署名 | 第十四轮 | ✅ CI |
 | Code - OSS 1.148.0 干净 MIT 内置 + 自研 LSP/DAP 桥接 | 第十四轮 | ✅ CI（配置/桥接层） |
-| Tuan-CLI skill/hook/MCP/子命令适配层（Yama 侧） | 第十四轮 | ✅ CI（契约层） |
+| 上游 CLI skill/hook/MCP/子命令适配层（Yama 侧） | 第十四轮 | ✅ CI（契约层） |
 | 3×3 耦合块求解接进 YrPhysicsPipeline（默认关闭、零回归、trace 可观测） | 第十五轮 | ✅ CI |
 | 自研 LSP/DAP 协议面扩展（didChange / completion / 异常断点 / 求值） | 第十五轮 | ✅ CI |
 | 耦合质量选点缩减接入 YrNarrowPhase（默认关闭、零回归） | 第十六轮 | ✅ CI |
@@ -49,7 +49,7 @@
 | YAMA 主语言面收口（强制项目契约 / 7 个可插拔模块零内置 / 能力面裁剪，L3 物理裁剪如实标未做）+ 引擎侧 12 命令 | 第二十一轮 | ✅ CI |
 | Python 门禁语义双实现进 C# xUnit（模板未启用如实标记）+ 引擎侧桥接接线（10 命令 / IsMinimalWebBuild）+ 口径反回漂断言 | 第二十轮 | ✅ CI |
 | Code - OSS 1.148.0（最新稳定版）最轻量 web-only 干净 MIT 构建面 + 6 文件 SHA-256 离线校验 | 第十九轮 | ✅ CI |
-| Tuan-CLI 真实被调用能力（MCP / 插件 / 独立 CLI 三入口真委派，7 个只读动作） | 第十九轮 | ✅ CI |
+| 上游 CLI 真实被调用能力（MCP / 插件 / 独立 CLI 三入口真委派，7 个只读动作） | 第十九轮 | ✅ CI |
 | 块线性求解器谱系（Direct/块 Jacobi/块 GS/块 PCG）+ 双判据安全退回 | 第十八轮 | ✅ CI |
 | 病态 K 的收敛边界可判定（残差/解漂移/退回/四开关联动） | 第十八轮 | ✅ CI |
 | 跨接触点 3m×3m 全局块耦合求解接入（默认关闭、零回归、trace 可观测） | 第十七轮 | ✅ CI |

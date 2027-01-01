@@ -1,4 +1,4 @@
-# Code - OSS 最轻量新版本集成 + Tuan-CLI 被调用能力优化 · 详细开发计划
+# Code - OSS 最轻量新版本集成 + 上游 CLI 被调用能力优化 · 详细开发计划
 
 日期：2026-11-28　基线：`df15cd5cb275`（第十八轮，main/develop 双绿）
 口径：不停工、不逐轮问继续，但绝不谎报达标；「全部自研」= 引擎功能面不借鉴其他开源引擎。
@@ -110,7 +110,7 @@ M3 的 `verify_codeoss_minimal` 动作依赖 M1 的脚本，故 M3 单测放在 
    仍放 `ci/codeoss-gate.yml` 模板，网页端人工移动后才启用。本轮不谎报已启用。
 3. **SHA-256 自引用**：`MINIMAL.lock.json` 自身不进摘要集合，避免鸡生蛋；
    其余 6 个文件的摘要在全部定稿后一次性算出。
-4. **Tuan-CLI 仓库零写入**：沿用其 `TUAN.md`「push 必须每次明确确认 /
+4. **上游 CLI 仓库零写入**：沿用其 `TUAN.md`「push 必须每次明确确认 /
    历史同意不代表授权」。本轮只改 Yama 侧，三入口都是 Yama 仓库内可独立运行的
    产物，Tuan 侧按需接入。
 5. **旧契约数字硬编码**：`RepoContractTests.cs` 的 `Assert.Equal(10, tools)`
@@ -122,7 +122,7 @@ M3 的 `verify_codeoss_minimal` 动作依赖 M1 的脚本，故 M3 单测放在 
 1. 在带 Node 24 / 网络的机器上按 `--plan` 真编译 web-only workbench，
    把 `compiledInThisRepo` 翻成 true 并上传真实产物（G4 才可能闭合）。
 2. 网页端把 `ci/codeoss-gate.yml` 移入 `.github/workflows/` 启用轻量门禁。
-3. 按 `TUAN.md` 逐次授权后把适配层合并进 Tuan-CLI 仓库，并接上真实
+3. 按 `TUAN.md` 逐次授权后把适配层合并进上游 CLI 仓库，并接上真实
    `tools/call` 回读（本轮已把 Yama 侧入口全部备好）。
 4. 迭代求解器：零空间投影 / 冗余接触剔除预条件（降 K 条件数）、精确锥互补。
 5. 真机 GPU / 规模 / 平台 SDK / 外部验证（G4–G8，需硬件与团队）。

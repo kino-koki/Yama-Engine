@@ -12,7 +12,7 @@ using YamaUI.Rendering;
 namespace YamaEditor.TuanConsole
 {
     /// <summary>
-    /// Yama Console —— 与 Tuan CLI 同一套命令 token 的**真实 UI 操作界面**。
+    /// Yama Console —— 与 CLI 契约同一套命令 token 的**真实 UI 操作界面**。
     /// 控件全部来自自研 YamaUI（零 NuGet / 零 XAML），事件走 UIInputRouter 路由，
     /// 动作经 UICommandRegistry 进入 ConsoleDispatcher，落到 Yama 底层引擎。
     /// </summary>
@@ -64,7 +64,7 @@ namespace YamaEditor.TuanConsole
             _frames = 60;
             _app = null; _host = null;
 
-            // 设计语言来自 TUAN Web Workbench v3 的真实令牌层（暖纸/墨/橄榄/柠檬绿），
+            // 设计语言来自 Web 工作台 v3 的真实令牌层（暖纸/墨/橄榄/柠檬绿），
             // 不再是早期 YamaDark 冷蓝皮肤。尺寸/圆角/间距同时走 4px 刻度。
             var theme = WebDesignTokens.Theme();
             LastTokenScheme = theme.Name;
@@ -116,7 +116,7 @@ namespace YamaEditor.TuanConsole
             for (int i = 0; i < modelCmds.Length; i++)
                 menu.Items[1].Children.Add(new UIMenuItem(modelLabels[i], Run(modelCmds[i])));
 
-            menu.AddItem(new UIMenuItem("Tuan-CLI parity", null));
+            menu.AddItem(new UIMenuItem("Contracts", null));
             menu.Items[2].Children.Add(new UIMenuItem("read_contract", Run("Console.ParityReadContract")));
             menu.Items[2].Children.Add(new UIMenuItem("hook_gate", Run("Console.ParityHookGate")));
             menu.Items[2].Children.Add(new UIMenuItem("codeoss_manifest", Run("Console.ParityManifest")));
@@ -141,7 +141,7 @@ namespace YamaEditor.TuanConsole
             UIDockLayout.SetDock(menu, UIDock.Top);
             root.Add(menu);
 
-            // 13 个 Tuan CLI token 动作按钮（点击 → 命令注册表 → dispatcher → 引擎）
+            // 13 个契约 token 动作按钮（点击 → 命令注册表 → dispatcher → 引擎）
             var toolbar = new UIPanel(new UIWrapLayout()) { Theme = theme, Height = WebDesignTokens.S9 * 2f };
             toolbar.Padding = new UIThickness(WebDesignTokens.S2, WebDesignTokens.SpTight, WebDesignTokens.S2, WebDesignTokens.SpTight);
             foreach (var tok in TuanTokenLexer.Subcommands)
@@ -160,7 +160,7 @@ namespace YamaEditor.TuanConsole
             inputBar.Padding = new UIThickness(WebDesignTokens.S2, WebDesignTokens.SpTight, WebDesignTokens.S2, WebDesignTokens.SpTight);
             var input = new UITextBox("capabilities")
             {
-                Theme = theme, Width = 520f, Placeholder = "tuan yama <token> [--frames N | --tick N | --action A]",
+                Theme = theme, Width = 520f, Placeholder = "<token> [--frames N | --tick N | --action A]",
                 ClipboardHost = host
             };
             var run = new UIButton("Run") { Theme = theme, Width = 80f, IsDefault = true };
@@ -185,7 +185,7 @@ namespace YamaEditor.TuanConsole
             var left = new UIPanel { Theme = theme, Width = workflow.LeftWidth };
             LastLeftPanel = left;
             left.Padding = new UIThickness(WebDesignTokens.S2);
-            left.Add(new UILabel("Tuan-CLI tokens (13)") { Theme = theme, Bold = true });
+            left.Add(new UILabel("Console tokens (13)") { Theme = theme, Bold = true });
             var caps = new UIListBox { Theme = theme, Height = 300f, Name = "tokens" };
             foreach (var t in TuanTokenLexer.Subcommands) caps.AddItem(t);
             caps.SelectionChanged += idx =>
@@ -325,8 +325,8 @@ namespace YamaEditor.TuanConsole
             {
                 if (idx < 0 || idx >= output.Count) return;
                 string line = output.Items[idx];
-                if (line.StartsWith("$ tuan yama ", StringComparison.Ordinal))
-                    input.Text = line.Substring("$ tuan yama ".Length);
+                if (line.StartsWith("$ yama ", StringComparison.Ordinal))
+                    input.Text = line.Substring("$ yama ".Length);
             };
             root.AddHandler("KeyDown", (s, e) =>
             {
@@ -380,7 +380,7 @@ namespace YamaEditor.TuanConsole
         }
 
         /// <summary>
-        /// F1 补全：以当前输入的最后一个 token 为前缀，在 13 个 Tuan CLI 子命令、
+        /// F1 补全：以当前输入的最后一个 token 为前缀，在 13 个契约子命令、
         /// 7 个 bridge action 与 4 个长选项里找候选，返回最长公共前缀。
         /// 候选为空则原样返回并清空提示，不猜意图。
         /// </summary>
@@ -434,7 +434,7 @@ namespace YamaEditor.TuanConsole
 
         private static string CredentialStatus()
         {
-            // 与 Tuan CLI 同口径：只读 / fail-closed，绝不显示凭证明文
+            // 与 CLI 契约同口径：只读 / fail-closed，绝不显示凭证明文
             string root = Environment.GetEnvironmentVariable("YAMA_REPO_ROOT");
             string tok = Environment.GetEnvironmentVariable("YAMA_TOKEN");
             return "token: env=" + (string.IsNullOrEmpty(tok) ? "absent" : "present") +
@@ -450,7 +450,7 @@ namespace YamaEditor.TuanConsole
             var outBox = LastOutput;
             if (outBox != null)
             {
-                Log(outBox, "$ tuan yama " + (line ?? ""));
+                Log(outBox, "$ yama " + (line ?? ""));
                 Log(outBox, (result.Ok ? "[ok] " : "[fail] ") + result.Command + " :: " + result.Detail);
                 // 不渲染实测耗时：Stopwatch 毫秒会让录像双跑的像素哈希漂移
                 Log(outBox, "  source=" + result.Source);

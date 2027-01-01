@@ -208,7 +208,7 @@ OnAfterUpdate / DebugTick` 只在 `CodeDebugger.cs` 自己里定义与互相调�
 - `docs/EDITOR_WIRING.md` 的 E3「断点 UI 是否订阅 `BreakpointHit` /
   跨进程 DAP 传输」本轮静态复核仍为空，未接线。
 - 上游 workbench 未编译、L3 物理裁剪未做、Python 独立门禁未启用、
-  G4–G8 未闭合、未向 Tuan-CLI 写文件。
+  G4–G8 未闭合、未向上游 CLI 写文件。
 
 ### 8.4 验收
 
@@ -296,7 +296,7 @@ OnAfterUpdate / DebugTick` 只在 `CodeDebugger.cs` 自己里定义与互相调�
 - 固定步长仍是**调度层**、不是物理求解器精度；`PhysicsScene.Update`
   仍是每帧一次传空 `transforms` 的 stub，Reality 物理内核未接入该帧循环。
 - 上游 workbench 未编译、L3 物理裁剪未做、Python 独立门禁未启用、
-  G4–G8 未闭合；未向 Tuan-CLI 写入任何文件。
+  G4–G8 未闭合；未向上游 CLI 写入任何文件。
 
 ### 9.5 验收与数字
 
@@ -372,7 +372,7 @@ E8 的现成落点。本轮先扫全仓确认，再接线。
 - 固定步长仍是**调度层**、不是物理求解器精度；`PhysicsScene.Update`
   仍是每帧一次传空 `transforms` 的 stub，Reality 物理内核未接入该帧循环。
 - 上游 workbench 未编译、L3 物理裁剪未做、Python 独立门禁未启用、
-  G4–G8 未闭合；未向 Tuan-CLI 写入任何文件。
+  G4–G8 未闭合；未向上游 CLI 写入任何文件。
 
 ### 10.5 验收与数字
 
@@ -445,7 +445,7 @@ E7 相机同步，三者共用 `YamaDebugFrameCodec`。
   仍是每帧一次传空 `transforms` 的 stub，Reality 物理内核未接入该帧循环。
 - 上游 workbench 未编译、L3 物理裁剪未做、Python 独立门禁未启用
   （token 仅 repo scope，写 workflow 实测 404）、G4–G8 未闭合；
-  未向 Tuan-CLI 写入任何文件。
+  未向上游 CLI 写入任何文件。
 - 不删断言、不塞隔离清单、不放宽容差、不吞异常。
 
 ### 11.5 验收与数字
@@ -528,7 +528,7 @@ echo suppression / 显式冲突 / 状态回放 / 帧闭环 / fail-closed /
   `PhysicsScene.Update` 仍是 stub，Reality 物理内核未接入该帧循环。
 - 上游 workbench 未编译、L3 物理裁剪未做、Python 独立门禁未启用
   （token 仅 repo scope，写 workflow 实测 404）、G4–G8 未闭合；
-  未向 Tuan-CLI 写入任何文件。不删断言、不塞隔离清单、不放宽容差、
+  未向上游 CLI 写入任何文件。不删断言、不塞隔离清单、不放宽容差、
   不吞异常。
 
 ### 12.5 验收与数字

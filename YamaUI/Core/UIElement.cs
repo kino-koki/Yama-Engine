@@ -179,10 +179,18 @@ namespace YamaUI.Core
             list.PushOpacity(Opacity);
             OnRender(list);
             var ordered = _children;
+            // 浮层最后渲染：带 OverlayBounds 的子级（下拉菜单 / popup）画在 Bounds 之外，
+            // 若按常规树序先画，会被后添加的控件整块覆盖，形成"可点不可见"。
+            // 与 HitTest 的「浮层优先」是同一口径，命中与视觉顺序由此一致。
             for (int i = 0; i < ordered.Count; i++)
             {
                 var c = ordered[i];
-                if (c.IsVisible) c.Render(list);
+                if (c.IsVisible && !c.OverlayBounds.HasValue) c.Render(list);
+            }
+            for (int i = 0; i < ordered.Count; i++)
+            {
+                var c = ordered[i];
+                if (c.IsVisible && c.OverlayBounds.HasValue) c.Render(list);
             }
             list.PopOpacity();
             if (clip) list.PopClip();

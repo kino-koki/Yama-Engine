@@ -77,7 +77,7 @@ namespace YamaTui
         public TuiApp(bool dark = false)
         {
             _buf = new TuiBuffer(80, 24, dark);
-            TokenScheme = dark ? "TuanWebDark" : "TuanWeb";
+            TokenScheme = dark ? "YamaPaperDark" : "YamaPaper";
             _workspace.Eval(Pipe);
             _doc.Add(YMPrimitives.Box(2, 2, 2), "Part");
             Parity = TuanContract.Verify();

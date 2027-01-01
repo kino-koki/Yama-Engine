@@ -10,7 +10,7 @@ namespace YamaEngine.Tests
 {
     /// <summary>
     /// 第十四轮回归（12 项）：Code - OSS 干净 MIT 构建 + 自研 LSP/DAP 桥接
-    /// + Tuan-CLI 适配层契约。反射发现，进入现有 build.yml 的 Test step。
+    /// + 上游 CLI 适配层契约。反射发现，进入现有 build.yml 的 Test step。
     /// </summary>
     public static class CodeOssBridgeTests
     {
@@ -298,7 +298,7 @@ namespace YamaEngine.Tests
             }
             string hooks = Read("integrations/tuan_cli/hooks/yama_hooks.yaml");
             Require(hooks.Contains("PostToolUse", StringComparison.Ordinal)
-                 && hooks.Contains("Stop", StringComparison.Ordinal), "Tuan hook 事件名");
+                 && hooks.Contains("Stop", StringComparison.Ordinal), "hook 事件名");
             string mcp = Read("integrations/tuan_cli/mcp_server.py");
             Require(mcp.Contains("initialize", StringComparison.Ordinal)
                  && mcp.Contains("tools/list", StringComparison.Ordinal)
