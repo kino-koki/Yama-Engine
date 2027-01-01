@@ -39,7 +39,7 @@ namespace YamaEditor.TuanConsole
         public static EditorWorkflow LastWorkflow { get; private set; }
         public static string LastTokenScheme { get; private set; } = "";
         public static UITheme LastTheme { get; private set; }
-        public static UIElement LastRoot { get; private set; }
+        public static UIControl LastRoot { get; private set; }
         public static UIPanel LastLeftPanel { get; private set; }
         public static Dictionary<string, UIButton> LastButtons { get; private set; }
         public static string LastFrameJson { get; private set; } = "";
