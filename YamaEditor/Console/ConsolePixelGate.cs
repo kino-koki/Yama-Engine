@@ -268,4 +268,98 @@ namespace YamaEditor.TuanConsole
             return "";
         }
     }
+
+    /// <summary>
+    /// r40：变换可观察面。签名 = 全部顶点量化到 1e-3 后的 FNV-1a，
+    /// 能抓到"平移不改体积"这类 ModelSnapshot 看不见的真实几何变化；
+    /// 量化吸收三平台 Math.Sin/Cos 的末位差异，保证录像双跑字节一致。
+    /// </summary>
+    public readonly struct TransformSnapshot
+    {
+        public readonly string Signature;
+        public readonly double CenterX, CenterY, CenterZ, Volume;
+        public readonly int Triangles;
+        public readonly string Tool, Message;
+
+        public TransformSnapshot(YamaUI.Modeling.UIModelDocument doc, YamaEditor.Workflow.EditorWorkflow wf)
+        {
+            var m = doc == null ? null : doc.Active;
+            Signature = SignatureOf(m);
+            var b = m == null ? new YamaModel.Core.YMBounds3() : m.Bounds();
+            var c = b.Center;
+            CenterX = c.X; CenterY = c.Y; CenterZ = c.Z;
+            Volume = m == null ? 0 : m.Volume();
+            Triangles = m == null ? 0 : m.TriangleCount;
+            Tool = wf == null ? "-" : wf.ToolName;
+            Message = doc == null ? "" : (doc.LastMessage ?? "");
+        }
+
+        /// <summary>顶点顺序敏感的量化 FNV-1a；空网格返回固定串而非 null。</summary>
+        public static string SignatureOf(YamaModel.Core.YMMesh mesh)
+        {
+            if (mesh == null) return "empty";
+            uint h = 2166136261u;
+            var ci = CultureInfo.InvariantCulture;
+            for (int i = 0; i < mesh.Vertices.Count; i++)
+            {
+                var v = mesh.Vertices[i];
+                string q = ((long)System.Math.Round(v.X * 1000.0)).ToString(ci) + "," +
+                           ((long)System.Math.Round(v.Y * 1000.0)).ToString(ci) + "," +
+                           ((long)System.Math.Round(v.Z * 1000.0)).ToString(ci) + ";";
+                for (int k = 0; k < q.Length; k++)
+                { h ^= q[k]; h *= 16777619u; }
+            }
+            int tris = mesh.TriangleCount;
+            return h.ToString("X8", ci) + ":" + mesh.Vertices.Count + ":" + tris;
+        }
+
+        public bool Same(TransformSnapshot o) =>
+            Signature == o.Signature && CenterX == o.CenterX && CenterY == o.CenterY &&
+            CenterZ == o.CenterZ && Volume == o.Volume && Triangles == o.Triangles &&
+            Tool == o.Tool && Message == o.Message;
+
+        public bool GeometryChangedFrom(TransformSnapshot o) =>
+            Signature != o.Signature || CenterX != o.CenterX ||
+            CenterY != o.CenterY || CenterZ != o.CenterZ || Volume != o.Volume;
+
+        public string Describe()
+        {
+            var ci = CultureInfo.InvariantCulture;
+            return "sig=" + Signature + " center=(" + CenterX.ToString("F3", ci) + "," +
+                   CenterY.ToString("F3", ci) + "," + CenterZ.ToString("F3", ci) + ")" +
+                   " vol=" + Volume.ToString("F3", ci) + " tris=" + Triangles + " tool=" + Tool;
+        }
+
+        public Dictionary<string, object> ToReport()
+        {
+            return new Dictionary<string, object>
+            {
+                ["signature"] = Signature, ["center_x"] = CenterX, ["center_y"] = CenterY,
+                ["center_z"] = CenterZ, ["volume"] = Volume, ["triangles"] = Triangles,
+                ["tool"] = Tool, ["describe"] = Describe()
+            };
+        }
+    }
+
+    public static class ConsoleTransformGate
+    {
+        public static TransformSnapshot Capture(YamaUI.Modeling.UIModelDocument doc,
+            YamaEditor.Workflow.EditorWorkflow wf) => new TransformSnapshot(doc, wf);
+
+        public static bool SameSequence(IList<TransformSnapshot> a, IList<TransformSnapshot> b)
+        {
+            if (a == null || b == null || a.Count != b.Count) return false;
+            for (int i = 0; i < a.Count; i++) if (!a[i].Same(b[i])) return false;
+            return true;
+        }
+
+        public static string FirstMismatch(IList<TransformSnapshot> a, IList<TransformSnapshot> b)
+        {
+            if (a == null || b == null) return "null sequence";
+            if (a.Count != b.Count) return "length " + a.Count + " vs " + b.Count;
+            for (int i = 0; i < a.Count; i++)
+                if (!a[i].Same(b[i])) return "frame " + i + " " + a[i].Describe() + " vs " + b[i].Describe();
+            return "";
+        }
+    }
 }

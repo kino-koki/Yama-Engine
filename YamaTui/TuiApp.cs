@@ -161,9 +161,31 @@ namespace YamaTui
                 case "Delete": DeleteActive(); break;
                 case "Up": Select(-1); break;
                 case "Down": Select(1); break;
+                // r40：与 GUI/MCP 同源的变换工具，走共享 EditorWorkflow 的真实几何操作
+                case "G": ApplyTransform(true, 1); break;
+                case "H": ApplyTransform(true, -1); break;
+                case "J": ApplyTransform(false, 1); break;
+                case "K": ApplyTransform(false, -1); break;
                 case ":": _commandMode = true; _command = ""; break;
                 default: Log("[fail-closed] unbound key: " + k); break;
             }
+        }
+
+        /// <summary>
+        /// r40：变换工具。Select 模式无工具（fail-closed），Move/Rotate 由共享
+        /// EditorWorkflow 决定语义；先记事务快照，Ctrl+Z 可整体恢复顶点坐标。
+        /// </summary>
+        private void ApplyTransform(bool useMode, int dir)
+        {
+            if (useMode && Workflow.Mode == EditorMode.Select)
+            { Log("transform fail-closed (Select mode)"); return; }
+            Workflow.Commit(_doc);
+            bool ok = useMode ? Workflow.TransformActive(_doc, dir) : Workflow.ScaleActive(_doc, dir);
+            var m = _doc.Active;
+            var c = m == null ? new YamaModel.Core.YMVector3() : m.Bounds().Center;
+            Log("transform " + (ok ? "ok" : "empty") + " tool=" + Workflow.ToolName +
+                " tris=" + (m == null ? 0 : m.TriangleCount) +
+                " center=" + c.X.ToString("F2", System.Globalization.CultureInfo.InvariantCulture));
         }
 
         private void Select(int dir)

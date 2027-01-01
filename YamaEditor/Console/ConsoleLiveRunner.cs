@@ -176,6 +176,15 @@ namespace YamaEditor.TuanConsole
             ev.Add(P("move", Row(1), false, "", true));
             ev.Add(P("down", Row(1), false, "", true));
             ev.Add(P("up", Row(1), false, "ol-multi", true));
+
+            // ── r40：变换工具（Select fail-closed → Move 平移 → 撤销 → 缩放 → 撤销）──
+            ev.Add(new PipeEvent { Type = "key", Key = "W", Tag = "tr-select" });
+            ev.Add(new PipeEvent { Type = "key", Key = "G", Tag = "tr-nofail" });
+            ev.Add(new PipeEvent { Type = "key", Key = "E", Tag = "tr-move" });
+            ev.Add(new PipeEvent { Type = "key", Key = "G", Tag = "tr-translate" });
+            ev.Add(new PipeEvent { Type = "key", Key = "Z", Control = true, Tag = "tr-undo" });
+            ev.Add(new PipeEvent { Type = "key", Key = "J", Tag = "tr-scale" });
+            ev.Add(new PipeEvent { Type = "key", Key = "Z", Control = true, Tag = "tr-undo2" });
             return ev;
         }
 
@@ -192,6 +201,7 @@ namespace YamaEditor.TuanConsole
             public readonly List<string> Themes = new List<string>();
             public readonly List<int> Picks = new List<int>();
             public readonly List<string> Outliners = new List<string>();
+            public readonly List<TransformSnapshot> Transforms = new List<TransformSnapshot>();
             public readonly List<Dictionary<string, object>> Frames = new List<Dictionary<string, object>>();
             public readonly List<string> PngPaths = new List<string>();
             public readonly Dictionary<string, byte[]> KeyPixels = new Dictionary<string, byte[]>();
@@ -252,6 +262,8 @@ namespace YamaEditor.TuanConsole
                     s.Outliners.Add((olb == null ? -1 : olb.SelectedCount) + "/" +
                         TuanConsoleShell.LastDispatcher.Document.Parts.Count + "/" +
                         TuanConsoleShell.LastDispatcher.Document.ActiveIndex);
+                    s.Transforms.Add(ConsoleTransformGate.Capture(
+                        TuanConsoleShell.LastDispatcher.Document, TuanConsoleShell.LastWorkflow));
 
                     string png = "";
                     int bytes = 0;
@@ -544,6 +556,44 @@ namespace YamaEditor.TuanConsole
             Check(olDiff.Valid && olDiff.ChangedPixels > 0,
                   "outliner activation and multi-select repainted the console surface: " + olDiff);
 
+            // ── r40：变换序列可复现 + 真实顶点/体积变化 + 事务撤销 ──
+            bool trSame = ConsoleTransformGate.SameSequence(a.Transforms, b.Transforms);
+            Check(trSame, "replay transform/geometry sequence identical: " +
+                  ConsoleTransformGate.FirstMismatch(a.Transforms, b.Transforms));
+            TransformSnapshot FindTr(string tag)
+            {
+                for (int i = 0; i < events.Count; i++) if (events[i].Tag == tag) return a.Transforms[i];
+                return new TransformSnapshot();
+            }
+            var trSelect = FindTr("tr-select");
+            var trNoFail = FindTr("tr-nofail");
+            var trMove = FindTr("tr-move");
+            var trTranslate = FindTr("tr-translate");
+            var trUndo = FindTr("tr-undo");
+            var trScale = FindTr("tr-scale");
+            var trUndo2 = FindTr("tr-undo2");
+            Check(trSelect.Tool == "Select" && trNoFail.Signature == trSelect.Signature,
+                  "Select-mode apply did not change geometry (fail-closed on platform key path)");
+            Check(trMove.Tool == "Move" && trTranslate.Signature != trMove.Signature &&
+                  Math.Abs((trTranslate.CenterX - trMove.CenterX) -
+                           YamaEditor.Workflow.EditorWorkflow.TransformStep) < 1e-6,
+                  "Move tool translated real vertices by the fixed step");
+            Check(Math.Abs(trTranslate.Volume - trMove.Volume) < 1e-6 &&
+                  trTranslate.Triangles == trMove.Triangles,
+                  "rigid transform preserved volume and topology");
+            Check(trUndo.Signature == trMove.Signature, "Ctrl+Z restored exact vertex signature");
+            double expectScaleVol = trUndo.Volume *
+                Math.Pow(YamaEditor.Workflow.EditorWorkflow.TransformScaleFactor, 3.0);
+            Check(Math.Abs(trScale.Volume - expectScaleVol) < 1e-6 &&
+                  trScale.Triangles == trMove.Triangles,
+                  "scale changed volume by factor^3 without changing topology");
+            Check(Math.Abs(trUndo2.Volume - trUndo.Volume) < 1e-6,
+                  "Ctrl+Z restored pre-scale volume");
+            var trDiff = ConsolePixelGate.Diff(
+                a.KeyPixels["tr-move"], a.KeyPixels["tr-translate"], a.Width, a.Height);
+            Check(trDiff.Valid && trDiff.ChangedPixels > 0,
+                  "transform repainted the console surface: " + trDiff);
+
             // 首末帧整体差分包围盒
             var region = ConsolePixelGate.Diff(a.FirstPixels, a.LastPixels, a.Width, a.Height);
             Check(region.Valid && region.ChangedPixels > 0, "pixel diff valid: " + region);
@@ -638,6 +688,16 @@ namespace YamaEditor.TuanConsole
             report["outliner_multi"] = olMulti;
             report["outliner_pixels"] = olDiff.ChangedPixels;
             report["outliner_final"] = a.Outliners[a.Outliners.Count - 1];
+            report["transform_replay_match"] = trSame;
+            report["transform_fail_closed"] = trNoFail.Signature == trSelect.Signature;
+            report["transform_move_signature"] = trTranslate.Signature;
+            report["transform_move_center_x"] = trTranslate.CenterX;
+            report["transform_move_delta"] = trTranslate.CenterX - trMove.CenterX;
+            report["transform_scale_volume"] = trScale.Volume;
+            report["transform_undo_restored"] = trUndo.Signature == trMove.Signature &&
+                                               Math.Abs(trUndo2.Volume - trUndo.Volume) < 1e-6;
+            report["transform_pixels"] = trDiff.ChangedPixels;
+            report["transform_final"] = a.Transforms[a.Transforms.Count - 1].ToReport();
             report["distinct_pixel_hashes"] = distinct.Count;
             report["command_history"] = a.HistoryCount;
             report["completion"] = a.Completion;

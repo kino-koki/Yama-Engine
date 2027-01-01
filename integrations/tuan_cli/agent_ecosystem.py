@@ -50,6 +50,10 @@ WORKFLOW_GUIDE = {
         {"key": "F8", "action": "Workflow.CycleShading", "note": "视口显示档位循环：Lit/Unlit/Normals/Wireframe"},
         {"key": "F9", "action": "Workflow.CycleMaterial", "note": "材质预设循环：Clay/Satin/Metal/Paper"},
         {"key": "F10", "action": "Workflow.ToggleTheme", "note": "亮/暗令牌层切换：YamaPaper/YamaPaperDark"},
+        {"key": "G", "action": "Transform.Apply", "note": "按 W/E/R 当前工具正向变换激活件"},
+        {"key": "H", "action": "Transform.ApplyBack", "note": "按 W/E/R 当前工具反向变换激活件"},
+        {"key": "J", "action": "Transform.ScaleUp", "note": "等比放大激活件（1.25x）"},
+        {"key": "K", "action": "Transform.ScaleDown", "note": "等比缩小激活件（1/1.25x）"},
     ],
     "shading_modes": ["Lit", "Unlit", "Normals", "Wireframe"],
     "materials": ["Clay", "Satin", "Metal", "Paper"],
@@ -58,6 +62,12 @@ WORKFLOW_GUIDE = {
                 "faces": ["normal", "area", "center"]},
     "outliner": {"select": "Outliner.SetActive", "delete": "Outliner.DeleteSelected",
                  "multi_select": "Control+Click", "source": "UIModelDocument.Parts"},
+    "transform": {"apply": "Transform.Apply", "apply_back": "Transform.ApplyBack",
+                  "scale_up": "Transform.ScaleUp", "scale_down": "Transform.ScaleDown",
+                  "tools": ["Select", "Move", "Rotate"], "step": 0.5,
+                  "angle_deg": 15, "scale_factor": 1.25,
+                  "transaction": "Ctrl+Z / Ctrl+Y",
+                  "source": "YMMesh.Translate / RotateY / Scale"},
     "panels": ["Outliner", "Details", "Viewport", "Output Log", "Content/Commands", "Status Bar"],
     "layouts": ["Default", "Modeling", "Console"],
     "show_flags": ["Grid", "Axes", "Shaded", "Wireframe"],
@@ -212,6 +222,17 @@ def validate_workflow():
                        "outliner.SelectionChanged +=", "SyncOutliner()", "outliner="):
             if anchor not in sh:
                 bad.append("outliner anchor missing: " + anchor)
+        # r40：变换工具必须真接线到几何内核，不是只改模式状态串
+        for anchor in ('commands.Register("' + WORKFLOW_GUIDE["transform"]["apply"] + '"',
+                       'commands.Register("' + WORKFLOW_GUIDE["transform"]["scale_up"] + '"',
+                       "TransformActive(doc, dir)", "SyncDetails()", "transform="):
+            if anchor not in sh:
+                bad.append("transform anchor missing: " + anchor)
+        for anchor in ("TransformActive(UIModelDocument", "ScaleActive(UIModelDocument",
+                       "TransformStep = " + str(WORKFLOW_GUIDE["transform"]["step"]),
+                       "TransformScaleFactor = " + str(WORKFLOW_GUIDE["transform"]["scale_factor"])):
+            if anchor not in src:
+                bad.append("shared workflow transform anchor missing: " + anchor)
         # Ctrl+click 多选要真能到达 UIListBox：Click 事件必须带修饰键冒泡
         gesture = os.path.join(ROOT, "YamaUI", "Input", "UIGestureRecognizer.cs")
         if not os.path.isfile(gesture):

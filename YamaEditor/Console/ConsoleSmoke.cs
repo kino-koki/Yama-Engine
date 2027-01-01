@@ -281,8 +281,8 @@ namespace YamaEditor.TuanConsole
 
             // ⑬ r35：证据详情分行 / 折叠 / 布局记忆槽
             var ev = TuanConsoleShell.LastEvidence;
-            Check(ev != null && ev.Count == 12,
-                  "evidence details panel shows one row per observable face (incl. shading/theme/pick/outliner)");
+            Check(ev != null && ev.Count == 13,
+                  "evidence details panel shows one row per observable face (incl. shading/theme/pick/outliner/transform)");
             Check(TuanConsoleShell.LastEvidenceLine.Contains("layout_slot=none"),
                   "clean session starts with no layout slot");
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F6 });
@@ -309,7 +309,7 @@ namespace YamaEditor.TuanConsole
                   "F5 collapsed evidence panel through the command registry");
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F5 });
             app.Tick(1.0 / 60.0);
-            Check(TuanConsoleShell.EvidenceVisible && ev.Count == 12,
+            Check(TuanConsoleShell.EvidenceVisible && ev.Count == 13,
                   "F5 re-expanded evidence panel with intact rows");
 
             // ⑬b r36：视口显示档位 / 材质预设真接到渲染器
@@ -470,6 +470,62 @@ namespace YamaEditor.TuanConsole
                   "Ctrl+Z restores the whole deleted selection through EditorTransaction");
             Check(TuanConsoleShell.LastEvidenceLine.Contains("outliner="),
                   "evidence data line exposes outliner selection counts");
+
+            // ⑬f r40：W/E/R 模式真参与几何求值，变换/缩放/撤销都是真实顶点变化
+            var d0 = ConsoleTransformGate.Capture(doc, wf);
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.W });   // Select 模式无工具
+            app.Tick(1.0 / 60.0);
+            Check(wf.Mode == EditorMode.Select, "W shortcut switched to Select mode");
+            TuanConsoleShell.LastCommands.TryExecute("Transform.Apply");
+            app.Tick(1.0 / 60.0);
+            var dSel = ConsoleTransformGate.Capture(doc, wf);
+            Check(dSel.Signature == d0.Signature && TuanConsoleShell.LastTransformMessage == "fail-closed",
+                  "Select mode is fail-closed: no geometry changed, no phantom transaction");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.E });   // Move 工具
+            app.Tick(1.0 / 60.0);
+            TuanConsoleShell.LastCommands.TryExecute("Transform.Apply");
+            app.Tick(1.0 / 60.0);
+            var dMove = ConsoleTransformGate.Capture(doc, wf);
+            Check(dMove.GeometryChangedFrom(d0) && dMove.Signature != d0.Signature &&
+                  System.Math.Abs((dMove.CenterX - d0.CenterX) -
+                                  YamaEditor.Workflow.EditorWorkflow.TransformStep) < 1e-6,
+                  "Move tool translated real vertices by the fixed step");
+            Check(System.Math.Abs(dMove.Volume - d0.Volume) < 1e-6 &&
+                  dMove.Triangles == d0.Triangles,
+                  "translation preserved volume and topology (real rigid transform)");
+            Check(TuanConsoleShell.LastDetails != null && TuanConsoleShell.LastDetails.Count == 4 &&
+                  TuanConsoleShell.LastDetails.Items[3].StartsWith("tool=Move"),
+                  "Details panel shows the real tool and transform state");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Z, Control = true });
+            app.Tick(1.0 / 60.0);
+            Check(ConsoleTransformGate.Capture(doc, wf).Signature == d0.Signature,
+                  "Ctrl+Z restored the exact vertex signature (transaction snapshot)");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.R });   // Rotate 工具
+            app.Tick(1.0 / 60.0);
+            TuanConsoleShell.LastCommands.TryExecute("Transform.Apply");
+            app.Tick(1.0 / 60.0);
+            var dRot = ConsoleTransformGate.Capture(doc, wf);
+            Check(dRot.Signature != d0.Signature &&
+                  System.Math.Abs(dRot.Volume - d0.Volume) < 1e-6,
+                  "Rotate tool changed real vertices while preserving volume");
+            TuanConsoleShell.LastCommands.TryExecute("Transform.ScaleUp");
+            app.Tick(1.0 / 60.0);
+            var dScale = ConsoleTransformGate.Capture(doc, wf);
+            double expectedVol = dRot.Volume *
+                System.Math.Pow(YamaEditor.Workflow.EditorWorkflow.TransformScaleFactor, 3.0);
+            Check(System.Math.Abs(dScale.Volume - expectedVol) < 1e-6 &&
+                  dScale.Triangles == d0.Triangles,
+                  "Scale tool changed volume by factor^3 without touching topology");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Z, Control = true });
+            app.Tick(1.0 / 60.0);
+            Check(System.Math.Abs(ConsoleTransformGate.Capture(doc, wf).Volume - dRot.Volume) < 1e-6,
+                  "Ctrl+Z restored the pre-scale volume");
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("transform=scale+"),
+                  "evidence data line exposes the active transform operation");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Z, Control = true });
+            app.Tick(1.0 / 60.0);
+            Check(ConsoleTransformGate.Capture(doc, wf).Signature == d0.Signature,
+                  "final Ctrl+Z returns the document to its original geometry");
 
             // ⑭ UI 帧差分：交互确实改变了界面命令流
             app.Tick(1.0 / 60.0);
