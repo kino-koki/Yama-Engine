@@ -140,8 +140,18 @@ namespace YamaEngine.Tests
             var report = benchmark.Run(new Dictionary<string, double> { ["math/add"] = 1000 });
 
             AssertEqual(1, report.Results.Count, "Benchmark runner should execute registered benchmark.");
+            AssertEqual("math/add", report.Results[0].Name, "Benchmark runner should report registered name.");
             AssertTrue(report.Results[0].Iterations == 5, "Benchmark runner should report measured iteration count.");
-            AssertTrue(report.Results[0].RatioToBaseline < 1.0, "Tiny benchmark should be faster than loose baseline.");
+            // 门禁断言必须是确定性口径，不能把"实测快慢"当回归条件：
+            // 共享 CI runner 上 Stopwatch 抖动会让 averageNs/1000 翻转，造成与改动无关的假红。
+            AssertTrue(report.Results[0].AverageNanoseconds > 0, "Stopwatch should measure positive elapsed time.");
+            double expected = report.Results[0].AverageNanoseconds / 1000.0;
+            AssertTrue(Math.Abs(report.Results[0].RatioToBaseline - expected) < 1e-9,
+                "RatioToBaseline should equal AverageNanoseconds / baseline, independent of machine speed.");
+            // baseline<=0 的 fail-closed 兜底同样是纯逻辑，不依赖计时
+            var guarded = benchmark.Run(new Dictionary<string, double> { ["math/add"] = 0 });
+            AssertEqual(1.0, guarded.Results[0].RatioToBaseline,
+                "Non-positive baseline should fall back to ratio 1 without dividing by zero.");
         }
 
         public static void TestBuildValidationAndCodeHealthDetectActionableIssues()
