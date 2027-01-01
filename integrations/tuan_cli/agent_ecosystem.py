@@ -56,6 +56,8 @@ WORKFLOW_GUIDE = {
     "theme_schemes": ["YamaPaper", "YamaPaperDark"],
     "inspect": {"pick": "Click", "clear": "Viewport.ClearPick",
                 "faces": ["normal", "area", "center"]},
+    "outliner": {"select": "Outliner.SetActive", "delete": "Outliner.DeleteSelected",
+                 "multi_select": "Control+Click", "source": "UIModelDocument.Parts"},
     "panels": ["Outliner", "Details", "Viewport", "Output Log", "Content/Commands", "Status Bar"],
     "layouts": ["Default", "Modeling", "Console"],
     "show_flags": ["Grid", "Axes", "Shaded", "Wireframe"],
@@ -205,6 +207,21 @@ def validate_workflow():
                        "viewport.SelectionChanged =", "pick="):
             if anchor not in sh:
                 bad.append("inspect anchor missing: " + anchor)
+        for anchor in ('commands.Register("' + WORKFLOW_GUIDE["outliner"]["select"] + '"',
+                       'commands.Register("' + WORKFLOW_GUIDE["outliner"]["delete"] + '"',
+                       "outliner.SelectionChanged +=", "SyncOutliner()", "outliner="):
+            if anchor not in sh:
+                bad.append("outliner anchor missing: " + anchor)
+        # Ctrl+click 多选要真能到达 UIListBox：Click 事件必须带修饰键冒泡
+        gesture = os.path.join(ROOT, "YamaUI", "Input", "UIGestureRecognizer.cs")
+        if not os.path.isfile(gesture):
+            bad.append("missing UIGestureRecognizer.cs")
+        else:
+            with open(gesture, "r", encoding="utf-8") as fh:
+                g = fh.read()
+            block = g[g.find('EventName = _clicks >= 2'):]
+            if "Control = e.Control" not in block[:400]:
+                bad.append("Click gesture does not bubble modifier keys")
     return bad
 
 

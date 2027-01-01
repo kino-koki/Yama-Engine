@@ -77,9 +77,11 @@ namespace YamaEditor.TuanConsole
             return JsonSerializer.Serialize(d);
         }
 
-        private static PipeEvent P(string phase, UIPoint p, bool shift = false, string tag = "")
+        private static PipeEvent P(string phase, UIPoint p, bool shift = false,
+            string tag = "", bool control = false)
         {
-            return new PipeEvent { Type = "pointer", Phase = phase, X = p.X, Y = p.Y, Shift = shift, Tag = tag };
+            return new PipeEvent { Type = "pointer", Phase = phase, X = p.X, Y = p.Y,
+                Shift = shift, Control = control, Tag = tag };
         }
 
         /// <summary>用户视角的一整套真实鼠标/键盘操作，不直接调任何 dispatcher / camera 方法。</summary>
@@ -165,6 +167,15 @@ namespace YamaEditor.TuanConsole
             // ── r37：亮/暗令牌层整树切换，最后一帧切回浅色保证报告口径一致 ──
             ev.Add(new PipeEvent { Type = "key", Key = "F10", Tag = "theme-dark" });
             ev.Add(new PipeEvent { Type = "key", Key = "F10", Tag = "theme-light" });
+
+            // ── r39：World Outliner 点选激活件 + Ctrl+click 多选（平台事件路径）──
+            var ol = TuanConsoleShell.LastOutliner;
+            UIPoint Row(int i) => new UIPoint(
+                ol.Bounds.X + 30f, ol.Bounds.Y + ol.ItemHeight * i + ol.ItemHeight * 0.5f);
+            Click(Row(0), "ol-row0", "ol-before");
+            ev.Add(P("move", Row(1), false, "", true));
+            ev.Add(P("down", Row(1), false, "", true));
+            ev.Add(P("up", Row(1), false, "ol-multi", true));
             return ev;
         }
 
@@ -180,6 +191,7 @@ namespace YamaEditor.TuanConsole
             public readonly List<string> Shadings = new List<string>();
             public readonly List<string> Themes = new List<string>();
             public readonly List<int> Picks = new List<int>();
+            public readonly List<string> Outliners = new List<string>();
             public readonly List<Dictionary<string, object>> Frames = new List<Dictionary<string, object>>();
             public readonly List<string> PngPaths = new List<string>();
             public readonly Dictionary<string, byte[]> KeyPixels = new Dictionary<string, byte[]>();
@@ -236,6 +248,10 @@ namespace YamaEditor.TuanConsole
                     s.Themes.Add(TuanConsoleShell.LastTokenScheme + "/" +
                         TuanConsoleShell.LastTheme.Background.ToUint().ToString("X8"));
                     s.Picks.Add(TuanConsoleShell.LastViewport.SelectedTriangle);
+                    var olb = TuanConsoleShell.LastOutliner;
+                    s.Outliners.Add((olb == null ? -1 : olb.SelectedCount) + "/" +
+                        TuanConsoleShell.LastDispatcher.Document.Parts.Count + "/" +
+                        TuanConsoleShell.LastDispatcher.Document.ActiveIndex);
 
                     string png = "";
                     int bytes = 0;
@@ -507,6 +523,27 @@ namespace YamaEditor.TuanConsole
             Check(pickInside.Valid && pickInside.ChangedPixels > 0,
                   "triangle pick repainted pixels inside the viewport only: " + pickInside);
 
+            // ── r39：Outliner 录像序列 + 平台路径 Ctrl+click 多选真实可达 ──
+            bool olSame = a.Outliners.Count == b.Outliners.Count;
+            for (int i = 0; i < a.Outliners.Count && olSame; i++)
+                if (a.Outliners[i] != b.Outliners[i]) olSame = false;
+            Check(olSame, "replay outliner selection sequence identical");
+            string FindOl(string tag)
+            {
+                for (int i = 0; i < events.Count; i++) if (events[i].Tag == tag) return a.Outliners[i];
+                return "";
+            }
+            var olBefore = FindOl("ol-before");
+            var olRow0 = FindOl("ol-row0");
+            var olMulti = FindOl("ol-multi");
+            Check(olBefore.StartsWith("1/") && olRow0.StartsWith("1/") &&
+                  olRow0.EndsWith("/0") && olMulti.StartsWith("2/") && olMulti.EndsWith("/0"),
+                  "platform pointer events activated a part and Ctrl+click multi-selected a second");
+            var olDiff = ConsolePixelGate.Diff(
+                a.KeyPixels["ol-before"], a.KeyPixels["ol-multi"], a.Width, a.Height);
+            Check(olDiff.Valid && olDiff.ChangedPixels > 0,
+                  "outliner activation and multi-select repainted the console surface: " + olDiff);
+
             // 首末帧整体差分包围盒
             var region = ConsolePixelGate.Diff(a.FirstPixels, a.LastPixels, a.Width, a.Height);
             Check(region.Valid && region.ChangedPixels > 0, "pixel diff valid: " + region);
@@ -595,6 +632,12 @@ namespace YamaEditor.TuanConsole
             report["pick_viewport_pixels"] = pickInside.ChangedPixels;
             report["pick_final"] = a.Picks[a.Picks.Count - 1];
             report["pick_inspector"] = TuanConsoleShell.DescribePick(a.Picks[a.Picks.Count - 1]);
+            report["outliner_replay_match"] = olSame;
+            report["outliner_before"] = olBefore;
+            report["outliner_row0"] = olRow0;
+            report["outliner_multi"] = olMulti;
+            report["outliner_pixels"] = olDiff.ChangedPixels;
+            report["outliner_final"] = a.Outliners[a.Outliners.Count - 1];
             report["distinct_pixel_hashes"] = distinct.Count;
             report["command_history"] = a.HistoryCount;
             report["completion"] = a.Completion;

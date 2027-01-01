@@ -38,11 +38,12 @@ namespace YamaEditor.TuanConsole
             app.Tick(1.0 / 60.0);
         }
 
-        private static void Click(UIApp app, UIPoint p, UIPlatformEventAdapter adapter = null)
+        private static void Click(UIApp app, UIPoint p, UIPlatformEventAdapter adapter = null,
+            bool control = false)
         {
             var e = adapter == null
-                ? new UIPointerEventArgs { Position = p, PointerId = 1, Button = 0 }
-                : adapter.ToPointer(p.X, p.Y, 0, false, false, false, false);
+                ? new UIPointerEventArgs { Position = p, PointerId = 1, Button = 0, Control = control }
+                : adapter.ToPointer(p.X, p.Y, 0, false, control, false, false);
             app.Input.PointerMove(e);
             app.Input.PointerDown(e);
             app.Input.PointerUp(e);
@@ -280,8 +281,8 @@ namespace YamaEditor.TuanConsole
 
             // ⑬ r35：证据详情分行 / 折叠 / 布局记忆槽
             var ev = TuanConsoleShell.LastEvidence;
-            Check(ev != null && ev.Count == 11,
-                  "evidence details panel shows one row per observable face (incl. shading/theme/pick)");
+            Check(ev != null && ev.Count == 12,
+                  "evidence details panel shows one row per observable face (incl. shading/theme/pick/outliner)");
             Check(TuanConsoleShell.LastEvidenceLine.Contains("layout_slot=none"),
                   "clean session starts with no layout slot");
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F6 });
@@ -308,7 +309,7 @@ namespace YamaEditor.TuanConsole
                   "F5 collapsed evidence panel through the command registry");
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F5 });
             app.Tick(1.0 / 60.0);
-            Check(TuanConsoleShell.EvidenceVisible && ev.Count == 11,
+            Check(TuanConsoleShell.EvidenceVisible && ev.Count == 12,
                   "F5 re-expanded evidence panel with intact rows");
 
             // ⑬b r36：视口显示档位 / 材质预设真接到渲染器
@@ -431,6 +432,44 @@ namespace YamaEditor.TuanConsole
             app.Tick(1.0 / 60.0);
             Check(TuanConsoleShell.LastEvidenceLine.Contains("pick=-1"),
                   "Clear pick command reaches the evidence data line");
+
+            // ⑬e r39：World Outliner 真实零件 / 激活件 / Ctrl+click 多选删除与撤销
+            var ol = TuanConsoleShell.LastOutliner;
+            var doc = disp.Document;
+            Check(ol != null && ol.Count == doc.Parts.Count && ol.Count >= 2,
+                  "outliner rows mirror the real UIModelDocument parts");
+            Check(ol.Count > 0 && ol.Items[0].Contains("tris="),
+                  "outliner rows carry real TriangleCount values");
+            Check(ol.SelectedIndex == doc.ActiveIndex,
+                  "outliner selection mirrors the active part");
+            int beforeActive = doc.ActiveIndex;
+            int target = beforeActive == 0 ? 1 : 0;
+            UIPoint RowPoint(int i) => new UIPoint(
+                ol.Bounds.X + 30f, ol.Bounds.Y + ol.ItemHeight * i + ol.ItemHeight * 0.5f);
+            Click(app, RowPoint(target), adapter);
+            app.Tick(1.0 / 60.0);
+            Check(doc.ActiveIndex == target && ReferenceEquals(vp.Mesh, doc.Parts[target]),
+                  "clicking an outliner row activates the real part and switches viewport mesh");
+            Check(vp.SelectedTriangle == -1 && TuanConsoleShell.LastPickLabel.Text == "pick=none",
+                  "part switch cleared the stale triangle pick");
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("active=" + target),
+                  "evidence data line reflects the active part");
+            int beforeCount = doc.Parts.Count;
+            int other = (target + 1) % doc.Parts.Count;
+            Click(app, RowPoint(other), adapter, true);   // Ctrl+click → additive multi-select
+            app.Tick(1.0 / 60.0);
+            Check(ol.SelectedCount == 2 && doc.ActiveIndex == target,
+                  "Ctrl+click multi-select works without silently changing the active part");
+            TuanConsoleShell.LastCommands.TryExecute("Outliner.DeleteSelected");
+            app.Tick(1.0 / 60.0);
+            Check(doc.Parts.Count == beforeCount - 2 && ol.Count == doc.Parts.Count,
+                  "Delete selected removes exactly the multi-selected parts and rebuilds rows");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Z, Control = true });
+            app.Tick(1.0 / 60.0);
+            Check(doc.Parts.Count == beforeCount && ol.Count == beforeCount,
+                  "Ctrl+Z restores the whole deleted selection through EditorTransaction");
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("outliner="),
+                  "evidence data line exposes outliner selection counts");
 
             // ⑭ UI 帧差分：交互确实改变了界面命令流
             app.Tick(1.0 / 60.0);
