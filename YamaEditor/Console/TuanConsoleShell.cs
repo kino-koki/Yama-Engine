@@ -23,7 +23,13 @@ namespace YamaEditor.TuanConsole
         public static UITextBox LastInput { get; private set; }
         public static UILabel LastStatus { get; private set; }
         public static UILabel LastTokenStatus { get; private set; }
-        public static UILabel LastEvidence { get; private set; }
+        public static UIListBox LastEvidence { get; private set; }
+        /// <summary>证据单行摘要（数据面）：可视面已拆成 Details 面板的分行列表。</summary>
+        public static string LastEvidenceLine { get; private set; } = "";
+        public static UIPanel LastEvidencePanel { get; private set; }
+        public static UIButton LastEvidenceToggle { get; private set; }
+        public static UILabel LastSlotStatus { get; private set; }
+        public static bool EvidenceVisible { get; private set; } = true;
         public static UIListBox LastActionList { get; private set; }
         public static UIButton LastCopyButton { get; private set; }
         public static UIButton LastResetViewButton { get; private set; }
@@ -61,6 +67,8 @@ namespace YamaEditor.TuanConsole
             LastFrameJson = "";
             LastFrameChanged = false;
             LastResultJson = "";
+            LastEvidenceLine = "";
+            EvidenceVisible = true;
             _frames = 60;
             _app = null; _host = null;
 
@@ -129,13 +137,15 @@ namespace YamaEditor.TuanConsole
                 "Workflow.LayoutDefault", "Workflow.LayoutModeling", "Workflow.LayoutConsole",
                 "Workflow.Undo", "Workflow.Redo", "Workflow.PIE",
                 "Workflow.ToggleGrid", "Workflow.ToggleAxes", "Workflow.ToggleWireframe",
-                "Workflow.DeleteSelected" };
+                "Workflow.DeleteSelected", "Workflow.ToggleEvidence",
+                "Workflow.SaveLayout", "Workflow.RestoreLayout" };
             string[] wfLabels = {
                 "Select (W)", "Move (E)", "Rotate (R)",
                 "Layout: Default (1)", "Layout: Modeling (2)", "Layout: Console (3)",
                 "Undo (Ctrl+Z)", "Redo (Ctrl+Y)", "PIE play/pause (Space)",
                 "Toggle Grid (F2)", "Toggle Axes (F3)", "Toggle Wireframe (F4)",
-                "Delete active (Del)" };
+                "Delete active (Del)", "Toggle Evidence (F5)",
+                "Save Layout (F6)", "Restore Layout (F7)" };
             for (int i = 0; i < wfCmds.Length; i++)
                 menu.Items[3].Children.Add(new UIMenuItem(wfLabels[i], Run(wfCmds[i])));
             UIDockLayout.SetDock(menu, UIDock.Top);
@@ -176,9 +186,11 @@ namespace YamaEditor.TuanConsole
             { Theme = theme, Height = WebDesignTokens.S7 };
             statusBar.Padding = new UIThickness(WebDesignTokens.S2, WebDesignTokens.SpHair, WebDesignTokens.S2, WebDesignTokens.SpHair);
             var status = new UILabel("ready") { Theme = theme };
-            var evidence = new UILabel("frame=none") { Theme = theme };
+            // 状态栏只留三段紧凑摘要；长证据串收进右栏 Details 面板（r35）
+            var slotStatus = new UILabel("layout slot: none") { Theme = theme };
             var envStatus = new UILabel(CredentialStatus()) { Theme = theme };
-            statusBar.Add(status); statusBar.Add(evidence); statusBar.Add(envStatus);
+            statusBar.Add(status); statusBar.Add(slotStatus); statusBar.Add(envStatus);
+            LastSlotStatus = slotStatus;
             UIDockLayout.SetDock(statusBar, UIDock.Bottom);
             root.Add(statusBar);
 
@@ -220,9 +232,23 @@ namespace YamaEditor.TuanConsole
             var right = new UIPanel { Theme = theme, Width = WebDesignTokens.DockW };
             right.Padding = new UIThickness(WebDesignTokens.S2);
             right.Add(new UILabel("Engine output") { Theme = theme, Bold = true });
-            var output = new UIListBox { Theme = theme, Height = 420f, Name = "output", ItemHeight = 20f };
+            var output = new UIListBox { Theme = theme, Height = 320f, Name = "output", ItemHeight = 20f };
             right.Add(output);
             right.Add(new UILabel("read_only=true | fail-closed") { Theme = theme });
+
+            // r35：证据条不再挤在状态栏，改成分行 Details 面板，可 F5 折叠。
+            // 每行一个可观察面，避免长串把状态栏压成不可读的一坨。
+            var evidencePanel = new UIPanel { Theme = theme };
+            evidencePanel.Padding = new UIThickness(WebDesignTokens.S2);
+            evidencePanel.Add(new UILabel("Evidence details") { Theme = theme, Bold = true });
+            var evidenceToggle = new UIButton("Hide evidence (F5)") { Theme = theme, Width = 200f };
+            evidencePanel.Add(evidenceToggle);
+            var evidence = new UIListBox { Theme = theme, Height = 140f,
+                Name = "evidence", ItemHeight = 20f };
+            evidencePanel.Add(evidence);
+            right.Add(evidencePanel);
+            LastEvidencePanel = evidencePanel;
+            LastEvidenceToggle = evidenceToggle;
             UIDockLayout.SetDock(right, UIDock.Right);
             root.Add(right);
 
@@ -273,6 +299,7 @@ namespace YamaEditor.TuanConsole
             Action showWf = () =>
             {
                 status.Text = workflow.Describe();
+                slotStatus.Text = "layout slot: " + (workflow.HasLayoutSlot ? "saved" : "none");
                 Log(output, "workflow: " + workflow.Describe());
                 RefreshEvidence();
             };
@@ -310,11 +337,39 @@ namespace YamaEditor.TuanConsole
                     doc.ActiveIndex = Math.Max(0, Math.Min(doc.ActiveIndex, doc.Parts.Count - 1));
                     syncMesh(); showWf();
                 });
+            // r35：证据详情折叠 / 布局记忆槽，全部走同一注册表，菜单与快捷键同源
+            commands.Register("Workflow.ToggleEvidence", new UIKeyEventArgs { Key = UIKey.F5 },
+                () =>
+                {
+                    EvidenceVisible = !EvidenceVisible;
+                    evidencePanel.Visibility = EvidenceVisible ? UIVisibility.Visible : UIVisibility.Collapsed;
+                    evidenceToggle.Text = EvidenceVisible ? "Hide evidence (F5)" : "Show evidence (F5)";
+                    status.Text = "evidence=" + (EvidenceVisible ? "shown" : "hidden") + " | " + workflow.Describe();
+                    RefreshEvidence();
+                });
+            commands.Register("Workflow.SaveLayout", new UIKeyEventArgs { Key = UIKey.F6 },
+                () =>
+                {
+                    workflow.SaveLayout();
+                    slotStatus.Text = "layout slot: saved";
+                    status.Text = "layout saved | " + workflow.Describe();
+                    RefreshEvidence();
+                });
+            commands.Register("Workflow.RestoreLayout", new UIKeyEventArgs { Key = UIKey.F7 },
+                () =>
+                {
+                    bool ok = workflow.RestoreLayout();
+                    if (ok) { applyLayout(); applyFlags(); }
+                    slotStatus.Text = "layout slot: " + (workflow.HasLayoutSlot ? "saved" : "none");
+                    status.Text = "layout " + (ok ? "restored" : "restore: no slot") + " | " + workflow.Describe();
+                    RefreshEvidence();
+                });
             applyFlags();
 
             run.Command += () => commands.TryExecute("Console.RunInput");
             copy.Command += () => commands.TryExecute("Console.CopyJson");
             resetView.Command += () => commands.TryExecute("Console.ResetView");
+            evidenceToggle.Command += () => commands.TryExecute("Workflow.ToggleEvidence");
             outputClear = () => { output.ClearItems(); status.Text = "output cleared"; };
             clear.Command += () => outputClear();
             input.TextChanged += t => tokenLabel.Text = "tok: [" + string.Join(" ", (t ?? "").Split(' ')) + "]";
@@ -482,17 +537,30 @@ namespace YamaEditor.TuanConsole
             if (LastFrameJson.Length > 0)
                 LastFrameChanged = UIFrameReplay.Diff(LastFrameJson, json).Changed;
             LastFrameJson = json;
+            // 数据面：完整单行摘要，供自检 / 报告 / 录像取证（不进界面可见串）
+            // 可视面：每行一个可观察面，按 Details 面板宽度裁字避免越界绘制。
+            var parts = new string[] {
+                "frame_changed=" + LastFrameChanged,
+                "ui_commands=" + list.Count,
+                "dispatch=" + LastDispatcher.DispatchCount,
+                "tick=" + LastDispatcher.Pipeline.Tick,
+                "cam=" + ConsoleCameraGate.Capture(LastViewport).Describe(),
+                "model=" + ConsoleModelGate.Capture(LastDispatcher.Document, LastViewport).Describe(),
+                "wf=" + (LastWorkflow == null ? "-" :
+                    EditorWorkflow.ModeNames[(int)LastWorkflow.Mode] + "/" +
+                    EditorWorkflow.LayoutNames[LastWorkflow.Layout] + "/" + LastWorkflow.UndoDepth),
+                "layout_slot=" + (LastWorkflow != null && LastWorkflow.HasLayoutSlot ? "saved" : "none")
+            };
+            LastEvidenceLine = string.Join(" | ", parts);
             if (LastEvidence != null)
-                LastEvidence.Text = "frame_changed=" + LastFrameChanged +
-                                    " | ui_commands=" + list.Count +
-                                    " | dispatch=" + LastDispatcher.DispatchCount +
-                                    " | tick=" + LastDispatcher.Pipeline.Tick +
-                                    " | cam=" + ConsoleCameraGate.Capture(LastViewport).Describe() +
-                                    " | model=" + ConsoleModelGate.Capture(LastDispatcher.Document, LastViewport).Describe() +
-                                    " | wf=" + (LastWorkflow == null ? "-" :
-                                        EditorWorkflow.ModeNames[(int)LastWorkflow.Mode] + "/" +
-                                        EditorWorkflow.LayoutNames[LastWorkflow.Layout] +
-                                        "/" + LastWorkflow.UndoDepth);
+            {
+                LastEvidence.ClearItems();
+                foreach (var p in parts)
+                    LastEvidence.AddItem(p.Length > 44 ? p.Substring(0, 44) : p);
+            }
+            if (LastSlotStatus != null)
+                LastSlotStatus.Text = "layout slot: " +
+                    (LastWorkflow != null && LastWorkflow.HasLayoutSlot ? "saved" : "none");
         }
 
         /// <summary>日志可读面：契约路径只显示文件名；数据面仍是完整路径。</summary>

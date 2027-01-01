@@ -49,7 +49,8 @@ namespace YamaEditor.Workflow
         public static readonly string[] ModeKeys = { "W", "E", "R" };
         public static readonly string[] ModeNames = { "Select", "Move", "Rotate" };
         public static readonly string[] ShortcutKeys = {
-            "Ctrl+Z", "Ctrl+Y", "Ctrl+S", "F", "Space", "Delete", "F1", "Tab"
+            "Ctrl+Z", "Ctrl+Y", "Ctrl+S", "F", "Space", "Delete", "F1", "Tab",
+            "F5", "F6", "F7"
         };
         /// <summary>布局预设对应的左栏宽度；Default/Console 直接取 Workbench 的
         /// --sidebar-w / --dock-w，Modeling 用紧凑档给视口让位。与 TUI 的 leftW 同口径。</summary>
@@ -59,6 +60,32 @@ namespace YamaEditor.Workflow
         private readonly List<EditorTransaction> _undo = new List<EditorTransaction>();
         private readonly List<EditorTransaction> _redo = new List<EditorTransaction>();
         private const int Capacity = 32;
+
+        // ── 布局记忆槽（UE 编辑器 Save/Restore Layout 惯例）──
+        // 纯内存、不落盘：Build() 每次新建实例即干净会话，录像双跑不会被外部状态污染。
+        // 只保存"视图状态"，不碰事务栈与 PIE，避免与可观察证据耦合。
+        private bool _hasSlot;
+        private int _slotMode, _slotLayout, _slotFocus;
+        private bool _slotGrid, _slotAxes, _slotShaded, _slotWireframe;
+        public bool HasLayoutSlot => _hasSlot;
+
+        public void SaveLayout()
+        {
+            _slotMode = (int)Mode; _slotLayout = Layout; _slotFocus = Focus;
+            _slotGrid = Grid; _slotAxes = Axes; _slotShaded = Shaded; _slotWireframe = Wireframe;
+            _hasSlot = true;
+        }
+
+        /// <summary>恢复视图状态；无槽时 fail-closed 返回 false，不猜默认布局。</summary>
+        public bool RestoreLayout()
+        {
+            if (!_hasSlot) return false;
+            Mode = (EditorMode)_slotMode;
+            Layout = Math.Max(0, Math.Min(_slotLayout, LayoutNames.Length - 1));
+            Focus = Math.Max(0, Math.Min(_slotFocus, PanelNames.Length - 1));
+            Grid = _slotGrid; Axes = _slotAxes; Shaded = _slotShaded; Wireframe = _slotWireframe;
+            return true;
+        }
 
         public int UndoDepth => _undo.Count;
         public int RedoDepth => _redo.Count;
@@ -116,6 +143,7 @@ namespace YamaEditor.Workflow
             d["play_ticks"] = PlayTicks;
             d["grid"] = Grid; d["axes"] = Axes; d["shaded"] = Shaded; d["wireframe"] = Wireframe;
             d["undo_depth"] = UndoDepth; d["redo_depth"] = RedoDepth;
+            d["layout_slot"] = _hasSlot ? "saved" : "none";
             d["mode_keys"] = ModeKeys;
             d["shortcuts"] = ShortcutKeys;
             d["panels"] = PanelNames;

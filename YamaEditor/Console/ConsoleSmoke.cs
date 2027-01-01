@@ -186,7 +186,7 @@ namespace YamaEditor.TuanConsole
             app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.Tab });
             Check(app.Focus.Focused != null && app.Focus.Focused.Focusable,
                   "Tab moved focus through YamaUI focus chain");
-            Check(TuanConsoleShell.LastEvidence.Text.Contains("frame_changed="),
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("frame_changed="),
                   "interaction evidence label reflects frame diff");
 
             // ⑩ 3D 视口真实交互：Drag → Orbit / Shift+Drag → Pan / Wheel → Zoom / F → 复位
@@ -228,7 +228,7 @@ namespace YamaEditor.TuanConsole
             Check(docAfter.Parts == docBefore.Parts + 1 && docAfter.Revision > docBefore.Revision,
                   "menu command reached UIModelDocument: " + docAfter.Describe());
             Check(docAfter.Watertight && docAfter.TriangleCount > 0, "added primitive is a valid solid");
-            Check(TuanConsoleShell.LastEvidence.Text.Contains("model="),
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("model="),
                   "interaction evidence label reflects model document");
             Click(app, menu.HeaderPoint(2));
             Click(app, menu.ChildPoint(2, 0));   // parity → read_contract
@@ -274,10 +274,43 @@ namespace YamaEditor.TuanConsole
             app.Tick(1.0 / 60.0);
             Check(disp.Document.Parts.Count == partsBefore + 1,
                   "Ctrl+Y redid the structural edit");
-            Check(TuanConsoleShell.LastEvidence.Text.Contains("wf="),
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("wf="),
                   "interaction evidence label reflects shared workflow state");
 
-            // ⑬ UI 帧差分：交互确实改变了界面命令流
+            // ⑬ r35：证据详情分行 / 折叠 / 布局记忆槽
+            var ev = TuanConsoleShell.LastEvidence;
+            Check(ev != null && ev.Count == 8,
+                  "evidence details panel shows one row per observable face");
+            Check(TuanConsoleShell.LastEvidenceLine.Contains("layout_slot=none"),
+                  "clean session starts with no layout slot");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F6 });
+            app.Tick(1.0 / 60.0);
+            Check(wf.HasLayoutSlot && TuanConsoleShell.LastSlotStatus.Text.Contains("saved"),
+                  "F6 saved view state into the in-memory layout slot");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.D3 });
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F3 });
+            app.Tick(1.0 / 60.0);
+            Check(wf.Layout == 2 && !wf.Axes, "layout/flags changed after saving slot");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F7 });
+            app.Tick(1.0 / 60.0);
+            Check(wf.Layout == 1 && wf.Axes && !wf.Grid && wf.Mode == EditorMode.Move,
+                  "F7 restored view state from slot (not a guessed default)");
+            Check(Math.Abs(TuanConsoleShell.LastLeftPanel.Width -
+                  EditorWorkflow.LayoutLeftWidths[1]) < 0.01f &&
+                  vp.Renderer.ShowAxes && !vp.Renderer.ShowGrid,
+                  "restored layout/flags reached real panels and viewport renderer");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F5 });
+            app.Tick(1.0 / 60.0);
+            Check(!TuanConsoleShell.EvidenceVisible &&
+                  TuanConsoleShell.LastEvidencePanel.Visibility == UIVisibility.Collapsed &&
+                  TuanConsoleShell.LastEvidenceToggle.Text.Contains("Show"),
+                  "F5 collapsed evidence panel through the command registry");
+            app.Input.KeyDown(new UIKeyEventArgs { Key = UIKey.F5 });
+            app.Tick(1.0 / 60.0);
+            Check(TuanConsoleShell.EvidenceVisible && ev.Count == 8,
+                  "F5 re-expanded evidence panel with intact rows");
+
+            // ⑭ UI 帧差分：交互确实改变了界面命令流
             app.Tick(1.0 / 60.0);
             string frameAfter = UIFrameReplay.Capture(app.RecordOnly(host.ClientSize));
             var diff = UIFrameReplay.Diff(frameBefore, frameAfter);

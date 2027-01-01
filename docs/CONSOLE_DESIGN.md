@@ -193,3 +193,17 @@ F1 补全、Up/Down 历史与输出行回填。
 **Agent 生态**：`mcp_server.py` 新增 `yama://design-tokens` 资源；`agent_ecosystem.validate_design_tokens()` 锁 18 个关键 token 与上游一致，`yama://workflow` 仍与共享 `EditorWorkflow.cs` 同源。
 
 **门禁**：`sync_web_tokens.py --check`（快照/C#）、TUI `token_parity_ok` + `token_scheme` + truecolor SGR 断言、GUI `ConsoleSmoke` 的 `--send`/`--canvas` 色值断言、`console-live` 报告的 `token_scheme`/`token_send` 断言、MCP unittest 的令牌资源用例。任何一处把颜色改回近似值都会红。
+
+## 操作手感续：证据详情面板与布局记忆（r35）
+
+**问题**：r31 之后状态栏被 `frame_changed / ui_commands / cam / model / wf` 的长证据串挤爆，读起来像一坨调试日志；UE 编辑器里这类可观察面应落在 Details / Output Log 一类的面板里，而不是状态条。
+
+**证据详情面板**：右栏新增 `Evidence details` 面板，`UIListBox` 每个可观察面一行（`frame_changed` / `ui_commands` / `dispatch` / `tick` / `cam` / `model` / `wf` / `layout_slot` 共 8 行），显示层按面板宽度裁字避免越界绘制；完整单行摘要保留在 `LastEvidenceLine` 数据面，供自检、报告与录像取证使用——显示与数据分开，不牺牲可验证性。`F5` 走 `UICommandRegistry` 折叠/展开（`UIVisibility.Collapsed` 会让 `UIStackLayout` 真正回收占位），按钮文字在 `Hide evidence` / `Show evidence` 间切换。
+
+**布局记忆槽**：`EditorWorkflow.SaveLayout()` / `RestoreLayout()` 把模式、布局预设、焦点面板与四项显示标志存进**内存槽**，对应 `F6` / `F7` 与 Workflow 菜单项。无槽时恢复命令 fail-closed 返回 false，不猜默认布局。刻意不落盘、不碰事务栈与 PIE：每次 `Build()` 都是干净会话，录像双跑不受外部状态污染，这与 r26「实测耗时不进界面显示」是同一条确定性原则。恢复后 `applyLayout()` / `applyFlags()` 会把状态真正推到左栏宽度和视口渲染器，不是只改状态字段。
+
+**状态栏**：只留三段紧凑摘要（`workflow.Describe()` / `layout slot: saved|none` / 凭证与 read_only 口径），长串全部移出。
+
+**三端同源**：`EditorWorkflow.ShortcutKeys` 扩到 11 项（新增 F5/F6/F7），MCP `WORKFLOW_GUIDE["shortcuts"]` 同步登记三条真实命令名，`validate_workflow()` 继续逐项比对；Agent 侧因此能读到新工作流，不只是 UI 上多了几个按钮。
+
+**门禁**：`ConsoleSmoke` 断言 8 行证据、干净会话无槽、F6 保存→D3/F3 改动→F7 恢复到真实面板与渲染器、F5 折叠/展开且行不丢；`console-live` 报告新增 `evidence_rows` / `evidence_visible` / `layout_slot`，CI 断言 8 行 / 可见 / 无槽。品牌守卫与令牌守卫继续覆盖新增报告字段。
