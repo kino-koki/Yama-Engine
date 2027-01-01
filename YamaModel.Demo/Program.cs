@@ -21,6 +21,34 @@ namespace YamaModel.Demo
         public static int Main(string[] args)
         {
             System.Console.WriteLine("=== YamaModel self-check ===");
+            {
+                // 临时前置诊断：CI 注解截断，把 Round13 子检查结果放到最前面。
+                var mn = new YMVector3(-2,-2,-2); var mx = new YMVector3(2,2,2);
+                YMSdf.Field dirty = p =>
+                {
+                    if (p.X > 0.3 && p.Y > 0.3) return double.NaN;
+                    if (p.X < -0.7) return double.PositiveInfinity;
+                    if (p.Y < -0.9) return double.NegativeInfinity;
+                    return p.Length - 0.8;
+                };
+                var dm = YMSurfaceNets.Generate(dirty, new YMVector3(-1.5,-1.5,-1.5), new YMVector3(1.5,1.5,1.5), 20);
+                var dr = YMValidator.Validate(dm);
+                bool fin = true;
+                foreach (var v in dm.Vertices)
+                    if (double.IsNaN(v.X) || double.IsInfinity(v.X) ||
+                        double.IsNaN(v.Y) || double.IsInfinity(v.Y) ||
+                        double.IsNaN(v.Z) || double.IsInfinity(v.Z)) { fin = false; break; }
+                System.Console.WriteLine("DIAG43 finite=" + fin + " wt=" + dr.IsWatertight +
+                    " flipped=" + dr.FlippedPairs + " boundary=" + dr.BoundaryEdges + " vol=" + dm.Volume().ToString("0.###"));
+                var cav = YMSdfExpr.ToMesh("-sphere(0.6) & box(1.2,1.2,1.2)", mn, mx, 24);
+                var cr2 = YMValidator.Validate(cav);
+                System.Console.WriteLine("DIAG44 comps=" + YMAnalysis.Analyze(cav).Components +
+                    " flipped=" + cr2.FlippedPairs + " wt=" + cr2.IsWatertight);
+                var mesh2 = YMSdfExpr.ToMesh("sphere(1) - cylinder(0.35,3)", mn, mx, 24);
+                var obs2 = YMSdfReport.Build("sphere(1) - cylinder(0.35,3)", mesh2, mn, mx, 24);
+                System.Console.WriteLine("DIAG42 load=" + YMSdfReport.TryLoad(YMSdfReport.ToJson(obs2), out _) +
+                    " prims=" + obs2.primitives + " mfp=" + obs2.meshFingerprint.Substring(0,8));
+            }
             Round5(args);
             Round7();
             Round8();
