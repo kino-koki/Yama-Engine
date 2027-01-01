@@ -301,6 +301,55 @@ jobs:
             $r.camera_orbit, $r.camera_pan, $r.camera_zoom, $r.camera_reset, $r.camera_triangles, `
             $r.viewport_diff.inside.changed_pixels, $r.viewport_diff.outside.changed_pixels)
           Write-Host "Console live platform-event artifacts verified"
+      - name: Yama TUI terminal workbench (regression gate)
+        shell: pwsh
+        run: |
+          $out = & dotnet run --project YamaTui/YamaTui.csproj -c Debug -- selftest 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) {
+            $msg = ($out -replace "`r?`n", " ").Trim()
+            if ($msg.Length -gt 1200) { $msg = $msg.Substring(0, 1200) }
+            Write-Host "::error file=YamaTui/Program.cs,line=1::Yama TUI selftest failed ($LASTEXITCODE) :: $msg"
+            exit 1
+          }
+          foreach ($line in ($out -split "`r?`n")) {
+            if ($line -match '\[FAIL\]') {
+              $clean = ($line -replace '::', ' -').Trim()
+              Write-Host "::error file=YamaTui/Program.cs,line=1::$clean"
+            }
+          }
+          foreach ($f in @('yama_tui_events.jsonl', 'yama_tui_frames.jsonl', 'yama_tui.json')) {
+            if (-not (Test-Path $f)) {
+              Write-Host "::error file=YamaTui/Program.cs,line=1::TUI artifact missing: $f"
+              exit 1
+            }
+          }
+          $r = Get-Content yama_tui.json -Raw | ConvertFrom-Json
+          if (-not $r.replay_hash_match -or -not $r.ansi_valid -or -not $r.first_frame_changed -or
+              -not $r.workflow_state.parity_ok) {
+            Write-Host "::error file=YamaTui/Program.cs,line=1::TUI determinism/parity gate failed"
+            exit 1
+          }
+          if ($r.events -lt 20 -or $r.frames -lt 20 -or $r.workflow_state.parity_tools -ne 13) {
+            Write-Host "::error file=YamaTui/Program.cs,line=1::TUI tape/parity count gate failed"
+            exit 1
+          }
+          Write-Host ("Yama TUI gate: events={0} frames={1} replay={2} parity={3} mode={4}" -f `
+            $r.events, $r.frames, $r.replay_hash_match, $r.workflow_state.parity_ok, $r.workflow_state.mode)
+      - name: MCP Agent ecosystem (resources/prompts, regression gate)
+        shell: pwsh
+        run: |
+          python3 -m unittest discover -s integrations/tuan_cli/tests -p 'test_*.py' -v
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::error file=integrations/tuan_cli/mcp_server.py,line=1::MCP Agent ecosystem unittest failed"
+            exit 1
+          }
+          python3 integrations/tuan_cli/agent_ecosystem.py
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::error file=integrations/tuan_cli/agent_ecosystem.py,line=1::Agent client profile validation failed"
+            exit 1
+          }
+          Write-Host "MCP Agent ecosystem gate verified"
       - name: Yama Console live diagnostics (always)
         if: always()
         shell: pwsh

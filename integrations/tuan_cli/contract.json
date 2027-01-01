@@ -57,11 +57,13 @@
     "hooks/yama_hooks.yaml",
     "hooks/yama_gate.py",
     "mcp_server.py",
+    "agent_ecosystem.py",
     "subcommand.py",
     "yama_bridge.py",
     "yama_actions.json",
     "yama_cli.py",
-    "tests/test_tuan_integration.py"
+    "tests/test_tuan_integration.py",
+    "tests/test_agent_ecosystem.py"
   ],
   "codeoss_minimal": {
     "profile": "web-only-minimal",
