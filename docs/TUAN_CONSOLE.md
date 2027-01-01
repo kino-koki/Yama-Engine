@@ -80,5 +80,33 @@ Enter 执行 —— 界面上的每个可见操作都有对应的引擎调用链
 8. 交互前后 UI 帧差分 `Changed=true`、帧回放字节一致；
 9. 产出 4 个文件，并由 CI 门禁逐项断言存在。
 
+## 平台宿主接线（r25）
+
+r23/r24 的交互证据仍来自无头自检与 PPM 离屏出图。r25 把 `IUIWindowHost`
+那句「平台层各自实现即可」补成可复用的一半：
+
+- **`PipeWindowHost`**：实现 `IUIWindowHost` 的平台桥接宿主。外部窗口层
+  （SDL / GLFW / Win32 / macOS / 浏览器）把原始事件写成 `PipeEvent` 喂进来，
+  由 `UIPlatformEventAdapter` 翻译成 `UIPointerEventArgs` / `UIKeyEventArgs` /
+  `UITextEventArgs` / `UIWheelEventArgs`，再进 `UIInputRouter`。每帧 `UIApp.Tick`
+  之后从 `UISoftwareBackend.Pixels` 取 RGBA8，用纯托管 `PngCodec` 出标准 PNG，
+  并计算 FNV-1a 采样像素哈希。框架仍零 NuGet、零 P/Invoke、零窗口库引用。
+- **事件协议（JSONL，一行一个）**：
+  `{"type":"pointer","phase":"down|up|move","x":..,"y":..}`、
+  `{"type":"key","char":"\r"}`、`{"type":"text","text":"snapshot"}`、
+  `{"type":"wheel","x":..,"y":..,"dy":1}`、`{"type":"idle","dt":0.5}`。
+  未识别类型 fail-closed 计数，不吞异常。
+- **`console-live`**：`dotnet run --project YamaEditor -- console-live --demo`
+  先生成一份事件脚本再按同一份 JSONL 读回执行（自测 Parse 往返）；
+  `--events <file>` 可由外部窗口层实时喂入。逐事件渲染一帧、导出一帧 PNG，
+  汇总成 `yama_console_live.json`（帧号 / 事件 / dispatch / tick / 像素哈希 /
+  PNG 字节 / 剪贴板长度）。
+- **验收**：三平台 CI 门禁断言事件全部被适配器接受、dispatch 增长、
+  物理 tick 变化、**像素哈希出现 ≥2 种**（界面真的随交互变）、每一帧 PNG
+  都能读回校验签名与 IHDR 尺寸、剪贴板收到结果、最终帧命令流回放字节一致。
+
+平台层接法：把 stdout/文件里的 PNG 或 RGBA8 贴到窗口纹理，把窗口原始事件
+按上述协议写回即可 —— 这一步不需要改 YamaUI 框架本身。
+
 凭证口径与 Tuan CLI 一致：`read_only` + fail-closed，状态栏只显示环境变量是否
 存在，绝不显示 token 明文。

@@ -16,6 +16,12 @@ namespace YamaEditor
         {
             if (args.Length > 0 && args[0].Equals("console", StringComparison.OrdinalIgnoreCase))
                 return YamaEditor.TuanConsole.ConsoleSmoke.Run();
+            if (args.Length > 0 && args[0].Equals("console-live", StringComparison.OrdinalIgnoreCase))
+            {
+                var rest = new string[args.Length - 1];
+                System.Array.Copy(args, 1, rest, 0, rest.Length);
+                return YamaEditor.TuanConsole.ConsoleLiveRunner.Run(rest);
+            }
 
             var host = new UIHeadlessHost { ClientSize = new UISize(1280f, 800f) };
             var app = new UIApp(EditorShell.Build(host), host);
