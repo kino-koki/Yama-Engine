@@ -13,10 +13,12 @@
 | `YamaVulkanSandbox/Shaders/Tri.vert.hlsl` / `Tri.frag.hlsl` | 三角形着色器源码 |
 | `YamaEditor/Controls/TriangleRenderer.cs` | 编辑器视口的三角形渲染器，**内嵌预编译 SPIR-V 字节码**（`VertexShaderSPIRV` / `FragmentShaderSPIRV`），`RHIBuffer` + `RHIPipelineState` + `RHIRootSignature` 走引擎 RHI/Vulkan 后端 |
 | `docs/PHASE1_GPU_VALIDATION_GUIDE.md` §4 | 静态诊断结论：渲染驱动闭环 ✅ 已接通（`EngineApplication` 主循环 Reset→RenderScene→粒子→UI→Execute→Present），PSO 绑定防御完整 |
-| `docs/website/status.html` | 多处明文「基础渲染闭环已真机验证」（meta description、正文、roadmap 卡片） |
+| `README.md`「当前状态」段 | 明文「基础渲染闭环已真机验证：Vulkan 1.4 彩色三角形（交换链、管线、PSO、顶点缓冲、绘制、呈现、FPS 帧循环）」 |
 
 也就是说：交换链、管线、PSO、顶点缓冲、绘制命令、呈现与 FPS 帧循环，**都在真实 GPU 上跑通过并出图**。
 README 原有的「基础渲染闭环已在真机验证」是准确口径，此前不该被新台账覆盖成"从未实测"。
+
+**时间线（2027-01-01 补登记）**：三角形真机出图约在 2026-11 初（建仓后不久）即完成，属既成事实；本台账 2026-12-31 才把口径从"L4 归档缺口"误写回"GPU 从未实测"纠偏，2027-01-01 再统一清理 `ARCHITECTURE.md` 等 11-01 版滞后文档中的"编译层面已闭环 / 运行验证待真实 GPU 环境 / 未接入真实 GPU 管线实测"表述。两者之间的落差是**文档更新滞后**，不是验证发生的时间；此前引用的 `docs/website/status.html` 在 `main` 分支不存在，已改指向 `README.md` 当前状态段。
 
 ## 2. 真正剩余的缺口（与"GPU 是否跑过"无关）
 

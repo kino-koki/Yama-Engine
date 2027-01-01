@@ -2,10 +2,11 @@
 
 > **重要**：本文件中的规模与状态数据已于 2026-11-01 依据真实 `dotnet build` 结果修订。
 > 先前版本声称的"568K 行 / 759 文件 / 52 模块 / 全部编译通过 / 生产级"与真实编译结果不符，已更正；当前全部托管项目 **0 错误**。
+> **状态口径补订正（2027-01-01）**：Vulkan 1.4 彩色三角形的基础渲染闭环约在 2026-11 初即已在真机 GPU 上跑通并出图，本文件 11-01 版仍以"编译层面已闭环 / 运行验证待真实 GPU 环境"描述，属于文档滞后而非事实缺失；现按 [`docs/GPU_RENDERING_STATUS.md`](docs/GPU_RENDERING_STATUS.md) 与 [`docs/PIPELINE_WIRING.md`](docs/PIPELINE_WIRING.md) 统一订正。规模数据仍以 2026-11 实测为准。
 
 ## 系统总览
 
-yama引擎采用分层架构，从底层 RHI 到上层编辑器。**全部托管项目当前以 0 错误通过编译（2026-11-01 实测）**。
+yama引擎采用分层架构，从底层 RHI 到上层编辑器。**全部托管项目当前以 0 错误通过编译（2026-11-01 实测）**。下图为 2026-11 历史架构示意（WinUI 3 / ImGui 外壳）；当前编辑器外壳为自研 `YamaUI`，见「关键设计决策 §2」。
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -46,7 +47,7 @@ yama引擎采用分层架构，从底层 RHI 到上层编辑器。**全部托管
 | `YamaRuntime` / `BlenderBridge` / `YamaCel2DSandbox` / `YamaVulkanSandbox` | **通过**：0 错误 |
 | `YamaEngineBridge` (C++ vcxproj) | 需 Visual Studio MSBuild（`dotnet CLI` 无法导入 `Microsoft.Cpp.Default.props`，环境限制） |
 
-> 编译层面已闭环；基础渲染闭环已在真机验证（docs/PHASE1_GPU_VALIDATION_GUIDE.md），P0 崩溃防御已落地。仍待确认的是 ReSTIR/SVGF/PathTracer 未接入主管线、编辑器接线未经真机核验、无公开性能数据——编译通过 ≠ 接线完整。
+> **基础渲染闭环已真机验证**：Vulkan 1.4 彩色三角形（交换链、管线、PSO、顶点缓冲、绘制、呈现、FPS 帧循环）约 2026-11 初即在真实 GPU 上出图，证据台账见 [`docs/GPU_RENDERING_STATUS.md`](docs/GPU_RENDERING_STATUS.md)，P0 崩溃防御已落地。ReSTIR / SVGF / PathTracer 已进 `SceneRendererReal.RenderScene` 主循环（**L3 in_render_loop**），当前差距是 L4 GPU command-list 级集成与真机出图/帧时间基线证据包，不是"未接入主管线"（见 [`docs/PIPELINE_WIRING.md`](docs/PIPELINE_WIRING.md)）。仍待办：编辑器 UI 层的真机运行核验、0xC0000005 描述符/同步路径根因、公开性能数据。
 
 ## 真实规模（实测）
 
@@ -66,13 +67,13 @@ yama引擎采用分层架构，从底层 RHI 到上层编辑器。**全部托管
 | 子系统 | 真实状态 |
 |--------|------|
 | SceneRendererReal | 真实 DrawIndexedInstanced + PBR + 阴影 + 骨骼蒙皮；Rendering 目录 **0 文件含编译错误** |
-| MicroCluster | 虚拟几何（簇化 + LOD + 量化），算法原型 |
-| PathTracer | BVH/NEE/MIS/ReSTIR/SVGF，算法原型（HLSL 存在） |
+| MicroCluster | 虚拟几何（簇化 + LOD + 量化），CPU 剔除 + GPU pass 录制已落地，缺画面质量/性能公开数据 |
+| ReSTIR / SVGF | 已进 `RenderScene` 主循环（L3），数组进/数组出的 CPU 桥接链路，缺 L4 GPU command-list 集成 |
 | ShadowSystem | 级联阴影 |
 | TSR | 时序超分辨率 |
 | FoliageRenderingSystem | 植被渲染 |
 
-> **注意**：Rendering 编译通过（0 错误）；高级特性（MicroCluster/ProbeField/ReSTIR/SVGF）多为"算法原型"，未接入真实 GPU 管线实测。
+> **注意**：Rendering 编译通过（0 错误）；基础渲染闭环（彩色三角形）已真机出图。高级特性中 ReSTIR / SVGF / PathTracer 为 L3 主循环接线、MicroCluster 已落地 CPU 剔除 + GPU pass 录制，**尚缺的是 L4 GPU command-list 级集成、真机高级光照出图与帧时间基线**，而非"GPU 从未实测"。ProbeField 等仍为算法原型。
 
 ### 物理系统 (Physics · 82 文件)
 
@@ -96,7 +97,7 @@ yama引擎采用分层架构，从底层 RHI 到上层编辑器。**全部托管
 
 #### 一体化工作流 (UnifiedEditorModeSystem)
 
-5 种模式按 `1-5` 键切换（场景/地形/建模/代码/测试）—— 代码存在，编辑器工程编译通过；运行验证待真实 GPU 环境。
+5 种模式按 `1-5` 键切换（场景/地形/建模/代码/测试）—— 代码存在，编辑器工程编译通过；编辑器 UI 层的真机运行核验待补（此项与 GPU 基础渲染闭环已真机验证不冲突，后者见 `docs/GPU_RENDERING_STATUS.md`）。
 
 ### AI 系统 (AI · 35 文件)
 
@@ -137,7 +138,7 @@ YamaEditor.sln
 └── YamaEngine.Rust (Cargo)
 ```
 
-## 关键设计决策（设计意图；算法层真实，GPU 端到端未全部验证）
+## 关键设计决策（设计意图；GPU 基础闭环已验证，高级管线端到端未全部验证）
 
 ### 1. 单一图形后端 (Vulkan)
 
@@ -145,7 +146,7 @@ YamaEditor.sln
 
 ### 2. ImGui 编辑器 UI
 
-编辑器 UI 基于 ImGui.NET。WinUI 3 用于外壳和 Vulkan Surface 嵌入。编辑器编译通过；UI 运行验证待真实环境。
+历史架构为 ImGui.NET 编辑器 UI + WinUI 3 外壳（Vulkan Surface 嵌入）；当前编辑器外壳已迁至自研 `YamaUI`（零 NuGet、零 XAML，见 README 主要模块）。编辑器编译通过；UI 层真机运行核验待补，GPU 基础渲染闭环已真机验证。
 
 ### 3. 纯 C# 物理
 

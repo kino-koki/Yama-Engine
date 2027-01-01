@@ -5,6 +5,26 @@
 
 ## [Unreleased]
 
+### 文档口径统一：Vulkan 三角形真机验证时间线补登记（2027-01-01）
+
+- **问题**：Vulkan 1.4 彩色三角形的基础渲染闭环约在 2026-11 初即在真实 GPU 上跑通并出图，
+  但 `ARCHITECTURE.md`（2026-11-01 修订版）仍停留在「编译层面已闭环」「运行验证待真实 GPU 环境」
+  「高级特性未接入真实 GPU 管线实测」「ReSTIR/SVGF/PathTracer 未接入主管线」等滞后表述；
+  `docs/GPU_RENDERING_STATUS.md` 引用的 `docs/website/status.html` 在 `main` 分支并不存在。
+  这是文档未随实测更新，不是验证缺失——`docs/GPU_RENDERING_STATUS.md`（2026-12-31 订正）
+  与 `README.md` 已持有正确口径。
+- **订正**：`ARCHITECTURE.md` 顶部补状态口径说明，第 49 行改为「基础渲染闭环已真机验证 +
+  ReSTIR/SVGF/PathTracer 已 L3 进主循环、缺 L4 GPU command-list 集成与证据包」，
+  渲染模块清单把 MicroCluster 改为「CPU 剔除 + GPU pass 录制已落地」，
+  编辑器两处「运行验证待真实 GPU 环境」明确限定为**编辑器 UI 层**待核验（与 GPU 闭环不冲突），
+  并把 WinUI 3 / ImGui 外壳标注为历史架构示意。
+  `docs/GPU_RENDERING_STATUS.md` 补时间线段（2026-11 初出图 → 12-31 台账纠偏 → 01-01 全仓口径统一），
+  失效引用改指 `README.md` 当前状态段。
+- **口径不变项**：L4 是 GPU command-list 级集成 + `gpu_validation_capture.py --verify` 的可复现证据包
+  （环境 / 出图 SHA256 / ≥30 帧帧时间序列 / 显存 / 崩溃根因 / 检查清单），本次**不生成**
+  `docs/GPU_VALIDATION.md` 或 `artifacts/gpu_validation.json`，不用纸面描述冒充实测；
+  `scripts/high_risk_audit.py` 的 73 条规则与 forbid 守卫保持原样，`--gate` 实测仍全绿。
+
 ### 算法与结构迭代：Adler-32 延迟取模 + zlib 收敛（PR #205）
 
 - **问题**：CRC32 收敛后继续扫校验和算法家族，发现 Adler-32 仍有 **4 份
