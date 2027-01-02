@@ -51,6 +51,12 @@
   **端到端**（帧源 → 驱动层 → ReSTIR → SVGF 两帧有限结果、执行计数 1→2）。
   本地以独立数值模拟复算投影/裁剪/插值/重投影断言（中心 `worldPos.Z=-5`、
   近平面 z=-3 胜出、motion `x=-0.8`、全覆盖 64/64），再交云端三平台验证。
+- **CI 红灯与修复（如实登记，不包装成一次过）**：首次推送 `0208b17` 三平台
+  `Build (Debug | -warnaserror)` 统一失败：新文件三处
+  `CS0246 The type or namespace name 'EditableMesh' could not be found`。
+  根因是 `EditableMesh` 位于 `YamaEngine.Modeling` 命名空间，而新文件漏了
+  `using YamaEngine.Modeling;`（`YamaEngine.csproj` 的全局 Using 未覆盖 Modeling）。
+  修复只补一行 using，不改光栅化逻辑与测试；本地三道门禁仍全绿。
 
 ### 占位落地（3/N）：Heightfield.AddSpan 同 area span 合并（2027-01-01）
 
