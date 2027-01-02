@@ -477,6 +477,11 @@ namespace YamaEngine.Rendering
         /// <summary>RT 池 / PSO / 描述符的真实分配诊断。</summary>
         public WorldPipelineResourceDiagnostics ResourceDiagnostics => _resourceDiagnostics;
 
+        private WorldDefaultPassExecutor? _passExecutorWiring;
+        /// <summary>默认 Pass 执行器的真实状态接线诊断（未初始化时为 null）。</summary>
+        public WorldDefaultPassExecutorDiagnostics? PassBindingDiagnostics
+            => _passExecutorWiring?.Diagnostics;
+
         /// <summary>当前分辨率宽度。</summary>
         public int CurrentWidth => _currentWidth;
         /// <summary>当前分辨率高度。</summary>
@@ -891,13 +896,9 @@ namespace YamaEngine.Rendering
                 throw new InvalidOperationException("管线 PSO/纹理声明表不自洽: " + err);
 
             // 一次根签名，供所有 PSO 共享（与 RHIGraphicsPipelineDesc.RootSignature 绑定）。
-            var rootDesc = new RHIRootSignatureDesc
-            {
-                Parameters = Array.Empty<RHIRootParameter>(),
-                StaticSamplers = new[] { RHISamplerDesc.LinearWrap, RHISamplerDesc.PointClamp },
-                AllowInputAssembler = true
-            };
-            var rootSignature = device.CreateRootSignature(rootDesc, "WorldPipelineRoot");
+            // 参数布局与 WorldPassBindingTable 的描述符表索引严格一致。
+            var rootDesc = WorldPassBindingTable.BuildRootSignatureDesc();
+            var rootSignature = device.CreateRootSignature(rootDesc, WorldPassBindingTable.RootSignatureName);
             if (rootSignature != null)
             {
                 _rootSignatureCache["WorldPipelineRoot"] = rootSignature;
@@ -1063,101 +1064,20 @@ namespace YamaEngine.Rendering
 
         private void RegisterDefaultExecutors(SceneRendererReal? sceneRenderer)
         {
-            // Z-Prepass
-            _passExecutors[(int)RenderPass.ZPrepass] = (RHICommandList cmd, WorldRenderContext ctx, RenderPassConfig config, ref RenderPassStats stats) =>
-            {
-                // 设置 RT/DS
-                // 绑定 ZPrepass PSO
-                // 遍历场景不透明物体，绘制深度
-                // 统计
-                stats.DrawCallCount = 0; // 由实际绘制填充
-                stats.TriangleCount = 0;
-                stats.GPUTimeMs = 0f;
-            };
+            if (!WorldPassBindingTable.Validate(out string err))
+                throw new InvalidOperationException("默认 Pass 绑定声明表不自洽: " + err);
 
-            // Shadow Map
-            _passExecutors[(int)RenderPass.ShadowMap] = (RHICommandList cmd, WorldRenderContext ctx, RenderPassConfig config, ref RenderPassStats stats) =>
-            {
-                // 遍历投射阴影的光源
-                // 对每个光源渲染 CSM 级联
-                stats.DrawCallCount = 0;
-                stats.TriangleCount = 0;
-                stats.GPUTimeMs = 0f;
-            };
+            // 7 个字典与管线同实例：Resize 清空后重新填充，视图依然有效。
+            var view = new WorldPassResourceView(
+                _psoCache, _rootSignatureCache, _renderTargets,
+                _rtvHandles, _dsvHandles, _srvHandles, _uavHandles);
+            _passExecutorWiring = new WorldDefaultPassExecutor(view);
 
-            // GeometryBuffer
-            _passExecutors[(int)RenderPass.GeometryBuffer] = (RHICommandList cmd, WorldRenderContext ctx, RenderPassConfig config, ref RenderPassStats stats) =>
-            {
-                // 绑定 GeometryBuffer MRT (Albedo, Normal, Specular, MotionVectors)
-                // 绑定 GeometryBuffer PSO
-                // 遍历场景不透明物体，填充 GeometryBuffer
-                stats.DrawCallCount = 0;
-                stats.TriangleCount = 0;
-                stats.GPUTimeMs = 0f;
-            };
-
-            // SSAO
-            _passExecutors[(int)RenderPass.SSAO] = (RHICommandList cmd, WorldRenderContext ctx, RenderPassConfig config, ref RenderPassStats stats) =>
-            {
-                // Dispatch SSAO Compute Shader
-                // 输入: Depth + Normal
-                // 输出: SSAO_Output (R8)
-                stats.DispatchCount = 1;
-                stats.GPUTimeMs = 0f;
-            };
-
-            // Deferred Lighting
-            _passExecutors[(int)RenderPass.LightResolve] = (RHICommandList cmd, WorldRenderContext ctx, RenderPassConfig config, ref RenderPassStats stats) =>
-            {
-                // Dispatch LightResolve Compute Shader (Tile/Cluster)
-                // 输入: GeometryBuffer (Albedo, Normal, Specular, Depth)
-                // 输入: Light Buffer + Shadow Maps
-                // 输出: Lighting_Output (HDR)
-                stats.DispatchCount = 1;
-                stats.GPUTimeMs = 0f;
-            };
-
-            // Forward Pass (半透明自发光等特殊材质)
-            _passExecutors[(int)RenderPass.ForwardPass] = (RHICommandList cmd, WorldRenderContext ctx, RenderPassConfig config, ref RenderPassStats stats) =>
-            {
-                // 绑定 Forward PSO
-                // 遍历场景中需要前向渲染的物体
-                stats.DrawCallCount = 0;
-                stats.TriangleCount = 0;
-                stats.GPUTimeMs = 0f;
-            };
-
-            // Translucency
-            _passExecutors[(int)RenderPass.Translucency] = (RHICommandList cmd, WorldRenderContext ctx, RenderPassConfig config, ref RenderPassStats stats) =>
-            {
-                // 按深度排序半透明物体
-                // 从远到近绘制
-                stats.DrawCallCount = 0;
-                stats.TriangleCount = 0;
-                stats.GPUTimeMs = 0f;
-            };
-
-            // Post Process
-            _passExecutors[(int)RenderPass.PostProcess] = (RHICommandList cmd, WorldRenderContext ctx, RenderPassConfig config, ref RenderPassStats stats) =>
-            {
-                // 1. Bloom (降采样 -> 高斯模糊 -> 升采样叠加)
-                // 2. Tone Mapping (ACES/Reinhard/Uncharted2)
-                // 3. Motion Blur
-                // 4. TAA Resolve
-                // 5. FXAA (最终 LDR 输出)
-                stats.DispatchCount = 0;
-                stats.DrawCallCount = 5; // 大约5个全屏 Pass
-                stats.GPUTimeMs = 0f;
-            };
-
-            // UI
-            _passExecutors[(int)RenderPass.UI] = (RHICommandList cmd, WorldRenderContext ctx, RenderPassConfig config, ref RenderPassStats stats) =>
-            {
-                // 合成 UI 元素到最终输出
-                stats.DrawCallCount = 0;
-                stats.TriangleCount = 0;
-                stats.GPUTimeMs = 0f;
-            };
+            // 9 个默认执行器全部替换为按声明表真实接线的委托：
+            // 资源状态转换 → 清除/OM 绑定 → 根签名 → PSO 链 → 描述符表 →
+            // compute Dispatch。绘制由 SetPassExecutor 或场景渲染器提供。
+            foreach (var slot in WorldPassBindingTable.Passes)
+                _passExecutors[(int)slot.Pass] = _passExecutorWiring.Create(slot.Pass);
         }
 
         // ════════════════════════════════════════════════════════
@@ -1224,6 +1144,7 @@ namespace YamaEngine.Rendering
             sb.AppendLine($"PSO Cache: {_psoCache.Count}");
             sb.AppendLine($"GPU Timer: {_gpuTimerProfiler?.Diagnostics.Describe() ?? "uninitialized"}");
             sb.AppendLine($"Resources: {_resourceDiagnostics.Describe()}");
+            sb.AppendLine($"Pass Bindings: {_passExecutorWiring?.Diagnostics.Describe() ?? "uninitialized"}");
             sb.AppendLine();
             sb.AppendLine("Pass States:");
             for (int i = 0; i < (int)RenderPass.Count; i++)

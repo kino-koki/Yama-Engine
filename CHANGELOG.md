@@ -5,6 +5,60 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（12）：默认 Pass 执行器真实状态接线，资源分配与消费闭环（2027-01-02）
+
+- **问题（原型缺口）**：`WorldRenderPipeline.RegisterDefaultExecutors` 注册的 9 个
+  默认执行器全是注释（"设置 RT/DS" / "绑定 ZPrepass PSO" / "遍历场景不透明
+  物体"）+ stats 归零；SSAO / LightResolve 硬编码 `stats.DispatchCount = 1`
+  却没有任何 `Dispatch`，PostProcess 硬编码 `stats.DrawCallCount = 5` 并注明
+  "大约5个全屏 Pass"。上一轮已把 7 个字典做成真实 RHI 分配，但这些 PSO /
+  根签名 / RTV / DSV / SRV / UAV 从未被任何 Pass 消费——"独立 RT/DS 分配与
+  生命周期管理"只完成了一半。
+- **新增模块** `YamaEngine/Rendering/WorldDefaultPassBindings.cs`（595 行）：
+  - `WorldPassBindingSlot`：Pass / 执行口径 / PSO 链 / RTV 名数组 / DSV 名 /
+    SRV 名数组 / UAV 名 / `ResolveGroups`（8×8 粒度）。
+  - `WorldPassBindingTable`：9 个声明（逐条对齐原注释语义，全部指向
+    `WorldPipelineResourceLayout` 中真实存在的 9 个 PSO 与 14 个纹理；
+    PostProcess 的 5 个 PSO 落为真实后处理 PSO 链而非猜测数字），
+    `Validate`（名称唯一、PSO/纹理真实存在、RTV/DSV/UAV 用途一致、compute
+    口径一致、SRV≤5 / RTV≤8、compute 必须有输入与 UAV）、`Count`
+    （9/7图形/2compute/13 PSO/8 RTV/14 SRV/2 UAV/5 DSV）与
+    `BuildRootSignatureDesc()`（0=Constants、1..5=SRV 表、6=UAV 表，
+    7 参数，2 个静态采样器，允许 IA）。
+  - `WorldPassResourceView`：7 个资源字典的只读查询门面（与管线字典同实例，
+    `Resize` 清空重填后仍有效），缺失一律显式返回 false；`Empty` 供守卫回归。
+  - `WorldDefaultPassExecutor` 与 `WorldDefaultPassExecutorDiagnostics`：
+    逐 Pass 执行次数、状态转换、清除、OM/根签名/PSO/描述符表绑定、Dispatch、
+    线程组、统计写入、各类缺失与无效句柄计数及 `Describe()`。
+- **接线**（`WorldRenderPipeline.cs`）：`RegisterDefaultExecutors` 改为按声明表
+  为 9 个 Pass 创建真实委托，依次提交资源状态转换 → 按 `ClearFlags` 清除 →
+  `OMSetRenderTargets` → 图形/compute 根签名 → PSO 链 → SRV/UAV 描述符表
+  （索引与根签名布局一致）→ compute `Dispatch`；把真实发生的状态切换、
+  纹理绑定、线程组写进 `RenderPassStats`。`CreatePipelineStates` 的根签名 desc
+  改用声明表构造的 7 参数布局；新增 `PassBindingDiagnostics` 属性与诊断字符串
+  `Pass Bindings:` 行。手动路径与 RenderGraph 路径共用同一批执行器。
+  **图形 Pass 不伪造 DrawCall / 三角形 / GPU 时间**（绘制由 `SetPassExecutor`
+  或场景渲染器提供，GPU 时间归 GPU Timer 编排层）；缺失资源与无效句柄逐项
+  登记并跳过对应命令，不伪造。
+- **17 个纯 CPU 回归**（新增 `YamaEngine.Tests/WorldDefaultPassBindingsTests.cs`，
+  复用 `LayoutRecordingDevice`，新增 `PassBindingRecordingCommandList` 按序记录
+  状态转换/清除/OM/根签名/PSO/表/Dispatch，不创建物理设备、不触碰 GPU）：
+  声明表自洽与精确规模、9 个声明逐项与真实资源表交叉验证、根签名 7 参数
+  与管线 Initialize 一致性、资源视图查询与缺失、**GeometryBuffer 精确 13 条
+  命令序列**、清除标志与 OM 空 RTV、**SSAO 精确 9 条命令序列**与
+  `Dispatch:100,75,1` / 7500 线程组、LightResolve 用满 5 个 SRV 表与
+  1600x1200 组数缩放、**PostProcess 5 个真实 PSO 且不再伪造 DrawCall**、
+  9 执行器独立（38 次状态切换 / 16 纹理绑定 / 15000 线程组）、未知 Pass 拒绝、
+  空视图与无效句柄绝不伪造、**管线 Execute 整帧 9 Pass 接线**（13 PSO / 16
+  表 / 2 Dispatch / `GetPassStats` 真实统计）、3 帧幂等不重复创建资源、
+  `SetPassExecutor` 覆盖、诊断文本与未初始化/Dispose 守卫。
+  本地以独立数值模拟复算声明表规模、资源表交叉引用、每 pass 命令事件数与
+  全部诊断计数，89 项全过，再交云端三平台 `-warnaserror` 验证。
+- **口径**：这是 CPU 侧命令编排与状态管理；compute `Dispatch` 是真实命令提交
+  但执行结果不由本层伪造，**不等于 GPU 出图或帧时间基线**。
+  `docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，三条管线级别仍为
+  L3（3/3/3），`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+
 ### 模块级深度落地（11）：TSR compute pass 链真实接线闭环（2027-01-02）
 
 - **问题（原型缺口）**：`TemporalSuperResolutionEnhanced` / `TSRMotionVectorCalculator`
