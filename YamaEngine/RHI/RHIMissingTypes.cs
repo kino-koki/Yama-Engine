@@ -309,7 +309,9 @@ namespace YamaEngine.RHI
             bool firstWrite = !_written[slot];
             _timestamps[slot] = timestampTicks;
             _written[slot] = true;
-            _resolved[slot] = false; // 重新写入后旧结果失效
+            // 重新写入后旧结果失效，计数必须与槽位状态同步递减。
+            if (_resolved[slot]) ResolvedCount--;
+            _resolved[slot] = false;
             if (firstWrite) WrittenCount++;
             TotalWrites++;
             return true;

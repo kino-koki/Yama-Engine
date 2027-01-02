@@ -46,6 +46,14 @@
   便捷入口、管线诊断属性接线。
   本地以独立数值模拟完整复刻查询堆与编排器状态机，80 项核对全过，再交云端
   三平台 `-warnaserror` 验证。
+- **CI 红灯与修复（如实登记，不包装成一次过）**：首次推送 `75b7ce6` 的
+  ubuntu xUnit 回归失败 1 例：`TestQueryHeapRewriteInvalidatesResolve`
+  断言「可读槽位数应减少 Expected: 1; Actual: 2」。根因是**实现缺陷而非测试
+  笔误**：`RHITimestampQueryHeap.WriteTimestamp` 重写已 resolve 的槽位时把
+  `_resolved[slot]` 置回 false，却没有同步递减 `ResolvedCount` 计数，导致
+  `ResolvedCount` 与槽位状态不一致（随后 `Resolve()` 会重复累计）。修复在
+  写入时先 `if (_resolved[slot]) ResolvedCount--;` 再清标记，保持计数与状态
+  严格一致；不放宽任何断言、不改门禁。
 - **口径**：这是 CPU 侧查询编排与状态管理，**不是 GPU 时间测量**；只有后端
   重写 `WriteTimestamp` 回填 resolve 后的 ticks 且频率已注入，才会返回真实
   毫秒换算。`docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，三条管线级别
