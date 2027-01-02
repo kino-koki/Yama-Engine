@@ -5,6 +5,54 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（17）：RenderGraph 多写者依赖与 DSV 双角色实现，契约 13→8（2027-01-02）
+
+- **真实实现缺陷（不只是声明口径）**：`RenderGraph.Compile()` 原来只保留
+  "每个资源最后一个写入者"（`writers[handle] = pass`），且把所有
+  `ResourceReads` 一视同仁地建立 RAW 依赖。但真实管线的深度缓冲被多个 Pass
+  以 DSV 复用：`ZPrepass` / `ShadowMap` 共用 `DepthBuffer_ZPre`（级联阴影
+  复用 ZPrepass 深度 PSO/DSV），`GeometryBuffer` / `ForwardPass` /
+  `Translucency` 共用 `DepthBuffer`。单写者假设会丢依赖；若再把 DSV 的
+  深度测试读当成普通 `ShaderRead` 依赖，共享 DSV 的两个 Pass 会互相建立
+  写者依赖并让 Kahn 排序判定为循环依赖。
+- **核心实现深化**（`RenderGraph.cs`）：
+  - `writers` 改为 `Dictionary<RenderGraphResourceHandle, List<RenderGraphPass>>`，
+    按注册顺序收集全部写者并去重；依赖收集遍历所有写者（排除自己）。
+  - `DepthStencilRead` 的读**不建立 RAW 依赖**：DSV 是"读-修改-写"的累积
+    角色，这类 Pass 的顺序由注册顺序与执行期状态转换决定，而不是着色器
+    读后写（RAW）关系。其余 access 的依赖建立方式不变。
+- **5 处 DSV 双角色登记**（`WorldRenderGraphResources.cs`，仍以命令侧真实
+  绑定为真相）：ZPrepass 补 `R(DepthBufferZPre, DSRead)`；ShadowMap 补
+  `W(DepthBufferZPre, DSWrite)`；GeometryBuffer 补 `R(DepthBuffer, DSRead)`；
+  ForwardPass 与 Translucency 各补 `W(DepthBuffer, DSWrite)`。命令实现未动。
+  结果 **22 Read / 16 Write**：6 `DepthStencilRead`、16 `ShaderRead`、
+  6 `DepthStencilWrite`、8 `RenderTarget` 写、2 `ShaderWrite`；
+  16 资源 / 9 Pass / 16 生命周期 / 15 瞬态 + 1 导入全部不变。
+- **契约闭环第四轮实证**：改动后 `pass_consistency_gate.py --gate` 自动报
+  `stale=5`（Z-Prepass / Shadow Map / GeometryBuffer / Forward Pass /
+  Translucency 的 DSV 口径差异）；删掉 5 条契约后改报基线漂移，
+  `--init-baseline` 刷新后四道门禁全绿。差异 **13 → 8**，
+  `byCat=[1,4,1,2,0]`，`docs/PASS_CONSISTENCY.md` 自动重生成。
+- **4 个新回归**（新建 `WorldRenderGraphMultiWriterTests.cs`）：
+  - `TestSharedDsvDoesNotCreateCycle`：两 Pass 共享 DSV 各声明 DSRead+DSWrite
+    且一方读另一方输出；旧版形成环使 `Compile` 失败，新版成功且顺序 P1→P2。
+  - `TestAllWritersPrecedeReader`：构造一条把首个写者推迟的依赖链，旧版
+    "只依赖最后写者"会让读者 P4 排在写者 P2 之前（顺序错误但不报错），
+    新版让所有写者都在读者之前。
+  - `TestRealDsvDualRoleDeclarations`：5 处双角色逐项核对 access，并精确
+    复算 6/16/6/8/2 的 access 分布与 22/16 总数。
+  - `TestRealGraphTopologyWithDsvDualRoles`：真实图编译 9 Pass 顺序不变、
+    16 生命周期、15 瞬态 + 1 导入、22 读 16 写，运行时审计 8 条差异一致。
+  本地以独立数值模拟完整复刻新旧两版 `Compile()` 的 writers→依赖→Kahn→
+  剔除→生命周期→统计，逐项确认两个最小场景的可区分行为与真实图拓扑，
+  再交云端三平台 `-warnaserror` + xUnit 验证。同时把
+  `WorldPassConsistencyTests.cs` 的 13 个用例期望全量从 13 订正到 8
+  （含空契约/虚构条目/缺条目三类负向守卫与诊断文本字段），
+  `WorldRenderGraphResourcesTests.cs` 的读取/写入/审计计数全量刷新。
+- **口径**：**剩余 8 条仍是带原因的契约，不是已修好**；纯 CPU 声明/编译层
+  收敛，不等于真机 GPU 屏障实测或出图。四道门禁全过，三条管线级别仍为 L3
+  （3/3/3），`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+
 ### 模块级深度落地（16）：后处理链瞬态资源纳入图声明表，契约 19→13（2027-01-02）
 
 - **问题（上一轮契约里 Post Process 的 5 条读集合差异）**：布局表真实分配了

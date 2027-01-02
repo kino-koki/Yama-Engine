@@ -412,12 +412,23 @@ namespace YamaEngine.Rendering
             _isCompiled = true;
             var result = new RenderGraphCompilationResult();
 
-            // 1. 构建写者映射 (每个资源最后一个写入者)
-            var writers = new Dictionary<RenderGraphResourceHandle, RenderGraphPass>();
+            // 1. 构建写者映射（每个资源的全部写入者，按注册顺序去重）。
+            //    旧实现只保留"最后一个写入者"，但真实管线的深度缓冲会被多个 Pass
+            //    以 DSV 复用（ZPrepass/ShadowMap 共用 DepthBuffer_ZPre，
+            //    GeometryBuffer/ForwardPass/Translucency 共用 DepthBuffer），
+            //    单写者假设会丢依赖，甚至把拓扑推成环。
+            var writers = new Dictionary<RenderGraphResourceHandle, List<RenderGraphPass>>();
             foreach (var pass in _passes)
             {
                 foreach (var (handle, _) in pass.ResourceWrites)
-                    writers[handle] = pass;
+                {
+                    if (!writers.TryGetValue(handle, out var list))
+                    {
+                        list = new List<RenderGraphPass>();
+                        writers[handle] = list;
+                    }
+                    if (!list.Contains(pass)) list.Add(pass);
+                }
             }
 
             // 2. 构建依赖图
@@ -427,10 +438,20 @@ namespace YamaEngine.Rendering
 
             foreach (var pass in _passes)
             {
-                foreach (var (handle, _) in pass.ResourceReads)
+                foreach (var (handle, access) in pass.ResourceReads)
                 {
-                    if (writers.TryGetValue(handle, out var writer) && writer != pass)
-                        dependencies[pass].Add(writer);
+                    // DSV 的深度测试读是"读-修改-写"的累积角色，不构成对其它
+                    // 写者的 RAW 依赖：多个 Pass 共用同一 DSV 时若按 ShaderRead
+                    // 处理，会互相建立写者依赖并让 Kahn 排序判定为循环依赖。
+                    // 这类 Pass 的顺序由注册顺序与执行期状态转换决定。
+                    if (access == RenderGraphResourceAccess.DepthStencilRead)
+                        continue;
+                    if (!writers.TryGetValue(handle, out var list)) continue;
+                    foreach (var writer in list)
+                    {
+                        if (writer != pass)
+                            dependencies[pass].Add(writer);
+                    }
                 }
             }
 

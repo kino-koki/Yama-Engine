@@ -107,17 +107,11 @@ namespace YamaEngine.Rendering
             "BackBuffer", "ShadowAtlas"
         };
 
-        /// <summary>全部已知差异（13 条），每条带原因；收敛一条即须删除一条并刷新基线。</summary>
+        /// <summary>全部已知差异（8 条），每条带原因；收敛一条即须删除一条并刷新基线。</summary>
         public static readonly WorldPassConsistencyContractEntry[] Entries =
         {
-            E("Z-Prepass", WorldPassConsistencyCategory.ReadOnlyInBinding, "DepthBuffer_ZPre",
-              "纯深度 Pass 把 DSV 同时登记为读集合；图声明只写不读，属 DSV 双角色口径差异。"),
-            E("Shadow Map", WorldPassConsistencyCategory.WriteOnlyInBinding, "DepthBuffer_ZPre",
-              "级联阴影复用 ZPrepass 的深度 PSO 与 DSV，命令侧写回同一深度纹理；图声明走独立 ShadowAtlas。"),
             E("Shadow Map", WorldPassConsistencyCategory.WriteOnlyInGraph, "ShadowAtlas",
               "ShadowAtlas 是图侧逻辑阴影图集（2048² 固定尺寸），布局表未分配，命令侧以 DepthBuffer_ZPre 复用替代。"),
-            E("GeometryBuffer", WorldPassConsistencyCategory.ReadOnlyInBinding, "DepthBuffer",
-              "GBuffer 把主深度 DSV 计入读集合；图声明读的是 ZPrepass 深度，两者是不同深度资源口径。"),
             E("GeometryBuffer", WorldPassConsistencyCategory.ReadOnlyInGraph, "DepthBuffer_ZPre",
               "图声明 GBuffer 读 ZPrepass 深度做早期深度复用；命令侧只绑定主深度 DSV，未绑定该 SRV。"),
             E("Deferred Lighting", WorldPassConsistencyCategory.ReadOnlyInBinding, "DepthBuffer",
@@ -126,10 +120,6 @@ namespace YamaEngine.Rendering
               "图声明为运动模糊/时序累积预留运动矢量输入；绑定表 5 个 SRV 已用满根签名表，暂未绑定。"),
             E("Deferred Lighting", WorldPassConsistencyCategory.ReadOnlyInGraph, "ShadowAtlas",
               "图声明光照读取阴影图集；绑定表当前 5 个 SRV 中无阴影输入，属未收敛的逻辑依赖。"),
-            E("Forward Pass", WorldPassConsistencyCategory.WriteOnlyInBinding, "DepthBuffer",
-              "前向 Pass 的 DSV 被计入写集合（OM 绑定口径）；图声明只把深度列为读，不写。"),
-            E("Translucency", WorldPassConsistencyCategory.WriteOnlyInBinding, "DepthBuffer",
-              "半透明 Pass 同样把只读 DSV 计入写集合；图声明不写深度。"),
             E("UI Composite", WorldPassConsistencyCategory.ReadOnlyInGraph, "SceneColor_LDR",
               "图声明 UI 读 LDR 后写后台缓冲；命令侧把 LDR 作为 RTV 写入。"),
             E("UI Composite", WorldPassConsistencyCategory.WriteOnlyInBinding, "SceneColor_LDR",

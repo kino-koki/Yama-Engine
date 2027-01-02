@@ -173,24 +173,34 @@ namespace YamaEngine.Rendering
         /// <summary>全部 Pass 声明；顺序与 RenderPass 枚举的管线顺序一致。</summary>
         public static readonly WorldPassResourceDeclaration[] Passes =
         {
-            // 写入 DepthBuffer_ZPre
+            // 写入 DepthBuffer_ZPre；DSV 同时登记深度测试读（读-修改-写双角色），
+            // 与命令侧 Z-Prepass 的 DsvName 口径一致。
             new()
             {
                 Pass = RenderPass.ZPrepass, Name = "ZPrepass",
+                Reads = new[] { R(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilRead) },
                 Writes = new[] { W(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilWrite) }
             },
-            // 写入 Shadow Atlas；读取场景深度
+            // 写入 Shadow Atlas；读取并复用场景深度（级联阴影复用 ZPrepass 深度 PSO/DSV）。
             new()
             {
                 Pass = RenderPass.ShadowMap, Name = "ShadowMap",
                 Reads = new[] { R(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilRead) },
-                Writes = new[] { W(ShadowAtlas, RenderGraphResourceAccess.DepthStencilWrite) }
+                Writes = new[]
+                {
+                    W(ShadowAtlas, RenderGraphResourceAccess.DepthStencilWrite),
+                    W(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilWrite)
+                }
             },
-            // 读取 DepthBuffer_ZPre（可选）；写入 4 张 GBuffer + DepthBuffer
+            // 读取 DepthBuffer_ZPre（可选）与主深度 DSV；写入 4 张 GBuffer + DepthBuffer
             new()
             {
                 Pass = RenderPass.GeometryBuffer, Name = "GeometryBuffer",
-                Reads = new[] { R(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilRead) },
+                Reads = new[]
+                {
+                    R(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilRead),
+                    R(DepthBuffer, RenderGraphResourceAccess.DepthStencilRead)
+                },
                 Writes = new[]
                 {
                     W(GeometryBufferAlbedo), W(GeometryBufferNormal),
@@ -232,14 +242,23 @@ namespace YamaEngine.Rendering
                     R(DepthBuffer, RenderGraphResourceAccess.DepthStencilRead),
                     R(LightingOutput)
                 },
-                Writes = new[] { W(SceneColorHdr) }
+                // 命令侧 Forward Pass 绑定主深度 DSV，深度测试读 + 深度写双角色。
+                Writes = new[]
+                {
+                    W(SceneColorHdr),
+                    W(DepthBuffer, RenderGraphResourceAccess.DepthStencilWrite)
+                }
             },
-            // 读取 SceneColor_HDR, DepthBuffer；写入 Translucency_Output
+            // 读取 SceneColor_HDR, DepthBuffer；写入 Translucency_Output 与主深度 DSV
             new()
             {
                 Pass = RenderPass.Translucency, Name = "Translucency",
                 Reads = new[] { R(SceneColorHdr), R(DepthBuffer, RenderGraphResourceAccess.DepthStencilRead) },
-                Writes = new[] { W(TranslucencyOutput) }
+                Writes = new[]
+                {
+                    W(TranslucencyOutput),
+                    W(DepthBuffer, RenderGraphResourceAccess.DepthStencilWrite)
+                }
             },
             // 读取 4 个真实 SRV（SceneColor_HDR + 3 张后处理中间缓冲）；写入 SceneColor_LDR。
             // 命令侧 WorldDefaultPassExecutor.PostProcess 的 SrvNames 逐字对应，

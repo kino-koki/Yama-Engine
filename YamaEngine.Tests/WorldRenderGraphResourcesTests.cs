@@ -69,8 +69,8 @@ public static class WorldRenderGraphResourcesTests
         var c = WorldRenderGraphResourceTable.Count();
         AssertEqual(16, c.Resources, "应声明 16 个资源。");
         AssertEqual(9, c.Passes, "应声明 9 个 Pass。");
-        AssertEqual(20, c.Reads, "总读取声明应为 20 条。");
-        AssertEqual(13, c.Writes, "总写入声明应为 13 条。");
+        AssertEqual(22, c.Reads, "总读取声明应为 22 条。");
+        AssertEqual(16, c.Writes, "总写入声明应为 16 条。");
 
         var names = new HashSet<string>(StringComparer.Ordinal);
         foreach (var r in WorldRenderGraphResourceTable.Resources)
@@ -170,11 +170,11 @@ public static class WorldRenderGraphResourcesTests
             AssertEqual(d.Writes.Length, writes, d.Name + " 写入声明数应一致。");
             totalReads += reads; totalWrites += writes;
         }
-        AssertEqual(20, totalReads, "累计真实读取声明数应为 20。");
-        AssertEqual(13, totalWrites, "累计真实写入声明数应为 13。");
+        AssertEqual(22, totalReads, "累计真实读取声明数应为 22。");
+        AssertEqual(16, totalWrites, "累计真实写入声明数应为 16。");
         AssertEqual(9, binder.Stats.DeclaredPasses, "应登记 9 个 Pass。");
-        AssertEqual(20, binder.Stats.DeclaredReads, "诊断应登记 20 条读取。");
-        AssertEqual(13, binder.Stats.DeclaredWrites, "诊断应登记 13 条写入。");
+        AssertEqual(22, binder.Stats.DeclaredReads, "诊断应登记 22 条读取。");
+        AssertEqual(16, binder.Stats.DeclaredWrites, "诊断应登记 16 条写入。");
         AssertEqual(1, binder.Stats.SideEffectPasses, "只应有 1 个副作用 Pass。");
         AssertEqual(0, binder.Stats.SkippedUnresolved, "不应有未解析的资源句柄。");
     }
@@ -392,8 +392,8 @@ public static class WorldRenderGraphResourcesTests
     public static void TestComputeUavWriteDeclarations()
     {
         var c = WorldRenderGraphResourceTable.Count();
-        AssertEqual(20, c.Reads, "总读取声明数应包含后处理链第 4 个 SRV 与 UI 半透明读。");
-        AssertEqual(13, c.Writes, "总写入声明数不应因收敛变化。");
+        AssertEqual(22, c.Reads, "总读取声明数应含 5 处 DSV 深度测试读。");
+        AssertEqual(16, c.Writes, "总写入声明数应含 3 处新增 DSV 写。");
 
         var ssao = WorldRenderGraphResourceTable.Find(RenderPass.SSAO)!;
         AssertEqual(1, ssao.Writes.Length, "SSAO 应写 1 个资源。");
@@ -420,8 +420,8 @@ public static class WorldRenderGraphResourcesTests
             }
         AssertEqual(2, shaderWrites, "恰好 2 个 compute UAV 写。");
         AssertEqual(8, renderTargetWrites, "8 个图形 RTV 写应保持。");
-        AssertEqual(3, depthWrites, "3 个深度写应保持。");
-        AssertEqual(13, shaderWrites + renderTargetWrites + depthWrites,
+        AssertEqual(6, depthWrites, "6 个 DSV 深度写应含双角色补登记。");
+        AssertEqual(16, shaderWrites + renderTargetWrites + depthWrites,
             "三类写入之和应等于总写入声明数。");
 
         // 只有这两个输出资源允许 UAV，其余 11 个仍是 RTV/SRV/DSV 口径。
@@ -481,14 +481,14 @@ public static class WorldRenderGraphResourcesTests
         AssertTrue(r.IsConsistent, "收敛后审计仍应一致。");
         AssertEqual(0, r.GetCount(WorldPassConsistencyCategory.AccessMismatch),
             "不应再有 UAV 访问类型差异。");
-        AssertEqual(13, r.Divergences.Count, "三轮收敛后总差异应为 13 条。");
-        AssertEqual(13, r.ContractCount, "契约应同步删到 13 条。");
+        AssertEqual(8, r.Divergences.Count, "四轮收敛后总差异应为 8 条。");
+        AssertEqual(8, r.ContractCount, "契约应同步删到 8 条。");
         AssertEqual(0, r.StaleContractEntries.Count, "不应有陈旧条目。");
         AssertEqual(0, r.UndeclaredDivergences.Count, "不应有未登记差异。");
         AssertEqual(0, r.GetCountByPass("SSAO"), "SSAO 深度输入收敛后应为 0 条差异。");
         AssertEqual(3, r.GetCountByPass("Deferred Lighting"), "延迟光照应剩 3 条差异。");
         AssertEqual(0, r.GetCountByPass("Post Process"), "后处理 5 条差异应已全部收敛。");
-        AssertTrue(r.Describe().Contains("byCat=[3,4,4,2,0]", StringComparison.Ordinal),
+        AssertTrue(r.Describe().Contains("byCat=[1,4,1,2,0]", StringComparison.Ordinal),
             "诊断文本应显示收敛后的类别分布。");
         AssertTrue(r.Describe().Contains("consistent=True", StringComparison.Ordinal),
             "诊断文本应显示一致。");
@@ -534,8 +534,8 @@ public static class WorldRenderGraphResourcesTests
         foreach (var a in decl.Reads)
             AssertTrue(a.Resource != WorldRenderGraphResourceTable.DepthBuffer,
                 "SSAO 不应再声明读取主深度。");
-        AssertEqual(20, WorldRenderGraphResourceTable.Count().Reads,
-            "后处理链补第 4 个 SRV、UI 补半透明读后总读取应为 20 条。");
+        AssertEqual(22, WorldRenderGraphResourceTable.Count().Reads,
+            "5 处 DSV 深度测试读补登记后总读取应为 22 条。");
         AssertEqual("DepthBuffer_ZPre", WorldPassBindingTable.Find(RenderPass.SSAO)!.SrvNames[0],
             "命令侧绑定未改动，作为收敛基准。");
     }
@@ -629,8 +629,8 @@ public static class WorldRenderGraphResourcesTests
 
         var c = WorldRenderGraphResourceTable.Count();
         AssertEqual(16, c.Resources, "图声明表应有 16 个资源。");
-        AssertEqual(20, c.Reads, "后处理补第 4 个 SRV、UI 补半透明读后总读取应为 20 条。");
-        AssertEqual(13, c.Writes, "总写入不应被收敛改动。");
+        AssertEqual(22, c.Reads, "DSV 双角色补齐后总读取应为 22 条。");
+        AssertEqual(16, c.Writes, "DSV 双角色补齐后总写入应为 16 条。");
     }
 
     /// <summary>
@@ -650,8 +650,8 @@ public static class WorldRenderGraphResourcesTests
         AssertEqual(15, res.Stats.TransientResourceCount, "应有 15 个瞬态资源。");
         AssertEqual(1, res.Stats.ImportedResourceCount, "仍只有 BackBuffer 一个导入资源。");
         AssertEqual(0, binder.Stats.SkippedUnresolved, "不应有未解析句柄。");
-        AssertEqual(20, binder.Stats.DeclaredReads, "应真实声明 20 条读取。");
-        AssertEqual(13, binder.Stats.DeclaredWrites, "应真实声明 13 条写入。");
+        AssertEqual(22, binder.Stats.DeclaredReads, "应真实声明 22 条读取。");
+        AssertEqual(16, binder.Stats.DeclaredWrites, "应真实声明 16 条写入。");
 
         int pp = PassIndex(res, "PostProcess");
         var half = WorldRenderGraphResourceTable.Resources[
@@ -685,7 +685,7 @@ public static class WorldRenderGraphResourcesTests
         var audit = WorldPassConsistencyAuditor.Audit();
         AssertTrue(audit.IsConsistent, "收敛后三表审计应一致。");
         AssertEqual(0, audit.GetCountByPass("Post Process"), "后处理差异应全部收敛。");
-        AssertEqual(13, audit.Divergences.Count, "总差异应为 13 条。");
+        AssertEqual(8, audit.Divergences.Count, "总差异应为 8 条。");
         AssertEqual(0, audit.ResourceSetMismatches.Count, "资源集合分区应无漂移。");
         AssertEqual(14, audit.SharedResources.Count, "两表同名资源应为 14 个。");
     }
