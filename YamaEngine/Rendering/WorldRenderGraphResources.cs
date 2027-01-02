@@ -113,6 +113,10 @@ namespace YamaEngine.Rendering
         public const string DepthBufferZPre = "DepthBuffer_ZPre";
         public const string LightingOutput = "Lighting_Output";
         public const string SsaoOutput = "SSAO_Output";
+        // 后处理链内部瞬态资源（与 WorldPipelineResourceLayout.Textures 同名同格式）。
+        public const string PostProcessHalfRes = "PostProcess_HalfRes";
+        public const string PostProcessBloom = "PostProcess_Bloom";
+        public const string PostProcessTemp = "PostProcess_Temp";
         public const string TranslucencyOutput = "Translucency_Output";
         public const string SceneColorHdr = "SceneColor_HDR";
         public const string SceneColorLdr = "SceneColor_LDR";
@@ -142,6 +146,13 @@ namespace YamaEngine.Rendering
             new() { Name = DepthBufferZPre,            Format = RHIFormat.D32_Float,          Flags = DepthRT },
             new() { Name = LightingOutput,             Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRTUAV },
             new() { Name = SsaoOutput,                 Format = RHIFormat.R8_UNorm,           Flags = ColorRTUAV },
+            // 后处理链中间缓冲：布局表为 Half/Full 尺寸档位，这里用同一比例策略，
+            // 命令侧 WorldPassBindingTable.PostProcess 把它们作 4 个 SRV 中的 3 个绑定。
+            new() { Name = PostProcessHalfRes,         Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT,
+                    ScaleNumerator = 1, ScaleDenominator = 2 },
+            new() { Name = PostProcessBloom,           Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT,
+                    ScaleNumerator = 1, ScaleDenominator = 2 },
+            new() { Name = PostProcessTemp,            Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT },
             new() { Name = TranslucencyOutput,         Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT },
             new() { Name = SceneColorHdr,              Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT },
             new() { Name = SceneColorLdr,              Format = RHIFormat.R8G8B8A8_UNorm,    Flags = ColorRT },
@@ -230,11 +241,17 @@ namespace YamaEngine.Rendering
                 Reads = new[] { R(SceneColorHdr), R(DepthBuffer, RenderGraphResourceAccess.DepthStencilRead) },
                 Writes = new[] { W(TranslucencyOutput) }
             },
-            // 读取 SceneColor_HDR / Translucency_Output / MotionVectors；写入 SceneColor_LDR
+            // 读取 4 个真实 SRV（SceneColor_HDR + 3 张后处理中间缓冲）；写入 SceneColor_LDR。
+            // 命令侧 WorldDefaultPassExecutor.PostProcess 的 SrvNames 逐字对应，
+            // 5 个 PSO 链复用同一组描述符表；图声明不再虚列 MotionVectors / Translucency_Output。
             new()
             {
                 Pass = RenderPass.PostProcess, Name = "PostProcess",
-                Reads = new[] { R(SceneColorHdr), R(TranslucencyOutput), R(GeometryBufferMotion) },
+                Reads = new[]
+                {
+                    R(SceneColorHdr), R(PostProcessTemp),
+                    R(PostProcessHalfRes), R(PostProcessBloom)
+                },
                 Writes = new[] { W(SceneColorLdr) }
             },
             // 读取 SceneColor_LDR；写入 BackBuffer（副作用）

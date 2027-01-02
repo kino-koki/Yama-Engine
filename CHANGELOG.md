@@ -5,6 +5,50 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（16）：后处理链瞬态资源纳入图声明表，契约 19→14（2027-01-02）
+
+- **问题（上一轮契约里 Post Process 的 5 条读集合差异）**：布局表真实分配了
+  `PostProcess_HalfRes` / `PostProcess_Bloom` / `PostProcess_Temp` 三张后处理
+  中间纹理（前两张半分辨率、第三张全分辨率，均 `R16G16B16A16_Float`），命令侧
+  `WorldDefaultPassExecutor.PostProcess` 把它们连同 `SceneColor_HDR` 共 4 个 SRV
+  做 `PixelShaderResource` 转换后绑描述符表、串起 5 个真实 PSO；但
+  `WorldRenderGraphResourceTable` 既没有这 3 个资源，PostProcess 声明读的又是
+  `SceneColor_HDR` / `Translucency_Output` / `GeometryBuffer_MotionVectors`。
+  图编译因此**不知道这 3 张纹理的存在**，读取屏障与生命周期落在两张根本没被
+  绑定的资源上。这是剩余差异里最硬的一组：收敛会让资源表 13 → 16，连带刷新
+  多处句柄、生命周期、瞬态计数与诊断期望。
+- **修复（仍以真实命令接线为真相）**：
+  - 声明表新增 3 个常量与 3 个 `RenderGraphResourceSlot`，格式与布局表逐项一致，
+    尺寸策略用既有 `ScaleNumerator/ScaleDenominator`：HalfRes / Bloom 为 1/2、
+    Temp 为全尺寸；标志 `ColorRT`（RTV + SRV），不误标 UAV/Imported。
+  - `PostProcess.Reads` 改为逐字对应 `WorldPassBindingTable.PostProcess.SrvNames`
+    的 4 项（`SceneColor_HDR` + 3 张中间纹理），删除图侧虚列的
+    `GeometryBuffer_MotionVectors` / `Translucency_Output` 输入。命令实现一行未动。
+  - 结果：16 资源 / 19 Read / 13 Write / 9 Pass；两表同名资源 11 → 14，
+    **布局侧专有集合清空为 0**（布局表 14 张纹理全部可同名导入声明表），
+    声明表另保留 `ShadowAtlas` / `BackBuffer` 两个逻辑/外部资源；图编译给出
+    16 个生命周期、15 瞬态 + 1 导入。
+- **契约闭环第三轮实证**：改实现后 `pass_consistency_gate.py --gate` 自动报
+  `stale=5` 与 6 项集合分区漂移；删掉 5 条契约并把
+  `ExpectedSharedResources` 扩到 14 项、`ExpectedLayoutOnlyResources` 清空后，
+  门禁改报 9 项基线漂移；`--init-baseline` 刷新后四道门禁全绿。差异
+  **19 → 14**，`byCat=[4,4,4,2,0]`，Post Process 从 5 条降到 0，
+  `docs/PASS_CONSISTENCY.md` 自动重生成。
+- **2 个新纯 CPU 回归**（`WorldRenderGraphResourcesTests.cs`，19 → 21 个）：
+  `TestPostProcessSrvDeclarationsMatchCommandBinding`（4 个 Read 逐字对应绑定
+  SRV、3 张资源两表同名同格式、尺寸档位与缩放分母严格对应、标志精确、
+  不再虚列两个旧输入）、`TestPostProcessTransientLifetimesAndAudit`（16 资源/
+  句柄/生命周期、15 瞬态 + 1 导入、400×300 半分辨率与 800×600 全分辨率
+  `ToDesc`、3 张资源生命周期 `FirstPass=LastPass=PostProcess`、内存估计随
+  分辨率增长、运行时审计 0 条后处理差异）。同时把
+  `WorldPassConsistencyTests.cs` 的 13 个用例期望全量从 19 订正到 14，
+  `WorldRenderGraphResourcesTests.cs` 与 `WorldPipelineResourceLayoutTests.cs`
+  里全部 13/18/19/12/11 旧计数按新口径刷新；布局测试的导入断言反而**变强**
+  （`>= 10` → 精确 `14`，并新增"仅 2 个图创建资源"）。
+- **口径**：**剩余 14 条仍是带原因的契约，不是已修好**；纯 CPU 声明/编译层
+  收敛，不等于真机 GPU 屏障实测或出图。四道门禁全过，三条管线级别仍为 L3
+  （3/3/3），`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+
 ### 模块级深度落地（15）：收敛 SSAO 深度输入口径，契约 21→19（2027-01-02）
 
 - **问题（上一轮契约里 SSAO 的 2 条读集合差异）**：命令侧

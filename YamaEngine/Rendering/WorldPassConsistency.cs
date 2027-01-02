@@ -95,21 +95,19 @@ namespace YamaEngine.Rendering
         {
             "DepthBuffer", "DepthBuffer_ZPre", "GeometryBuffer_Albedo",
             "GeometryBuffer_MotionVectors", "GeometryBuffer_Normal",
-            "GeometryBuffer_Specular", "Lighting_Output", "SSAO_Output",
-            "SceneColor_HDR", "SceneColor_LDR", "Translucency_Output"
+            "GeometryBuffer_Specular", "Lighting_Output",
+            "PostProcess_Bloom", "PostProcess_HalfRes", "PostProcess_Temp",
+            "SSAO_Output", "SceneColor_HDR", "SceneColor_LDR", "Translucency_Output"
         };
-        /// <summary>仅布局表/绑定侧存在的瞬态后处理资源。</summary>
-        public static readonly string[] ExpectedLayoutOnlyResources =
-        {
-            "PostProcess_Bloom", "PostProcess_HalfRes", "PostProcess_Temp"
-        };
+        /// <summary>仅布局表/绑定侧存在的瞬态资源（3 张后处理缓冲已纳入声明表，现为空）。</summary>
+        public static readonly string[] ExpectedLayoutOnlyResources = Array.Empty<string>();
         /// <summary>仅图声明侧存在的逻辑/外部资源。</summary>
         public static readonly string[] ExpectedGraphOnlyResources =
         {
             "BackBuffer", "ShadowAtlas"
         };
 
-        /// <summary>全部已知差异（19 条），每条带原因；收敛一条即须删除一条并刷新基线。</summary>
+        /// <summary>全部已知差异（14 条），每条带原因；收敛一条即须删除一条并刷新基线。</summary>
         public static readonly WorldPassConsistencyContractEntry[] Entries =
         {
             E("Z-Prepass", WorldPassConsistencyCategory.ReadOnlyInBinding, "DepthBuffer_ZPre",
@@ -132,16 +130,6 @@ namespace YamaEngine.Rendering
               "前向 Pass 的 DSV 被计入写集合（OM 绑定口径）；图声明只把深度列为读，不写。"),
             E("Translucency", WorldPassConsistencyCategory.WriteOnlyInBinding, "DepthBuffer",
               "半透明 Pass 同样把只读 DSV 计入写集合；图声明不写深度。"),
-            E("Post Process", WorldPassConsistencyCategory.ReadOnlyInBinding, "PostProcess_Bloom",
-              "后处理链绑定 Bloom 中间纹理；这是布局表专有的瞬态资源，图声明表未收录。"),
-            E("Post Process", WorldPassConsistencyCategory.ReadOnlyInBinding, "PostProcess_HalfRes",
-              "后处理链绑定半分辨率中间纹理；布局表专有，图声明表未收录。"),
-            E("Post Process", WorldPassConsistencyCategory.ReadOnlyInBinding, "PostProcess_Temp",
-              "后处理链绑定临时中转纹理；布局表专有，图声明表未收录。"),
-            E("Post Process", WorldPassConsistencyCategory.ReadOnlyInGraph, "GeometryBuffer_MotionVectors",
-              "图声明为运动模糊读取运动矢量；绑定表的 4 个 SRV 是 HDR + 三张后处理中间纹理。"),
-            E("Post Process", WorldPassConsistencyCategory.ReadOnlyInGraph, "Translucency_Output",
-              "图声明后处理合成读取半透明输出；绑定表未列该 SRV。"),
             E("UI Composite", WorldPassConsistencyCategory.ReadOnlyInBinding, "Translucency_Output",
               "UI 合成命令侧把半透明输出作为 SRV；图声明读的是最终 LDR。"),
             E("UI Composite", WorldPassConsistencyCategory.ReadOnlyInGraph, "SceneColor_LDR",

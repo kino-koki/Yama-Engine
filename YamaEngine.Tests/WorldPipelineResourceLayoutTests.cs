@@ -579,12 +579,13 @@ public static class WorldPipelineResourceLayoutTests
             var tex = p.GetRenderTarget(r.Name);
             if (tex != null) external[r.Name] = tex;
         }
-        AssertTrue(external.Count >= 10, "应有大量同名纹理可导入 RenderGraph。");
+        AssertEqual(14, external.Count, "布局表 14 张纹理应全部可同名导入 RenderGraph 声明表。");
         var graph = new RenderGraph("LayoutBinding");
         var binder = WorldRenderGraphResourceBinder.Bind(graph,
             new WorldRenderContext { RenderWidth = 800, RenderHeight = 600 }, external);
         AssertEqual(external.Count, binder.Stats.ImportedResources, "导入数应等于交集大小。");
-        AssertEqual(13, graph.ResourceCount, "RenderGraph 资源总数仍为 13。");
+        AssertEqual(2, binder.Stats.CreatedResources, "仅 ShadowAtlas 与 BackBuffer 仍由图创建。");
+        AssertEqual(16, graph.ResourceCount, "RenderGraph 资源总数为 16。");
         var result = WorldRenderGraphResourceBinder.BuildGraph(
             new WorldRenderContext { RenderWidth = 800, RenderHeight = 600 },
             "LayoutGraph", external).Graph.Compile();

@@ -1,7 +1,7 @@
 // WorldPassConsistencyTests.cs — 资源规格表 / Pass 接线表 / RenderGraph 声明表
 // 交叉一致性审计与差异契约的深度回归。
-// 覆盖: 契约自洽与 19 条精确计数 / 三方资源集合分区 / 11 个同名资源格式 /
-//       19 条差异按类别与按 Pass 精确分布 / 具体差异键 / IsConsistent 与诊断文本 /
+// 覆盖: 契约自洽与 14 条精确计数 / 三方资源集合分区 / 14 个同名资源格式 /
+//       14 条差异按类别与按 Pass 精确分布 / 具体差异键 / IsConsistent 与诊断文本 /
 //       空契约 / 虚构条目 / 缺条目 / 非法契约四类负向守卫 / 期望集合内容 /
 //       管线 Initialize 真实执行审计 / 生命周期无关性 / Key 相等性与 Describe。
 // 全部纯 CPU 确定性，不创建物理设备、不编译 RenderGraph、不触碰 GPU。
@@ -22,16 +22,16 @@ public static class WorldPassConsistencyTests
         WorldPassConsistencyCategory cat, string resource, string reason = "回归用理由")
         => new() { Key = Key(pass, cat, resource), Reason = reason };
 
-    /// <summary>契约自洽、19 条、按类别与按 Pass 的精确计数。</summary>
+    /// <summary>契约自洽、14 条、按类别与按 Pass 的精确计数。</summary>
     public static void TestContractValidateAndCounts()
     {
         AssertTrue(WorldPassConsistencyContract.Validate(out string err), "内置契约应自洽: " + err);
         AssertEqual("", err, "自洽时错误信息应为空。");
-        AssertEqual(19, WorldPassConsistencyContract.Entries.Length, "契约应有 19 条差异登记。");
-        AssertEqual(7, WorldPassConsistencyContract.CountByCategory(
-            WorldPassConsistencyCategory.ReadOnlyInBinding), "ReadOnlyInBinding 应有 7 条。");
-        AssertEqual(6, WorldPassConsistencyContract.CountByCategory(
-            WorldPassConsistencyCategory.ReadOnlyInGraph), "ReadOnlyInGraph 应有 6 条。");
+        AssertEqual(14, WorldPassConsistencyContract.Entries.Length, "契约应有 14 条差异登记。");
+        AssertEqual(4, WorldPassConsistencyContract.CountByCategory(
+            WorldPassConsistencyCategory.ReadOnlyInBinding), "ReadOnlyInBinding 应有 4 条。");
+        AssertEqual(4, WorldPassConsistencyContract.CountByCategory(
+            WorldPassConsistencyCategory.ReadOnlyInGraph), "ReadOnlyInGraph 应有 4 条。");
         AssertEqual(4, WorldPassConsistencyContract.CountByCategory(
             WorldPassConsistencyCategory.WriteOnlyInBinding), "WriteOnlyInBinding 应有 4 条。");
         AssertEqual(2, WorldPassConsistencyContract.CountByCategory(
@@ -40,7 +40,7 @@ public static class WorldPassConsistencyTests
             WorldPassConsistencyCategory.AccessMismatch), "两条 UAV 访问差异已收敛，AccessMismatch 应为 0 条。");
         AssertEqual(0, WorldPassConsistencyContract.CountByPass("SSAO"), "SSAO 深度输入收敛后应为 0 条。");
         AssertEqual(3, WorldPassConsistencyContract.CountByPass("Deferred Lighting"), "延迟光照应有 3 条。");
-        AssertEqual(5, WorldPassConsistencyContract.CountByPass("Post Process"), "后处理应有 5 条。");
+        AssertEqual(0, WorldPassConsistencyContract.CountByPass("Post Process"), "后处理 5 条应已全部收敛。");
         AssertEqual(4, WorldPassConsistencyContract.CountByPass("UI Composite"), "UI 应有 4 条。");
         AssertEqual(0, WorldPassConsistencyContract.CountByPass("不存在的 Pass"), "未知 Pass 应为 0。");
 
@@ -56,26 +56,26 @@ public static class WorldPassConsistencyTests
             "未知 Key 应返回 null。");
     }
 
-    /// <summary>三方资源集合分区精确：14 / 13 / 14，共享 11，两侧专有 3 / 2。</summary>
+    /// <summary>三方资源集合分区精确：14 / 16 / 14，共享 14，两侧专有 0 / 2。</summary>
     public static void TestAuditStructuralCounts()
     {
         var r = WorldPassConsistencyAuditor.Audit();
         AssertEqual(14, r.LayoutResourceCount, "布局表应有 14 张纹理。");
-        AssertEqual(13, r.GraphResourceCount, "图声明表应有 13 个资源。");
+        AssertEqual(16, r.GraphResourceCount, "图声明表应有 16 个资源。");
         AssertEqual(14, r.BindingResourceCount, "绑定表应引用 14 张纹理。");
-        AssertEqual(11, r.SharedResources.Count, "同名共享资源应为 11 个。");
-        AssertEqual(3, r.LayoutOnlyResources.Count, "布局侧专有应为 3 个。");
+        AssertEqual(14, r.SharedResources.Count, "同名共享资源应为 14 个。");
+        AssertEqual(0, r.LayoutOnlyResources.Count, "布局侧专有应清空为 0 个。");
         AssertEqual(2, r.GraphOnlyResources.Count, "图声明侧专有应为 2 个。");
         AssertEqual(9, r.MatchedPasses, "应配对 9 个 Pass。");
         AssertEqual(9, r.ExpectedPasses, "期望 Pass 数应为 9。");
-        AssertEqual(19, r.ContractCount, "应使用 19 条契约。");
+        AssertEqual(14, r.ContractCount, "应使用 14 条契约。");
         AssertTrue(r.ContractValid, "内置契约应自洽。");
         AssertEqual(0, r.OrphanBindingResources.Count, "绑定表不应引用布局表之外的纹理。");
         AssertEqual(0, r.ResourceSetMismatches.Count, "资源集合分区应与期望完全一致。");
         AssertTrue(r.IsConsistent, "内置契约下审计应一致。");
     }
 
-    /// <summary>11 个同名资源的格式必须逐项一致，且格式漂移数为 0。</summary>
+    /// <summary>14 个同名资源的格式必须逐项一致，且格式漂移数为 0。</summary>
     public static void TestAuditSharedResourceFormats()
     {
         var r = WorldPassConsistencyAuditor.Audit();
@@ -89,23 +89,23 @@ public static class WorldPassConsistencyTests
             AssertTrue(layout.ContainsKey(n) && graph.ContainsKey(n), n + " 应同时存在于两表。");
             AssertEqual(layout[n], graph[n], n + " 的格式应一致。");
         }
-        AssertEqual(11, WorldPassConsistencyContract.ExpectedSharedResources.Length,
-            "期望共享集合应为 11 个。");
+        AssertEqual(14, WorldPassConsistencyContract.ExpectedSharedResources.Length,
+            "期望共享集合应为 14 个。");
     }
 
-    /// <summary>19 条差异按类别、按 Pass 的精确分布与若干具体键。</summary>
+    /// <summary>14 条差异按类别、按 Pass 的精确分布与若干具体键。</summary>
     public static void TestAuditDivergencesExact()
     {
         var r = WorldPassConsistencyAuditor.Audit();
-        AssertEqual(19, r.Divergences.Count, "应计算出 19 条差异。");
-        int[] expectedByCat = { 7, 6, 4, 2, 0 };
+        AssertEqual(14, r.Divergences.Count, "应计算出 14 条差异。");
+        int[] expectedByCat = { 4, 4, 4, 2, 0 };
         for (int i = 0; i < expectedByCat.Length; i++)
             AssertEqual(expectedByCat[i], r.GetCount((WorldPassConsistencyCategory)i),
                 "类别 " + i + " 的条数应精确。");
         string[] passes = { "Z-Prepass", "Shadow Map", "GeometryBuffer", "SSAO",
                             "Deferred Lighting", "Forward Pass", "Translucency",
                             "Post Process", "UI Composite" };
-        int[] expectedByPass = { 1, 2, 2, 0, 3, 1, 1, 5, 4 };
+        int[] expectedByPass = { 1, 2, 2, 0, 3, 1, 1, 0, 4 };
         int sum = 0;
         for (int i = 0; i < passes.Length; i++)
         {
@@ -113,7 +113,7 @@ public static class WorldPassConsistencyTests
             AssertEqual(expectedByPass[i], n, passes[i] + " 的差异条数应精确。");
             sum += n;
         }
-        AssertEqual(19, sum, "逐 Pass 条数之和应为 19。");
+        AssertEqual(14, sum, "逐 Pass 条数之和应为 14。");
 
         AssertTrue(!r.Contains(Key("SSAO", WorldPassConsistencyCategory.ReadOnlyInBinding,
             "DepthBuffer_ZPre")), "SSAO 绑定侧深度差异应已收敛。");
@@ -140,26 +140,26 @@ public static class WorldPassConsistencyTests
         AssertEqual(0, r.OrphanBindingResources.Count, "不应有孤儿引用。");
         AssertEqual(0, r.ResourceSetMismatches.Count, "不应有集合分区漂移。");
         string d = r.Describe();
-        foreach (var key in new[] { "passConsistency", "consistent=True", "shared=11",
-                                   "layoutOnly=3", "graphOnly=2", "layout/graph/binding=14/13/14",
-                                   "matched=9/9", "divergences=19", "byCat=[7,6,4,2,0]",
-                                   "contract=19", "undeclared=0", "stale=0", "fmtMismatch=0",
+        foreach (var key in new[] { "passConsistency", "consistent=True", "shared=14",
+                                   "layoutOnly=0", "graphOnly=2", "layout/graph/binding=14/16/14",
+                                   "matched=9/9", "divergences=14", "byCat=[4,4,4,2,0]",
+                                   "contract=14", "undeclared=0", "stale=0", "fmtMismatch=0",
                                    "orphan=0", "setMismatch=0" })
             AssertTrue(d.Contains(key, StringComparison.Ordinal), "诊断文本应含: " + key);
     }
 
-    /// <summary>空契约暴露全部 19 条未登记差异。</summary>
+    /// <summary>空契约暴露全部 14 条未登记差异。</summary>
     public static void TestEmptyContractExposesAllDivergences()
     {
         var r = WorldPassConsistencyAuditor.Audit(Array.Empty<WorldPassConsistencyContractEntry>());
         AssertEqual(0, r.ContractCount, "契约数应为 0。");
         AssertTrue(r.ContractValid, "空契约自身是自洽的。");
-        AssertEqual(19, r.Divergences.Count, "实际差异仍应为 19 条。");
-        AssertEqual(19, r.UndeclaredDivergences.Count, "19 条全部应被判未登记。");
+        AssertEqual(14, r.Divergences.Count, "实际差异仍应为 14 条。");
+        AssertEqual(14, r.UndeclaredDivergences.Count, "14 条全部应被判未登记。");
         AssertEqual(0, r.StaleContractEntries.Count, "不应有陈旧条目。");
         AssertTrue(!r.IsConsistent, "未登记差异应让审计不一致。");
-        AssertTrue(r.Describe().Contains("undeclared=19", StringComparison.Ordinal),
-            "诊断文本应显示 19 条未登记。");
+        AssertTrue(r.Describe().Contains("undeclared=14", StringComparison.Ordinal),
+            "诊断文本应显示 14 条未登记。");
     }
 
     /// <summary>追加虚构契约条目被判陈旧。</summary>
@@ -170,7 +170,7 @@ public static class WorldPassConsistencyTests
             Entry("Z-Prepass", WorldPassConsistencyCategory.AccessMismatch, "虚构资源")
         };
         var r = WorldPassConsistencyAuditor.Audit(list);
-        AssertEqual(20, r.ContractCount, "契约数应为 20。");
+        AssertEqual(15, r.ContractCount, "契约数应为 15。");
         AssertEqual(0, r.UndeclaredDivergences.Count, "不应有未登记差异。");
         AssertEqual(1, r.StaleContractEntries.Count, "虚构条目应被判陈旧。");
         AssertTrue(!r.IsConsistent, "陈旧条目应让审计不一致。");
@@ -185,7 +185,7 @@ public static class WorldPassConsistencyTests
             WorldPassConsistencyContract.Entries);
         list.RemoveAt(0);
         var r = WorldPassConsistencyAuditor.Audit(list);
-        AssertEqual(18, r.ContractCount, "契约数应为 18。");
+        AssertEqual(13, r.ContractCount, "契约数应为 13。");
         AssertEqual(1, r.UndeclaredDivergences.Count, "应暴露 1 条未登记差异。");
         AssertEqual(0, r.StaleContractEntries.Count, "不应有陈旧条目。");
         AssertTrue(!r.IsConsistent, "缺条目应让审计不一致。");
@@ -218,18 +218,18 @@ public static class WorldPassConsistencyTests
         AssertTrue(!r3.ContractValid, "非法类别契约应不自洽。");
     }
 
-    /// <summary>三组期望集合内容精确且有序。</summary>
+    /// <summary>三组期望集合内容精确且有序（3 张后处理瞬态资源已纳入声明表）。</summary>
     public static void TestExpectedResourceSetsExact()
     {
         var shared = WorldPassConsistencyContract.ExpectedSharedResources;
-        AssertEqual(11, shared.Length, "共享集合应为 11 个。");
+        AssertEqual(14, shared.Length, "共享集合应为 14 个。");
         AssertEqual("DepthBuffer", shared[0], "共享集合首项应为 DepthBuffer。");
-        AssertEqual("Translucency_Output", shared[10], "共享集合末项应为 Translucency_Output。");
+        AssertEqual("PostProcess_Bloom", shared[7], "第 8 项应为 PostProcess_Bloom。");
+        AssertEqual("PostProcess_HalfRes", shared[8], "第 9 项应为 PostProcess_HalfRes。");
+        AssertEqual("PostProcess_Temp", shared[9], "第 10 项应为 PostProcess_Temp。");
+        AssertEqual("Translucency_Output", shared[13], "共享集合末项应为 Translucency_Output。");
         var lo = WorldPassConsistencyContract.ExpectedLayoutOnlyResources;
-        AssertEqual(3, lo.Length, "布局侧专有应为 3 个。");
-        AssertEqual("PostProcess_Bloom", lo[0], "首项应为 PostProcess_Bloom。");
-        AssertEqual("PostProcess_HalfRes", lo[1], "次项应为 PostProcess_HalfRes。");
-        AssertEqual("PostProcess_Temp", lo[2], "末项应为 PostProcess_Temp。");
+        AssertEqual(0, lo.Length, "布局侧专有应已清空。");
         var go = WorldPassConsistencyContract.ExpectedGraphOnlyResources;
         AssertEqual(2, go.Length, "图声明侧专有应为 2 个。");
         AssertEqual("BackBuffer", go[0], "首项应为 BackBuffer。");
@@ -238,8 +238,7 @@ public static class WorldPassConsistencyTests
         var r = WorldPassConsistencyAuditor.Audit();
         for (int i = 0; i < shared.Length; i++)
             AssertEqual(shared[i], r.SharedResources[i], "共享集合第 " + i + " 项应一致。");
-        for (int i = 0; i < lo.Length; i++)
-            AssertEqual(lo[i], r.LayoutOnlyResources[i], "布局侧专有第 " + i + " 项应一致。");
+        AssertEqual(0, r.LayoutOnlyResources.Count, "审计结果的布局侧专有应为 0 个。");
         for (int i = 0; i < go.Length; i++)
             AssertEqual(go[i], r.GraphOnlyResources[i], "图声明侧专有第 " + i + " 项应一致。");
     }
@@ -271,7 +270,7 @@ public static class WorldPassConsistencyTests
         var r = p.BindingConsistency;
         AssertTrue(r != null, "Initialize 后应有审计结果。");
         AssertTrue(r!.IsConsistent, "管线初始化时的三方审计应一致。");
-        AssertEqual(19, r.Divergences.Count, "应拿到 19 条差异。");
+        AssertEqual(14, r.Divergences.Count, "应拿到 14 条差异。");
         AssertEqual(9, r.MatchedPasses, "应配对 9 个 Pass。");
         AssertTrue(p.GetDiagnosticsString().Contains("Binding Consistency: passConsistency",
             StringComparison.Ordinal), "诊断字符串应含一致性行。");
@@ -294,6 +293,6 @@ public static class WorldPassConsistencyTests
         AssertEqual(before.Divergences.Count, after.Divergences.Count, "差异数不应随生命周期变化。");
         AssertEqual(before.Describe(), after.Describe(), "诊断文本应确定性一致。");
         AssertTrue(p.BindingConsistency != null, "Dispose 后既有审计结果仍可读取。");
-        AssertEqual(19, WorldPassConsistencyContract.Entries.Length, "契约表不受生命周期影响。");
+        AssertEqual(14, WorldPassConsistencyContract.Entries.Length, "契约表不受生命周期影响。");
     }
 }
