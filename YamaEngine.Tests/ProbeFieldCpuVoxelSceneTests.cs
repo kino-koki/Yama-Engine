@@ -206,8 +206,10 @@ public static class ProbeFieldCpuVoxelSceneTests
         var v = new ProbeFieldCpuVoxelVolume(Res, Extent);
         v.Voxelize(null);
         // 沿 -Z 方向：近处一层强辐射度，远处一层更强辐射度。
-        AssertTrue(v.SetRadianceAt(v.VoxelCenter(4, 4, 5), new Vector3(1f, 0f, 0f)));
-        AssertTrue(v.SetRadianceAt(v.VoxelCenter(4, 4, 2), new Vector3(50f, 0f, 0f)));
+        AssertTrue(v.SetRadianceAt(v.VoxelCenter(4, 4, 5), new Vector3(1f, 0f, 0f)),
+            "应向近处体素写入辐射度。");
+        AssertTrue(v.SetRadianceAt(v.VoxelCenter(4, 4, 2), new Vector3(50f, 0f, 0f)),
+            "应向远处体素写入更强的辐射度。");
 
         var nearOnly = v.ConeTrace(v.VoxelCenter(4, 4, 7), -Vector3.UnitZ, 0.05f, 3f);
         var full = v.ConeTrace(v.VoxelCenter(4, 4, 7), -Vector3.UnitZ, 0.05f, 8f);

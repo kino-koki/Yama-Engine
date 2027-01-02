@@ -51,6 +51,13 @@
   本地以独立数值模拟完整复算体素化/滤波/采样/锥追踪/汇聚，逐项核对 54 条断言
   并据此把「空方向绝对零」「锥角步数」两处断言改为符合真实边界钳制与
   alpha 饱和行为的口径，再交云端三平台 `-warnaserror` 验证。
+- **CI 红灯与修复（如实登记，不包装成一次过）**：首次推送 `c52f28f` 的
+  `ubuntu-latest` 在编译测试程序集时失败（三平台同源代码，windows/macos 尚未跑到）：
+  `ProbeFieldCpuVoxelSceneTests.cs:209/210` 两处 `AssertTrue(bool, string)` 漏了
+  message 实参，触发 `CS7036 There is no argument given that corresponds to the
+  required parameter 'message'`。属测试代码笔误，与体素 GI 实现无关；
+  修复只补齐两条断言说明，并全量扫描两个新测试文件的
+  `AssertTrue`/`AssertEqual` 实参个数确认无其它遗漏，不改算法与门禁。
 
 ### 模块级深度落地：生产 CPU G-Buffer 帧源，把高级光照链从空转做成完整模块（2027-01-01）
 
@@ -468,8 +475,7 @@
   据可判定面加固：分配阈值 1MB → **2MB**（给反射 Invoke / ArrayPool 预热 /
   `SHA256.HashData` 静态初始化留余量；旧实现在 3×2MB 与 4MB 输入下分别分配
   6MB / 4MB，阈值 2MB 仍能可靠拦下，防回退价值不减），清单格式断言改用
-  `Split(new[]{'
-','
+  `Split(new[]{'','
 '}, RemoveEmptyEntries)` 计数，不再依赖 Windows 换行与
   路径分隔符细节。重推后 `Build & Verify` 转绿。**不把这次红灯包装成一次过**。
 - **测试清单基线显式重算**（`--init-baseline`）：类 229 → 230、
