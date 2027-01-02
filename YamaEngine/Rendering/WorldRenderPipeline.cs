@@ -473,6 +473,10 @@ namespace YamaEngine.Rendering
         /// <summary>GPU 时间戳查询堆（供后端回填 resolve 后的 ticks）。</summary>
         public RHITimestampQueryHeap? GpuTimestampQueryHeap => _timestampHeap;
 
+        private readonly WorldPipelineResourceDiagnostics _resourceDiagnostics = new();
+        /// <summary>RT 池 / PSO / 描述符的真实分配诊断。</summary>
+        public WorldPipelineResourceDiagnostics ResourceDiagnostics => _resourceDiagnostics;
+
         /// <summary>当前分辨率宽度。</summary>
         public int CurrentWidth => _currentWidth;
         /// <summary>当前分辨率高度。</summary>
@@ -881,58 +885,96 @@ namespace YamaEngine.Rendering
 
         private void CreatePipelineStates()
         {
-            // Z-Prepass PSO
-            CreatePSO("ZPrepass", WorldShaders.ZPrepassVS, WorldShaders.ZPrepassPS,
-                RHIFormat.Unknown, RHIFormat.D32_Float,
-                depthEnable: true, depthWrite: true);
+            var device = _device;
+            if (device == null) return;
+            if (!WorldPipelineResourceLayout.Validate(out string err))
+                throw new InvalidOperationException("管线 PSO/纹理声明表不自洽: " + err);
 
-            // GeometryBuffer PSO (MRT: Albedo + Normal + Specular + MotionVectors)
-            CreatePSO("GeometryBuffer", WorldShaders.GeometryBufferVS, WorldShaders.GeometryBufferPS,
-                RHIFormat.R16G16B16A16_Float, RHIFormat.D24_UNorm_S8_UInt,
-                depthEnable: true, depthWrite: true, renderTargetCount: 4);
+            // 一次根签名，供所有 PSO 共享（与 RHIGraphicsPipelineDesc.RootSignature 绑定）。
+            var rootDesc = new RHIRootSignatureDesc
+            {
+                Parameters = Array.Empty<RHIRootParameter>(),
+                StaticSamplers = new[] { RHISamplerDesc.LinearWrap, RHISamplerDesc.PointClamp },
+                AllowInputAssembler = true
+            };
+            var rootSignature = device.CreateRootSignature(rootDesc, "WorldPipelineRoot");
+            if (rootSignature != null)
+            {
+                _rootSignatureCache["WorldPipelineRoot"] = rootSignature;
+                _resourceDiagnostics.RootSignaturesCreated++;
+            }
 
-            // Deferred Lighting PSO (全屏三角形)
-            CreatePSO("LightResolve_Fullscreen", WorldShaders.LightResolveCS, null,
-                RHIFormat.R16G16B16A16_Float, RHIFormat.Unknown,
-                depthEnable: false, depthWrite: false, isCompute: true);
-
-            // SSAO PSO (Compute)
-            CreatePSO("SSAO", WorldShaders.SSAOCS, null,
-                RHIFormat.R8_UNorm, RHIFormat.Unknown,
-                depthEnable: false, depthWrite: false, isCompute: true);
-
-            // PostProcess PSO 列表
-            CreatePSO("ToneMapping", null, WorldShaders.ToneMappingPS,
-                RHIFormat.R16G16B16A16_Float, RHIFormat.Unknown,
-                depthEnable: false, depthWrite: false);
-
-            CreatePSO("FXAA", null, WorldShaders.FXAAPS,
-                RHIFormat.R8G8B8A8_UNorm, RHIFormat.Unknown,
-                depthEnable: false, depthWrite: false);
-
-            CreatePSO("TAAResolve", null, WorldShaders.TAAResolvePS,
-                RHIFormat.R16G16B16A16_Float, RHIFormat.Unknown,
-                depthEnable: false, depthWrite: false);
-
-            CreatePSO("Bloom", null, WorldShaders.BloomPS,
-                RHIFormat.R16G16B16A16_Float, RHIFormat.Unknown,
-                depthEnable: false, depthWrite: false);
-
-            CreatePSO("MotionBlur", null, WorldShaders.MotionBlurPS,
-                RHIFormat.R16G16B16A16_Float, RHIFormat.Unknown,
-                depthEnable: false, depthWrite: false);
+            foreach (var slot in WorldPipelineResourceLayout.Psos)
+                CreatePSO(slot, rootSignature);
         }
 
-        private void CreatePSO(string name, string? vs, string? ps,
-            RHIFormat rtFormat, RHIFormat dsFormat,
-            bool depthEnable = true, bool depthWrite = true,
-            int renderTargetCount = 1, bool isCompute = false)
+        /// <summary>
+        /// 按声明表真实编译着色器并创建 PSO，写入 _psoCache。
+        /// 源码来自 WorldShaders 常量，入口为其中真实定义的 HLSL 函数名。
+        /// </summary>
+        private void CreatePSO(WorldPipelinePsoSlot slot, RHIRootSignature? rootSignature)
         {
-            if (_device == null) return;
+            var device = _device;
+            if (device == null || slot == null) return;
 
-            // 在真实实现中，这里会调用 RHI 设备创建 PSO。
-            // 当前为框架占位，实际创建逻辑由 RHI Backend 完成。
-            // _psoCache[name] = _device.CreateGraphicsPipelineState(...);
+            RHIShaderBytecode? Compile(string? source, string? entry, RHIShaderStage stage)
+            {
+                if (string.IsNullOrEmpty(source) || string.IsNullOrEmpty(entry)) return null;
+                var bc = device.CompileShader(source, entry, stage, device.MaxShaderModel, slot.Name);
+                _resourceDiagnostics.ShadersCompiled++;
+                if (!bc.IsValid) _resourceDiagnostics.ShaderCompilationFailures++;
+                return bc;
+            }
+
+            var vs = Compile(slot.VsSource, slot.VsEntry, RHIShaderStage.Vertex);
+            var ps = Compile(slot.PsSource, slot.PsEntry, RHIShaderStage.Pixel);
+            var cs = Compile(slot.CsSource, slot.CsEntry, RHIShaderStage.Compute);
+
+            RHIPipelineState? pso;
+            if (slot.IsCompute)
+            {
+                pso = device.CreateComputePipelineState(new RHIComputePipelineDesc
+                {
+                    Name = slot.Name,
+                    CS = cs,
+                    RootSignature = rootSignature
+                }, slot.Name);
+                _resourceDiagnostics.ComputePsoCreated++;
+            }
+            else
+            {
+                var formats = slot.ResolveRtvFormats();
+                pso = device.CreateGraphicsPipelineState(new RHIGraphicsPipelineDesc
+                {
+                    Name = slot.Name,
+                    VS = vs,
+                    PS = ps,
+                    RTVFormats = formats,
+                    DSVFormat = slot.DsFormat,
+                    NumRenderTargets = formats.Length,
+                    DepthStencilState = new RHIDepthDesc
+                    {
+                        DepthEnable = slot.DepthEnable,
+                        DepthWriteEnable = slot.DepthWrite,
+                        DepthFunc = RHIComparison.Less,
+                        StencilEnable = false,
+                        StencilReadMask = 0xFF,
+                        StencilWriteMask = 0xFF,
+                        FrontFace = RHIDepthStencilOp.Default,
+                        BackFace = RHIDepthStencilOp.Default
+                    },
+                    DepthEnable = slot.DepthEnable,
+                    DepthWriteEnable = slot.DepthWrite,
+                    RootSignature = rootSignature
+                }, slot.Name);
+                _resourceDiagnostics.GraphicsPsoCreated++;
+            }
+
+            if (pso != null)
+            {
+                _psoCache[slot.Name] = pso;
+                _resourceDiagnostics.PsoCreated++;
+            }
         }
 
         // ════════════════════════════════════════════════════════
@@ -942,36 +984,10 @@ namespace YamaEngine.Rendering
         private void CreateRenderTargets(int width, int height)
         {
             if (_device == null) return;
-
-            // GeometryBuffer 纹理 (4个 MRT)
-            CreateTexture("GeometryBuffer_Albedo", width, height, RHIFormat.R16G16B16A16_Float);
-            CreateTexture("GeometryBuffer_Normal", width, height, RHIFormat.R16G16B16A16_SNorm);
-            CreateTexture("GeometryBuffer_Specular", width, height, RHIFormat.R8G8B8A8_UNorm);
-            CreateTexture("GeometryBuffer_MotionVectors", width, height, RHIFormat.R16G16_Float);
-
-            // 深度缓冲 (Z-Prepass / GeometryBuffer 共享)
-            CreateTexture("DepthBuffer", width, height, RHIFormat.D24_UNorm_S8_UInt);
-            CreateTexture("DepthBuffer_ZPre", width, height, RHIFormat.D32_Float);
-
-            // 光照输出
-            CreateTexture("Lighting_Output", width, height, RHIFormat.R16G16B16A16_Float);
-
-            // SSAO 输出
-            CreateTexture("SSAO_Output", width, height, RHIFormat.R8_UNorm);
-
-            // 后处理中间缓冲
-            CreateTexture("PostProcess_HalfRes", width / 2, height / 2, RHIFormat.R16G16B16A16_Float);
-            CreateTexture("PostProcess_Bloom", width / 2, height / 2, RHIFormat.R16G16B16A16_Float);
-            CreateTexture("PostProcess_Temp", width, height, RHIFormat.R16G16B16A16_Float);
-
-            // 半透明合成
-            CreateTexture("Translucency_Output", width, height, RHIFormat.R16G16B16A16_Float);
-
-            // 最终输出 (HDR)
-            CreateTexture("SceneColor_HDR", width, height, RHIFormat.R16G16B16A16_Float);
-
-            // 最终输出 (LDR / UI)
-            CreateTexture("SceneColor_LDR", width, height, RHIFormat.R8G8B8A8_UNorm);
+            _resourceDiagnostics.RenderWidth = width;
+            _resourceDiagnostics.RenderHeight = height;
+            foreach (var slot in WorldPipelineResourceLayout.Textures)
+                CreateTexture(slot, width, height);
         }
 
         private void ResizeRenderTargets(int newWidth, int newHeight)
@@ -979,6 +995,7 @@ namespace YamaEngine.Rendering
             // 释放旧资源
             foreach (var tex in _renderTargets.Values)
                 tex?.Dispose();
+            _resourceDiagnostics.TexturesReleased += _renderTargets.Count;
             _renderTargets.Clear();
             _rtvHandles.Clear();
             _srvHandles.Clear();
@@ -992,13 +1009,52 @@ namespace YamaEngine.Rendering
             CreateRenderTargets(newWidth, newHeight);
         }
 
-        private void CreateTexture(string name, int width, int height, RHIFormat format)
+        /// <summary>
+        /// 按规格真实创建纹理并登记 SRV / RTV 或 DSV / UAV 描述符。
+        /// RHI 后端未实现纹理 SRV/UAV 便捷重载时返回无效句柄，此处如实登记
+        /// invalid 计数而不伪造句柄。
+        /// </summary>
+        private void CreateTexture(WorldPipelineTextureSlot slot, int renderWidth, int renderHeight)
         {
-            if (_device == null) return;
-            // 在真实实现中，调用 RHI 设备创建纹理和描述符
-            // var tex = _device.CreateTexture(new RHITextureDesc { Width = width, Height = height, Format = format, ... });
-            // _renderTargets[name] = tex;
-            // _srvHandles[name] = _device.CreateShaderResourceView(tex);
+            var device = _device;
+            if (device == null || slot == null) return;
+
+            var tex = device.CreateTexture(slot.ToDesc(renderWidth, renderHeight), slot.Name);
+            if (tex == null) return;
+            _renderTargets[slot.Name] = tex;
+            _resourceDiagnostics.TexturesCreated++;
+
+            void RecordHandle(RHIDescriptorHandle handle, Action<RHIDescriptorHandle> store,
+                Action count)
+            {
+                store(handle);
+                count();
+                if (handle.IsValid) _resourceDiagnostics.ValidHandles++;
+                else _resourceDiagnostics.InvalidHandles++;
+            }
+
+            RecordHandle(device.CreateSRV(tex),
+                h => _srvHandles[slot.Name] = h,
+                () => _resourceDiagnostics.SrvHandles++);
+
+            if (slot.Usage == WorldPipelineTextureUsage.DepthStencil)
+            {
+                RecordHandle(device.CreateDSV(tex),
+                    h => _dsvHandles[slot.Name] = h,
+                    () => _resourceDiagnostics.DsvHandles++);
+            }
+            else
+            {
+                RecordHandle(device.CreateRTV(tex),
+                    h => _rtvHandles[slot.Name] = h,
+                    () => _resourceDiagnostics.RtvHandles++);
+                if (slot.AllowUav)
+                {
+                    RecordHandle(device.CreateUAV(tex),
+                        h => _uavHandles[slot.Name] = h,
+                        () => _resourceDiagnostics.UavHandles++);
+                }
+            }
         }
 
         // ════════════════════════════════════════════════════════
@@ -1167,6 +1223,7 @@ namespace YamaEngine.Rendering
             sb.AppendLine($"Render Targets: {_renderTargets.Count}");
             sb.AppendLine($"PSO Cache: {_psoCache.Count}");
             sb.AppendLine($"GPU Timer: {_gpuTimerProfiler?.Diagnostics.Describe() ?? "uninitialized"}");
+            sb.AppendLine($"Resources: {_resourceDiagnostics.Describe()}");
             sb.AppendLine();
             sb.AppendLine("Pass States:");
             for (int i = 0; i < (int)RenderPass.Count; i++)
@@ -1194,6 +1251,7 @@ namespace YamaEngine.Rendering
             // 释放渲染目标
             foreach (var tex in _renderTargets.Values)
                 tex?.Dispose();
+            _resourceDiagnostics.TexturesReleased += _renderTargets.Count;
             _renderTargets.Clear();
 
             // 释放 PSO

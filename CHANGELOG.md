@@ -5,6 +5,60 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（10）：管线资源规格表 + RT/PSO 真实 RHI 分配接线（2027-01-02）
+
+- **问题（原型缺口）**：`WorldRenderPipeline.CreatePSO` 与 `CreateTexture` 一直是
+  框架占位（"当前为框架占位，实际创建逻辑由 RHI Backend 完成" / "在真实实现中，
+  调用 RHI 设备创建纹理和描述符"）。于是 `_psoCache` / `_rootSignatureCache` /
+  `_renderTargets` / `_rtvHandles` / `_srvHandles` / `_dsvHandles` / `_uavHandles`
+  七个字典永远是空的，`GetRenderTarget` 与 `GetRTV/GetDSV/GetSRV/GetUAV` 恒返回
+  null/default，`GetDiagnosticsString` 的 `Render Targets: 0` / `PSO Cache: 0`
+  也永远是 0——管线自称"独立 RT/DS 分配与生命周期管理"，实际没有任何分配。
+- **新增模块** `YamaEngine/Rendering/WorldPipelineResourceLayout.cs`（350 行）：
+  - `WorldPipelineTextureSlot`：名称 / 格式 / 全或半分辨率 / 颜色或深度用途 /
+    UAV 许可，`ResolveSize`（半分辨率与保底 1）、`ResolveFlags`（按用途推导
+    RTV/DSV/SRV/UAV 标志）、`ToDesc` 产出真实 `RHITextureDesc`。**14 个纹理规格**
+    逐条对齐原 `CreateRenderTargets`（4 MRT + 2 深度 + 光照/SSAO 输出 +
+    3 后处理中间缓冲 + 半透明/HDR/LDR 输出，其中 2 个半分辨率）。
+  - `WorldPipelinePsoSlot`：VS/PS/CS 源码（直接引用 `WorldShaders` 常量）与
+    **源码中真实定义的入口函数名**、RT/DS 格式、深度开关、MRT 数、compute 标记；
+    `ResolveRtvFormats`（纯深度 PSO 返回空数组、GBuffer 返回 4 个 MRT 格式）、
+    `HasShaderSource`。**9 个 PSO 规格**逐条对齐原 `CreatePipelineStates`。
+  - `WorldPipelineResourceLayout`：`Validate`（名称唯一、源码与入口成对、
+    MRT 数范围、compute 必须有 CS）、`Count`（14/9/2/2/2/12）、
+    `EstimateTextureBytes`（与 `RenderGraph.EstimateResourceBytes` 同口径的
+    `width×height×BytesPerPixel`）、按名查询。
+  - `WorldPipelineResourceDiagnostics`：创建/释放/编译/编译失败/四类描述符/
+    有效或无效句柄/渲染尺寸与 `Describe()`。
+- **接线**（`WorldRenderPipeline.cs`）：`CreatePipelineStates` 按表驱动，先真实
+  创建共享根签名（2 个静态采样器）再逐 PSO 调用 `CompileShader`（11 个真实
+  着色器：2 VS + 7 PS + 2 CS）、`CreateGraphicsPipelineState`（7）与
+  `CreateComputePipelineState`（2），把字节码 / RTVFormats / DSVFormat /
+  NumRenderTargets / DepthStencilState / RootSignature 填进真实 desc；
+  `CreateRenderTargets` 按表驱动，`CreateTexture` 真实创建纹理并登记
+  14 SRV + 12 RTV + 2 DSV + 12 UAV = 40 个描述符句柄；`Resize` / `Dispose`
+  登记真实释放数；新增 `ResourceDiagnostics` 属性与诊断字符串 `Resources:` 行。
+  **`RHIDevice` 未提供纹理 SRV/UAV 便捷重载实现时返回 default 句柄，此处如实
+  登记 invalid 计数而不伪造**。
+- **15 个纯 CPU 回归**（新增 `YamaEngine.Tests/WorldPipelineResourceLayoutTests.cs`，
+  含 `LayoutRecordingDevice` 与纹理/PSO/根签名替身，不创建物理设备、不触碰 GPU）：
+  声明表自洽与精确规模、尺寸档位与标志 / `ToDesc`、PSO RTV 解析与 11 个真实
+  HLSL 入口（逐个验证入口名存在于源码且前缀一致）、内存估计逐项手工复算与 ×4
+  缩放、与 RenderGraph 声明表 11 个同名资源格式一致且互不干扰、
+  **Initialize 后 14 个真实纹理与规格逐项一致 + 40 个描述符精确计数**、
+  9 个真实 PSO + 11 次编译 + desc 精确（字节码有效、根签名绑定、深度状态）、
+  句柄 Native 唯一与类型编码、`Resize` 释放重建（同尺寸/非法尺寸不重建）、
+  后端 SRV/UAV 未实现时 26 invalid / 14 valid 如实登记、`Dispose`、
+  未初始化守卫与非法 Initialize 参数、多分辨率确定性、管线纹理导入
+  RenderGraph Binder 后仍能编译出 9 Pass、诊断文本字段。
+  本地以独立数值模拟完整复算声明表规模 / 入口 / 句柄数 / 内存估计 / 两表交集，
+  54 项全过，再交云端三平台 `-warnaserror` 验证。
+- **口径**：这是 `WorldRenderPipeline` 自身 RT 池与 PSO 缓存的声明与 RHI 分配
+  接线，与 `WorldRenderGraphResourceTable`（RenderGraph 瞬态资源声明）是两套
+  不同口径；RHI 替身设备上的回归**不等于真机 GPU 出图或帧时间基线**。
+  `docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，三条管线级别仍为
+  L3（3/3/3），`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+
 ### 模块级深度落地（9）：GPU 时间戳查询编排层 + 三处空方法真实接线（2027-01-02）
 
 - **问题（原型缺口）**：`WorldRenderPipeline.CreateGPUTimer` / `BeginGPUTimer` /
