@@ -382,7 +382,7 @@ namespace YamaEngine.Rendering
     /// 时序超分辨率增强主系统。在低分辨率渲染后, 通过时序累积超采样到高分辨率输出。
     /// 在 YCoCg 空间工作避免色度偏移, 使用自适应采样和双三次/Lanczos 滤波器。
     /// </summary>
-    public sealed class TemporalSuperResolutionEnhanced : IDisposable
+    public sealed partial class TemporalSuperResolutionEnhanced : IDisposable
     {
         private readonly RHIDevice _device;
         private readonly TSREnhancedConfig _config;
@@ -576,7 +576,7 @@ namespace YamaEngine.Rendering
             _motionCalc.Calculate(cmdList, inputDepth, prevDepth,
                 camera.ViewProjectionMatrix,
                 Matrix4x4.Invert(camera.ViewProjectionMatrix, out var invVP) ? invVP : Matrix4x4.Identity,
-                camera.ViewProjectionMatrix, // 简化: 实际应传入 prevViewProj
+                _prevViewProjValid ? _prevViewProj : camera.ViewProjectionMatrix,
                 _inputWidth, _inputHeight, frameIndex);
 
             // 2. 空间上采样 (双三次/Lanczos/自适应)
@@ -605,6 +605,9 @@ namespace YamaEngine.Rendering
             // 7. 输出到最终目标 (YCoCg → RGB)
             OutputFinal(cmdList, _sharpenBuffer!, outputColor);
 
+            // 推进真实上一帧 ViewProj，供下一帧运动矢量重投影与常量缓冲使用。
+            _prevViewProj = camera.ViewProjectionMatrix;
+            _prevViewProjValid = true;
             _useHistoryA = !_useHistoryA;
         }
 
@@ -810,11 +813,19 @@ namespace YamaEngine.Rendering
         public void UpdateConstants(in CameraData camera)
         {
             if (_constantsCB == null) return;
+            _device.UploadToBuffer(_constantsCB, new[] { BuildConstants(camera) });
+        }
 
-            var constants = new TSREnhancedConstants
+        /// <summary>
+        /// 构建真实常量缓冲结构（可回归版本）：PrevViewProjMatrix 取自登记的
+        /// 真实上一帧矩阵，不再是「与当前帧相同」的简化占位。
+        /// </summary>
+        public TSREnhancedConstants BuildConstants(in CameraData camera)
+        {
+            return new TSREnhancedConstants
             {
                 ViewProjMatrix = camera.ViewProjectionMatrix,
-                PrevViewProjMatrix = camera.ViewProjectionMatrix, // 简化
+                PrevViewProjMatrix = _prevViewProjValid ? _prevViewProj : camera.ViewProjectionMatrix,
                 InvViewProjMatrix = Matrix4x4.Invert(camera.ViewProjectionMatrix, out var invVP) ? invVP : Matrix4x4.Identity,
                 CameraPos = camera.Position,
                 InputResolution = new Vector2(_inputWidth, _inputHeight),
@@ -841,8 +852,6 @@ namespace YamaEngine.Rendering
                 FrameIndex = _frameIndex,
                 EnableDisocclusionFix = _config.EnableDisocclusionFix ? 1 : 0
             };
-
-            _device.UploadToBuffer(_constantsCB, new[] { constants });
         }
 
         public void Dispose()

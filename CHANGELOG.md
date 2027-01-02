@@ -5,6 +5,58 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（5）：TSR 增强七段流程做成完整 CPU 管线（2027-01-02）
+
+- **问题（原型缺口）**：`TemporalSuperResolutionEnhanced.cs` 里已有一批真实 CPU
+  参考公式（YCoCg / Bicubic / Lanczos / Sobel / 速度感知权重 / 自适应新帧权重 /
+  失效检测 / 双边重建 / Unsharp Mask），但七段 `Update` 流程全是
+  `cmdList.Dispatch(...)` 占位：根签名与 32 位常量的设置是注释，没有一帧 CPU
+  颜色/深度/运动矢量/历史缓冲被真正处理；另外两处 `// 简化` 把 prevViewProj
+  直接写成当前 `ViewProjectionMatrix`，运动矢量重投影与常量缓冲拿到的都是
+  「没有相机运动的上一帧」，时序重投影在数学上恒等于静态。
+- **做法**：用 `partial class` 直接复用主文件既有公式，新增
+  `YamaEngine/Rendering/TemporalSuperResolutionEnhanced.Cpu.cs`（546 行），
+  不复制公式、不另造并行实现：
+  - `CpuTsrFrame`（RGB 线性色 / 归一化深度 / 可选运动矢量与上一帧深度）、
+    `CpuTsrResult`、`CpuTsrStats`（帧/像素/各滤波器使用次数/高频像素/额外采样/
+    邻域裁剪/越界/速度与深度亏格/双边重建/平均历史权重/抖动/prevVP 有效性）。
+  - **1 真实运动矢量**：`ComputeCpuMotionVectors` 用
+    `TSRMotionVectorCalculator.ReconstructWorldPos` 从深度反投影到世界、再经
+    prevViewProj 投影求 UV 差 × 分辨率；`dilate` 做 3×3 最近深度膨胀（与 GPU Pass 2 口径一致）。
+  - **2 真实空间上采样**：输出像素中心 → 输入中心对齐坐标，四种滤波器走
+    `TSRUpsampleFilters.SampleBicubic` / `SampleLanczos` / 双线性；Adaptive 用
+    `DetectHighFrequency` 的 Sobel 判定高频，对高频像素做 `LanczosWindow` 主采样 +
+    `AdaptiveExtraSamples` 个 Halton 子像素抖动的额外 Lanczos 采样取平均；
+    工作色彩空间按 `UseYCoCg` 整体转换。
+  - **3 历史重投影 + 邻域裁剪**：按运动矢量双线性采样 ping-pong 历史，越界标记失效，
+    并用当前帧 3×3 min/max 盒裁剪历史（抑制 ghosting）。
+  - **4 时序累积**：`ComputeVelocityAwareWeight` ×
+    `1 - ComputeAdaptiveNewFrameWeight(lumaDiff)` 得真实历史权重，
+    `IsVelocityInvalid` / `IsDepthInvalid`（上一帧真实深度或管线保存深度）触发亏格。
+  - **5~7**：`BilateralReconstruct` 双边空间重建亏格像素、
+    `ApplySharpening` Unsharp Mask、`YCoCgColorSpace.ToRGB` 输出，
+    并写入另一块历史缓冲后翻转（真实 ping-pong）。
+  - `UpdateCpu(...)` 为生产入口，`InitializeCpu(...)` 纯 CPU 初始化（不分配 RHI 资源）；
+    `SetPrevViewProjection` / `HasPrevViewProjection` / `PrevViewProjection` /
+    `CpuHistory` / `CpuStats` 为可观察接线。
+- **消除两处 `// 简化`**：`Update` 的运动矢量重投影与 `UpdateConstants`/新增
+  `BuildConstants` 的 `PrevViewProjMatrix` 改为取真实登记的上一帧矩阵
+  （无登记时显式退化为当前矩阵），并在帧末推进 `_prevViewProj`；
+  `UpdateConstants` 抽出可回归的 `BuildConstants`。RHI 的七段 Dispatch 路径完整保留，
+  CPU 管线是确定性参考实现，**不是 GPU compute 回读**。
+- **文档**：`ARCHITECTURE.md` 补记本轮落地与口径约束；
+  `docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，三条管线级别仍为
+  L3（3/3/3），`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+- **16 个纯 CPU 回归**（新增 `YamaEngine.Tests/TemporalSuperResolutionEnhancedCpuTests.cs`，
+  由 `XunitAdapter` 反射发现）：YCoCg 往返与真实 prevViewProj 常量、Halton 抖动周期、
+  既有权重/失效公式、**深度重投影运动矢量解析值**（-0.05×W）、3×3 最近深度膨胀、
+  四种滤波器保常量与线性渐变单调、Adaptive 高频额外采样计数、
+  首帧无历史输出等于当前帧、**邻域裁剪抑制 ghosting**、多帧收敛与 ping-pong 翻转、
+  速度亏格、深度亏格、双边重建与锐化开关、质量预设影响滤波器与抖动周期、
+  越界/1×1/非法尺寸守卫。
+  本地以独立数值模拟复算运动矢量、膨胀、Bicubic/Lanczos 常量保持、Sobel 高频判定、
+  Unsharp Mask 峰值与负 ringing，逐项核对断言后才交云端三平台 `-warnaserror` 验证。
+
 ### 模块级深度落地（4）：镜头眩光 HZB 遮挡做成完整 CPU 算法模块（2027-01-02）
 
 - **问题（原型缺口）**：`LensFlareSystem.cs` 的 `LensFlareOcclusion` 声明了
