@@ -553,24 +553,80 @@ namespace YamaEngine.Rendering
                 }
             }
 
-            // 计算 aligned offset
+            // 计算物理块大小：别名组是"同一块内存被多个生命周期不重叠的成员复用"，
+            // 因此块容量取组内最大成员（first-fit 已保证新成员不超过当前容量），
+            // 所有成员都从块首开始（AlignedOffset = 0）。
+            // 旧实现把成员尺寸逐个累加成 offset 再写回 group.SizeBytes，
+            // 等于"别名后内存 = 逐资源之和"，别名省内存完全失效，还会虚增后续
+            // first-fit 的容量判断，让本该开新组的资源被塞进已有组。
             const ulong align = 512; // D3D12 要求 512 字节对齐
             foreach (var group in _aliasGroups)
             {
-                ulong offset = 0;
+                ulong capacity = 0;
                 foreach (var member in group.Members)
                 {
-                    member.AlignedOffset = offset;
-                    offset += (member.SizeBytes + align - 1) & ~(align - 1);
+                    member.AlignedOffset = 0;
+                    capacity = Math.Max(capacity, member.SizeBytes);
                 }
-                // 取最大成员的 size，因为同一时刻可能有多个重叠（不应该，但保险起见）
-                group.SizeBytes = Math.Max(group.SizeBytes, offset);
+                group.SizeBytes = (capacity + align - 1) & ~(align - 1);
+            }
+        }
+
+        /// <summary>同步历史资源标记（RegisterHistory 在注册后调用）。</summary>
+        public void MarkHistory(RG2Handle handle)
+        {
+            if (_entries.TryGetValue(handle, out var entry))
+                entry.IsHistory = true;
+        }
+
+        /// <summary>未别名时逐资源分配所需的字节估计（对照诊断）。</summary>
+        public ulong RawEstimatedMemoryBytes
+        {
+            get
+            {
+                ulong total = 0;
+                foreach (var entry in _entries.Values)
+                    if (!entry.IsImported && !entry.IsPersistent && !entry.IsHistory)
+                        total += entry.SizeBytes;
+                return total;
+            }
+        }
+
+        /// <summary>被别名复用掉的瞬态资源数。</summary>
+        public int AliasedResourceCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (var group in _aliasGroups)
+                    count += Math.Max(0, group.Members.Count - 1);
+                return count;
             }
         }
 
         public RG2ResourceEntry? GetEntry(RG2Handle handle)
         {
             return _entries.TryGetValue(handle, out var e) ? e : null;
+        }
+
+        /// <summary>新帧：清空别名计划并复位瞬态生命周期，避免与上一帧区间混合。</summary>
+        public void BeginFrame()
+        {
+            _aliasGroups.Clear();
+            foreach (var entry in _entries.Values)
+            {
+                if (entry.IsImported || entry.IsPersistent || entry.IsHistory) continue;
+                entry.FirstPass = int.MaxValue;
+                entry.LastPass = int.MinValue;
+                entry.AliasGroup = null;
+            }
+        }
+
+        /// <summary>整图重置：丢弃全部追踪条目与别名组。</summary>
+        public void Reset()
+        {
+            _entries.Clear();
+            _aliasGroups.Clear();
         }
 
         /// <summary>估算总显存占用（不含导入资源）。</summary>
@@ -598,9 +654,10 @@ namespace YamaEngine.Rendering
     {
         private readonly List<RG2BarrierRecord> _pending = new();
 
-        public void Enqueue(RG2Handle handle, RG2ResourceAccess from, RG2ResourceAccess to)
+        public void Enqueue(RG2Handle handle, RG2ResourceAccess from, RG2ResourceAccess to,
+            int passIndex = -1)
         {
-            _pending.Add(new RG2BarrierRecord(handle, from, to));
+            _pending.Add(new RG2BarrierRecord(handle, from, to, passIndex));
         }
 
         /// <summary>合并相邻同目标屏障，返回优化后的列表。</summary>
@@ -621,7 +678,8 @@ namespace YamaEngine.Rendering
                     // 合并：如果 from 相同就合并
                     if (result.Count > 0 && result[^1].Handle == b.Handle && result[^1].ToState == b.FromState)
                     {
-                        result[^1] = new RG2BarrierRecord(b.Handle, result[^1].FromState, b.ToState);
+                        result[^1] = new RG2BarrierRecord(b.Handle, result[^1].FromState, b.ToState,
+                            result[^1].PassIndex);
                     }
                     else
                     {
@@ -647,10 +705,13 @@ namespace YamaEngine.Rendering
         public readonly RG2Handle Handle;
         public readonly RG2ResourceAccess FromState;
         public readonly RG2ResourceAccess ToState;
+        /// <summary>产生该屏障的 Pass 序号，Execute 据此在对应 Pass 前下发。</summary>
+        public readonly int PassIndex;
 
-        public RG2BarrierRecord(RG2Handle h, RG2ResourceAccess from, RG2ResourceAccess to)
+        public RG2BarrierRecord(RG2Handle h, RG2ResourceAccess from, RG2ResourceAccess to,
+            int passIndex = -1)
         {
-            Handle = h; FromState = from; ToState = to;
+            Handle = h; FromState = from; ToState = to; PassIndex = passIndex;
         }
 
         public override string ToString() => $"{Handle}: {FromState}->{ToState}";
@@ -861,6 +922,8 @@ namespace YamaEngine.Rendering
     {
         public List<RG2Pass> SortedPasses = new();
         public List<RG2AliasGroup> AliasGroups = new();
+        /// <summary>按 Pass 序号分组的合并后屏障，Execute 在对应 Pass 前真实下发。</summary>
+        public Dictionary<int, List<RG2BarrierRecord>> PassBarriers = new();
         public List<string> Errors = new();
         public List<string> Warnings = new();
         public RG2CompileStats Stats;
@@ -892,9 +955,11 @@ namespace YamaEngine.Rendering
         public int AsyncPassCount;
         public int TotalBarriers;
         public ulong EstimatedMemoryBytes;
+        public ulong RawEstimatedMemoryBytes;
         public float EstimatedAsyncOverlapMs;
         public int AliasGroupCount;
         public int AliasResourceCount;
+        public int AliasedResourceCount;
         public int CompileTimeMs;
     }
 
@@ -1008,9 +1073,15 @@ namespace YamaEngine.Rendering
         private int _frameIndex;
         private bool _disposed;
 
-        // 历史帧资源（用于 TAA/TSR 等）
+        // 历史帧资源（用于 TAA/TSR 等）：_historyPhysical 为当前读侧，
+        // _historyBackBuffers 为待交换的写侧，帧末按 pending 集合 ping-pong 对调。
         private readonly Dictionary<string, RG2Handle> _historyResources = new();
         private readonly Dictionary<string, RHIResource> _historyPhysical = new();
+        private readonly Dictionary<string, RHIResource> _historyBackBuffers = new();
+        private readonly HashSet<string> _pendingHistorySwaps = new();
+
+        // 别名池：池键（AliasId + 组代表完整物理描述）→ 可跨帧复用的物理资源栈。
+        private readonly Dictionary<string, Stack<RHIResource>> _aliasPool = new();
 
         // 持久资源池
         private readonly Dictionary<RG2Handle, RHIResource> _persistentResources = new();
@@ -1135,6 +1206,9 @@ namespace YamaEngine.Rendering
         {
             var handle = RegisterResource(desc, false, false);
             _resourceMap[handle].IsHistory = true;
+            // _lifetime 持有另一份镜像条目，必须同步标记，否则历史资源会被
+            // ComputeAliasGroups 当作瞬态参与别名，EstimateTotalMemory 也会漏算。
+            _lifetime.MarkHistory(handle);
             _historyResources[name] = handle;
             return handle;
         }
@@ -1148,12 +1222,10 @@ namespace YamaEngine.Rendering
         /// <summary>交换历史帧资源（帧末调用）。</summary>
         public void SwapHistory(string name)
         {
-            // TAA/TSR 需要每帧把 current 和 history 交换
-            // NOTE: 实际物理资源交换在 Execute 末尾做
-            if (_historyResources.TryGetValue(name, out _))
-            {
-                // 标记需要交换，Execute 时统一处理
-            }
+            // TAA/TSR 需要每帧把 current 和 history 交换：登记待交换集合，
+            // 由 Execute 末尾的 SwapHistoryResources 统一做物理 ping-pong。
+            if (_historyResources.ContainsKey(name))
+                _pendingHistorySwaps.Add(name);
         }
 
         private RG2Handle RegisterResource(in RG2ResourceDesc desc, bool imported, bool persistent)
@@ -1294,31 +1366,40 @@ namespace YamaEngine.Rendering
             _asyncScheduler.Classify(plan.SortedPasses);
             _asyncScheduler.ComputeSyncPoints();
 
-            // 7. 计算屏障
-            int barrierCount = 0;
-            var lastState = new Dictionary<RG2Handle, RG2ResourceAccess>();
+            // 7. 计算屏障（按物理资源而非句柄追踪状态）
+            //  别名组内多个句柄共享同一个 RHI 资源，若状态按句柄维护，组内切换
+            //  成员时会把"上一成员留下的状态"错记成初始态，Execute 下发的
+            //  FromState 就与真实状态不符。Flush 后的合并结果按 Pass 归属存入
+            //  编译计划，Execute 在每个 Pass 前真实下发（旧实现直接丢弃 Flush 结果）。
+            var lastState = new Dictionary<string, RG2ResourceAccess>(StringComparer.Ordinal);
             foreach (var pass in plan.SortedPasses)
             {
                 foreach (var r in pass.Reads)
                 {
-                    if (lastState.TryGetValue(r.Handle, out var prev) && prev != r.Access)
-                    {
-                        _barrierBatcher.Enqueue(r.Handle, prev, r.Access);
-                        barrierCount++;
-                    }
-                    lastState[r.Handle] = r.Access;
+                    string key = PhysicalKey(_lifetime, r.Handle);
+                    if (lastState.TryGetValue(key, out var prev) && prev != r.Access)
+                        _barrierBatcher.Enqueue(r.Handle, prev, r.Access, pass.Index);
+                    lastState[key] = r.Access;
                 }
                 foreach (var w in pass.Writes)
                 {
-                    if (lastState.TryGetValue(w.Handle, out var prev) && prev != w.Access)
-                    {
-                        _barrierBatcher.Enqueue(w.Handle, prev, w.Access);
-                        barrierCount++;
-                    }
-                    lastState[w.Handle] = w.Access;
+                    string key = PhysicalKey(_lifetime, w.Handle);
+                    if (lastState.TryGetValue(key, out var prev) && prev != w.Access)
+                        _barrierBatcher.Enqueue(w.Handle, prev, w.Access, pass.Index);
+                    lastState[key] = w.Access;
                 }
             }
-            _barrierBatcher.Flush();
+            var optimizedBarriers = _barrierBatcher.Flush();
+            plan.PassBarriers.Clear();
+            foreach (var b in optimizedBarriers)
+            {
+                if (!plan.PassBarriers.TryGetValue(b.PassIndex, out var list))
+                {
+                    list = new List<RG2BarrierRecord>();
+                    plan.PassBarriers[b.PassIndex] = list;
+                }
+                list.Add(b);
+            }
 
             // 8. 统计
             sw.Stop();
@@ -1327,21 +1408,26 @@ namespace YamaEngine.Rendering
                 TotalPassCount = _passes.Count,
                 CulledPassCount = _passes.Count(p => p.IsCulled),
                 AsyncPassCount = plan.SortedPasses.Count(p => p.PassType == RG2PassType.AsyncCompute),
-                TotalBarriers = barrierCount,
+                TotalBarriers = optimizedBarriers.Count,
                 EstimatedMemoryBytes = _lifetime.EstimateTotalMemory(),
+                RawEstimatedMemoryBytes = _lifetime.RawEstimatedMemoryBytes,
                 EstimatedAsyncOverlapMs = _asyncScheduler.EstimateOverlapBenefit(),
                 AliasGroupCount = plan.AliasGroups.Count,
                 AliasResourceCount = plan.AliasGroups.Sum(g => g.Members.Count),
+                AliasedResourceCount = _lifetime.AliasedResourceCount,
                 CompileTimeMs = (int)sw.ElapsedMilliseconds
             };
 
-            // 检查未消费的资源（警告）
+            // 检查未消费的资源（警告）。生命周期由 _lifetime 的镜像条目记录，
+            // 图侧 _resources 条目的 FirstPass/LastPass 从未被 RecordAccess 更新，
+            // 旧实现直接读它会给每个瞬态资源都报"创建后从未被使用"的假警告。
             foreach (var entry in _resources)
             {
-                if (!entry.IsImported && entry.LastPass == int.MinValue && !entry.IsPersistent)
-                {
+                var tracked = _lifetime.GetEntry(entry.Handle);
+                if (tracked == null || tracked.IsImported || tracked.IsPersistent || tracked.IsHistory)
+                    continue;
+                if (tracked.LastPass == int.MinValue)
                     plan.Warnings.Add($"资源 '{entry.Name}' 创建后从未被使用。");
-                }
             }
 
             return plan;
@@ -1377,6 +1463,9 @@ namespace YamaEngine.Rendering
                     continue;
                 }
 
+                // 编译期合并好的屏障在本 Pass 执行前真实下发（旧实现从未下发）。
+                ApplyPassBarriers(cmdList, pass, plan, resourceMap);
+
                 ctx.SetCurrentPass(pass);
                 try
                 {
@@ -1396,6 +1485,67 @@ namespace YamaEngine.Rendering
             SwapHistoryResources(resourceMap);
 
             _frameIndex++;
+        }
+
+        /// <summary>状态追踪的物理键：别名组用组号，其余用句柄版本。</summary>
+        private static string PhysicalKey(RG2LifetimeManager lifetime, RG2Handle h)
+        {
+            var entry = lifetime.GetEntry(h);
+            if (entry != null && entry.AliasGroup != null)
+                return "g" + entry.AliasGroup.AliasId;
+            return "h" + h.Index + ":" + h.Version;
+        }
+
+        /// <summary>别名池键：组号 + 组代表（最大成员）的完整物理描述 + 块大小。</summary>
+        private static string AliasPoolKey(RG2AliasGroup group)
+        {
+            var d = group.Members[0].Desc;
+            return group.AliasId + ":" + d.Type + ":" + d.Format + ":" +
+                   d.Width + "x" + d.Height + "x" + d.DepthOrArraySize + ":" +
+                   d.MipLevels + ":" + d.SampleCount + ":" + (int)d.Flags + ":" +
+                   d.BufferSize + ":" + d.BufferStride + ":" + group.SizeBytes;
+        }
+
+        /// <summary>把 RG2 访问类型映射到 RHI 资源状态。</summary>
+        private static RHIResourceState AccessToState(RG2ResourceAccess access)
+        {
+            return access switch
+            {
+                RG2ResourceAccess.VertexBuffer or RG2ResourceAccess.ConstantBuffer
+                    => RHIResourceState.VertexAndConstantBuffer,
+                RG2ResourceAccess.IndexBuffer => RHIResourceState.IndexBuffer,
+                RG2ResourceAccess.RenderTarget => RHIResourceState.RenderTarget,
+                RG2ResourceAccess.UnorderedAccess => RHIResourceState.UnorderedAccess,
+                RG2ResourceAccess.DepthWrite => RHIResourceState.DepthWrite,
+                RG2ResourceAccess.DepthRead => RHIResourceState.DepthRead,
+                RG2ResourceAccess.NonPixelShaderResource => RHIResourceState.NonPixelShaderResource,
+                RG2ResourceAccess.PixelShaderResource or RG2ResourceAccess.PixelAndNonPixelShaderResource
+                    => RHIResourceState.ShaderResource,
+                RG2ResourceAccess.CopySource => RHIResourceState.CopySource,
+                RG2ResourceAccess.CopyDest => RHIResourceState.CopyDest,
+                RG2ResourceAccess.ResolveSource => RHIResourceState.ResolveSource,
+                RG2ResourceAccess.ResolveDest => RHIResourceState.ResolveDest,
+                RG2ResourceAccess.IndirectArgument => RHIResourceState.IndirectArgument,
+                RG2ResourceAccess.RaytracingAccelerationStructure
+                    => RHIResourceState.RaytracingAccelerationStructure,
+                RG2ResourceAccess.ShadingRateSource => RHIResourceState.ShaderResource,
+                _ => RHIResourceState.Common
+            };
+        }
+
+        /// <summary>按编译计划在 Pass 执行前下发合并后的状态转换屏障。</summary>
+        private static void ApplyPassBarriers(RHICommandList cmdList, RG2Pass pass,
+            RG2CompiledPlan plan, Dictionary<RG2Handle, RHIResource> map)
+        {
+            if (!plan.PassBarriers.TryGetValue(pass.Index, out var records))
+                return;
+            foreach (var b in records)
+            {
+                if (!map.TryGetValue(b.Handle, out var res)) continue;
+                var after = AccessToState(b.ToState);
+                cmdList.TransitionBarrier(res, AccessToState(b.FromState), after);
+                res.CurrentState = after;
+            }
         }
 
         private void AllocateResources(RG2CompiledPlan plan, Dictionary<RG2Handle, RHIResource> map)
@@ -1438,26 +1588,34 @@ namespace YamaEngine.Rendering
                     }
                     else
                     {
+                        // 双缓冲：读侧与写侧各一份同规格物理资源，帧末按 pending 对调。
                         var res = CreatePhysicalResource(entry);
                         _historyPhysical[entry.Name] = res;
+                        _historyBackBuffers[entry.Name] = CreatePhysicalResource(entry);
                         map[entry.Handle] = res;
                     }
                 }
             }
 
-            // 瞬态资源：基于别名组分配
+            // 瞬态资源：基于别名组分配，整组只取一个物理资源。
+            // 旧实现注释承认"简化为每个成员单独创建"，编译期别名计划完全没落地，
+            // 现在从别名池取（未命中才创建），并映射到组内全部句柄。
             foreach (var group in plan.AliasGroups)
             {
-                // 为整个别名组分配一块大内存
-                // NOTE: 实际实现应该用 Placed Resource / Aliased Resource
-                // 这里简化为每个成员单独创建
+                if (group.Members.Count == 0) continue;
+                string key = AliasPoolKey(group);
+                if (!_aliasPool.TryGetValue(key, out var stack))
+                {
+                    stack = new Stack<RHIResource>();
+                    _aliasPool[key] = stack;
+                }
+                RHIResource? physical = stack.Count > 0
+                    ? stack.Pop() : CreatePhysicalResource(group.Members[0]);
+                if (physical == null) continue;
                 foreach (var member in group.Members)
                 {
-                    if (member.PhysicalResource == null)
-                    {
-                        member.PhysicalResource = CreatePhysicalResource(member);
-                    }
-                    map[member.Handle] = member.PhysicalResource!;
+                    member.PhysicalResource = physical;
+                    map[member.Handle] = physical;
                 }
             }
 
@@ -1510,21 +1668,64 @@ namespace YamaEngine.Rendering
 
         private void ReleaseTransientResources(Dictionary<RG2Handle, RHIResource> map)
         {
-            // 瞬态资源帧末释放（别名组复用的也不保留）
-            foreach (var entry in _resources)
+            // 帧末把本帧使用的物理资源归还别名池（跨帧复用），清除瞬态句柄映射。
+            // 旧实现是只遍历不做事的空壳；现在每个别名组只归还一次，并复位
+            // CurrentState 与编译期"物理资源初始状态 Common"的假设一致。
+            foreach (var group in _lifetime.AliasGroups)
             {
-                if (entry.IsImported || entry.IsPersistent || entry.IsHistory)
+                if (group.Members.Count == 0) continue;
+                if (!map.TryGetValue(group.Members[0].Handle, out var res)) continue;
+
+                string key = AliasPoolKey(group);
+                if (!_aliasPool.TryGetValue(key, out var stack))
+                {
+                    stack = new Stack<RHIResource>();
+                    _aliasPool[key] = stack;
+                }
+                if (!stack.Contains(res))
+                {
+                    res.CurrentState = RHIResourceState.Common;
+                    stack.Push(res);
+                }
+                foreach (var member in group.Members)
+                {
+                    map.Remove(member.Handle);
+                    member.PhysicalResource = null;
+                }
+            }
+
+            // 未归入别名组的瞬态资源：直接释放物理资源并清映射。
+            var stale = new List<RG2Handle>();
+            foreach (var kv in map)
+            {
+                var entry = _resourceMap.TryGetValue(kv.Key, out var e) ? e : null;
+                if (entry == null || entry.IsImported || entry.IsPersistent || entry.IsHistory)
                     continue;
-                // NOTE: 真实实现里如果是 placed resource 要 release placement
-                // 这里物理资源如果复用了就不重复释放
+                stale.Add(kv.Key);
+            }
+            foreach (var h in stale)
+            {
+                if (map.TryGetValue(h, out var res) && !_aliasPool.Values.Any(s => s.Contains(res)))
+                    res.Dispose();
+                map.Remove(h);
+                if (_resourceMap.TryGetValue(h, out var e)) e.PhysicalResource = null;
             }
         }
 
         private void SwapHistoryResources(Dictionary<RG2Handle, RHIResource> map)
         {
-            // 帧末交换 current <-> history
-            // TAA/TSR 的 history texture 在这里更新
-            // 这块先这样，回头再优化成更通用的双缓冲机制
+            // 帧末按 pending 集合交换 current <-> history：读侧与写侧物理资源对调，
+            // 下一帧 AllocateResources 的 history 分支会绑到交换后的读侧，
+            // 从而实现 TAA/TSR 真正可观测的 ping-pong 双缓冲。
+            foreach (var name in _pendingHistorySwaps)
+            {
+                if (!_historyPhysical.TryGetValue(name, out var read)) continue;
+                if (!_historyBackBuffers.TryGetValue(name, out var write)) continue;
+                _historyPhysical[name] = write;
+                _historyBackBuffers[name] = read;
+                // 已在 map 中的本帧句柄仍指向交换前的读侧（本帧内容），符合帧语义。
+            }
+            _pendingHistorySwaps.Clear();
         }
 
         // ──────────────────────────────────────────────────────────────────
@@ -1667,6 +1868,7 @@ namespace YamaEngine.Rendering
             // 清除上一帧的瞬态资源追踪
             // 持久资源和历史资源保留
             _passes.Clear();
+            _lifetime.BeginFrame();
 
             // 重置瞬态资源条目的生命周期
             foreach (var entry in _resources)
@@ -1687,14 +1889,39 @@ namespace YamaEngine.Rendering
             // NOTE: 真实实现里这里要释放这一帧分配的瞬态资源
         }
 
-        /// <summary>重置整个渲染图（清空所有 pass 和瞬态资源）。</summary>
+        /// <summary>重置整个渲染图（清空所有 pass、资源与物理资源池）。</summary>
         public void Reset()
         {
+            ReleaseAllPhysical();
+            _lifetime.Reset();
             _passes.Clear();
             _resources.Clear();
             _resourceMap.Clear();
             _namedHandles.Clear();
             _historyResources.Clear();
+        }
+
+        /// <summary>去重释放所有由本图持有的物理资源（导入资源由外部管理，不释放）。</summary>
+        private void ReleaseAllPhysical()
+        {
+            var released = new HashSet<RHIResource>();
+            void Release(RHIResource? res)
+            {
+                if (res != null && released.Add(res)) res.Dispose();
+            }
+            foreach (var kv in _persistentResources) Release(kv.Value);
+            foreach (var kv in _historyPhysical) Release(kv.Value);
+            foreach (var kv in _historyBackBuffers) Release(kv.Value);
+            foreach (var stack in _aliasPool.Values)
+                foreach (var res in stack) Release(res);
+            foreach (var entry in _resources)
+                if (!entry.IsImported) Release(entry.PhysicalResource);
+
+            _persistentResources.Clear();
+            _historyPhysical.Clear();
+            _historyBackBuffers.Clear();
+            _aliasPool.Clear();
+            _pendingHistorySwaps.Clear();
         }
 
         // ──────────────────────────────────────────────────────────────────
@@ -1706,25 +1933,11 @@ namespace YamaEngine.Rendering
             if (_disposed) return;
             _disposed = true;
 
-            foreach (var kv in _persistentResources)
-                kv.Value?.Dispose();
-            _persistentResources.Clear();
-
-            foreach (var kv in _historyPhysical)
-                kv.Value?.Dispose();
-            _historyPhysical.Clear();
-
-            foreach (var entry in _resources)
-            {
-                if (!entry.IsImported && entry.PhysicalResource != null)
-                {
-                    entry.PhysicalResource.Dispose();
-                    entry.PhysicalResource = null;
-                }
-            }
-
+            ReleaseAllPhysical();
             _resources.Clear();
             _resourceMap.Clear();
+            _namedHandles.Clear();
+            _historyResources.Clear();
             _passes.Clear();
         }
     }

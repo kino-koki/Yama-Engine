@@ -106,7 +106,17 @@ yama引擎采用分层架构，从底层 RHI 到上层编辑器。**全部托管
   屏障状态追踪随之从"按句柄"升级为"按物理资源/别名组"——组内切换成员时
   `StateBefore` 接续上一成员的后态而非错记 Common，`SceneColor_HDR` /
   `SceneColor_LDR` 两处转换起点由 `Common` 变为 `ShaderResource`，26 条屏障
-  总数不变；帧末归还别名池时复位 `CurrentState` 与编译假设对齐。CPU 软件光栅化、CPU 体素 GI、CPU 屏幕侧 GI 管线、CPU 探针烘焙、CPU HZB 遮挡、CPU TSR 参考实现、CPU 侧 query 编排、RHI 替身设备上的分配/compute 编排/Pass 状态接线/三表一致性审计回归都不等于 GPU 3D 纹理/Cubemap/HZB/历史缓冲回读或真机 GPU 时间测量，也不等于 GPU 出图或帧时间基线。
+  总数不变；帧末归还别名池时复位 `CurrentState` 与编译假设对齐。`RenderGraphV2`
+  的同名机制此前只是纸面实现，也一并落地：`RG2LifetimeManager.ComputeAliasGroups`
+  末尾把组内成员尺寸逐个累加写回 `SizeBytes`，等于"别名后内存 = 逐资源之和"，
+  别名省内存完全失效且虚增后续 first-fit 容量；现改为容量取最大成员并 512
+  对齐、成员 `AlignedOffset` 全为 0。`AllocateResources` 从"每个成员单独创建"
+  改为每组只取一个物理资源并映射到组内全部句柄，帧末归还带规格签名的别名池；
+  `ReleaseTransientResources` / `SwapHistory` / `SwapHistoryResources` 三个空壳
+  落地为资源归还与 TAA/TSR 可观测的 ping-pong 双缓冲，`RegisterHistory` 同步
+  生命周期镜像条目，屏障状态追踪改按物理组、`Flush` 结果按 Pass 存入编译计划
+  并在 `Execute` 真实下发。`BeginFrame` / `Reset` / `Dispose` 也补上生命周期
+  复位与去重释放。CPU 软件光栅化、CPU 体素 GI、CPU 屏幕侧 GI 管线、CPU 探针烘焙、CPU HZB 遮挡、CPU TSR 参考实现、CPU 侧 query 编排、RHI 替身设备上的分配/compute 编排/Pass 状态接线/三表一致性审计回归都不等于 GPU 3D 纹理/Cubemap/HZB/历史缓冲回读或真机 GPU 时间测量，也不等于 GPU 出图或帧时间基线。
 
 ### 物理系统 (Physics · 82 文件)
 

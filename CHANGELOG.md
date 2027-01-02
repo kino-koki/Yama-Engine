@@ -5,6 +5,58 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（21）：RenderGraphV2 别名计划落地、屏障下发与历史帧双缓冲（2027-01-02）
+
+- **真实实现缺陷**（`RenderGraphV2.cs`，此前无任何测试引用）：
+  - `RG2LifetimeManager.ComputeAliasGroups` 末尾把组内成员尺寸**逐个累加**
+    成 `offset` 再 `Math.Max` 写回 `group.SizeBytes`，别名组容量变成
+    "成员之和"；`EstimateTotalMemory` 按组求和，于是"别名后显存"等于
+    逐资源分配，文件头宣称的"显存占用直降 40%+"完全不成立，且虚增的容量
+    会让后续 first-fit 把本该开新组的资源塞进已有组。`AlignedOffset` 也逐个
+    累加，仿佛成员在同一块内存里顺序排布，与"复用"语义相反。
+  - `AllocateResources` 注释承认"这里简化为每个成员单独创建"：编译期别名
+    计划**完全没有落到运行时**。`ReleaseTransientResources`、
+    `SwapHistory`、`SwapHistoryResources`、`EndFrame` 都是只写注释的空壳。
+  - `RegisterResource` 调 `_lifetime.Track(..., history: false)`，
+    `RegisterHistory` 只改了图侧条目；`_lifetime` 持有**另一份镜像条目**，
+    于是历史资源被当瞬态参与别名、`EstimateTotalMemory` 漏算。同一双份条目
+    问题让"未消费资源"警告读图侧 `LastPass`（从未被 `RecordAccess` 更新），
+    对**每个**瞬态资源都报假警告。
+  - `Compile` 第 7 步算出的屏障只 `_barrierBatcher.Flush()` 后**直接丢弃**，
+    `Execute` 从不下发任何 `TransitionBarrier`；状态按句柄追踪，别名组内切换
+    成员时会错记初始态。
+- **核心实现深化**：
+  - 别名组容量改为 `max(成员 SizeBytes)` 512 对齐，成员 `AlignedOffset = 0`；
+    新增 `RawEstimatedMemoryBytes` / `AliasedResourceCount` 诊断与
+    `RG2CompileStats` 的 `RawEstimatedMemoryBytes` / `AliasedResourceCount`；
+    `ComputeAliasGroups` 结果现在真实反映内存复用。
+  - 运行时新增带规格签名的 `_aliasPool`：每组只取一个物理资源（组代表描述
+    创建）并映射组内全部句柄；帧末归还、复位 `CurrentState` 与编译假设对齐；
+    `ReleaseAllPhysical` 统一去重释放供 `Reset` / `Dispose` 复用，导入资源
+    不由本图释放。
+  - 历史帧：`RegisterHistory` 同步 `_lifetime.MarkHistory`；分配读/写两侧
+    同规格物理资源，`SwapHistory` 登记待交换集合，`SwapHistoryResources`
+    帧末 ping-pong 对调，下一帧 `ctx.GetTexture(GetHistory(name))` 交替到
+    另一实例。
+  - 屏障：`RG2BarrierRecord` 带 `PassIndex`，`RG2BarrierBatcher` 合并时保留；
+    状态追踪改按物理资源（别名组），`Flush` 结果按 Pass 存入
+    `RG2CompiledPlan.PassBarriers`，`Execute` 在每个 Pass 前经
+    `AccessToState` 映射真实下发 `TransitionBarrier` 并同步 `CurrentState`。
+  - `BeginFrame` / `Reset` 补 `RG2LifetimeManager.BeginFrame` / `Reset`，
+    避免上一帧生命周期区间与别名组残留污染新帧计划；未消费资源警告改读
+    `_lifetime` 镜像条目，消除假警告。
+- **8 个新回归**（新建 `RenderGraphV2DepthTests.cs`）：别名组容量/偏移与
+  内存统计精确（6144→5120，省 1024B）、Execute 每组一个物理资源且同组同
+  实例/跨帧池复用零新建、屏障按 Pass 分组与 3 条状态链真实下发、历史资源
+  排除别名、SwapHistory ping-pong 序列（含"未登记则不交换"）、导入/持久
+  资源不释放与跨帧复用、BeginFrame 复位、Reset 去重释放与计划确定性。
+- **门禁与口径**：四道门禁全过（73 条高危规则不变、三表差异仍 0 条、
+  契约 0 条、三条管线仍 L3）。本地以独立数值模拟从 C# 实现语义复刻
+  "别名分组 → 物理键屏障 → Flush → 下发状态链 → ping-pong 序列"，逐项核对
+  后再交云端三平台 `-warnaserror` + xUnit 验证。**V2 的别名池与双缓冲仍
+  不等于真机 placed-resource / 堆子分配、显存实测或出图**；
+  `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 仍不生成。
+
 ### 模块级深度落地（20）：生命周期感知瞬态资源内存别名（2027-01-02）
 
 - **真实实现缺陷**：`RenderGraph` 给每个瞬态资源各创建一个 RHI 资源，
