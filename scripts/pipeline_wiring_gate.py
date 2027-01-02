@@ -268,10 +268,12 @@ def write_doc(report):
         f"`docs/GPU_VALIDATION.md` 存在：**{report['gpuValidationDoc']}**；"
         f"经 `gpu_validation_capture --verify` 严格校验通过：**{report['gpuEvidenceVerified']}**。",
         "- **L3 达成不等于默认路径会产出高级光照帧或出图**：ReSTIR/SVGF 的调用点"
-        "需 `SetAdvancedLightingFrameSource` 显式登记数据源（当前无生产侧实现，"
-        "需要真机 G-Buffer 回读）；PathTracer 的 2c 挂点需显式登记 `PathTracerHook`。"
+        "需 `SetAdvancedLightingFrameSource` 显式登记数据源（生产侧实现为 "
+        "`SceneCpuGBufferFrameSource`，经主循环 2a 喂入真实场景/相机后光栅化 CPU G-Buffer，"
+        "不读 GPU 缓冲、不伪造像素）；PathTracer 的 2c 挂点需显式登记 `PathTracerHook`。"
         "两者默认均为 null，对应分支是显式 no-op。",
         "引擎不伪造 G-Buffer / 光源快照，也不会用合成数组冒充一帧渲染结果。"
+        "CPU G-Buffer 是软件光栅化产物，不等于真机 G-Buffer 回读或 GPU 出图；"
         "挂点解耦成接口后，主循环调用路径可用 `FakePathTracerHook` 在纯 CPU 套件中回归，"
         "但**这不等于 GPU 出图已验证**。",
         "- L2 的 CPU 桥接层是**数组进、数组出**的算法链路，有 xUnit 回归覆盖，",

@@ -292,6 +292,7 @@ namespace YamaEngine.Rendering
 
         // ── 主循环驱动接缝（L3）：由外部帧数据源逐帧驱动，未提供时显式 no-op ──
         private AdvancedLightingFrameDriver? _advancedLightingDriver;
+        private IAdvancedLightingFrameSource? _advancedLightingFrameSource;
 
         /// <summary>最近一帧高级光照结果；未驱动时为 null。</summary>
         public AdvancedLightingResult? LastAdvancedLightingResult => _advancedLightingDriver?.LastResult;
@@ -305,6 +306,7 @@ namespace YamaEngine.Rendering
             if (source is null)
             {
                 _advancedLightingDriver = null;
+                _advancedLightingFrameSource = null;
                 return;
             }
             var bridge = _advancedLighting;
@@ -312,6 +314,24 @@ namespace YamaEngine.Rendering
                 throw new InvalidOperationException("请先调用 EnableAdvancedLighting 再登记帧数据源。");
             _advancedLightingDriver = new AdvancedLightingFrameDriver(bridge);
             _advancedLightingDriver.SetSource(source);
+            _advancedLightingFrameSource = source;
+        }
+
+        /// <summary>
+        /// 一键启用生产级 CPU G-Buffer 帧源：创建桥接层、生产帧源并登记主循环驱动。
+        /// 之后每帧 RenderScene 会把真实场景与相机喂给帧源，光栅化出的 G-Buffer
+        /// 逐帧驱动 ReSTIR → SVGF；不伪造像素、不读 GPU 缓冲、不需要真机。
+        /// meshResolver 可把 RenderMesh.MeshAssetPath 解析为 CPU 网格（未提供时
+        /// 只使用 RenderSceneSnapshot.SkinnedMeshes 自带的 EditableMesh）。
+        /// </summary>
+        public SceneCpuGBufferFrameSource EnableCpuAdvancedLighting(
+            ReSTIRConfig restirConfig, SVGFConfig svgfConfig, int width, int height,
+            Func<string, EditableMesh?>? meshResolver = null)
+        {
+            EnableAdvancedLighting(restirConfig, svgfConfig, width, height);
+            var source = new SceneCpuGBufferFrameSource(meshResolver);
+            SetAdvancedLightingFrameSource(source);
+            return source;
         }
 
         /// <summary>
@@ -1046,6 +1066,10 @@ namespace YamaEngine.Rendering
 
             // 2. 更新 FrameConstants 上传缓冲区
             UpdateFrameConstants(camera, scene);
+
+            // 2a. 把本帧真实场景/相机喂给生产帧源（CPU G-Buffer 光栅化的取数接缝，
+            //     不读 GPU 缓冲、不合成像素）；非 ISceneDrivenFrameSource 时显式 no-op。
+            (_advancedLightingFrameSource as ISceneDrivenFrameSource)?.CaptureFrame(scene, camera);
 
             // 2b. 高级光照主循环驱动：仅当外部登记真实帧数据源时执行（不伪造 G-Buffer）
             DriveAdvancedLighting();

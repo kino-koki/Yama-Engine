@@ -5,6 +5,53 @@
 
 ## [Unreleased]
 
+### 模块级深度落地：生产 CPU G-Buffer 帧源，把高级光照链从空转做成完整模块（2027-01-01）
+
+- **问题（原型缺口）**：`AdvancedLightingFrameSource.cs` 的口径明写「生产环境目前
+  尚无 `IAdvancedLightingFrameSource` 实现（需要真机 G-Buffer 回读），因此默认路径
+  不产生高级光照帧」。于是 `RenderScene` 每帧调 `DriveAdvancedLighting()`，但
+  `AdvancedLightingFrameDriver.Drive` 因 `_source == null` 直接 no-op——
+  **ReSTIR → SVGF 的 L3 接线点存在且有 xUnit 回归，却没有任何一帧真实数据**。
+  `pipeline_wiring_gate` 的 `productionFrameSource` 也一直为 False。
+- **新增模块** `YamaEngine/Rendering/SceneCpuGBufferFrameSource.cs`（446 行）：
+  - `ISceneDrivenFrameSource` 契约 + `CpuGBufferFrameStats` 可观察诊断 +
+    `SceneCpuGBufferFrameSource`（生产侧 `IAdvancedLightingFrameSource` 实现）。
+  - **真实取数**，不读 GPU 缓冲、不伪造像素：`RenderSceneSnapshot.SkinnedMeshes`
+    自带的 `EditableMesh`（CPU 顶点/法线/面）、可选的 `Func<string, EditableMesh?>`
+    资产解析器（把 `RenderMesh.MeshAssetPath` 解析为 CPU 网格）、`RenderLight` 列表、
+    `CameraData.ViewProjMatrix`。无法取得 CPU 几何的网格计入 `UnresolvedMeshes`
+    并跳过，绝不用占位像素或合成法线冒充场景。
+  - **完整软件光栅化**：世界变换（法线按行向量约定的逆转置等价形式）→ 齐次裁剪
+    空间 → 近平面 Sutherland-Hodgman 裁剪（属性在齐次空间线性插值）→ 透视除法 →
+    屏幕包围盒 → 边缘函数/重心逐像素 → **透视校正属性插值**（权重 `bary / w` 归一）
+    + Z 缓冲取最小 NDC 深度。双面几何不剔除；背景像素 `depth=1` 表示「无几何」。
+  - **真实时序**：缓存上一帧 `ViewProj` 与每个网格的 `WorldMatrix`，逐像素用
+    `PrevWorld` 属性经 `_prevViewProj` 重投影生成 motion vector（像素/帧），
+    供 ReSTIR 时序复用与 SVGF 历史重投影消费；首帧无历史时严格为 0。
+  - `RenderLight → GPULight`：`Directional/Point/Spot` 映射到 ReSTIR 的
+    `(LightType)light.Type` = 0/1/2，保留 Color / Intensity / Range / CastsShadows，
+    照射方向取世界矩阵 Z 轴反向（与 `_currentLightDirection` 约定一致）。
+- **主循环接线**：`SceneRendererReal.RenderScene` 新增 2a，
+  `(_advancedLightingFrameSource as ISceneDrivenFrameSource)?.CaptureFrame(scene, camera)`
+  把本帧真实场景/相机喂给帧源，随后 2b `DriveAdvancedLighting()` 才有数据可驱动；
+  新增 `EnableCpuAdvancedLighting(...)` 一键接好桥接层 + 生产帧源 + 驱动层。
+  `SetAdvancedLightingFrameSource` 同步保存/清空帧源引用。
+- **门禁与台账同步**：`pipeline_wiring_gate` 的 `productionFrameSource` 由
+  **False → True**（静态扫描 `YamaEngine/` 下的 `: IAdvancedLightingFrameSource`）；
+  台账模板中「当前无生产侧实现，需要真机 G-Buffer 回读」改为指向新帧源并明确
+  **CPU 软件光栅化不等于真机 G-Buffer 回读或 GPU 出图**，
+  `docs/PIPELINE_WIRING.md` 由 `--gate` 重新生成（含渲染主循环行号与生产侧状态）；
+  `AdvancedLightingFrameSource.cs` 头部口径同步订正。
+  **三条管线级别仍是 L3**（3/3/3），`docs/GPU_VALIDATION.md` /
+  `artifacts/gpu_validation.json` 不生成。
+- **11 个纯 CPU 回归**（新增 `YamaEngine.Tests/SceneCpuGBufferFrameSourceTests.cs`，
+  由 `XunitAdapter` 反射发现）：真实几何光栅化 + 输入合法性、Z 缓冲遮挡与顺序无关、
+  透视校正插值、近平面裁剪不产 NaN、时序 motion vector、`RenderLight` 转换、
+  未解析网格不伪造、资产解析器接线、尺寸守卫、帧源契约/帧推进、
+  **端到端**（帧源 → 驱动层 → ReSTIR → SVGF 两帧有限结果、执行计数 1→2）。
+  本地以独立数值模拟复算投影/裁剪/插值/重投影断言（中心 `worldPos.Z=-5`、
+  近平面 z=-3 胜出、motion `x=-0.8`、全覆盖 64/64），再交云端三平台验证。
+
 ### 占位落地（3/N）：Heightfield.AddSpan 同 area span 合并（2027-01-01）
 
 - **候选筛选订正**：上一轮记录的 `YamaEditor/Controls/ViewportSceneRenderer.cs`（ShowGizmos

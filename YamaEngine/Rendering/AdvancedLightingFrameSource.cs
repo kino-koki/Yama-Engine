@@ -7,9 +7,11 @@
 //   * 未提供 source 时驱动层是显式 no-op，不会用合成数组冒充一帧渲染结果。
 //
 // 口径：L3 达成指「主循环内存在真实调用点且驱动层可被纯 CPU 回归」；
-// 生产环境目前尚无 IAdvancedLightingFrameSource 实现（需要真机 G-Buffer 回读），
-// 因此默认路径不产生高级光照帧。L4 的 GPU command-list 集成与出图/帧时间
-// 仍需 Windows + Vulkan 真机，见 docs/PIPELINE_WIRING.md。
+// 生产实现为 SceneCpuGBufferFrameSource（同目录）：由主循环 2a 喂入真实场景/相机，
+// 软件光栅化出 CPU G-Buffer 后逐帧驱动桥接层，不读 GPU 缓冲、不伪造像素。
+// 默认未登记数据源时仍是显式 no-op。CPU 光栅化不等于真机 G-Buffer 回读；
+// L4 的 GPU command-list 集成与出图/帧时间仍需 Windows + Vulkan 真机，
+// 见 docs/PIPELINE_WIRING.md。
 
 using System;
 
