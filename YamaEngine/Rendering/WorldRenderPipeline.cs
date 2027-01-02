@@ -396,6 +396,9 @@ namespace YamaEngine.Rendering
         /// <summary>当前挂接的渲染图 (可能为 null)。</summary>
         public RenderGraph? AttachedGraph => _attachedGraph;
 
+        /// <summary>最近一次 RenderGraph 资源绑定诊断（未走 RenderGraph 路径时为 null）。</summary>
+        public WorldRenderGraphResourceStats? RenderGraphResourceBindDiagnostics { get; private set; }
+
         // ── 集成 API (WorldIntegrationHelper 依赖) ──
         private object? _defaultMaterial;
         private object? _errorMaterial;
@@ -677,6 +680,9 @@ namespace YamaEngine.Rendering
         {
             // 重建 RenderGraph (每帧重建，因为资源引用可能变化)
             _renderGraph!.Reset();
+            // 真实创建/导入本帧资源并拿到句柄，供各 Pass 声明 Read/Write 依赖。
+            var resourceBinder = WorldRenderGraphResourceBinder.Bind(_renderGraph, ctx);
+            RenderGraphResourceBindDiagnostics = resourceBinder.Stats;
 
             // 注册所有需要的 Pass
             for (int i = 0; i < (int)RenderPass.Count; i++)
@@ -691,9 +697,8 @@ namespace YamaEngine.Rendering
 
                 var rgPass = new RenderGraphPass(config.Name, passType);
 
-                // TODO: 根据实际 Pass 读写资源，添加 Read/Write 声明
-                // 这里仅注册框架，具体资源绑定由各 Pass 的注册函数完成
-                RegisterPassResources(ref rgPass, (RenderPass)i, ctx);
+                // 按声明表真实添加 Read/Write 依赖（含 access 类型与副作用标记）
+                RegisterPassResources(ref rgPass, (RenderPass)i, resourceBinder);
 
                 var cfgSnapshot = config;
                 rgPass.SetExecute((cmdList, rgCtx) =>
@@ -1082,58 +1087,14 @@ namespace YamaEngine.Rendering
         //  内部: RenderGraph Pass 注册
         // ════════════════════════════════════════════════════════
 
-        private void RegisterPassResources(ref RenderGraphPass rgPass, RenderPass pass, WorldRenderContext ctx)
+        /// <summary>
+        /// 根据 Pass 类型真实声明资源读写依赖。声明表见
+        /// <see cref="WorldRenderGraphResourceTable"/>，句柄由本帧 Binder 创建/导入。
+        /// </summary>
+        private static void RegisterPassResources(ref RenderGraphPass rgPass, RenderPass pass,
+            WorldRenderGraphResourceBinder binder)
         {
-            // 根据 Pass 类型声明资源读写依赖
-            switch (pass)
-            {
-                case RenderPass.ZPrepass:
-                    // 写入 DepthBuffer_ZPre
-                    break;
-
-                case RenderPass.ShadowMap:
-                    // 写入 Shadow Atlas
-                    // 读取场景深度
-                    break;
-
-                case RenderPass.GeometryBuffer:
-                    // 读取 DepthBuffer_ZPre (可选)
-                    // 写入 GeometryBuffer_Albedo, GeometryBuffer_Normal, GeometryBuffer_Specular, GeometryBuffer_MotionVectors
-                    // 写入 DepthBuffer
-                    break;
-
-                case RenderPass.SSAO:
-                    // 读取 DepthBuffer, GeometryBuffer_Normal
-                    // 写入 SSAO_Output
-                    break;
-
-                case RenderPass.LightResolve:
-                    // 读取 GeometryBuffer_*, SSAO_Output, Shadow Maps
-                    // 写入 Lighting_Output
-                    break;
-
-                case RenderPass.ForwardPass:
-                    // 读取 DepthBuffer, Lighting_Output (作为背景)
-                    // 写入 SceneColor_HDR
-                    break;
-
-                case RenderPass.Translucency:
-                    // 读取 SceneColor_HDR, DepthBuffer
-                    // 写入 Translucency_Output
-                    break;
-
-                case RenderPass.PostProcess:
-                    // 读取 SceneColor_HDR / Translucency_Output
-                    // 读取 GeometryBuffer_MotionVectors (TAA / Motion Blur)
-                    // 写入 SceneColor_LDR
-                    break;
-
-                case RenderPass.UI:
-                    // 读取 SceneColor_LDR
-                    // 写入 BackBuffer (副作用)
-                    rgPass.SetHasSideEffects();
-                    break;
-            }
+            binder.DeclarePassResources(rgPass, pass);
         }
 
         private void RegisterRenderGraphPasses()

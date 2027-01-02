@@ -5,6 +5,50 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（7）：RenderGraph Pass 真实资源读写声明（2027-01-02）
+
+- **问题（原型缺口）**：`WorldRenderPipeline.RegisterPassResources` 为 9 个 Pass
+  写了大段「读取 XXX / 写入 XXX」注释，但 switch 每个 case 都是空的（仅 UI 有
+  `SetHasSideEffects`）；`ExecuteViaRenderGraph` 还留着
+  `// TODO: 根据实际 Pass 读写资源，添加 Read/Write 声明`。于是 `RenderGraph.Compile()`
+  拿不到任何句柄、依赖与资源生命周期：拓扑排序退化为注册顺序，屏障生成与瞬态
+  资源分配没有真实输入，Pass 剔除规则也无从生效。
+- **新增模块** `YamaEngine/Rendering/WorldRenderGraphResources.cs`（421 行）：
+  - `RenderGraphResourceSlot`：资源规格（名称 / 格式 / 标志 / 固定尺寸或按渲染
+    分辨率比例缩放 / 导入标记），`ResolveSize` 与 `ToDesc` 产出真实
+    `RenderGraphResourceDesc`；名称与格式逐条对齐 `CreateRenderTargets`。
+  - `WorldRenderGraphResourceTable`：**13 个资源 + 9 个 Pass 的 18 条 Read 与
+    13 条 Write**，每条都带 `RenderGraphResourceAccess`（RTV / DSV 写 / DSV 读 /
+    ShaderRead），UI 标记副作用；`Validate` 检查所有引用名存在，`Count` 给出规模。
+  - `WorldRenderGraphResourceBinder.Bind`：在 `RenderGraph` 上真实
+    `CreateResource` / `ImportResource`，返回按名索引的句柄；
+    `DeclarePassResources` 真实调用 `RenderGraphPass.Read/Write/SetHasSideEffects`，
+    未命中声明表时返回 (0,0) 不伪造依赖；`BuildGraph` 构建可编译的整图用于
+    静态分析与回归。
+  - `WorldRenderGraphResourceStats`：创建/导入资源数、声明 Pass/Read/Write 数、
+    未解析句柄、副作用 Pass、渲染尺寸与 `Describe()`。
+- **接线**（`WorldRenderPipeline.cs`）：`ExecuteViaRenderGraph` 在 `Reset()` 后
+  绑定本帧资源并保存诊断到新增的 `RenderGraphResourceBindDiagnostics`；
+  `RegisterPassResources` 改为委托 Binder 做真实声明，删除纯注释 switch。
+  RHI 手动执行路径完整保留。
+- **14 个纯 CPU 回归**（新增 `YamaEngine.Tests/WorldRenderGraphResourcesTests.cs`，
+  由 `XunitAdapter` 反射发现）：声明表自洽与精确规模、别名等价与副作用标记、
+  尺寸解析（固定 2048 / 全分辨率 / 半分辨率 / 保底 1）、13 个有效唯一句柄、
+  逐 Pass 的 Read/Write 精确计数（18/13）、未声明 Pass 不伪造依赖与空值守卫、
+  整图编译（9 Pass 全保留 / 13 生命周期 / 内存估计为正 / 12 瞬态 + 1 导入）、
+  **真实依赖驱动的拓扑顺序**、资源 FirstPass/LastPass 生命周期、每条 Read/Write
+  落在生命周期内、外部纹理导入、`Reset` 后重建确定性、分辨率只改尺寸、
+  管线诊断属性接线。
+  本地以独立逻辑模拟完整复刻 `Compile()` 的写者映射 / Kahn 排序 / 剔除 /
+  生命周期推导，54 项核对全部通过（排序为
+  ZPrepass→ShadowMap→GeometryBuffer→SSAO→LightResolve→ForwardPass→
+  Translucency→PostProcess→UI，无 Pass 被剔除），再交云端三平台
+  `-warnaserror` 验证。
+- **口径**：这是声明/编译层的真实接线，纯 CPU 可回归（RenderGraph 编译专用构造
+  无需物理设备）；**不等于 GPU 屏障已插入或真机出图**。`docs/PIPELINE_WIRING.md`
+  经 `--gate` 核对无变化，三条管线级别仍为 L3（3/3/3），
+  `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+
 ### 模块级深度落地（6）：NavMesh 局部 tile 重建与跨 tile 邻居重连（2027-01-02）
 
 - **问题（原型缺口）**：`NavMeshGenerator.RebuildTile` 声明「动态障碍物挪动后
