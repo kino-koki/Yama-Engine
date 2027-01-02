@@ -6,6 +6,7 @@
 // 全部纯 CPU 确定性（RenderGraph 编译专用构造无需物理设备），不触碰 GPU。
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using YamaEngine.Rendering;
 using YamaEngine.RHI;
 using static YamaEngine.Tests.TestHelpers;
@@ -376,5 +377,117 @@ public static class WorldRenderGraphResourcesTests
         var graph = new RenderGraph("AttachTest");
         pipeline.AttachToRenderGraph(graph);
         AssertTrue(ReferenceEquals(pipeline.AttachedGraph, graph), "应可挂接渲染图。");
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    //  4. compute UAV 写声明收敛（原契约里 2 条 AccessMismatch）
+    // ══════════════════════════════════════════════════════════════
+
+    /// <summary>
+    /// 两个 compute Pass 的输出声明为 ShaderWrite，其余图形写入不受影响，
+    /// 且对应资源规格真实允许 UAV（AllocateTransientResources 会分配 UAV 纹理）。
+    /// </summary>
+    public static void TestComputeUavWriteDeclarations()
+    {
+        var c = WorldRenderGraphResourceTable.Count();
+        AssertEqual(18, c.Reads, "总读取声明数不应因收敛变化。");
+        AssertEqual(13, c.Writes, "总写入声明数不应因收敛变化。");
+
+        var ssao = WorldRenderGraphResourceTable.Find(RenderPass.SSAO)!;
+        AssertEqual(1, ssao.Writes.Length, "SSAO 应写 1 个资源。");
+        AssertEqual(WorldRenderGraphResourceTable.SsaoOutput, ssao.Writes[0].Resource,
+            "SSAO 应写 SSAO_Output。");
+        AssertEqual(RenderGraphResourceAccess.ShaderWrite, ssao.Writes[0].Access,
+            "SSAO 的 compute UAV 写必须是 ShaderWrite，而非默认 RenderTarget。");
+
+        var light = WorldRenderGraphResourceTable.Find(RenderPass.LightResolve)!;
+        AssertEqual(1, light.Writes.Length, "LightResolve 应写 1 个资源。");
+        AssertEqual(WorldRenderGraphResourceTable.LightingOutput, light.Writes[0].Resource,
+            "LightResolve 应写 Lighting_Output。");
+        AssertEqual(RenderGraphResourceAccess.ShaderWrite, light.Writes[0].Access,
+            "LightResolve 的 compute UAV 写必须是 ShaderWrite。");
+
+        // 防止"一刀切"把图形 Pass 的 RTV/DSV 写也改成 UAV 写。
+        int shaderWrites = 0, renderTargetWrites = 0, depthWrites = 0;
+        foreach (var d in WorldRenderGraphResourceTable.Passes)
+            foreach (var w in d.Writes)
+            {
+                if (w.Access == RenderGraphResourceAccess.ShaderWrite) shaderWrites++;
+                else if (w.Access == RenderGraphResourceAccess.RenderTarget) renderTargetWrites++;
+                else if (w.Access == RenderGraphResourceAccess.DepthStencilWrite) depthWrites++;
+            }
+        AssertEqual(2, shaderWrites, "恰好 2 个 compute UAV 写。");
+        AssertEqual(8, renderTargetWrites, "8 个图形 RTV 写应保持。");
+        AssertEqual(3, depthWrites, "3 个深度写应保持。");
+        AssertEqual(13, shaderWrites + renderTargetWrites + depthWrites,
+            "三类写入之和应等于总写入声明数。");
+
+        // 只有这两个输出资源允许 UAV，其余 11 个仍是 RTV/SRV/DSV 口径。
+        int uavResources = 0;
+        foreach (var r in WorldRenderGraphResourceTable.Resources)
+        {
+            bool uav = r.Flags.HasFlag(RenderGraphResourceFlags.UnorderedAccess);
+            if (uav) uavResources++;
+            bool expected = r.Name == WorldRenderGraphResourceTable.SsaoOutput ||
+                            r.Name == WorldRenderGraphResourceTable.LightingOutput;
+            AssertEqual(expected, uav, r.Name + " 的 UAV 标志应精确对应 compute 输出。");
+            if (expected)
+            {
+                AssertTrue(r.Flags.HasFlag(RenderGraphResourceFlags.ShaderResource),
+                    r.Name + " 后续仍需作为 SRV 读取。");
+                AssertTrue(r.Flags.HasFlag(RenderGraphResourceFlags.RenderTarget),
+                    r.Name + " 仍保留 RTV 兼容性。");
+            }
+        }
+        AssertEqual(2, uavResources, "应恰好有 2 个允许 UAV 的图资源。");
+    }
+
+    /// <summary>
+    /// 真实核对 RenderGraph 的 access→RHI 状态映射：ShaderWrite 必须落到
+    /// UnorderedAccess（命令侧 TransitionTo 的状态），RenderTarget 仍落 RenderTarget。
+    /// 用反射调用私有静态映射，避免为验证而伪造设备或 GPU 执行。
+    /// </summary>
+    public static void TestUavAccessMapsToUnorderedAccessState()
+    {
+        var m = typeof(RenderGraph).GetMethod("AccessToState",
+            BindingFlags.NonPublic | BindingFlags.Static);
+        AssertTrue(m != null, "应能定位 RenderGraph 的 access→状态映射。");
+        AssertEqual(RHIResourceState.UnorderedAccess,
+            (RHIResourceState)m!.Invoke(null, new object[] { RenderGraphResourceAccess.ShaderWrite })!,
+            "ShaderWrite 必须映射到 UnorderedAccess，屏障才与命令侧一致。");
+        AssertEqual(RHIResourceState.RenderTarget,
+            (RHIResourceState)m.Invoke(null, new object[] { RenderGraphResourceAccess.RenderTarget })!,
+            "图形 RTV 写仍应映射到 RenderTarget。");
+        AssertEqual(RHIResourceState.DepthWrite,
+            (RHIResourceState)m.Invoke(null, new object[] { RenderGraphResourceAccess.DepthStencilWrite })!,
+            "深度写映射不应被收敛改动影响。");
+
+        // 声明表里两个 ShaderWrite 经映射后正是命令侧 TransitionTo 的目标状态。
+        foreach (var pass in new[] { RenderPass.SSAO, RenderPass.LightResolve })
+        {
+            var d = WorldRenderGraphResourceTable.Find(pass)!;
+            AssertEqual(RHIResourceState.UnorderedAccess,
+                (RHIResourceState)m.Invoke(null, new object[] { d.Writes[0].Access })!,
+                d.Name + " 的写入屏障状态应为 UnorderedAccess。");
+        }
+    }
+
+    /// <summary>收敛后运行时审计不再产生 AccessMismatch，契约与基线仍需完全匹配。</summary>
+    public static void TestUavConvergenceReflectedInConsistencyAudit()
+    {
+        var r = WorldPassConsistencyAuditor.Audit();
+        AssertTrue(r.IsConsistent, "收敛后审计仍应一致。");
+        AssertEqual(0, r.GetCount(WorldPassConsistencyCategory.AccessMismatch),
+            "不应再有 UAV 访问类型差异。");
+        AssertEqual(21, r.Divergences.Count, "总差异应从 23 降到 21。");
+        AssertEqual(21, r.ContractCount, "契约应同步删除 2 条已收敛条目。");
+        AssertEqual(0, r.StaleContractEntries.Count, "不应有陈旧条目。");
+        AssertEqual(0, r.UndeclaredDivergences.Count, "不应有未登记差异。");
+        AssertEqual(2, r.GetCountByPass("SSAO"), "SSAO 应剩 2 条差异。");
+        AssertEqual(3, r.GetCountByPass("Deferred Lighting"), "延迟光照应剩 3 条差异。");
+        AssertTrue(r.Describe().Contains("byCat=[8,7,4,2,0]", StringComparison.Ordinal),
+            "诊断文本应显示 AccessMismatch 归零。");
+        AssertTrue(r.Describe().Contains("consistent=True", StringComparison.Ordinal),
+            "诊断文本应显示一致。");
     }
 }

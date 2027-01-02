@@ -121,6 +121,9 @@ namespace YamaEngine.Rendering
 
         private const RenderGraphResourceFlags ColorRT =
             RenderGraphResourceFlags.RenderTarget | RenderGraphResourceFlags.ShaderResource;
+        /// <summary>compute Pass 的 UAV 输出：既可作 UAV 写，也可在后续 Pass 作 SRV 读。</summary>
+        private const RenderGraphResourceFlags ColorRTUAV =
+            ColorRT | RenderGraphResourceFlags.UnorderedAccess;
         private const RenderGraphResourceFlags DepthRT =
             RenderGraphResourceFlags.DepthStencil | RenderGraphResourceFlags.ShaderResource |
             RenderGraphResourceFlags.RenderTarget;
@@ -137,8 +140,8 @@ namespace YamaEngine.Rendering
             new() { Name = GeometryBufferMotion,       Format = RHIFormat.R16G16_Float,       Flags = ColorRT },
             new() { Name = DepthBuffer,                Format = RHIFormat.D24_UNorm_S8_UInt,  Flags = DepthRT },
             new() { Name = DepthBufferZPre,            Format = RHIFormat.D32_Float,          Flags = DepthRT },
-            new() { Name = LightingOutput,             Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT },
-            new() { Name = SsaoOutput,                 Format = RHIFormat.R8_UNorm,           Flags = ColorRT },
+            new() { Name = LightingOutput,             Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRTUAV },
+            new() { Name = SsaoOutput,                 Format = RHIFormat.R8_UNorm,           Flags = ColorRTUAV },
             new() { Name = TranslucencyOutput,         Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT },
             new() { Name = SceneColorHdr,              Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT },
             new() { Name = SceneColorLdr,              Format = RHIFormat.R8G8B8A8_UNorm,    Flags = ColorRT },
@@ -184,12 +187,14 @@ namespace YamaEngine.Rendering
                     W(DepthBuffer, RenderGraphResourceAccess.DepthStencilWrite)
                 }
             },
-            // 读取 DepthBuffer, GeometryBuffer_Normal；写入 SSAO_Output
+            // 读取 DepthBuffer, GeometryBuffer_Normal；compute UAV 写入 SSAO_Output
             new()
             {
                 Pass = RenderPass.SSAO, Name = "SSAO",
                 Reads = new[] { R(DepthBuffer), R(GeometryBufferNormal) },
-                Writes = new[] { W(SsaoOutput) }
+                // 命令侧是 ComputeRootDescriptorTable(UAV) + Dispatch，屏障须按
+                // UnorderedAccess 而非 RenderTarget 推导（与 RenderGraphPass.Write 默认值一致）。
+                Writes = new[] { W(SsaoOutput, RenderGraphResourceAccess.ShaderWrite) }
             },
             // 读取 GeometryBuffer_*, SSAO_Output, Shadow Maps；写入 Lighting_Output
             new()
@@ -201,7 +206,8 @@ namespace YamaEngine.Rendering
                     R(GeometryBufferSpecular), R(GeometryBufferMotion),
                     R(SsaoOutput), R(ShadowAtlas)
                 },
-                Writes = new[] { W(LightingOutput) }
+                // 同样是 compute UAV 写，确保图编译屏障与命令侧 UnorderedAccess 一致。
+                Writes = new[] { W(LightingOutput, RenderGraphResourceAccess.ShaderWrite) }
             },
             // 读取 DepthBuffer, Lighting_Output（作为背景）；写入 SceneColor_HDR
             new()

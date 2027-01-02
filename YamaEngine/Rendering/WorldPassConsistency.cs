@@ -109,7 +109,7 @@ namespace YamaEngine.Rendering
             "BackBuffer", "ShadowAtlas"
         };
 
-        /// <summary>全部已知差异（23 条），每条带原因。</summary>
+        /// <summary>全部已知差异（21 条），每条带原因；收敛一条即须删除一条并刷新基线。</summary>
         public static readonly WorldPassConsistencyContractEntry[] Entries =
         {
             E("Z-Prepass", WorldPassConsistencyCategory.ReadOnlyInBinding, "DepthBuffer_ZPre",
@@ -126,16 +126,12 @@ namespace YamaEngine.Rendering
               "SSAO compute 输入取 ZPrepass 深度（高精度 D32）；图声明取主深度 DepthBuffer。"),
             E("SSAO", WorldPassConsistencyCategory.ReadOnlyInGraph, "DepthBuffer",
               "图声明 SSAO 读取主深度；命令侧实际绑定 DepthBuffer_ZPre 作为 SRV。"),
-            E("SSAO", WorldPassConsistencyCategory.AccessMismatch, "SSAO_Output",
-              "图声明按默认 RenderTarget 写 SSAO_Output；命令侧是 compute UAV 写（应为 ShaderWrite），图编译屏障状态按 RT 处理。"),
             E("Deferred Lighting", WorldPassConsistencyCategory.ReadOnlyInBinding, "DepthBuffer",
               "延迟光照把主深度作为第 4 个 SRV；图声明未列该输入。"),
             E("Deferred Lighting", WorldPassConsistencyCategory.ReadOnlyInGraph, "GeometryBuffer_MotionVectors",
               "图声明为运动模糊/时序累积预留运动矢量输入；绑定表 5 个 SRV 已用满根签名表，暂未绑定。"),
             E("Deferred Lighting", WorldPassConsistencyCategory.ReadOnlyInGraph, "ShadowAtlas",
               "图声明光照读取阴影图集；绑定表当前 5 个 SRV 中无阴影输入，属未收敛的逻辑依赖。"),
-            E("Deferred Lighting", WorldPassConsistencyCategory.AccessMismatch, "Lighting_Output",
-              "图声明按默认 RenderTarget 写 Lighting_Output；命令侧是 compute UAV 写（应为 ShaderWrite），图编译屏障状态按 RT 处理。"),
             E("Forward Pass", WorldPassConsistencyCategory.WriteOnlyInBinding, "DepthBuffer",
               "前向 Pass 的 DSV 被计入写集合（OM 绑定口径）；图声明只把深度列为读，不写。"),
             E("Translucency", WorldPassConsistencyCategory.WriteOnlyInBinding, "DepthBuffer",

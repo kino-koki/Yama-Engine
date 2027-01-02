@@ -5,6 +5,46 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（14）：按契约收敛 2 条 compute UAV 差异，跑通契约闭环（2027-01-02）
+
+- **问题（上一轮契约里 2 条 `AccessMismatch`）**：`WorldRenderGraphResourceTable.W()`
+  helper 默认 `RenderGraphResourceAccess.RenderTarget`，而 `RenderGraphPass.Write`
+  自身默认是 `ShaderWrite`；SSAO / LightResolve 的 `W(SsaoOutput)` /
+  `W(LightingOutput)` 因此把 compute UAV 写登记成 RTV 写。`RenderGraph.AccessToState`
+  会把 `RenderTarget` 映射为 `RHIResourceState.RenderTarget`，而命令侧
+  `WorldDefaultPassExecutor` 真实提交的是 `TransitionTo(..., UnorderedAccess)` +
+  compute 描述符表 + `Dispatch`——图编译/执行屏障状态与真实命令不符。同时这两个
+  资源的 `Flags = ColorRT` 不含 `UnorderedAccess`，`AllocateTransientResources`
+  分配的瞬态纹理也不会带 UAV 标志。
+- **修复（最小且真实，不误伤图形 Pass）**：两处写入显式传
+  `RenderGraphResourceAccess.ShaderWrite`；新增 `ColorRTUAV = ColorRT |
+  UnorderedAccess` 并仅用于 `SSAO_Output` / `Lighting_Output`，使瞬态纹理真实
+  允许 UAV 且仍保留 SRV/RTV 兼容。13 条写入中现为 2 `ShaderWrite` + 8
+  `RenderTarget` + 3 `DepthStencilWrite`，18 条读取与 13 个图资源均不变。
+- **契约闭环实证**：改实现后 `pass_consistency_gate.py --gate` **自动报
+  stale=2**（`SSAO|AccessMismatch|SSAO_Output` 与
+  `Deferred Lighting|AccessMismatch|Lighting_Output`）；随后从
+  `WorldPassConsistencyContract` 删除这 2 条，门禁改报 6 项基线漂移
+  （divergences/by_category/by_pass/divergence_keys/contract_entries/
+  contract_keys）；`--init-baseline` 刷新 `docs/pass_consistency_baseline.json`
+  后四道门禁全绿。差异 **23 → 21**，`byCat=[8,7,4,2,0]`，
+  `docs/PASS_CONSISTENCY.md` 自动重生成。**收敛一条必须删一条契约并显式刷新基线**，
+  这条流程本身由门禁强制，而非口头约定。
+- **3 个新纯 CPU 回归**（`WorldRenderGraphResourcesTests.cs`，14 → 17 个）：
+  `TestComputeUavWriteDeclarations`（两处 ShaderWrite、8/3/2 三类写入精确分布、
+  恰好 2 个资源带 `UnorderedAccess` 且其余 11 个不带）、
+  `TestUavAccessMapsToUnorderedAccessState`（反射核对私有
+  `RenderGraph.AccessToState`：`ShaderWrite→UnorderedAccess`、
+  `RenderTarget→RenderTarget`、`DepthStencilWrite→DepthWrite`，并回代两处声明）、
+  `TestUavConvergenceReflectedInConsistencyAudit`（运行时审计 0 条
+  AccessMismatch、21 条差异、契约 21 条、无 stale/undeclared）。同时把
+  `WorldPassConsistencyTests.cs` 的 13 个用例期望全量从 23 订正到 21
+  （含空契约/虚构条目/缺条目三类负向守卫的计数）。
+- **口径**：只收敛这 2 条，**剩余 21 条仍是带原因的契约，不是已修好**；
+  纯 CPU 静态/声明层收敛，不等于真机 GPU 屏障实测或出图。四道门禁全过，
+  三条管线级别仍为 L3（3/3/3），`docs/GPU_VALIDATION.md` /
+  `artifacts/gpu_validation.json` 不生成。
+
 ### 模块级深度落地（13）：三表交叉一致性审计与差异契约（2027-01-02）
 
 - **问题（原型缺口）**：仓库里同时存在三张各自演进的"真相表"——
