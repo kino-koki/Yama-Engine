@@ -218,10 +218,11 @@ public static class CpuLensFlareOcclusionTests
         AssertEqual(80, r16.Samples, "16 样本 × 5 mip。");
 
         occ.Config.SampleCount = 8;
-        occ.Config.SampleRadius = 0.5f;
+        occ.Config.SampleRadius = 0.8f;
         var wide = occ.Query(Vector2.Zero, 0.8f);
         AssertTrue(MathF.Abs(wide.Visibility - 0.5f) < 1e-5f,
             "大半径跨过遮挡边界应改变估计比例。");
+        AssertEqual(4, wide.OccludedSamples, "大半径应命中 4 个近几何样本。");
         AssertTrue(occ.Stats.Samples >= 20 + 80 + 40, "统计应累计真实采样数。");
     }
 
