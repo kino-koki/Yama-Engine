@@ -44,6 +44,13 @@
   ZPrepass→ShadowMap→GeometryBuffer→SSAO→LightResolve→ForwardPass→
   Translucency→PostProcess→UI，无 Pass 被剔除），再交云端三平台
   `-warnaserror` 验证。
+- **CI 红灯与修复（如实登记，不包装成一次过）**：首次推送 `bc7d8e9` 的
+  ubuntu / macos xUnit 回归统一失败 1 例：
+  `TestDeclarePassResourcesUnknownPassAndGuards` 断言
+  「只应登记已声明的 Pass Expected: 1; Actual: 0」。根因是**测试断言笔误**：
+  `DeclaredPasses` 只在命中声明表时递增，对未声明的 `DebugOverlayPass`
+  调用后应保持 0，而不是 1；实现行为与文档契约一致。修复把期望改为 0 并
+  订正说明文案，不改声明逻辑、不改门禁、不放宽任何断言。
 - **口径**：这是声明/编译层的真实接线，纯 CPU 可回归（RenderGraph 编译专用构造
   无需物理设备）；**不等于 GPU 屏障已插入或真机出图**。`docs/PIPELINE_WIRING.md`
   经 `--gate` 核对无变化，三条管线级别仍为 L3（3/3/3），

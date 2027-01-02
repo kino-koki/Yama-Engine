@@ -185,7 +185,7 @@ public static class WorldRenderGraphResourcesTests
         var r = binder.DeclarePassResources(p, RenderPass.DebugOverlayPass);
         AssertEqual(0, r.Reads, "未声明 Pass 不应有读取。");
         AssertEqual(0, r.Writes, "未声明 Pass 不应有写入。");
-        AssertEqual(1, binder.Stats.DeclaredPasses, "只应登记已声明的 Pass。");
+        AssertEqual(0, binder.Stats.DeclaredPasses, "未声明的 Pass 不应登记为已声明。");
 
         bool nullPass = false, nullGraph = false, nullCtx = false;
         try { binder.DeclarePassResources(null!, RenderPass.UI); }
