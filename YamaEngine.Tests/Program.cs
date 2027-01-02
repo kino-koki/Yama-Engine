@@ -1727,7 +1727,7 @@ try
     RenderTests.TestRenderSceneBuilderCreatesStableSnapshot(tempRoot);
     RenderTests.TestNullRenderDeviceReturnsFrameStats(tempRoot);
     RenderTests.TestRenderGraphCompilesPassDependencies();
-    RenderTests.TestRenderGraphDetectsCyclicResourceDependencies();
+    RenderTests.TestRenderGraphVersionedDependenciesAvoidFalseCycle();
     RenderTests.TestRenderGraphReportsResourceLifetimesAndStats();
     RenderTests.TestNullRenderDeviceExecutesCompiledRenderGraph();
     DccTests.TestDccConnectorCatalogKeepsExternalToolsOutOfCore();

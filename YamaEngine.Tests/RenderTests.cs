@@ -113,9 +113,16 @@ namespace YamaEngine.Tests
             AssertTrue(plan.IsValid, "A legal acyclic render graph should compile as valid.");
         }
 
-        public static void TestRenderGraphDetectsCyclicResourceDependencies()
+        /// <summary>
+        /// 版本化依赖不应把"读一个稍后才被写的资源"误判成环：
+        /// PassA 读的是 B 的初始/外部版本，PassB 写 A 之后才写 B；
+        /// 旧版全局写者表把 PassA 的读绑定到未来写者 PassB，产生假环。
+        /// 新版按注册顺序推进 lastWriter，依赖只指向更早的 Pass，
+        /// 这里应编译成功且顺序确定为 PassA → PassB。
+        /// </summary>
+        public static void TestRenderGraphVersionedDependenciesAvoidFalseCycle()
         {
-            var graph = new RenderGraph("BrokenFrame");
+            var graph = new RenderGraph("VersionedFrame");
             var a = graph.CreateResource(RenderGraphResourceDesc.Texture2D("A", RHIFormat.R8G8B8A8_UNorm, 1, 1));
             var b = graph.CreateResource(RenderGraphResourceDesc.Texture2D("B", RHIFormat.R8G8B8A8_UNorm, 1, 1));
 
@@ -124,8 +131,12 @@ namespace YamaEngine.Tests
 
             var plan = graph.Compile();
 
-            AssertTrue(!plan.IsValid, "RenderGraph should reject cyclic pass dependencies.");
-            AssertTrue(plan.Errors.Any(e => e.Contains("循环", StringComparison.OrdinalIgnoreCase)), "RenderGraph should report a cycle error.");
+            AssertTrue(plan.IsValid, "版本化依赖下此图不应被判为循环依赖。");
+            AssertEqual(0, plan.Errors.Count, "不应有编译错误。");
+            AssertEqual(2, plan.Passes.Count, "两个 Pass 都应保留。");
+            AssertEqual("PassA", plan.Passes[0].Pass.Name, "PassA 应在首位。");
+            AssertEqual("PassB", plan.Passes[1].Pass.Name, "PassB 应在 PassA 之后。");
+            AssertEqual(2, plan.Lifetimes.Count, "A/B 两张资源都应有生命周期。");
         }
 
         public static void TestRenderGraphReportsResourceLifetimesAndStats()

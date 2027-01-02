@@ -314,13 +314,16 @@ public static class WorldPipelineResourceLayoutTests
             shared++;
             AssertEqual(fmt, t.Format, t.Name + " 在两套声明表中的格式应一致。");
         }
-        AssertTrue(shared >= 10, "两套表应有大量同名资源（本轮是管线自身 RT 池口径）。");
-        AssertTrue(graphNames.ContainsKey(WorldRenderGraphResourceTable.ShadowAtlas),
-            "RenderGraph 表应有本管线 RT 池没有的 ShadowAtlas。");
-        AssertTrue(graphNames.ContainsKey(WorldRenderGraphResourceTable.BackBuffer),
-            "RenderGraph 表应有本管线 RT 池没有的 BackBuffer。");
-        AssertTrue(WorldPipelineResourceLayout.FindTexture("PostProcess_Temp") != null,
-            "本管线 RT 池应有 RenderGraph 表没有的后处理中间缓冲。");
+        AssertEqual(14, shared, "终局收敛后两表 14 张纹理应逐名逐格式一致。");
+        AssertEqual(WorldPipelineResourceLayout.Textures.Length, graphNames.Count,
+            "两表资源数应完全相等。");
+        AssertTrue(!graphNames.ContainsKey(WorldRenderGraphResourceTable.ShadowAtlas),
+            "ShadowAtlas 由 CSM 渲染器自身承载，应从 RenderGraph 声明表退场。");
+        AssertTrue(!graphNames.ContainsKey(WorldRenderGraphResourceTable.BackBuffer),
+            "BackBuffer 由 RenderGraph.SetBackBuffer 独立导入，应从声明表退场。");
+        AssertTrue(WorldPipelineResourceLayout.FindTexture("PostProcess_Temp") != null &&
+                   graphNames.ContainsKey("PostProcess_Temp"),
+            "后处理中间缓冲应在两表中同时存在。");
     }
 
     // ══════════════════════════════════════════════════════════════

@@ -61,6 +61,25 @@
   `WorldPipelineResourceLayoutTests.cs` 的导入断言按 14/19/15 全量刷新；
   两处会 NRE 的历史断言（ShadowAtlas / BackBuffer 生命周期）改为显式
   验证"退场后无生命周期"，外部导入回归改用声明表内真实资源。
+- **CI 红灯与修复（两处旧口径断言，非实现缺陷）**：首次推送 `9ceb36d`
+  的 ubuntu 挂载 2 例。
+  1. `RenderTests.TestRenderGraphDetectsCyclicResourceDependencies`：构造
+     "PassA 读 B 写 A、PassB 读 A 写 B"，旧版全局写者表把 PassA 的读绑定到
+     **未来写者** PassB 而判成环；版本化语义里 PassA 读的是 B 的初始/外部
+     版本，本就该先执行，新版给出确定顺序 PassA→PassB。这是**旧用例基于
+     错误前提**，不是环检测失效：`Compile` 的 `sorted.Count != _passes.Count`
+     防御分支完整保留，且版本化下依赖只指向更早 Pass、环在构造上不可能
+     出现。用例改名 `TestRenderGraphVersionedDependenciesAvoidFalseCycle`
+     并改为断言编译成功、2 Pass 顺序、2 生命周期、0 错误；同步
+     `Program.cs` 的手动自检调用。
+  2. `WorldPipelineResourceLayoutTests.TestLayoutConsistentWithRenderGraphTable`
+     仍断言"RenderGraph 表应有 RT 池没有的 ShadowAtlas / BackBuffer"与
+     "RT 池应有 RenderGraph 表没有的 PostProcess_Temp"——都是收敛前的
+     **两套口径**断言。改为断言两表 14 张纹理逐名逐格式一致、资源数相等、
+     两个图侧虚构资源已退场、后处理中间缓冲两表同时存在。
+  两处都只改过时断言、不动实现与门禁，CHANGELOG 如实标注为"旧口径断言"，
+  没有放宽零差异终局的判定。
+
 - **口径**：三表统一是**声明/编译层**的收敛，不等于真机 GPU 屏障实测、
   帧时间基线或出图。四道门禁全过，三条管线级别仍为 L3（3/3/3），
   `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
