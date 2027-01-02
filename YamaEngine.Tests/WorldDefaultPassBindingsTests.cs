@@ -427,7 +427,7 @@ public static class WorldDefaultPassBindingsTests
         AssertEqual("Dispatch:200,150,1", cmd.Events[cmd.Events.Count - 1],
             "1600x1200 应为 200x150 组。");
         AssertEqual(30000L, stats.TotalThreadGroups, "200*150 应为 30000 线程组。");
-        AssertEqual(7, stats.StateChangeCount, "根签名 + PSO + 6 表 = 7 次切换。");
+        AssertEqual(8, stats.StateChangeCount, "根签名 + PSO + 6 表 = 8 次切换。");
         AssertEqual(6, stats.TextureBindCount, "5 SRV + 1 UAV = 6 个纹理绑定。");
         AssertTrue(cmd.Events[8].StartsWith("TableC:1:", StringComparison.Ordinal) &&
                    cmd.Events[12].StartsWith("TableC:5:", StringComparison.Ordinal) &&

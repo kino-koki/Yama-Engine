@@ -63,6 +63,11 @@
   别名；同时把 `WorldPassResourceView` 三个 `TryGet*` 的 `out x!` 写法改成
   稳妥块体并抑制可空流警告，避免 `-warnaserror` 下再出问题。不放宽任何断言、
   不改门禁。
+- **第三轮 CI 红灯（测试期望笔误，如实标注性质）**：`75bf88c` 的
+  ubuntu / macos 各失败 1 例：`TestComputePassMaxSrvAndGroupScaling` 断言
+  「根签名 + PSO + 6 表 = 7 次切换 Expected: 7; Actual: 8」。这次**是测试笔误
+  而非实现缺陷**：1 根签名 + 1 PSO + 6 描述符表 = 8，与声明表总口径
+  （9 + 13 + 16 = 38 次切换）一致。修正期望值与文案，实现与门禁不动。
 - **口径**：这是 CPU 侧命令编排与状态管理；compute `Dispatch` 是真实命令提交
   但执行结果不由本层伪造，**不等于 GPU 出图或帧时间基线**。
   `docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，三条管线级别仍为
