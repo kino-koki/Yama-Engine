@@ -40,6 +40,11 @@
   AccessMismatch、21 条差异、契约 21 条、无 stale/undeclared）。同时把
   `WorldPassConsistencyTests.cs` 的 13 个用例期望全量从 23 订正到 21
   （含空契约/虚构条目/缺条目三类负向守卫的计数）。
+- **CI 红灯与修复（测试期望漏改，如实标注性质）**：首次推送 `c24ada2`
+  ubuntu / macos 各失败 1 例：`TestAuditStructuralCounts` 断言「应使用 23 条
+  契约 Expected: 23; Actual: 21」。这次**是测试期望漏改而非实现缺陷**：批量
+  替换覆盖了 `Entries.Length` 与 `Divergences.Count`，但漏了同一用例里的
+  `r.ContractCount`。补该处与两处注释里的 23 后全仓扫描无残留，实现与门禁不动。
 - **口径**：只收敛这 2 条，**剩余 21 条仍是带原因的契约，不是已修好**；
   纯 CPU 静态/声明层收敛，不等于真机 GPU 屏障实测或出图。四道门禁全过，
   三条管线级别仍为 L3（3/3/3），`docs/GPU_VALIDATION.md` /

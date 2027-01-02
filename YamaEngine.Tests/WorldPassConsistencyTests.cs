@@ -1,7 +1,7 @@
 // WorldPassConsistencyTests.cs — 资源规格表 / Pass 接线表 / RenderGraph 声明表
 // 交叉一致性审计与差异契约的深度回归。
 // 覆盖: 契约自洽与 21 条精确计数 / 三方资源集合分区 / 11 个同名资源格式 /
-//       23 条差异按类别与按 Pass 精确分布 / 具体差异键 / IsConsistent 与诊断文本 /
+//       21 条差异按类别与按 Pass 精确分布 / 具体差异键 / IsConsistent 与诊断文本 /
 //       空契约 / 虚构条目 / 缺条目 / 非法契约四类负向守卫 / 期望集合内容 /
 //       管线 Initialize 真实执行审计 / 生命周期无关性 / Key 相等性与 Describe。
 // 全部纯 CPU 确定性，不创建物理设备、不编译 RenderGraph、不触碰 GPU。
@@ -68,7 +68,7 @@ public static class WorldPassConsistencyTests
         AssertEqual(2, r.GraphOnlyResources.Count, "图声明侧专有应为 2 个。");
         AssertEqual(9, r.MatchedPasses, "应配对 9 个 Pass。");
         AssertEqual(9, r.ExpectedPasses, "期望 Pass 数应为 9。");
-        AssertEqual(23, r.ContractCount, "应使用 23 条契约。");
+        AssertEqual(21, r.ContractCount, "应使用 21 条契约。");
         AssertTrue(r.ContractValid, "内置契约应自洽。");
         AssertEqual(0, r.OrphanBindingResources.Count, "绑定表不应引用布局表之外的纹理。");
         AssertEqual(0, r.ResourceSetMismatches.Count, "资源集合分区应与期望完全一致。");
@@ -93,7 +93,7 @@ public static class WorldPassConsistencyTests
             "期望共享集合应为 11 个。");
     }
 
-    /// <summary>23 条差异按类别、按 Pass 的精确分布与若干具体键。</summary>
+    /// <summary>21 条差异按类别、按 Pass 的精确分布与若干具体键。</summary>
     public static void TestAuditDivergencesExact()
     {
         var r = WorldPassConsistencyAuditor.Audit();
