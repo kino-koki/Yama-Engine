@@ -466,6 +466,12 @@ namespace YamaEngine.Rendering
 
         // ───── GPU Timer ─────
         private RHITimestampQueryHeap? _timestampHeap;
+        private WorldGpuTimerProfiler? _gpuTimerProfiler;
+
+        /// <summary>GPU 时间戳查询编排诊断（未初始化时为 null）。</summary>
+        public WorldGpuTimerDiagnostics? GpuTimerDiagnostics => _gpuTimerProfiler?.Diagnostics;
+        /// <summary>GPU 时间戳查询堆（供后端回填 resolve 后的 ticks）。</summary>
+        public RHITimestampQueryHeap? GpuTimestampQueryHeap => _timestampHeap;
 
         /// <summary>当前分辨率宽度。</summary>
         public int CurrentWidth => _currentWidth;
@@ -629,6 +635,7 @@ namespace YamaEngine.Rendering
         {
             var frameTotal = new RenderPassStats();
             frameTotal.PassName = "Frame Total";
+            _gpuTimerProfiler?.BeginFrame();
 
             for (int i = 0; i < (int)RenderPass.Count; i++)
             {
@@ -642,8 +649,11 @@ namespace YamaEngine.Rendering
                     continue;
                 }
 
-                // 开始 CPU 计时（RHI 层暂无 GPU Timestamp Query 抽象，
-                // 此处测量 pass 调度耗时；GPU 时间需在 Vulkan backend 加 QueryPool）
+                // GPU 时间戳 query 的 begin（后端可重写 WriteTimestamp 录制真实 query）。
+                BeginGPUTimer(cmd, i);
+
+                // 开始 CPU 计时：这里测量的是 pass 调度耗时，与 GPU query 时间是
+                // 两套独立口径；真实 GPU 耗时由 GpuTimestampQueryHeap resolve 后读取。
                 long timerStart = Stopwatch.GetTimestamp();
 
                 var stats = new RenderPassStats { PassName = config.Name };
@@ -654,8 +664,9 @@ namespace YamaEngine.Rendering
                     _passExecutors[i](cmd, ctx, config, ref stats);
                 }
 
-                // 结束计时，换算为毫秒
                 long timerEnd = Stopwatch.GetTimestamp();
+                // GPU 时间戳 query 的 end（与 begin 成对，包住 executor 调用）。
+                EndGPUTimer(cmd, i);
                 double elapsedMs = (timerEnd - timerStart) * 1000.0 / Stopwatch.Frequency;
                 record.StartTimestamp = timerStart * 1000.0 / Stopwatch.Frequency;
                 record.EndTimestamp = timerEnd * 1000.0 / Stopwatch.Frequency;
@@ -667,6 +678,9 @@ namespace YamaEngine.Rendering
                 _passStats[i] = stats;
                 frameTotal = frameTotal + stats;
             }
+
+            _gpuTimerProfiler?.EndFrame(cmd);
+            _gpuTimerProfiler?.Resolve();
 
             _passStats[(int)RenderPass.Count - 1] = frameTotal; // 用最后一个槽位存总量 (备用)
         }
@@ -701,12 +715,16 @@ namespace YamaEngine.Rendering
                 RegisterPassResources(ref rgPass, (RenderPass)i, resourceBinder);
 
                 var cfgSnapshot = config;
+                // 显式快照循环索引：委托在 Compile/Execute 阶段才执行，直接捕获 i 会越界。
+                var passIndex = i;
                 rgPass.SetExecute((cmdList, rgCtx) =>
                 {
+                    BeginGPUTimer(cmdList, passIndex);
                     var stats = new RenderPassStats { PassName = cfgSnapshot.Name };
-                    if (_passExecutors[i] != null)
-                        _passExecutors[i](cmdList, ctx, cfgSnapshot, ref stats);
-                    _passStats[i] = stats;
+                    if (_passExecutors[passIndex] != null)
+                        _passExecutors[passIndex](cmdList, ctx, cfgSnapshot, ref stats);
+                    _passStats[passIndex] = stats;
+                    EndGPUTimer(cmdList, passIndex);
                 });
 
                 _renderGraph.AddPass(rgPass);
@@ -716,7 +734,10 @@ namespace YamaEngine.Rendering
             var compiledPlan = _renderGraph.Compile();
             if (compiledPlan.IsValid)
             {
+                _gpuTimerProfiler?.BeginFrame();
                 _renderGraph.Execute(cmd);
+                _gpuTimerProfiler?.EndFrame(cmd);
+                _gpuTimerProfiler?.Resolve();
             }
             else
             {
@@ -1112,19 +1133,22 @@ namespace YamaEngine.Rendering
 
         private void CreateGPUTimer()
         {
-            // 在真实实现中创建 Timestamp Query Heap
-            // _timestampHeap = _device.CreateTimestampQueryHeap((int)RenderPass.Count * 2);
+            int passCount = (int)RenderPass.Count;
+            // 每个 Pass 一对 begin/end query；频率留 0 表示尚未由 RHI 后端注入，
+            // 此时查询堆不会换算毫秒，也不会伪造 GPU 时间。
+            _timestampHeap = new RHITimestampQueryHeap(passCount * 2);
+            var names = new string[passCount];
+            for (int i = 0; i < passCount; i++) names[i] = _passConfigs[i].Name ?? ("Pass" + i);
+            _gpuTimerProfiler = new WorldGpuTimerProfiler(_timestampHeap, passCount, names);
         }
 
+        /// <summary>录制一个 Pass 的 begin 时间戳 query。</summary>
         private void BeginGPUTimer(RHICommandList cmd, int passIndex)
-        {
-            // 插入 Begin Timestamp Query
-        }
+            => _gpuTimerProfiler?.BeginPass(cmd, passIndex);
 
+        /// <summary>录制一个 Pass 的 end 时间戳 query。</summary>
         private void EndGPUTimer(RHICommandList cmd, int passIndex)
-        {
-            // 插入 End Timestamp Query
-        }
+            => _gpuTimerProfiler?.EndPass(cmd, passIndex);
 
         // ════════════════════════════════════════════════════════
         //  诊断信息
@@ -1142,6 +1166,7 @@ namespace YamaEngine.Rendering
             sb.AppendLine($"RenderGraph: {(_useRenderGraph ? "Enabled" : "Disabled")}");
             sb.AppendLine($"Render Targets: {_renderTargets.Count}");
             sb.AppendLine($"PSO Cache: {_psoCache.Count}");
+            sb.AppendLine($"GPU Timer: {_gpuTimerProfiler?.Diagnostics.Describe() ?? "uninitialized"}");
             sb.AppendLine();
             sb.AppendLine("Pass States:");
             for (int i = 0; i < (int)RenderPass.Count; i++)
@@ -1182,6 +1207,7 @@ namespace YamaEngine.Rendering
             // 释放 Timer
             _timestampHeap?.Dispose();
             _timestampHeap = null;
+            _gpuTimerProfiler = null;
 
             _initialized = false;
         }

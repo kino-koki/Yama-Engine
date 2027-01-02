@@ -215,6 +215,15 @@ namespace YamaEngine.RHI
             => SetUnorderedAccessView(buffer, (uint)slot);
         public virtual void BeginDebugEvent(string name, uint p0 = 0, uint p1 = 0, uint p2 = 0, uint p3 = 0) { }
         public virtual void EndDebugEvent() { }
+
+        /// <summary>
+        /// 往时间戳查询堆的指定槽位录制一次 GPU 时间戳（对应 Vulkan
+        /// vkCmdWriteTimestamp / D3D12 EndQuery(TIMESTAMP)）。默认实现不写入任何
+        /// 时间戳：后端可重写以录制真实 query，并把 resolve 后的 ticks 通过
+        /// <see cref="RHITimestampQueryHeap.WriteTimestamp"/> 回填；
+        /// 未实现时查询堆保持"已提交但未 resolve"，不会伪造 GPU 时间。
+        /// </summary>
+        public virtual void WriteTimestamp(RHITimestampQueryHeap heap, uint queryIndex) { }
         public virtual void SetSampler(uint slot, RHISamplerDesc desc) { }
         public virtual void Draw(uint vertexCount, uint instanceCount = 1) { }
         public virtual void DrawIndexed(uint indexCount, uint instanceCount = 1, uint indexOffset = 0, int baseVertex = 0) { }

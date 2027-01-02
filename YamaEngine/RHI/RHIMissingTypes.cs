@@ -264,12 +264,138 @@ namespace YamaEngine.RHI
         }
     }
 
-    /// <summary>时间戳查询堆（用于多阶段 GPU 耗时剖析）。</summary>
+    /// <summary>
+    /// 时间戳查询堆（用于多阶段 GPU 耗时剖析）。
+    /// 真实数据结构：按 slot 记录写入的 GPU 时间戳、resolve 状态与时钟频率；
+    /// 未 resolve 的 slot 不提供任何耗时结果（不伪造 GPU 时间）。
+    /// 本类只管理查询数据与状态，不负责把 query 录制到 RHICommandList，
+    /// 也不包含任何真机 GPU 时间测量——调用方（WorldGpuTimerProfiler）负责编排。
+    /// </summary>
     public sealed class RHITimestampQueryHeap : IDisposable
     {
+        /// <summary>查询槽位数量（每个 Pass 一对 begin/end）。</summary>
         public int Capacity { get; }
-        public RHITimestampQueryHeap(int capacity) => Capacity = capacity;
-        public void Dispose() { }
+
+        /// <summary>GPU 时间戳时钟频率（ticks/秒）。0 表示尚未由后端注入，此时无法换算毫秒。</summary>
+        public ulong TimestampFrequency { get; }
+
+        private readonly ulong[] _timestamps;
+        private readonly bool[] _written;
+        private readonly bool[] _resolved;
+        private bool _disposed;
+
+        /// <summary>已写入时间戳的槽位数量。</summary>
+        public int WrittenCount { get; private set; }
+        /// <summary>已完成 resolve、可读结果的槽位数量。</summary>
+        public int ResolvedCount { get; private set; }
+        /// <summary>累计 resolve 次数。</summary>
+        public int ResolveCount { get; private set; }
+        /// <summary>累计时间戳写入次数。</summary>
+        public long TotalWrites { get; private set; }
+
+        public RHITimestampQueryHeap(int capacity, ulong timestampFrequency = 0)
+        {
+            Capacity = Math.Max(0, capacity);
+            TimestampFrequency = timestampFrequency;
+            _timestamps = new ulong[Capacity];
+            _written = new bool[Capacity];
+            _resolved = new bool[Capacity];
+        }
+
+        /// <summary>写入一个 GPU 时间戳（由后端 query 录制路径调用）。</summary>
+        public bool WriteTimestamp(int slot, ulong timestampTicks)
+        {
+            if (slot < 0 || slot >= Capacity) return false;
+            bool firstWrite = !_written[slot];
+            _timestamps[slot] = timestampTicks;
+            _written[slot] = true;
+            _resolved[slot] = false; // 重新写入后旧结果失效
+            if (firstWrite) WrittenCount++;
+            TotalWrites++;
+            return true;
+        }
+
+        /// <summary>槽位是否已被写入时间戳。</summary>
+        public bool IsWritten(int slot) => slot >= 0 && slot < Capacity && _written[slot];
+
+        /// <summary>槽位是否已 resolve（结果可读）。</summary>
+        public bool IsResolved(int slot) => slot >= 0 && slot < Capacity && _resolved[slot];
+
+        /// <summary>
+        /// 执行 resolve：把所有已写入但尚未 resolve 的槽位标记为可读。
+        /// 返回本次新 resolve 的槽位数；没有待 resolve 数据时返回 0，不伪造结果。
+        /// </summary>
+        public int Resolve()
+        {
+            int n = 0;
+            for (int i = 0; i < Capacity; i++)
+            {
+                if (_written[i] && !_resolved[i])
+                {
+                    _resolved[i] = true;
+                    ResolvedCount++;
+                    n++;
+                }
+            }
+            if (n > 0) ResolveCount++;
+            return n;
+        }
+
+        /// <summary>读取已 resolve 槽位的时间戳（ticks）。</summary>
+        public bool TryGetTimestamp(int slot, out ulong ticks)
+        {
+            ticks = 0;
+            if (slot < 0 || slot >= Capacity || !_resolved[slot]) return false;
+            ticks = _timestamps[slot];
+            return true;
+        }
+
+        /// <summary>
+        /// 计算一对 begin/end 槽位之间的真实耗时（毫秒）。
+        /// 需要时钟频率已注入、两端都已 resolve、且 end >= begin；否则返回 false，
+        /// 不返回任何推测值。
+        /// </summary>
+        public bool TryGetElapsedMilliseconds(int beginSlot, int endSlot, out double milliseconds)
+        {
+            milliseconds = 0;
+            if (TimestampFrequency == 0) return false;
+            if (!TryGetTimestamp(beginSlot, out ulong begin) ||
+                !TryGetTimestamp(endSlot, out ulong end)) return false;
+            if (end < begin) return false;
+            milliseconds = (end - begin) * 1000.0 / TimestampFrequency;
+            return true;
+        }
+
+        /// <summary>清空本帧所有槽位（保留容量与累计统计）。</summary>
+        public void ResetFrame()
+        {
+            for (int i = 0; i < Capacity; i++)
+            {
+                _timestamps[i] = 0;
+                _written[i] = false;
+                _resolved[i] = false;
+            }
+            WrittenCount = 0;
+            ResolvedCount = 0;
+        }
+
+        /// <summary>可观察诊断文本（不是性能测量）。</summary>
+        public string Describe()
+        {
+            return "heap(cap=" + Capacity.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+                   " freq=" + TimestampFrequency.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+                   " written=" + WrittenCount.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+                   " resolved=" + ResolvedCount.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+                   " resolves=" + ResolveCount.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+                   " writes=" + TotalWrites.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")";
+        }
+
+        public void Dispose()
+        {
+            if (_disposed) return;
+            _disposed = true;
+            ResetFrame();
+        }
     }
 
     /// <summary>渲染用材质句柄（指向 MaterialSystem 中的材质实例）。</summary>

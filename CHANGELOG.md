@@ -5,6 +5,53 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（9）：GPU 时间戳查询编排层 + 三处空方法真实接线（2027-01-02）
+
+- **问题（原型缺口）**：`WorldRenderPipeline.CreateGPUTimer` / `BeginGPUTimer` /
+  `EndGPUTimer` 三个方法全是注释空壳；`RHITimestampQueryHeap` 只有 `Capacity`
+  一个属性；`ExecuteManualPasses` 用 `Stopwatch` 测 pass 调度耗时却写进
+  `stats.GPUTimeMs`，注释里也承认 RHI 层暂无 GPU Timestamp Query 抽象。于是
+  "GPU 时间"既没有查询录制，也没有 resolve/读取。另发现 `ExecuteViaRenderGraph`
+  的 `SetExecute` 委托直接捕获 for 循环变量 `i`，在 Compile/Execute 阶段执行时
+  已越界（现存闭包 bug）。
+- **新增模块** `YamaEngine/Rendering/WorldGpuTimerProfiler.cs`（272 行）：
+  - `WorldGpuTimerFrameState`：`Idle → FrameOpen → FrameRecorded → Resolved`
+    帧状态机，非法转移被拒绝并计数。
+  - `WorldGpuTimerProfiler`：每 Pass 一对 query slot（`2i` / `2i+1`），
+    `BeginFrame` / `BeginPass` / `EndPass` / `EndFrame` / `Resolve` /
+    `TryGetPassGpuTimeMs` / `RecordFrame`；严格守卫（非法索引、重复 begin、
+    未 begin 的 end、帧状态不符、未闭合 Pass 补齐）、resolve 后才允许读耗时。
+  - `WorldGpuTimerDiagnostics`：帧数、query 提交数、resolve 槽位、可用结果数、
+    五类守卫违规计数、频率已知标记与 `Describe()`。
+- **RHI 层真实接线**（不是伪造 GPU 时间）：
+  - `RHITimestampQueryHeap` 扩成按 slot 记录 ticks / 写入 / resolve 状态、
+    时钟频率、毫秒换算、`ResetFrame`、累计统计与诊断的真实数据结构；
+    未 resolve 或频率未知时 `TryGetElapsedMilliseconds` 一律返回 false。
+  - `RHICommandList.WriteTimestamp(heap, queryIndex)` 新增 virtual 可扩展点
+    （默认不写入任何时间戳；后端可重写以录制 Vulkan/D3D12 query 并回填 ticks），
+    不破坏既有后端实现。
+  - `WorldRenderPipeline` 三处空方法消除：`CreateGPUTimer` 真实创建 `Pass×2`
+    容量的查询堆与编排器；`Begin/EndGPUTimer` 转发到编排器；手动路径与
+    RenderGraph 路径都用 `BeginFrame → Begin/EndPass → EndFrame → Resolve`
+    包围执行；`Dispose` 释放；新增 `GpuTimerDiagnostics` /
+    `GpuTimestampQueryHeap` 属性与 `GetDiagnosticsString` 的 GPU Timer 行。
+    `ExecuteViaRenderGraph` 用 `var passIndex = i;` 快照索引，修掉越界 bug。
+    CPU 调度耗时与 GPU query 时间明确为两套口径，不再混用。
+- **15 个纯 CPU 回归**（新增 `YamaEngine.Tests/WorldGpuTimerProfilerTests.cs`，
+  含 `RecordingCommandList` 纯 CPU 命令列表替身）：查询堆容量/守卫/写入-resolve-
+  读取的精确毫秒换算（1.999ms）/频率缺失不伪造时间/逆序与越界拒绝/重写失效/
+  `ResetFrame`/`Dispose`；编排器构造守卫与帧状态机、每 Pass 一对精确 slot 的
+  query 与成对调试事件提交、守卫拒绝计数、未闭合 Pass、**后端无数据时 resolve
+  返回 0 且耗时不可读**、注入确定性 ticks 后每 Pass 精确 1ms、`RecordFrame`
+  便捷入口、管线诊断属性接线。
+  本地以独立数值模拟完整复刻查询堆与编排器状态机，80 项核对全过，再交云端
+  三平台 `-warnaserror` 验证。
+- **口径**：这是 CPU 侧查询编排与状态管理，**不是 GPU 时间测量**；只有后端
+  重写 `WriteTimestamp` 回填 resolve 后的 ticks 且频率已注入，才会返回真实
+  毫秒换算。`docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，三条管线级别
+  仍为 L3（3/3/3），`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json`
+  不生成。
+
 ### 模块级深度落地（8）：ProbeField 完整 CPU GI 帧管线 + Render 真实编排（2027-01-02）
 
 - **问题（原型缺口）**：主类已有一条 9 段 RHI 编排（`Update`：运动向量 /
