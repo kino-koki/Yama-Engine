@@ -427,6 +427,7 @@ public static class NavMeshTileRebuildTests
         nav.DetailVertices = new[] { V(0, 0, 0), V(2, 0, 0), V(0, 0, 2) };
         nav.DetailTriangles = new[] { new NavDetailTriangle { V0 = 0, V1 = 1, V2 = 2 } };
         NavMeshTileRebuilder.ReplaceTile(nav, MakeSubNav(), 0, 0);
+        nav.Polygons[0].Flags = 0x1234; // 非零 16 位标志，验证序列化宽度对齐
         var h = nav.SampleHeight(0.5f, 0.5f);
         AssertTrue(h.HasValue, "合并后细节网格高度采样仍应可用。");
         AssertTrue(float.IsFinite(h!.Value), "采样高度应为有限值。");
@@ -436,5 +437,6 @@ public static class NavMeshTileRebuildTests
         var back = gen.Deserialize(bytes);
         AssertEqual(nav.Polygons.Length, back.Polygons.Length, "序列化往返应保多边形数。");
         AssertEqual(nav.Vertices.Length, back.Vertices.Length, "序列化往返应保顶点数。");
+        AssertEqual((ushort)0x1234, back.Polygons[0].Flags, "序列化往返应保 16 位 Flags。");
     }
 }

@@ -48,6 +48,18 @@
   本地以独立数值模拟完整复算裁剪、焊接、两路边匹配、合并、幂等与细节偏移，
   46 项核对中 1 项暴露测试自身边索引笔误（共享边是第 1 条而非第 2 条），
   订正断言后逐项核对通过，才交云端三平台 `-warnaserror` 验证。
+- **CI 红灯与附带修复（如实登记，不包装成一次过）**：首次推送 `42de426` 的
+  ubuntu xUnit 回归失败 1 例：`TestReplaceTileKeepsNavMeshUsable` 报
+  `NavMesh data corrupt: polygon 1 vertex count 1024 exceeds remaining 22 bytes`。
+  根因是**既有序列化/反序列化字节宽度错位**，被本轮新增的往返测试暴露：
+  `Serialize` 用 `bw.Write(p.Flags)` 写 `ushort`（2 字节），`Deserialize` 却用
+  `br.ReadByte()` 只读 1 字节，后续字段全部错位；且顶点索引剩余空间校验
+  `remaining - 6` 与真实尾部 5 字节（Area 1 + Flags 2 + NeighborPoly 2）不符，
+  会在最后一个多边形上误拒正常数据。修复：`Deserialize` 改为
+  `br.ReadUInt16()` 读 Flags、校验改为 `remaining - 5` 并订正注释；
+  测试补 `Flags=0x1234` 的 16 位往返断言。本地以字节流布局模拟逐字段复核
+  （166 字节、两多边形末尾 `16 <= 16` 恰好通过），不改门禁、不放松校验。
+  macos/windows 当时仍在跑，未据此宣称全绿；红灯待修复提交后重新验证。
 - **文档**：`ARCHITECTURE.md` 补记本轮落地；`docs/PIPELINE_WIRING.md` 经
   `--gate` 核对无变化，三条管线级别仍为 L3（3/3/3），
   `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。

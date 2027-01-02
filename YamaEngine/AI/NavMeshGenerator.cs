@@ -1662,16 +1662,18 @@ namespace YamaEngine.AI
                 verts[i] = new Vector3(br.ReadSingle(), br.ReadSingle(), br.ReadSingle());
             remaining = ms.Length - ms.Position;
             int pcount = br.ReadInt32();
-            // 每个多边形至少占 4(顶点数) + 2(Area/Flags) + 2(NeighborPoly) + 8*4(单顶点) 字节
+            // 每个多边形至少占 4(顶点数) + 1(Area) + 2(Flags, ushort) + 2(NeighborPoly) + 3*4(单顶点) 字节；
+            // 用 20 作保守下界，避免伪造 pcount 直接触发 OOM。
             if (pcount < 0 || (long)pcount * 20 > remaining)
                 throw new InvalidDataException($"NavMesh data corrupt: polygon count {pcount} exceeds remaining {remaining} bytes.");
             var polys = new NavPoly[pcount];
             for (int i = 0; i < pcount; i++)
             {
                 int vc = br.ReadInt32();
-                // 每个顶点索引 4 字节; 同样先校验防止 new int[vc] OOM。
+                // 每个顶点索引 4 字节; 尾部固定 5 字节 = Area(1) + Flags(2) + NeighborPoly(2)。
+                // 同样先校验防止 new int[vc] OOM。
                 remaining = ms.Length - ms.Position;
-                if (vc < 0 || (long)vc * 4 > remaining - 6)
+                if (vc < 0 || (long)vc * 4 > remaining - 5)
                     throw new InvalidDataException($"NavMesh data corrupt: polygon {i} vertex count {vc} exceeds remaining {remaining} bytes.");
                 var vi = new int[vc];
                 for (int j = 0; j < vc; j++) vi[j] = br.ReadInt32();
@@ -1679,7 +1681,7 @@ namespace YamaEngine.AI
                 {
                     VertexIndices = vi,
                     Area = br.ReadByte(),
-                    Flags = br.ReadByte(),
+                    Flags = br.ReadUInt16(), // 与 Serialize 的 bw.Write(ushort Flags) 对齐
                     NeighborPoly = br.ReadUInt16()
                 };
             }
