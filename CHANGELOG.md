@@ -5,6 +5,56 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（11）：TSR compute pass 链真实接线闭环（2027-01-02）
+
+- **问题（原型缺口）**：`TemporalSuperResolutionEnhanced` / `TSRMotionVectorCalculator`
+  一共 9 个 `Dispatch` 全是"裸调用"——只有
+  `cmdList.Dispatch(groupsX, groupsY, 1)`，`SetComputeRootSignature` /
+  `SetComputeRoot32BitConstants` / 描述符绑定全被注释，PSO 从未创建、着色器从未
+  编译；`FixDisocclusion` 的 Pass 1 被整段注释掉，创建了 `_varianceBuffer` 却
+  从未进入管线。于是"TSR GPU 管线"只有屏障与调度壳，没有可执行的 compute 状态。
+- **新增模块**（共 840 行）：
+  - `TSRComputePassSources.cs`（270 行）：9 个真实 compute HLSL 源码常量，
+    共享 `cbuffer TSRRootConstants : register(b0)`，每个都有
+    `[numthreads(8, 8, 1)]`、按 pass 数量声明的 `register(tN)` / `register(u0)`
+    与真实入口（重投影、3x3 膨胀、空间上采样、历史重投影、速度感知累积 +
+    YCoCg 邻域裁剪、亏格检测、双边修复、锐化、YCoCg→RGB）。
+  - `TSRComputePassPipeline.cs`（570 行）：`TSRComputePassId` 9 个标识、
+    `TSRComputeRootConstants`（3 矩阵 + 12 标量 = 60 个 32-bit / 240 字节，
+    与 HLSL cbuffer 逐字段对应）、`TSRComputePassSlot`（源码/入口/SRV/UAV 槽/
+    `ResolveGroups`）、`TSRComputePassTable`（9 声明 + `Validate` + 根签名 desc
+    构造：0=Constants，1..5=SRV 表，6=UAV 表）、`TSRComputeBindingCache`
+    （纹理→SRV/UAV 句柄幂等创建，`EnsureRegistered` / `Build`，invalid 不伪造）、
+    `TSRComputePassDiagnostics`（编译/PSO/绑定/逐 pass dispatch/守卫）与
+    `TSRComputePassPipeline`（真实编译建 PSO + `Execute` 接线）。
+- **接线**（`TemporalSuperResolutionEnhanced.cs`）：9 处裸 `Dispatch` 全部换成
+  编排器 `Execute`：`SetComputeRootSignature` → `SetPipelineState` → 60 个根常量
+  （`Constants:0:60:0`）→ SRV/UAV 描述符表 → `Dispatch`；构造函数创建编排器与
+  共享绑定缓存并注入运动矢量计算器，`Initialize` 真实编译 9 个 shader、建 1 个
+  根签名与 9 个 compute PSO 并注册 8 张内部纹理，`Update` 每帧构造根常量、
+  幂等注册 4 张外部纹理。恢复 `FixDisocclusion` Pass 1（检测 → `_varianceBuffer`
+  掩码），Pass 2 把掩码作为第 4 个 SRV 做双边修复；`Dispose` 释放编排器。
+  后端未实现纹理 SRV/UAV 便捷重载时所有 Execute 被守卫拒绝，不提交任何命令。
+- **15 个纯 CPU 回归**（新增 `YamaEngine.Tests/TSRComputePassPipelineTests.cs`，
+  复用 `LayoutRecordingDevice`，新增 `TSRRecordingCommandList` 按序记录命令，
+  不创建物理设备、不触碰 GPU）：声明表自洽与 9 pass 规模（合计 20 SRV / 9 UAV）、
+  根签名 7 参数布局、根常量 240 字节与 `Create` 逐字段、`ResolveGroups`、
+  绑定缓存注册/幂等/Build/invalid 后端、Initialize 真实 9 编译 + 9 PSO + 1
+  根签名、**Execute 精确 10 条命令事件序列**（含 5 个 SRV 表索引与
+  `Dispatch:100,75,1`）、9 pass 全执行的 65 条事件与逐 pass 计数、
+  全部守卫拒绝（未初始化/未知 pass/非法尺寸/绑定缺失/无效句柄/Dispose）不产生
+  命令且计数精确、**整帧 Update 9 个 compute Dispatch 真实接线**（2 个输入
+  分辨率 100x75 + 7 个输出分辨率 200x150、29 次描述符表绑定、12 张纹理 /
+  24 个描述符）、3 帧幂等不重复创建描述符、关闭亏格修复时 7 pass、
+  后端 invalid 时 0 Dispatch 与 24 invalid、未初始化/Dispose 守卫与 CPU 参考实现
+  不受影响。`TemporalSuperResolutionEnhancedCpuTests` 保持通过。
+  本地以独立数值模拟复算声明表/源码寄存器/事件数/组数/集成期望，98 项全过，
+  再交云端三平台 `-warnaserror` 验证。
+- **口径**：这是 CPU 侧 compute 命令编排与状态管理；是否真编译成字节码由 RHI
+  后端 `CompileShader` 决定，替身设备下只验证编排，**不等于 GPU 出图或帧时间
+  基线**。`docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，三条管线级别仍为
+  L3（3/3/3），`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+
 ### 模块级深度落地（10）：管线资源规格表 + RT/PSO 真实 RHI 分配接线（2027-01-02）
 
 - **问题（原型缺口）**：`WorldRenderPipeline.CreatePSO` 与 `CreateTexture` 一直是

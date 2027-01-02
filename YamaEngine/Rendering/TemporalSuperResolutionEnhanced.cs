@@ -263,17 +263,26 @@ namespace YamaEngine.Rendering
     {
         private readonly RHIDevice _device;
         private readonly TSREnhancedConfig _config;
+        private readonly TSRComputePassPipeline? _pipeline;
+        private readonly TSRComputeBindingCache? _bindings;
         private RHITexture? _motionVectors;
         private RHITexture? _dilatedMotionVectors;
         private Matrix4x4 _prevViewProj;
 
         /// <summary>运动矢量纹理。</summary>
         public RHITexture? MotionVectors => _dilatedMotionVectors;
+        /// <summary>原始（未膨胀）运动矢量纹理。</summary>
+        public RHITexture? RawMotionVectors => _motionVectors;
+        /// <summary>compute pass 编排器（未注入时为 null）。</summary>
+        public TSRComputePassPipeline? ComputePassPipeline => _pipeline;
 
-        public TSRMotionVectorCalculator(RHIDevice device, TSREnhancedConfig config)
+        public TSRMotionVectorCalculator(RHIDevice device, TSREnhancedConfig config,
+            TSRComputePassPipeline? pipeline = null, TSRComputeBindingCache? bindings = null)
         {
             _device = device;
             _config = config;
+            _pipeline = pipeline;
+            _bindings = bindings;
         }
 
         /// <summary>初始化资源。</summary>
@@ -296,6 +305,13 @@ namespace YamaEngine.Rendering
                 MipLevels = 1, SampleCount = 1,
                 Flags = RHITextureFlags.ShaderResource | RHITextureFlags.UnorderedAccess
             }, "TSRDilatedMotionVectors");
+
+            // 两张运动矢量纹理进入共享绑定缓存，供 compute pass 描述符表使用。
+            if (_bindings != null && _device != null)
+            {
+                _bindings.Register(_device, _motionVectors!);
+                _bindings.Register(_device, _dilatedMotionVectors!);
+            }
         }
 
         /// <summary>
@@ -310,17 +326,23 @@ namespace YamaEngine.Rendering
 
             cmdList.TransitionTo(_motionVectors, RHIResourceState.UnorderedAccess);
             cmdList.TransitionTo(depthBuffer, RHIResourceState.NonPixelShaderResource);
+            cmdList.TransitionTo(prevDepthBuffer, RHIResourceState.NonPixelShaderResource);
 
-            int groupsX = (width + 7) / 8;
-            int groupsY = (height + 7) / 8;
+            var constants = TSRComputeRootConstants.Create(width, height, (int)frameIndex,
+                viewProj, prevViewProj, invViewProj, _config, _config.DisocclusionFilterRadius);
 
-            // Pass 1: 深度重新投影计算运动矢量
-            // cmdList.SetComputeRootSignature(...);
-            // cmdList.SetComputeRoot32BitConstants(... invViewProj, prevViewProj, ...);
-            cmdList.Dispatch(groupsX, groupsY, 1);
+            // Pass 1: 深度重新投影计算运动矢量（真实 PSO / 根常量 / 描述符表绑定）。
+            if (_pipeline != null && _bindings != null && _device != null)
+            {
+                _bindings.EnsureRegistered(_device, depthBuffer);
+                _bindings.EnsureRegistered(_device, prevDepthBuffer);
+                var bindings = _bindings.Build(new[] { depthBuffer, prevDepthBuffer }, _motionVectors);
+                _pipeline.Execute(cmdList, TSRComputePassId.MotionReproject,
+                    width, height, in constants, bindings);
+            }
 
             // Pass 2: 运动矢量膨胀 (取最近像素的运动矢量, 避免边缘失效)
-            DilateMotionVectors(cmdList, width, height);
+            DilateMotionVectors(cmdList, width, height, in constants);
 
             cmdList.TransitionTo(_dilatedMotionVectors, RHIResourceState.ShaderResource);
 
@@ -328,16 +350,20 @@ namespace YamaEngine.Rendering
         }
 
         /// <summary>运动矢量膨胀: 最近深度像素的运动矢量扩散到邻居。</summary>
-        private void DilateMotionVectors(RHICommandList cmdList, int width, int height)
+        private void DilateMotionVectors(RHICommandList cmdList, int width, int height,
+            in TSRComputeRootConstants constants)
         {
+            if (_motionVectors == null || _dilatedMotionVectors == null) return;
             cmdList.TransitionTo(_motionVectors, RHIResourceState.NonPixelShaderResource);
             cmdList.TransitionTo(_dilatedMotionVectors, RHIResourceState.UnorderedAccess);
 
-            int groupsX = (width + 7) / 8;
-            int groupsY = (height + 7) / 8;
             // 3x3 膨胀: 每个像素取 3x3 邻域中最近深度的运动矢量
-            // cmdList.SetComputeRootSignature(...);
-            cmdList.Dispatch(groupsX, groupsY, 1);
+            if (_pipeline != null && _bindings != null)
+            {
+                var bindings = _bindings.Build(new[] { _motionVectors }, _dilatedMotionVectors);
+                _pipeline.Execute(cmdList, TSRComputePassId.MotionDilate,
+                    width, height, in constants, bindings);
+            }
         }
 
         /// <summary>双向运动: 计算前向和后向运动矢量, 用于亏格检测。</summary>
@@ -387,6 +413,9 @@ namespace YamaEngine.Rendering
         private readonly RHIDevice _device;
         private readonly TSREnhancedConfig _config;
         private readonly TSRMotionVectorCalculator _motionCalc;
+        // compute pass 编排层与纹理 → SRV/UAV 句柄缓存（与运动矢量计算器共享）
+        private readonly TSRComputePassPipeline _computePipeline;
+        private readonly TSRComputeBindingCache _bindings = new();
 
         // 双缓冲历史纹理 (Ping-Pong)
         private RHITexture? _historyA;
@@ -409,6 +438,7 @@ namespace YamaEngine.Rendering
         private int _inputWidth, _inputHeight;
         private int _outputWidth, _outputHeight;
         private bool _initialized;
+        private TSRComputeRootConstants _rootConstants;
 
         /// <summary>TSR 增强常量缓冲。</summary>
         [StructLayout(LayoutKind.Sequential)]
@@ -462,8 +492,14 @@ namespace YamaEngine.Rendering
         {
             _device = device;
             _config = config ?? new TSREnhancedConfig();
-            _motionCalc = new TSRMotionVectorCalculator(device, _config);
+            _computePipeline = new TSRComputePassPipeline(device);
+            _motionCalc = new TSRMotionVectorCalculator(device, _config, _computePipeline, _bindings);
         }
+
+        /// <summary>compute pass 编排器（含编译/绑定/Dispatch 诊断）。</summary>
+        public TSRComputePassPipeline ComputePassPipeline => _computePipeline;
+        /// <summary>纹理 → SRV/UAV 句柄缓存。</summary>
+        public TSRComputeBindingCache BindingCache => _bindings;
 
         /// <summary>初始化系统。</summary>
         public void Initialize(int inputWidth, int inputHeight, int outputWidth, int outputHeight)
@@ -525,6 +561,17 @@ namespace YamaEngine.Rendering
                 HeapType = RHIResourceHeapType.Upload
             }, "TSREnhancedConstants");
 
+            // 真实编译 9 个 compute shader / 创建共享根签名与 9 个 PSO。
+            _computePipeline.Initialize();
+
+            // 内部纹理注册到共享绑定缓存，供各 pass 描述符表使用。
+            if (_device != null)
+            {
+                foreach (var tex in new[] { _historyA, _historyB, _upscaledCurrent,
+                                            _upscaledHistory, _varianceBuffer, _sharpenBuffer })
+                    if (tex != null) _bindings.Register(_device, tex);
+            }
+
             _initialized = true;
         }
 
@@ -572,11 +619,27 @@ namespace YamaEngine.Rendering
             _prevJitter = _jitter;
             _jitter = GenerateJitter(_frameIndex);
 
+            Matrix4x4 invMatrix = Matrix4x4.Invert(camera.ViewProjectionMatrix, out var inv)
+                ? inv : Matrix4x4.Identity;
+            Matrix4x4 prevViewProj = _prevViewProjValid ? _prevViewProj : camera.ViewProjectionMatrix;
+
+            // 本帧统一根常量（输出分辨率口径；运动矢量两 pass 由计算器另按输入分辨率构造）。
+            _rootConstants = TSRComputeRootConstants.Create(_outputWidth, _outputHeight,
+                _frameIndex, camera.ViewProjectionMatrix, prevViewProj, invMatrix,
+                _config, _config.DisocclusionFilterRadius);
+
+            // 外部纹理幂等注册：首次创建 SRV/UAV 句柄，后续帧复用。
+            if (_device != null)
+            {
+                _bindings.EnsureRegistered(_device, inputColor);
+                _bindings.EnsureRegistered(_device, inputDepth);
+                _bindings.EnsureRegistered(_device, prevDepth);
+                _bindings.EnsureRegistered(_device, outputColor);
+            }
+
             // 1. 计算运动矢量 (深度重新投影)
             _motionCalc.Calculate(cmdList, inputDepth, prevDepth,
-                camera.ViewProjectionMatrix,
-                Matrix4x4.Invert(camera.ViewProjectionMatrix, out var invVP) ? invVP : Matrix4x4.Identity,
-                _prevViewProjValid ? _prevViewProj : camera.ViewProjectionMatrix,
+                camera.ViewProjectionMatrix, invMatrix, prevViewProj,
                 _inputWidth, _inputHeight, frameIndex);
 
             // 2. 空间上采样 (双三次/Lanczos/自适应)
@@ -596,7 +659,7 @@ namespace YamaEngine.Rendering
             if (_config.EnableDisocclusionFix)
             {
                 FixDisocclusion(cmdList, _useHistoryA ? _historyB! : _historyA!,
-                    _motionCalc.MotionVectors!, inputDepth, prevDepth);
+                    _motionCalc.MotionVectors!, inputDepth, prevDepth, _varianceBuffer!);
             }
 
             // 6. 锐化通道
@@ -617,16 +680,11 @@ namespace YamaEngine.Rendering
             cmdList.TransitionTo(input, RHIResourceState.NonPixelShaderResource);
             cmdList.TransitionTo(output, RHIResourceState.UnorderedAccess);
 
-            int groupsX = (_outputWidth + 7) / 8;
-            int groupsY = (_outputHeight + 7) / 8;
-
-            // GPU compute shader 执行空间上采样:
-            // - 检测高频区域 (Sobel)
-            // - 高频区域使用 Lanczos/Bicubic, 低频使用 Bilinear
-            // - 如果使用 YCoCg, 在此转换
-            // cmdList.SetComputeRootSignature(...);
-            // cmdList.SetComputeRoot32BitConstants(... constants ...);
-            cmdList.Dispatch(groupsX, groupsY, 1);
+            // GPU compute shader 执行空间上采样: 检测高频区域 (Sobel)、
+            // 高频区域使用 Lanczos/Bicubic 与低频 Bilinear、必要时转 YCoCg。
+            _computePipeline.Execute(cmdList, TSRComputePassId.SpatialUpscale,
+                _outputWidth, _outputHeight, in _rootConstants,
+                _bindings.Build(new[] { input }, output));
 
             cmdList.TransitionTo(output, RHIResourceState.ShaderResource);
         }
@@ -639,10 +697,9 @@ namespace YamaEngine.Rendering
             cmdList.TransitionTo(motionVectors, RHIResourceState.NonPixelShaderResource);
             cmdList.TransitionTo(output, RHIResourceState.UnorderedAccess);
 
-            int groupsX = (_outputWidth + 7) / 8;
-            int groupsY = (_outputHeight + 7) / 8;
-            // cmdList.SetComputeRootSignature(...);
-            cmdList.Dispatch(groupsX, groupsY, 1);
+            _computePipeline.Execute(cmdList, TSRComputePassId.ReprojectHistory,
+                _outputWidth, _outputHeight, in _rootConstants,
+                _bindings.Build(new[] { history, motionVectors }, output));
 
             cmdList.TransitionTo(output, RHIResourceState.ShaderResource);
         }
@@ -662,11 +719,9 @@ namespace YamaEngine.Rendering
             cmdList.TransitionTo(prevDepth, RHIResourceState.NonPixelShaderResource);
             cmdList.TransitionTo(output, RHIResourceState.UnorderedAccess);
 
-            int groupsX = (_outputWidth + 7) / 8;
-            int groupsY = (_outputHeight + 7) / 8;
-            // cmdList.SetComputeRootSignature(...);
-            // cmdList.SetComputeRoot32BitConstants(... baseWeight, minWeight, velocityScale ...);
-            cmdList.Dispatch(groupsX, groupsY, 1);
+            _computePipeline.Execute(cmdList, TSRComputePassId.TemporalAccumulate,
+                _outputWidth, _outputHeight, in _rootConstants,
+                _bindings.Build(new[] { current, history, motionVectors, depth, prevDepth }, output));
 
             cmdList.TransitionTo(output, RHIResourceState.ShaderResource);
         }
@@ -675,23 +730,26 @@ namespace YamaEngine.Rendering
         /// 亏格修复: 检测运动矢量和深度失效区域, 使用双边滤波空间重建。
         /// </summary>
         private void FixDisocclusion(RHICommandList cmdList, RHITexture color,
-            RHITexture motionVectors, RHITexture depth, RHITexture prevDepth)
+            RHITexture motionVectors, RHITexture depth, RHITexture prevDepth,
+            RHITexture varianceBuffer)
         {
             cmdList.TransitionTo(color, RHIResourceState.UnorderedAccess);
+            cmdList.TransitionTo(varianceBuffer, RHIResourceState.UnorderedAccess);
             cmdList.TransitionTo(motionVectors, RHIResourceState.NonPixelShaderResource);
             cmdList.TransitionTo(depth, RHIResourceState.NonPixelShaderResource);
             cmdList.TransitionTo(prevDepth, RHIResourceState.NonPixelShaderResource);
 
-            int groupsX = (_outputWidth + 7) / 8;
-            int groupsY = (_outputHeight + 7) / 8;
+            // Pass 1: 检测失效区域 (运动矢量过大或深度差过大)，写入方差/掩码缓冲。
+            _computePipeline.Execute(cmdList, TSRComputePassId.DisocclusionDetect,
+                _outputWidth, _outputHeight, in _rootConstants,
+                _bindings.Build(new[] { motionVectors, depth, prevDepth }, varianceBuffer));
 
-            // Pass 1: 检测失效区域 (运动矢量过大或深度差过大)
-            // cmdList.Dispatch(groupsX, groupsY, 1);
+            cmdList.TransitionTo(varianceBuffer, RHIResourceState.NonPixelShaderResource);
 
-            // Pass 2: 双边滤波空间重建失效区域
-            int radius = _config.DisocclusionFilterRadius;
-            // cmdList.SetComputeRoot32BitConstants(... radius, ...);
-            cmdList.Dispatch(groupsX, groupsY, 1);
+            // Pass 2: 双边滤波空间重建失效区域 (掩码作为第 4 个 SRV，半径走根常量)。
+            _computePipeline.Execute(cmdList, TSRComputePassId.DisocclusionBilateralFix,
+                _outputWidth, _outputHeight, in _rootConstants,
+                _bindings.Build(new[] { motionVectors, depth, prevDepth, varianceBuffer }, color));
 
             cmdList.TransitionTo(color, RHIResourceState.ShaderResource);
         }
@@ -702,11 +760,9 @@ namespace YamaEngine.Rendering
             cmdList.TransitionTo(input, RHIResourceState.NonPixelShaderResource);
             cmdList.TransitionTo(output, RHIResourceState.UnorderedAccess);
 
-            int groupsX = (_outputWidth + 7) / 8;
-            int groupsY = (_outputHeight + 7) / 8;
-            // cmdList.SetComputeRootSignature(...);
-            // cmdList.SetComputeRoot32BitConstants(... sharpenAmount, radius ...);
-            cmdList.Dispatch(groupsX, groupsY, 1);
+            _computePipeline.Execute(cmdList, TSRComputePassId.Sharpen,
+                _outputWidth, _outputHeight, in _rootConstants,
+                _bindings.Build(new[] { input }, output));
 
             cmdList.TransitionTo(output, RHIResourceState.ShaderResource);
         }
@@ -717,10 +773,9 @@ namespace YamaEngine.Rendering
             cmdList.TransitionTo(input, RHIResourceState.NonPixelShaderResource);
             cmdList.TransitionTo(output, RHIResourceState.UnorderedAccess);
 
-            int groupsX = (_outputWidth + 7) / 8;
-            int groupsY = (_outputHeight + 7) / 8;
-            // cmdList.SetComputeRootSignature(...);
-            cmdList.Dispatch(groupsX, groupsY, 1);
+            _computePipeline.Execute(cmdList, TSRComputePassId.OutputFinal,
+                _outputWidth, _outputHeight, in _rootConstants,
+                _bindings.Build(new[] { input }, output));
 
             cmdList.TransitionTo(output, RHIResourceState.ShaderResource);
         }
@@ -864,6 +919,7 @@ namespace YamaEngine.Rendering
             _varianceBuffer?.Dispose();
             _sharpenBuffer?.Dispose();
             _constantsCB?.Dispose();
+            _computePipeline.Dispose();
             GC.SuppressFinalize(this);
         }
     }
