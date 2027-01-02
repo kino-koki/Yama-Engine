@@ -452,6 +452,8 @@ namespace YamaEngine.Rendering
         private RHITexture? _voxelNormal;
         private RHITexture? _voxelRadiance;
         private RHIBuffer? _voxelCounter;
+        private ProbeFieldCpuVoxelVolume? _cpuVolume;
+        private Vector3 _origin;
 
         /// <summary>体素分辨率 (每轴)。</summary>
         public int Resolution { get; }
@@ -460,7 +462,34 @@ namespace YamaEngine.Rendering
         /// <summary>体素大小。</summary>
         public float VoxelSize => (Extent * 2) / Resolution;
         /// <summary>场景原点。</summary>
-        public Vector3 Origin { get; set; }
+        public Vector3 Origin
+        {
+            get => _origin;
+            set
+            {
+                _origin = value;
+                if (_cpuVolume != null) _cpuVolume.Origin = value;
+            }
+        }
+
+        /// <summary>CPU 侧可回归体素体积的分辨率（受 MaxCpuResolution 限制，不是 GPU 3D 纹理副本）。</summary>
+        public int CpuResolution => Math.Min(Resolution, ProbeFieldCpuVoxelVolume.MaxCpuResolution);
+
+        /// <summary>已创建的 CPU 体素体积；未创建时为 null（不触发懒分配）。</summary>
+        public ProbeFieldCpuVoxelVolume? CpuVolumeIfCreated => _cpuVolume;
+
+        /// <summary>CPU 侧体素体积（懒创建，与 RHI 路径并存）。</summary>
+        public ProbeFieldCpuVoxelVolume CpuVolume
+        {
+            get
+            {
+                if (_cpuVolume == null)
+                {
+                    _cpuVolume = new ProbeFieldCpuVoxelVolume(CpuResolution, Extent) { Origin = _origin };
+                }
+                return _cpuVolume;
+            }
+        }
 
         /// <summary>构造体素场景。</summary>
         public ProbeFieldVoxelScene(int resolution, float extent)
@@ -502,26 +531,30 @@ namespace YamaEngine.Rendering
             cmdList.TransitionTo(_voxelNormal!, RHIResourceState.NonPixelShaderResource);
         }
 
-        /// <summary>锥体追踪: 沿反射方向进行锥体步进采样体素辐射度 (镜面 GI)。</summary>
-        public Vector3 ConeTrace(in Vector3 origin, in Vector3 direction, float tanHalfAngle, float maxDist)
+        /// <summary>
+        /// CPU 侧保守体素化 + 直接光照注入 + mip chain 重建。
+        /// 真实几何来自 ProbeFieldCpuMeshInstance 的 EditableMesh，不伪造体素。
+        /// </summary>
+        public ProbeFieldCpuVoxelVolume VoxelizeCpu(
+            IReadOnlyList<ProbeFieldCpuMeshInstance>? meshes,
+            Vector3 lightDirection, Vector3 lightColor, Vector3 skyColor, float ambient = 0.15f)
         {
-            // CPU 侧占位: 实际由 GPU 着色器在 3D 纹理上步进完成
-            // 此处提供数学框架说明
-            Vector3 accum = Vector3.Zero;
-            float weight = 0;
-            float dist = VoxelSize * 0.5f;
-            while (dist < maxDist)
-            {
-                float radius = dist * tanHalfAngle;
-                float lod = MathF.Max(0, MathF.Log2(radius / VoxelSize));
-                // 采样 _voxelRadiance 在 (origin + dir*dist) 处, mip = lod
-                // accum += sample * (1 - weight);
-                weight += 0.1f;
-                if (weight >= 1.0f) break;
-                dist += radius * 1.5f;
-            }
-            return accum;
+            var volume = CpuVolume;
+            volume.Origin = _origin;
+            volume.Voxelize(meshes);
+            volume.InjectDirectLighting(lightDirection, lightColor, skyColor, ambient);
+            return volume;
         }
+
+        /// <summary>锥体追踪: 沿反射方向进行锥体步进采样 CPU 体素 mip chain 辐射度 (镜面 GI)。</summary>
+        public Vector3 ConeTrace(in Vector3 origin, in Vector3 direction, float tanHalfAngle, float maxDist)
+            => _cpuVolume?.ConeTrace(origin, direction, tanHalfAngle, maxDist) ?? Vector3.Zero;
+
+        /// <summary>CPU 侧漫反射 GI 汇聚（法线半球多锥 + 反照率加权）。</summary>
+        public Vector3 GatherCpuDiffuseGI(in Vector3 surfacePos, in Vector3 normal,
+            int sampleCount = 8, float maxDist = 0f, float tanHalfAngle = 0.577f)
+            => _cpuVolume?.GatherDiffuseGI(surfacePos, normal, sampleCount, maxDist, tanHalfAngle)
+               ?? Vector3.Zero;
 
         /// <summary>释放。</summary>
         public void Dispose()
@@ -957,6 +990,8 @@ namespace YamaEngine.Rendering
         public ProbeFieldSurfaceCache? SurfaceCache => _surfaceCache;
         /// <summary>体素场景。</summary>
         public ProbeFieldVoxelScene? VoxelScene => _voxelScene;
+        /// <summary>CPU 侧可回归体素体积；尚未执行 CPU 体素化时为 null。</summary>
+        public ProbeFieldCpuVoxelVolume? CpuVoxelVolume => _voxelScene?.CpuVolumeIfCreated;
         /// <summary>稀疏体素八叉树。</summary>
         public ProbeFieldSparseVoxelOctree? SparseVoxelOctree => _sparseVoxelOctree;
         /// <summary>HiZ 光线追踪加速器。</summary>
@@ -1084,6 +1119,30 @@ namespace YamaEngine.Rendering
             Initialize();
             Resize(width, height);
         }
+
+        /// <summary>
+        /// CPU 侧体素 GI 生产入口：用真实 EditableMesh 保守体素化、注入直接光照，
+        /// 并重建 mip chain。光源/天空/环境项取自当前 GISettings，不伪造体素。
+        /// 与 Update 中的 RHI 体素化路径并存，不占用 RHICommandList。
+        /// </summary>
+        public ProbeFieldCpuVoxelVolume? VoxelizeCpuGeometry(
+            IReadOnlyList<ProbeFieldCpuMeshInstance>? meshes, Vector3 lightDirection)
+        {
+            if (_voxelScene == null) return null;
+            var sky = _settings.SkyLightColor * _settings.SkyLightIntensity;
+            var light = sky * 2f + Vector3.One * 0.5f;
+            return _voxelScene.VoxelizeCpu(meshes, lightDirection, light, sky,
+                _settings.AmbientMultiplier);
+        }
+
+        /// <summary>CPU 侧漫反射 GI 查询（法线半球多锥 + 反照率加权）。</summary>
+        public Vector3 SampleCpuGI(in Vector3 surfacePos, in Vector3 normal, int sampleCount = 8)
+            => _voxelScene?.GatherCpuDiffuseGI(surfacePos, normal, sampleCount) ?? Vector3.Zero;
+
+        /// <summary>CPU 侧镜面锥体追踪查询。</summary>
+        public Vector3 TraceCpuCone(in Vector3 origin, in Vector3 direction,
+            float tanHalfAngle, float maxDist)
+            => _voxelScene?.ConeTrace(origin, direction, tanHalfAngle, maxDist) ?? Vector3.Zero;
 
         /// <summary>Probe-field GI 渲染入口（框架封装，默认最小实现）。</summary>
         public void Render(RHICommandList cmdList, RHITexture sceneColor, RHITexture normalMap,

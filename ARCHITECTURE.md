@@ -73,7 +73,7 @@ yama引擎采用分层架构，从底层 RHI 到上层编辑器。**全部托管
 | TSR | 时序超分辨率 |
 | FoliageRenderingSystem | 植被渲染 |
 
-> **注意**：Rendering 编译通过（0 错误）；基础渲染闭环（彩色三角形）已真机出图。高级特性中 ReSTIR / SVGF / PathTracer 为 L3 主循环接线、MicroCluster 已落地 CPU 剔除 + GPU pass 录制，**尚缺的是 L4 GPU command-list 级集成、真机高级光照出图与帧时间基线**，而非"GPU 从未实测"。ProbeField 等仍为算法原型。
+> **注意**：Rendering 编译通过（0 错误）；基础渲染闭环（彩色三角形）已真机出图。高级特性中 ReSTIR / SVGF / PathTracer 为 L3 主循环接线、MicroCluster 已落地 CPU 剔除 + GPU pass 录制，**尚缺的是 L4 GPU command-list 级集成、真机高级光照出图与帧时间基线**，而非"GPU 从未实测"。高级光照的 CPU 帧源已落地为 `SceneCpuGBufferFrameSource`（软件 G-Buffer 光栅化逐帧喂入 ReSTIR → SVGF）；ProbeField 的 CPU 体素 GI 已落地为完整算法模块（`ProbeFieldCpuVoxelScene.cs`：保守体素化 / 直接光照注入 / mip chain / 三线性采样 / 锥体追踪 / 漫反射 GI 汇聚），不再是空壳锥追踪。**ProbeField 的 SSGI、Surface Cache、HWRT、Probe Grid 等 RHI/GPU 依赖子系统仍为编排级原型**；CPU 软件光栅化与 CPU 体素 GI 都不等于 GPU 出图或帧时间基线。
 
 ### 物理系统 (Physics · 82 文件)
 

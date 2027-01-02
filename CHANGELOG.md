@@ -5,6 +5,53 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（2）：ProbeField CPU 体素 GI 完整算法模块（2027-01-02）
+
+- **问题（原型缺口）**：`ProbeFieldVoxelScene.ConeTrace` 原本只有 RHI 3D 纹理句柄，
+  CPU 侧是一段「数学框架说明」：累加器恒为 0、`weight` 每步 +0.1、从不采样任何体素，
+  注释直接写「实际由 GPU 着色器在 3D 纹理上步进完成」——**声明支持锥体追踪，
+  实际没有任何可追踪的体素数据**。`ARCHITECTURE.md` 也只笼统写「ProbeField 等仍为算法原型」。
+- **新增模块** `YamaEngine/Rendering/ProbeFieldCpuVoxelScene.cs`（523 行）：
+  - `ProbeFieldCpuMeshInstance`（EditableMesh + 世界矩阵 + 反照率）、
+    `ProbeFieldCpuVoxelStats` 可观察诊断、`ProbeFieldCpuVoxelVolume` 完整 CPU 体积
+    （反照率 / 法线 / 辐射度 / 占据度 + mip chain）。分辨率受
+    `MaxCpuResolution=48` 上限保护，不按 GPU 的 128³ 分配托管数组。
+  - **真实保守体素化**：枚举三角形 AABB 覆盖的体素，用「体素中心到三角形平面距离
+    ≤ 体素半对角」+「投影点重心坐标在保守容差内」判定相交，累加面反照率与法线；
+    重复覆盖取平均并归一法线。不做任何合成体素。
+  - **真实辐射度来源**：`InjectDirectLighting` 逐占据体素算 `albedo * (N·L*light
+    + sky*skyUp + ambient)`；`SetRadianceAt` 供上层把真实光照结果写入指定体素。
+    未注入时所有追踪结果严格为 0。
+  - **真实 mip chain**：2×2×2 箱式滤波逐级生成（辐射度与占据度同步平均），
+    `Math.Log2(radius / VoxelSize)` 选 lod，mip 内三线性 + 相邻 mip 线性插值，
+    体素坐标按 `scale = mipRes / Res` 精确映射；边界 clamp-to-edge。
+  - **真实锥体追踪**：`radius = dist * tanHalfAngle` → lod → 采样，
+    front-to-back alpha 合成 `accum += (1-alpha)*radiance*occ`，步长随锥径增长，
+    受 `MaxConeSteps=256` 与 alpha=0.99 双重终止保护。
+  - **真实漫反射 GI**：`BuildHemisphereDirections` 黄金角螺旋余弦加权方向 +
+    多锥 `ConeTrace` 累加归一 × 该处体素反照率；`Describe()` 输出可解析诊断文本。
+- **接线**：`ProbeFieldVoxelScene` 增加 `CpuVolume` / `CpuVolumeIfCreated` /
+  `CpuResolution` / `VoxelizeCpu` / `GatherCpuDiffuseGI`，`Origin` setter 同步 CPU 体积；
+  **`ConeTrace` 由恒零占位改为委托 CPU 体积的真实追踪**。
+  `ProbeFieldGlobalIllumination` 增加 `CpuVoxelVolume`、`VoxelizeCpuGeometry`
+  （光源/天空/环境项取自 `GISettings`）、`SampleCpuGI`、`TraceCpuCone` 生产入口。
+  RHI 的 `Voxelize(RHICommandList, ...)` 与 `Update` 编排路径完全保留，两者并存。
+- **文档订正**：`ARCHITECTURE.md` 的「ProbeField 等仍为算法原型」改为精确口径——
+  CPU 帧源与 CPU 体素 GI 已落地为完整模块，SSGI / Surface Cache / HWRT / Probe Grid
+  等 RHI/GPU 依赖子系统仍是编排级原型；CPU 软件光栅化与 CPU 体素 GI 都不等于
+  GPU 出图或帧时间基线。`docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，
+  三条管线级别仍为 L3（3/3/3），`docs/GPU_VALIDATION.md` /
+  `artifacts/gpu_validation.json` 不生成。
+- **12 个纯 CPU 回归**（新增 `YamaEngine.Tests/ProbeFieldCpuVoxelSceneTests.cs`，
+  由 `XunitAdapter` 反射发现）：体积参数与坐标映射、保守体素化、直接光照注入与
+  背光下降、mip chain 能量守恒/顶层常值、三线性采样中间值、锥体追踪命中与
+  front-to-back 遮挡、锥角→lod/步数、半球方向确定性与同半球、漫反射 GI 汇聚、
+  退化与越界守卫、以及 `ProbeFieldVoxelScene` 接线端到端（128³ GPU 配置下
+  CPU 体积按 48³ 工作，`ConeTrace` / `GatherCpuDiffuseGI` 不再是恒零）。
+  本地以独立数值模拟完整复算体素化/滤波/采样/锥追踪/汇聚，逐项核对 54 条断言
+  并据此把「空方向绝对零」「锥角步数」两处断言改为符合真实边界钳制与
+  alpha 饱和行为的口径，再交云端三平台 `-warnaserror` 验证。
+
 ### 模块级深度落地：生产 CPU G-Buffer 帧源，把高级光照链从空转做成完整模块（2027-01-01）
 
 - **问题（原型缺口）**：`AdvancedLightingFrameSource.cs` 的口径明写「生产环境目前
@@ -421,7 +468,8 @@
   据可判定面加固：分配阈值 1MB → **2MB**（给反射 Invoke / ArrayPool 预热 /
   `SHA256.HashData` 静态初始化留余量；旧实现在 3×2MB 与 4MB 输入下分别分配
   6MB / 4MB，阈值 2MB 仍能可靠拦下，防回退价值不减），清单格式断言改用
-  `Split(new[]{'','
+  `Split(new[]{'
+','
 '}, RemoveEmptyEntries)` 计数，不再依赖 Windows 换行与
   路径分隔符细节。重推后 `Build & Verify` 转绿。**不把这次红灯包装成一次过**。
 - **测试清单基线显式重算**（`--init-baseline`）：类 229 → 230、
