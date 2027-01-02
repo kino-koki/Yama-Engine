@@ -4,12 +4,12 @@
 
 - 布局表纹理 / 图声明资源 / 绑定引用：**14 / 16 / 14**
 - 同名共享 14，布局侧专有 0，图声明侧专有 2
-- Pass 配对 9/9，实际差异 **14** 条，契约登记 14 条
+- Pass 配对 9/9，实际差异 **13** 条，契约登记 13 条
 - 未登记 0 / 陈旧 0 / 格式漂移 0 / 孤儿 0 / 分区漂移 0
 
 ## 按类别
 
-- ReadOnlyInBinding: 4
+- ReadOnlyInBinding: 3
 - ReadOnlyInGraph: 4
 - WriteOnlyInBinding: 4
 - WriteOnlyInGraph: 2
@@ -29,7 +29,6 @@
 | Deferred Lighting | ReadOnlyInGraph | ShadowAtlas | 图声明光照读取阴影图集；绑定表当前 5 个 SRV 中无阴影输入，属未收敛的逻辑依赖。 |
 | Forward Pass | WriteOnlyInBinding | DepthBuffer | 前向 Pass 的 DSV 被计入写集合（OM 绑定口径）；图声明只把深度列为读，不写。 |
 | Translucency | WriteOnlyInBinding | DepthBuffer | 半透明 Pass 同样把只读 DSV 计入写集合；图声明不写深度。 |
-| UI Composite | ReadOnlyInBinding | Translucency_Output | UI 合成命令侧把半透明输出作为 SRV；图声明读的是最终 LDR。 |
 | UI Composite | ReadOnlyInGraph | SceneColor_LDR | 图声明 UI 读 LDR 后写后台缓冲；命令侧把 LDR 作为 RTV 写入。 |
 | UI Composite | WriteOnlyInBinding | SceneColor_LDR | UI 命令侧写 LDR 作为最终颜色目标；图声明把 BackBuffer 作为写目标。 |
 | UI Composite | WriteOnlyInGraph | BackBuffer | BackBuffer 是图侧导入的外部呈现目标，布局表不分配；命令侧写到 SceneColor_LDR。 |

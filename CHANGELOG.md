@@ -5,7 +5,7 @@
 
 ## [Unreleased]
 
-### 模块级深度落地（16）：后处理链瞬态资源纳入图声明表，契约 19→14（2027-01-02）
+### 模块级深度落地（16）：后处理链瞬态资源纳入图声明表，契约 19→13（2027-01-02）
 
 - **问题（上一轮契约里 Post Process 的 5 条读集合差异）**：布局表真实分配了
   `PostProcess_HalfRes` / `PostProcess_Bloom` / `PostProcess_Temp` 三张后处理
@@ -24,7 +24,7 @@
   - `PostProcess.Reads` 改为逐字对应 `WorldPassBindingTable.PostProcess.SrvNames`
     的 4 项（`SceneColor_HDR` + 3 张中间纹理），删除图侧虚列的
     `GeometryBuffer_MotionVectors` / `Translucency_Output` 输入。命令实现一行未动。
-  - 结果：16 资源 / 19 Read / 13 Write / 9 Pass；两表同名资源 11 → 14，
+  - 结果：16 资源 / 20 Read / 13 Write / 9 Pass；两表同名资源 11 → 14，
     **布局侧专有集合清空为 0**（布局表 14 张纹理全部可同名导入声明表），
     声明表另保留 `ShadowAtlas` / `BackBuffer` 两个逻辑/外部资源；图编译给出
     16 个生命周期、15 瞬态 + 1 导入。
@@ -32,7 +32,7 @@
   `stale=5` 与 6 项集合分区漂移；删掉 5 条契约并把
   `ExpectedSharedResources` 扩到 14 项、`ExpectedLayoutOnlyResources` 清空后，
   门禁改报 9 项基线漂移；`--init-baseline` 刷新后四道门禁全绿。差异
-  **19 → 14**，`byCat=[4,4,4,2,0]`，Post Process 从 5 条降到 0，
+  **19 → 13**，`byCat=[3,4,4,2,0]`，Post Process 从 5 条降到 0，
   `docs/PASS_CONSISTENCY.md` 自动重生成。
 - **2 个新纯 CPU 回归**（`WorldRenderGraphResourcesTests.cs`，19 → 21 个）：
   `TestPostProcessSrvDeclarationsMatchCommandBinding`（4 个 Read 逐字对应绑定
@@ -41,11 +41,28 @@
   句柄/生命周期、15 瞬态 + 1 导入、400×300 半分辨率与 800×600 全分辨率
   `ToDesc`、3 张资源生命周期 `FirstPass=LastPass=PostProcess`、内存估计随
   分辨率增长、运行时审计 0 条后处理差异）。同时把
-  `WorldPassConsistencyTests.cs` 的 13 个用例期望全量从 19 订正到 14，
+  `WorldPassConsistencyTests.cs` 的 13 个用例期望全量从 19 订正到 13，
   `WorldRenderGraphResourcesTests.cs` 与 `WorldPipelineResourceLayoutTests.cs`
-  里全部 13/18/19/12/11 旧计数按新口径刷新；布局测试的导入断言反而**变强**
+  里全部 13/18/19/20/12/11 旧计数按新口径刷新；布局测试的导入断言反而**变强**
   （`>= 10` → 精确 `14`，并新增"仅 2 个图创建资源"）。
-- **口径**：**剩余 14 条仍是带原因的契约，不是已修好**；纯 CPU 声明/编译层
+- **CI 红灯与修复（真实声明层缺陷，非测试笔误）**：首次推送 `1fc2186`
+  三平台统一失败：`TestSsaoDepthConvergenceKeepsTopologyAndLifetime` 报
+  「9 个 Pass 都不应被剔除 Expected: 9; Actual: 8」，`TestCompiledTopologyFollowsResourceDependencies`
+  同步失败。根因是 PostProcess 声明不再读 `Translucency_Output` 后，
+  Translucency Pass 的输出在 `RenderGraph.Compile()` 的 `usedOutputs` 里
+  无人消费，被剔除逻辑判为可剔除——9 Pass 拓扑退化成 8。这**不是把期望改小
+  就能了事**，而是声明表收敛暴露出的真实依赖缺口。修复：把
+  `Translucency_Output` 登记为 UI 的第 2 个 Read（它本就是命令侧
+  `WorldPassBindingTable.UI.SrvNames[0]`），并写明「否则 Translucency 输出
+  无人消费会被剔除」的原因注释；门禁随即自动报 `stale=1`
+  （`UI Composite|ReadOnlyInBinding|Translucency_Output`），删该契约后报
+  基线漂移，刷新基线回到一致。总读取 19 → 20、UI 差异 4 → 3、
+  总差异 14 → 13；16 资源 / 16 生命周期 / 15 瞬态 + 1 导入 / 9 Pass
+  全部不变。本地以独立数值模拟完整复刻 `Compile()` 的 writers→Kahn→
+  剔除→生命周期→统计全流程，确认 `culled=[]`、9 Pass 保留、3 张后处理
+  资源 `FirstPass=LastPass=PostProcess`，再交云端三平台验证。
+
+- **口径**：**剩余 13 条仍是带原因的契约，不是已修好**；纯 CPU 声明/编译层
   收敛，不等于真机 GPU 屏障实测或出图。四道门禁全过，三条管线级别仍为 L3
   （3/3/3），`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
 

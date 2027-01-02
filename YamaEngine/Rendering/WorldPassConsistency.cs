@@ -107,7 +107,7 @@ namespace YamaEngine.Rendering
             "BackBuffer", "ShadowAtlas"
         };
 
-        /// <summary>全部已知差异（14 条），每条带原因；收敛一条即须删除一条并刷新基线。</summary>
+        /// <summary>全部已知差异（13 条），每条带原因；收敛一条即须删除一条并刷新基线。</summary>
         public static readonly WorldPassConsistencyContractEntry[] Entries =
         {
             E("Z-Prepass", WorldPassConsistencyCategory.ReadOnlyInBinding, "DepthBuffer_ZPre",
@@ -130,8 +130,6 @@ namespace YamaEngine.Rendering
               "前向 Pass 的 DSV 被计入写集合（OM 绑定口径）；图声明只把深度列为读，不写。"),
             E("Translucency", WorldPassConsistencyCategory.WriteOnlyInBinding, "DepthBuffer",
               "半透明 Pass 同样把只读 DSV 计入写集合；图声明不写深度。"),
-            E("UI Composite", WorldPassConsistencyCategory.ReadOnlyInBinding, "Translucency_Output",
-              "UI 合成命令侧把半透明输出作为 SRV；图声明读的是最终 LDR。"),
             E("UI Composite", WorldPassConsistencyCategory.ReadOnlyInGraph, "SceneColor_LDR",
               "图声明 UI 读 LDR 后写后台缓冲；命令侧把 LDR 作为 RTV 写入。"),
             E("UI Composite", WorldPassConsistencyCategory.WriteOnlyInBinding, "SceneColor_LDR",

@@ -254,11 +254,14 @@ namespace YamaEngine.Rendering
                 },
                 Writes = new[] { W(SceneColorLdr) }
             },
-            // 读取 SceneColor_LDR；写入 BackBuffer（副作用）
+            // 读取 SceneColor_LDR 与 Translucency_Output；写入 BackBuffer（副作用）。
+            // Translucency_Output 是命令侧 UI Composite 的真实 SRV（SrvNames[0]），
+            // 必须在此登记为读者，否则后处理声明收敛后 Translucency Pass 的输出
+            // 无人消费、会被 RenderGraph 剔除，9 Pass 拓扑退化成 8 Pass。
             new()
             {
                 Pass = RenderPass.UI, Name = "UI",
-                Reads = new[] { R(SceneColorLdr) },
+                Reads = new[] { R(SceneColorLdr), R(TranslucencyOutput) },
                 Writes = new[] { W(BackBuffer) },
                 HasSideEffects = true
             }
