@@ -1338,28 +1338,13 @@ namespace YamaEngine.AI
 
         private void BuildPolyNeighbors()
         {
-            // 用边匹配找邻居。共享一条边(顶点对相反顺序)的两个多边形互为邻居。
-            var edgeMap = new Dictionary<long, int>();
-            for (int i = 0; i < _polys.Count; i++)
-            {
-                var p = _polys[i];
-                for (int j = 0; j < p.VertexIndices.Length; j++)
-                {
-                    int a = p.VertexIndices[j];
-                    int b = p.VertexIndices[(j + 1) % p.VertexIndices.Length];
-                    long key = EdgeKey(a, b);
-                    long revKey = EdgeKey(b, a);
-                    if (edgeMap.TryGetValue(revKey, out int other))
-                    {
-                        // 找到邻居
-                        // 简化处理：只存第一个邻居
-                    }
-                    edgeMap[key] = i;
-                }
-            }
+            // 真实边匹配：轮廓顶点是各自独立的（未焊接），因此除了共享顶点索引的
+            // 反向有序边，还要靠量化坐标的几何边匹配；写回 Neighbors 与 NeighborPoly。
+            var positions = new Vector3[_polyVerts.Count];
+            for (int i = 0; i < _polyVerts.Count; i++) positions[i] = _polyVerts[i].Position;
+            NavMeshTileRebuilder.BuildNeighborTopology(positions, _polys,
+                Math.Max(_settings.VoxelSize * 0.25f, 1e-4f));
         }
-
-        private long EdgeKey(int a, int b) => ((long)Math.Min(a, b) << 32) | (uint)Math.Max(a, b);
 
         // --------------------------------------------------------------------
         //  步骤 9: 细节网格
@@ -1614,9 +1599,10 @@ namespace YamaEngine.AI
         /// 局部重建某块区域。动态障碍物挪动后调用这个比重烘全场景快得多。
         /// 注意：tile 边界处的邻居关系需要特殊处理，不然会出现断路。
         /// </summary>
-        public void RebuildTile(GeneratedNavMesh nav, NavMeshBuildGeometry geom, int tileX, int tileZ)
+        public NavMeshTileRebuildResult RebuildTile(GeneratedNavMesh nav, NavMeshBuildGeometry geom,
+            int tileX, int tileZ)
         {
-            // 切出 tile 对应的几何体
+            // 切出 tile 对应的几何体（真实 XZ AABB 裁剪，而非重心粗筛）
             float tileSize = nav.HashGridSize * nav.CellSize;
             Vector3 tmin = nav.BoundsMin + new Vector3(tileX * tileSize, 0, tileZ * tileSize);
             Vector3 tmax = tmin + new Vector3(tileSize, nav.BoundsMax.Y - nav.BoundsMin.Y, tileSize);
@@ -1624,47 +1610,13 @@ namespace YamaEngine.AI
             // 重新生成
             var subGen = new NavMeshGenerator { Settings = _settings };
             var subNav = subGen.Build(tileGeom, _settings);
-            // TODO: 把 subNav 合并回 nav，处理跨 tile 邻居
+            // 真实合并回 nav：剔除旧多边形 / 焊接顶点 / 合并细节网格 / 跨 tile 邻居重连
+            return NavMeshTileRebuilder.ReplaceTile(nav, subNav, tileX, tileZ);
         }
 
-        private NavMeshBuildGeometry ClipGeometry(NavMeshBuildGeometry geom, Vector3 min, Vector3 max)
-        {
-            // 粗暴实现：只保留 AABB 内的三角形
-            var newVerts = new List<Vector3>();
-            var newTris = new List<int>();
-            var newAreas = new List<byte>();
-            var remap = new Dictionary<int, int>();
-            for (int t = 0; t < geom.Triangles.Length; t += 3)
-            {
-                var v0 = geom.Vertices[geom.Triangles[t]];
-                var v1 = geom.Vertices[geom.Triangles[t + 1]];
-                var v2 = geom.Vertices[geom.Triangles[t + 2]];
-                var c = (v0 + v1 + v2) / 3f;
-                if (c.X < min.X || c.X > max.X || c.Z < min.Z || c.Z > max.Z) continue;
-                int i0 = GetOrAddVert(remap, newVerts, geom.Triangles[t]);
-                int i1 = GetOrAddVert(remap, newVerts, geom.Triangles[t + 1]);
-                int i2 = GetOrAddVert(remap, newVerts, geom.Triangles[t + 2]);
-                newTris.Add(i0); newTris.Add(i1); newTris.Add(i2);
-                newAreas.Add(geom.TriangleAreas != null && geom.TriangleAreas.Length > t / 3 ? geom.TriangleAreas[t / 3] : (byte)1);
-            }
-            return new NavMeshBuildGeometry
-            {
-                Vertices = newVerts.ToArray(),
-                Triangles = newTris.ToArray(),
-                TriangleAreas = newAreas.ToArray()
-            };
-        }
-
-        private int GetOrAddVert(Dictionary<int, int> remap, List<Vector3> verts, int oldIdx)
-        {
-            if (remap.TryGetValue(oldIdx, out int ni)) return ni;
-            verts.Add(verts.Count > oldIdx ? verts[oldIdx] : Vector3.Zero);
-            // 这里有个 bug 风险：verts[oldIdx] 用错了 list，得用原 geom 的顶点
-            // 修正：传进来的是原几何体的顶点索引，得从外面拿
-            int newIdx = verts.Count - 1;
-            remap[oldIdx] = newIdx;
-            return newIdx;
-        }
+        /// <summary>真实 tile AABB 裁剪（委托给 NavMeshTileRebuilder，避免重心粗筛丢边界三角形）。</summary>
+        private static NavMeshBuildGeometry ClipGeometry(NavMeshBuildGeometry geom, Vector3 min, Vector3 max)
+            => NavMeshTileRebuilder.ClipGeometryToTile(geom, min, max);
 
         /// <summary>把生成结果序列化成字节流，存盘用。</summary>
         public byte[] Serialize(GeneratedNavMesh nav)

@@ -5,6 +5,54 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（6）：NavMesh 局部 tile 重建与跨 tile 邻居重连（2027-01-02）
+
+- **问题（原型缺口）**：`NavMeshGenerator.RebuildTile` 声明「动态障碍物挪动后
+  局部重建某块区域，tile 边界处的邻居关系需要特殊处理，不然会出现断路」，
+  但核心是 `// TODO: 把 subNav 合并回 nav，处理跨 tile 邻居`——调用后 nav
+  完全不变。配套三处也是原型：`ClipGeometry` 只保留「三角形重心在 AABB 内」
+  的三角形（跨 tile 边界的几何整块丢失，且越界顶点被原样带入）；其专用的
+  `GetOrAddVert(Dictionary, List, int oldIdx)` 从目标 List 按原索引取顶点，
+  注释自己写着「这里有个 bug 风险」；`BuildPolyNeighbors` 的边匹配分支是空的
+  （「简化处理：只存第一个邻居」），没有写回任何 `Neighbors` / `NeighborPoly`。
+- **新增模块** `YamaEngine/AI/NavMeshTileRebuild.cs`（548 行）：
+  - `ClipGeometryToTile`：对 XZ 矩形四半平面做真实 **Sutherland-Hodgman 裁剪**，
+    沿边线性插值 X/Y/Z，输出多边形扇形三角化，退化三角形跳过，
+    量化焊接顶点并保留每个原三角形的 `TriangleAreas`；跨边界三角形被切到
+    边界而不是丢弃（这正是「tile 边界断路」的根因）。
+  - `VertexWelder`：量化坐标哈希 + **3×3×3 邻桶查找**，避免量化边界抖动漏焊；
+    `ReplaceTile` 用它把 subNav 顶点焊接到 nav 已有顶点或追加，保证幂等不累积顶点。
+  - `BuildNeighborTopology`：先按「共享顶点索引的**反向有序边**」匹配（同 tile
+    内部），再对残余边按量化端点坐标做**几何边匹配**（跨 tile 边界处顶点索引
+    不同但坐标一致），写回 `Neighbors`（与边一一对应）与 `NeighborPoly`。
+  - `ReplaceTile`：按 `HashKey(PolyCenter)` 剔除 tile 内旧多边形、重映射保留
+    索引，合并顶点 / 多边形 / 细节顶点 / 细节三角形（索引偏移）/
+    `DetailMeshRanges`（poly key 与 Start 双重重映射），重建邻居拓扑与
+    `SpatialHash`；`NavMeshTileRebuildStats` 提供可观察诊断（剔/留/增、
+    焊接/新增顶点、细节数、边统计、跨分界连接数、焊接容差、`Describe()`）。
+- **接线**（`NavMeshGenerator.cs`）：`RebuildTile` 改为返回
+  `NavMeshTileRebuildResult`，真实走「裁剪 → `Build` → `ReplaceTile`」；
+  `ClipGeometry` 委托给 `ClipGeometryToTile` 并删除有 bug 的 `GetOrAddVert`
+  重载（`BuildDetailMesh` 内同名的局部函数保留）；`BuildPolyNeighbors`
+  改为调用 `BuildNeighborTopology(positions, _polys, VoxelSize*0.25)`，
+  因轮廓顶点各自独立，主要靠量化几何边匹配生效。
+- **17 个纯 CPU 回归**（新增 `YamaEngine.Tests/NavMeshTileRebuildTests.cs`，
+  由 `XunitAdapter` 反射发现）：跨边界裁剪与 area 保留、裁剪交点 Y 插值
+  （t=0.5→y=3）、完全在内/在外与 Z 半平面、顶点焊接与非法输入守卫、
+  索引反向边匹配（8 边/1 连接/6 边界）、量化几何边匹配（索引失败时兜底）、
+  孤立多边形不产生虚假连接、基本合并（剔 1/留 1/增 1/焊 4/顶点仍 6）、
+  **真实跨 tile 重连**、边界偏差时改由几何匹配重连、细节网格偏移与范围重映射、
+  **幂等**（重复重建不累积顶点/多边形）、空 nav / 空 subNav / 不存在的 tile、
+  守卫与诊断自洽、`RebuildTile` 端到端接线、`Build()` 产出的网格带真实邻接数组、
+  合并后 `SampleHeight` 与序列化往返仍可用。
+  本地以独立数值模拟完整复算裁剪、焊接、两路边匹配、合并、幂等与细节偏移，
+  46 项核对中 1 项暴露测试自身边索引笔误（共享边是第 1 条而非第 2 条），
+  订正断言后逐项核对通过，才交云端三平台 `-warnaserror` 验证。
+- **文档**：`ARCHITECTURE.md` 补记本轮落地；`docs/PIPELINE_WIRING.md` 经
+  `--gate` 核对无变化，三条管线级别仍为 L3（3/3/3），
+  `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+  本模块纯 CPU，不涉及 GPU 回读、真机出图或帧时间基线。
+
 ### 模块级深度落地（5）：TSR 增强七段流程做成完整 CPU 管线（2027-01-02）
 
 - **问题（原型缺口）**：`TemporalSuperResolutionEnhanced.cs` 里已有一批真实 CPU
