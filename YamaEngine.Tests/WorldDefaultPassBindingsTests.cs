@@ -7,8 +7,11 @@
 // 全部纯 CPU 确定性, 使用 RHI 替身设备与命令列表, 不触碰 GPU、不使用 Sleep。
 using System;
 using System.Collections.Generic;
+using System.Numerics;
 using YamaEngine.Rendering;
 using YamaEngine.RHI;
+// RHI 与 Rendering 各有一个 RenderPassStats，本回归统一用管线口径。
+using RenderPassStats = YamaEngine.Rendering.RenderPassStats;
 using static YamaEngine.Tests.TestHelpers;
 
 namespace YamaEngine.Tests;

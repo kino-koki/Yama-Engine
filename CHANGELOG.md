@@ -54,6 +54,15 @@
   `SetPassExecutor` 覆盖、诊断文本与未初始化/Dispose 守卫。
   本地以独立数值模拟复算声明表规模、资源表交叉引用、每 pass 命令事件数与
   全部诊断计数，89 项全过，再交云端三平台 `-warnaserror` 验证。
+- **CI 红灯与修复（如实登记，不包装成一次过）**：首次推送 `ad20076` 三平台
+  同时编译失败：`WorldDefaultPassBindingsTests.cs` 漏了 `using System.Numerics`
+  （`Vector4` 无法解析，连带 `ClearRenderTargetView` / `OMSetBlendFactor` 两个
+  override 签名不匹配），且 `YamaEngine.RHI.RenderPassStats` 与
+  `YamaEngine.Rendering.RenderPassStats` 同名导致 CS0104 歧义。修复补
+  `using System.Numerics` 与 `using RenderPassStats = YamaEngine.Rendering.RenderPassStats`
+  别名；同时把 `WorldPassResourceView` 三个 `TryGet*` 的 `out x!` 写法改成
+  稳妥块体并抑制可空流警告，避免 `-warnaserror` 下再出问题。不放宽任何断言、
+  不改门禁。
 - **口径**：这是 CPU 侧命令编排与状态管理；compute `Dispatch` 是真实命令提交
   但执行结果不由本层伪造，**不等于 GPU 出图或帧时间基线**。
   `docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，三条管线级别仍为

@@ -336,11 +336,23 @@ namespace YamaEngine.Rendering
         }
 
         public bool TryGetPso(string name, out RHIPipelineState pso)
-            => _psos.TryGetValue(name, out pso!);
+        {
+            if (_psos.TryGetValue(name, out var found)) { pso = found!; return true; }
+            pso = null!;
+            return false;
+        }
         public bool TryGetRootSignature(string name, out RHIRootSignature root)
-            => _roots.TryGetValue(name, out root!);
+        {
+            if (_roots.TryGetValue(name, out var found)) { root = found!; return true; }
+            root = null!;
+            return false;
+        }
         public bool TryGetTexture(string name, out RHITexture tex)
-            => _textures.TryGetValue(name, out tex!);
+        {
+            if (_textures.TryGetValue(name, out var found)) { tex = found!; return true; }
+            tex = null!;
+            return false;
+        }
         public bool TryGetRtv(string name, out RHIDescriptorHandle h) => _rtv.TryGetValue(name, out h);
         public bool TryGetDsv(string name, out RHIDescriptorHandle h) => _dsv.TryGetValue(name, out h);
         public bool TryGetSrv(string name, out RHIDescriptorHandle h) => _srv.TryGetValue(name, out h);
