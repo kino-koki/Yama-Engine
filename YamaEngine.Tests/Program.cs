@@ -2083,6 +2083,12 @@ try
     RunNavMesh("NavMeshPolyRefPacking", () => NavMeshQueryTests.TestPolyRefPacking());
     RunNavMesh("NavMeshDetailFlatHeight", () => ImporterDepthTests.TestNavMeshDetailMeshSampleHeight());
     RunNavMesh("NavMeshDetailSlopeInterp", () => ImporterDepthTests.TestNavMeshDetailMeshSlopeInterpolation());
+    RunNavMesh("NavMeshHeightfieldOverlappingSpansMerge", () => HeightfieldSpanMergeTests.TestOverlappingSpansMerge());
+    RunNavMesh("NavMeshHeightfieldAdjacentSpansMerge", () => HeightfieldSpanMergeTests.TestAdjacentSpansMerge());
+    RunNavMesh("NavMeshHeightfieldDifferentAreaStaySeparate", () => HeightfieldSpanMergeTests.TestDifferentAreaSpansStaySeparate());
+    RunNavMesh("NavMeshHeightfieldSeparatedSpansNotMerged", () => HeightfieldSpanMergeTests.TestSeparatedSpansNotMerged());
+    RunNavMesh("NavMeshHeightfieldChainMergeAndOrdering", () => HeightfieldSpanMergeTests.TestChainMergeAndOrdering());
+    RunNavMesh("NavMeshHeightfieldReversedRangeAndOutOfBounds", () => HeightfieldSpanMergeTests.TestReversedRangeAndOutOfBounds());
     Console.WriteLine($"  == NavMeshDepth: {nmPass}/{nmTotal} passed ==");
 
     // ── UE5.8 级 Utility AI + 路径平滑子系统深度验证（响应曲线/考虑因素/动作评分/漏斗算法/路径工具）──

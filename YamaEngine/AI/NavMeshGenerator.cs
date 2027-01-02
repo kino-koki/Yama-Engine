@@ -154,19 +154,51 @@ namespace YamaEngine.AI
             return idx >= 0 && idx < SurfaceHeights.Length ? SurfaceHeights[idx] : 0f;
         }
 
-        /// <summary>给指定列加一个 span，自动合并重叠部分。</summary>
+        /// <summary>给指定列加一个 span，自动合并同 area 的重叠/相邻部分。</summary>
         public void AddSpan(int x, int z, int minY, int maxY, byte area)
         {
             int idx = Index(x, z);
-            var span = new VoxelSpan(minY, maxY, area);
+            if (idx < 0 || idx >= Spans.Length) return;
+
+            // 归一到有效闭区间 [lo,hi]，反向输入不产生倒置 span。
+            int lo = Math.Max(0, minY);
+            int hi = Math.Max(0, maxY);
+            if (lo > hi) { int t = lo; lo = hi; hi = t; }
+            var span = new VoxelSpan(lo, hi, area);
+
             if (Spans[idx] == null) { Spans[idx] = span; return; }
-            // 插到链表正确位置，按 y 从低到高
+            // 插到链表正确位置，按 y 从低到高（用 uint 字段避免 int 别名溢出歧义）
             VoxelSpan? prev = null;
             VoxelSpan? cur = Spans[idx];
-            while (cur != null && cur.MinY < span.MinY) { prev = cur; cur = cur.Next; }
+            while (cur != null && cur.YMin < span.YMin) { prev = cur; cur = cur.Next; }
             if (prev == null) { span.Next = cur; Spans[idx] = span; }
             else { span.Next = cur; prev.Next = span; }
-            // TODO: 合并相邻/重叠的 span，这里先简化处理
+
+            MergeColumnSpans(idx);
+        }
+
+        /// <summary>
+        /// 单趟规范化该列 span 链：同 area 且重叠/相邻（闭区间 +1 容差，Recast rcAddSpan 语义）
+        /// 的相邻链表节点合并成一个，保持按 YMin 升序、不丢 Walkable 语义。
+        /// 合并只发生在同 area 之间，避免把不同区域类型的实心柱错误黏连。
+        /// </summary>
+        private void MergeColumnSpans(int idx)
+        {
+            VoxelSpan? cur = Spans[idx];
+            while (cur != null && cur.Next != null)
+            {
+                var next = cur.Next;
+                if (cur.Area == next.Area && (long)next.YMin <= (long)cur.YMax + 1L)
+                {
+                    if (next.YMax > cur.YMax) cur.YMax = next.YMax;
+                    cur.Next = next.Next;
+                    // 不前进 cur：新的 next 可能继续被吸收（连锁合并）
+                }
+                else
+                {
+                    cur = next;
+                }
+            }
         }
 
         public VoxelSpan? GetSpan(int x, int z) => Spans[Index(x, z)];

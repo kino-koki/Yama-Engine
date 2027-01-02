@@ -5,6 +5,33 @@
 
 ## [Unreleased]
 
+### 占位落地（3/N）：Heightfield.AddSpan 同 area span 合并（2027-01-01）
+
+- **候选筛选订正**：上一轮记录的 `YamaEditor/Controls/ViewportSceneRenderer.cs`（ShowGizmos
+  预留接口）与 `YamaEditor/Core/EditorCore.cs`（GenerateLOD / BakeLightmaps 两处 TODO）
+  经 `YamaEditor.csproj` 核对，`EnableDefaultCompileItems=false` 且只显式编入 11 个
+  `Compile Include`，这两个文件属于「Controls/ 与 Core/ 下的待迁移资产」，**不参与编译、
+  不进三平台 CI**。改它们无法被 `-warnaserror` 或 xUnit 验证，因此本轮不在其上动手，
+  改选 `YamaEngine` 项目（`AI\**\*.cs` 确在编译范围内）的真实占位。
+- **问题**：`YamaEngine/AI/NavMeshGenerator.cs` 的 `Heightfield.AddSpan(x,z,minY,maxY,area)`
+  把新 span 按 YMin 插入链表后，注释写「给指定列加一个 span，自动合并重叠部分」，
+  但紧跟着只有 `// TODO: 合并相邻/重叠的 span，这里先简化处理`——**声明承诺合并、
+  实际只插入**。体素化 `Voxelize` 逐三角形调用它，同一列的重复/相邻体素柱因此不会收敛，
+  与后续 CompactHeightfield「只保留 walkable span 并压成连续数组」的口径不符。
+- **做实**：新增 `MergeColumnSpans(idx)`，插入后单趟规范化该列链表——同 `Area`
+  且 `(long)next.YMin <= (long)cur.YMax + 1L`（闭区间 +1 容差，Recast `rcAddSpan` 语义）
+  的相邻节点合并为 `YMax = max`，并从链上摘除，连锁合并时保持 `cur` 不前进。
+  **不同 area 不黏连**（区域类型不得混），有真实间隙的也不合并；链表始终按 YMin 升序。
+  比较统一走 `VoxelSpan` 的 `uint` 字段，避开 `MinY/MaxY` 的 `int` 别名溢出歧义。
+  另外补齐 idx 越界保护与反向区间 `[lo,hi]` 归一，不改变正常调用语义。
+- **6 个纯 CPU 回归**（新增 `YamaEngine.Tests/HeightfieldSpanMergeTests.cs`，
+  经 `Program.cs` 的 `RunNavMesh` 分组登记执行）：重叠合并、相邻(+1)合并、
+  不同 area 不黏连且有序、有间隙不合并、乱序插入触发连锁合并后仍可插入不同 area、
+  反向区间归一与越界列静默忽略。全部直接遍历 `GetSpan` 链表断言区间与 area，
+  不依赖 RHI/GPU。
+- **口径**：这一步消除的是「文档承诺 vs 实现为空」的体素化实现债，与 L4 真机证据包无关；
+  `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 仍不生成。
+
 ### 占位落地（2/N）：SteeringAgent 转向角速度限制（2027-01-01）
 
 - **问题**：`YamaEngine/AI/SteeringSystem.cs` 的 `SteeringAgent.Integrate` 里，
