@@ -5,6 +5,64 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（8）：ProbeField 完整 CPU GI 帧管线 + Render 真实编排（2027-01-02）
+
+- **问题（原型缺口）**：主类已有一条 9 段 RHI 编排（`Update`：运动向量 /
+  体素化 / 表面缓存 / 探针网格 / SSGI / HWRT / SVGF / 时序累积 / 汇聚），
+  上一轮也落地了完整 CPU 体素体积；但 `ProbeFieldGlobalIllumination.Render`
+  （`HybridLightingRenderer` 每帧 new + Initialize 后调用的集成入口）是
+  `if (camera == null) return;` 之后一行「默认无操作」——**整条 GI 编排在这条
+  集成路径上从未被驱动**，CPU 体素体积也没有任何屏幕侧 GI 汇聚/去噪/时序
+  累积模块与之对接。
+- **新增模块** `YamaEngine/Rendering/ProbeFieldGlobalIllumination.Cpu.cs`（603 行，
+  `partial class` 直接复用既有公式与子系统）：
+  - `ProbeFieldCpuGatherFrame`（直接光颜色 / 世界法线 / 归一化深度 / 可选运动矢量
+    与上一帧深度 / 世界射线长度 / 命中厚度与偏置 / 间接光强度）、
+    `ProbeFieldCpuGatherResult`（输出、间接缓冲、方差、运动矢量、抖动）、
+    `ProbeFieldCpuGatherStats`（射线/命中/步数、体素汇聚与 bounce、à trous
+    迭代与 taps、裁剪/越界、平均 alpha 与方差、历史状态、`Describe()`）。
+  - **0 抖动与运动矢量**：Halton 抖动（复用主类 `Halton`）；无显式运动时由
+    `TSRMotionVectorCalculator.ReconstructWorldPos` 深度反投影 + prevViewProj
+    投影生成真实像素单位运动矢量。
+  - **1 SSGI**：`ProbeFieldCpuVoxelVolume.BuildHemisphereDirections` 余弦加权
+    半球方向（Halton 抖动绕法线旋转），世界线段投影成屏幕段后按
+    `SSGIRayStep/SSGIMaxRayLength` 逐点做真实深度测试（厚度 + 偏置），
+    命中取命中像素直接光辐射度；背向方向自然 miss，不合成命中。
+  - **2 体素 GI 多 bounce**：`volume.GatherDiffuseGI` 按 `BounceCount` 逐跳
+    增大追踪距离并按 `1/2^b` 能量权重累积；未做 CPU 体素化时严格返回零。
+  - **3 SVGF**：`SvgfIterations` 次 à trous，stepWidth `1<<i`，深度/法线/亮度
+    sigma 与 `ProbeFieldSvgfCB` 口径一致，输出逐像素亮度方差。
+  - **4 时序累积**：运动矢量重投影 + 3×3 邻域 YCoCg 剪裁剪（抑制 ghosting）+
+    **方差引导 alpha**（`TemporalAlpha/(1+4·var)`）+ 重投影位置深度差亏格判定。
+  - **5~6**：`YCoCgColorSpace.ToRGB` 还原，直接光 + 间接光×强度 +
+    `SkyLightColor×SkyLightIntensity×AmbientMultiplier` 汇聚，写入双缓冲历史并翻转。
+  - `InitializeCpuGather()` 纯 CPU 建立体素场景（不分配 RHI 资源），
+    `SetPrevViewProjection` / `HasPrevViewProjection` / `PrevViewProjection` /
+    `CpuGatherStats` / `CpuGatherHistory` / `RenderFrameDiagnostics` 为可观察接线；
+    `BuildRenderFramePlan(Camera, w, h)` 是纯函数帧计划（可回归）。
+- **Render 接线**（主文件）：由 `Camera` 推导 `ViewMatrix` / `ProjectionMatrix` /
+  `Position`，尺寸取自真实 `RHITexture.Width/Height`，用**真实测量**的两次 Render
+  间隔作为 `deltaTime`（不写死常量），调用 `Update` 驱动 9 段 RHI 编排，
+  逐帧推进 `_renderPrevViewProj` 供下一帧重投影，并登记
+  `ProbeFieldRenderFrameStats`（帧数、尺寸、帧索引、dt、prevVP 有效性、是否已驱动）。
+  构造函数允许 CPU 回归构造不绑定物理设备（此时硬件 RT 能力视为不支持），
+  但不得调用需要物理设备的 Initialize/Resize/Render 路径。
+- **15 个纯 CPU 回归**（新增 `YamaEngine.Tests/ProbeFieldCpuGatherTests.cs`）：
+  Camera 帧计划与 prevVP 登记、初始诊断与守卫、**空层时输出精确等于直接光 + 环境项**、
+  环境项随设置线性变化、SSGI 射线/命中/步数自洽、间接光强度线性缩放、
+  à trous 迭代与 `iterations×w×h×9` taps 精确计数与非负方差、质量预设影响真实阶段、
+  时序收敛与 ping-pong 翻转、邻域裁剪抑制 ghosting、深度亏格使 alpha 归零、
+  显式运动矢量与越界回退、深度重投影运动矢量解析值（-0.05×W）、
+  **体素 GI 层接线**（未体素化不伪造 / 不同实例不共享 / bounce 计数精确）、
+  SSGI+体素+SVGF+时序+汇聚两帧闭环。
+  本地以独立数值模拟完整复算半球方向、屏幕深度命中（256 射线 / 192 命中 /
+  2184 步）、运动矢量解析值、间接光强度线性、ghost 裁剪、时序 alpha 与深度亏格、
+  à trous taps、质量预设，22 项全过，再交云端三平台 `-warnaserror` 验证。
+- **口径**：这是 CPU 确定性参考管线 + RHI 编排接线，**不等于 GPU compute 回读、
+  屏障插入或真机出图**。`docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，
+  三条管线级别仍为 L3（3/3/3），
+  `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+
 ### 模块级深度落地（7）：RenderGraph Pass 真实资源读写声明（2027-01-02）
 
 - **问题（原型缺口）**：`WorldRenderPipeline.RegisterPassResources` 为 9 个 Pass

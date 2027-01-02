@@ -945,7 +945,7 @@ namespace YamaEngine.Rendering
     ///   6. 时空去噪 (SVGF + TAA 重投影)
     ///   7. 最终汇聚合成到光照缓冲
     /// </summary>
-    public sealed class ProbeFieldGlobalIllumination : IDisposable
+    public sealed partial class ProbeFieldGlobalIllumination : IDisposable
     {
         private readonly RHIDevice _device;
         private readonly ProbeFieldGISettings _settings;
@@ -1012,7 +1012,9 @@ namespace YamaEngine.Rendering
         {
             _device = device;
             _settings = settings ?? new ProbeFieldGISettings();
-            HardwareRTSupported = device.SupportsRayTracing;
+            // CPU 侧编译/回归构造允许不绑定物理设备；此时硬件 RT 能力视为不支持，
+            // 且不得调用 Initialize/Resize/Render 等需要物理设备的路径。
+            HardwareRTSupported = device?.SupportsRayTracing ?? false;
         }
 
         /// <summary>初始化所有 GI 子系统与 GPU 资源。</summary>
@@ -1144,12 +1146,47 @@ namespace YamaEngine.Rendering
             float tanHalfAngle, float maxDist)
             => _voxelScene?.ConeTrace(origin, direction, tanHalfAngle, maxDist) ?? Vector3.Zero;
 
-        /// <summary>Probe-field GI 渲染入口（框架封装，默认最小实现）。</summary>
+        /// <summary>
+        /// Probe-field GI 渲染入口（集成框架封装）：由 Camera 推导真实 view/proj，
+        /// 用真实上一帧 ViewProj 调用 <see cref="Update"/> 驱动 9 段 GI 编排，
+        /// 并逐帧推进上一帧矩阵与帧诊断。不再是「默认无操作」。
+        /// </summary>
         public void Render(RHICommandList cmdList, RHITexture sceneColor, RHITexture normalMap,
             RHITexture depthMap, LightingSettings settings, Camera? camera = null)
         {
             if (camera == null) return;
-            // 默认无操作：集成框架已由调用方按需扩展
+
+            int width = Math.Max(1, sceneColor?.Width > 0 ? sceneColor.Width : _ssgiResult?.Width ?? 0);
+            int height = Math.Max(1, normalMap?.Height > 0 ? normalMap.Height : _ssgiResult?.Height ?? 0);
+            var plan = BuildRenderFramePlan(camera.Value, width, height);
+
+            // 真实测量两次 Render 之间的帧间隔（不写死常量），首帧为 0。
+            float deltaTime;
+            if (_renderFrameTimer.IsRunning)
+            {
+                deltaTime = (float)_renderFrameTimer.Elapsed.TotalSeconds;
+                _renderFrameTimer.Restart();
+            }
+            else
+            {
+                deltaTime = 0f;
+                _renderFrameTimer.Start();
+            }
+
+            Update(cmdList, plan.View, plan.Projection, plan.PrevViewProjection,
+                plan.CameraPosition, plan.Width, plan.Height, deltaTime);
+
+            // 逐帧推进真实上一帧矩阵，供下一帧运动向量与时序重投影使用。
+            _renderPrevViewProj = plan.ViewProjection;
+            _renderPrevViewProjValid = true;
+
+            _renderFrameStats.Frames++;
+            _renderFrameStats.Width = plan.Width;
+            _renderFrameStats.Height = plan.Height;
+            _renderFrameStats.FrameIndex = _frameIndex;
+            _renderFrameStats.DeltaTimeMs = deltaTime * 1000f;
+            _renderFrameStats.HadPrevViewProjection = plan.HadPrevViewProjection;
+            _renderFrameStats.OrchestrationDriven = true;
         }
 
         /// <summary>重建屏幕尺寸资源。</summary>
