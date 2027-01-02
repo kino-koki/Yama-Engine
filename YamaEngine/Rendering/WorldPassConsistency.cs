@@ -101,32 +101,18 @@ namespace YamaEngine.Rendering
         };
         /// <summary>仅布局表/绑定侧存在的瞬态资源（3 张后处理缓冲已纳入声明表，现为空）。</summary>
         public static readonly string[] ExpectedLayoutOnlyResources = Array.Empty<string>();
-        /// <summary>仅图声明侧存在的逻辑/外部资源。</summary>
-        public static readonly string[] ExpectedGraphOnlyResources =
-        {
-            "BackBuffer", "ShadowAtlas"
-        };
+        /// <summary>仅图声明侧存在的逻辑/外部资源（两个历史图侧资源退场后为空）。</summary>
+        public static readonly string[] ExpectedGraphOnlyResources = Array.Empty<string>();
 
-        /// <summary>全部已知差异（8 条），每条带原因；收敛一条即须删除一条并刷新基线。</summary>
+        /// <summary>
+        /// 已知差异契约：第五轮收敛后三表（布局纹理规格 / Pass 命令接线 /
+        /// RenderGraph Read-Write 声明）完全统一，差异为 **0 条**。
+        /// 契约机制本身完整保留：任何新漂移都会被审计判为未登记差异、
+        /// 被 pass_consistency_gate 判为基线漂移而拦下；若确实需要接受某条
+        /// 差异，必须在此显式登记原因并刷新基线，不允许静默放过。
+        /// </summary>
         public static readonly WorldPassConsistencyContractEntry[] Entries =
-        {
-            E("Shadow Map", WorldPassConsistencyCategory.WriteOnlyInGraph, "ShadowAtlas",
-              "ShadowAtlas 是图侧逻辑阴影图集（2048² 固定尺寸），布局表未分配，命令侧以 DepthBuffer_ZPre 复用替代。"),
-            E("GeometryBuffer", WorldPassConsistencyCategory.ReadOnlyInGraph, "DepthBuffer_ZPre",
-              "图声明 GBuffer 读 ZPrepass 深度做早期深度复用；命令侧只绑定主深度 DSV，未绑定该 SRV。"),
-            E("Deferred Lighting", WorldPassConsistencyCategory.ReadOnlyInBinding, "DepthBuffer",
-              "延迟光照把主深度作为第 4 个 SRV；图声明未列该输入。"),
-            E("Deferred Lighting", WorldPassConsistencyCategory.ReadOnlyInGraph, "GeometryBuffer_MotionVectors",
-              "图声明为运动模糊/时序累积预留运动矢量输入；绑定表 5 个 SRV 已用满根签名表，暂未绑定。"),
-            E("Deferred Lighting", WorldPassConsistencyCategory.ReadOnlyInGraph, "ShadowAtlas",
-              "图声明光照读取阴影图集；绑定表当前 5 个 SRV 中无阴影输入，属未收敛的逻辑依赖。"),
-            E("UI Composite", WorldPassConsistencyCategory.ReadOnlyInGraph, "SceneColor_LDR",
-              "图声明 UI 读 LDR 后写后台缓冲；命令侧把 LDR 作为 RTV 写入。"),
-            E("UI Composite", WorldPassConsistencyCategory.WriteOnlyInBinding, "SceneColor_LDR",
-              "UI 命令侧写 LDR 作为最终颜色目标；图声明把 BackBuffer 作为写目标。"),
-            E("UI Composite", WorldPassConsistencyCategory.WriteOnlyInGraph, "BackBuffer",
-              "BackBuffer 是图侧导入的外部呈现目标，布局表不分配；命令侧写到 SceneColor_LDR。"),
-        };
+            Array.Empty<WorldPassConsistencyContractEntry>();
 
         /// <summary>自检：键唯一、类别合法、原因非空。</summary>
         public static bool Validate(out string error)

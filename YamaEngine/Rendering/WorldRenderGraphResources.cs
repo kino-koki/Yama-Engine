@@ -120,6 +120,10 @@ namespace YamaEngine.Rendering
         public const string TranslucencyOutput = "Translucency_Output";
         public const string SceneColorHdr = "SceneColor_HDR";
         public const string SceneColorLdr = "SceneColor_LDR";
+        // 图侧历史逻辑资源名，保留常量供诊断/回归对照；它们已从 Resources 退场：
+        // ShadowAtlas 由 CascadeShadowMapRenderer 自身的 CSM_ShadowAtlas 承载，
+        // 命令侧级联阴影复用 ZPrepass 深度 PSO/DSV；BackBuffer 由
+        // RenderGraph.SetBackBuffer 独立导入，命令侧 UI Composite 实际写 SceneColor_LDR。
         public const string ShadowAtlas = "ShadowAtlas";
         public const string BackBuffer = "BackBuffer";
 
@@ -131,11 +135,12 @@ namespace YamaEngine.Rendering
         private const RenderGraphResourceFlags DepthRT =
             RenderGraphResourceFlags.DepthStencil | RenderGraphResourceFlags.ShaderResource |
             RenderGraphResourceFlags.RenderTarget;
-        private const RenderGraphResourceFlags BackBufferFlags =
-            RenderGraphResourceFlags.Imported | RenderGraphResourceFlags.RenderTarget |
-            RenderGraphResourceFlags.ShaderResource;
 
-        /// <summary>全部资源规格（声明顺序即 CreateResource 顺序，确定性）。</summary>
+        /// <summary>
+        /// 全部资源规格（声明顺序即 CreateResource 顺序，确定性）。
+        /// 第五轮收敛后与 WorldPipelineResourceLayout.Textures 的 14 张纹理逐名逐格式一致：
+        /// 声明表不再虚构布局表根本不分配、命令侧也从未绑定的 ShadowAtlas / BackBuffer。
+        /// </summary>
         public static readonly RenderGraphResourceSlot[] Resources =
         {
             new() { Name = GeometryBufferAlbedo,       Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT },
@@ -155,11 +160,7 @@ namespace YamaEngine.Rendering
             new() { Name = PostProcessTemp,            Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT },
             new() { Name = TranslucencyOutput,         Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT },
             new() { Name = SceneColorHdr,              Format = RHIFormat.R16G16B16A16_Float, Flags = ColorRT },
-            new() { Name = SceneColorLdr,              Format = RHIFormat.R8G8B8A8_UNorm,    Flags = ColorRT },
-            new() { Name = ShadowAtlas,                Format = RHIFormat.D32_Float,          Flags = DepthRT,
-                    FixedSize = true, FixedWidth = 2048, FixedHeight = 2048 },
-            new() { Name = BackBuffer,                 Format = RHIFormat.B8G8R8A8_UNorm_SRGB,
-                    Flags = BackBufferFlags, Imported = true }
+            new() { Name = SceneColorLdr,              Format = RHIFormat.R8G8B8A8_UNorm,    Flags = ColorRT }
         };
 
         private static RenderGraphAccessDeclaration R(string name,
@@ -181,26 +182,20 @@ namespace YamaEngine.Rendering
                 Reads = new[] { R(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilRead) },
                 Writes = new[] { W(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilWrite) }
             },
-            // 写入 Shadow Atlas；读取并复用场景深度（级联阴影复用 ZPrepass 深度 PSO/DSV）。
+            // 读取并复用场景深度（级联阴影复用 ZPrepass 深度 PSO/DSV）：
+            // 命令侧 Shadow Map 的 DsvName 就是 DepthBuffer_ZPre，图声明不再虚构
+            // 布局表未分配的 ShadowAtlas 写入。
             new()
             {
                 Pass = RenderPass.ShadowMap, Name = "ShadowMap",
                 Reads = new[] { R(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilRead) },
-                Writes = new[]
-                {
-                    W(ShadowAtlas, RenderGraphResourceAccess.DepthStencilWrite),
-                    W(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilWrite)
-                }
+                Writes = new[] { W(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilWrite) }
             },
-            // 读取 DepthBuffer_ZPre（可选）与主深度 DSV；写入 4 张 GBuffer + DepthBuffer
+            // 读取主深度 DSV；写入 4 张 GBuffer + DepthBuffer
             new()
             {
                 Pass = RenderPass.GeometryBuffer, Name = "GeometryBuffer",
-                Reads = new[]
-                {
-                    R(DepthBufferZPre, RenderGraphResourceAccess.DepthStencilRead),
-                    R(DepthBuffer, RenderGraphResourceAccess.DepthStencilRead)
-                },
+                Reads = new[] { R(DepthBuffer, RenderGraphResourceAccess.DepthStencilRead) },
                 Writes = new[]
                 {
                     W(GeometryBufferAlbedo), W(GeometryBufferNormal),
@@ -220,15 +215,15 @@ namespace YamaEngine.Rendering
                 // UnorderedAccess 而非 RenderTarget 推导（与 RenderGraphPass.Write 默认值一致）。
                 Writes = new[] { W(SsaoOutput, RenderGraphResourceAccess.ShaderWrite) }
             },
-            // 读取 GeometryBuffer_*, SSAO_Output, Shadow Maps；写入 Lighting_Output
+            // 读取命令侧绑定的 5 个真实 SRV（含深度重建用的主深度）；
+            // 写入 Lighting_Output。图声明不再虚列 MotionVectors / ShadowAtlas 输入。
             new()
             {
                 Pass = RenderPass.LightResolve, Name = "LightResolve",
                 Reads = new[]
                 {
                     R(GeometryBufferAlbedo), R(GeometryBufferNormal),
-                    R(GeometryBufferSpecular), R(GeometryBufferMotion),
-                    R(SsaoOutput), R(ShadowAtlas)
+                    R(GeometryBufferSpecular), R(DepthBuffer), R(SsaoOutput)
                 },
                 // 同样是 compute UAV 写，确保图编译屏障与命令侧 UnorderedAccess 一致。
                 Writes = new[] { W(LightingOutput, RenderGraphResourceAccess.ShaderWrite) }
@@ -273,15 +268,16 @@ namespace YamaEngine.Rendering
                 },
                 Writes = new[] { W(SceneColorLdr) }
             },
-            // 读取 SceneColor_LDR 与 Translucency_Output；写入 BackBuffer（副作用）。
-            // Translucency_Output 是命令侧 UI Composite 的真实 SRV（SrvNames[0]），
-            // 必须在此登记为读者，否则后处理声明收敛后 Translucency Pass 的输出
-            // 无人消费、会被 RenderGraph 剔除，9 Pass 拓扑退化成 8 Pass。
+            // 读取 Translucency_Output、写入 SceneColor_LDR（副作用）：逐字对应
+            // 命令侧 UI Composite 的 SrvNames[0] / RtvNames[0]。
+            // Translucency_Output 作为读者必须登记，否则 Translucency Pass 输出
+            // 无人消费、会被剔除；UI 与 PostProcess 共同写 SceneColor_LDR 时，
+            // 由 Compile 的 WAW 顺序保持保证后处理先于 UI 合成。
             new()
             {
                 Pass = RenderPass.UI, Name = "UI",
-                Reads = new[] { R(SceneColorLdr), R(TranslucencyOutput) },
-                Writes = new[] { W(BackBuffer) },
+                Reads = new[] { R(TranslucencyOutput) },
+                Writes = new[] { W(SceneColorLdr) },
                 HasSideEffects = true
             }
         };

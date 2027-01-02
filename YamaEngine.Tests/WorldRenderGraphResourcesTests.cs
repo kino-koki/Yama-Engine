@@ -67,10 +67,10 @@ public static class WorldRenderGraphResourcesTests
         AssertTrue(WorldRenderGraphResourceTable.Validate(out string err), "声明表应自洽: " + err);
         AssertEqual("", err, "自洽时不应有错误信息。");
         var c = WorldRenderGraphResourceTable.Count();
-        AssertEqual(16, c.Resources, "应声明 16 个资源。");
+        AssertEqual(14, c.Resources, "应声明 14 个资源。");
         AssertEqual(9, c.Passes, "应声明 9 个 Pass。");
-        AssertEqual(22, c.Reads, "总读取声明应为 22 条。");
-        AssertEqual(16, c.Writes, "总写入声明应为 16 条。");
+        AssertEqual(19, c.Reads, "总读取声明应为 19 条。");
+        AssertEqual(15, c.Writes, "总写入声明应为 15 条。");
 
         var names = new HashSet<string>(StringComparer.Ordinal);
         foreach (var r in WorldRenderGraphResourceTable.Resources)
@@ -78,8 +78,15 @@ public static class WorldRenderGraphResourcesTests
             AssertTrue(names.Add(r.Name), "资源名不应重复。");
             AssertTrue(!string.IsNullOrEmpty(r.Name), "资源名不应为空。");
         }
-        AssertTrue(names.Contains(WorldRenderGraphResourceTable.BackBuffer), "应声明后台缓冲。");
-        AssertTrue(names.Contains(WorldRenderGraphResourceTable.ShadowAtlas), "应声明阴影图集。");
+        // 终局收敛：两个图侧逻辑资源退场，声明表与布局表 14 张纹理逐名一致。
+        AssertTrue(!names.Contains(WorldRenderGraphResourceTable.BackBuffer),
+            "BackBuffer 由 RenderGraph.SetBackBuffer 独立导入，不应在声明表虚构。");
+        AssertTrue(!names.Contains(WorldRenderGraphResourceTable.ShadowAtlas),
+            "ShadowAtlas 由 CSM 渲染器自身承载，不应在声明表虚构。");
+        var layoutNames = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var t in WorldPipelineResourceLayout.Textures) layoutNames.Add(t.Name);
+        AssertEqual(layoutNames.Count, names.Count, "声明表资源数应与布局表一致。");
+        AssertTrue(names.SetEquals(layoutNames), "声明表与布局表的资源名集合应完全一致。");
     }
 
     /// <summary>每条声明都能按 Pass 查到，别名与枚举值等价。</summary>
@@ -97,22 +104,30 @@ public static class WorldRenderGraphResourcesTests
             "表中没有的 Pass 应返回 null。");
         var ui = WorldRenderGraphResourceTable.Find(RenderPass.UI)!;
         AssertTrue(ui.HasSideEffects, "UI pass 应标记为副作用。");
-        AssertEqual(2, ui.Reads.Length, "UI 应读取 2 个资源。");
+        AssertEqual(1, ui.Reads.Length, "UI 应读取 1 个资源。");
         AssertEqual(1, ui.Writes.Length, "UI 应写入 1 个资源。");
-        AssertEqual(WorldRenderGraphResourceTable.SceneColorLdr, ui.Reads[0].Resource,
-            "UI 应读取 SceneColor_LDR。");
-        AssertEqual(WorldRenderGraphResourceTable.TranslucencyOutput, ui.Reads[1].Resource,
+        AssertEqual(WorldRenderGraphResourceTable.TranslucencyOutput, ui.Reads[0].Resource,
             "UI 应读取命令侧真实 SRV Translucency_Output。");
+        AssertEqual(WorldRenderGraphResourceTable.SceneColorLdr, ui.Writes[0].Resource,
+            "UI 应写入命令侧真实 RTV SceneColor_LDR。");
     }
 
     /// <summary>尺寸策略：固定尺寸、全分辨率、半分辨率与最小 1 的守卫。</summary>
     public static void TestResourceSlotSizeResolution()
     {
-        var shadow = WorldRenderGraphResourceTable.Resources[ResourceIndex(WorldRenderGraphResourceTable.ShadowAtlas)];
-        AssertTrue(shadow.FixedSize, "阴影图集应为固定尺寸。");
-        var s = shadow.ResolveSize(800, 600);
-        AssertEqual(2048, s.Width, "阴影图集宽应为 2048。");
-        AssertEqual(2048, s.Height, "阴影图集高应为 2048。");
+        // 固定尺寸守卫：两个图侧逻辑资源退场后，声明表已无固定尺寸槽，
+        // 这里用临时槽直接验证 ResolveSize / ToDesc 的固定尺寸策略本身。
+        var fixedSlot = new RenderGraphResourceSlot
+        {
+            Name = "FixedGuard", Format = RHIFormat.D32_Float,
+            FixedSize = true, FixedWidth = 2048, FixedHeight = 2048
+        };
+        AssertTrue(fixedSlot.FixedSize, "固定尺寸槽应标记为 FixedSize。");
+        var s = fixedSlot.ResolveSize(800, 600);
+        AssertEqual(2048, s.Width, "固定尺寸槽宽应为 2048。");
+        AssertEqual(2048, s.Height, "固定尺寸槽高应为 2048。");
+        AssertEqual(2048, fixedSlot.ToDesc(320, 200).Width,
+            "固定尺寸 ToDesc 不应随渲染分辨率变化。");
 
         var albedo = WorldRenderGraphResourceTable.Resources[ResourceIndex(WorldRenderGraphResourceTable.GeometryBufferAlbedo)];
         var a = albedo.ResolveSize(800, 600);
@@ -135,14 +150,14 @@ public static class WorldRenderGraphResourcesTests
     //  2. 绑定与逐 Pass 声明
     // ══════════════════════════════════════════════════════════════
 
-    /// <summary>Bind 真实创建 13 个有效且互不相同的句柄。</summary>
+    /// <summary>Bind 真实创建 14 个有效且互不相同的句柄。</summary>
     public static void TestBindCreatesRealHandles()
     {
         var graph = new RenderGraph("BindTest");
         var binder = WorldRenderGraphResourceBinder.Bind(graph, Ctx());
-        AssertEqual(16, graph.ResourceCount, "图中应有 16 个资源描述。");
-        AssertEqual(16, binder.Handles.Count, "Binder 应有 16 个句柄。");
-        AssertEqual(16, binder.Stats.CreatedResources, "应登记 16 个创建资源。");
+        AssertEqual(14, graph.ResourceCount, "图中应有 14 个资源描述。");
+        AssertEqual(14, binder.Handles.Count, "Binder 应有 14 个句柄。");
+        AssertEqual(14, binder.Stats.CreatedResources, "应登记 14 个创建资源。");
         AssertEqual(0, binder.Stats.ImportedResources, "无外部纹理时不应登记导入。");
         AssertEqual(800, binder.Stats.RenderWidth, "应登记渲染宽度。");
         AssertEqual(600, binder.Stats.RenderHeight, "应登记渲染高度。");
@@ -153,7 +168,7 @@ public static class WorldRenderGraphResourcesTests
             long key = ((long)kv.Value.Index << 32) | (uint)kv.Value.Version;
             AssertTrue(seen.Add(key), "句柄 (Index,Version) 应互不相同。");
         }
-        AssertTrue(binder.Stats.Describe().Contains("resources=16"), "诊断文本应含资源数。");
+        AssertTrue(binder.Stats.Describe().Contains("resources=14"), "诊断文本应含资源数。");
     }
 
     /// <summary>逐 Pass 真实声明的 Read/Write 数量与表一致，副作用只出现在 UI。</summary>
@@ -170,11 +185,11 @@ public static class WorldRenderGraphResourcesTests
             AssertEqual(d.Writes.Length, writes, d.Name + " 写入声明数应一致。");
             totalReads += reads; totalWrites += writes;
         }
-        AssertEqual(22, totalReads, "累计真实读取声明数应为 22。");
-        AssertEqual(16, totalWrites, "累计真实写入声明数应为 16。");
+        AssertEqual(19, totalReads, "累计真实读取声明数应为 19。");
+        AssertEqual(15, totalWrites, "累计真实写入声明数应为 15。");
         AssertEqual(9, binder.Stats.DeclaredPasses, "应登记 9 个 Pass。");
-        AssertEqual(22, binder.Stats.DeclaredReads, "诊断应登记 22 条读取。");
-        AssertEqual(16, binder.Stats.DeclaredWrites, "诊断应登记 16 条写入。");
+        AssertEqual(19, binder.Stats.DeclaredReads, "诊断应登记 19 条读取。");
+        AssertEqual(15, binder.Stats.DeclaredWrites, "诊断应登记 15 条写入。");
         AssertEqual(1, binder.Stats.SideEffectPasses, "只应有 1 个副作用 Pass。");
         AssertEqual(0, binder.Stats.SkippedUnresolved, "不应有未解析的资源句柄。");
     }
@@ -204,21 +219,21 @@ public static class WorldRenderGraphResourcesTests
     //  3. 编译拓扑与生命周期
     // ══════════════════════════════════════════════════════════════
 
-    /// <summary>整图编译成功：9 Pass 全保留、13 生命周期、内存估计为正。</summary>
+    /// <summary>整图编译成功：9 Pass 全保留、14 生命周期、内存估计为正。</summary>
     public static void TestBuildGraphCompilesWithRealDependencies()
     {
         var (graph, binder) = WorldRenderGraphResourceBinder.BuildGraph(Ctx());
         AssertEqual(9, graph.PassCount, "应注册 9 个 Pass。");
-        AssertEqual(16, graph.ResourceCount, "应创建 16 个资源。");
+        AssertEqual(14, graph.ResourceCount, "应创建 14 个资源。");
         var result = graph.Compile();
         AssertTrue(result.Success, "编译应成功。");
         AssertTrue(result.IsValid, "编译结果应有效。");
         AssertEqual(0, result.Errors.Count, "不应有编译错误。");
         AssertEqual(9, result.Passes.Count, "9 个 Pass 都不应被剔除。");
-        AssertEqual(16, result.Lifetimes.Count, "16 个资源都应有生命周期。");
+        AssertEqual(14, result.Lifetimes.Count, "14 个资源都应有生命周期。");
         AssertTrue(result.EstimatedMemoryBytes > 0, "瞬态资源内存估计应为正。");
-        AssertEqual(15, result.Stats.TransientResourceCount, "应有 15 个瞬态资源。");
-        AssertEqual(1, result.Stats.ImportedResourceCount, "应有 1 个导入标记资源（BackBuffer）。");
+        AssertEqual(14, result.Stats.TransientResourceCount, "应有 14 个瞬态资源。");
+        AssertEqual(0, result.Stats.ImportedResourceCount, "两个图侧导入资源退场后不应有导入标记资源。");
         AssertEqual(9, binder.Stats.DeclaredPasses, "Binder 应登记 9 个 Pass。");
 
         // 编译专用图不可执行，这是明确的契约而非缺陷。
@@ -247,7 +262,7 @@ public static class WorldRenderGraphResourcesTests
         AssertTrue(z < shadow, "ZPrepass 应在 ShadowMap 之前（DepthBuffer_ZPre 写后读）。");
         AssertTrue(z < gbuffer, "ZPrepass 应在 GeometryBuffer 之前。");
         AssertTrue(gbuffer < ssao, "GeometryBuffer 应在 SSAO 之前（Normal/Depth）。");
-        AssertTrue(shadow < light, "ShadowMap 应在 LightResolve 之前（ShadowAtlas）。");
+        AssertTrue(shadow < light, "ShadowMap 应在 LightResolve 之前（ZPre 深度复用链）。");
         AssertTrue(ssao < light, "SSAO 应在 LightResolve 之前（SSAO_Output）。");
         AssertTrue(light < forward, "LightResolve 应在 ForwardPass 之前（Lighting_Output）。");
         AssertTrue(forward < trans, "ForwardPass 应在 Translucency 之前（SceneColor_HDR）。");
@@ -266,17 +281,21 @@ public static class WorldRenderGraphResourcesTests
         AssertEqual(PassIndex(r, "ZPrepass"), zpre!.FirstPass, "ZPre 的首个使用 Pass 应是 ZPrepass。");
         AssertTrue(zpre.LastPass >= PassIndex(r, "GeometryBuffer"), "ZPre 应被 GeometryBuffer 读取。");
 
-        var shadow = Lifetime(r, WorldRenderGraphResourceTable.ShadowAtlas);
-        AssertEqual(PassIndex(r, "ShadowMap"), shadow!.FirstPass, "ShadowAtlas 首用应是 ShadowMap。");
-        AssertEqual(PassIndex(r, "LightResolve"), shadow.LastPass, "ShadowAtlas 末用应是 LightResolve。");
+        AssertTrue(Lifetime(r, WorldRenderGraphResourceTable.ShadowAtlas) == null,
+            "ShadowAtlas 退场后不应有生命周期。");
+        var depth = Lifetime(r, WorldRenderGraphResourceTable.DepthBuffer);
+        AssertTrue(depth != null, "主深度应有生命周期。");
+        AssertEqual(PassIndex(r, "GeometryBuffer"), depth!.FirstPass,
+            "主深度首用应是 GeometryBuffer。");
+        AssertTrue(depth.LastPass >= PassIndex(r, "LightResolve"),
+            "主深度应被延迟光照以 SRV 读取。");
 
         var ldr = Lifetime(r, WorldRenderGraphResourceTable.SceneColorLdr);
         AssertEqual(PassIndex(r, "PostProcess"), ldr!.FirstPass, "SceneColor_LDR 首用应是 PostProcess。");
         AssertEqual(PassIndex(r, "UI"), ldr.LastPass, "SceneColor_LDR 末用应是 UI。");
 
-        var back = Lifetime(r, WorldRenderGraphResourceTable.BackBuffer);
-        AssertTrue(back!.IsImported, "BackBuffer 生命周期应标记为导入。");
-        AssertEqual(PassIndex(r, "UI"), back.LastPass, "BackBuffer 末用应是 UI。");
+        AssertTrue(Lifetime(r, WorldRenderGraphResourceTable.BackBuffer) == null,
+            "BackBuffer 退场后不应有生命周期。");
 
         var normal = Lifetime(r, WorldRenderGraphResourceTable.GeometryBufferNormal);
         AssertEqual(PassIndex(r, "GeometryBuffer"), normal!.FirstPass, "Normal 首用应是 GeometryBuffer。");
@@ -315,13 +334,15 @@ public static class WorldRenderGraphResourcesTests
     public static void TestExternalTextureImport()
     {
         var graph = new RenderGraph("ImportTest");
+        // 终局声明表 14 张纹理与布局表逐名一致，任一真实资源都可作为外部导入目标；
+        // BackBuffer 由 RenderGraph.SetBackBuffer 独立导入，不走声明表 Binder。
         var external = new Dictionary<string, RHITexture>
-        { { WorldRenderGraphResourceTable.BackBuffer, new StubTexture() } };
+        { { WorldRenderGraphResourceTable.SceneColorLdr, new StubTexture() } };
         var binder = WorldRenderGraphResourceBinder.Bind(graph, Ctx(), external);
         AssertEqual(1, binder.Stats.ImportedResources, "应登记 1 个外部导入。");
-        AssertEqual(15, binder.Stats.CreatedResources, "其余 15 个仍由 RenderGraph 创建。");
-        AssertEqual(16, graph.ResourceCount, "资源总数仍为 16。");
-        var handle = binder.Handles[WorldRenderGraphResourceTable.BackBuffer];
+        AssertEqual(13, binder.Stats.CreatedResources, "其余 13 个仍由 RenderGraph 创建。");
+        AssertEqual(14, graph.ResourceCount, "资源总数仍为 14。");
+        var handle = binder.Handles[WorldRenderGraphResourceTable.SceneColorLdr];
         AssertTrue(handle.IsValid, "导入句柄应有效。");
         var (g2, b2) = WorldRenderGraphResourceBinder.BuildGraph(Ctx(), "ImportGraph", external);
         var res = g2.Compile();
@@ -359,7 +380,7 @@ public static class WorldRenderGraphResourcesTests
             var (graph, binder) = WorldRenderGraphResourceBinder.BuildGraph(Ctx(w, h));
             var res = graph.Compile();
             AssertTrue(res.IsValid, w + "x" + h + " 应能编译。");
-            AssertEqual(16, res.Lifetimes.Count, "生命周期数不应随分辨率变化。");
+            AssertEqual(14, res.Lifetimes.Count, "生命周期数不应随分辨率变化。");
             AssertEqual(w, binder.Stats.RenderWidth, "应登记真实渲染宽度。");
             AssertEqual(h, binder.Stats.RenderHeight, "应登记真实渲染高度。");
         }
@@ -392,8 +413,8 @@ public static class WorldRenderGraphResourcesTests
     public static void TestComputeUavWriteDeclarations()
     {
         var c = WorldRenderGraphResourceTable.Count();
-        AssertEqual(22, c.Reads, "总读取声明数应含 5 处 DSV 深度测试读。");
-        AssertEqual(16, c.Writes, "总写入声明数应含 3 处新增 DSV 写。");
+        AssertEqual(19, c.Reads, "总读取声明数应含 5 处 DSV 深度测试读。");
+        AssertEqual(15, c.Writes, "总写入声明数应含 5 处 DSV 写。");
 
         var ssao = WorldRenderGraphResourceTable.Find(RenderPass.SSAO)!;
         AssertEqual(1, ssao.Writes.Length, "SSAO 应写 1 个资源。");
@@ -420,11 +441,11 @@ public static class WorldRenderGraphResourcesTests
             }
         AssertEqual(2, shaderWrites, "恰好 2 个 compute UAV 写。");
         AssertEqual(8, renderTargetWrites, "8 个图形 RTV 写应保持。");
-        AssertEqual(6, depthWrites, "6 个 DSV 深度写应含双角色补登记。");
-        AssertEqual(16, shaderWrites + renderTargetWrites + depthWrites,
+        AssertEqual(5, depthWrites, "5 个 DSV 深度写应含双角色补登记。");
+        AssertEqual(15, shaderWrites + renderTargetWrites + depthWrites,
             "三类写入之和应等于总写入声明数。");
 
-        // 只有这两个输出资源允许 UAV，其余 11 个仍是 RTV/SRV/DSV 口径。
+        // 只有这两个输出资源允许 UAV，其余 12 个仍是 RTV/SRV/DSV 口径。
         int uavResources = 0;
         foreach (var r in WorldRenderGraphResourceTable.Resources)
         {
@@ -481,15 +502,15 @@ public static class WorldRenderGraphResourcesTests
         AssertTrue(r.IsConsistent, "收敛后审计仍应一致。");
         AssertEqual(0, r.GetCount(WorldPassConsistencyCategory.AccessMismatch),
             "不应再有 UAV 访问类型差异。");
-        AssertEqual(8, r.Divergences.Count, "四轮收敛后总差异应为 8 条。");
-        AssertEqual(8, r.ContractCount, "契约应同步删到 8 条。");
+        AssertEqual(0, r.Divergences.Count, "五轮收敛后总差异应为 0 条。");
+        AssertEqual(0, r.ContractCount, "契约应同步清空为 0 条。");
         AssertEqual(0, r.StaleContractEntries.Count, "不应有陈旧条目。");
         AssertEqual(0, r.UndeclaredDivergences.Count, "不应有未登记差异。");
         AssertEqual(0, r.GetCountByPass("SSAO"), "SSAO 深度输入收敛后应为 0 条差异。");
-        AssertEqual(3, r.GetCountByPass("Deferred Lighting"), "延迟光照应剩 3 条差异。");
+        AssertEqual(0, r.GetCountByPass("Deferred Lighting"), "延迟光照 3 条差异应已全部收敛。");
         AssertEqual(0, r.GetCountByPass("Post Process"), "后处理 5 条差异应已全部收敛。");
-        AssertTrue(r.Describe().Contains("byCat=[1,4,1,2,0]", StringComparison.Ordinal),
-            "诊断文本应显示收敛后的类别分布。");
+        AssertTrue(r.Describe().Contains("byCat=[0,0,0,0,0]", StringComparison.Ordinal),
+            "诊断文本应显示零差异终局的类别分布。");
         AssertTrue(r.Describe().Contains("consistent=True", StringComparison.Ordinal),
             "诊断文本应显示一致。");
     }
@@ -534,15 +555,15 @@ public static class WorldRenderGraphResourcesTests
         foreach (var a in decl.Reads)
             AssertTrue(a.Resource != WorldRenderGraphResourceTable.DepthBuffer,
                 "SSAO 不应再声明读取主深度。");
-        AssertEqual(22, WorldRenderGraphResourceTable.Count().Reads,
-            "5 处 DSV 深度测试读补登记后总读取应为 22 条。");
+        AssertEqual(19, WorldRenderGraphResourceTable.Count().Reads,
+            "终局收敛后总读取应为 19 条。");
         AssertEqual("DepthBuffer_ZPre", WorldPassBindingTable.Find(RenderPass.SSAO)!.SrvNames[0],
             "命令侧绑定未改动，作为收敛基准。");
     }
 
     /// <summary>
     /// 收敛后编译拓扑与生命周期不退化：ZPrepass 仍在 SSAO 之前，
-    /// ZPre 深度的生命周期真实覆盖到 SSAO，9 Pass / 13 资源不变。
+    /// ZPre 深度的生命周期真实覆盖到 SSAO，9 Pass / 14 资源不变。
     /// </summary>
     public static void TestSsaoDepthConvergenceKeepsTopologyAndLifetime()
     {
@@ -550,7 +571,7 @@ public static class WorldRenderGraphResourcesTests
         var res = graph.Compile();
         AssertTrue(res.IsValid && res.Success, "收敛后仍应编译成功。");
         AssertEqual(9, res.Passes.Count, "9 个 Pass 都不应被剔除。");
-        AssertEqual(16, res.Lifetimes.Count, "3 张后处理瞬态资源纳入后应为 16 个生命周期。");
+        AssertEqual(14, res.Lifetimes.Count, "终局收敛后应为 14 个生命周期。");
         AssertEqual(0, binder.Stats.SkippedUnresolved, "不应有未解析句柄。");
         AssertTrue(PassIndex(res, "ZPrepass") < PassIndex(res, "SSAO"),
             "ZPre 深度的写者仍应在 SSAO 之前。");
@@ -628,13 +649,13 @@ public static class WorldRenderGraphResourcesTests
         }
 
         var c = WorldRenderGraphResourceTable.Count();
-        AssertEqual(16, c.Resources, "图声明表应有 16 个资源。");
-        AssertEqual(22, c.Reads, "DSV 双角色补齐后总读取应为 22 条。");
-        AssertEqual(16, c.Writes, "DSV 双角色补齐后总写入应为 16 条。");
+        AssertEqual(14, c.Resources, "图声明表应有 14 个资源。");
+        AssertEqual(19, c.Reads, "终局收敛后总读取应为 19 条。");
+        AssertEqual(15, c.Writes, "终局收敛后总写入应为 15 条。");
     }
 
     /// <summary>
-    /// 3 张新增瞬态资源真实参与图编译：16 资源/生命周期、15 瞬态 + 1 导入，
+    /// 3 张新增瞬态资源真实参与图编译：14 资源/生命周期、14 瞬态 + 0 导入，
     /// 尺寸按 1/2 与全分辨率解析，生命周期覆盖 PostProcess，
     /// 运行时审计不再产生任何 Post Process 差异。
     /// </summary>
@@ -643,15 +664,15 @@ public static class WorldRenderGraphResourcesTests
         var (graph, binder) = WorldRenderGraphResourceBinder.BuildGraph(Ctx());
         var res = graph.Compile();
         AssertTrue(res.IsValid && res.Success, "纳入后处理瞬态资源后仍应编译成功。");
-        AssertEqual(16, graph.ResourceCount, "图中应有 16 个资源描述。");
-        AssertEqual(16, binder.Handles.Count, "Binder 应有 16 个句柄。");
-        AssertEqual(16, res.Lifetimes.Count, "16 个资源都应有生命周期。");
+        AssertEqual(14, graph.ResourceCount, "图中应有 14 个资源描述。");
+        AssertEqual(14, binder.Handles.Count, "Binder 应有 14 个句柄。");
+        AssertEqual(14, res.Lifetimes.Count, "14 个资源都应有生命周期。");
         AssertEqual(9, res.Passes.Count, "9 个 Pass 都不应被剔除。");
-        AssertEqual(15, res.Stats.TransientResourceCount, "应有 15 个瞬态资源。");
-        AssertEqual(1, res.Stats.ImportedResourceCount, "仍只有 BackBuffer 一个导入资源。");
+        AssertEqual(14, res.Stats.TransientResourceCount, "应有 14 个瞬态资源。");
+        AssertEqual(0, res.Stats.ImportedResourceCount, "BackBuffer 退场后不应有导入资源。");
         AssertEqual(0, binder.Stats.SkippedUnresolved, "不应有未解析句柄。");
-        AssertEqual(22, binder.Stats.DeclaredReads, "应真实声明 22 条读取。");
-        AssertEqual(16, binder.Stats.DeclaredWrites, "应真实声明 16 条写入。");
+        AssertEqual(19, binder.Stats.DeclaredReads, "应真实声明 19 条读取。");
+        AssertEqual(15, binder.Stats.DeclaredWrites, "应真实声明 15 条写入。");
 
         int pp = PassIndex(res, "PostProcess");
         var half = WorldRenderGraphResourceTable.Resources[
@@ -685,7 +706,7 @@ public static class WorldRenderGraphResourcesTests
         var audit = WorldPassConsistencyAuditor.Audit();
         AssertTrue(audit.IsConsistent, "收敛后三表审计应一致。");
         AssertEqual(0, audit.GetCountByPass("Post Process"), "后处理差异应全部收敛。");
-        AssertEqual(8, audit.Divergences.Count, "总差异应为 8 条。");
+        AssertEqual(0, audit.Divergences.Count, "终局总差异应为 0 条。");
         AssertEqual(0, audit.ResourceSetMismatches.Count, "资源集合分区应无漂移。");
         AssertEqual(14, audit.SharedResources.Count, "两表同名资源应为 14 个。");
     }

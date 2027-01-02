@@ -1,46 +1,18 @@
 {
   "layout_textures": 14,
-  "graph_resources": 16,
+  "graph_resources": 14,
   "binding_references": 14,
   "shared": 14,
   "layout_only": 0,
-  "graph_only": 2,
+  "graph_only": 0,
   "matched_passes": 9,
   "expected_passes": 9,
-  "divergences": 8,
-  "by_category": {
-    "WriteOnlyInGraph": 2,
-    "ReadOnlyInGraph": 4,
-    "ReadOnlyInBinding": 1,
-    "WriteOnlyInBinding": 1
-  },
-  "by_pass": {
-    "Shadow Map": 1,
-    "GeometryBuffer": 1,
-    "Deferred Lighting": 3,
-    "UI Composite": 3
-  },
-  "divergence_keys": [
-    "Shadow Map|WriteOnlyInGraph|ShadowAtlas",
-    "GeometryBuffer|ReadOnlyInGraph|DepthBuffer_ZPre",
-    "Deferred Lighting|ReadOnlyInBinding|DepthBuffer",
-    "Deferred Lighting|ReadOnlyInGraph|GeometryBuffer_MotionVectors",
-    "Deferred Lighting|ReadOnlyInGraph|ShadowAtlas",
-    "UI Composite|ReadOnlyInGraph|SceneColor_LDR",
-    "UI Composite|WriteOnlyInBinding|SceneColor_LDR",
-    "UI Composite|WriteOnlyInGraph|BackBuffer"
-  ],
-  "contract_entries": 8,
-  "contract_keys": [
-    "Shadow Map|WriteOnlyInGraph|ShadowAtlas",
-    "GeometryBuffer|ReadOnlyInGraph|DepthBuffer_ZPre",
-    "Deferred Lighting|ReadOnlyInBinding|DepthBuffer",
-    "Deferred Lighting|ReadOnlyInGraph|GeometryBuffer_MotionVectors",
-    "Deferred Lighting|ReadOnlyInGraph|ShadowAtlas",
-    "UI Composite|ReadOnlyInGraph|SceneColor_LDR",
-    "UI Composite|WriteOnlyInBinding|SceneColor_LDR",
-    "UI Composite|WriteOnlyInGraph|BackBuffer"
-  ],
+  "divergences": 0,
+  "by_category": {},
+  "by_pass": {},
+  "divergence_keys": [],
+  "contract_entries": 0,
+  "contract_keys": [],
   "format_mismatches": [],
   "orphans": [],
   "set_mismatches": []

@@ -89,7 +89,7 @@ public static class WorldRenderGraphMultiWriterTests
 
     /// <summary>
     /// 真实声明表里 5 处 DSV 双角色（读 + 写同一深度资源）逐项核对 access 类型，
-    /// 且合计 22 Read / 16 Write、6 个 DepthStencilWrite / 6 个 DepthStencilRead。
+    /// 且合计 19 Read / 15 Write、5 个 DepthStencilWrite / 5 个 DepthStencilRead。
     /// </summary>
     public static void TestRealDsvDualRoleDeclarations()
     {
@@ -136,24 +136,24 @@ public static class WorldRenderGraphMultiWriterTests
                 else if (a.Access == RenderGraphResourceAccess.RenderTarget) rtWrite++;
             }
         }
-        AssertEqual(6, dsRead, "应有 6 个 DSV 深度测试读（GBuffer 同时读 ZPre 与主深度）。");
-        AssertEqual(6, dsWrite, "应有 6 个 DSV 深度写。");
-        AssertEqual(16, shaderRead, "其余 16 个读取应为 ShaderRead。");
+        AssertEqual(5, dsRead, "应有 5 个 DSV 深度测试读。");
+        AssertEqual(5, dsWrite, "应有 5 个 DSV 深度写。");
+        AssertEqual(14, shaderRead, "其余 14 个读取应为 ShaderRead。");
         AssertEqual(2, shaderWrite, "2 个 compute UAV 写应保持。");
         AssertEqual(8, rtWrite, "8 个图形 RTV 写应保持。");
-        AssertEqual(22, dsRead + shaderRead, "总读取应为 22 条。");
-        AssertEqual(16, dsWrite + shaderWrite + rtWrite, "总写入应为 16 条。");
+        AssertEqual(19, dsRead + shaderRead, "总读取应为 19 条。");
+        AssertEqual(15, dsWrite + shaderWrite + rtWrite, "总写入应为 15 条。");
 
         var c = WorldRenderGraphResourceTable.Count();
-        AssertEqual(16, c.Resources, "资源数不应变化。");
+        AssertEqual(14, c.Resources, "终局资源数应为 14。");
         AssertEqual(9, c.Passes, "Pass 数不应变化。");
-        AssertEqual(22, c.Reads, "声明表读取总数应为 22。");
-        AssertEqual(16, c.Writes, "声明表写入总数应为 16。");
+        AssertEqual(19, c.Reads, "声明表读取总数应为 19。");
+        AssertEqual(15, c.Writes, "声明表写入总数应为 15。");
     }
 
     /// <summary>
-    /// 真实管线图在多写者 + DSV 双角色声明下仍编译成功：9 Pass 顺序不变、
-    /// 16 资源 / 16 生命周期 / 15 瞬态 + 1 导入、22 读 16 写，无未解析句柄。
+    /// 真实管线图在版本化依赖 + DSV 双角色声明下仍编译成功：9 Pass 全保留、
+    /// 14 资源 / 14 生命周期 / 14 瞬态 + 0 导入、19 读 15 写，无未解析句柄。
     /// </summary>
     public static void TestRealGraphTopologyWithDsvDualRoles()
     {
@@ -163,17 +163,17 @@ public static class WorldRenderGraphMultiWriterTests
         var r = graph.Compile();
         AssertTrue(r.Success && r.IsValid, "真实图应编译成功。");
         AssertEqual(9, r.Passes.Count, "9 个 Pass 都不应被剔除。");
-        AssertEqual(16, r.Lifetimes.Count, "16 个资源都应有生命周期。");
-        AssertEqual(15, r.Stats.TransientResourceCount, "应有 15 个瞬态资源。");
-        AssertEqual(1, r.Stats.ImportedResourceCount, "仍只有 1 个导入资源。");
-        AssertEqual(22, binder.Stats.DeclaredReads, "应真实声明 22 条读取。");
-        AssertEqual(16, binder.Stats.DeclaredWrites, "应真实声明 16 条写入。");
+        AssertEqual(14, r.Lifetimes.Count, "14 个资源都应有生命周期。");
+        AssertEqual(14, r.Stats.TransientResourceCount, "应有 14 个瞬态资源。");
+        AssertEqual(0, r.Stats.ImportedResourceCount, "图侧导入资源退场后应为 0。");
+        AssertEqual(19, binder.Stats.DeclaredReads, "应真实声明 19 条读取。");
+        AssertEqual(15, binder.Stats.DeclaredWrites, "应真实声明 15 条写入。");
         AssertEqual(0, binder.Stats.SkippedUnresolved, "不应有未解析句柄。");
         AssertTrue(r.EstimatedMemoryBytes > 0, "瞬态内存估计应为正。");
 
         string[] expected =
         {
-            "ZPrepass", "ShadowMap", "GeometryBuffer", "SSAO", "LightResolve",
+            "ZPrepass", "GeometryBuffer", "ShadowMap", "SSAO", "LightResolve",
             "ForwardPass", "Translucency", "PostProcess", "UI"
         };
         for (int i = 0; i < expected.Length; i++)
@@ -185,10 +185,85 @@ public static class WorldRenderGraphMultiWriterTests
             "ZPrepass 的 DSV 读应是 DepthStencilRead。");
         var audit = WorldPassConsistencyAuditor.Audit();
         AssertTrue(audit.IsConsistent, "三表审计应一致。");
-        AssertEqual(8, audit.Divergences.Count, "剩余差异应为 8 条。");
-        AssertEqual(8, audit.ContractCount, "契约应为 8 条。");
+        AssertEqual(0, audit.Divergences.Count, "终局剩余差异应为 0 条。");
+        AssertEqual(0, audit.ContractCount, "终局契约应为 0 条。");
         AssertEqual(0, audit.GetCountByPass("Z-Prepass"), "Z-Prepass 的 DSV 差异应已收敛。");
         AssertEqual(0, audit.GetCountByPass("Forward Pass"), "前向 Pass 的 DSV 差异应已收敛。");
         AssertEqual(0, audit.GetCountByPass("Translucency"), "半透明 Pass 的 DSV 差异应已收敛。");
+    }
+
+    /// <summary>
+    /// 版本化语义的核心可区分用例：A 被 P0 与 P2 写，P1 在 P2 之前读 A，
+    /// P2 又读 P1 的输出 B。旧版"读者依赖全部写者"会让 P1 依赖 P2、
+    /// P2 依赖 P1 → 环；新版里 P1 只绑定到当时最新版本（P0），
+    /// P2 写 A 与 P0 建 WAW、读 B 与 P1 建 RAW，图无环且顺序确定。
+    /// </summary>
+    public static void TestVersionedReadBindsLatestWriterNoCycle()
+    {
+        var graph = new RenderGraph("VersionedRead");
+        var a = graph.CreateResource(Tex("A"));
+        var b = graph.CreateResource(Tex("B"));
+        graph.AddPass("P0", RenderGraphPassType.Render)
+            .Write(a, RenderGraphResourceAccess.RenderTarget);
+        graph.AddPass("P1", RenderGraphPassType.Render)
+            .Read(a)
+            .Write(b, RenderGraphResourceAccess.RenderTarget);
+        graph.AddPass("P2", RenderGraphPassType.Render)
+            .Read(b)
+            .Write(a, RenderGraphResourceAccess.RenderTarget);
+        graph.AddPass("P3", RenderGraphPassType.Render)
+            .Read(a).SetHasSideEffects();
+
+        var r = graph.Compile();
+        AssertTrue(r.Success, r.Errors.Count > 0 ? r.Errors[0] : "版本化读不应形成环。");
+        AssertTrue(r.IsValid, "编译应无错误。");
+        AssertEqual(4, r.Passes.Count, "4 个 Pass 都不应被剔除。");
+        AssertEqual(0, Order(r, "P0"), "P0 应在首位。");
+        AssertEqual(1, Order(r, "P1"), "P1 应紧随 P0。");
+        AssertEqual(2, Order(r, "P2"), "P2 应在 P1 之后。");
+        AssertEqual(3, Order(r, "P3"), "P3 应读到 P2 写的最终版本。");
+        AssertEqual(2, r.Lifetimes.Count, "A/B 两张资源都应有生命周期。");
+    }
+
+    /// <summary>
+    /// 终局收敛：三张表资源名集合完全统一（14/14/14，共享 14、两侧专有 0），
+    /// 9 个 Pass 的读/写集合逐项等于命令侧绑定表，差异与契约均为 0。
+    /// 这是五轮收敛的静态契约，任何后续漂移都会被 pass_consistency_gate 拦下。
+    /// </summary>
+    public static void TestFinalThreeTableConvergence()
+    {
+        var audit = WorldPassConsistencyAuditor.Audit();
+        AssertTrue(audit.IsConsistent, "终局三表审计应一致。");
+        AssertEqual(14, audit.LayoutResourceCount, "布局表应有 14 张纹理。");
+        AssertEqual(14, audit.GraphResourceCount, "图声明表应有 14 个资源。");
+        AssertEqual(14, audit.BindingResourceCount, "绑定表应引用 14 张纹理。");
+        AssertEqual(14, audit.SharedResources.Count, "同名共享资源应为 14 个。");
+        AssertEqual(0, audit.LayoutOnlyResources.Count, "布局侧专有应为 0 个。");
+        AssertEqual(0, audit.GraphOnlyResources.Count, "图声明侧专有应为 0 个。");
+        AssertEqual(0, audit.OrphanBindingResources.Count, "不应有孤儿引用。");
+        AssertEqual(0, audit.FormatMismatches.Count, "不应有格式漂移。");
+        AssertEqual(0, audit.ResourceSetMismatches.Count, "不应有集合分区漂移。");
+        AssertEqual(0, audit.Divergences.Count, "终局差异应为 0 条。");
+        AssertEqual(0, audit.ContractCount, "终局契约应为 0 条。");
+        AssertEqual(0, WorldPassConsistencyContract.Entries.Length, "内置契约表应为空。");
+        AssertEqual(9, audit.MatchedPasses, "应配对 9 个 Pass。");
+        AssertTrue(audit.Describe().Contains("divergences=0", StringComparison.Ordinal),
+            "诊断文本应显示零差异。");
+
+        foreach (var b in WorldPassBindingTable.Passes)
+        {
+            var d = WorldRenderGraphResourceTable.Find(b.Pass)!;
+            AssertTrue(d != null, b.Name + " 应有图声明。");
+            var bread = new HashSet<string>(b.SrvNames, StringComparer.Ordinal);
+            var bwrite = new HashSet<string>(b.RtvNames, StringComparer.Ordinal);
+            if (b.DsvName != null) { bread.Add(b.DsvName); bwrite.Add(b.DsvName); }
+            if (b.UavName != null) bwrite.Add(b.UavName);
+            var gread = new HashSet<string>(StringComparer.Ordinal);
+            var gwrite = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var x in d.Reads) gread.Add(x.Resource);
+            foreach (var x in d.Writes) gwrite.Add(x.Resource);
+            AssertTrue(gread.SetEquals(bread), b.Name + " 的读集合应逐项等于命令侧绑定。");
+            AssertTrue(gwrite.SetEquals(bwrite), b.Name + " 的写集合应逐项等于命令侧绑定。");
+        }
     }
 }

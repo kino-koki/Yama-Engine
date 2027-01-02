@@ -5,6 +5,66 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（18）：资源版本化依赖 + 三表终局统一，契约 8→0（2027-01-02）
+
+- **真实实现缺陷（第四轮的"全写者依赖"仍会造环）**：`Compile()` 上一轮改成
+  "读者依赖资源的全部写者"，这在声明表虚列 `MotionVectors`/`ShadowAtlas`、
+  UI 写 `BackBuffer` 时尚可侥幸不报错。但一旦让 `LightResolve` 按命令侧真实
+  绑定读 `DepthBuffer`（ShaderRead，用于深度重建），而同一主深度又被
+  GBuffer / Forward / Translucency 以 DSV 继续写入，`ForwardPass` 会因
+  `Lighting_Output` 依赖 `LightResolve`、`LightResolve` 又依赖 `ForwardPass`
+  （作为 DepthBuffer 写者）而**形成假环**；UI 与 PostProcess 共同写
+  `SceneColor_LDR` 也会因缺少写-写顺序而可能被排乱。
+- **核心实现深化**（`RenderGraph.cs`）：把依赖推导升级为**资源版本化 +
+  WAW 顺序保持**。按 `_passes` 注册顺序单趟推进 `lastWriter`：
+  - `ShaderRead` 读 → 只依赖 `lastWriter[handle]`，即注册顺序上此刻的最新
+    版本，而不是全部写者；
+  - `DepthStencilRead` → 不建 RAW 依赖（DSV 深度测试是读-修改-写累积角色）；
+  - 任一 `Write` → 与前一写者建立 WAW 依赖（保持写者注册顺序），再推进
+    `lastWriter`；同 Pass 内先读后写，不产生自依赖。
+  依赖永远指向注册顺序更靠前的 Pass，**环在构造上不可能出现**；这也更贴近
+  真实 RenderGraph 语义（Write 产生新版本、Read 绑定当时版本）。
+- **声明表终局对齐命令侧**（`WorldRenderGraphResources.cs`）：
+  - `ShadowAtlas` / `BackBuffer` 两个图侧虚构资源从 `Resources` 退场（常量
+    保留供诊断/回归对照）：前者由 `CascadeShadowMapRenderer` 自身的
+    `CSM_ShadowAtlas` 承载、命令侧级联阴影复用 ZPrepass 深度 PSO/DSV；
+    后者由 `RenderGraph.SetBackBuffer` 独立导入、命令侧 UI 实际写
+    `SceneColor_LDR`。声明表与布局表 **14 张纹理逐名逐格式一致**。
+  - ShadowMap 删 `W(ShadowAtlas)`、GeometryBuffer 删图侧虚列的 ZPre 读；
+    `LightResolve.Reads` 改为命令侧 5 个真实 SRV（含 `DepthBuffer` 的
+    ShaderRead），删 `MotionVectors` / `ShadowAtlas`；UI 改为只读
+    `Translucency_Output`、只写 `SceneColor_LDR`。命令实现一行未动。
+  - 终局 **14 资源 / 19 Read（5 DSRead + 14 ShaderRead）/ 15 Write
+    （5 DSWrite + 8 RTV + 2 UAV）/ 9 Pass**；编译给出 14 生命周期、
+    14 瞬态 + 0 导入、拓扑
+    `ZPrepass → GeometryBuffer → ShadowMap → SSAO → LightResolve →
+    ForwardPass → Translucency → PostProcess → UI`（9 Pass 全保留）。
+- **契约机制转为纯防回退门禁**：`WorldPassConsistencyContract.Entries` 与
+  `ExpectedGraphOnlyResources` 清空为 0 条，三表差异 **8 → 0**、
+  `byCat=[0,0,0,0,0]`。机制本身完整保留：任何新漂移会被审计判为
+  `undeclared`、被 `pass_consistency_gate.py` 判为基线漂移而拦下；要接受
+  某条差异必须显式登记原因并刷新基线。第五轮闭环同样由门禁强制：改实现后
+  自动报 `stale=8` 与 2 项分区漂移 → 删 8 条契约 → 报基线漂移 →
+  `--init-baseline` → 四道全绿，`docs/PASS_CONSISTENCY.md` 自动重生成。
+- **2 个新回归**（`WorldRenderGraphMultiWriterTests.cs`，4 → 6 个）：
+  `TestVersionedReadBindsLatestWriterNoCycle` 构造"A 被 P0/P2 写、P1 在 P2
+  之前读 A、P2 又读 P1 的输出 B"——旧版全写者依赖让 P1↔P2 成环，新版
+  顺序确定为 P0→P1→P2→P3，P3 读到 P2 写的最终版本；
+  `TestFinalThreeTableConvergence` 把 14/14/14、共享 14、两侧专有 0、
+  0 差异 0 契约、以及**逐 Pass 读/写集合与命令侧绑定表逐项相等**钉成静态
+  契约。本地用独立数值模拟从实际源码复刻新版 `Compile()` 的依赖→Kahn→
+  剔除→生命周期→统计全流程，逐项核对 20 个拓扑/生命周期关系与三个最小图
+  的新旧可区分行为，再交云端三平台 `-warnaserror` + xUnit 验证。
+  同时把 `WorldPassConsistencyTests.cs` 的 13 个用例全量订正到零差异终局
+  （空契约守卫改为"空契约与内置契约等价"、"缺条目守卫"改为空集 API 与
+  多余条目守卫），`WorldRenderGraphResourcesTests.cs` 的 21 个用例、
+  `WorldPipelineResourceLayoutTests.cs` 的导入断言按 14/19/15 全量刷新；
+  两处会 NRE 的历史断言（ShadowAtlas / BackBuffer 生命周期）改为显式
+  验证"退场后无生命周期"，外部导入回归改用声明表内真实资源。
+- **口径**：三表统一是**声明/编译层**的收敛，不等于真机 GPU 屏障实测、
+  帧时间基线或出图。四道门禁全过，三条管线级别仍为 L3（3/3/3），
+  `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+
 ### 模块级深度落地（17）：RenderGraph 多写者依赖与 DSV 双角色实现，契约 13→8（2027-01-02）
 
 - **真实实现缺陷（不只是声明口径）**：`RenderGraph.Compile()` 原来只保留

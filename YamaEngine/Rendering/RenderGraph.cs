@@ -412,46 +412,39 @@ namespace YamaEngine.Rendering
             _isCompiled = true;
             var result = new RenderGraphCompilationResult();
 
-            // 1. 构建写者映射（每个资源的全部写入者，按注册顺序去重）。
-            //    旧实现只保留"最后一个写入者"，但真实管线的深度缓冲会被多个 Pass
-            //    以 DSV 复用（ZPrepass/ShadowMap 共用 DepthBuffer_ZPre，
-            //    GeometryBuffer/ForwardPass/Translucency 共用 DepthBuffer），
-            //    单写者假设会丢依赖，甚至把拓扑推成环。
-            var writers = new Dictionary<RenderGraphResourceHandle, List<RenderGraphPass>>();
-            foreach (var pass in _passes)
-            {
-                foreach (var (handle, _) in pass.ResourceWrites)
-                {
-                    if (!writers.TryGetValue(handle, out var list))
-                    {
-                        list = new List<RenderGraphPass>();
-                        writers[handle] = list;
-                    }
-                    if (!list.Contains(pass)) list.Add(pass);
-                }
-            }
-
-            // 2. 构建依赖图
+            // 1~2. 资源版本化依赖推导 + WAW 顺序保持。
+            //  真实渲染图里一次 Write 产生该资源的新版本，一次 Read 绑定到"注册
+            //  顺序上此刻的最新版本"，而不是绑定到全部写者。旧实现用全局写者表
+            //  让每个读者依赖所有写者，遇到"同一 DSV 被后续 Pass 继续写入"的管线
+            //  （ZPrepass/ShadowMap 共用 DepthBuffer_ZPre，GBuffer/Forward/
+            //  Translucency 共用 DepthBuffer）就会把后续写者拉到读者之前，形成
+            //  假环或乱序。这里按 _passes 注册顺序单趟推进 lastWriter：
+            //    * ShaderRead 读 → 依赖 lastWriter[handle]（此前最近的写者）；
+            //    * DepthStencilRead → 不建 RAW 依赖：DSV 深度测试是"读-修改-写"
+            //      的累积角色，其顺序由注册顺序与执行期状态转换决定；
+            //    * 任一 Write → 与前一写者建立 WAW 依赖（保持写者注册顺序），
+            //      随后把 lastWriter 推进到本 Pass。
+            //  同 Pass 内先处理读再处理写，因此"读自己刚写的版本"不产生自依赖。
+            //  依赖永远指向注册顺序更靠前的 Pass，环在构造上不可能出现。
             var dependencies = new Dictionary<RenderGraphPass, HashSet<RenderGraphPass>>();
             foreach (var pass in _passes)
                 dependencies[pass] = new HashSet<RenderGraphPass>();
 
+            var lastWriter = new Dictionary<RenderGraphResourceHandle, RenderGraphPass>();
             foreach (var pass in _passes)
             {
                 foreach (var (handle, access) in pass.ResourceReads)
                 {
-                    // DSV 的深度测试读是"读-修改-写"的累积角色，不构成对其它
-                    // 写者的 RAW 依赖：多个 Pass 共用同一 DSV 时若按 ShaderRead
-                    // 处理，会互相建立写者依赖并让 Kahn 排序判定为循环依赖。
-                    // 这类 Pass 的顺序由注册顺序与执行期状态转换决定。
                     if (access == RenderGraphResourceAccess.DepthStencilRead)
                         continue;
-                    if (!writers.TryGetValue(handle, out var list)) continue;
-                    foreach (var writer in list)
-                    {
-                        if (writer != pass)
-                            dependencies[pass].Add(writer);
-                    }
+                    if (lastWriter.TryGetValue(handle, out var writer) && writer != pass)
+                        dependencies[pass].Add(writer);
+                }
+                foreach (var (handle, _) in pass.ResourceWrites)
+                {
+                    if (lastWriter.TryGetValue(handle, out var prev) && prev != pass)
+                        dependencies[pass].Add(prev);
+                    lastWriter[handle] = pass;
                 }
             }
 
