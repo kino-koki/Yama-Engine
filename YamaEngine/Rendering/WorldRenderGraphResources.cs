@@ -187,11 +187,14 @@ namespace YamaEngine.Rendering
                     W(DepthBuffer, RenderGraphResourceAccess.DepthStencilWrite)
                 }
             },
-            // 读取 DepthBuffer, GeometryBuffer_Normal；compute UAV 写入 SSAO_Output
+            // 读取 DepthBuffer_ZPre, GeometryBuffer_Normal；compute UAV 写入 SSAO_Output
+            // 命令侧 WorldDefaultPassExecutor 的 SSAO SRV 是高精度 D32 ZPre 深度
+            // （WorldPassBindingTable.SSAO.SrvNames[0]），图声明必须反映真实依赖，
+            // 否则图编译的读取屏障与生命周期落在一张根本没被绑定的主深度纹理上。
             new()
             {
                 Pass = RenderPass.SSAO, Name = "SSAO",
-                Reads = new[] { R(DepthBuffer), R(GeometryBufferNormal) },
+                Reads = new[] { R(DepthBufferZPre), R(GeometryBufferNormal) },
                 // 命令侧是 ComputeRootDescriptorTable(UAV) + Dispatch，屏障须按
                 // UnorderedAccess 而非 RenderTarget 推导（与 RenderGraphPass.Write 默认值一致）。
                 Writes = new[] { W(SsaoOutput, RenderGraphResourceAccess.ShaderWrite) }

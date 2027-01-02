@@ -109,7 +109,7 @@ namespace YamaEngine.Rendering
             "BackBuffer", "ShadowAtlas"
         };
 
-        /// <summary>全部已知差异（21 条），每条带原因；收敛一条即须删除一条并刷新基线。</summary>
+        /// <summary>全部已知差异（19 条），每条带原因；收敛一条即须删除一条并刷新基线。</summary>
         public static readonly WorldPassConsistencyContractEntry[] Entries =
         {
             E("Z-Prepass", WorldPassConsistencyCategory.ReadOnlyInBinding, "DepthBuffer_ZPre",
@@ -122,10 +122,6 @@ namespace YamaEngine.Rendering
               "GBuffer 把主深度 DSV 计入读集合；图声明读的是 ZPrepass 深度，两者是不同深度资源口径。"),
             E("GeometryBuffer", WorldPassConsistencyCategory.ReadOnlyInGraph, "DepthBuffer_ZPre",
               "图声明 GBuffer 读 ZPrepass 深度做早期深度复用；命令侧只绑定主深度 DSV，未绑定该 SRV。"),
-            E("SSAO", WorldPassConsistencyCategory.ReadOnlyInBinding, "DepthBuffer_ZPre",
-              "SSAO compute 输入取 ZPrepass 深度（高精度 D32）；图声明取主深度 DepthBuffer。"),
-            E("SSAO", WorldPassConsistencyCategory.ReadOnlyInGraph, "DepthBuffer",
-              "图声明 SSAO 读取主深度；命令侧实际绑定 DepthBuffer_ZPre 作为 SRV。"),
             E("Deferred Lighting", WorldPassConsistencyCategory.ReadOnlyInBinding, "DepthBuffer",
               "延迟光照把主深度作为第 4 个 SRV；图声明未列该输入。"),
             E("Deferred Lighting", WorldPassConsistencyCategory.ReadOnlyInGraph, "GeometryBuffer_MotionVectors",

@@ -479,15 +479,88 @@ public static class WorldRenderGraphResourcesTests
         AssertTrue(r.IsConsistent, "收敛后审计仍应一致。");
         AssertEqual(0, r.GetCount(WorldPassConsistencyCategory.AccessMismatch),
             "不应再有 UAV 访问类型差异。");
-        AssertEqual(21, r.Divergences.Count, "总差异应从 23 降到 21。");
-        AssertEqual(21, r.ContractCount, "契约应同步删除 2 条已收敛条目。");
+        AssertEqual(19, r.Divergences.Count, "两轮收敛后总差异应为 19 条。");
+        AssertEqual(19, r.ContractCount, "契约应同步删到 19 条。");
         AssertEqual(0, r.StaleContractEntries.Count, "不应有陈旧条目。");
         AssertEqual(0, r.UndeclaredDivergences.Count, "不应有未登记差异。");
-        AssertEqual(2, r.GetCountByPass("SSAO"), "SSAO 应剩 2 条差异。");
+        AssertEqual(0, r.GetCountByPass("SSAO"), "SSAO 深度输入收敛后应为 0 条差异。");
         AssertEqual(3, r.GetCountByPass("Deferred Lighting"), "延迟光照应剩 3 条差异。");
-        AssertTrue(r.Describe().Contains("byCat=[8,7,4,2,0]", StringComparison.Ordinal),
-            "诊断文本应显示 AccessMismatch 归零。");
+        AssertTrue(r.Describe().Contains("byCat=[7,6,4,2,0]", StringComparison.Ordinal),
+            "诊断文本应显示收敛后的类别分布。");
         AssertTrue(r.Describe().Contains("consistent=True", StringComparison.Ordinal),
             "诊断文本应显示一致。");
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    //  5. SSAO 深度输入口径收敛（原契约里 2 条读集合差异）
+    // ══════════════════════════════════════════════════════════════
+
+    /// <summary>
+    /// 图声明的 SSAO 深度输入必须逐字等于命令侧绑定表的首个 SRV，且该资源
+    /// 在布局表/图声明表里都是 D32_Float 的 ZPre 深度、可作 SRV；
+    /// 主深度 DepthBuffer 不再被 SSAO 声明读取。
+    /// </summary>
+    public static void TestSsaoDepthInputMatchesCommandBinding()
+    {
+        var decl = WorldRenderGraphResourceTable.Find(RenderPass.SSAO)!;
+        var bind = WorldPassBindingTable.Find(RenderPass.SSAO)!;
+        AssertEqual(2, decl.Reads.Length, "SSAO 应读 2 个资源。");
+        AssertEqual(bind.SrvNames[0], decl.Reads[0].Resource,
+            "图声明的深度输入应与命令侧首个 SRV 完全一致。");
+        AssertEqual(WorldRenderGraphResourceTable.DepthBufferZPre, decl.Reads[0].Resource,
+            "SSAO 应读 ZPre 深度。");
+        AssertEqual(RenderGraphResourceAccess.ShaderRead, decl.Reads[0].Access,
+            "compute SRV 读取应为 ShaderRead（AccessToState→ShaderResource）。");
+        AssertEqual("GeometryBuffer_Normal", decl.Reads[1].Resource,
+            "法线输入不应被收敛改动影响。");
+
+        // 资源规格在两张表里都是 D32_Float 且允许 ShaderResource。
+        var graphSlot = Array.Find(WorldRenderGraphResourceTable.Resources,
+            r => r.Name == WorldRenderGraphResourceTable.DepthBufferZPre)!;
+        var layoutSlot = Array.Find(WorldPipelineResourceLayout.Textures,
+            r => r.Name == WorldRenderGraphResourceTable.DepthBufferZPre)!;
+        AssertEqual(RHIFormat.D32_Float, graphSlot.Format, "图声明 ZPre 应为 D32_Float。");
+        AssertEqual(RHIFormat.D32_Float, layoutSlot.Format, "布局表 ZPre 应为 D32_Float。");
+        AssertEqual(layoutSlot.Format, graphSlot.Format, "两表格式应一致。");
+        AssertTrue(graphSlot.Flags.HasFlag(RenderGraphResourceFlags.ShaderResource),
+            "ZPre 深度应可作 SRV 采样。");
+        AssertEqual(WorldPipelineTextureUsage.DepthStencil, layoutSlot.Usage,
+            "布局表里 ZPre 应是深度/模板用途。");
+
+        // 主深度不再出现在 SSAO 声明里；总读取数与其他 Pass 不受影响。
+        foreach (var a in decl.Reads)
+            AssertTrue(a.Resource != WorldRenderGraphResourceTable.DepthBuffer,
+                "SSAO 不应再声明读取主深度。");
+        AssertEqual(18, WorldRenderGraphResourceTable.Count().Reads,
+            "总读取声明数不应因换名变化。");
+        AssertEqual("DepthBuffer_ZPre", WorldPassBindingTable.Find(RenderPass.SSAO)!.SrvNames[0],
+            "命令侧绑定未改动，作为收敛基准。");
+    }
+
+    /// <summary>
+    /// 收敛后编译拓扑与生命周期不退化：ZPrepass 仍在 SSAO 之前，
+    /// ZPre 深度的生命周期真实覆盖到 SSAO，9 Pass / 13 资源不变。
+    /// </summary>
+    public static void TestSsaoDepthConvergenceKeepsTopologyAndLifetime()
+    {
+        var (graph, binder) = WorldRenderGraphResourceBinder.BuildGraph(Ctx());
+        var res = graph.Compile();
+        AssertTrue(res.IsValid && res.Success, "收敛后仍应编译成功。");
+        AssertEqual(9, res.Passes.Count, "9 个 Pass 都不应被剔除。");
+        AssertEqual(13, res.Lifetimes.Count, "资源数不应变化。");
+        AssertEqual(0, binder.Stats.SkippedUnresolved, "不应有未解析句柄。");
+        AssertTrue(PassIndex(res, "ZPrepass") < PassIndex(res, "SSAO"),
+            "ZPre 深度的写者仍应在 SSAO 之前。");
+        AssertTrue(PassIndex(res, "GeometryBuffer") < PassIndex(res, "SSAO"),
+            "法线写者仍应在 SSAO 之前。");
+        AssertTrue(PassIndex(res, "SSAO") < PassIndex(res, "LightResolve"),
+            "SSAO 输出仍应在延迟光照之前。");
+
+        var zpre = Lifetime(res, WorldRenderGraphResourceTable.DepthBufferZPre);
+        AssertTrue(zpre != null, "ZPre 深度应有生命周期。");
+        AssertEqual(PassIndex(res, "ZPrepass"), zpre!.FirstPass, "首用仍应是 ZPrepass。");
+        AssertTrue(zpre.LastPass >= PassIndex(res, "SSAO"),
+            "ZPre 深度生命周期应真实覆盖到 SSAO 这次读取。");
+        AssertTrue(res.EstimatedMemoryBytes > 0, "瞬态内存估计仍应为正。");
     }
 }

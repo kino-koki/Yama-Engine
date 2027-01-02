@@ -7,18 +7,17 @@
   "graph_only": 2,
   "matched_passes": 9,
   "expected_passes": 9,
-  "divergences": 21,
+  "divergences": 19,
   "by_category": {
-    "ReadOnlyInBinding": 8,
+    "ReadOnlyInBinding": 7,
     "WriteOnlyInBinding": 4,
     "WriteOnlyInGraph": 2,
-    "ReadOnlyInGraph": 7
+    "ReadOnlyInGraph": 6
   },
   "by_pass": {
     "Z-Prepass": 1,
     "Shadow Map": 2,
     "GeometryBuffer": 2,
-    "SSAO": 2,
     "Deferred Lighting": 3,
     "Forward Pass": 1,
     "Translucency": 1,
@@ -31,8 +30,6 @@
     "Shadow Map|WriteOnlyInGraph|ShadowAtlas",
     "GeometryBuffer|ReadOnlyInBinding|DepthBuffer",
     "GeometryBuffer|ReadOnlyInGraph|DepthBuffer_ZPre",
-    "SSAO|ReadOnlyInBinding|DepthBuffer_ZPre",
-    "SSAO|ReadOnlyInGraph|DepthBuffer",
     "Deferred Lighting|ReadOnlyInBinding|DepthBuffer",
     "Deferred Lighting|ReadOnlyInGraph|GeometryBuffer_MotionVectors",
     "Deferred Lighting|ReadOnlyInGraph|ShadowAtlas",
@@ -48,15 +45,13 @@
     "UI Composite|WriteOnlyInBinding|SceneColor_LDR",
     "UI Composite|WriteOnlyInGraph|BackBuffer"
   ],
-  "contract_entries": 21,
+  "contract_entries": 19,
   "contract_keys": [
     "Z-Prepass|ReadOnlyInBinding|DepthBuffer_ZPre",
     "Shadow Map|WriteOnlyInBinding|DepthBuffer_ZPre",
     "Shadow Map|WriteOnlyInGraph|ShadowAtlas",
     "GeometryBuffer|ReadOnlyInBinding|DepthBuffer",
     "GeometryBuffer|ReadOnlyInGraph|DepthBuffer_ZPre",
-    "SSAO|ReadOnlyInBinding|DepthBuffer_ZPre",
-    "SSAO|ReadOnlyInGraph|DepthBuffer",
     "Deferred Lighting|ReadOnlyInBinding|DepthBuffer",
     "Deferred Lighting|ReadOnlyInGraph|GeometryBuffer_MotionVectors",
     "Deferred Lighting|ReadOnlyInGraph|ShadowAtlas",

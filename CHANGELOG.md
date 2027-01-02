@@ -5,6 +5,41 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（15）：收敛 SSAO 深度输入口径，契约 21→19（2027-01-02）
+
+- **问题（上一轮契约里 SSAO 的 2 条读集合差异）**：命令侧
+  `WorldDefaultPassExecutor` 的 SSAO compute 输入是
+  `WorldPassBindingTable.SSAO.SrvNames[0] = "DepthBuffer_ZPre"`（高精度
+  `D32_Float` ZPre 深度，做 `NonPixelShaderResource` 转换后绑 SRV 表），而
+  `WorldRenderGraphResourceTable` 的 SSAO 声明读的是 `DepthBuffer`
+  （`D24_UNorm_S8_UInt` 主深度）。图编译因此把读取屏障与资源生命周期记在
+  一张**根本没被绑定的纹理**上；反过来 ZPre 深度的真实读者少了一个。
+- **修复（以命令侧为真相，不动命令实现）**：图声明 SSAO 的 `Reads` 改为
+  `R(DepthBufferZPre)`（默认 `ShaderRead`，与 compute SRV 推导口径一致），
+  并写明"图声明必须反映真实依赖"的原因注释。18 条总读取、13 个图资源、
+  13 条写入、9 个 Pass 数量全部不变；`GeometryBuffer_Normal` 输入、
+  `SSAO_Output` 的 `ShaderWrite`、拓扑顺序均不受影响。
+- **契约闭环第二轮实证**：改声明后 `pass_consistency_gate.py --gate` 自动报
+  `stale=2`（`SSAO|ReadOnlyInBinding|DepthBuffer_ZPre` 与
+  `SSAO|ReadOnlyInGraph|DepthBuffer`）；删掉 2 条契约条目后门禁改报 6 项
+  基线漂移；`--init-baseline` 刷新 `docs/pass_consistency_baseline.json` 后
+  四道门禁全绿。差异 **21 → 19**，`byCat=[7,6,4,2,0]`，SSAO 从 2 条降到 0，
+  `docs/PASS_CONSISTENCY.md` 自动重生成。
+- **2 个新纯 CPU 回归**（`WorldRenderGraphResourcesTests.cs`，17 → 19 个）：
+  `TestSsaoDepthInputMatchesCommandBinding`（图声明首读逐字等于绑定表首
+  SRV、两表 `D32_Float` 格式一致、图侧可作 SRV / 布局侧为 DepthStencil
+  用途、主深度不再被 SSAO 声明读取、18 条总读取不变）、
+  `TestSsaoDepthConvergenceKeepsTopologyAndLifetime`（编译仍 9 Pass / 13
+  资源 / 0 未解析句柄，ZPrepass 与 GeometryBuffer 仍在 SSAO 之前、SSAO
+  仍在 LightResolve 之前，ZPre 深度生命周期真实覆盖到 SSAO）。同时把
+  `WorldPassConsistencyTests.cs` 的 13 个用例期望全量从 21 订正到 19
+  （含空契约/虚构条目/缺条目三类负向守卫与诊断文本字段），并更新上轮
+  `TestUavConvergenceReflectedInConsistencyAudit` 的收敛后快照。
+- **口径**：**剩余 19 条仍是带原因的契约，不是已修好**；收敛方向统一为
+  「以真实命令接线为真相，让声明表向它对齐」。纯 CPU 声明/编译层收敛，
+  不等于真机 GPU 屏障实测或出图。四道门禁全过，三条管线级别仍为 L3
+  （3/3/3），`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+
 ### 模块级深度落地（14）：按契约收敛 2 条 compute UAV 差异，跑通契约闭环（2027-01-02）
 
 - **问题（上一轮契约里 2 条 `AccessMismatch`）**：`WorldRenderGraphResourceTable.W()`
