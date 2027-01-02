@@ -1171,10 +1171,12 @@ namespace YamaEngine.Rendering
             sb.AppendLine("Pass States:");
             for (int i = 0; i < (int)RenderPass.Count; i++)
             {
-                ref var config = ref _passConfigs[i];
+                var config = _passConfigs[i];
                 ref var stats = ref _passStats[i];
-                string state = config.Enabled ? "ON " : "OFF";
-                sb.AppendLine($"  [{state}] {config.Name,-20} DC:{stats.DrawCallCount,6}  " +
+                // 未 Initialize 时配置表仍是 null 槽位，诊断字符串也必须可用。
+                string state = config?.Enabled == true ? "ON " : "OFF";
+                string name = config?.Name ?? ("Pass" + i);
+                sb.AppendLine($"  [{state}] {name,-20} DC:{stats.DrawCallCount,6}  " +
                     $"Tri:{stats.TriangleCount,12}  GPU:{stats.GPUTimeMs,6:0.00}ms");
             }
             return sb.ToString();

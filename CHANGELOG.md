@@ -54,6 +54,12 @@
   `ResolvedCount` 与槽位状态不一致（随后 `Resolve()` 会重复累计）。修复在
   写入时先 `if (_resolved[slot]) ResolvedCount--;` 再清标记，保持计数与状态
   严格一致；不放宽任何断言、不改门禁。
+- **第二轮 CI 红灯与修复（同样如实登记）**：`eeaae6a` 的 ubuntu 又失败 1 例：
+  `TestPipelineExposesGpuTimerDiagnostics` 抛 `NullReferenceException`，栈指向
+  `GetDiagnosticsString`。根因仍是**现存健壮性缺陷**：未 `Initialize` 的管线上
+  `_passConfigs` 是 null 槽位数组，原诊断循环直接 `config.Name`，此前没有测试
+  在未初始化管线上调用过该方法。修复给配置名与启用状态加空值保护（未初始化时
+  显示 `PassN` / `OFF`），使诊断字符串在任何生命周期阶段都可用；不放宽断言。
 - **口径**：这是 CPU 侧查询编排与状态管理，**不是 GPU 时间测量**；只有后端
   重写 `WriteTimestamp` 回填 resolve 后的 ticks 且频率已注入，才会返回真实
   毫秒换算。`docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，三条管线级别
