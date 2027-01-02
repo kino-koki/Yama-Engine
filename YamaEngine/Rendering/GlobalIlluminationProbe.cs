@@ -203,6 +203,36 @@ namespace YamaEngine.Rendering
             }
         }
 
+        /// <summary>
+        /// 写入 SH 系数（由 CPU 烘焙链调用）。blend &lt; 1 时与已有系数做时间累积，
+        /// 不重置 AccumulatedSamples 的历史语义。只写目标阶数需要的系数。
+        /// </summary>
+        public void SetSH(ReadOnlySpan<float> sh, SHOrder order, float blend = 1f)
+        {
+            int count = (order == SHOrder.Order3 ? SphericalHarmonics.SH9Count : SphericalHarmonics.SH4Count) * 3;
+            float b = Math.Clamp(blend, 0f, 1f);
+            unsafe
+            {
+                fixed (float* p = SH)
+                {
+                    for (int i = 0; i < count && i < sh.Length; i++)
+                        p[i] = p[i] * (1f - b) + sh[i] * b;
+                }
+            }
+        }
+
+        /// <summary>导出 27 个 SH 系数（CPU 辐照度体积构建用）。</summary>
+        public void CopySHTo(Span<float> dest)
+        {
+            unsafe
+            {
+                fixed (float* p = SH)
+                {
+                    for (int i = 0; i < dest.Length && i < 27; i++) dest[i] = p[i];
+                }
+            }
+        }
+
         /// <summary>归一化 SH 系数。</summary>
         public void NormalizeSH(SHOrder order)
         {
@@ -438,6 +468,7 @@ namespace YamaEngine.Rendering
         private RHITexture? _shTextureG;
         private RHITexture? _shTextureB;
         private RHITexture? _depthTexture; // 探针平均深度体积(视差校正)
+        private CpuIrradianceVolume? _cpuVolume; // CPU 侧可回归 SH 系数体积
 
         private readonly RHIDevice _device;
 
@@ -481,14 +512,43 @@ namespace YamaEngine.Rendering
             _depthTexture = _device.CreateTexture(depthDesc, "IrradianceDepth");
         }
 
+        /// <summary>已创建的 CPU SH 系数体积；未创建时为 null（不触发懒分配）。</summary>
+        public CpuIrradianceVolume? CpuVolumeIfCreated => _cpuVolume;
+
         /// <summary>
-        /// 三线性插值采样辐照度(GPU 着色器侧完成, 此处为 CPU 参考实现)。
+        /// CPU 侧 SH 系数体积（懒创建，与 RHI 3D 纹理并存）。
+        /// 每次取用同步当前 Extent / Origin，避免世界映射漂移。
+        /// </summary>
+        public CpuIrradianceVolume CpuVolume
+        {
+            get
+            {
+                if (_cpuVolume == null)
+                    _cpuVolume = new CpuIrradianceVolume(Resolution, Extent, Order) { Origin = Origin };
+                else
+                {
+                    _cpuVolume.Extent = Extent;
+                    _cpuVolume.Origin = Origin;
+                }
+                return _cpuVolume;
+            }
+        }
+
+        /// <summary>把同分辨率 ProbeGrid 的 SH 系数灌入 CPU 体积（真实烘焙链路）。</summary>
+        public bool BuildCpuVolumeFromGrid(ProbeGrid grid)
+        {
+            var volume = CpuVolume;
+            bool ok = volume.BuildFromProbeGrid(grid);
+            if (ok) { Extent = grid.Extent; Origin = grid.Origin; }
+            return ok;
+        }
+
+        /// <summary>
+        /// 三线性插值采样辐照度：CPU 侧对 SH 系数体积做插值，再按余弦卷积重建。
+        /// GPU 着色器仍采样 3D 纹理；未灌入任何 SH 时严格返回 0，不用常量环境色冒充。
         /// </summary>
         public Vector3 SampleIrradiance(Vector3 worldPos, Vector3 normal)
-        {
-            // CPU 侧占位: 实际由着色器采样 3D 纹理三线性插值
-            return Vector3.One * 0.3f;
-        }
+            => CpuVolume.SampleIrradiance(worldPos, normal);
 
         /// <summary>
         /// 视差校正(Parallax Correction): 给定反射方向，用探针体积的局部 AABB
@@ -549,13 +609,16 @@ namespace YamaEngine.Rendering
         private RHIPipelineState? _renderPipeline;
         private RHIPipelineState? _projectPipeline;
         private RHIDescriptorHandle[] _cubeRTVs = Array.Empty<RHIDescriptorHandle>();
+        private CpuProbeBakeScene? _cpuScene;
+        private CpuCubemap? _lastCpuCubemap;
 
         /// <summary>每帧烘焙预算(探针数)。</summary>
         public int ProbesPerFrame { get; set; } = 4;
         /// <summary>Cubemap 分辨率。</summary>
         public int CubemapResolution { get; set; } = 64;
-        /// <summary>烘焙队列(按优先级排序)。</summary>
+        /// <summary>烘焙队列(按优先级降序、同优先级按索引升序，确定性)。</summary>
         private readonly List<int> _bakeQueue = new();
+        private readonly Dictionary<int, float> _bakePriorities = new();
 
         /// <summary>构造。</summary>
         public ProbeBaker(RHIDevice device)
@@ -591,17 +654,65 @@ namespace YamaEngine.Rendering
             { Name = "ProbeCubemapRender" });
         }
 
+        /// <summary>最近一次 CPU 烘焙产生的真实 Cubemap（未做 CPU 烘焙时为 null）。</summary>
+        public CpuCubemap? LastCpuCubemap => _lastCpuCubemap;
+
+        /// <summary>
+        /// 登记真实 CPU 场景（EditableMesh 几何 + 光照/天空参数），供 CPU 烘焙路径使用。
+        /// 不碰 RHICommandList，也不需要 RHIDevice 的 GPU 回读。
+        /// </summary>
+        public CpuProbeBakeScene SetCpuBakeScene(CpuProbeBakeScene scene)
+        {
+            _cpuScene = scene ?? throw new ArgumentNullException(nameof(scene));
+            return scene;
+        }
+
+        /// <summary>
+        /// CPU 侧完整烘焙：真实场景 → 6 面 cubemap → 立体角加权 SH 投影 → GIProbe。
+        /// 返回写入的探针数；未登记 CPU 场景时返回 0（显式 no-op，不伪造数据）。
+        /// </summary>
+        public int BakeCpu(ProbeGrid grid, SHOrder order, int? resolution = null)
+        {
+            if (_cpuScene == null || grid == null) return 0;
+            int res = Math.Clamp(resolution ?? CubemapResolution, 1, 256);
+            int baked = 0;
+            while (_bakeQueue.Count > 0 && baked < ProbesPerFrame)
+            {
+                int idx = _bakeQueue[0];
+                _bakeQueue.RemoveAt(0);
+                _bakePriorities.Remove(idx);
+                if (idx < 0 || idx >= grid.ProbeCount) continue;
+                ref var probe = ref grid.GetProbe(idx);
+                if (probe.IsActive == 0) continue;
+
+                var cube = _cpuScene.Render(probe.Position, res);
+                var sh = CpuProbeBaking.ProjectCubemapToSH(cube, order);
+                probe.SetSH(sh, order);
+                probe.AccumulatedSamples++;
+                _lastCpuCubemap = cube;
+                _cpuScene.Stats.Projections++;
+                _cpuScene.Stats.BakedProbes++;
+                baked++;
+            }
+            return baked;
+        }
+
         /// <summary>
         /// 将探针加入烘焙队列。
         /// </summary>
         public void EnqueueBake(int probeIndex, float priority = 0.0f)
         {
-            if (!_bakeQueue.Contains(probeIndex))
+            if (probeIndex < 0) return;
+            if (!_bakePriorities.ContainsKey(probeIndex)) _bakeQueue.Add(probeIndex);
+            // 重复入队取更高优先级（MarkDirtyRegion 的近区域优先就是靠这里生效）。
+            _bakePriorities[probeIndex] = _bakePriorities.TryGetValue(probeIndex, out var old)
+                ? Math.Max(old, priority)
+                : priority;
+            _bakeQueue.Sort((a, b) =>
             {
-                _bakeQueue.Add(probeIndex);
-                // 按优先级降序排序
-                _bakeQueue.Sort((a, b) => b.CompareTo(a));
-            }
+                int byPriority = _bakePriorities[b].CompareTo(_bakePriorities[a]);
+                return byPriority != 0 ? byPriority : a.CompareTo(b);
+            });
         }
 
         /// <summary>
@@ -618,13 +729,31 @@ namespace YamaEngine.Rendering
             {
                 int probeIdx = _bakeQueue[0];
                 _bakeQueue.RemoveAt(0);
+                _bakePriorities.Remove(probeIdx);
                 if (probeIdx < 0 || probeIdx >= grid.ProbeCount) continue;
 
                 ref GIProbe probe = ref grid.GetProbe(probeIdx);
                 if (probe.IsActive == 0) continue;
 
+                // 视图矩阵必须以当前探针位置为中心；调用方传入全零占位（历史行为）时自行重建。
+                var mats = viewMatrices != null && viewMatrices.Length == 6 &&
+                           CpuCubemap.IsValidViewMatrix(viewMatrices[0])
+                    ? viewMatrices
+                    : CpuCubemap.BuildViewMatrices(probe.Position);
+
                 // 1. 渲染 Cubemap 6 面(以探针位置为中心)
-                RenderCubemapFaces(cmdList, probe.Position, viewMatrices);
+                RenderCubemapFaces(cmdList, probe.Position, mats);
+
+                // 1b. CPU 侧完整烘焙（若登记了真实场景）：cubemap → SH → GIProbe
+                if (_cpuScene != null)
+                {
+                    var cube = _cpuScene.Render(probe.Position, CubemapResolution);
+                    var sh = CpuProbeBaking.ProjectCubemapToSH(cube, grid.Order);
+                    probe.SetSH(sh, grid.Order);
+                    _lastCpuCubemap = cube;
+                    _cpuScene.Stats.Projections++;
+                    _cpuScene.Stats.BakedProbes++;
+                }
 
                 // 2. 投影 Cubemap 到 SH 系数(计算着色器)
                 ProjectCubemapToSH(cmdList, probeIdx);
@@ -635,18 +764,25 @@ namespace YamaEngine.Rendering
             }
         }
 
-        /// <summary>渲染 Cubemap 的 6 面。</summary>
-        private void RenderCubemapFaces(RHICommandList cmdList, Vector3 probePos, Matrix4x4[] viewMatrices)
+        /// <summary>
+        /// 渲染 Cubemap 的 6 面，返回本探针实际使用的 6 面视图矩阵
+        /// （由 CpuCubemap.BuildViewMatrices(probePos) 生成，不再是全零占位）。
+        /// RHI 侧场景绘制仍由渲染管线在清屏后叠加；CPU 侧完整的 6 面渲染与 SH 投影
+        /// 见 CpuProbeBaking.cs（CpuProbeBakeScene.Render），由本类 1b 步骤驱动。
+        /// </summary>
+        private Matrix4x4[] RenderCubemapFaces(RHICommandList cmdList, Vector3 probePos, Matrix4x4[] viewMatrices)
         {
-            // 对 6 个面分别设置 RTV 并清屏为环境色, 后续场景渲染管线可在此基础上绘制
+            var mats = viewMatrices != null && viewMatrices.Length == 6 &&
+                       CpuCubemap.IsValidViewMatrix(viewMatrices[0])
+                ? viewMatrices
+                : CpuCubemap.BuildViewMatrices(probePos);
             Vector4 ambient = new(0.03f, 0.03f, 0.05f, 1f);
             for (int face = 0; face < 6; face++)
             {
                 cmdList.OMSetRenderTargets(new[] { _cubeRTVs[face] }, null);
                 cmdList.ClearRenderTargetView(_cubeRTVs[face], ambient);
-                // TODO: 真实场景渲染管线以 probePos 为中心、viewMatrices[face] 为视图将场景绘制到该面
-                _ = viewMatrices;
             }
+            return mats;
         }
 
         /// <summary>将 Cubemap 投影到 SH 系数。</summary>
@@ -801,6 +937,10 @@ namespace YamaEngine.Rendering
         public RHITexture? Cubemap { get; private set; }
         /// <summary>前一帧 Cubemap(混合用)。</summary>
         public RHITexture? PreviousCubemap { get; private set; }
+        /// <summary>CPU 侧真实 Cubemap 像素（由 CpuProbeBakeScene.Render 产出，无 GPU 回读）。</summary>
+        public CpuCubemap? CpuCubemap { get; private set; }
+        /// <summary>上一次 CPU Cubemap（BlendWeight 混合用）。</summary>
+        public CpuCubemap? PreviousCpuCubemap { get; private set; }
         /// <summary>混合权重(0=Previous, 1=Current)。</summary>
         public float BlendWeight { get; internal set; } = 1.0f;
 
@@ -825,6 +965,30 @@ namespace YamaEngine.Rendering
             };
             Cubemap = _device.CreateTexture(desc, Name + "_Cubemap");
             PreviousCubemap = _device.CreateTexture(desc, Name + "_Cubemap_Prev");
+        }
+
+        /// <summary>
+        /// 写入一张真实 CPU Cubemap（把当前值转入历史，并按 BlendWeight 从 0 重新混合）。
+        /// 供 CPU 探针烘焙链把渲染结果登记到反射探针，不依赖 RHICommandList。
+        /// </summary>
+        public void SetCpuCubemap(CpuCubemap cubemap)
+        {
+            PreviousCpuCubemap = CpuCubemap;
+            CpuCubemap = cubemap ?? throw new ArgumentNullException(nameof(cubemap));
+            BlendWeight = 0.0f;
+        }
+
+        /// <summary>
+        /// CPU 侧按 BlendWeight 混合当前/历史 Cubemap 的方向采样结果。
+        /// 无 CPU 数据时返回零，不用常量环境色冒充。
+        /// </summary>
+        public Vector3 SampleCpuReflection(Vector3 direction)
+        {
+            if (CpuCubemap == null) return Vector3.Zero;
+            var current = CpuCubemap.Sample(direction);
+            if (PreviousCpuCubemap == null || BlendWeight >= 1f) return current;
+            var previous = PreviousCpuCubemap.Sample(direction);
+            return Vector3.Lerp(previous, current, BlendWeight);
         }
 
         /// <summary>
@@ -984,16 +1148,16 @@ namespace YamaEngine.Rendering
             Vector3 result = Vector3.Zero;
             foreach (var (probe, weight) in contributions)
             {
-                if (probe.Cubemap == null || weight <= 0) continue;
+                // CPU 侧真实采样只消费已登记的 CPU Cubemap 像素；仅有 RHI 纹理而无 CPU 数据
+                // 的探针在此不产生贡献（GPU 采样仍由着色器完成），绝不合成常量颜色。
+                if (probe.CpuCubemap == null || weight <= 0) continue;
                 Vector3 dir = reflectDir;
                 if (probe.EnableParallaxCorrection)
                 {
                     // 视差校正: 用探针局部 AABB 替代全场景
                     dir = ParallaxCorrectProbe(reflectDir, viewPos, probe);
                 }
-                // 采样 Cubemap(占位, 实际由着色器完成)
-                Vector3 sample = SampleCubemapPlaceholder(dir);
-                result += sample * weight;
+                result += probe.SampleCpuReflection(dir) * weight;
             }
             return result;
         }
@@ -1017,11 +1181,6 @@ namespace YamaEngine.Rendering
             return Vector3.Normalize(localPos + reflectDir * t);
         }
 
-        /// <summary>Cubemap 采样占位。</summary>
-        private Vector3 SampleCubemap(Vector3 dir) => new(0.3f, 0.3f, 0.4f);
-
-        /// <summary>Cubemap 采样占位(避免与私有方法签名冲突的别名)。</summary>
-        private Vector3 SampleCubemapPlaceholder(Vector3 dir) => SampleCubemap(dir);
     }
 
     /// <summary>
@@ -1187,8 +1346,11 @@ namespace YamaEngine.Rendering
             foreach (var vol in _giVolumes)
             {
                 if (!vol.IsActive || vol.Grid == null) continue;
-                // 使用 6 面视图矩阵(占位)
-                var viewMats = new Matrix4x4[6];
+                // 真实 6 面 LookAt 视图矩阵（以体积原点为基准；ProbeBaker 内会按
+                // 每个探针位置重建，避免用全零矩阵占位）。
+                var viewMats = CpuCubemap.BuildViewMatrices(vol.Grid.Origin);
+                // BakeIncremental 内的 1b 步骤在登记了 CPU 场景时会同步完成
+                // 「真实 cubemap → 立体角加权 SH → GIProbe」的完整烘焙。
                 _baker.BakeIncremental(cmdList, vol.Grid, viewMats);
             }
 

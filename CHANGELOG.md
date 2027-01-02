@@ -5,6 +5,64 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（3）：GI 探针烘焙链做成完整 CPU 算法模块（2027-01-02）
+
+- **问题（原型缺口）**：`GlobalIlluminationProbe.cs` 声明了「探针烘焙 → Cubemap →
+  SH → 辐照度体积 → 反射混合」整条链，但关键节点全是占位：
+  `ProbeBaker.RenderCubemapFaces` 只清屏，TODO 明写「真实场景渲染管线…将场景绘制到该面」；
+  `ProjectCubemapToSH` 只 Dispatch 计算着色器，CPU 侧没有任何 cubemap→SH 数据；
+  `IrradianceVolume.SampleIrradiance` 恒返回 `Vector3.One * 0.3f`；
+  `ProbeBlending.SampleCubemapPlaceholder` 恒返回 `(0.3,0.3,0.4)`；
+  `GlobalIlluminationProbeSystem.Update` 传 `new Matrix4x4[6]` 全零矩阵当 6 面视图矩阵；
+  `EnqueueBake` 的 `priority` 参数被忽略，注释写「按优先级降序排序」却按索引倒序排。
+- **新增模块** `YamaEngine/Rendering/CpuProbeBaking.cs`（约 590 行）：
+  - `CpuCubemap`：6 面 × res² 真实 RGB 辐射度像素，方向 ↔ (face,u,v) **精确互逆映射**，
+    双线性方向采样，标准 cubemap 立体角微元 `dω = dA/(1+u²+v²)^{3/2}`（Σ 收敛 4π），
+    `BuildViewMatrices(center)` 生成真实 6 面 LookAt 视图矩阵（行向量约定）。
+  - `CpuProbeBakeScene`：把真实 `EditableMesh` 三角形展开到世界空间，
+    对每个 texel 方向做 **Möller-Trumbore 射线-三角形求交**（双面、最近命中），
+    按命中法线/反照率做 N·L 直接光 + 天空着色，未命中给调用方提供的天空/环境背景。
+    光照与天空默认全零，**不合成任何环境色或程序化几何**。
+  - `CpuProbeBaking.ProjectCubemapToSH`：逐 texel 用精确 dω 累加
+    `∫ L(ω) Y_lm(ω) dω`，并把离散立体角总和校准到 4π；`BakeProbe` / `BakeGrid`
+    把结果写入 `GIProbe`，支持 `blend` 时间累积。
+  - `CpuIrradianceVolume`：每体素 27 个 SH 系数的 3D 体积，三线性插值后按仓库既有
+    `SphericalHarmonics.EvaluateIrradiance` 余弦卷积口径重建辐照度；
+    `BuildFromProbeGrid` 要求分辨率一致，不静默重采样。
+  - `CpuProbeBakeStats` 可观察诊断（渲染 cubemap 数 / texel 数 / 射线命中 /
+    投影数 / 烘焙探针数 / Σdω / 最近 cubemap 能量和），不是性能测量。
+- **接线**（`GlobalIlluminationProbe.cs`）：
+  - `GIProbe` 新增 `SetSH(ReadOnlySpan<float>, SHOrder, blend)` 与 `CopySHTo(Span<float>)`；
+  - `IrradianceVolume` 新增 `CpuVolume` / `CpuVolumeIfCreated` / `BuildCpuVolumeFromGrid`，
+    `SampleIrradiance` 由常量 0.3 改为真实三线性 SH 插值 + 余弦卷积，无数据严格返回 0；
+  - `ProbeBaker` 新增 `SetCpuBakeScene` / `BakeCpu` / `LastCpuCubemap`，
+    `BakeIncremental` 内新增 1b 步骤（真实 cubemap → SH → GIProbe），
+    `RenderCubemapFaces` 返回真实使用的 6 面视图矩阵，全零矩阵自动按探针位置重建；
+    `EnqueueBake` 用 `_bakePriorities` 做**真实优先级降序 + 同优先级索引升序**调度，
+    重复入队取更高优先级，出队同步清理优先级（与 `MarkDirtyRegion` 连成一条链）；
+  - `ReflectionProbe` 新增 `CpuCubemap` / `PreviousCpuCubemap` / `SetCpuCubemap` /
+    `SampleCpuReflection`（按 `BlendWeight` 混合当前与历史）；`ProbeBlending.BlendReflections`
+    改为消费真实 CPU cubemap 像素，**无 CPU 数据时该探针不产生贡献**，删除两个常量占位方法；
+  - `GlobalIlluminationProbeSystem.Update` 改为传 `CpuCubemap.BuildViewMatrices(vol.Grid.Origin)`。
+  - 所有 RHI 路径（`CreateTexture` / `OMSetRenderTargets` / `Dispatch` / `AdvanceBlend`）完整保留，
+    CPU 与 RHI 并存、互不冒充。
+- **文档**：`ARCHITECTURE.md` 补记本轮落地，并明确 CPU 探针烘焙不等于 GPU 3D 纹理/
+  Cubemap 回读、也不等于 GPU 出图或帧时间基线；`docs/PIPELINE_WIRING.md` 经
+  `--gate` 核对无变化，三条管线级别仍为 L3（3/3/3），
+  `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+- **16 个纯 CPU 回归**（新增 `YamaEngine.Tests/CpuProbeBakingTests.cs`，由
+  `XunitAdapter` 反射发现）：方向↔面/UV 互逆与逐 texel 面归属、Σdω 收敛 4π 且随分辨率提升、
+  texel 读写与双线性采样、6 面视图矩阵有效性（前向→-Z、眼点→原点）、
+  无光照时渲染严格为 0 且射线仍真实命中、天空/直接光可区分且随光照变化、
+  **常量 cubemap 的 SH 投影解析值**（`L*0.282095*4π`，l≥1 系数近零）、
+  方向性 SH 与法线相关辐照度、`BakeProbe` 写入与 blend 时间累积、
+  `BakeGrid` 尊重剔除探针、辐照度体积三线性与卷积一致性、
+  `BuildFromProbeGrid` 分辨率守卫、以及
+  **端到端闭环**（场景 → cubemap → SH → 探针网格 → IrradianceVolume → 采样）、
+  `ProbeBaker` 优先级调度 / `MarkDirtyRegion` 近区域优先、反射探针 CPU 混合。
+  本地以独立数值模拟完整复算方向映射、立体角积分、LookAt 矩阵、射线求交、
+  SH 投影与三线性插值，逐项核对断言后才交云端三平台 `-warnaserror` 验证。
+
 ### 模块级深度落地（2）：ProbeField CPU 体素 GI 完整算法模块（2027-01-02）
 
 - **问题（原型缺口）**：`ProbeFieldVoxelScene.ConeTrace` 原本只有 RHI 3D 纹理句柄，
@@ -475,7 +533,8 @@
   据可判定面加固：分配阈值 1MB → **2MB**（给反射 Invoke / ArrayPool 预热 /
   `SHA256.HashData` 静态初始化留余量；旧实现在 3×2MB 与 4MB 输入下分别分配
   6MB / 4MB，阈值 2MB 仍能可靠拦下，防回退价值不减），清单格式断言改用
-  `Split(new[]{'','
+  `Split(new[]{'
+','
 '}, RemoveEmptyEntries)` 计数，不再依赖 Windows 换行与
   路径分隔符细节。重推后 `Build & Verify` 转绿。**不把这次红灯包装成一次过**。
 - **测试清单基线显式重算**（`--init-baseline`）：类 229 → 230、
