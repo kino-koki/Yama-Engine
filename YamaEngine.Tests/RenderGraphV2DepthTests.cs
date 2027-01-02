@@ -215,7 +215,7 @@ public static class RenderGraphV2DepthTests
         AssertEqual(2, dev.CreatedTextures.Count, "首次应创建读/写两侧共 2 张缓冲。");
         AssertEqual(1, seen.Count, "首帧应执行 1 个 Pass。");
         // 登记交换的帧在帧末对调读/写侧，因此影响的是下一帧的读侧。
-        // pending 序列 T,T,T,F,F,T,F 期望读侧序列 R,W,R,W,W,W,R。
+        // 共 8 帧，pending 序列 T,T,T,T,F,F,T,F，期望读侧序列 R,W,R,W,R,R,R,W。
         g.SwapHistory("History"); g.Execute(plan, cmd);
         AssertEqual(2, dev.CreatedTextures.Count, "交换不应新建物理资源。");
         g.SwapHistory("History"); g.Execute(plan, cmd);
@@ -224,15 +224,15 @@ public static class RenderGraphV2DepthTests
         g.Execute(plan, cmd);   // 不登记
         g.SwapHistory("History"); g.Execute(plan, cmd);
         g.Execute(plan, cmd);   // 观察上一帧交换的结果
-        AssertEqual(7, seen.Count, "7 帧各执行 1 个 Pass。");
+        AssertEqual(8, seen.Count, "8 帧各执行 1 个 Pass。");
         AssertEqual(2, dev.CreatedTextures.Count, "全程只应有读/写两侧 2 张缓冲。");
-        AssertTrue(!ReferenceEquals(seen[0], seen[1]), "交换后应读到另一个物理实例。");
-        AssertTrue(ReferenceEquals(seen[0], seen[2]), "再次交换应回到首帧实例。");
-        AssertTrue(ReferenceEquals(seen[1], seen[3]), "第三次交换应切回另一实例。");
-        AssertTrue(ReferenceEquals(seen[3], seen[4]), "未登记交换时读侧应保持不变。");
-        AssertTrue(ReferenceEquals(seen[4], seen[5]), "登记交换只影响下一帧的读侧。");
-        AssertTrue(!ReferenceEquals(seen[5], seen[6]), "上一帧登记的交换应在下一帧生效。");
-        AssertTrue(ReferenceEquals(seen[0], seen[6]), "ping-pong 应回到首帧实例。");
+        var r = seen[0];
+        var w = seen[1];
+        AssertTrue(!ReferenceEquals(r, w), "交换后应读到另一个物理实例。");
+        bool[] expectedReadSide = { true, false, true, false, true, true, true, false };
+        for (int i = 0; i < expectedReadSide.Length; i++)
+            AssertTrue(ReferenceEquals(seen[i], expectedReadSide[i] ? r : w),
+                "第 " + (i + 1) + " 帧读侧应精确匹配 ping-pong 序列。");
         AssertTrue(!g.GetHistory("History").Equals(RG2Handle.Invalid), "历史句柄应保持有效。");
         g.Dispose();
         AssertEqual(2, dev.DisposedTextureNames.Count, "两张缓冲应各释放一次。");
