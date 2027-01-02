@@ -55,13 +55,13 @@ public static class WorldRenderGraphBarrierTests
                     "Transition:DepthBuffer:DepthWrite->ShaderResource",
                     "Uav:SSAO_Output:UnorderedAccess->ShaderResource",
                     "Transition:SSAO_Output:UnorderedAccess->ShaderResource" },
-            new[] { "Transition:SceneColor_HDR:Common->RenderTarget",
+            new[] { "Transition:SceneColor_HDR:ShaderResource->RenderTarget",
                     "Transition:DepthBuffer:ShaderResource->DepthWrite",
                     "Uav:Lighting_Output:UnorderedAccess->ShaderResource",
                     "Transition:Lighting_Output:UnorderedAccess->ShaderResource" },
             new[] { "Transition:Translucency_Output:Common->RenderTarget",
                     "Transition:SceneColor_HDR:RenderTarget->ShaderResource" },
-            new[] { "Transition:SceneColor_LDR:Common->RenderTarget",
+            new[] { "Transition:SceneColor_LDR:ShaderResource->RenderTarget",
                     "Transition:PostProcess_Temp:Common->ShaderResource",
                     "Transition:PostProcess_HalfRes:Common->ShaderResource",
                     "Transition:PostProcess_Bloom:Common->ShaderResource" },
@@ -292,10 +292,17 @@ public static class WorldRenderGraphBarrierTests
         AssertTrue(cmd.UavBarriers.All(x => x != null), "UAV 屏障应解析到真实 RHI 替身资源。");
         AssertTrue(dev.CreatedTextures.Count >= 3, "瞬态资源应经替身设备分配。");
 
-        // CurrentState 与编译假设同步（取每个资源最后一次转换的后态）。
+        // 同一物理资源的状态链首尾相接：下一次转换的 before == 上一次的 after。
         foreach (var group in cmd.Transitions.GroupBy(t => t.Resource))
-            AssertEqual(group.Last().After, group.Key.CurrentState,
-                group.Key.Name + " 的最终状态应等于最后一次转换的后态。");
+        {
+            var seq = group.ToList();
+            for (int i = 1; i < seq.Count; i++)
+                AssertEqual(seq[i - 1].After, seq[i].Before,
+                    group.Key.Name + " 的状态链应首尾相接。");
+            // 帧末归还别名池会复位状态记账，与编译期 Common 初始假设一致。
+            AssertEqual(RHIResourceState.Common, group.Key.CurrentState,
+                group.Key.Name + " 归还别名池后状态应复位为 Common。");
+        }
         AssertEqual("Depth,Compute,Composite", string.Join(",", executed),
             "Pass 应按编译拓扑顺序执行。");
         AssertTrue(r.Stats.BarrierCount == r.BarrierCount, "Stats 与结果字段应一致。");

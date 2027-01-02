@@ -97,7 +97,16 @@ yama引擎采用分层架构，从底层 RHI 到上层编辑器。**全部托管
   合并为 `DepthWrite`），只在状态真变化时生成转换，UAV 写后追加执行依赖；
   真实 9 Pass 图推导出 **26 条屏障（24 状态转换 + 2 UAV 执行依赖）**，
   逐 Pass 可静态复算。`Execute` 不再运行时"先写后读"盲目重转，而是把编译
-  记录的句柄解析为 RHI 资源按序下发并同步 `CurrentState`。CPU 软件光栅化、CPU 体素 GI、CPU 屏幕侧 GI 管线、CPU 探针烘焙、CPU HZB 遮挡、CPU TSR 参考实现、CPU 侧 query 编排、RHI 替身设备上的分配/compute 编排/Pass 状态接线/三表一致性审计回归都不等于 GPU 3D 纹理/Cubemap/HZB/历史缓冲回读或真机 GPU 时间测量，也不等于 GPU 出图或帧时间基线。
+  记录的句柄解析为 RHI 资源按序下发并同步 `CurrentState`。最后一处空壳
+  `ReleaseTransientResources` 与从未使用的 `_resourcePool` 也落地为**生命周期
+  感知的内存别名**：编译期按 FirstPass/LastPass 区间做确定性贪心分组，只有
+  "新资源首用严格晚于组内末用"且物理描述完全一致时才共享一个物理资源；
+  真实 9 Pass 图 14 个瞬态资源收敛为 **12 个物理别名组（复用 2 个）**，
+  `EstimatedMemoryBytes` 改为别名后估计并保留 `RawEstimatedMemoryBytes` 对照。
+  屏障状态追踪随之从"按句柄"升级为"按物理资源/别名组"——组内切换成员时
+  `StateBefore` 接续上一成员的后态而非错记 Common，`SceneColor_HDR` /
+  `SceneColor_LDR` 两处转换起点由 `Common` 变为 `ShaderResource`，26 条屏障
+  总数不变；帧末归还别名池时复位 `CurrentState` 与编译假设对齐。CPU 软件光栅化、CPU 体素 GI、CPU 屏幕侧 GI 管线、CPU 探针烘焙、CPU HZB 遮挡、CPU TSR 参考实现、CPU 侧 query 编排、RHI 替身设备上的分配/compute 编排/Pass 状态接线/三表一致性审计回归都不等于 GPU 3D 纹理/Cubemap/HZB/历史缓冲回读或真机 GPU 时间测量，也不等于 GPU 出图或帧时间基线。
 
 ### 物理系统 (Physics · 82 文件)
 

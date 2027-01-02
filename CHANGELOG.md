@@ -5,6 +5,52 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（20）：生命周期感知瞬态资源内存别名（2027-01-02）
+
+- **真实实现缺陷**：`RenderGraph` 给每个瞬态资源各创建一个 RHI 资源，
+  `ReleaseTransientResources` 是**只收集句柄却不做事的空 if 块**（注释写着
+  "简单池化: 不真正释放 … 实际生产环境应实现内存别名/子分配"），
+  字段 `_resourcePool` 声明后除 `Dispose` 里 `Clear()` 从未被使用。虽有
+  14 个 `FirstPass/LastPass` 生命周期区间，却完全没有据此做内存别名：
+  真实 9 Pass 图每帧要分配 14 个物理纹理，其中生命周期完全不重叠的同规格
+  资源（如 `GeometryBuffer_Albedo` [1,4] 与 `SceneColor_HDR` [5,7]、
+  `GeometryBuffer_Specular` [1,4] 与 `SceneColor_LDR` [7,8]）本可共享内存。
+- **核心实现深化**（`RenderGraph.cs`）：
+  - 新增 `RenderGraphAliasGroup`（组序号、代表描述、句柄列表、区间、字节估计、
+    `ReusedCount` 与含完整物理描述的 `PoolKey`）；编译结果新增 `AliasGroups` /
+    `AliasGroupByHandle` / `RawEstimatedMemoryBytes` 与 Stats 的
+    `AliasGroupCount` / `AliasedResourceCount` / `RawEstimatedMemoryBytes`。
+  - `Compile()` 新增第 7 步**别名计划**：按 (FirstPass, LastPass, Index) 排序的
+    瞬态资源做确定性贪心分组，加入条件为"首用 Pass 严格晚于组内末用 Pass"
+    且 `AliasCompatible`（Type/Format/宽高/数组深度/mip/采样/Flags 逐项一致，
+    Buffer 另比 size/stride），否则开新组；导入/持久资源排除。
+    `EstimatedMemoryBytes` 改为按组估计，`RawEstimatedMemoryBytes` 保留对照。
+    真实 9 Pass 图 **14 个瞬态 → 12 个物理别名组（复用 2 个）**。
+  - 运行时：`AllocateTransientResources` 改为按组从 `_aliasPool` 取一个物理
+    资源（未命中才 `CreateRHIResource`）并映射到组内全部句柄；
+    `ReleaseTransientResources` 帧末归还池、清除瞬态映射、把 `CurrentState`
+    复位为 `Common` 与编译假设对齐；`Dispose` 精确释放池与各映射中的物理
+    资源且跳过导入资源。`_resourcePool` 替换为带规格签名的别名池，
+    规格变化不会误复用旧资源。
+  - **屏障与别名必须配套**：第 8 步屏障状态追踪从"按句柄"改为
+    **按物理资源（别名组）**，否则组内切换成员会把上一成员留下的状态错记成
+    `Common`。真实图里 `SceneColor_HDR` / `SceneColor_LDR` 两处转换起点由
+    `Common` 变为 `ShaderResource`，26 条屏障（24 转换 + 2 UAV）总数不变；
+    `WorldRenderGraphBarrierTests` 的精确期望与 Execute 状态链断言同步更新。
+- **8 个新回归**（新建 `WorldRenderGraphAliasTests.cs`）：真实图 12 组逐组
+  成员/区间/复用数/池键精确、内存统计内部自洽；组内生命周期不重叠与
+  描述兼容不变量；导入/持久资源排除且不被 Dispose；Execute 每组只分配一个
+  物理资源（`RenderGraphContext` 查到同组同实例）；帧末归还与跨帧池复用
+  （第二帧零新建）；规格变化池键不误复用；Reset 重建确定性；别名物理状态链
+  连续（后成员首态 == 前成员末态，且不为 Common）。
+- **门禁与口径**：四道门禁全过（73 条高危规则不变、三表差异仍 0 条、
+  契约 0 条、三条管线仍 L3）。本地以独立数值模拟从实际源码复刻
+  "别名计划 → 物理键屏障 → Kahn → 剔除 → 生命周期"全链路，逐项核对
+  12 组 / 26 条屏障 / 状态链连续与 4 个最小图的分组，再交云端三平台
+  `-warnaserror` + xUnit 验证。**编译期内存别名与 RHI 替身池化都不等于
+  真机 GPU placed-resource / 堆子分配、显存实测或出图**；
+  `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 仍不生成。
+
 ### 模块级深度落地（19）：编译期屏障生成与依赖图落地（2027-01-02）
 
 - **真实实现缺陷**：`RenderGraph.Compile()` 第 6 步"生成资源屏障"是**纯注释空壳**
@@ -1433,8 +1479,7 @@
   据可判定面加固：分配阈值 1MB → **2MB**（给反射 Invoke / ArrayPool 预热 /
   `SHA256.HashData` 静态初始化留余量；旧实现在 3×2MB 与 4MB 输入下分别分配
   6MB / 4MB，阈值 2MB 仍能可靠拦下，防回退价值不减），清单格式断言改用
-  `Split(new[]{'
-','
+  `Split(new[]{'','
 '}, RemoveEmptyEntries)` 计数，不再依赖 Windows 换行与
   路径分隔符细节。重推后 `Build & Verify` 转绿。**不把这次红灯包装成一次过**。
 - **测试清单基线显式重算**（`--init-baseline`）：类 229 → 230、

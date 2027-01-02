@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.InteropServices;
@@ -238,6 +239,39 @@ namespace YamaEngine.Rendering
         public bool IsPersistent;
     }
 
+    /// <summary>
+    /// 编译期内存别名组：生命周期互不重叠、且物理描述完全一致的瞬态资源
+    /// 复用同一个 RHI 资源。只记录句柄与描述，不持有 RHI 实例，因此可纯 CPU
+    /// 回归；Execute 时按组从别名池取物理资源并映射到组内全部句柄。
+    /// </summary>
+    public sealed class RenderGraphAliasGroup
+    {
+        public int Index;
+        public RenderGraphResourceDesc Desc = null!;
+        public List<RenderGraphResourceHandle> Handles = new();
+        public int FirstPass;
+        public int LastPass;
+        public long EstimatedBytes;
+
+        /// <summary>组内被复用的句柄数（首句柄之外的成员）。</summary>
+        public int ReusedCount => Math.Max(0, Handles.Count - 1);
+
+        /// <summary>池键：组序号 + 完整物理描述，规格变化不会误复用旧资源。</summary>
+        public string PoolKey =>
+            Index + ":" + Desc.Type + ":" + Desc.Format + ":" +
+            Desc.Width + "x" + Desc.Height + "x" + Desc.DepthOrArraySize + ":" +
+            Desc.MipLevels + ":" + Desc.SampleCount + ":" + (int)Desc.Flags + ":" +
+            Desc.BufferSize + ":" + Desc.BufferStride;
+
+        public string Describe()
+        {
+            return "alias#" + Index + " " + Desc.Name + "[" + FirstPass + "," + LastPass +
+                   "] handles=" + Handles.Count + " reused=" + ReusedCount +
+                   " bytes=" + EstimatedBytes;
+        }
+        public override string ToString() => Describe();
+    }
+
     /// <summary>RenderGraph 执行上下文: 供 Pass 委托查询实际 GPU 资源。</summary>
     public sealed class RenderGraphContext
     {
@@ -282,7 +316,14 @@ namespace YamaEngine.Rendering
         public List<string> Errors = new();
         public List<CompiledRenderPass> Passes = new();
         public List<RenderGraphResourceLifetime> Lifetimes = new();
+        /// <summary>别名后真实需要分配的物理瞬态资源字节估计。</summary>
         public long EstimatedMemoryBytes;
+        /// <summary>未做别名时逐资源分配所需的字节估计（对照诊断）。</summary>
+        public long RawEstimatedMemoryBytes;
+        /// <summary>编译期内存别名组，组内瞬态资源共享一个物理资源。</summary>
+        public List<RenderGraphAliasGroup> AliasGroups = new();
+        /// <summary>瞬态句柄 → 别名组序号（组内首组为 0 起）。</summary>
+        public Dictionary<RenderGraphResourceHandle, int> AliasGroupByHandle = new();
         /// <summary>编译期推导的屏障总数（含 UAV 执行依赖）。</summary>
         public int BarrierCount;
         /// <summary>其中 UAV 执行依赖屏障数。</summary>
@@ -294,6 +335,9 @@ namespace YamaEngine.Rendering
             TransientResourceCount = Lifetimes.Count(l => !l.IsImported),
             ImportedResourceCount = Lifetimes.Count(l => l.IsImported),
             EstimatedMemoryBytes = EstimatedMemoryBytes,
+            RawEstimatedMemoryBytes = RawEstimatedMemoryBytes,
+            AliasGroupCount = AliasGroups.Count,
+            AliasedResourceCount = AliasGroups.Sum(g => g.ReusedCount),
             BarrierCount = BarrierCount,
             UavBarrierCount = UavBarrierCount
         };
@@ -308,6 +352,9 @@ namespace YamaEngine.Rendering
         public int TransientResourceCount;
         public int ImportedResourceCount;
         public long EstimatedMemoryBytes;
+        public long RawEstimatedMemoryBytes;
+        public int AliasGroupCount;
+        public int AliasedResourceCount;
         public int BarrierCount;
         public int UavBarrierCount;
     }
@@ -327,10 +374,10 @@ namespace YamaEngine.Rendering
         private bool _isCompiled;
         private RenderGraphCompilationResult? _lastCompilation;
 
-        // 运行时分配的实际资源
+        // 运行时分配的实际资源（导入资源 + 本帧别名组映射）
         private readonly Dictionary<RenderGraphResourceHandle, RHIResource> _allocatedResources = new();
-        // 资源池 (用于复用/别名)
-        private readonly List<RHIResource> _resourcePool = new();
+        // 别名池：池键（组序号 + 完整物理描述）→ 可跨帧复用的物理资源栈。
+        private readonly Dictionary<string, Stack<RHIResource>> _aliasPool = new();
 
         public string Name { get; }
         public int PassCount => _passes.Count;
@@ -624,8 +671,56 @@ namespace YamaEngine.Rendering
                 }
             }
 
-            // 7. 编译期屏障生成。
-            //  按拓扑顺序维护每个资源的"上一次状态"，只在实际发生变化时生成转换；
+            // 7. 生命周期感知的瞬态资源内存别名。
+            //  旧实现给每个瞬态资源各建一个 RHI 资源，ReleaseTransientResources
+            //  是空壳、_resourcePool 从未被使用。这里按 FirstPass/LastPass 区间做
+            //  确定性贪心分组：只有"新资源首用 Pass 严格晚于组内最后一个资源的
+            //  末用 Pass"且物理描述完全一致（同一 CreateRHIResource 描述）时，
+            //  才归入同一别名组共享一个物理资源；否则开新组。
+            var transient = lifetimes
+                .Where(l => !l.IsImported && !l.IsPersistent)
+                .OrderBy(l => l.FirstPass).ThenBy(l => l.LastPass).ThenBy(l => l.Handle.Index)
+                .ToList();
+            long rawBytes = 0;
+            foreach (var lt in transient)
+            {
+                var desc = _resourceDescs[lt.Handle.Index];
+                long bytes = EstimateResourceBytes(desc);
+                rawBytes += bytes;
+
+                RenderGraphAliasGroup? target = null;
+                foreach (var g in result.AliasGroups)
+                {
+                    if (lt.FirstPass <= g.LastPass) continue;              // 生命周期重叠
+                    if (!AliasCompatible(_resourceDescs[g.Handles[0].Index], desc)) continue;
+                    target = g;
+                    break;
+                }
+                if (target == null)
+                {
+                    target = new RenderGraphAliasGroup
+                    {
+                        Index = result.AliasGroups.Count, Desc = desc,
+                        FirstPass = lt.FirstPass, LastPass = lt.LastPass,
+                        EstimatedBytes = bytes
+                    };
+                    result.AliasGroups.Add(target);
+                }
+                target.Handles.Add(lt.Handle);
+                target.LastPass = lt.LastPass;
+                target.EstimatedBytes = Math.Max(target.EstimatedBytes, bytes);
+                result.AliasGroupByHandle[lt.Handle] = target.Index;
+            }
+            result.RawEstimatedMemoryBytes = rawBytes;
+            result.EstimatedMemoryBytes = result.AliasGroups.Sum(g => g.EstimatedBytes);
+
+            // 8. 编译期屏障生成（按物理资源而非句柄追踪状态）。
+            //  别名组内多个句柄共享同一个 RHI 资源，若状态仍按句柄维护，
+            //  组内切换成员时会把"上一成员留下的状态"错记成 Common，
+            //  Execute 下发的 StateBefore 就与真实硬件状态不符。
+            //  因此 lastState / lastUavWrite 用物理键：瞬态为 "g"+别名组序号，
+            //  导入/持久资源为 "h"+Index+Version。
+            //  按拓扑顺序维护每个物理资源的"上一次状态"，只在实际发生变化时生成转换；
             //  同一 Pass 内多角色声明先合并再比较，写优先于读：
             //    * DSV 双角色（DepthStencilRead + DepthStencilWrite）合并为 DepthWrite，
             //      不再像旧 Execute 那样"先转写态再转读态"，导致深度写实际在
@@ -633,8 +728,8 @@ namespace YamaEngine.Rendering
             //    * UAV 写 → 后续读/写 之间额外插入 UAV 执行依赖，单靠状态转换
             //      无法保证 compute 写对后续 Pass 可见。
             //  屏障只记录句柄与状态、不持有 RHI 资源实例，因此编译结果可纯 CPU 回归。
-            var lastState = new Dictionary<RenderGraphResourceHandle, RHIResourceState>();
-            var lastUavWrite = new Dictionary<RenderGraphResourceHandle, bool>();
+            var lastState = new Dictionary<string, RHIResourceState>(StringComparer.Ordinal);
+            var lastUavWrite = new Dictionary<string, bool>(StringComparer.Ordinal);
             int barrierCount = 0, uavBarrierCount = 0;
             foreach (var cp in sorted)
             {
@@ -663,11 +758,15 @@ namespace YamaEngine.Rendering
 
                 foreach (var (h, after, isWrite) in needed)
                 {
-                    bool hasBefore = lastState.TryGetValue(h, out var before);
+                    string key = result.AliasGroupByHandle.TryGetValue(h, out int gi)
+                        ? "g" + gi.ToString(CultureInfo.InvariantCulture)
+                        : "h" + h.Index.ToString(CultureInfo.InvariantCulture) + ":" +
+                          h.Version.ToString(CultureInfo.InvariantCulture);
+                    bool hasBefore = lastState.TryGetValue(key, out var before);
                     if (!hasBefore) before = RHIResourceState.Common;
                     string name = h.Index >= 0 && h.Index < _resourceDescs.Count
                         ? _resourceDescs[h.Index].Name : "<invalid>";
-                    bool prevUav = lastUavWrite.TryGetValue(h, out bool u) && u;
+                    bool prevUav = lastUavWrite.TryGetValue(key, out bool u) && u;
 
                     if (prevUav && before == RHIResourceState.UnorderedAccess)
                     {
@@ -687,8 +786,8 @@ namespace YamaEngine.Rendering
                         });
                         barrierCount++;
                     }
-                    lastState[h] = after;
-                    lastUavWrite[h] = isWrite && after == RHIResourceState.UnorderedAccess;
+                    lastState[key] = after;
+                    lastUavWrite[key] = isWrite && after == RHIResourceState.UnorderedAccess;
                 }
             }
             result.BarrierCount = barrierCount;
@@ -697,8 +796,6 @@ namespace YamaEngine.Rendering
             result.Success = true;
             result.Passes = sorted.Where(p => !p.IsCulled).ToList();
             result.Lifetimes = lifetimes;
-            result.EstimatedMemoryBytes = lifetimes.Where(l => !l.IsImported && !l.IsPersistent)
-                .Sum(l => EstimateResourceBytes(_resourceDescs[l.Handle.Index]));
 
             _lastCompilation = result;
             return result;
@@ -776,42 +873,60 @@ namespace YamaEngine.Rendering
             };
         }
 
-        /// <summary>分配瞬态资源 (使用简单池化策略)。</summary>
+        /// <summary>
+        /// 按编译期别名组分配/复用物理资源：每组只取一个 RHI 资源（先查别名池，
+        /// 未命中才 CreateRHIResource），再把组内全部句柄映射到它。
+        /// 生命周期互不重叠保证任一时刻只有一个成员句柄处于活跃区间。
+        /// </summary>
         private void AllocateTransientResources(RenderGraphCompilationResult compilation)
         {
-            foreach (var lt in compilation.Lifetimes)
+            // 清掉上一帧残留的瞬态映射（导入资源由外部管理，保留）。
+            var imported = new HashSet<RenderGraphResourceHandle>(_importedResources.Values);
+            var stale = _allocatedResources.Keys.Where(h => !imported.Contains(h)).ToList();
+            foreach (var h in stale) _allocatedResources.Remove(h);
+
+            foreach (var g in compilation.AliasGroups)
             {
-                if (lt.IsImported || lt.IsPersistent)
-                    continue;
-
-                if (_allocatedResources.ContainsKey(lt.Handle))
-                    continue;
-
-                var desc = _resourceDescs[lt.Handle.Index];
-                var resource = CreateRHIResource(desc);
-                if (resource != null)
-                    _allocatedResources[lt.Handle] = resource;
+                string key = g.PoolKey;
+                if (!_aliasPool.TryGetValue(key, out var stack))
+                {
+                    stack = new Stack<RHIResource>();
+                    _aliasPool[key] = stack;
+                }
+                RHIResource? physical = stack.Count > 0 ? stack.Pop() : CreateRHIResource(g.Desc);
+                if (physical == null) continue;
+                foreach (var h in g.Handles)
+                    _allocatedResources[h] = physical;
             }
         }
 
-        /// <summary>释放生命周期结束的瞬态资源。</summary>
+        /// <summary>
+        /// 帧末把本帧使用的物理资源归还别名池（跨帧复用），并清除组内瞬态句柄映射；
+        /// 导入资源不受影响。物理资源本身不 Dispose，由 Dispose 统一释放。
+        /// </summary>
         private void ReleaseTransientResources(RenderGraphCompilationResult compilation)
         {
-            var toRelease = new List<RenderGraphResourceHandle>();
-            foreach (var lt in compilation.Lifetimes)
+            foreach (var g in compilation.AliasGroups)
             {
-                if (lt.IsImported || lt.IsPersistent)
-                    continue;
-                toRelease.Add(lt.Handle);
-            }
+                if (g.Handles.Count == 0) continue;
+                if (!_allocatedResources.TryGetValue(g.Handles[0], out var res)) continue;
 
-            foreach (var h in toRelease)
-            {
-                if (_allocatedResources.TryGetValue(h, out var res))
+                string key = g.PoolKey;
+                if (!_aliasPool.TryGetValue(key, out var stack))
                 {
-                    // 简单池化: 不真正释放, 留到下一帧或 graph 销毁时释放
-                    // 实际生产环境应实现内存别名/子分配
+                    stack = new Stack<RHIResource>();
+                    _aliasPool[key] = stack;
                 }
+                // 组内多个句柄共享同一实例，只归还一次。
+                if (!stack.Contains(res))
+                {
+                    // 复位状态记账：与编译期"物理资源初始状态 Common"的假设一致，
+                    // 下一帧从池中复用时 StateBefore 才不会与真实状态错位。
+                    res.CurrentState = RHIResourceState.Common;
+                    stack.Push(res);
+                }
+                foreach (var h in g.Handles)
+                    _allocatedResources.Remove(h);
             }
         }
 
@@ -853,6 +968,24 @@ namespace YamaEngine.Rendering
                 };
                 return _device!.CreateTexture(td, desc.Name);
             }
+        }
+
+        /// <summary>
+        /// 两个瞬态资源能否共享同一个 RHI 资源：CreateRHIResource 用到的描述
+        /// 必须逐项一致（Type/Format/尺寸/mip/采样/Flags，Buffer 另比大小与 stride），
+        /// 否则复用会造成格式或尺寸错配。资源名与句柄不参与比较。
+        /// </summary>
+        private static bool AliasCompatible(RenderGraphResourceDesc a, RenderGraphResourceDesc b)
+        {
+            if (a.Type != b.Type || a.Format != b.Format || a.Flags != b.Flags ||
+                a.Width != b.Width || a.Height != b.Height ||
+                a.DepthOrArraySize != b.DepthOrArraySize ||
+                a.MipLevels != b.MipLevels || a.SampleCount != b.SampleCount)
+                return false;
+            if (a.Type == RenderGraphResourceType.Buffer &&
+                (a.BufferSize != b.BufferSize || a.BufferStride != b.BufferStride))
+                return false;
+            return true;
         }
 
         private static long EstimateResourceBytes(RenderGraphResourceDesc desc)
@@ -952,16 +1085,19 @@ namespace YamaEngine.Rendering
             _lastCompilation = null;
         }
 
-        /// <summary>释放所有分配的瞬态资源。</summary>
+        /// <summary>释放别名池与仍在映射中的全部瞬态物理资源（导入资源不由本图释放）。</summary>
         public void Dispose()
         {
+            var released = new HashSet<RHIResource>();
+            foreach (var stack in _aliasPool.Values)
+                foreach (var res in stack)
+                    if (released.Add(res)) res.Dispose();
+            _aliasPool.Clear();
+
+            var imported = new HashSet<RenderGraphResourceHandle>(_importedResources.Values);
             foreach (var kv in _allocatedResources)
-            {
-                if (!_importedResources.ContainsValue(kv.Key))
-                    kv.Value.Dispose();
-            }
+                if (!imported.Contains(kv.Key) && released.Add(kv.Value)) kv.Value.Dispose();
             _allocatedResources.Clear();
-            _resourcePool.Clear();
         }
     }
 }
