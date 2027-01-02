@@ -55,6 +55,11 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: python3 scripts/gpu_validation_capture.py --self-test
+      # 三张资源/接线表的交叉一致性：完整差异键集合只与基线相等才放行。
+      - name: Three-table consistency gate (static)
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python3 scripts/pass_consistency_gate.py --gate
       - name: Build (Debug | -warnaserror)
         run: |
           dotnet build YamaModel/YamaModel.csproj -c Debug --no-restore -warnaserror

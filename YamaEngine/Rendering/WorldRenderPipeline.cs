@@ -482,6 +482,10 @@ namespace YamaEngine.Rendering
         public WorldDefaultPassExecutorDiagnostics? PassBindingDiagnostics
             => _passExecutorWiring?.Diagnostics;
 
+        private WorldPassConsistencyReport? _bindingConsistency;
+        /// <summary>资源规格表 / Pass 接线表 / RenderGraph 声明表的交叉一致性审计（未初始化时为 null）。</summary>
+        public WorldPassConsistencyReport? BindingConsistency => _bindingConsistency;
+
         /// <summary>当前分辨率宽度。</summary>
         public int CurrentWidth => _currentWidth;
         /// <summary>当前分辨率高度。</summary>
@@ -588,6 +592,9 @@ namespace YamaEngine.Rendering
 
             // 6. 创建 GPU Timer
             CreateGPUTimer();
+
+            // 7. 三张表交叉一致性审计（纯 CPU，不放行未登记差异）。
+            _bindingConsistency = WorldPassConsistencyAuditor.Audit();
 
             _initialized = true;
         }
@@ -1145,6 +1152,7 @@ namespace YamaEngine.Rendering
             sb.AppendLine($"GPU Timer: {_gpuTimerProfiler?.Diagnostics.Describe() ?? "uninitialized"}");
             sb.AppendLine($"Resources: {_resourceDiagnostics.Describe()}");
             sb.AppendLine($"Pass Bindings: {_passExecutorWiring?.Diagnostics.Describe() ?? "uninitialized"}");
+            sb.AppendLine($"Binding Consistency: {_bindingConsistency?.Describe() ?? "uninitialized"}");
             sb.AppendLine();
             sb.AppendLine("Pass States:");
             for (int i = 0; i < (int)RenderPass.Count; i++)

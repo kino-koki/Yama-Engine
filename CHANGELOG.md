@@ -5,6 +5,56 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（13）：三表交叉一致性审计与差异契约（2027-01-02）
+
+- **问题（原型缺口）**：仓库里同时存在三张各自演进的"真相表"——
+  `WorldPipelineResourceLayout.Textures`（14 张真实分配纹理）、
+  `WorldPassBindingTable.Passes`（9 个 Pass 的真实命令状态接线）、
+  `WorldRenderGraphResourceTable.Resources/Passes`（13 个图资源与 9 组
+  Read/Write 声明）。此前只在文档里以"两套口径，11 个同名资源格式一致"一句
+  带过，逐 Pass 的读/写集合与访问类型从未交叉校验。真实漂移包括：SSAO 命令侧
+  读 `DepthBuffer_ZPre` 而图声明读 `DepthBuffer`；UI 命令侧写
+  `SceneColor_LDR` 而图声明写 `BackBuffer`；ShadowMap 图声明写图集
+  `ShadowAtlas`（布局表根本不分配）而命令侧复用 `DepthBuffer_ZPre`；两个
+  compute Pass 的 UAV 写在图声明里被记成默认 `RenderTarget`。结果是图编译出的
+  屏障与生命周期与真实命令不符，且无人能察觉新增漂移。
+- **新增模块** `YamaEngine/Rendering/WorldPassConsistency.cs`（500 行）：
+  `WorldPassConsistencyCategory` 5 类差异、`WorldPassConsistencyKey`
+  （Pass + 类别 + 资源，`IEquatable`/哈希/`Describe`）、
+  `WorldPassConsistencyContractEntry`（键 + 原因）、
+  `WorldPassConsistencyContract`（**23 条逐条带原因的已知差异** +
+  三组期望集合分区 + `Validate`/`Find`/`CountByCategory`/`CountByPass`）、
+  `WorldPassConsistencyReport`（差异/未登记/陈旧/格式漂移/孤儿引用/分区漂移/
+  `IsConsistent`/`Describe`/按类别与按 Pass 计数）与
+  `WorldPassConsistencyAuditor`（三方真实比对 + 自定义契约重载）。
+  比对口径：绑定侧读 = SRV ∪ DSV，写 = RTV ∪ UAV ∪ DSV；图侧读/写来自
+  `Reads`/`Writes`；共同声明再比对 `RenderGraphResourceAccess` 与命令侧推导
+  access（UAV→ShaderWrite、DSV→DepthStencilWrite/Read、RTV→RenderTarget）。
+  **不擅自改动任何一张已稳定的表**，把隐性漂移升级为可验证的单一契约。
+- **接线**（`WorldRenderPipeline.cs`）：`Initialize` 第 7 步真实执行一次审计，
+  暴露 `BindingConsistency` 属性与 `Binding Consistency:` 诊断行；未初始化时
+  如实标记 `uninitialized`。
+- **第四道门禁** `scripts/pass_consistency_gate.py`（339 行）：纯 Python 静态
+  复算，与 C# 运行时审计同口径（花括号深度解析三张表 + `E(...)` 契约），
+  产出 `artifacts/pass_consistency.json` 与 `docs/PASS_CONSISTENCY.md`
+  （含 23 条差异收敛清单及原因）；`--gate` 与
+  `docs/pass_consistency_baseline.json` 比对全部计数**与完整差异键集合**，
+  `--init-baseline` 生成基线。任何未登记新差异、陈旧条目、格式/分区漂移、
+  孤儿引用、空原因或契约键集合不等都会拦下。
+- **13 个纯 CPU 回归**（新增 `YamaEngine.Tests/WorldPassConsistencyTests.cs`，
+  不创建设备、不编译 RenderGraph）：契约自洽与 23 条精确计数、三方集合
+  14/13/14 与 11/3/2 分区、11 个同名资源格式逐项一致、23 条差异按类别
+  `[8,7,4,2,2]` 与按 Pass `[1,2,2,3,4,1,1,5,4]` 的精确分布及具体键、
+  `IsConsistent` 与诊断文本 15 个字段、**空契约 / 虚构条目 / 缺条目 / 非法契约**
+  四类负向守卫、期望集合内容、Key 相等性、管线 `Initialize` 真实执行审计、
+  生命周期无关性。本地以门禁报告与独立数值模拟交叉复算全部期望值
+  （11 项全过），再交云端三平台 `-warnaserror` 验证。
+- **口径**：这是纯 CPU 静态分析，不改 RenderGraph 编译结果；23 条差异是
+  **钉死为带原因的契约**，不是"已修好"，收敛需显式改基线。不等于 GPU 出图
+  或帧时间基线。`docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，三条管线
+  级别仍为 L3（3/3/3），`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json`
+  不生成。
+
 ### 模块级深度落地（12）：默认 Pass 执行器真实状态接线，资源分配与消费闭环（2027-01-02）
 
 - **问题（原型缺口）**：`WorldRenderPipeline.RegisterDefaultExecutors` 注册的 9 个
