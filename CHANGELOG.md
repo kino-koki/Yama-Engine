@@ -80,6 +80,21 @@
   两处都只改过时断言、不动实现与门禁，CHANGELOG 如实标注为"旧口径断言"，
   没有放宽零差异终局的判定。
 
+- **第二次 CI 红灯（真实拓扑语义变化）**：`e4a3b35` 的 ubuntu 再挂
+  `RenderTests.TestRenderGraphCompilesPassDependencies`，报
+  "Geometry must run before passes that read the GeometryBuffer.
+  Expected: Geometry; Actual: Lighting"。根因是**该用例的声明顺序本身违反
+  版本化语义**：它把 `Lighting` 注册在 `Geometry` 之前，却让 `Lighting` 读
+  `Geometry` 才会写的瞬态 `geometrybuffer` / `depth`；旧版全局写者表会把
+  `Geometry` 拉到前面碰巧纠正乱序，新版按注册顺序推进 `lastWriter`，
+  `Lighting` 读的是"尚无任何写者"的初始版本，于是排在首位。
+  修复把三个 Pass 改为合法注册顺序 `Geometry → Lighting → Tonemap`，
+  编译结果与断言（3 Pass、Geometry/Lighting/Tonemap 顺序、`IsValid`）
+  保持一致；同时在用例里写明"写者必须先于读者注册"的语义与
+  `TestRenderGraphVersionedDependenciesAvoidFalseCycle` 的对照关系。
+  这次同样不改实现与门禁——"读未来版本"该被判假环还是该被静默纠正，
+  由这两个用例共同钉死：**不纠正、也不成环，声明顺序由调用方负责**。
+
 - **口径**：三表统一是**声明/编译层**的收敛，不等于真机 GPU 屏障实测、
   帧时间基线或出图。四道门禁全过，三条管线级别仍为 L3（3/3/3），
   `docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。

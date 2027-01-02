@@ -92,13 +92,18 @@ namespace YamaEngine.Tests
             var swapchain = graph.CreateResource(RenderGraphResourceDesc.Texture2D("BackBuffer", RHIFormat.R8G8B8A8_UNorm, 1920, 1080,
                 flags: RenderGraphResourceFlags.Imported | RenderGraphResourceFlags.RenderTarget | RenderGraphResourceFlags.ShaderResource));
 
+            // 版本化依赖语义：Read 绑定注册顺序上"此刻的最新版本"。
+            // 因此写者必须先于读者注册；把 Lighting 注册在 Geometry 之前、
+            // 又读 Geometry 才会写的瞬态资源，属于声明顺序错误（旧版全局写者表
+            // 会碰巧把它纠正，但代价是把"读未来版本"误判成环，见
+            // TestRenderGraphVersionedDependenciesAvoidFalseCycle）。
+            graph.AddPass("Geometry", RenderGraphPassType.Render)
+                .Write(depth)
+                .Write(geometrybuffer);
             graph.AddPass("Lighting", RenderGraphPassType.Compute)
                 .Read(geometrybuffer)
                 .Read(depth)
                 .Write(lit);
-            graph.AddPass("Geometry", RenderGraphPassType.Render)
-                .Write(depth)
-                .Write(geometrybuffer);
             graph.AddPass("Tonemap", RenderGraphPassType.Compute)
                 .Read(lit)
                 .Write(swapchain)
