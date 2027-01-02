@@ -53,6 +53,14 @@
   RenderGraph Binder 后仍能编译出 9 Pass、诊断文本字段。
   本地以独立数值模拟完整复算声明表规模 / 入口 / 句柄数 / 内存估计 / 两表交集，
   54 项全过，再交云端三平台 `-warnaserror` 验证。
+- **CI 红灯与修复（如实登记，不包装成一次过）**：首次推送 `f3dbbfa` 的
+  ubuntu xUnit 回归失败 1 例：`TestDisposeReleasesAll` 断言
+  「释放后 RTV 字典应清空」失败。根因是**现存生命周期缺陷**：
+  `Dispose()` 只清空 `_renderTargets` / `_psoCache` / `_rootSignatureCache`，
+  四个描述符字典 `_rtvHandles` / `_srvHandles` / `_dsvHandles` / `_uavHandles`
+  仍持有已释放纹理的旧句柄（`ResizeRenderTargets` 已正确清空，Dispose 漏了）。
+  修复在 Dispose 释放纹理后一并清空四个字典，使查询 API 与资源生命周期一致；
+  不放宽任何断言、不改门禁。
 - **口径**：这是 `WorldRenderPipeline` 自身 RT 池与 PSO 缓存的声明与 RHI 分配
   接线，与 `WorldRenderGraphResourceTable`（RenderGraph 瞬态资源声明）是两套
   不同口径；RHI 替身设备上的回归**不等于真机 GPU 出图或帧时间基线**。

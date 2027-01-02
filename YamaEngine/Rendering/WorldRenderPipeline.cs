@@ -1253,6 +1253,11 @@ namespace YamaEngine.Rendering
                 tex?.Dispose();
             _resourceDiagnostics.TexturesReleased += _renderTargets.Count;
             _renderTargets.Clear();
+            // 纹理已释放，对应的描述符句柄必须一并失效，不能继续被查询到。
+            _rtvHandles.Clear();
+            _srvHandles.Clear();
+            _dsvHandles.Clear();
+            _uavHandles.Clear();
 
             // 释放 PSO
             foreach (var pso in _psoCache.Values)
