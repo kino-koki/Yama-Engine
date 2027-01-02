@@ -17,10 +17,13 @@ namespace YamaEngine.Tests;
 /// 纯 CPU 命令列表替身：记录 WriteTimestamp / 调试事件调用，可选模拟后端
 /// 把确定性 ticks 回填到查询堆。其余 RHI 抽象成员为空实现，不产生 GPU 行为。
 /// </summary>
-public sealed class RecordingCommandList : RHICommandList
+public class RecordingCommandList : RHICommandList
 {
     public readonly List<uint> TimestampQueries = new();
     public readonly List<string> DebugEvents = new();
+    /// <summary>记录编译期屏障在 Execute 时的真实下发（纯 CPU 替身，不产生 GPU 行为）。</summary>
+    public readonly List<(RHIResource Resource, RHIResourceState Before, RHIResourceState After, uint Sub)> Transitions = new();
+    public readonly List<RHIResource?> UavBarriers = new();
     public int DebugEventEnds;
     public bool SimulateBackend;
     public ulong NextTick = 1000;
@@ -45,8 +48,9 @@ public sealed class RecordingCommandList : RHICommandList
     public override void Reset(RHIPipelineState? initialState = null) { }
     public override void Close() { }
     public override void ResourceBarrier(RHIResource resource, RHIResourceState stateBefore,
-        RHIResourceState stateAfter, uint subresource = 0xFFFFFFFF) { }
-    public override void UAVBarrier(RHIResource? resource) { }
+        RHIResourceState stateAfter, uint subresource = 0xFFFFFFFF)
+        => Transitions.Add((resource, stateBefore, stateAfter, subresource));
+    public override void UAVBarrier(RHIResource? resource) => UavBarriers.Add(resource);
     public override void CopyBufferRegion(RHIBuffer dst, ulong dstOffset, RHIBuffer src,
         ulong srcOffset, ulong numBytes) { }
     public override void CopyResource(RHIResource dst, RHIResource src) { }

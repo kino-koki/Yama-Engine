@@ -191,13 +191,40 @@ namespace YamaEngine.Rendering
         ConstantBuffer     // VertexAndConstantBuffer
     }
 
+    /// <summary>屏障种类：状态转换 vs UAV 执行依赖。</summary>
+    public enum RenderGraphBarrierKind
+    {
+        Transition,
+        Uav
+    }
+
+    /// <summary>
+    /// 编译期推导的屏障记录。只依赖资源句柄与状态，不持有 RHI 资源实例
+    /// （瞬态资源在 Execute 前才分配），因此编译结果完全可静态回归、可复现。
+    /// </summary>
+    public struct RenderGraphBarrier
+    {
+        public RenderGraphBarrierKind Kind;
+        public RenderGraphResourceHandle Handle;
+        public string ResourceName;
+        public RHIResourceState StateBefore;
+        public RHIResourceState StateAfter;
+
+        public string Describe()
+        {
+            return Kind + ":" + ResourceName + ":" + StateBefore + "->" + StateAfter;
+        }
+        public override string ToString() => Describe();
+    }
+
     /// <summary>编译后的 Pass 信息。</summary>
     public sealed class CompiledRenderPass
     {
         public RenderGraphPass Pass = null!;
         public int SortIndex;
         public List<CompiledRenderPass> Dependencies = new();
-        public List<RHIResourceBarrier> Barriers = new();
+        /// <summary>编译期推导、Execute 时按序应用的屏障（不再运行时盲目重转）。</summary>
+        public List<RenderGraphBarrier> Barriers = new();
         public bool IsCulled;
     }
 
@@ -256,13 +283,19 @@ namespace YamaEngine.Rendering
         public List<CompiledRenderPass> Passes = new();
         public List<RenderGraphResourceLifetime> Lifetimes = new();
         public long EstimatedMemoryBytes;
+        /// <summary>编译期推导的屏障总数（含 UAV 执行依赖）。</summary>
+        public int BarrierCount;
+        /// <summary>其中 UAV 执行依赖屏障数。</summary>
+        public int UavBarrierCount;
 
         /// <summary>编译统计摘要。</summary>
         public RenderGraphStats Stats => new RenderGraphStats
         {
             TransientResourceCount = Lifetimes.Count(l => !l.IsImported),
             ImportedResourceCount = Lifetimes.Count(l => l.IsImported),
-            EstimatedMemoryBytes = EstimatedMemoryBytes
+            EstimatedMemoryBytes = EstimatedMemoryBytes,
+            BarrierCount = BarrierCount,
+            UavBarrierCount = UavBarrierCount
         };
 
         /// <summary>编译是否有效 (无错误)。</summary>
@@ -275,6 +308,8 @@ namespace YamaEngine.Rendering
         public int TransientResourceCount;
         public int ImportedResourceCount;
         public long EstimatedMemoryBytes;
+        public int BarrierCount;
+        public int UavBarrierCount;
     }
 
     /// <summary>
@@ -575,13 +610,89 @@ namespace YamaEngine.Rendering
                 }
             }
 
-            // 6. 生成资源屏障 (基于相邻 Pass 之间的状态转换)
+            // 6. 填充编译期依赖图（旧实现把 CompiledRenderPass.Dependencies 留成空表）。
+            var compiledByPass = new Dictionary<RenderGraphPass, CompiledRenderPass>();
+            foreach (var cp in sorted)
+                compiledByPass[cp.Pass] = cp;
+            foreach (var cp in sorted)
+            {
+                cp.Dependencies.Clear();
+                foreach (var dep in dependencies[cp.Pass])
+                {
+                    if (compiledByPass.TryGetValue(dep, out var dcp) && dcp != cp && !dcp.IsCulled)
+                        cp.Dependencies.Add(dcp);
+                }
+            }
+
+            // 7. 编译期屏障生成。
+            //  按拓扑顺序维护每个资源的"上一次状态"，只在实际发生变化时生成转换；
+            //  同一 Pass 内多角色声明先合并再比较，写优先于读：
+            //    * DSV 双角色（DepthStencilRead + DepthStencilWrite）合并为 DepthWrite，
+            //      不再像旧 Execute 那样"先转写态再转读态"，导致深度写实际在
+            //      DepthRead 状态下执行并产生两次转换；
+            //    * UAV 写 → 后续读/写 之间额外插入 UAV 执行依赖，单靠状态转换
+            //      无法保证 compute 写对后续 Pass 可见。
+            //  屏障只记录句柄与状态、不持有 RHI 资源实例，因此编译结果可纯 CPU 回归。
+            var lastState = new Dictionary<RenderGraphResourceHandle, RHIResourceState>();
+            var lastUavWrite = new Dictionary<RenderGraphResourceHandle, bool>();
+            int barrierCount = 0, uavBarrierCount = 0;
             foreach (var cp in sorted)
             {
                 if (cp.IsCulled) continue;
-                // 简化的屏障生成: 对每个资源, 记录上一状态, 生成所需转换
-                // 实际 GPU 执行时由 Execute 动态处理
+                cp.Barriers.Clear();
+
+                var needed = new List<(RenderGraphResourceHandle Handle, RHIResourceState State, bool IsWrite)>();
+                var index = new Dictionary<RenderGraphResourceHandle, int>();
+                void Merge(RenderGraphResourceHandle h, RHIResourceState state, bool isWrite)
+                {
+                    if (index.TryGetValue(h, out int i))
+                    {
+                        // 已有"写"角色时保留它；已有"读"角色遇到"写"则升级。
+                        if (isWrite && !needed[i].IsWrite)
+                            needed[i] = (h, state, true);
+                        return;
+                    }
+                    index[h] = needed.Count;
+                    needed.Add((h, state, isWrite));
+                }
+                // 按声明顺序（Writes 再 Reads）收集，保证屏障顺序确定性。
+                foreach (var (h, a) in cp.Pass.ResourceWrites)
+                    Merge(h, AccessToState(a), true);
+                foreach (var (h, a) in cp.Pass.ResourceReads)
+                    Merge(h, AccessToState(a), false);
+
+                foreach (var (h, after, isWrite) in needed)
+                {
+                    bool hasBefore = lastState.TryGetValue(h, out var before);
+                    if (!hasBefore) before = RHIResourceState.Common;
+                    string name = h.Index >= 0 && h.Index < _resourceDescs.Count
+                        ? _resourceDescs[h.Index].Name : "<invalid>";
+                    bool prevUav = lastUavWrite.TryGetValue(h, out bool u) && u;
+
+                    if (prevUav && before == RHIResourceState.UnorderedAccess)
+                    {
+                        cp.Barriers.Add(new RenderGraphBarrier
+                        {
+                            Kind = RenderGraphBarrierKind.Uav, Handle = h, ResourceName = name,
+                            StateBefore = before, StateAfter = after
+                        });
+                        barrierCount++; uavBarrierCount++;
+                    }
+                    if (before != after)
+                    {
+                        cp.Barriers.Add(new RenderGraphBarrier
+                        {
+                            Kind = RenderGraphBarrierKind.Transition, Handle = h, ResourceName = name,
+                            StateBefore = before, StateAfter = after
+                        });
+                        barrierCount++;
+                    }
+                    lastState[h] = after;
+                    lastUavWrite[h] = isWrite && after == RHIResourceState.UnorderedAccess;
+                }
             }
+            result.BarrierCount = barrierCount;
+            result.UavBarrierCount = uavBarrierCount;
 
             result.Success = true;
             result.Passes = sorted.Where(p => !p.IsCulled).ToList();
@@ -612,8 +723,8 @@ namespace YamaEngine.Rendering
                 var cp = passes[i];
                 var pass = cp.Pass;
 
-                // 执行资源屏障: 确保所有读取资源处于正确状态
-                ApplyPassBarriers(cmdList, pass, i > 0 ? passes[i - 1].Pass : null);
+                // 执行编译期推导好的屏障（含 UAV 执行依赖），顺序与编译结果一致。
+                ApplyPassBarriers(cmdList, cp);
 
                 // 执行 Pass
                 if (pass.ExecuteDelegate != null)
@@ -626,27 +737,23 @@ namespace YamaEngine.Rendering
             ReleaseTransientResources(_lastCompilation);
         }
 
-        /// <summary>为 Pass 应用资源屏障。</summary>
-        private void ApplyPassBarriers(RHICommandList cmdList, RenderGraphPass pass, RenderGraphPass? prevPass)
+        /// <summary>
+        /// 按编译结果应用屏障。资源实例在 AllocateTransientResources 之后才存在，
+        /// 因此这里把编译期记录的句柄解析为 RHI 资源，并同步维护 CurrentState，
+        /// 使下一帧/下一次编译前的运行时状态与编译假设保持一致。
+        /// </summary>
+        private void ApplyPassBarriers(RHICommandList cmdList, CompiledRenderPass cp)
         {
-            // 写入资源: 转换到目标状态
-            foreach (var (handle, access) in pass.ResourceWrites)
+            foreach (var b in cp.Barriers)
             {
-                var targetState = AccessToState(access);
-                if (_allocatedResources.TryGetValue(handle, out var res))
+                if (!_allocatedResources.TryGetValue(b.Handle, out var res)) continue;
+                if (b.Kind == RenderGraphBarrierKind.Uav)
                 {
-                    cmdList.TransitionTo(res, targetState);
+                    cmdList.UAVBarrier(res);
+                    continue;
                 }
-            }
-
-            // 读取资源: 转换到读取状态
-            foreach (var (handle, access) in pass.ResourceReads)
-            {
-                var targetState = AccessToState(access);
-                if (_allocatedResources.TryGetValue(handle, out var res))
-                {
-                    cmdList.TransitionTo(res, targetState);
-                }
+                cmdList.TransitionBarrier(res, b.StateBefore, b.StateAfter);
+                res.CurrentState = b.StateAfter;
             }
         }
 

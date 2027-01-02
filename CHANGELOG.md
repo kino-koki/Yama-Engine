@@ -5,6 +5,53 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（19）：编译期屏障生成与依赖图落地（2027-01-02）
+
+- **真实实现缺陷**：`RenderGraph.Compile()` 第 6 步"生成资源屏障"是**纯注释空壳**
+  （`// 简化的屏障生成 ... 实际 GPU 执行时由 Execute 动态处理`），
+  `CompiledRenderPass.Barriers` 与 `Dependencies` 两个字段声明后从未被填充。
+  实际屏障由 `Execute → ApplyPassBarriers` 运行时对每个写/读资源无条件
+  `TransitionTo`，且**先处理写再处理读**：同一 Pass 的 DSV 双角色
+  （`DepthStencilRead` + `DepthStencilWrite` 同一资源，声明表里有 5 处）会先转
+  `DepthWrite` 再转 `DepthRead`，最终资源停在读态却要执行深度写，并产生两次
+  转换；此外没有跨 Pass 的"上一状态"概念、没有 UAV 执行依赖，编译结果里
+  完全没有屏障信息，无法静态验证、复现或预测。
+- **核心实现深化**（`RenderGraph.cs`）：
+  - 新增 `RenderGraphBarrier` / `RenderGraphBarrierKind`：只记录句柄、资源名、
+    前态/后态，不持有 RHI 资源实例（瞬态资源在 Execute 前才分配），
+    因此编译结果完全可纯 CPU 回归；`CompiledRenderPass.Barriers` 改用此类型。
+  - 第 6 步落地**编译依赖图**：把 Kahn 阶段推导的 `dependencies` 按拓扑结果
+    填入 `CompiledRenderPass.Dependencies`，引用同一批编译 Pass 实例并排除被剔除者。
+  - 第 7 步落地**编译期屏障生成**：按拓扑顺序维护 `lastState` / `lastUavWrite`；
+    每个 Pass 先按声明顺序合并所需状态（Writes 再 Reads，写优先于读，
+    DSV 双角色 → `DepthWrite`），只在状态真变化时生成 Transition；
+    上一个 Pass 是 UAV 写且本 Pass 读/写同一资源时，先插 `Uav` 执行依赖。
+    `RenderGraphCompilationResult` / `RenderGraphStats` 新增
+    `BarrierCount` / `UavBarrierCount` 诊断字段。
+  - `Execute` 改为按编译结果下发：`ApplyPassBarriers(cmdList, cp)` 把句柄解析为
+    RHI 资源，调用 `TransitionBarrier` / `UAVBarrier` 并同步 `CurrentState`；
+    旧的动态 `TransitionTo` 循环与 `prevPass` 参数删除。
+  - 真实 9 Pass 图推导出 **26 条屏障（24 状态转换 + 2 UAV 执行依赖）**：
+    `SSAO_Output` 与 `Lighting_Output` 两个 compute 输出各 1 条 UAV 依赖；
+    `ShadowMap` 复用同状态 DSV 时 0 条，`UI` 与 `PostProcess` 共同写
+    `SceneColor_LDR` 时不重复转换，ZPre/GBuffer/Forward/Translucency 的
+    DSV 双角色均合并为单一 `DepthWrite`，全图无任何 `DepthRead` 转换。
+- **7 个新回归**（新建 `WorldRenderGraphBarrierTests.cs`）：真实图逐 Pass 屏障
+  精确（含每条 Kind/资源/前态/后态）、DSV 双角色合并守卫、UAV 执行依赖顺序、
+  编译依赖图精确分布、最小图状态链 `Common→DepthWrite→…→UnorderedAccess→
+  ShaderResource` 与"同状态不重复"、`Execute` 用 RHI 替身设备/命令表真实
+  下发编译屏障（转换次数、UAV 次数、顺序、`CurrentState` 同步、Pass 执行顺序）、
+  Reset 重建后屏障与依赖序列逐字确定性。为让 `Execute` 可回归，把既有
+  `RecordingCommandList` 从 `sealed` 放开并新增 `Transitions` / `UavBarriers`
+  两组纯 CPU 记录（既有用例行为不变）。
+- **门禁与口径**：四道门禁全过（73 条高危规则不变、三表差异仍 0 条、
+  契约 0 条、三条管线仍 L3）。本地以独立数值模拟从实际声明表复刻
+  Compile 的合并→屏障推导全流程，逐项核对 26 条与最小图 6 条屏障、
+  9 Pass 依赖分布、20+ 拓扑/生命周期关系，再交云端三平台
+  `-warnaserror` + xUnit 验证。**编译期屏障推导与 RHI 替身下发都不等于
+  真机 GPU 屏障实测、帧时间基线或出图**；`docs/GPU_VALIDATION.md` /
+  `artifacts/gpu_validation.json` 仍不生成。
+
 ### 模块级深度落地（18）：资源版本化依赖 + 三表终局统一，契约 8→0（2027-01-02）
 
 - **真实实现缺陷（第四轮的"全写者依赖"仍会造环）**：`Compile()` 上一轮改成
@@ -1386,7 +1433,8 @@
   据可判定面加固：分配阈值 1MB → **2MB**（给反射 Invoke / ArrayPool 预热 /
   `SHA256.HashData` 静态初始化留余量；旧实现在 3×2MB 与 4MB 输入下分别分配
   6MB / 4MB，阈值 2MB 仍能可靠拦下，防回退价值不减），清单格式断言改用
-  `Split(new[]{'','
+  `Split(new[]{'
+','
 '}, RemoveEmptyEntries)` 计数，不再依赖 Windows 换行与
   路径分隔符细节。重推后 `Build & Verify` 转绿。**不把这次红灯包装成一次过**。
 - **测试清单基线显式重算**（`--init-baseline`）：类 229 → 230、
