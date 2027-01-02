@@ -315,7 +315,7 @@ namespace YamaEngine.Rendering
     /// </summary>
     public sealed class LensFlareOcclusion
     {
-        /// <summary>HZB 纹理(多级 mip 的层次化深度)。</summary>
+        /// <summary>HZB 纹理(多级 mip 的层次化深度, GPU 计算着色器路径)。</summary>
         public RHITexture? HzbTexture { get; set; }
 
         /// <summary>深度纹理(全分辨率)。</summary>
@@ -336,53 +336,71 @@ namespace YamaEngine.Rendering
         /// <summary>采样半径(屏幕空间, 归一化)。</summary>
         public float SampleRadius { get; set; } = 0.01f;
 
+        private CpuLensFlareOccluder? _cpuOccluder;
+        private float _lightDepth;
+        private bool _lightDepthSet;
+
+        /// <summary>已登记的 CPU 渐进式遮挡查询器；未灌入 CPU 深度时为 null。</summary>
+        public CpuLensFlareOccluder? CpuOccluder => _cpuOccluder;
+
+        /// <summary>CPU 遮挡查询诊断；未创建查询器时为 null。</summary>
+        public CpuLensFlareOcclusionStats? CpuStats => _cpuOccluder?.Stats;
+
         /// <summary>
-        /// CPU 侧遮挡查询(占位实现): 实际由 GPU 计算着色器完成，
-        /// 此处提供逻辑框架供理解。返回光源可见度(0=完全遮挡, 1=完全可见)。
+        /// 由真实全分辨率 CPU 深度构建 min/max HZB 双金字塔并登记查询器。
+        /// 不读 GPU 纹理、不合成深度；depth 由调用方从真实场景深度图给出。
         /// </summary>
-        /// <param name="screenPos">光源屏幕位置(NDC, [-1,1])。</param>
-        /// <returns>可见度 [0,1]。</returns>
-        public float QueryVisibility(Vector2 screenPos)
+        public CpuLensFlareOccluder SetCpuDepth(float[] depth, int width, int height)
         {
-            if (HzbTexture == null) return 1.0f; // 无 HZB 则视为可见
-
-            float visibility = 1.0f;
-            // 渐进式: 从粗 mip 到细 mip
-            for (int mip = CoarseMipStart; mip >= 0; mip--)
-            {
-                // 在光源周围环形采样 HZB, 比较深度
-                int occludedSamples = 0;
-                for (int s = 0; s < SampleCount; s++)
-                {
-                    float angle = (s / (float)SampleCount) * MathF.PI * 2.0f;
-                    var offset = new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * SampleRadius;
-                    var samplePos = screenPos + offset;
-                    // 采样 HZB mip 层的最小深度, 与光源深度比较
-                    // (实际由 GPU 着色器: sampleDepth = HZB.SampleLevel(pos, mip))
-                    float hzbDepth = SampleHzb(samplePos, mip);
-                    float lightDepth = ComputeLightDepth(screenPos);
-                    if (hzbDepth < lightDepth) occludedSamples++;
-                }
-
-                float ratio = occludedSamples / (float)SampleCount;
-                // 完全可见或完全遮挡时提前退出
-                if (ratio <= 0.0f) { visibility = 1.0f; break; }
-                if (ratio >= 1.0f) { visibility = 0.0f; break; }
-
-                // 部分遮挡: 继续提升精度
-                visibility = 1.0f - ratio;
-            }
-
-            // 边缘渐变衰减: 避免可见度突变
-            visibility = Math.Clamp(visibility / EdgeFalloff, 0.0f, 1.0f);
-            return visibility;
+            var hzb = new CpuHierarchicalZBuffer(depth, width, height);
+            _cpuOccluder = new CpuLensFlareOccluder(hzb);
+            SyncConfig();
+            return _cpuOccluder;
         }
 
-        /// <summary>采样 HZB(CPU 占位, 实际 GPU 完成)。</summary>
-        private float SampleHzb(Vector2 pos, int mip) => 1.0f;
+        /// <summary>登记真实光源深度(由 ComputeScreenPosition 的透视除法结果给出)。</summary>
+        public void SetLightDepth(float lightDepth)
+        {
+            _lightDepth = lightDepth;
+            _lightDepthSet = true;
+        }
 
-        /// <summary>计算光源在屏幕空间的深度(CPU 占位)。</summary>
-        private float ComputeLightDepth(Vector2 screenPos) => 0.5f;
+        /// <summary>把既有属性同步到 CPU 查询器配置，保证调参真实生效。</summary>
+        private void SyncConfig()
+        {
+            if (_cpuOccluder == null) return;
+            var c = _cpuOccluder.Config;
+            c.CoarseMipStart = Math.Min(CoarseMipStart, Math.Min(MaxMipLevels, _cpuOccluder.Hzb.MipCount) - 1);
+            c.SampleCount = SampleCount;
+            c.SampleRadius = SampleRadius;
+            c.EdgeFalloff = EdgeFalloff;
+        }
+
+        /// <summary>
+        /// 真实 CPU HZB 遮挡查询。lightDepth 必须由调用方给出(不再用常量 0.5)。
+        /// 无 CPU HZB 数据时显式返回完全可见，不伪造遮挡。
+        /// </summary>
+        /// <param name="screenPos">光源屏幕位置(NDC, [-1,1])。</param>
+        /// <param name="lightDepth">光源 NDC 深度(透视除法后, 越近越小)。</param>
+        /// <returns>可见度 [0,1]。</returns>
+        public float QueryVisibility(Vector2 screenPos, float lightDepth)
+        {
+            if (_cpuOccluder == null) return 1.0f; // 无 CPU HZB 数据则不做遮挡判定
+            SyncConfig();
+            return _cpuOccluder.QueryVisibility(screenPos, lightDepth);
+        }
+
+        /// <summary>
+        /// 兼容单参入口：需先用 SetLightDepth 登记真实光源深度；
+        /// 未登记或没有 CPU HZB 时返回完全可见，不用常量深度冒充。
+        /// </summary>
+        public float QueryVisibility(Vector2 screenPos)
+            => (_cpuOccluder != null && _lightDepthSet)
+                ? QueryVisibility(screenPos, _lightDepth)
+                : 1.0f;
+
+        /// <summary>登记口径的可观察诊断文本(不是性能测量)。</summary>
+        public string Describe() => _cpuOccluder?.Describe() ?? "cpuOccluder=none";
     }
 
     /// <summary>镜头眩光渲染常量缓冲(每光源)。</summary>
@@ -471,6 +489,13 @@ namespace YamaEngine.Rendering
         }
         /// <summary>变形宽银幕眩光。</summary>
         public AnamorphicFlare Anamorphic => _anamorphic;
+
+        /// <summary>
+        /// 用真实全分辨率 CPU 深度登记遮挡查询器；之后 Render 的遮挡检测会
+        /// 真实生效。不调用时遮挡查询显式返回完全可见，不用常量深度伪造。
+        /// </summary>
+        public CpuLensFlareOccluder SetCpuOcclusionDepth(float[] depth, int width, int height)
+            => _occlusion.SetCpuDepth(depth, width, height);
         /// <summary>当前 Bloom 强度(由 PostProcessingStack 反馈)。</summary>
         public float CurrentBloomIntensity
         {
@@ -644,9 +669,10 @@ namespace YamaEngine.Rendering
                 if (!ComputeScreenPosition(lightPos, viewProj, out var screenPos, out var lightDepth, out var onScreen))
                     continue;
 
-                // 遮挡检测
+                // 遮挡检测：把 ComputeScreenPosition 算出的真实 NDC 深度喂给
+                // CPU HZB 渐进式查询(不再是常量 0.5 占位)。
                 float visibility = flare.EnableOcclusion
-                    ? _occlusion.QueryVisibility(screenPos)
+                    ? _occlusion.QueryVisibility(screenPos, lightDepth)
                     : 1.0f;
                 if (visibility <= 0.001f) continue;
 

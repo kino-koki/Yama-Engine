@@ -5,6 +5,55 @@
 
 ## [Unreleased]
 
+### 模块级深度落地（4）：镜头眩光 HZB 遮挡做成完整 CPU 算法模块（2027-01-02）
+
+- **问题（原型缺口）**：`LensFlareSystem.cs` 的 `LensFlareOcclusion` 声明了
+  「HZB 多级 mip 渐进式遮挡检测」，但两个数据入口都是常量占位：
+  `SampleHzb` 恒返回 `1.0f`、`ComputeLightDepth` 恒返回 `0.5f`。只要挂了
+  `HzbTexture`，`QueryVisibility` 永远走 `ratio=0 → visibility=1 → break`
+  这一条路，**完全可见度恒为 1，遮挡检测从未真正发生**；
+  `Render` 里 `ComputeScreenPosition` 已算出的真实 `lightDepth` 也没传进查询。
+  另外旧口径 `visibility / EdgeFalloff`（默认 0.15）会把任何 >0.15 的部分可见度
+  一律钳成 1，使注释宣称的「部分遮挡边缘渐变衰减」形同虚设。
+- **新增模块** `YamaEngine/Rendering/CpuLensFlareOcclusion.cs`（340 行）：
+  - `CpuHzbMip` / `CpuHierarchicalZBuffer`：真实全分辨率 CPU 深度 →
+    逐级 2×2 的 **min/max 双金字塔**（`MaxDimension=512` 上限），
+    NDC→UV→texel 精确映射、point-clamp 采样（双线性会破坏 min/max 保守界）、
+    NaN/Inf/越界深度钳到 [0,1]、奇数尺寸 ceil 收缩、`ValidatePyramid()` 自洽校验。
+  - `CpuLensFlareOccluder`：对每个环形采样点取 (min,max) 区间与**真实光源深度**
+    做三态判定——`max < lightDepth-bias` 确定遮挡、`min >= lightDepth-bias`
+    确定可见、否则不确定需细化；从粗 mip 起全部确定即可 early-out，
+    完全遮挡只在细 mip 早退（避免粗区间误判），部分遮挡逐级细化到 level 0；
+    遮挡比例按「确定遮挡 + 一半不确定」估计。
+  - **EdgeFalloff 口径修正**：保留 `v = 1-ratio` 的真实部分遮挡比例，仅在
+    `v` 接近 0（几近全遮挡）时用 smoothstep 平滑落地，既避免可见度突变，
+    也不再吞掉部分遮挡的真实比例。此改动如实登记，不宣称「沿用旧口径」。
+  - `CpuOcclusionResult`（可见度 / 遮挡比例 / 收敛 mip / 采样数 / early-out /
+    三态样本数）与 `CpuLensFlareOcclusionStats`（查询数 / 累计采样 /
+    early-out / mip 直方图 / 最近结果 / `Describe()`）。
+- **接线**（`LensFlareSystem.cs`）：`LensFlareOcclusion` 新增
+  `SetCpuDepth` / `SetLightDepth` / `CpuOccluder` / `CpuStats` /
+  `QueryVisibility(Vector2, float lightDepth)` 主入口与 `SyncConfig()`
+  （既有 `CoarseMipStart` / `SampleCount` / `SampleRadius` / `EdgeFalloff` 调参真实生效）；
+  单参 `QueryVisibility` 保留兼容但**未登记 CPU 深度或光源深度时显式返回完全可见**，
+  删除两个常量占位方法；`Render` 改为 `_occlusion.QueryVisibility(screenPos, lightDepth)`；
+  `LensFlareRenderer` 新增 `SetCpuOcclusionDepth` 便捷入口。
+  RHI 的 `HzbTexture` / `DepthTexture` 与 GPU 计算着色器路径完整保留，
+  CPU HZB 是降采样可回归实现，**不是 GPU HZB 纹理回读**。
+- **文档**：`ARCHITECTURE.md` 补记本轮落地与口径约束；
+  `docs/PIPELINE_WIRING.md` 经 `--gate` 核对无变化，三条管线级别仍为
+  L3（3/3/3），`docs/GPU_VALIDATION.md` / `artifacts/gpu_validation.json` 不生成。
+- **16 个纯 CPU 回归**（新增 `YamaEngine.Tests/CpuLensFlareOcclusionTests.cs`，
+  由 `XunitAdapter` 反射发现）：双金字塔构建与自洽、奇数尺寸与非法输入守卫、
+  深度钳制、NDC 映射与 point-clamp 采样、完全可见粗 mip 一次 early-out、
+  完全遮挡细 mip 才早退、**部分遮挡保留真实比例 0.625**、真实光源深度驱动、
+  环形采样数/半径影响、EdgeFalloff 平滑（0.0235 渐变而非硬切）、诊断统计、
+  无数据不伪造、`SetCpuDepth` 端到端、配置同步、`SetLightDepth` 兼容入口、
+  以及 `ComputeScreenPosition` 真实深度喂给遮挡查询的接线闭环。
+  本地以独立数值模拟完整复算金字塔/映射/三态判定/渐变（16² 五层 mip、
+  `ratio=0.375→vis=0.625`、`ratio=0.9375→vis≈0.0235`），逐项核对断言后才交
+  云端三平台 `-warnaserror` 验证。
+
 ### 模块级深度落地（3）：GI 探针烘焙链做成完整 CPU 算法模块（2027-01-02）
 
 - **问题（原型缺口）**：`GlobalIlluminationProbe.cs` 声明了「探针烘焙 → Cubemap →
@@ -533,8 +582,7 @@
   据可判定面加固：分配阈值 1MB → **2MB**（给反射 Invoke / ArrayPool 预热 /
   `SHA256.HashData` 静态初始化留余量；旧实现在 3×2MB 与 4MB 输入下分别分配
   6MB / 4MB，阈值 2MB 仍能可靠拦下，防回退价值不减），清单格式断言改用
-  `Split(new[]{'
-','
+  `Split(new[]{'','
 '}, RemoveEmptyEntries)` 计数，不再依赖 Windows 换行与
   路径分隔符细节。重推后 `Build & Verify` 转绿。**不把这次红灯包装成一次过**。
 - **测试清单基线显式重算**（`--init-baseline`）：类 229 → 230、
